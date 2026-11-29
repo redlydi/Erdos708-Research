@@ -1,0 +1,9 @@
+Wolfram Language finite checks, 2026-11-29
+Source: code/verify_708_logarithmic_templates.wl
+Actual Wolfram Language evaluator output:
+Out[1]= {True, True, True, True, True, True, True, True, True}
+
+Scope: exact rational mixed example, binomial bound over 0 <= m <= k <= 30,
+finite prefix uniqueness over all subsets of Range[6], and rational envelope.
+This is a finite/algebraic check only. The asymptotic results rely on the
+written analytic proofs. The universal coefficient two remains open.
