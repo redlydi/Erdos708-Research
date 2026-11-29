@@ -270,9 +270,9 @@ No solution to Erdős Problem #708 is claimed. Failed approaches, counterexample
 
 **Project status (November 25, 2026):** Active research. Partial results proposed; independent verification pending. The universal bound $g(n)\le(2+o(1))n$ remains open.
 
-## 8. Research update — logarithmic templates (29 November 2026)
+## 10. Research update — logarithmic templates (29 November 2026)
 
-[Logarithmic template transfer and rare-prefix localization](reports/erdos708-logarithmic-template-transfer.md) develops the third-stage approach following [mixed-anchor compensation](reports/erdos708-mixed-anchor-compensation.md). In the logarithmically sparse range \(M/(\log M)^{K_2}\le n\le M/(\log M)^{K_1}\), \(0<K_1\le K_2\), the written arguments establish stronger quantitative localization of exceptional high prices, a joint logarithmic-budget inequality on regular-prime price tuples, improved medium-load bounds, and shift-uniform rare-prefix localization with growing rank. A separate argument handles saturated small-prime profiles. These are partial analytic results with explicitly identified dependencies and finite Wolfram checks; independent review is pending.
+[Logarithmic template transfer and rare-prefix localization](reports/erdos708-logarithmic-template-transfer.md) develops the third-stage approach following [mixed-anchor compensation](reports/erdos708-mixed-anchor-compensation.md). In the logarithmically sparse range \(M/(\log M)^{K_2}\le n\le M/(\log M)^{K_1}\), \(0<K_1\le K_2\), the written arguments establish stronger quantitative localization of exceptional high prices, a joint logarithmic-budget inequality on regular-prime price tuples, improved medium-load bounds, and shift-uniform rare-prefix localization with growing rank. A separate argument handles saturated small-prime profiles. An additional two-deletion theorem excludes an ultra-sparse nonlargest prime when its price and the largest-prime price have a combined budget at most one plus a fixed small margin. These are partial analytic results with explicitly identified dependencies and finite Wolfram checks; independent review is pending.
 
 **Status:** the third stage is not complete. Universal mixed compensation for the remaining unsaturated rare profiles, the unrestricted dual bound, and \(g(n)\le(2+o(1))n\) remain open. No previous reports have been removed.
 
