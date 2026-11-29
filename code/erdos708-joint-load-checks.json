@@ -1,0 +1,61 @@
+{
+  "checks": {
+    "forest_load_instances": 249318,
+    "forests_on_four_vertices": 38,
+    "increment_superadditivity_and_monotonicity": 729,
+    "interval_shifts": 301,
+    "mixed_differences": 1296
+  },
+  "interval_example": {
+    "M": 120,
+    "anchors": {
+      "2": 4,
+      "5": 3,
+      "11": 15
+    },
+    "base_prices": {
+      "2": "1/2",
+      "3": "1",
+      "5": "3/4",
+      "7": "1/4"
+    },
+    "canonical_anchor_lower_bound": "95/4",
+    "canonical_forest_lower_bound": "111/2",
+    "forest_edges": [
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        3,
+        7
+      ]
+    ],
+    "minimum_target_base_penalty": "61",
+    "minimum_target_increment": "65/2",
+    "residual_prices": {
+      "11": "1/4",
+      "2": "1/4",
+      "5": "1/4"
+    },
+    "shift_range": [
+      0,
+      300
+    ]
+  },
+  "scale": 4,
+  "status": "finite exact checks only; analytic proofs are in the report",
+  "triangle_counterexample": {
+    "hinge": "2",
+    "loads": [
+      "1",
+      "1",
+      "1"
+    ],
+    "sum_of_pair_interactions": "3"
+  }
+}
