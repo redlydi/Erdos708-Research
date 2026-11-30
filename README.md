@@ -277,3 +277,8 @@ No solution to Erdős Problem #708 is claimed. Failed approaches, counterexample
 **Status:** the third stage is not complete. Universal mixed compensation for the remaining unsaturated rare profiles, the unrestricted dual bound, and \(g(n)\le(2+o(1))n\) remain open. No previous reports have been removed.
 
 Reproducibility: [Wolfram checks](code/verify_708_logarithmic_templates.wl) and [recorded output](verification/logarithmic_templates_output.txt).
+
+
+## 11. Stopping-prefix transfer (30 November 2026)
+
+[Report](reports/erdos708-stopping-prefix-transfer.md): a layer-cake argument transfers disjoint first-crossing banks with no template-count loss whenever quotient windows admit relative sieve comparison. The coefficient two follows for separated supports satisfying the stated quotient slack. The short-bank exceptional integral is not controlled in general; stage three and the universal asymptotic remain open. [Code](code/verify_708_stopping_prefix.wl) and [finite checks](verification/stopping_prefix_output.txt).
