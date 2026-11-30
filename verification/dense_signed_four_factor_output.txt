@@ -1,0 +1,16 @@
+30 November 2026
+Wolfram Language, verify_708_four_factor_polynomial.wl:
+Out[1]= {5000, True, 462, True, 17/20, 0, 3}
+
+Wolfram Language, verify_708_mobius_obstruction.wl:
+Symbol::undefined2: Warning: Global symbols "S, S, S, S, S" are undefined.
+General::messages: Messages were generated which may indicate errors.
+Out[1]= {1000, True, 462, True, 3/5, 1, 16/15, -5}
+
+Python/SciPy, verify_708_feasible_polynomial_lp.py:
+5 25 25 31/10
+6 25 25 49/10
+8 25 25 19/10
+10 25 25 6/5
+
+Columns: abstract label count, exact rational certificates verified, random instances tested, largest observed coefficient in price units. No g(n) computation, no claim of universal feasibility, no uniform norm bound. Analytic proofs in report are independent of the finite experiments.

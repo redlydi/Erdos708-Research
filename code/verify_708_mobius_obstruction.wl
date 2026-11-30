@@ -1,0 +1,15 @@
+Module[{f,inc,b,aa,g,grid=Range[0,4]/4,src,bon,mb,cs,ws,n=5,all,feas,v,coeff,mob,full},
+ f[x_]:=Max[0,x-1];
+ inc[s_,z_,u_]:=f[s+z+u]-f[s+u];
+ b[s_,z_]:=inc[s,z,0];
+ aa[s_,z_,u_]:=inc[s,z,u]-b[s,z];
+ g[s_,z_,l_]:=b[s,z]+Total[aa[s,z,#]&/@l]-Total[(Min@@#)&/@Subsets[aa[s,z,#]&/@l,{2}]];
+ src=Flatten[Table[With[{v0=b[s,a]+g[s,d,{a}]+g[s,e,If[k==1,{a},{a,d}]]},v0>=Max[0,s+a+d+e-2]&&v0>=0],{s,Most[grid]},{a,grid},{d,grid},{e,grid},{k,1,2}]];
+ bon=Flatten[Table[Table[Total[l]-Total[(Min@@#)&/@Subsets[l,{2}]]<=Max[0,Sequence@@l],{l,Select[Tuples[grid,k],OrderedQ]}],{k,0,6}]];
+ cs={1/15,7/30,1/3,1/10,1/3};ws={7/10,4/5,4/5,1/2,7/10};
+ all=Subsets[Range[n]];feas=Select[all,Total[cs[[#]]]<=1&];
+ v[S_]:=Min[2,Total[ws[[S]]]];
+ coeff[S_]:=Total[(-1)^(Length[S]-Length[#])v[#]&/@Subsets[S]];
+ mob=Total[coeff/@feas];full=Min[1,Total[ws]];
+ {Length[src],And@@src,Length[bon],And@@bon,mob,full,Total[cs],Binomial[6,2]-Binomial[6,3]}
+]
