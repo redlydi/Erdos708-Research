@@ -1,0 +1,14 @@
+30 November 2026. Actual stateless Wolfram Language evaluator outputs.
+
+verify_708_interaction_repair.wl, first expression:
+Out[1]= {5120, 0, 1095, 0, 0, 0}
+Columns: total target profiles, exact-pair polynomial target violations, feasible size <=2 profiles, their nonnegativity violations, isolation-repair target violations, feasible triple-residual inequality violations.
+
+Second expression:
+Symbol::undefined2: Warning: Global symbols "R, R, R, R, R" are undefined.
+General::messages: Messages were generated which may indicate errors.
+
+Out[1]= {{1, 4, 5, 6, 7}, 29/20, 33/8, 51/16, 25/8, True, -31/32, 1/2, {2, 1, 2}}
+Columns: target mask for greedy repair, cost, load, repaired value, hinge, all feasible lower bounds satisfied, pair-polynomial value on five half-price labels, required lower bound. Last tuple is a literal illustrative count from the evaluation, not an independently verified computation.
+
+The analytic arguments in the report do not depend on these finite tests. No g(n) computations and no proof of general (M)/(R). The arithmetic example (8) is proved by floor-count estimates, not numerical experiments.
