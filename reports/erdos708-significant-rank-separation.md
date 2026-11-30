@@ -257,3 +257,85 @@ This is only a finite/rational/algebraic check, not a certificate for the analyt
 | (16), linear unsaturated budget | Consequence of the preceding proofs and earlier group constraint |
 | §7, arbitrary fixed-depth compression | Proved; unbounded depth not controlled |
 | Remaining root deficit o(n), equation (20), universal asymptotic | OPEN |
+
+
+## 10. Addendum: uniform price-tail tightness and reduction to fixed significant rank
+
+The fixed-depth observation in §7 can be strengthened: the number of compression iterations may grow with M if the errors are summed over their actual rank scales. This proves a finite significant-rank reduction for the full dual bound, not a bounded total rough-rank reduction.
+
+### 10.1. Uniform counting lemma
+
+Fix 0<delta<=1 and restrict to externally squarefree unsaturated source rows of full load X<=5 (all remaining overloaded rows have this property for sufficiently large M by §6). For beta in [kappa,1/10] write
+\[
+ S_\beta=\{p>U:z_p>\beta\},\quad
+ x_\beta(a)=s_h+\sum_{p\mid a,p\in S_\beta}z_p,\quad
+ r_\beta(a)=\#\{p\mid a,p\in S_\beta\}.
+\]
+There is a constant C_delta such that, uniformly over this whole interval of beta,
+\[
+ \#\{a:s_h<1,\ X(a)\le5,\ x_\beta(a)>2+\delta/2,\
+      r_\beta(a)\ge\lceil C_\delta(1+\log(1/\beta))\rceil\}
+ \ll_\delta n\beta^4. \tag{18}
+\]
+The count excludes external squares. The constants also depend on the fixed density exponents, which are suppressed.
+
+Proof. The bound mu(S_beta)<=log(4/beta)+O(1) is uniform: in the proof of the earlier localization lemma use k=ceil(2/beta)<=2 ell²+1, with k beta>=2 and (k+1)beta/4<=0.55. Every error estimate there is uniform for such k: in particular k log k=o(D) and the exceptional reciprocal mass is bounded by exp(-cD/ell²), which tends to zero uniformly. The linear budget (16) is independent of beta.
+
+Use the proof of §3 with eta=delta/128, sigma=delta/8, F=S_beta, root weight >=beta and dyadic strip m<=r_beta<2m. Removing floor(eta r_beta) least-priced significant factors leaves load >2+delta/4. Choose C_delta so large that for m>=m0=ceil(C_delta(1+log(1/beta))), k=floor(eta m/2) satisfies k+1>=c0, k>=eta m/3, and the Stirling estimate gives
+\[
+ 2^{-2m}e^{-\mu(S_\beta)} k!/\mu(S_\beta)^k\ge e^m.
+\]
+The choice is uniform in beta because mu(S_beta)<=C(1+log(1/beta)). Enlarge C_delta so m0>=6 log(1/beta) and m0>=1. By (9), the number in a strip is <=C'_delta n beta^{-1} exp(-m), without an error that grows with the number of strips. Sum over m=2^j m0. The sum is O(e^{-m0})=O(beta^6), so the result is in fact O_delta(n beta^5), which implies (18). The proof requires no bound on the original full rough rank, and makes no assumption that beta tends to zero. □
+
+### 10.2. Fixed significant-rank reduction
+
+**Theorem 6.** Fix 0<delta<=1. For every sufficiently large fixed integer R (depending on delta and density constants), put beta_*=R^{-2}. Except for a set of overloaded unsaturated rows of total full price
+\[
+ O_\delta(nR^{-8})+o_\delta(n),
+\]
+every overloaded unsaturated row satisfies
+\[
+ r_{\beta_*}(a)\le R,\qquad
+ 0\le X(a)-x_{\beta_*}(a)\le3/R+o_\delta(1). \tag{19}
+\]
+As elsewhere external squares are included in the discarded set with total weight o(n).
+
+Proof. Start after the negligible full-price exclusions of §§1,3,5, so r_kappa<=R_0=ceil(C'_delta log ell), X<=5, and the original neglected external price is O_delta(1/ell). For M large beta_0=R_0^{-2}>=kappa. Define deterministic integer bounds while R_j>R:
+\[
+ \beta_j=R_j^{-2},\qquad R_{j+1}=\lceil C_\delta(1+2\log R_j)\rceil .
+\]
+Choose R large enough that R_{j+1}<=R_j/2 whenever R_j>R, and R>=16/delta. Stop at the first J with R_J<=R. Each step starts with at most R_j factors above the previous threshold (kappa for j=0). Raising the threshold to beta_j discards price at most R_j beta_j=1/R_j per remaining row. The total accumulated loss up to any step is bounded by
+\[
+ \sum_{j<J}1/R_j\le 2/R,
+\]
+since the reversed sequence of R_j grows at least geometrically and its last member exceeds R. Hence every still retained overloaded row has x_beta_j>2+delta/2 for sufficiently large M. Apply (18) at each step to discard rows of rank >R_{j+1}. Their full price is <=5, so the summed full-price cost of all steps is at most
+\[
+ O_\delta(n)\sum_{j<J}R_j^{-8}\le O_\delta(nR^{-8}).
+\]
+This bound is uniform in J; there is no factor equal to the number of iterations. At termination increase the price threshold once more to the fixed beta_*=R^{-2}, which is at least the last beta_j. The rank cannot increase and the additional discarded price is at most R beta_*=1/R. The same argument works if the loop starts already below R. Together with the initial o(n) and o(1) losses this proves (19). □
+
+**Corollary (uniform tightness of small external price).** Let A_delta be the set of overloaded unsaturated rows before exclusions. Then
+\[
+ \boxed{
+ \lim_{\beta\downarrow0}\limsup_{M\to\infty}
+ \sup_{A,I,z:\Phi_A\ge0}
+ \frac1n\sum_{a\in A_\delta}\sum_{\substack{p>U\\z_p\le\beta}}z_pv_p(a)=0.
+ } \tag{20}
+\]
+For beta=R^-2 the sum is at most (3/R+O_delta(R^-8)+o(1))n by (19) and the full-price bound on discarded rows; monotonicity and R→∞ prove the double limit. This controls actual source load, not reciprocal mass. The supremum is over the fixed logarithmic density range and the permitted arbitrary shifts.
+
+### 10.3. What this changes for the full dual inequality
+
+To prove the full coefficient it now suffices to establish the following finite-significant-rank transfer, for each fixed integer R and fixed positive price floor beta (or only beta=R^-2 for all sufficiently large R):
+
+Let Y(a)=s_{h(a)}+sum_{p>U,z_p>beta}z_pv_p(a) be the truncated load. For externally squarefree source rows T with s_h<1 and r_beta<=R, of cardinality <=n, prove
+\[
+ \sum_{a\in T}(Y(a)-2)_+\le P_{\rm unsat}(Y)+o(n). \tag{21}
+\]
+It is sufficient to prove (21) for rows additionally satisfying the surviving zero/one rare-factor restrictions of §8. Here the actual target hinge of Y is restricted to the very same U-profiles with s_h<1, and P_unsat(Y)<=P_unsat(X). The rows in T need not have small total rough rank; low-price and zero-price factors may be arbitrary and numerous. This distinction prevents direct application of Denis's bounded rough-rank theorem.
+
+Indeed fix delta>0, discard the negligible classes and the O_delta(nR^-8) price exception of Theorem 6, and apply (21) to the remaining overloaded unsaturated rows. Their total (X-2)_+ is bounded by P_unsat(X)+(3/R+O_delta(R^-8)+o(1))n. Nonoverloaded unsaturated rows have positive excess at most delta per row. Combine with the saturated estimate (1), using disjoint target profile penalties. First M→∞, then R→∞, then delta→0 gives Phi_A<=2n+o(n). This is a genuine reduction with fixed parameters, not an assumption that the rank grows slowly enough for an arbitrary fixed-rank proof. It does not add a second use of the target penalty.
+
+We have not proved (21), and the same root-bank obstacle can remain even for fixed significant rank: canonical multiplicities of a significant divisor can be large because omitted factors of low or zero price fill the remaining product. Replacing the source by a set of distinct significant divisors loses these multiplicities. The universal coefficient and original root-deficit assertion remain open. This addendum supersedes only the limitation about growing iteration depth in §7; it does not claim fixed significant rank for the untruncated price or the entire source factorization.
+
+Wolfram checked the geometric bounds underlying the uniform iteration and the fixed-margin inequality: actual output {2/r, 256/(255*r^8), True}. See ../code/verify_708_rank_bootstrap.wl and ../verification/rank_bootstrap_output.txt. The uniform counting argument is analytic.
