@@ -286,3 +286,11 @@ Reproducibility: [Wolfram checks](code/verify_708_logarithmic_templates.wl) and 
 ## Research update — exact prefix antichains (30 November 2026)
 
 [Exact significant-prefix transfer](reports/erdos708-exact-prefix-antichain.md) removes replacement losses for long-quotient prefix families by threshold antichains and layer-cake integration of the actual hinge. The short-quotient residual remains open; stage three and the universal coefficient two are not established. [Finite check](code/verify_708_exact_prefix.wl) and [output](verification/exact_prefix_output.txt).
+
+## 13. Root-weighted transfer and short-bank obstruction (30 November 2026)
+
+[Root-weighted transfer and short-bank obstruction](reports/erdos708-rooted-short-bank-transfer.md) gives an adaptive local sieve criterion, a weighted layer-cake allocation of the actual hinge over prime roots, and a strengthened joint logarithmic price constraint using the second-largest prime. The root criterion includes the earlier long-prefix class and some genuinely short rows without double charging. It also constructs positive dual witnesses for which a single short stopping bank has nonempty canonical demand but zero target capacity; these demands have size o(n), so this is an obstruction to a local proof strategy, not a counterexample to the Erdős problem.
+
+**Status:** the integral residual of bad-root weight above one is not controlled universally. Stage three, equation (20), and the universal coefficient two remain open. The written analytic arguments use explicitly stated earlier dependencies; independent review and Lean verification are pending.
+
+[Wolfram code](code/verify_708_rooted_short_bank.wl) and [recorded checks](verification/rooted_short_bank_output.txt).

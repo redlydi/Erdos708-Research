@@ -1,0 +1,12 @@
+Module[{q=1009,h=1020,u=29,z=37,e=41,r=13,base,res,free,assign,remaining,tail,vals,check},
+base=Join[Prime[Range[PrimePi[u]]],Select[Prime[Range[PrimePi[q]]],z<=#<q&&#!=e&]];
+free=Select[base,#>h/2&];
+base=Complement[base,free];
+res=Select[Range[h],Function[i,EvenQ[i]&&And@@(Mod[i,#]!=0&/@DeleteCases[base,2])]];
+assign=Thread[Take[free,Length[res]]->res];
+remaining=Select[res,Function[i,And@@(Mod[i-Last[#],First[#]]!=0&/@assign)]];
+tail=Select[Prime[Range[PrimePi[h]]],#>q&];
+vals=Select[Tuples[Range[0,4]/4,5],Total[#]>2&];
+check=And@@Flatten[Table[With[{x=Total[v],bad=Total[Pick[v,m,1]]},If[bad<=1,(x-bad)(1-1/(x-1))>=x-2,True]],{v,vals},{m,Tuples[{0,1},5]}]];
+{Length[res],Length[free],Length[remaining],tail,check,Resolve[ForAll[{x,b},Implies[x>2&&0<=b<=1,(x-b)(1-1/(x-1))>=x-2]],Reals]}
+]

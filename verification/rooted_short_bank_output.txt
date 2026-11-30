@@ -1,0 +1,3 @@
+Wolfram Language evaluator, 30 November 2026
+Out[1]= {18, 71, 0, {1013, 1019}, True, True}
+Scope: finite CRT illustration, finite rational root-budget checks, and exact real-algebraic root-budget inequality. Not an asymptotic certificate. See report for analytic arguments and open conditions.
