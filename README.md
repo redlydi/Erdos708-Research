@@ -282,3 +282,7 @@ Reproducibility: [Wolfram checks](code/verify_708_logarithmic_templates.wl) and 
 ## 11. Stopping-prefix transfer (30 November 2026)
 
 [Report](reports/erdos708-stopping-prefix-transfer.md): a layer-cake argument transfers disjoint first-crossing banks with no template-count loss whenever quotient windows admit relative sieve comparison. The coefficient two follows for separated supports satisfying the stated quotient slack. The short-bank exceptional integral is not controlled in general; stage three and the universal asymptotic remain open. [Code](code/verify_708_stopping_prefix.wl) and [finite checks](verification/stopping_prefix_output.txt).
+
+## Research update — exact prefix antichains (30 November 2026)
+
+[Exact significant-prefix transfer](reports/erdos708-exact-prefix-antichain.md) removes replacement losses for long-quotient prefix families by threshold antichains and layer-cake integration of the actual hinge. The short-quotient residual remains open; stage three and the universal coefficient two are not established. [Finite check](code/verify_708_exact_prefix.wl) and [output](verification/exact_prefix_output.txt).

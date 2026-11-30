@@ -1,0 +1,2 @@
+Wolfram Language evaluator: Out[1]= True
+Scope: deletion budget only; not an asymptotic certificate.
