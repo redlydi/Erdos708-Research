@@ -1,0 +1,1 @@
+Module[{xs=Tuples[{0,1/4,1/2,3/4,1},4],prefix},prefix[v_,t_]:=FirstPosition[Accumulate[v],x_/;x>t,Missing[]];{And@@Flatten[Table[If[Total[v]-Last[v]>t,prefix[v,t]=!=Missing[]&&First[prefix[v,t]]<=3,True],{v,xs},{t,1,3,1/4}]],And@@Flatten[Table[Max[Total[v]-2,0]<=Max[Total[v]-Last[v]-1,0],{v,xs}]]}]
