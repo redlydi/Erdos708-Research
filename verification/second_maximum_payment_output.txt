@@ -1,0 +1,3 @@
+Wolfram Language evaluator, 30 November 2026
+Out[1]= {True, True, True, True}
+Scope: exact real-algebraic singleton capacity, source charge, large-rare geometry, quotient geometry. These are not asymptotic certificates. The full proof uses the prior dependencies stated in the report.
