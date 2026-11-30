@@ -1,0 +1,13 @@
+Local Python 3 (exact fractions):
+64 targets; 57 feasible; all exact checks passed
+quadratic mean: 381175227454365651744221066101/15892581060047407813239542400000 source majorant: 296027/38438400
+64 targets; 64 feasible; all exact checks passed
+quadratic mean: 21603023059/50916351200000 source majorant: 7/64000000
+uniform comparable-price threshold 1/512: rational bounds passed
+
+Wolfram Language:
+FullSimplify[{2 a t-a^2 t^2 <= 1, (a t-1)^2==1-2 a t+a^2 t^2},Element[{a,t},Reals]]
+Out[1]= {True, True}
+
+{FullSimplify[(128*3/512)/(1-4/512)<1], FullSimplify[(1/64)*(1+256/63)<1], FullSimplify[4*((1+1/100)*(9/10)-1+(1/100)^2)<0], FullSimplify[(11/10)^2+27/40>(9/10)^2]}
+Out[1]= {True, True, True, True}
