@@ -1,0 +1,17 @@
+Exact Wolfram Language outputs, 30 November 2026.
+
+Evaluation 1:
+Symbol::undefined2: Warning: Global symbols "G, U, L, U, L, L, U, U, G, G, U, G, L, U, G, U" are undefined.
+General::messages: Messages were generated which may indicate errors.
+Out[1]= {{{64, 0, 39, 0}, {64, 0, 60, 0}, {64, 0, 34, 0}}, {{64, 0, 42, 0, 0}, {128, 0, 99, 0, 0}, {64, 0, 22, 0, 0}}, 5/2, 1/2, 2}
+Meaning: counts/failures for tax, then anchored uniform, then exact lower bound and target hinge and violation for local one-spare prescription.
+
+Evaluation 2:
+Out[1]= {{32, 0, 22, 0, 133/60, 73/60, -37/15, 89/30}, {{0, 0, 0}, {0, 0, 0}, {0, 0, 0}, {0, 0, 0}, {0, 0, 0}}, 27/5, 9/2, 9/10}
+Meaning: two-block check, maximal coefficient failures by rank and core, then naive largest-cost deletion interpolation violation.
+
+Evaluation 3:
+Out[1]= {{128, 0, 120, 0}, {64, 0, 29, 0}}
+Meaning: target counts/failures and feasible counts/failures for fractional overlap and common-interface inequalities.
+
+These are finite exact supplements to the analytic proofs. No universal stage-4 proof is claimed.
