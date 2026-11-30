@@ -1,0 +1,3 @@
+Wolfram Language evaluator, 30 November 2026
+Out[1]= {True, 12/5, True, True, True}
+Scope: finite repeated-type group inequalities and exact rational/algebraic pruning checks. This is not an asymptotic certificate.

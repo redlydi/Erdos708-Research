@@ -294,3 +294,9 @@ Reproducibility: [Wolfram checks](code/verify_708_logarithmic_templates.wl) and 
 **Status:** the integral residual of bad-root weight above one is not controlled universally. Stage three, equation (20), and the universal coefficient two remain open. The written analytic arguments use explicitly stated earlier dependencies; independent review and Lean verification are pending.
 
 [Wolfram code](code/verify_708_rooted_short_bank.wl) and [recorded checks](verification/rooted_short_bank_output.txt).
+
+## 14. Significant-rank compression and rare-factor separation (30 November 2026)
+
+[Report](reports/erdos708-significant-rank-separation.md): for positive witnesses in the logarithmically sparse range, the saturated-profile and large-rank inputs reduce the unsaturated penalty to O(n log D). A fixed-power lower sieve and conditional family counts then compress the significant rank to O(log log D). Explicit growing-rank boundary aggregation excludes overloaded unsaturated rows of small total rough rank. Forced separation of two rare factors in balanced blocks excludes the full source load of all overloaded unsaturated rows with at least two rare significant factors. The second-maximum constraint then yields O(n) for the unsaturated hinge. A further fixed-depth compression is available. These arguments are conditional on the explicitly cited earlier theorems, with independent review pending.
+
+**Status:** the remaining zero-rare and one-rare classes are not fully compensated. The root-deficit integral, stage three, and the universal coefficient two remain open. Prior reports preserved. [Code](code/verify_708_significant_rank.wl) and [recorded Wolfram checks](verification/significant_rank_output.txt).
