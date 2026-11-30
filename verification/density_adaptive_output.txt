@@ -1,0 +1,3 @@
+Wolfram Language evaluator, 30 November 2026 (clean run)
+Out[1]= {True, True, True, True}
+Scope: exact parameter, scale, deletion and product inequalities. No claim of computational verification of the analytic sieve or asymptotic result.

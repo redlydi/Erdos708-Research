@@ -310,3 +310,9 @@ Reproducibility: [Wolfram checks](code/verify_708_logarithmic_templates.wl) and 
 **Status:** the third stage as stated in §10.3 is closed by a written analytic derivation using the explicitly cited previous theorems. This result has not received independent full-chain review or Lean verification. All other density ranges not covered by existing separate results and the universal coefficient two remain open. No claim that the old root-deficit integral itself vanishes is needed. Earlier open-status reports are retained as historical records.
 
 [Wolfram code](code/verify_708_second_maximum_payment.wl) and [recorded algebraic checks](verification/second_maximum_payment_output.txt).
+
+## 16. Density-adaptive coefficient two (30 November 2026)
+
+[Adaptive proof](reports/erdos708-density-adaptive-square-root.md) re-establishes the rarity, significant-rank and rare-factor separation inputs with density-dependent parameters and applies the second-maximum singleton payment without a fixed-rank bootstrap. For every fixed \(0<c<1\), along sequences with \(t=\log(M/n)\), \(L=\log M\), \(D=\log L\), \(t/(\log D)^2\to\infty\) and \(t\le c\sqrt L\), the written argument gives both \(\Phi_A(X)\le2n+o(n)\) and the ordinary integer product-cover bound \(\tau(A,I)\le2n+o(n)\) uniformly over shifts. This includes the full fixed logarithmic range and extends on both sides of it. Standard sieve estimates are explicitly cited; external review is pending.
+
+**Status:** the logarithmic-range stage is closed by written proofs; the adaptive range extends it. Constant density below known dense strips, much slower diverging deficit, and the gap beyond the square-root logarithmic deficit up to known sparse results remain unresolved in this proof. The universal asymptotic is open. [Wolfram checks](code/verify_708_density_adaptive.wl) and [output](verification/density_adaptive_output.txt).
