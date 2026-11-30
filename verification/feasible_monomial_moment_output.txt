@@ -1,0 +1,12 @@
+30 November 2026. Actual Wolfram Language evaluator outputs.
+
+verify_708_ordered_union_sieve.wl:
+Out[1]= {2016, 0, 24800, 0}
+
+verify_708_threshold_moment_obstruction.wl:
+Out[1]= {30, 30, 47, True, True, {3, 3, 3, 3, 3, 3, -1, -8, -11, -11, -13}, {1, -1, 0, 0, -1, 0, -10}, 68, 355}
+
+Earlier equivalent shorter check:
+Out[1]= {30, 30, 47, True, True, 30, 27, -287}
+
+Meaning: parity sieve and mixed grid checks all passed; all feasible moments match exactly in the counterexample to separate threshold comparison. The original hinge inequality is NOT refuted (difference -287/300). These are finite checks, not a certificate of the general conjecture.
