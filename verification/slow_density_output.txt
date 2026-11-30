@@ -1,0 +1,7 @@
+Wolfram Language evaluator, 30 November 2026
+ReplaceRepeated::rrlim: -- Message text not found -- (Quantifier`LocalVariable$3 + Quantifier`LocalVar ... le$3] - Max[0, Quantifier`LocalVariable$4] <= 0)(65536)
+ReplaceRepeated::rrlim: -- Message text not found -- (Quantifier`LocalVariable$3 + Quantifier`LocalVar ... riable$3] <= Max[0, Quantifier`LocalVariable$4])(65536)
+General::messages: Messages were generated which may indicate errors.
+
+Out[1]= {True, True, True, True, True, True, True}
+Scope: algebraic checks only. Replacement-limit messages are preserved from the evaluator. The elementary positive-part inequalities are justified directly in the report. No asymptotic certificate.
