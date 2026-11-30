@@ -1,0 +1,8 @@
+Exact Wolfram Language results (30 November 2026)
+Section 6:
+{{True, True, True, True}, {0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 1, 0, 0}, 1/20}
+Section 7 (corrected evaluation explicitly treats degree zero as Total[c]):
+{{{0, 0}, 9/190}, {{0, 0, 0}, 17/15200}, {{0, 0, 0, 0}, 37/2152320}, {{0, 0, 0, 0, 0}, 809/4304640000}, {{0, 0, 0, 0, 0, 0}, 61843/42615936000000}, {{0, 0, 0, 0, 0, 0, 0}, 10529/1704637440000000}}
+Section 8:
+{True, True, True, 1, 16/5, 5}
+The first evaluation used t^0 at the zero node and emitted Power::indet; degree-zero moments were re-evaluated in a corrected call with Total[c], producing all zero entries as above. These checks are finite supplements; the report supplies analytic proofs. No universal (M) claim.
