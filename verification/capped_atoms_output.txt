@@ -1,0 +1,3 @@
+Wolfram Language evaluator, 30 November 2026
+Out[1]= {True, True, True, True, True, True}
+Scope: exact algebraic checks and numerical parameter margins only, not asymptotic verification.
