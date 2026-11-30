@@ -1,0 +1,2 @@
+Wolfram evaluator output: Out[1]= {True, True}
+Finite checks only; universal asymptotic remains open.
