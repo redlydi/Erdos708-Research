@@ -1,0 +1,13 @@
+Wolfram evaluations, 30 November 2026.
+Evaluation 1:
+Symbol::undefined2: Warning: Global symbols "S, T, P, R, U, L, G, S, T, P, S, T, P, S, ... L, U, S0, S0, S0, R, R, R, R, G, G, U, G, U, R" are undefined.
+General::messages: Messages were generated which may indicate errors.
+Out[1]= {0, {0, 0}, 15589/6000000, True, 0.0000315813560091899, 0.03121841864399081}
+Meaning: minimum supermodular crossing difference; interpolation upper/equality failures; exact signed obstruction margin and positivity; numerical exponential tail and remaining reserve (last two numerical).
+
+Evaluation 2:
+Symbol::undefined2: Warning: Global symbols "P, R, R, R, P, B, B, B, B, A, B, B, B, ... R, R, R, A, A, B, B, B, B, B, B" are undefined.
+General::messages: Messages were generated which may indicate errors.
+Out[1]= {128, 0, 77, 0, 0, 0, 0}
+Meaning: target masks, upper failures, good masks, lower failures, nonfeasible monomials, norm failures, constant.
+Finite checks only; stage 4.5 remains open.
