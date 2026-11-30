@@ -1,0 +1,23 @@
+Wolfram evaluations, 30 November 2026.
+Evaluation 1:
+Symbol::undefined2: Warning: Global symbols "A, A, A, A, A, A, A, A, A, B, A, A, B, B, B, B, ... J, A, A, A, B, B, B, B, B, B, B, B, B, B, B, B" are undefined.
+General::messages: Messages were generated which may indicate errors.
+Out[1]= {64, 0, 52, 0, 0}
+Meaning: target masks, upper failures, feasible masks, raw interpolation failures, norm failures.
+
+Evaluation 2:
+Symbol::undefined2: Warning: Global symbols "S, S, S, S, S, S, S, S, S, S" are undefined.
+General::messages: Messages were generated which may indicate errors.
+Out[1]= {0, 1, 1/625, 39/25000, 1/25000, True, True, (63*E^(7/2))/2}
+Meaning: minimum finite source mass, total mass, source L, independent L, gap, exact gap check, strict rational tail check, boundary-sum identity at c=7,K=1/2.
+
+Evaluation 3:
+Symbol::undefined2: Warning: Global symbols "A, A, A, A, A, A, A, A, A, A, B, B, B, B, B, B, B, B, B, B, B, B, B, B, B, B, B, W, W" are undefined.
+General::messages: Messages were generated which may indicate errors.
+Out[1]= {{32, 0, 0, -9/10, 0}, 625, 0, -4*(1 + g)*(-1 + g + m) + v0, {(-1/5 + a)^2/(4*a), (-1/4 + a)^2/(4*a), (-2/5 + a)^2/(4*a), (-2/5 + a)^2/(4*a), (-3/5 + a)^2/(4*a)} >= 0}
+Meaning: target count, absolute-comparison failures, upper failures, negative constant, tax constant; rational triple tests, failures. Final simplification accidentally reused local list x and is NOT used; corrected fresh-symbol check below. Code omits this extraneous simplification.
+
+Evaluation 4:
+Out[1]= {4 - 4*gg$84042^2 - 4*mm$84042 - 4*gg$84042*mm$84042 + vv$84042, True, True, 4 - 4*gg$84042^2 - 3*mm$84042 - 4*gg$84042*mm$84042}
+Meaning: variance algebra, scalar regularization identity, boundary exponential-sum identity, rearranged mean bound.
+Finite exact supplements only; no universal closure claimed.
