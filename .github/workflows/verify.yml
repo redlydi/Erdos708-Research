@@ -1,0 +1,20 @@
+name: Verify research repository
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m compileall -q code/python
+      - run: python code/python/verify_708_rooted_trigger.py
+      - run: python code/python/verify_708_joint_load.py
+      - run: git diff --exit-code -- results/

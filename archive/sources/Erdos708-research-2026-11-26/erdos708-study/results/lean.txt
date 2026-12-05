@@ -1,0 +1,9 @@
+'Dense708.endpoint_bounds' does not depend on any axioms
+'Dense708.overlap_constants' does not depend on any axioms
+'Dense708.dense_budget' does not depend on any axioms
+'Dense708.density_endpoints' does not depend on any axioms
+'Dense708.endpoint_cuts' does not depend on any axioms
+'Dense708.third_density_endpoints' does not depend on any axioms
+'Dense708.average_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dense708.average_bounds_49_20' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dense708.strict_product_example' depends on axioms: [propext]

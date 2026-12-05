@@ -1,0 +1,27 @@
+{
+  "2": {
+    "phases": 2,
+    "lifts": 4,
+    "minimal_profiles": 2
+  },
+  "3": {
+    "phases": 6,
+    "lifts": 36,
+    "minimal_profiles": 9
+  },
+  "4": {
+    "phases": 12,
+    "lifts": 72,
+    "minimal_profiles": 12
+  },
+  "5": {
+    "phases": 60,
+    "lifts": 1800,
+    "minimal_profiles": 75
+  },
+  "6": {
+    "phases": 60,
+    "lifts": 1800,
+    "minimal_profiles": 90
+  }
+}
