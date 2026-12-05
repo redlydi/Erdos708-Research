@@ -102,7 +102,7 @@ print(cases)
 
 ## 7. Происхождение идей
 
-- Redlydi, [отчёт от 26 ноября](https://github.com/redlydi/Erdos708-Research/blob/main/reports/Erdos708-report-2026-11-26.pdf), §§1, 4. Двойственная LP для произведения, сетка цен и исходная локализация через $M^{1/3}$.
+- Redlydi, [отчёт от 26 ноября](../02-density/Erdos708-report-2026-11-26.pdf), §§1, 4. Двойственная LP для произведения, сетка цен и исходная локализация через $M^{1/3}$.
 - DenisUkranian, [Price and inverse](https://github.com/DenisUkranian/erdos-708-research/blob/main/research/twelve_routes_2026_11_26/PRICE_AND_INVERSE.md). Полином для двух цен $1/3,3/4$ на профилях ранга три. [Mixed binary prices](https://github.com/DenisUkranian/erdos-708-research/blob/main/research/cofactor_flow_2026_11_26/MIXED_BINARY_PRICES.md) использует упорядоченные простые и условие дешёвого предшественника. [Subpower profiles](https://github.com/DenisUkranian/erdos-708-research/blob/main/research/unrestricted_shifts_2026_11_26/SUBPOWER_PROFILES.md) даёт более сильный вариант переноса малых профилей.
 - DenisUkranian, [плотная граница 0.3920](https://github.com/DenisUkranian/erdos-708-research/blob/main/research/density_and_gluing_2026_11_26/DENSITY_THRESHOLD.md) и [разреженный диапазон](https://github.com/DenisUkranian/erdos-708-research/blob/main/research/sparse_threshold_2026_11_26/TRIPLE_TRANSFER.md). Эти результаты авторского проекта на настоящем этапе не проверялись целиком и для доказательства не используются.
 - [Исходная задача №708](https://www.erdosproblems.com/708). Здесь используется версия «не более» заданного числа точек.

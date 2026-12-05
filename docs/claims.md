@@ -1,6 +1,8 @@
 # Mathematical statement register
 Entries point to the original wording, hypotheses and proof context. Section entries also locate unnumbered results, examples and limitations. A listing records a source assertion only. For Lean, use the linked statement with all local definitions and hypotheses. Historical packages retain their original status.
 
+
+
 The [machine-readable register](claims.json) records source text, location, enclosing section and original claim type. Labelled passages and status-table rows include informal assertions. Read the surrounding report for definitions, later qualifications and the complete argument.
 
 ## Window

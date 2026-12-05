@@ -424,9 +424,9 @@ Module[{m=420,ds={6,10,15},cnt,un,sm,ss,ok},
 
 ### 11.2. Прочитанные исходные материалы
 
-1. [Основной joint-load-transfer](https://github.com/redlydi/Erdos708-Research/blob/main/reports/erdos708-joint-load-transfer.md), blob `c366ab34873f5fd57f22ac1eb0933548abdac7df`. Использованы условия на $B,T$, теорема A о базовом резерве, теорема B о добавочном штрафе насыщенных профилей, формулы (18)–(21), сравнение с одиночными якорями и лесами.
-2. [Gap-removal](https://github.com/redlydi/Erdos708-Research/blob/main/reports/erdos708-gap-removal.md), blob `b0e07c233fb435991f31d64ad9657c841bed8e0c`. Изучены формулировки и исходное разделение поддержек.
-3. [Global-synthesis](https://github.com/redlydi/Erdos708-Research/blob/main/reports/erdos708-global-synthesis.md), blob `8f4efc1f811244c95e7da597cc1adfdfcd4dba43`. Изучены постановка, двойственность, ранговое округление и сопоставление независимых результатов.
+1. [Основной joint-load-transfer](erdos708-joint-load-transfer.md), blob `c366ab34873f5fd57f22ac1eb0933548abdac7df`. Использованы условия на $B,T$, теорема A о базовом резерве, теорема B о добавочном штрафе насыщенных профилей, формулы (18)–(21), сравнение с одиночными якорями и лесами.
+2. [Gap-removal](erdos708-gap-removal.md), blob `b0e07c233fb435991f31d64ad9657c841bed8e0c`. Изучены формулировки и исходное разделение поддержек.
+3. [Global-synthesis](../02-density/erdos708-global-synthesis.md), blob `8f4efc1f811244c95e7da597cc1adfdfcd4dba43`. Изучены постановка, двойственность, ранговое округление и сопоставление независимых результатов.
 4. [Denis — STATUS](https://github.com/DenisUkranian/erdos-708-research/blob/main/STATUS.md), blob `97bc5f3db1b74760f138d0701fac3b6c586c6cc2`.
 5. [Denis — progression selection](https://github.com/DenisUkranian/erdos-708-research/blob/main/research/fiber_selection_2026_11_26/README.md).
 6. [Denis — density and gluing](https://github.com/DenisUkranian/erdos-708-research/blob/main/research/density_and_gluing_2026_11_26/README.md), [ALL_SCALES](https://github.com/DenisUkranian/erdos-708-research/blob/main/research/density_and_gluing_2026_11_26/ALL_SCALES.md), [RESIDUAL_GAP](https://github.com/DenisUkranian/erdos-708-research/blob/main/research/density_and_gluing_2026_11_26/RESIDUAL_GAP.md), [PRUNED_RESERVE](https://github.com/DenisUkranian/erdos-708-research/blob/main/research/density_and_gluing_2026_11_26/PRUNED_RESERVE.md).

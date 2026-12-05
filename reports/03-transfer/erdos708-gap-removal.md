@@ -1037,7 +1037,7 @@ $$
 
 Единственное нетривиальное численное неравенство, необходимое для префиксного порога, — (19). Оно уже доказано рациональным сертификатом из предыдущего запуска. Исходный файл:
 
-- [`../../code/python/verify_708_relative_prefix.py`](https://github.com/redlydi/Erdos708-Research/blob/main/code/verify_708_relative_prefix.py).
+- [`../../code/python/verify_708_relative_prefix.py`](../../code/python/verify_708_relative_prefix.py).
 - Git blob SHA: `86b04f710c1d7f8ce554a1a8664bd8617994d51e`.
 - SHA-256 файла: `e7aa5feb17640701b8f9203e167a49e6be45e84064aa08ced5a1e1fbb6bb2aa7`.
 
@@ -1103,9 +1103,9 @@ Decimal (display only): 0.0008995858002875736
 ### 12.1. Основные источники
 
 1. [Официальная постановка Erdős Problem 708](https://www.erdosproblems.com/708).
-2. [redlydi, `erdos708-global-synthesis.md`](https://github.com/redlydi/Erdos708-Research/blob/main/reports/erdos708-global-synthesis.md), прочитанный Git blob `8f4efc1f811244c95e7da597cc1adfdfcd4dba43`. В §§3–4 этого отчёта содержится предшествующая формулировка с нулевым промежутком и базовая агрегированная лемма переноса. В текущем доказательстве базовая лемма воспроизведена и применяется с прежним порогом внешних простых $z$.
-3. [redlydi, `erdos708-relative-prefix-compression.md`](https://github.com/redlydi/Erdos708-Research/blob/main/reports/erdos708-relative-prefix-compression.md). Относительный префиксный метод и сертифицированное уменьшение порога до $50/351$.
-4. [Существующий рациональный сертификат `verify_708_relative_prefix.py`](https://github.com/redlydi/Erdos708-Research/blob/main/code/verify_708_relative_prefix.py), точная версия указана в §11.
+2. [redlydi, `erdos708-global-synthesis.md`](../02-density/erdos708-global-synthesis.md), прочитанный Git blob `8f4efc1f811244c95e7da597cc1adfdfcd4dba43`. В §§3–4 этого отчёта содержится предшествующая формулировка с нулевым промежутком и базовая агрегированная лемма переноса. В текущем доказательстве базовая лемма воспроизведена и применяется с прежним порогом внешних простых $z$.
+3. [redlydi, `erdos708-relative-prefix-compression.md`](erdos708-relative-prefix-compression.md). Относительный префиксный метод и сертифицированное уменьшение порога до $50/351$.
+4. [Существующий рациональный сертификат `verify_708_relative_prefix.py`](../../code/python/verify_708_relative_prefix.py), точная версия указана в §11.
 5. [DenisUkrainian, `SMOOTH_RESERVE.md`](https://github.com/DenisUkranian/erdos-708-research/blob/main/research/uniform_three_2026_11_26/SMOOTH_RESERVE.md) и [`MACROSCOPIC_PRICES.md`](https://github.com/DenisUkranian/erdos-708-research/blob/main/research/unrestricted_shifts_2026_11_26/MACROSCOPIC_PRICES.md). Упорядоченные префиксы и гладкий резерв для сравнения порогов 1 и 2; используются как идейная основа предшествующих работ.
 6. Стандартные аналитические входы: оценка Чебышёва $\pi(t)\ll t/\log t$; формулы Мертенса $\sum_{p\le t}1/p=\log\log t+B_1+o(1)$ и $\prod_{p\le t}(1-1/p)\sim e^{-\gamma}/\log t$; теорема о распределении простых (в предложении 1). Для upper sieve и используемого представления Дикмана приведены самостоятельные выкладки. Справочный источник по решётам: [Kevin Ford, Sieve Methods Lecture Notes](https://ford126.web.illinois.edu/sieve2023.pdf).
 

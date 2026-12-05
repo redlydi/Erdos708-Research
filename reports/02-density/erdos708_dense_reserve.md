@@ -28,7 +28,7 @@ $$H_{S\cup P}\le n+\#\{a\in A:\ p\mid a\ \text{для некоторого }p\in
 
 ## 2. Именованные предпосылки и переход к целым уровням
 
-Используем [отчёт Redlydi от 27 ноября](https://github.com/redlydi/Erdos708-Research/blob/main/reports/erdos708-joint-cover-33-200.md), Git blob a2ca67b356eb0ffc68ed77a941e0d161266c754b, §§2–5,10. Чтобы обозначить зависимость точно, ниже явно выписаны и запас из старого сертификата, и единственное изменение его подсчёта. Для уровней используем трюк с общей добавочной переменной на одно простое основание из [DenisUkranian, All scales, §1](https://github.com/DenisUkranian/erdos-708-research/blob/main/research/density_and_gluing_2026_11_26/ALL_SCALES.md).
+Используем [отчёт Redlydi от 27 ноября](../01-coverings/erdos708-joint-cover-33-200.md), Git blob a2ca67b356eb0ffc68ed77a941e0d161266c754b, §§2–5,10. Чтобы обозначить зависимость точно, ниже явно выписаны и запас из старого сертификата, и единственное изменение его подсчёта. Для уровней используем трюк с общей добавочной переменной на одно простое основание из [DenisUkranian, All scales, §1](https://github.com/DenisUkranian/erdos-708-research/blob/main/research/density_and_gluing_2026_11_26/ALL_SCALES.md).
 
 Минимизируем $\sum_{b\in I}y_b+\sum_{p\in D}z_p$ при $0\le y_b\le1$, $z_p\ge0$, $\sum_{p^j\mid b} y_b+z_p\ge C_A(p^j)$ по всем $p^j\le M$ из $D$. Двойственный максимум равен
 $$\max\Phi,\quad \Phi=\sum_A X-\sum_I(X-1)_+,\quad

@@ -18,7 +18,7 @@ $$\sum_{M^{c(\delta)}<p\le M^{1/6}}\frac{w_p}{p-1}\ge\delta/6.$$
 
 ## 2. Независимая проверка исходной редукции и переноса
 
-Проверен текст Redlydi [erdos708-rank-three-2026-11-27.md](https://github.com/redlydi/Erdos708-Research/blob/main/reports/erdos708-rank-three-2026-11-27.md), Git blob 4763f7211040417e9c9a85218aca3a76127e3e55. Локальная и репозиторная текстовые версии совпадают после удаления концевых пробельных символов.
+Проверен текст Redlydi [erdos708-rank-three-2026-11-27.md](erdos708-rank-three-2026-11-27.md), Git blob 4763f7211040417e9c9a85218aca3a76127e3e55. Локальная и репозиторная текстовые версии совпадают после удаления концевых пробельных символов.
 
 Дробная задача имеет переменные $0\le y_b\le1$ и ограничения $\sum_b y_b v_p(b)\ge\sum_A v_p$. Для $X(t)=\sum_{p\in D} w_p v_p(t)$ её двойственный максимум после исключения цен верхних ограничений есть
 $$L=\max_{w\ge0}\Phi(w),\qquad \Phi(w)=\sum_A X-\sum_I(X-1)_+.$$
@@ -125,7 +125,7 @@ $$\Phi(w)\le2n+M\sum_{y<p\le M^{1/6}}\frac{w_p}{p-1}+o(M).$$
 
 ## 9. Атрибуция и проверка
 
-- [Redlydi, отчёт 26 ноября](https://github.com/redlydi/Erdos708-Research/blob/main/reports/Erdos708-report-2026-11-26.pdf) — продуктовая двойственность и локализация. [Отчёт 27 ноября](https://github.com/redlydi/Erdos708-Research/blob/main/reports/erdos708-rank-three-2026-11-27.md) — интегральный сертификат трёх больших меток и перенос с малым ядром.
+- [Redlydi, отчёт 26 ноября](../02-density/Erdos708-report-2026-11-26.pdf) — продуктовая двойственность и локализация. [Отчёт 27 ноября](erdos708-rank-three-2026-11-27.md) — интегральный сертификат трёх больших меток и перенос с малым ядром.
 - [DenisUkranian, Price and inverse](https://github.com/DenisUkranian/erdos-708-research/blob/main/research/twelve_routes_2026_11_26/PRICE_AND_INVERSE.md), [Mixed binary prices](https://github.com/DenisUkranian/erdos-708-research/blob/main/research/cofactor_flow_2026_11_26/MIXED_BINARY_PRICES.md) и [Subpower profiles](https://github.com/DenisUkranian/erdos-708-research/blob/main/research/unrestricted_shifts_2026_11_26/SUBPOWER_PROFILES.md) — взвешенные покрытия, допустимые предшественники и перенос профилей. Последующие заявления проектов о других диапазонах не нужны как предпосылки нового доказательства.
 - В настоящем выводе добавлены усреднение парных скидок при четырёх метках, тройная поправка с четырьмя переносимыми множителями и бюджет продолжений до пяти меток.
 - Конечное тестирование проверяет (3) и обе целевые верхние оценки, а также рациональные границы интегралов. Wolfram Language независимо дал запасы $101/13500,81/4000$ при указанных грубых границах и приближения $J_2(3)=0.147220676959\ldots$, $J_2(4)=0.406091633495\ldots$. Численное интегрирование не используется в доказательстве. Проверки в Lean или внешней научной экспертизы не было.

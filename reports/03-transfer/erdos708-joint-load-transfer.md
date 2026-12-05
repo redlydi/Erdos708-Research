@@ -338,10 +338,10 @@ $$\Phi_A(B+T)\le\sum_{a\in A}(r_{\mathcal F}(a)+T(a))-\sum_{a\in J\setminus A}K_
 
 ### 7.1. Исходные материалы GitHub (прочитанные версии)
 
-- [`reports/erdos708-gap-removal.md`](https://github.com/redlydi/Erdos708-Research/blob/main/reports/erdos708-gap-removal.md), blob `b0e07c233fb435991f31d64ad9657c841bed8e0c`, в частности §§1–9: точная теорема, решётные оценки, префикс и запас.
-- [`reports/erdos708-global-synthesis.md`](https://github.com/redlydi/Erdos708-Research/blob/main/reports/erdos708-global-synthesis.md), blob `8f4efc1f811244c95e7da597cc1adfdfcd4dba43`.
-- [`reports/erdos708-relative-prefix-compression.md`](https://github.com/redlydi/Erdos708-Research/blob/main/reports/erdos708-relative-prefix-compression.md), blob `8e0f26d02efd459de62071a9638bbee587b475a3` (в частности исходная теорема префиксного сравнения, численный запас).
-- [`../../code/python/verify_708_relative_prefix.py`](https://github.com/redlydi/Erdos708-Research/blob/main/code/verify_708_relative_prefix.py), blob `86b04f710c1d7f8ce554a1a8664bd8617994d51e`.
+- [`reports/erdos708-gap-removal.md`](erdos708-gap-removal.md), blob `b0e07c233fb435991f31d64ad9657c841bed8e0c`, в частности §§1–9: точная теорема, решётные оценки, префикс и запас.
+- [`reports/erdos708-global-synthesis.md`](../02-density/erdos708-global-synthesis.md), blob `8f4efc1f811244c95e7da597cc1adfdfcd4dba43`.
+- [`reports/erdos708-relative-prefix-compression.md`](erdos708-relative-prefix-compression.md), blob `8e0f26d02efd459de62071a9638bbee587b475a3` (в частности исходная теорема префиксного сравнения, численный запас).
+- [`../../code/python/verify_708_relative_prefix.py`](../../code/python/verify_708_relative_prefix.py), blob `86b04f710c1d7f8ce554a1a8664bd8617994d51e`.
 
 Файлы `reports/erdos708-low-price-transfer.md` и `reports/erdos708-distributed-prices.md` при дополнительном запросе дали 404; оценки (2) взяты из условий задания. Это не глобальный аудит проекта. Исходные префиксные доказательства использованы с проверкой необходимых для расширения масштабов; здесь они воспроизведены в применяемой форме. Из стандартной аналитической теории чисел используются оценки Чебышёва и Мертенса; доказательство короткого верхнего решета дано в §2.1. Фундаментальная лемма решета рассматривалась как альтернативный путь, но не является предпосылкой настоящих теорем. Wolfram Context не нашёл относящихся к задаче результатов, поэтому внешняя база Wolfram не используется как источник доказательства.
 
