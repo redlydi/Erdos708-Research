@@ -1,0 +1,105 @@
+{
+  "archives": {
+    "erdos708_audit_2026-11-26.zip": {
+      "erdos708_audit_2026_11_26.py": "b38cc0741e67195f25776786333b33aa181f511a07872ea2306b7280f84f69dc",
+      "erdos708_audit_results_2026-11-26.json": "518c881bbad43abd40633f99bafbb0999a9deaf3ae7fd287f66637f66a5947a1",
+      "erdos708_independent_audit_2026-11-26.md": "479f8d0207c73b1611084465d8e89dc126a7a048ff733cb0a116d7f98d19777c"
+    },
+    "erdos708_continuation_2026-11-26.zip": {
+      "README.md": "7b4ba7bd1bd6b63561ad7f4a2c75514930c1728dc484d4819583008510311942",
+      "REPORT.md": "d6b368ef61de687f7103e26a8493fa6f8474f5dace6b19764b319221bd70c63b",
+      "results.json": "a47c5057b5d15b89e247b904dd4d922eabbd33d43d7484f6fa87792db5e42c30",
+      "verify.py": "edc611b76aeb9e6e171c9b3c65b0a123093fa1d9e37dcb9a62c8b29ec3f94fc6"
+    },
+    "erdos708_followup_2026-11-26.zip": {
+      "README.md": "950d5fecf3634bb4183b13ec4b9743f79ff333084f17af8ac6c13da19aca9679",
+      "REPORT.md": "b624da8339023c71405bd346b5d2d3222f5a53c990ab7f2473c204ce39261aed",
+      "SHA256.json": "48fc131b1c4fa59cff0b4fcb735c66d155a8ade9ee686161ad50119ae5ef3ac3",
+      "code/exploratory_greedy_matching.py": "aec7322a919ceead4c0ce06ec7b800113135ed37241129b25743ad4002c05f27",
+      "code/exploratory_small_match.py": "2aec5aea768ef13b6d5a850dfb47edafc034371e61960e5b80b76db27225b85f",
+      "code/verify_robust_gluing.py": "e545d36dd562be702ff45bae63dea17bdd88c51a424aa511ab7b8d7d898eeac4",
+      "verification/packaged_replay_stdout.json": "8785f18e2c836c01eb0029b1178a013397c3dfb91e9d2fcd0fc61ecda2895e63",
+      "verification/previous_replay_stdout.txt": "a47c5057b5d15b89e247b904dd4d922eabbd33d43d7484f6fa87792db5e42c30",
+      "verification/robust_results.json": "8785f18e2c836c01eb0029b1178a013397c3dfb91e9d2fcd0fc61ecda2895e63"
+    }
+  },
+  "files": {
+    ".github/workflows/organize.yml": "969f27651ec314d15c6498311b6ebcb5c7a7026016d23cd44279770594c64f5a",
+    "README.md": "189038cc4a780d3b6b0455d30d6e6653eeb693853b592550436d647a3336b406",
+    "code/archive_g3.py": "8422c49980d08a8415259f8d1cea35f14fe8b50d9a1fc269580772fa2234513f",
+    "code/archive_repetitions.py": "40b85d6ae829aef50622acf31e40ce07b4a9969888dec8d1ead4318a84f8b92e",
+    "code/check.py": "5d2a5fb6f8eaa7692dacd9235151069f01361c8bf0ce1654491d42c1a77e65ef",
+    "erdos708_audit_2026-11-26.zip": "2feb476061d59bc95315a12d5a9f3770c152f63c0c5adf741ad29c32237f4f5f",
+    "erdos708_continuation_2026-11-26.zip": "1940f5e12b31efda65f830eac154380b6652e7b80e08102a10a6714c5df1f856",
+    "erdos708_followup_2026-11-26.zip": "4013e9d139bb4cf3d7b340e9dd9ad66076d1c42c6bc1405e31f9ed1242f6134e",
+    "reports/REPORT.md": "91f1c1f31bf4d548833d44f6151ae07699b3f8e99314a6c923d0a15bd11f5424",
+    "reports/bounded-prime-factors.md": "98d410cb5a38aa4619af4e581c3e2d66ccfade536f2cc04e6228a3ee363b46cf",
+    "reports/erdos708-density-and-shifts(2).md": "8c31e5bef170101b42272d7adbf203be1a65327a88df4329914334e15649845b",
+    "reports/erdos708-interval-transport (1).md": "68195138e2c3f074b96ad90349e698dfd1347b5f864fae0bfae317547c9d521d",
+    "reports/erdos708-power-level-cover (1).md": "80830f7f192bbee3f620a26659a2b888fb0779f6450aa68572616c6b1aeea461",
+    "reports/erdos708-residue-certificates.md": "ead21a0195dca23c44485c35bdcceb0690da5abbfc688a4a7d7f9d7b08a4d81d",
+    "reports/four-prime-lll (1).md": "ce5079b59010d715949a9c65d74e2fbf06ee1782385bac3d233197db94f89306",
+    "reports/group-deficit-and-repair.md": "6850999538fa0eee7fb6eb1614928f0c5445a572dba831f9bf21c643d92d9e44",
+    "reports/growing-prime-factors.md": "5a8b89a19f56824c6a59853452c76169f2c4c840180200a88bdb80f4a8965975",
+    "verification/archive_g3_output.txt": "d7aad8b3f3a2f24920ed3ed267ac3fa6070a8a7c1be79e6500b8777ab7d96643",
+    "verification/archive_repetitions_output.txt": "2887350ac8cfadb20302e6a6ec070f7ee470e8b0834e3e3d22b2c64d809786c2",
+    "verification/check_output.txt": "e8206777bcc6667a5df84938a2602c84fc9f1c105fdf43d977673dda35c3c3a6"
+  },
+  "revision": "c7afd23d917eee1206e71ea076f499b02fbb90e2",
+  "runs": {
+    "code/archive_g3.py": {
+      "exit": 0,
+      "recorded_output_matches": true,
+      "stdout": "finite certificate: 58253 subsets, 752 blocks, max score 256205/271524\nlayer certificate: 99125 subsets, 7380 block checks, max score 395107450410/412896151483\nconstructive checks: 250 variable-exponent families\nconstructive checks: 500 rank-three, 200 prime-power pivot families"
+    },
+    "code/archive_repetitions.py": {
+      "exit": 0,
+      "recorded_output_matches": true,
+      "stdout": "250 small comparisons; 4 for triangle; []"
+    },
+    "code/check.py": {
+      "exit": 0,
+      "recorded_output_matches": true,
+      "stdout": "160 layer-support covers: divisibility and charge antichains verified\n75 coprime-core covers with repeated primes: divisibility and 2n-1 verified\n75 overlapping-core samples: global match found and 2n-1 verified\n2-cycle at 210 verified (local obstruction only)"
+    },
+    "erdos708_audit_2026-11-26/erdos708_audit_2026_11_26.py": {
+      "exit": 0,
+      "recorded_output_matches": true,
+      "stdout": "{\n  \"brute_minimum_checks\": 84,\n  \"collision_pairs\": 28,\n  \"group_extractions\": 58,\n  \"large_shift_tests\": 420,\n  \"max_abs_graph_surplus\": 1,\n  \"overflow_tasks\": 2,\n  \"test_cases\": 1050,\n  \"total_gcd_sum_E\": 1250\n}"
+    },
+    "erdos708_continuation_2026-11-26/verify.py": {
+      "exit": 0,
+      "recorded_output_matches": true,
+      "stdout": "{\n  \"seed\": 708261126,\n  \"pair_product_families\": [\n    {\n      \"k\": 4,\n      \"n\": 6,\n      \"M\": 11663,\n      \"b0\": 121330189,\n      \"forced_exact_lists\": 6,\n      \"graph_surplus\": 3,\n      \"H_exact\": 9,\n      \"two_n\": 12\n    },\n    {\n      \"k\": 5,\n      \"n\": 10,\n      \"M\": 12317,\n      \"b0\": 13710311357,\n      \"forced_exact_lists\": 10,\n      \"graph_surplus\": 6,\n      \"H_exact\": 16,\n      \"two_n\": 20\n    },\n    {\n      \"k\": 9,\n      \"n\": 36,\n      \"M\": 19043,\n      \"b0\": 4343678784233766587,\n      \"forced_exact_lists\": 36,\n      \"graph_surplus\": 28,\n      \"H_exact\": 64,\n      \"two_n\": 72\n    }\n  ],\n  \"common_core_forced\": [\n    {\n      \"d\": 6,\n      \"n\": 5,\n      \"M\": 678,\n      \"b0\": 82261868142,\n      \"forced_exact_lists\": 5,\n      \"graph_surplus\": 4,\n      \"rigid_graph_upper\": 9,\n      \"H_exact\": 5\n    },\n    {\n      \"d\": 30,\n      \"n\": 5,\n      \"M\": 3390,\n      \"b0\": 411309340710,\n      \"forced_exact_lists\": 5,\n      \"graph_surplus\": 8,\n      \"rigid_graph_upper\": 13,\n      \"H_exact\": 5\n    },\n    {\n      \"d\": 210,\n      \"n\": 5,\n      \"M\": 23730,\n      \"b0\": 2879165384970,\n      \"forced_exact_lists\": 5,\n      \"graph_surplus\": 12,\n      \"rigid_graph_upper\": 17,\n      \"H_exact\": 5\n    }\n  ],\n  \"common_core_random_checks\": 160,\n  \"common_core_milp_checks\": 5,\n  \"graph_formula_checks\": 54240,\n  \"stable_core_random_checks\": 160,\n  \"stable_core_max_slack\": 4,\n  \"compression_milp_checks\": 80,\n  \"compression_strict_improvements\": 80,\n  \"component_milp_checks\": 80,\n  \"component_bound_favorable\": 33,\n  \"progression_multiset_path_tests\": 800,\n  \"progression_rare_antecedents\": 0,\n  \"progression_adversarial_antecedents\": 6,\n  \"progression_matching_checks\": 120\n}"
+    },
+    "erdos708_followup_2026-11-26/code/exploratory_greedy_matching.py": {
+      "exit": 0,
+      "stdout": "M 100 TOTAL 1800 FAILURES 0 MAXDEF 0\nM 150 TOTAL 1800 FAILURES 0 MAXDEF 0\nM 200 TOTAL 1800 FAILURES 0 MAXDEF 0\nM 300 TOTAL 1800 FAILURES 0 MAXDEF 0\nM 500 TOTAL 1800 FAILURES 0 MAXDEF 0"
+    },
+    "erdos708_followup_2026-11-26/code/exploratory_small_match.py": {
+      "exit": 0,
+      "stdout": "RESULT 14866 []"
+    },
+    "erdos708_followup_2026-11-26/code/verify_robust_gluing.py": {
+      "exit": 0,
+      "recorded_output_matches": true,
+      "stdout": "{\n  \"seed\": 7082611262,\n  \"expansion\": {\n    \"valid_subfamilies\": 12607,\n    \"robust_instances\": 593,\n    \"forbidden_matching_tests\": 344,\n    \"max_deficiency\": 2\n  },\n  \"gluing\": {\n    \"cases\": 120,\n    \"intermediate_cases\": 60,\n    \"max_used_minus_budget\": -1,\n    \"examples\": [\n      {\n        \"regime\": \"large\",\n        \"s\": 2,\n        \"d\": 210,\n        \"M\": 3500665,\n        \"shift_kind\": \"ordinary\",\n        \"core_points\": 2,\n        \"used_points\": 6,\n        \"budget\": 7\n      },\n      {\n        \"regime\": \"intermediate\",\n        \"s\": 5,\n        \"d\": 6,\n        \"M\": 1295,\n        \"shift_kind\": \"ordinary\",\n        \"core_points\": 5,\n        \"used_points\": 9,\n        \"budget\": 13\n      }\n    ]\n  },\n  \"nonunitary_core\": {\n    \"nonunitary_and_shared_cofactor_examples\": 1357,\n    \"examples\": [\n      {\n        \"d\": 210,\n        \"C\": [\n          29,\n          23,\n          16,\n          46\n        ],\n        \"M\": 9660,\n        \"cover_size\": 5\n      },\n      {\n        \"d\": 210,\n        \"C\": [\n          43,\n          23\n        ],\n        \"M\": 9030,\n        \"cover_size\": 2\n      }\n    ]\n  },\n  \"dense_high_complexity\": {\n    \"s\": 50,\n    \"Q\": 100,\n    \"cofactor_omega_sum\": 108,\n    \"compression_budget\": 100,\n    \"verified_shifts\": 4\n  }\n}"
+    },
+    "reports/erdos708-density-and-shifts(2).0.py": {
+      "exit": 0,
+      "stdout": "5724"
+    },
+    "reports/erdos708-interval-transport (1).0.py": {
+      "exit": 0,
+      "stdout": "repair tests 1680 large composite residual occurrences 15334\nprofile tests 2784 maximum observed profile discrepancy 9\nprogression tests 306"
+    },
+    "reports/erdos708-power-level-cover (1).0.py": {
+      "exit": 0,
+      "stdout": "construction tests, groups, shortages, rejected collisions: 504 377 8 948\nexact minimum identities: 635\nseparation n, product minimum, level minimum: 21 1 36"
+    },
+    "reports/erdos708-residue-certificates.0.py": {
+      "exit": 0,
+      "stdout": "8 16\n12 32\n20 256"
+    }
+  }
+}
