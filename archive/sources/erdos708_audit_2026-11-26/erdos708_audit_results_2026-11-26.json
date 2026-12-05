@@ -1,0 +1,10 @@
+{
+  "brute_minimum_checks": 84,
+  "collision_pairs": 28,
+  "group_extractions": 58,
+  "large_shift_tests": 420,
+  "max_abs_graph_surplus": 1,
+  "overflow_tasks": 2,
+  "test_cases": 1050,
+  "total_gcd_sum_E": 1250
+}

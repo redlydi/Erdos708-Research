@@ -1,0 +1,37 @@
+{
+  "repo/code/check.py": {
+    "exit": 0,
+    "stderr": "",
+    "stdout": "160 layer-support covers: divisibility and charge antichains verified\n75 coprime-core covers with repeated primes: divisibility and 2n-1 verified\n75 overlapping-core samples: global match found and 2n-1 verified\n2-cycle at 210 verified (local obstruction only)\n"
+  },
+  "repo/code/archive_repetitions.py": {
+    "exit": 0,
+    "stderr": "",
+    "stdout": "250 small comparisons; 4 for triangle; []\n"
+  },
+  "repo/code/archive_g3.py": {
+    "exit": 0,
+    "stderr": "",
+    "stdout": "finite certificate: 58253 subsets, 752 blocks, max score 256205/271524\nlayer certificate: 99125 subsets, 7380 block checks, max score 395107450410/412896151483\nconstructive checks: 250 variable-exponent families\nconstructive checks: 500 rank-three, 200 prime-power pivot families\n"
+  },
+  "material/erdos708_followup_2026-11-26/code/verify_robust_gluing.py": {
+    "exit": 0,
+    "stderr": "",
+    "stdout": "{\n  \"seed\": 7082611262,\n  \"expansion\": {\n    \"valid_subfamilies\": 12607,\n    \"robust_instances\": 593,\n    \"forbidden_matching_tests\": 344,\n    \"max_deficiency\": 2\n  },\n  \"gluing\": {\n    \"cases\": 120,\n    \"intermediate_cases\": 60,\n    \"max_used_minus_budget\": -1,\n    \"examples\": [\n      {\n        \"regime\": \"large\",\n        \"s\": 2,\n        \"d\": 210,\n        \"M\": 3500665,\n        \"shift_kind\": \"ordinary\",\n        \"core_points\": 2,\n        \"used_points\": 6,\n        \"budget\": 7\n      },\n      {\n        \"regime\": \"intermediate\",\n        \"s\": 5,\n        \"d\": 6,\n        \"M\": 1295,\n        \"shift_kind\": \"ordinary\",\n        \"core_points\": 5,\n        \"used_points\": 9,\n        \"budget\": 13\n      }\n    ]\n  },\n  \"nonunitary_core\": {\n    \"nonunitary_and_shared_cofactor_examples\": 1357,\n    \"examples\": [\n      {\n        \"d\": 210,\n        \"C\": [\n          29,\n          23,\n          16,\n          46\n        ],\n        \"M\": 9660,\n        \"cover_size\": 5\n      },\n      {\n        \"d\": 210,\n        \"C\": [\n          43,\n          23\n        ],\n        \"M\": 9030,\n        \"cover_size\": 2\n      }\n    ]\n  },\n  \"dense_high_complexity\": {\n    \"s\": 50,\n    \"Q\": 100,\n    \"cofactor_omega_sum\": 108,\n    \"compression_budget\": 100,\n    \"verified_shifts\": 4\n  }\n}\n"
+  },
+  "material/erdos708_continuation_2026-11-26/verify.py": {
+    "exit": 0,
+    "stderr": "",
+    "stdout": "{\n  \"seed\": 708261126,\n  \"pair_product_families\": [\n    {\n      \"k\": 4,\n      \"n\": 6,\n      \"M\": 11663,\n      \"b0\": 121330189,\n      \"forced_exact_lists\": 6,\n      \"graph_surplus\": 3,\n      \"H_exact\": 9,\n      \"two_n\": 12\n    },\n    {\n      \"k\": 5,\n      \"n\": 10,\n      \"M\": 12317,\n      \"b0\": 13710311357,\n      \"forced_exact_lists\": 10,\n      \"graph_surplus\": 6,\n      \"H_exact\": 16,\n      \"two_n\": 20\n    },\n    {\n      \"k\": 9,\n      \"n\": 36,\n      \"M\": 19043,\n      \"b0\": 4343678784233766587,\n      \"forced_exact_lists\": 36,\n      \"graph_surplus\": 28,\n      \"H_exact\": 64,\n      \"two_n\": 72\n    }\n  ],\n  \"common_core_forced\": [\n    {\n      \"d\": 6,\n      \"n\": 5,\n      \"M\": 678,\n      \"b0\": 82261868142,\n      \"forced_exact_lists\": 5,\n      \"graph_surplus\": 4,\n      \"rigid_graph_upper\": 9,\n      \"H_exact\": 5\n    },\n    {\n      \"d\": 30,\n      \"n\": 5,\n      \"M\": 3390,\n      \"b0\": 411309340710,\n      \"forced_exact_lists\": 5,\n      \"graph_surplus\": 8,\n      \"rigid_graph_upper\": 13,\n      \"H_exact\": 5\n    },\n    {\n      \"d\": 210,\n      \"n\": 5,\n      \"M\": 23730,\n      \"b0\": 2879165384970,\n      \"forced_exact_lists\": 5,\n      \"graph_surplus\": 12,\n      \"rigid_graph_upper\": 17,\n      \"H_exact\": 5\n    }\n  ],\n  \"common_core_random_checks\": 160,\n  \"common_core_milp_checks\": 5,\n  \"graph_formula_checks\": 54240,\n  \"stable_core_random_checks\": 160,\n  \"stable_core_max_slack\": 4,\n  \"compression_milp_checks\": 80,\n  \"compression_strict_improvements\": 80,\n  \"component_milp_checks\": 80,\n  \"component_bound_favorable\": 33,\n  \"progression_multiset_path_tests\": 800,\n  \"progression_rare_antecedents\": 0,\n  \"progression_adversarial_antecedents\": 6,\n  \"progression_matching_checks\": 120\n}\n"
+  },
+  "material/erdos708-general-bounds-source (1)/verify.py": {
+    "exit": 0,
+    "stderr": "",
+    "stdout": "{\n  \"constants\": {\n    \"D\": 255255,\n    \"T\": 37182145,\n    \"small_n_8n\": 4647768,\n    \"dense_moment_gap\": \"11321401/507617280\",\n    \"large_n_margin\": \"3/160000\"\n  },\n  \"moment_audits\": 48,\n  \"exhaustive\": {\n    \"instances\": 2555,\n    \"optimal_profile_bounds\": 276,\n    \"peeling_witnesses\": 5110\n  },\n  \"archived_six_witness_exact\": 8,\n  \"additional_peeling_witnesses\": 133,\n  \"uniform_profile_at_n\": [\n    {\n      \"n\": 80,\n      \"M\": 320,\n      \"trials\": 40,\n      \"min\": 111,\n      \"sum\": 4691,\n      \"max\": 125\n    },\n    {\n      \"n\": 80,\n      \"M\": 6400,\n      \"trials\": 40,\n      \"min\": 145,\n      \"sum\": 6123,\n      \"max\": 163\n    },\n    {\n      \"n\": 320,\n      \"M\": 1280,\n      \"trials\": 40,\n      \"min\": 424,\n      \"sum\": 17513,\n      \"max\": 450\n    },\n    {\n      \"n\": 320,\n      \"M\": 102400,\n      \"trials\": 40,\n      \"min\": 582,\n      \"sum\": 24076,\n      \"max\": 631\n    },\n    {\n      \"n\": 1280,\n      \"M\": 5120,\n      \"trials\": 40,\n      \"min\": 1637,\n      \"sum\": 66532,\n      \"max\": 1693\n    },\n    {\n      \"n\": 1280,\n      \"M\": 1638400,\n      \"trials\": 40,\n      \"min\": 2344,\n      \"sum\": 94962,\n      \"max\": 2416\n    }\n  ],\n  \"consecutive_runs\": [\n    {\n      \"n\": 80,\n      \"M\": 6400,\n      \"runs\": 1,\n      \"certificate\": 147\n    },\n    {\n      \"n\": 80,\n      \"M\": 6400,\n      \"runs\": 4,\n      \"certificate\": 148\n    },\n    {\n      \"n\": 320,\n      \"M\": 102400,\n      \"runs\": 1,\n      \"certificate\": 589\n    },\n    {\n      \"n\": 320,\n      \"M\": 102400,\n      \"runs\": 4,\n      \"certificate\": 585\n    },\n    {\n      \"n\": 1280,\n      \"M\": 1638400,\n      \"runs\": 1,\n      \"certificate\": 2316\n    },\n    {\n      \"n\": 1280,\n      \"M\": 1638400,\n      \"runs\": 4,\n      \"certificate\": 2296\n    }\n  ]\n}\n"
+  },
+  "material/erdos708-research (2)(2)/erdos708_finite.py": {
+    "exit": 0,
+    "stderr": "",
+    "stdout": "n = 6 number of maxima = 6 largest maximum = 54\ncounts: {'sets': 21, 'products': 21, 'checked_sets': 21} extra dilation cases (M, product, multiplicity): []\n"
+  }
+}
