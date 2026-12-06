@@ -6,7 +6,14 @@
     "location": "Problem and covering criterion",
     "statement": "theorem sum_levels (S : Finset ℕ) {p K : ℕ} (hp : p.Prime)\n    (pos : ∀ x ∈ S, x ≠ 0) (bound : ∀ x ∈ S, x.factorization p ≤ K) :\n    (∏ x ∈ S, x).factorization p = ∑ j ∈ Icc 1 K, countLevel S (p ^ j)",
     "dependencies": [],
-    "status": "UNVERIFIED"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "d7906c8ed2fac9940bd77b6db376e6b98f87e96e",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47626337803"
   },
   {
     "id": "Erdos708.admissible_of_covers",
@@ -17,7 +24,14 @@
     "dependencies": [
       "Erdos708.sum_levels"
     ],
-    "status": "UNVERIFIED"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "d7906c8ed2fac9940bd77b6db376e6b98f87e96e",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47626337803"
   },
   {
     "id": "Dense708.endpoint_bounds",
@@ -26,7 +40,11 @@
     "location": "endpoint_bounds",
     "statement": "theorem endpoint_bounds :\n    endpointNumerator 975 < 1951000000 ∧\n    endpointNumerator 1000 < 1951000000 ∧\n    endpointNumerator 1099 < 1951000000",
     "dependencies": [],
-    "status": "UNVERIFIED"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [],
+    "commit": "d7906c8ed2fac9940bd77b6db376e6b98f87e96e",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47626337803",
+    "original_statement": "theorem endpoint_bounds :\n    endpointNumerator 975 < 1951000000 ∧\n    endpointNumerator 1000 < 1951000000 ∧\n    endpointNumerator 1099 < 1951000000"
   },
   {
     "id": "Dense708.overlap_constants",
@@ -35,7 +53,11 @@
     "location": "overlap_constants",
     "statement": "theorem overlap_constants :\n    (6 * (500 : Int) - (1099 - 406) > 6 * 384) ∧\n    (217 * (1000 + 2 * 384) ≤ 1000 * 384) ∧\n    (500 : Int) - 217 > 0",
     "dependencies": [],
-    "status": "UNVERIFIED"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [],
+    "commit": "d7906c8ed2fac9940bd77b6db376e6b98f87e96e",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47626337803",
+    "original_statement": "theorem overlap_constants :\n    (6 * (500 : Int) - (1099 - 406) > 6 * 384) ∧\n    (217 * (1000 + 2 * 384) ≤ 1000 * 384) ∧\n    (500 : Int) - 217 > 0"
   },
   {
     "id": "Dense708.dense_budget",
@@ -44,7 +66,11 @@
     "location": "dense_budget",
     "statement": "theorem dense_budget : (1951 : Int) * 41 < 2 * 2000 * 20",
     "dependencies": [],
-    "status": "UNVERIFIED"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [],
+    "commit": "d7906c8ed2fac9940bd77b6db376e6b98f87e96e",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47626337803",
+    "original_statement": "theorem dense_budget : (1951 : Int) * 41 < 2 * 2000 * 20"
   },
   {
     "id": "Dense708.density_endpoints",
@@ -53,7 +79,11 @@
     "location": "density_endpoints",
     "statement": "theorem density_endpoints :\n    endpointNumerator 949 - 1000000000 < 949500000 ∧\n    endpointNumerator 1000 - 1000000000 < 949500000 ∧\n    endpointNumerator 1093 - 1000000000 < 949500000",
     "dependencies": [],
-    "status": "UNVERIFIED"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [],
+    "commit": "d7906c8ed2fac9940bd77b6db376e6b98f87e96e",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47626337803",
+    "original_statement": "theorem density_endpoints :\n    endpointNumerator 949 - 1000000000 < 949500000 ∧\n    endpointNumerator 1000 - 1000000000 < 949500000 ∧\n    endpointNumerator 1093 - 1000000000 < 949500000"
   },
   {
     "id": "Dense708.third_density_endpoints",
@@ -62,7 +92,11 @@
     "location": "third_density_endpoints",
     "statement": "theorem third_density_endpoints :\n    thirdNumerator 786 < 11554200000 ∧\n    thirdNumerator 1000 < 11554200000 ∧\n    thirdNumerator 1080 < 11554200000",
     "dependencies": [],
-    "status": "UNVERIFIED"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [],
+    "commit": "d7906c8ed2fac9940bd77b6db376e6b98f87e96e",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47626337803",
+    "original_statement": "theorem third_density_endpoints :\n    thirdNumerator 786 < 11554200000 ∧\n    thirdNumerator 1000 < 11554200000 ∧\n    thirdNumerator 1080 < 11554200000"
   },
   {
     "id": "Dense708.endpoint_cuts",
@@ -71,7 +105,11 @@
     "location": "endpoint_cuts",
     "statement": "theorem endpoint_cuts :\n    (9747 : Int) * 9747 > 95000000 ∧\n    (24950 : Int) * 1000 < 93 * 268975 ∧\n    (8165 : Int) * 8165 * 3 > 2 * 100000000 ∧\n    (305 : Int) * 4 * 1000 < 80 * (40000 - 3 * 8165)",
     "dependencies": [],
-    "status": "UNVERIFIED"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [],
+    "commit": "d7906c8ed2fac9940bd77b6db376e6b98f87e96e",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47626337803",
+    "original_statement": "theorem endpoint_cuts :\n    (9747 : Int) * 9747 > 95000000 ∧\n    (24950 : Int) * 1000 < 93 * 268975 ∧\n    (8165 : Int) * 8165 * 3 > 2 * 100000000 ∧\n    (305 : Int) * 4 * 1000 < 80 * (40000 - 3 * 8165)"
   },
   {
     "id": "Dense708.average_bounds",
@@ -80,7 +118,14 @@
     "location": "average_bounds",
     "statement": "theorem average_bounds (objective source c d : Int)\n    (one : objective ≤ source - d)\n    (two : objective ≤ c - source) : 2 * objective ≤ c - d",
     "dependencies": [],
-    "status": "UNVERIFIED"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "commit": "d7906c8ed2fac9940bd77b6db376e6b98f87e96e",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47626337803",
+    "original_statement": "theorem average_bounds (objective source c d : Int)\n    (one : objective ≤ source - d)\n    (two : objective ≤ c - source) : 2 * objective ≤ c - d"
   },
   {
     "id": "Dense708.average_bounds_49_20",
@@ -89,7 +134,14 @@
     "location": "average_bounds_49_20",
     "statement": "theorem average_bounds_49_20 (objective source c d : Int)\n    (one : objective ≤ source - d)\n    (two : 20 * objective ≤ c - 29 * source) :\n    49 * objective ≤ c - 29 * d",
     "dependencies": [],
-    "status": "UNVERIFIED"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "commit": "d7906c8ed2fac9940bd77b6db376e6b98f87e96e",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47626337803",
+    "original_statement": "theorem average_bounds_49_20 (objective source c d : Int)\n    (one : objective ≤ source - d)\n    (two : 20 * objective ≤ c - 29 * source) :\n    49 * objective ≤ c - 29 * d"
   },
   {
     "id": "Dense708.strict_product_example",
@@ -98,7 +150,13 @@
     "location": "strict_product_example",
     "statement": "theorem strict_product_example :\n    2 * 4 ∣ (8 : Nat) ∧\n    (interval.filter (fun b => b % 2 == 0)).length = 2 ∧\n    (interval.filter (fun b => b % 4 == 0)).length = 1",
     "dependencies": [],
-    "status": "UNVERIFIED"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext"
+    ],
+    "commit": "d7906c8ed2fac9940bd77b6db376e6b98f87e96e",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47626337803",
+    "original_statement": "theorem strict_product_example :\n    2 * 4 ∣ (8 : Nat) ∧\n    (interval.filter (fun b => b % 2 == 0)).length = 2 ∧\n    (interval.filter (fun b => b % 4 == 0)).length = 1"
   },
   {
     "id": "Erdos708.threshold_reserve",
@@ -107,7 +165,14 @@
     "location": "(5)",
     "statement": "theorem threshold_reserve (common extra terminal d : ℝ)\n    (extra_nonneg : 0 ≤ extra) (terminal_le : terminal ≤ 1) :\n    max (common + extra - d) 0 - max (common + terminal - d - 1) 0 =\n      min (max (common + extra - d) 0) (1 + extra - terminal) ∧\n    0 ≤ max (common + extra - d) 0 - max (common + terminal - d - 1) 0",
     "dependencies": [],
-    "status": "UNVERIFIED"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "d7906c8ed2fac9940bd77b6db376e6b98f87e96e",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47626337803"
   },
   {
     "id": "IntervalTransfer.prefix_add",
@@ -116,7 +181,14 @@
     "location": "prefix_add",
     "statement": "theorem prefix_add (f g : Nat → Nat) (r : Nat) :\n    sumBelow (fun i => f i + g i) r = sumBelow f r + sumBelow g r",
     "dependencies": [],
-    "status": "UNVERIFIED"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "commit": "d7906c8ed2fac9940bd77b6db376e6b98f87e96e",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47626337803",
+    "original_statement": "theorem prefix_add (f g : Nat → Nat) (r : Nat) :\n    sumBelow (fun i => f i + g i) r = sumBelow f r + sumBelow g r"
   },
   {
     "id": "IntervalTransfer.one_owner",
@@ -125,7 +197,14 @@
     "location": "one_owner",
     "statement": "theorem one_owner (j r : Nat) :\n    sumBelow (fun i => if i = j then 1 else 0) r = (if j < r then 1 else 0)",
     "dependencies": [],
-    "status": "UNVERIFIED"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "commit": "d7906c8ed2fac9940bd77b6db376e6b98f87e96e",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47626337803",
+    "original_statement": "theorem one_owner (j r : Nat) :\n    sumBelow (fun i => if i = j then 1 else 0) r = (if j < r then 1 else 0)"
   },
   {
     "id": "IntervalTransfer.total_load",
@@ -137,7 +216,14 @@
       "IntervalTransfer.prefix_add",
       "IntervalTransfer.one_owner"
     ],
-    "status": "UNVERIFIED"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "commit": "d7906c8ed2fac9940bd77b6db376e6b98f87e96e",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47626337803",
+    "original_statement": "theorem total_load (owners : List Nat) (r : Nat) :\n    sumBelow (fun i => hits i owners) r ≤ owners.length"
   },
   {
     "id": "IntervalTransfer.prefix_lower",
@@ -146,7 +232,14 @@
     "location": "prefix_lower",
     "statement": "theorem prefix_lower (f : Nat → Nat) (r k : Nat)\n    (h : ∀ i, i < r → k ≤ f i) : k*r ≤ sumBelow f r",
     "dependencies": [],
-    "status": "UNVERIFIED"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "commit": "d7906c8ed2fac9940bd77b6db376e6b98f87e96e",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47626337803",
+    "original_statement": "theorem prefix_lower (f : Nat → Nat) (r k : Nat)\n    (h : ∀ i, i < r → k ≤ f i) : k*r ≤ sumBelow f r"
   },
   {
     "id": "IntervalTransfer.sparse_window",
@@ -158,7 +251,15 @@
       "IntervalTransfer.prefix_lower",
       "IntervalTransfer.total_load"
     ],
-    "status": "UNVERIFIED"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "d7906c8ed2fac9940bd77b6db376e6b98f87e96e",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47626337803",
+    "original_statement": "theorem sparse_window (owners : List Nat) (r : Nat) (hr : 0 < r) :\n    ∃ i, i < r ∧ hits i owners ≤ owners.length / r"
   },
   {
     "id": "IntervalTransfer.total_width",
@@ -167,7 +268,14 @@
     "location": "total_width",
     "statement": "theorem total_width (q size : Nat → Nat) (r W M L : Nat)\n    (localCapacity : ∀ i, i < r → W * q i ≤ M * size i) :\n    W * sumBelow (fun i => q i * L) r ≤ M * sumBelow size r * L",
     "dependencies": [],
-    "status": "UNVERIFIED"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "commit": "d7906c8ed2fac9940bd77b6db376e6b98f87e96e",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47626337803",
+    "original_statement": "theorem total_width (q size : Nat → Nat) (r W M L : Nat)\n    (localCapacity : ∀ i, i < r → W * q i ≤ M * size i) :\n    W * sumBelow (fun i => q i * L) r ≤ M * sumBelow size r * L"
   },
   {
     "id": "IntervalTransfer.repair_level",
@@ -176,7 +284,14 @@
     "location": "repair_level",
     "statement": "theorem repair_level (need used available k : Nat)\n    (enough : need ≤ used + available) (deficit : need ≤ used + k) :\n    need ≤ used + min k available",
     "dependencies": [],
-    "status": "UNVERIFIED"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "commit": "d7906c8ed2fac9940bd77b6db376e6b98f87e96e",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47626337803",
+    "original_statement": "theorem repair_level (need used available k : Nat)\n    (enough : need ≤ used + available) (deficit : need ≤ used + k) :\n    need ≤ used + min k available"
   },
   {
     "id": "Erdos708.whole_window_covers",
@@ -185,7 +300,14 @@
     "location": "Problem and covering criterion",
     "statement": "theorem whole_window_covers {A : Finset ℕ} {M : ℕ} (s : ℕ)\n    (ha : ∀ a ∈ A, 0 < a ∧ a ≤ M) : Covers M A (window s M)",
     "dependencies": [],
-    "status": "UNVERIFIED"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "d7906c8ed2fac9940bd77b6db376e6b98f87e96e",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47626337803"
   },
   {
     "id": "Erdos708.tau_le_H",
@@ -197,7 +319,14 @@
       "Erdos708.whole_window_covers",
       "Erdos708.admissible_of_covers"
     ],
-    "status": "UNVERIFIED"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "d7906c8ed2fac9940bd77b6db376e6b98f87e96e",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47626337803"
   },
   {
     "id": "Erdos708.rooted_half_partition",
@@ -205,6 +334,22 @@
     "source": "reports/05-global/erdos708-rooted-half-quadratic-triggers.md",
     "location": "§1, Lemma 1",
     "statement": "theorem rooted_half_partition (x : ι → ℝ) (S : Finset ι)\n    (pos : ∀ i ∈ S, 0 < x i) :\n    ∃ G T : Finset ι, Disjoint G T ∧ G ∪ T = S ∧\n      (∀ B ∈ [G,T], ∀ D ⊆ B, D.Nonempty → ∃ i ∈ D, 2 * D.sum x - x i ≤ S.sum x) ∧\n      (2 ≤ S.card → G.Nonempty ∧ T.Nonempty)",
+    "dependencies": [],
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "2c3812fbf2c3b3702972dd448494f072d66c7d24",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47626389477"
+  },
+  {
+    "id": "Erdos708.lowering_prices",
+    "lean_file": "Erdos708/Prices.lean",
+    "source": "reports/02-density/erdos708_heavy_optima.md",
+    "location": "§2, equation (1)",
+    "statement": "theorem lowering_prices (P : Finset α) (A I : Finset β) (v : β → α → ℝ)\n    (w w' : α → ℝ) (hw : ∀ p ∈ P, w' p ≤ w p)\n    (hv : ∀ b ∈ I, ∀ p ∈ P, 0 ≤ v b p) :\n    (∑ p ∈ P, (w p - w' p) *\n      ((∑ b ∈ I.filter (fun b => 1 ≤ load P v w' b), v b p) - ∑ a ∈ A, v a p)) ≤\n      objective A I (load P v w') - objective A I (load P v w)",
     "dependencies": [],
     "status": "UNVERIFIED"
   }
