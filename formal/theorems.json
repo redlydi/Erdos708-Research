@@ -198,5 +198,14 @@
       "Erdos708.admissible_of_covers"
     ],
     "status": "UNVERIFIED"
+  },
+  {
+    "id": "Erdos708.rooted_half_partition",
+    "lean_file": "Erdos708/Partition.lean",
+    "source": "reports/05-global/erdos708-rooted-half-quadratic-triggers.md",
+    "location": "§1, Lemma 1",
+    "statement": "theorem rooted_half_partition (x : ι → ℝ) (S : Finset ι)\n    (pos : ∀ i ∈ S, 0 < x i) :\n    ∃ G T : Finset ι, Disjoint G T ∧ G ∪ T = S ∧\n      (∀ B ∈ [G,T], ∀ D ⊆ B, D.Nonempty → ∃ i ∈ D, 2 * D.sum x - x i ≤ S.sum x) ∧\n      (2 ≤ S.card → G.Nonempty ∧ T.Nonempty)",
+    "dependencies": [],
+    "status": "UNVERIFIED"
   }
 ]
