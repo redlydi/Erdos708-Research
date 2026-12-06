@@ -10,3 +10,4 @@ import Erdos708.Deficit
 import Erdos708.Factors
 import Erdos708.Shifts
 import Erdos708.Reserve
+import Erdos708.Deletion

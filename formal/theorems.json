@@ -541,5 +541,34 @@
       "Erdos708.one_reserved_bound"
     ],
     "status": "UNVERIFIED"
+  },
+  {
+    "id": "Erdos708.deletion_identity",
+    "lean_file": "Erdos708/Deletion.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§4.2, equation (6) and the finite reserve before (6a)",
+    "statement": "theorem deletion_identity (B : Finset ι) (c : Finset ι → ℝ) (x : ι → ℝ) :\n    deletionAverage x (booleanValue c) B =\n      ∑ D ∈ B.powerset, (1 - D.sum x) * c D",
+    "status": "UNVERIFIED",
+    "dependencies": []
+  },
+  {
+    "id": "Erdos708.deletion_reserve",
+    "lean_file": "Erdos708/Deletion.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§4.2, equation (6) and the finite reserve before (6a)",
+    "statement": "theorem deletion_reserve (B : Finset ι) (w x : ι → ℝ) (d : ℝ)\n    (prices : ∀ i ∈ B, w i ≤ 1) (over : d+1 ≤ B.sum w) :\n    deletionAverage x (fun S => max (S.sum w-d) 0) B - max (B.sum w-d-1) 0 =\n      1 - ∑ i ∈ B, x i*w i",
+    "status": "UNVERIFIED",
+    "dependencies": []
+  },
+  {
+    "id": "Erdos708.deletion_dominates",
+    "lean_file": "Erdos708/Deletion.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§4.2, equation (6) and the finite reserve before (6a)",
+    "statement": "theorem deletion_dominates (B : Finset ι) (w x : ι → ℝ) (d : ℝ)\n    (prices : ∀ i ∈ B, w i ≤ 1) (costs : ∀ i ∈ B, 0 ≤ x i) (budget : B.sum x ≤ 1) :\n    max (B.sum w-d-1) 0 ≤ deletionAverage x (fun S => max (S.sum w-d) 0) B",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.deletion_reserve"
+    ]
   }
 ]
