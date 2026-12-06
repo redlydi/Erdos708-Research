@@ -394,5 +394,53 @@
       "Erdos708.valuation_level"
     ],
     "status": "UNVERIFIED"
+  },
+  {
+    "id": "Erdos708.prime_factor_split",
+    "source": "reports/01-coverings/bounded-prime-factors.md",
+    "location": "Lemma 2, (2.1)",
+    "lean_file": "Erdos708/Factors.lean",
+    "statement": "theorem prime_factor_split (a : ℕ) (ha : 2 ≤ a) :\n    ∃ u v : ℕ, 0 < u ∧ 0 < v ∧ a = u*v ∧\n      ∀ h ∈ [u,v], ∀ p : ℕ, p.Prime → p ∣ h → h^2 ≤ a*p",
+    "status": "UNVERIFIED",
+    "dependencies": []
+  },
+  {
+    "id": "Erdos708.conflicting_lcm_le",
+    "source": "reports/01-coverings/bounded-prime-factors.md",
+    "location": "Corollary 2.1, (2.2)",
+    "lean_file": "Erdos708/Factors.lean",
+    "statement": "theorem conflicting_lcm_le {h k p M : ℕ} (hp : p.Prime) (dh : p ∣ h) (dk : p ∣ k)\n    (bh : h^2 ≤ M*p) (bk : k^2 ≤ M*p) : h.lcm k ≤ M",
+    "status": "UNVERIFIED",
+    "dependencies": []
+  },
+  {
+    "id": "Erdos708.composite_label_cube",
+    "source": "reports/01-coverings/bounded-prime-factors.md",
+    "location": "Corollary 2.2, (2.3)",
+    "lean_file": "Erdos708/Factors.lean",
+    "statement": "theorem composite_label_cube {h M : ℕ} (hh : 1 < h) (comp : ¬ h.Prime)\n    (bound : ∀ p : ℕ, p.Prime → p ∣ h → h^2 ≤ M*p) : h^3 ≤ M^2",
+    "status": "UNVERIFIED",
+    "dependencies": []
+  },
+  {
+    "id": "Erdos708.divisible_label_count",
+    "source": "reports/01-coverings/bounded-prime-factors.md",
+    "location": "Lemma 4, (3.2)",
+    "lean_file": "Erdos708/Factors.lean",
+    "statement": "theorem divisible_label_count (A : Finset ℕ) (M k t : ℕ) (u v : ℕ → ℕ)\n    (ht : 1 < t) (ha : ∀ a ∈ A, 0 < a ∧ a ≤ M ∧ a.primeFactorsList.length ≤ k)\n    (split : ∀ a ∈ A, a = u a * v a) :\n    (A.filter (fun a => t ∣ u a)).card + (A.filter (fun a => t ∣ v a)).card ≤\n      2 * fewFactors (k-1) (M/t)",
+    "status": "UNVERIFIED",
+    "dependencies": []
+  },
+  {
+    "id": "Erdos708.tau_le_deficit_cost",
+    "source": "reports/01-coverings/erdos708-interval-transport.md",
+    "location": "§2, Lemma 1",
+    "lean_file": "Erdos708/Deficit.lean",
+    "statement": "theorem tau_le_deficit_cost {A F : Finset ℕ} (M s : ℕ)\n    (ha : ∀ a ∈ A, 0 < a ∧ a ≤ M) (sub : F ⊆ window s M) :\n    tau A (window s M) ≤ F.card + ∑ p ∈ primesTo M,\n        (exponentsTo M p).sup (fun j => countLevel A (p^j) - countLevel F (p^j))",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.H_deficit_formula",
+      "Erdos708.tau_le_H"
+    ]
   }
 ]

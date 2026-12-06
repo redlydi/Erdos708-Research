@@ -132,4 +132,14 @@ theorem H_deficit_formula (A : Finset ℕ) (M s : ℕ)
       · rintro ⟨F, sub, rfl⟩
         exact ⟨F, sub, by rw [entry F sub]⟩)
 
+/-- Interval transport, §2, Lemma 1. This bound applies to each initial
+choice F individually, including the empty set and the whole window. -/
+theorem tau_le_deficit_cost {A F : Finset ℕ} (M s : ℕ)
+    (ha : ∀ a ∈ A, 0 < a ∧ a ≤ M) (sub : F ⊆ window s M) :
+    tau A (window s M) ≤ F.card + ∑ p ∈ primesTo M,
+        (exponentsTo M p).sup (fun j => countLevel A (p^j) - countLevel F (p^j)) := by
+  apply (tau_le_H s ha).trans
+  rw [H_deficit_formula A M s ha]
+  exact Nat.sInf_le ⟨F, sub, rfl⟩
+
 end Erdos708

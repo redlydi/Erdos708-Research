@@ -7,3 +7,4 @@ import Erdos708.Partition
 import Erdos708.Prices
 import Erdos708.Repair
 import Erdos708.Deficit
+import Erdos708.Factors
