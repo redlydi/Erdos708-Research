@@ -49,9 +49,8 @@ theorem lowering_prices (P : Finset α) (A I : Finset β) (v : β → α → ℝ
   rw [Finset.sum_sub_distrib, totals, totals]
   change _ ≤ ((∑ b ∈ A, Y b) - ∑ b ∈ I, max (Y b - 1) 0) -
     ((∑ b ∈ A, X b) - ∑ b ∈ I, max (X b - 1) 0)
-  rw [Finset.sum_sub_distrib] at pay
-  rw [Finset.sum_sub_distrib]
-  linarith
+  simp only [Finset.sum_sub_distrib, X, Y] at pay ⊢
+  linarith only [pay]
 
 end
 end Erdos708
