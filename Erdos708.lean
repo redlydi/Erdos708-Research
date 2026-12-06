@@ -8,3 +8,5 @@ import Erdos708.Prices
 import Erdos708.Repair
 import Erdos708.Deficit
 import Erdos708.Factors
+import Erdos708.Shifts
+import Erdos708.Reserve
