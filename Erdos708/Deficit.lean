@@ -118,10 +118,18 @@ theorem H_deficit_formula (A : Finset ℕ) (M s : ℕ)
     H M A I = sInf {k : ℕ | ∃ B ⊆ I, meets P J v need B ∧ B.card = k} := by
       apply congrArg sInf
       ext k
-      exact exists_congr fun B => exists_congr fun sub => and_congr_left' (equiv B sub).symm
+      constructor
+      · rintro ⟨B, sub, h, rfl⟩
+        exact ⟨B, sub, (equiv B sub).mpr h, rfl⟩
+      · rintro ⟨B, sub, h, rfl⟩
+        exact ⟨B, sub, (equiv B sub).mp h, rfl⟩
     _ = _ := (minimum_deficit_formula I P J v need top).trans (by
       apply congrArg sInf
       ext k
-      exact exists_congr fun F => exists_congr fun sub => by rw [entry F sub])
+      constructor
+      · rintro ⟨F, sub, rfl⟩
+        exact ⟨F, sub, by rw [entry F sub]⟩
+      · rintro ⟨F, sub, rfl⟩
+        exact ⟨F, sub, by rw [entry F sub]⟩)
 
 end Erdos708
