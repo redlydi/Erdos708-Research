@@ -1,0 +1,34 @@
+name: Lean verification
+on:
+  push:
+    branches: [main, research/lean-formal-verification]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          use-mathlib-cache: false
+      - name: Fetch module dependencies
+        run: lake exe cache get Mathlib.Data.Nat.Factorization.Basic Mathlib.Algebra.BigOperators.Ring.Finset Mathlib.Data.Real.Basic Mathlib.Tactic.Linarith Mathlib.Data.Nat.Lattice
+      - name: Build and audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake build 2>&1 | tee lean-build.log
+          python3 formal/audit.py 2>&1 | tee lean-axioms.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lean-evidence
+          path: |
+            lean-build.log
+            lean-axioms.log
+            formal-evidence.json

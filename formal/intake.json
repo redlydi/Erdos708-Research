@@ -1,0 +1,3686 @@
+[
+  {
+    "source_id": "archive/sources/Erdos708-research (5)/formal/Window.lean@16",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "archive/sources/Erdos708-research (5)/formal/Window.lean@22",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "archive/sources/Erdos708-research (5)/formal/Window.lean@28",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "archive/sources/Erdos708-research (5)/formal/Window.lean@40",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "archive/sources/Erdos708-research (5)/formal/Window.lean@50",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "archive/sources/Erdos708-research (5)/formal/Window.lean@66",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "archive/sources/Erdos708-research (5)/formal/Window.lean@79",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "archive/sources/Erdos708-research (5)/report.tex@55",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "archive/sources/Erdos708-research (5)/report.tex@73",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "archive/sources/Erdos708-research (5)/report.tex@91",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "archive/sources/Erdos708-research (5)/report.tex@111",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "archive/sources/Erdos708-research (5)/report.tex@136",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "archive/sources/Erdos708-research (5)/report.tex@193",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "archive/sources/Erdos708-research (5)/report.tex@215",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "archive/sources/Erdos708-research-2026-11-26/erdos708-study/REPORT.md@163",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "archive/sources/Erdos708-research-2026-11-26/erdos708-study/REPORT.md@176",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "archive/sources/Erdos708-research-2026-11-26/erdos708-study/REPORT.md@284",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "archive/sources/Erdos708-research-2026-11-26/erdos708-study/REPORT.md@319",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "archive/sources/Erdos708-research-2026-11-26/erdos708-study/REPORT.md@320",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "archive/sources/Erdos708-research-2026-11-26/erdos708-study/REPORT.md@321",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "archive/sources/Erdos708-research-2026-11-26/erdos708-study/REPORT.md@322",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "archive/sources/Erdos708-research-2026-11-26/erdos708-study/REPORT.md@323",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "archive/sources/Erdos708-research-2026-11-26/erdos708-study/REPORT.md@324",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "archive/sources/Erdos708-research-2026-11-26/erdos708-study/formal/Dense708.lean@10",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "archive/sources/Erdos708-research-2026-11-26/erdos708-study/formal/Dense708.lean@15",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "archive/sources/Erdos708-research-2026-11-26/erdos708-study/formal/Dense708.lean@20",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "archive/sources/Erdos708-research-2026-11-26/erdos708-study/formal/Dense708.lean@23",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "archive/sources/Erdos708-research-2026-11-26/erdos708-study/formal/Dense708.lean@32",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "archive/sources/Erdos708-research-2026-11-26/erdos708-study/formal/Dense708.lean@37",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "archive/sources/Erdos708-research-2026-11-26/erdos708-study/formal/Dense708.lean@44",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "archive/sources/Erdos708-research-2026-11-26/erdos708-study/formal/Dense708.lean@48",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "archive/sources/Erdos708-research-2026-11-26/erdos708-study/formal/Dense708.lean@55",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "archive/sources/Erdos708-research-2026-11-26/erdos708-study/formal/Window.lean@16",
+    "role": "candidate assertion",
+    "duplicate_of": "archive/sources/Erdos708-research (5)/formal/Window.lean@16",
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "archive/sources/Erdos708-research-2026-11-26/erdos708-study/formal/Window.lean@22",
+    "role": "candidate assertion",
+    "duplicate_of": "archive/sources/Erdos708-research (5)/formal/Window.lean@22",
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "archive/sources/Erdos708-research-2026-11-26/erdos708-study/formal/Window.lean@28",
+    "role": "candidate assertion",
+    "duplicate_of": "archive/sources/Erdos708-research (5)/formal/Window.lean@28",
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "archive/sources/Erdos708-research-2026-11-26/erdos708-study/formal/Window.lean@40",
+    "role": "candidate assertion",
+    "duplicate_of": "archive/sources/Erdos708-research (5)/formal/Window.lean@40",
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "archive/sources/Erdos708-research-2026-11-26/erdos708-study/formal/Window.lean@50",
+    "role": "candidate assertion",
+    "duplicate_of": "archive/sources/Erdos708-research (5)/formal/Window.lean@50",
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "archive/sources/Erdos708-research-2026-11-26/erdos708-study/formal/Window.lean@66",
+    "role": "candidate assertion",
+    "duplicate_of": "archive/sources/Erdos708-research (5)/formal/Window.lean@66",
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "archive/sources/Erdos708-research-2026-11-26/erdos708-study/formal/Window.lean@79",
+    "role": "candidate assertion",
+    "duplicate_of": "archive/sources/Erdos708-research (5)/formal/Window.lean@79",
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "archive/sources/dense-report.txt@521",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "archive/sources/dense-report.txt@555",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "archive/sources/dense-report.txt@910",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "archive/sources/dense-report.txt@1018",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "archive/sources/erdos708_audit_2026-11-26/erdos708_independent_audit_2026-11-26.md@61",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "archive/sources/erdos708_audit_2026-11-26/erdos708_independent_audit_2026-11-26.md@93",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "archive/sources/erdos708_audit_2026-11-26/erdos708_independent_audit_2026-11-26.md@99",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "archive/sources/erdos708_audit_2026-11-26/erdos708_independent_audit_2026-11-26.md@145",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "archive/sources/erdos708_audit_2026-11-26/erdos708_independent_audit_2026-11-26.md@158",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "archive/sources/erdos708_audit_2026-11-26/erdos708_independent_audit_2026-11-26.md@159",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "archive/sources/erdos708_audit_2026-11-26/erdos708_independent_audit_2026-11-26.md@160",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "archive/sources/erdos708_audit_2026-11-26/erdos708_independent_audit_2026-11-26.md@161",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "archive/sources/erdos708_audit_2026-11-26/erdos708_independent_audit_2026-11-26.md@162",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "archive/sources/erdos708_audit_2026-11-26/erdos708_independent_audit_2026-11-26.md@164",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "archive/sources/erdos708_continuation_2026-11-26/REPORT.md@29",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "archive/sources/erdos708_continuation_2026-11-26/REPORT.md@94",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "archive/sources/erdos708_continuation_2026-11-26/REPORT.md@98",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "archive/sources/erdos708_continuation_2026-11-26/REPORT.md@109",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "archive/sources/erdos708_continuation_2026-11-26/REPORT.md@126",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "archive/sources/erdos708_continuation_2026-11-26/REPORT.md@132",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "archive/sources/erdos708_continuation_2026-11-26/REPORT.md@150",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "archive/sources/erdos708_continuation_2026-11-26/REPORT.md@159",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "archive/sources/erdos708_continuation_2026-11-26/REPORT.md@161",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "archive/sources/erdos708_continuation_2026-11-26/REPORT.md@163",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "archive/sources/erdos708_continuation_2026-11-26/REPORT.md@165",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "archive/sources/erdos708_continuation_2026-11-26/REPORT.md@175",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "archive/sources/erdos708_continuation_2026-11-26/REPORT.md@181",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "archive/sources/erdos708_continuation_2026-11-26/REPORT.md@258",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "archive/sources/erdos708_continuation_2026-11-26/REPORT.md@260",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "archive/sources/erdos708_continuation_2026-11-26/REPORT.md@262",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "archive/sources/erdos708_continuation_2026-11-26/REPORT.md@264",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "archive/sources/erdos708_continuation_2026-11-26/REPORT.md@266",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "archive/sources/erdos708_followup_2026-11-26/REPORT.md@3",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "archive/sources/erdos708_followup_2026-11-26/REPORT.md@17",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "archive/sources/erdos708_followup_2026-11-26/REPORT.md@78",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "archive/sources/erdos708_followup_2026-11-26/REPORT.md@90",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "archive/sources/erdos708_followup_2026-11-26/REPORT.md@104",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "archive/sources/erdos708_followup_2026-11-26/REPORT.md@131",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "archive/sources/erdos708_followup_2026-11-26/REPORT.md@135",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "archive/sources/erdos708_followup_2026-11-26/REPORT.md@149",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "archive/sources/erdos708_followup_2026-11-26/REPORT.md@178",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "archive/sources/erdos708_followup_2026-11-26/REPORT.md@180",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "archive/sources/erdos708_followup_2026-11-26/REPORT.md@191",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "archive/sources/erdos708_followup_2026-11-26/REPORT.md@205",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "archive/sources/erdos708_followup_2026-11-26/REPORT.md@206",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "archive/sources/erdos708_followup_2026-11-26/REPORT.md@207",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "archive/sources/erdos708_followup_2026-11-26/REPORT.md@208",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "archive/sources/erdos708_followup_2026-11-26/REPORT.md@210",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "archive/sources/erdos708_followup_2026-11-26/REPORT.md@211",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "archive/sources/erdos708_followup_2026-11-26/REPORT.md@221",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/01-coverings/REPORT.md@9",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/01-coverings/REPORT.md@13",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/01-coverings/REPORT.md@19",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/01-coverings/REPORT.md@21",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/01-coverings/REPORT.md@25",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/01-coverings/REPORT.md@29",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/01-coverings/REPORT.md@33",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/01-coverings/REPORT.md@35",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/01-coverings/REPORT.md@41",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/01-coverings/REPORT.md@47",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/01-coverings/bounded-prime-factors.md@4",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/01-coverings/bounded-prime-factors.md@6",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/01-coverings/bounded-prime-factors.md@17",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/01-coverings/bounded-prime-factors.md@28",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/01-coverings/bounded-prime-factors.md@30",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/01-coverings/bounded-prime-factors.md@45",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/01-coverings/bounded-prime-factors.md@58",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/01-coverings/bounded-prime-factors.md@75",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/01-coverings/bounded-prime-factors.md@98",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/01-coverings/bounded-prime-factors.md@115",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/01-coverings/bounded-prime-factors.md@174",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/01-coverings/bounded-prime-factors.md@207",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/01-coverings/bounded-prime-factors.md@213",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/01-coverings/bounded-prime-factors.md@215",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/01-coverings/bounded-prime-factors.md@216",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/01-coverings/bounded-prime-factors.md@219",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/01-coverings/bounded-prime-factors.md@255",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/01-coverings/erdos708-interval-transport.md@21",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/01-coverings/erdos708-interval-transport.md@25",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/01-coverings/erdos708-interval-transport.md@34",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/01-coverings/erdos708-interval-transport.md@42",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/01-coverings/erdos708-interval-transport.md@54",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/01-coverings/erdos708-interval-transport.md@76",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/01-coverings/erdos708-interval-transport.md@96",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/01-coverings/erdos708-interval-transport.md@101",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/01-coverings/erdos708-joint-cover-33-200.md@5",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/01-coverings/erdos708-joint-cover-33-200.md@7",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/01-coverings/erdos708-joint-cover-33-200.md@11",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/01-coverings/erdos708-joint-cover-33-200.md@15",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/01-coverings/erdos708-joint-cover-33-200.md@30",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/01-coverings/erdos708-joint-cover-33-200.md@74",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/01-coverings/erdos708-joint-cover-33-200.md@78",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/01-coverings/erdos708-joint-cover-33-200.md@80",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/01-coverings/erdos708-joint-cover-33-200.md@191",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/01-coverings/erdos708-power-level-cover.md@9",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/01-coverings/erdos708-power-level-cover.md@13",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/01-coverings/erdos708-power-level-cover.md@45",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/01-coverings/erdos708-power-level-cover.md@53",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/01-coverings/erdos708-power-level-cover.md@96",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/01-coverings/erdos708-rank-three-2026-11-27.md@9",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/01-coverings/erdos708-rank-three-2026-11-27.md@13",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/01-coverings/erdos708-rank-three-2026-11-27.md@59",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/01-coverings/erdos708-rank-three-2026-11-27.md@61",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/01-coverings/erdos708-rank-three-2026-11-27.md@67",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/01-coverings/four-prime-lll.md@11",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/01-coverings/four-prime-lll.md@13",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/01-coverings/four-prime-lll.md@17",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/01-coverings/four-prime-lll.md@23",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/01-coverings/four-prime-lll.md@37",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/01-coverings/four-prime-lll.md@39",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/01-coverings/four-prime-lll.md@41",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/01-coverings/four-prime-lll.md@43",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/01-coverings/four-prime-lll.md@45",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/01-coverings/four-prime-lll.md@47",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/01-coverings/four-prime-lll.md@51",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/01-coverings/four-prime-lll.md@61",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/01-coverings/four-prime-lll.md@63",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/01-coverings/four-prime-lll.md@65",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/01-coverings/four-prime-lll.md@98",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/01-coverings/four-prime-lll.md@106",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/01-coverings/group-deficit-and-repair.md@5",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/01-coverings/group-deficit-and-repair.md@6",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/01-coverings/group-deficit-and-repair.md@21",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/01-coverings/group-deficit-and-repair.md@66",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/01-coverings/group-deficit-and-repair.md@96",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/01-coverings/group-deficit-and-repair.md@98",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/01-coverings/group-deficit-and-repair.md@183",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/01-coverings/group-deficit-and-repair.md@185",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/01-coverings/group-deficit-and-repair.md@196",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/01-coverings/group-deficit-and-repair.md@205",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/01-coverings/group-deficit-and-repair.md@213",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/01-coverings/group-deficit-and-repair.md@238",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/01-coverings/group-deficit-and-repair.md@250",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/01-coverings/group-deficit-and-repair.md@261",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/01-coverings/group-deficit-and-repair.md@273",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/01-coverings/group-deficit-and-repair.md@292",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/01-coverings/group-deficit-and-repair.md@311",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/01-coverings/group-deficit-and-repair.md@313",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/01-coverings/group-deficit-and-repair.md@314",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/01-coverings/group-deficit-and-repair.md@316",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/01-coverings/group-deficit-and-repair.md@317",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/01-coverings/group-deficit-and-repair.md@318",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/01-coverings/group-deficit-and-repair.md@319",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/01-coverings/growing-prime-factors.md@4",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/01-coverings/growing-prime-factors.md@5",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/01-coverings/growing-prime-factors.md@8",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/01-coverings/growing-prime-factors.md@16",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/01-coverings/growing-prime-factors.md@38",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/01-coverings/growing-prime-factors.md@54",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/01-coverings/growing-prime-factors.md@100",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/01-coverings/growing-prime-factors.md@222",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/01-coverings/growing-prime-factors.md@232",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/01-coverings/growing-prime-factors.md@244",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/01-coverings/growing-prime-factors.md@286",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/01-coverings/growing-prime-factors.md@298",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/01-coverings/growing-prime-factors.md@349",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/01-coverings/growing-prime-factors.md@350",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/01-coverings/growing-prime-factors.md@351",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/01-coverings/growing-prime-factors.md@353",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/01-coverings/growing-prime-factors.md@354",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/01-coverings/growing-prime-factors.md@355",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/01-coverings/growing-prime-factors.md@356",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/01-coverings/growing-prime-factors.md@369",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/02-density/erdos708-density-and-shifts.md@42",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/02-density/erdos708-density-and-shifts.md@56",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/02-density/erdos708-global-synthesis.md@4",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/02-density/erdos708-global-synthesis.md@5",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/02-density/erdos708-global-synthesis.md@7",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/02-density/erdos708-global-synthesis.md@35",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/02-density/erdos708-global-synthesis.md@53",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/02-density/erdos708-global-synthesis.md@71",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/02-density/erdos708-global-synthesis.md@73",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/02-density/erdos708-global-synthesis.md@74",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/02-density/erdos708-global-synthesis.md@76",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/02-density/erdos708-global-synthesis.md@80",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/02-density/erdos708-global-synthesis.md@84",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/02-density/erdos708-global-synthesis.md@104",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/02-density/erdos708-global-synthesis.md@126",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/02-density/erdos708-global-synthesis.md@160",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/02-density/erdos708-global-synthesis.md@182",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/02-density/erdos708-global-synthesis.md@206",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/02-density/erdos708-global-synthesis.md@248",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/02-density/erdos708-global-synthesis.md@252",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/02-density/erdos708-global-synthesis.md@258",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/02-density/erdos708-global-synthesis.md@310",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/02-density/erdos708-global-synthesis.md@322",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/02-density/erdos708-global-synthesis.md@330",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/02-density/erdos708-global-synthesis.md@362",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/02-density/erdos708-global-synthesis.md@382",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/02-density/erdos708-global-synthesis.md@415",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/02-density/erdos708-global-synthesis.md@431",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/02-density/erdos708-global-synthesis.md@439",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/02-density/erdos708-global-synthesis.md@467",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/02-density/erdos708-global-synthesis.md@519",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/02-density/erdos708-global-synthesis.md@521",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/02-density/erdos708-global-synthesis.md@531",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/02-density/erdos708-global-synthesis.md@568",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/02-density/erdos708-global-synthesis.md@590",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/02-density/erdos708-global-synthesis.md@614",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/02-density/erdos708-global-synthesis.md@653",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/02-density/erdos708-global-synthesis.md@656",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/02-density/erdos708-global-synthesis.md@657",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/02-density/erdos708-global-synthesis.md@658",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/02-density/erdos708-global-synthesis.md@659",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/02-density/erdos708-global-synthesis.md@660",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/02-density/erdos708-global-synthesis.md@662",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/02-density/erdos708-global-synthesis.md@663",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/02-density/erdos708-global-synthesis.md@668",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/02-density/erdos708-global-synthesis.md@762",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/02-density/erdos708-residue-certificates.md@9",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/02-density/erdos708-residue-certificates.md@21",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/02-density/erdos708-residue-certificates.md@23",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/02-density/erdos708-residue-certificates.md@29",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/02-density/erdos708-residue-certificates.md@39",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/02-density/erdos708-residue-certificates.md@47",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/02-density/erdos708_dense_reserve.md@9",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/02-density/erdos708_dense_reserve.md@16",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/02-density/erdos708_dense_reserve.md@20",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/02-density/erdos708_dense_reserve.md@71",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/02-density/erdos708_dense_reserve.md@85",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/02-density/erdos708_dense_reserve.md@139",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/02-density/erdos708_dense_reserve.md@147",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/02-density/erdos708_heavy_optima.md@14",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/02-density/erdos708_heavy_optima.md@59",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/02-density/erdos708_heavy_optima.md@63",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/02-density/erdos708_profile_compensation.md@11",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/02-density/erdos708_profile_compensation.md@24",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/02-density/erdos708_profile_compensation.md@38",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/02-density/erdos708_profile_compensation.md@76",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/02-density/erdos708_profile_compensation.md@78",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/02-density/erdos708_profile_compensation.md@112",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/02-density/erdos708_profile_compensation.md@145",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/02-density/erdos708_profile_compensation.md@147",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/02-density/erdos708_terminal_synthesis.md@19",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/02-density/erdos708_terminal_synthesis.md@21",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/02-density/erdos708_terminal_synthesis.md@36",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/02-density/erdos708_terminal_synthesis.md@128",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/02-density/erdos708_terminal_synthesis.md@132",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/02-density/erdos708_terminal_synthesis.md@134",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/02-density/erdos708_terminal_synthesis.md@161",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/02-density/erdos708_terminal_synthesis.md@178",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/02-density/erdos708_terminal_synthesis.md@190",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/02-density/erdos708_terminal_synthesis.md@208",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/02-density/erdos708_terminal_synthesis.md@226",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/02-density/erdos708_terminal_synthesis.md@228",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/02-density/erdos708_terminal_synthesis.md@232",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/02-density/erdos708_terminal_synthesis.md@238",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-anchor-family-transfer.md@5",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-anchor-family-transfer.md@6",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-anchor-family-transfer.md@51",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-anchor-family-transfer.md@84",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-anchor-family-transfer.md@94",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-anchor-family-transfer.md@108",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-anchor-family-transfer.md@128",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-anchor-family-transfer.md@164",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-anchor-family-transfer.md@180",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-anchor-family-transfer.md@190",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-anchor-family-transfer.md@228",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-anchor-family-transfer.md@238",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-anchor-family-transfer.md@260",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-anchor-family-transfer.md@286",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-anchor-family-transfer.md@302",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-anchor-family-transfer.md@316",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-anchor-family-transfer.md@330",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-anchor-family-transfer.md@336",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-capped-prime-power-atoms.md@173",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-capped-prime-power-atoms.md@181",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-capped-prime-power-atoms.md@183",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-capped-prime-power-atoms.md@211",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-capped-prime-power-atoms.md@213",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-capped-prime-power-atoms.md@215",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-capped-prime-power-atoms.md@217",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-capped-prime-power-atoms.md@265",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-capped-prime-power-atoms.md@266",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-capped-prime-power-atoms.md@267",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-capped-prime-power-atoms.md@269",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-capped-prime-power-atoms.md@270",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-density-adaptive-square-root.md@133",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-density-adaptive-square-root.md@262",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-density-adaptive-square-root.md@263",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-density-adaptive-square-root.md@266",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-gap-removal.md@4",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-gap-removal.md@5",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-gap-removal.md@51",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-gap-removal.md@154",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-gap-removal.md@172",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-gap-removal.md@245",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-gap-removal.md@273",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-gap-removal.md@316",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-gap-removal.md@320",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-gap-removal.md@423",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-gap-removal.md@478",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-gap-removal.md@554",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-gap-removal.md@562",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-gap-removal.md@571",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-gap-removal.md@649",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-gap-removal.md@667",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-gap-removal.md@691",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-gap-removal.md@754",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-gap-removal.md@758",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-gap-removal.md@898",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-gap-removal.md@924",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-gap-removal.md@966",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-gap-removal.md@1008",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-gap-removal.md@1026",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-gap-removal.md@1099",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-gap-removal.md@1133",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-gap-removal.md@1139",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-gap-removal.md@1140",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-gap-removal.md@1142",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-joint-load-transfer.md@4",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-joint-load-transfer.md@6",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-joint-load-transfer.md@40",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-joint-load-transfer.md@52",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-joint-load-transfer.md@70",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-joint-load-transfer.md@100",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-joint-load-transfer.md@114",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-joint-load-transfer.md@136",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-joint-load-transfer.md@204",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-joint-load-transfer.md@210",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-joint-load-transfer.md@232",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-joint-load-transfer.md@248",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-joint-load-transfer.md@264",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-joint-load-transfer.md@266",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-joint-load-transfer.md@272",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-joint-load-transfer.md@288",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-joint-load-transfer.md@294",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-joint-load-transfer.md@310",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-joint-load-transfer.md@314",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-joint-load-transfer.md@330",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-joint-load-transfer.md@333",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-logarithmic-template-transfer.md@45",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-logarithmic-template-transfer.md@49",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-logarithmic-template-transfer.md@79",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-logarithmic-template-transfer.md@119",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-logarithmic-template-transfer.md@144",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-logarithmic-template-transfer.md@158",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-logarithmic-template-transfer.md@201",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-logarithmic-template-transfer.md@235",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-logarithmic-template-transfer.md@251",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-logarithmic-template-transfer.md@261",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-logarithmic-template-transfer.md@286",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-logarithmic-template-transfer.md@290",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-logarithmic-template-transfer.md@317",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-logarithmic-template-transfer.md@349",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-logarithmic-template-transfer.md@369",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-logarithmic-template-transfer.md@370",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-logarithmic-template-transfer.md@372",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-logarithmic-template-transfer.md@373",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-logarithmic-template-transfer.md@374",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-logarithmic-template-transfer.md@376",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-logarithmic-template-transfer.md@377",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-logarithmic-template-transfer.md@386",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-logarithmic-template-transfer.md@401",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-mixed-anchor-compensation.md@5",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-mixed-anchor-compensation.md@6",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-mixed-anchor-compensation.md@36",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-mixed-anchor-compensation.md@136",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-mixed-anchor-compensation.md@168",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-mixed-anchor-compensation.md@178",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-mixed-anchor-compensation.md@186",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-mixed-anchor-compensation.md@242",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-mixed-anchor-compensation.md@306",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-mixed-anchor-compensation.md@340",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-mixed-anchor-compensation.md@348",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-mixed-anchor-compensation.md@406",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-mixed-anchor-compensation.md@407",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-mixed-anchor-compensation.md@408",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-mixed-anchor-compensation.md@409",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-mixed-anchor-compensation.md@410",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-mixed-anchor-compensation.md@411",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-mixed-anchor-compensation.md@412",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-mixed-anchor-compensation.md@413",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-mixed-anchor-compensation.md@414",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-relative-prefix-compression.md@5",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-relative-prefix-compression.md@36",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-relative-prefix-compression.md@38",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-relative-prefix-compression.md@58",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-relative-prefix-compression.md@60",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-relative-prefix-compression.md@68",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-relative-prefix-compression.md@78",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-relative-prefix-compression.md@90",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-relative-prefix-compression.md@198",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-relative-prefix-compression.md@243",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-relative-prefix-compression.md@253",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-relative-prefix-compression.md@283",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-relative-prefix-compression.md@339",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-relative-prefix-compression.md@367",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-relative-prefix-compression.md@390",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-relative-prefix-compression.md@415",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-relative-prefix-compression.md@433",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-relative-prefix-compression.md@500",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-relative-prefix-compression.md@502",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-relative-prefix-compression.md@503",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-relative-prefix-compression.md@506",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-relative-prefix-compression.md@507",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-rooted-short-bank-transfer.md@13",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-rooted-short-bank-transfer.md@14",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-rooted-short-bank-transfer.md@15",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-rooted-short-bank-transfer.md@16",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-rooted-short-bank-transfer.md@43",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-rooted-short-bank-transfer.md@69",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-rooted-short-bank-transfer.md@109",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-rooted-short-bank-transfer.md@144",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-rooted-short-bank-transfer.md@176",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-rooted-short-bank-transfer.md@202",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-rooted-short-bank-transfer.md@204",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-rooted-short-bank-transfer.md@208",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-rooted-short-bank-transfer.md@212",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-rooted-short-bank-transfer.md@276",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-rooted-short-bank-transfer.md@293",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-rooted-short-bank-transfer.md@294",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-rooted-short-bank-transfer.md@295",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-rooted-short-bank-transfer.md@296",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-rooted-short-bank-transfer.md@298",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-second-maximum-payment.md@5",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-second-maximum-payment.md@22",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-second-maximum-payment.md@206",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-second-maximum-payment.md@217",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-second-maximum-payment.md@270",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-second-maximum-payment.md@273",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-second-maximum-payment.md@275",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-significant-rank-separation.md@88",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-significant-rank-separation.md@115",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-significant-rank-separation.md@137",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-significant-rank-separation.md@159",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-significant-rank-separation.md@175",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-significant-rank-separation.md@255",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-significant-rank-separation.md@256",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-significant-rank-separation.md@257",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-significant-rank-separation.md@259",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-significant-rank-separation.md@292",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-significant-rank-separation.md@317",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md@5",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md@83",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md@182",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md@184",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md@186",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md@271",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md@272",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md@274",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md@275",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md@276",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-stopping-prefix-transfer.md@17",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/03-transfer/erdos708-stopping-prefix-transfer.md@41",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/04-certificates/erdos708-dense-signed-four-factor.md@60",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/04-certificates/erdos708-dense-signed-four-factor.md@79",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/04-certificates/erdos708-dense-signed-four-factor.md@170",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/04-certificates/erdos708-dense-signed-four-factor.md@184",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/04-certificates/erdos708-dense-signed-four-factor.md@200",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/04-certificates/erdos708-dense-signed-four-factor.md@212",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/04-certificates/erdos708-dense-signed-four-factor.md@243",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/04-certificates/erdos708-dense-signed-four-factor.md@244",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/04-certificates/erdos708-dense-signed-four-factor.md@246",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/04-certificates/erdos708-dense-signed-four-factor.md@247",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/04-certificates/erdos708-dense-signed-four-factor.md@248",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/04-certificates/erdos708-feasible-monomial-moment-duality.md@17",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/04-certificates/erdos708-feasible-monomial-moment-duality.md@80",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/04-certificates/erdos708-feasible-monomial-moment-duality.md@85",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/04-certificates/erdos708-feasible-monomial-moment-duality.md@87",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/04-certificates/erdos708-feasible-monomial-moment-duality.md@107",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/04-certificates/erdos708-feasible-monomial-moment-duality.md@247",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/04-certificates/erdos708-feasible-monomial-moment-duality.md@248",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/04-certificates/erdos708-feasible-monomial-moment-duality.md@249",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/04-certificates/erdos708-global-high-moment-cone.md@13",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/04-certificates/erdos708-global-high-moment-cone.md@32",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/04-certificates/erdos708-global-high-moment-cone.md@59",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/04-certificates/erdos708-global-high-moment-cone.md@73",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/04-certificates/erdos708-global-high-moment-cone.md@86",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/04-certificates/erdos708-global-high-moment-cone.md@100",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/04-certificates/erdos708-global-high-moment-cone.md@112",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/04-certificates/erdos708-global-high-moment-cone.md@133",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/04-certificates/erdos708-global-high-moment-cone.md@134",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/04-certificates/erdos708-interaction-repair-and-canonical-obstruction.md@27",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/04-certificates/erdos708-interaction-repair-and-canonical-obstruction.md@72",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/04-certificates/erdos708-interaction-repair-and-canonical-obstruction.md@216",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/04-certificates/erdos708-interaction-repair-and-canonical-obstruction.md@217",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/04-certificates/erdos708-moment-projection-and-fractional-variance.md@39",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/04-certificates/erdos708-moment-projection-and-fractional-variance.md@70",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/04-certificates/erdos708-moment-projection-and-fractional-variance.md@98",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/04-certificates/erdos708-moment-projection-and-fractional-variance.md@130",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/04-certificates/erdos708-moment-projection-and-fractional-variance.md@219",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/04-certificates/erdos708-moment-projection-and-fractional-variance.md@261",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/04-certificates/erdos708-moment-projection-and-fractional-variance.md@267",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/04-certificates/erdos708-moment-projection-and-fractional-variance.md@292",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/04-certificates/erdos708-moment-projection-and-fractional-variance.md@293",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/04-certificates/erdos708-overlap-compensation.md@13",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/04-certificates/erdos708-overlap-compensation.md@36",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/04-certificates/erdos708-overlap-compensation.md@48",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/04-certificates/erdos708-overlap-compensation.md@75",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/04-certificates/erdos708-overlap-compensation.md@88",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/04-certificates/erdos708-overlap-compensation.md@153",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/04-certificates/erdos708-overlap-compensation.md@168",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/04-certificates/erdos708-overlap-compensation.md@219",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/04-certificates/erdos708-overlap-compensation.md@220",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/04-certificates/erdos708-xor-compensation-and-low-load.md@22",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/04-certificates/erdos708-xor-compensation-and-low-load.md@57",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/04-certificates/erdos708-xor-compensation-and-low-load.md@73",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/04-certificates/erdos708-xor-compensation-and-low-load.md@120",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/04-certificates/erdos708-xor-compensation-and-low-load.md@172",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/04-certificates/erdos708-xor-compensation-and-low-load.md@181",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/04-certificates/erdos708-xor-compensation-and-low-load.md@200",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/04-certificates/erdos708-xor-compensation-and-low-load.md@206",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/04-certificates/erdos708-xor-compensation-and-low-load.md@213",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/04-certificates/erdos708-xor-compensation-and-low-load.md@271",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/04-certificates/erdos708-xor-compensation-and-low-load.md@272",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/05-global/erdos708-decomposition-rigidity.md@34",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/05-global/erdos708-decomposition-rigidity.md@52",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/05-global/erdos708-decomposition-rigidity.md@81",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/05-global/erdos708-decomposition-rigidity.md@114",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/05-global/erdos708-decomposition-rigidity.md@156",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/05-global/erdos708-decomposition-rigidity.md@157",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/05-global/erdos708-exact-budget-signed-envelope.md@25",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/05-global/erdos708-exact-budget-signed-envelope.md@72",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/05-global/erdos708-exact-budget-signed-envelope.md@183",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/05-global/erdos708-exact-budget-signed-envelope.md@186",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/05-global/erdos708-exact-budget-signed-envelope.md@190",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/05-global/erdos708-exact-budget-signed-envelope.md@191",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/05-global/erdos708-laminar-dual-conditional-lifting.md@25",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/05-global/erdos708-laminar-dual-conditional-lifting.md@35",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/05-global/erdos708-laminar-dual-conditional-lifting.md@53",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/05-global/erdos708-laminar-dual-conditional-lifting.md@57",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/05-global/erdos708-laminar-dual-conditional-lifting.md@99",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/05-global/erdos708-laminar-dual-conditional-lifting.md@152",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/05-global/erdos708-laminar-dual-conditional-lifting.md@154",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/05-global/erdos708-laminar-dual-conditional-lifting.md@155",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/05-global/erdos708-rooted-half-quadratic-triggers.md@9",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/05-global/erdos708-rooted-half-quadratic-triggers.md@26",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/05-global/erdos708-rooted-half-quadratic-triggers.md@45",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/05-global/erdos708-rooted-half-quadratic-triggers.md@67",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/05-global/erdos708-rooted-half-quadratic-triggers.md@71",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/05-global/erdos708-rooted-half-quadratic-triggers.md@141",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/05-global/erdos708-rooted-half-quadratic-triggers.md@144",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/05-global/erdos708-stage4-higher-order.md@27",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/05-global/erdos708-stage4-higher-order.md@101",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/05-global/erdos708-stage4-higher-order.md@107",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/05-global/erdos708-stage4-higher-order.md@166",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/05-global/erdos708-stage4-higher-order.md@176",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/05-global/erdos708-stage4-higher-order.md@187",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/05-global/erdos708-stage4-higher-order.md@213",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/05-global/erdos708-stage4-higher-order.md@214",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/05-global/erdos708-stage4-higher-order.md@218",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/05-global/erdos708-stage4-joint-threshold-duality.md@29",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/05-global/erdos708-stage4-joint-threshold-duality.md@41",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/05-global/erdos708-stage4-joint-threshold-duality.md@47",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/05-global/erdos708-stage4-joint-threshold-duality.md@57",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/05-global/erdos708-stage4-joint-threshold-duality.md@136",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/05-global/erdos708-stage4-joint-threshold-duality.md@176",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/05-global/erdos708-stage4-joint-threshold-duality.md@180",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/05-global/erdos708-stage4-joint-threshold-duality.md@181",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/05-global/erdos708-stage4-joint-threshold-duality.md@192",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/05-global/erdos708-stage4-mixed-certificates.md@47",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/05-global/erdos708-stage4-mixed-certificates.md@61",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/05-global/erdos708-stage4-mixed-certificates.md@63",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/05-global/erdos708-stage4-mixed-certificates.md@91",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/05-global/erdos708-stage4-mixed-certificates.md@131",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/05-global/erdos708-stage4-mixed-certificates.md@184",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/05-global/erdos708-stage4-mixed-certificates.md@188",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/05-global/erdos708-stage4-mixed-certificates.md@209",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/05-global/erdos708-stage4-mixed-certificates.md@219",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/05-global/erdos708-stage4-mixed-certificates.md@253",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/05-global/erdos708-stage4-mixed-certificates.md@254",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/05-global/erdos708-stage4-mixed-certificates.md@255",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/05-global/erdos708-stage4-signed-transfer.md@28",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/05-global/erdos708-stage4-signed-transfer.md@43",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/05-global/erdos708-stage4-signed-transfer.md@70",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/05-global/erdos708-stage4-signed-transfer.md@103",
+    "role": "passage requiring review",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/05-global/erdos708-stage4-signed-transfer.md@126",
+    "role": "candidate assertion",
+    "duplicate_of": null,
+    "status": "UNVERIFIED"
+  },
+  {
+    "source_id": "reports/05-global/erdos708-stage4-signed-transfer.md@156",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/05-global/erdos708-stage4-signed-transfer.md@158",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/05-global/erdos708-stage4-signed-transfer.md@159",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/05-global/erdos708-stage4-signed-transfer.md@160",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/05-global/erdos708-stage4-signed-transfer.md@161",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/05-global/erdos708-stage4-signed-transfer.md@162",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  },
+  {
+    "source_id": "reports/05-global/erdos708-stage4-signed-transfer.md@174",
+    "role": "status row",
+    "duplicate_of": null,
+    "status": null
+  }
+]
