@@ -177,5 +177,26 @@
     "statement": "theorem repair_level (need used available k : Nat)\n    (enough : need ≤ used + available) (deficit : need ≤ used + k) :\n    need ≤ used + min k available",
     "dependencies": [],
     "status": "UNVERIFIED"
+  },
+  {
+    "id": "Erdos708.whole_window_covers",
+    "lean_file": "Erdos708/Problem.lean",
+    "source": "README.md",
+    "location": "Problem and covering criterion",
+    "statement": "theorem whole_window_covers {A : Finset ℕ} {M : ℕ} (s : ℕ)\n    (ha : ∀ a ∈ A, 0 < a ∧ a ≤ M) : Covers M A (window s M)",
+    "dependencies": [],
+    "status": "UNVERIFIED"
+  },
+  {
+    "id": "Erdos708.tau_le_H",
+    "lean_file": "Erdos708/Problem.lean",
+    "source": "README.md",
+    "location": "Problem and covering criterion",
+    "statement": "theorem tau_le_H {A : Finset ℕ} {M : ℕ} (s : ℕ)\n    (ha : ∀ a ∈ A, 0 < a ∧ a ≤ M) :\n    tau A (window s M) ≤ H M A (window s M)",
+    "dependencies": [
+      "Erdos708.whole_window_covers",
+      "Erdos708.admissible_of_covers"
+    ],
+    "status": "UNVERIFIED"
   }
 ]

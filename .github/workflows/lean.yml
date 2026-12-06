@@ -17,7 +17,16 @@ jobs:
           auto-config: false
           use-mathlib-cache: false
       - name: Fetch module dependencies
-        run: lake exe cache get Mathlib/Data/Nat/Factorization/Basic.lean Mathlib/Algebra/BigOperators/Ring/Finset.lean Mathlib/Data/Real/Basic.lean Mathlib/Tactic/Linarith.lean
+        run: lake exe cache get Mathlib.Data.Nat.Factorization.Basic Mathlib.Algebra.BigOperators.Ring.Finset Mathlib.Data.Real.Basic Mathlib.Tactic.Linarith Mathlib.Data.Nat.Lattice
+      - name: Export pinned dependency cache for local replay
+        if: github.event_name == 'push'
+        run: tar -C ~/.cache/mathlib -cf /tmp/mathlib-dependencies.tar .
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'push'
+        with:
+          name: mathlib-dependencies
+          path: /tmp/mathlib-dependencies.tar
+          retention-days: 2
       - name: Build and audit
         shell: bash
         run: |
