@@ -18,7 +18,7 @@ theorem sum_levels (S : Finset ℕ) {p K : ℕ} (hp : p.Prime)
     (pos : ∀ x ∈ S, x ≠ 0) (bound : ∀ x ∈ S, x.factorization p ≤ K) :
     (∏ x ∈ S, x).factorization p = ∑ j ∈ Icc 1 K, countLevel S (p ^ j) := by
   rw [Nat.factorization_prod pos, Finsupp.finset_sum_apply]
-  simp only [countLevel, ← Finset.sum_boole]
+  simp only [countLevel, Finset.card_filter]
   rw [Finset.sum_comm]
   apply Finset.sum_congr rfl
   intro x hx
@@ -27,7 +27,8 @@ theorem sum_levels (S : Finset ℕ) {p K : ℕ} (hp : p.Prime)
     simp only [mem_filter, mem_Icc, hp.pow_dvd_iff_le_factorization (pos x hx)]
     have := bound x hx
     omega
-  simp [layers]
+  rw [← Finset.card_filter, layers]
+  simp
 
 /-- Covering just the positive prime-power levels up to M suffices. -/
 theorem admissible_of_covers {M : ℕ} {A B : Finset ℕ}
@@ -38,8 +39,8 @@ theorem admissible_of_covers {M : ℕ} {A B : Finset ℕ}
   intro p
   by_cases hp : p.Prime
   · let K := (A ∪ B).sup (fun x => x.factorization p)
-    rw [sum_levels A hp ha (K := K) (fun x hx => Finset.le_sup (mem_union_left B hx)),
-        sum_levels B hp hb (K := K) (fun x hx => Finset.le_sup (mem_union_right A hx))]
+    rw [sum_levels A hp ha (K := K) (fun x hx => Finset.le_sup (f := fun n : ℕ => n.factorization p) (mem_union_left B hx)),
+        sum_levels B hp hb (K := K) (fun x hx => Finset.le_sup (f := fun n : ℕ => n.factorization p) (mem_union_right A hx))]
     apply Finset.sum_le_sum
     intro j hj
     by_cases small : p ^ j ≤ M
