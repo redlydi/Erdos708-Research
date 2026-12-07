@@ -12,3 +12,4 @@ import Erdos708.Shifts
 import Erdos708.Reserve
 import Erdos708.Deletion
 import Erdos708.Atoms
+import Erdos708.Placement

@@ -642,5 +642,34 @@
       "Erdos708.atom_partition",
       "Erdos708.mixed_atom_cube"
     ]
+  },
+  {
+    "id": "Erdos708.greedy_placement",
+    "lean_file": "Erdos708/Placement.lean",
+    "source": "reports/01-coverings/erdos708-power-level-cover.md",
+    "location": "§2, distinct placement and interval capacity",
+    "statement": "theorem greedy_placement (S : Finset ι) (V : ι → Finset β)\n    (capacity : ∀ i ∈ S, S.card ≤ (V i).card) :\n    ∃ f : ι → β, Set.InjOn f (↑S) ∧ ∀ i ∈ S, f i ∈ V i",
+    "status": "UNVERIFIED",
+    "dependencies": []
+  },
+  {
+    "id": "Erdos708.interval_multiple_capacity",
+    "lean_file": "Erdos708/Placement.lean",
+    "source": "reports/01-coverings/erdos708-power-level-cover.md",
+    "location": "§2, distinct placement and interval capacity",
+    "statement": "theorem interval_multiple_capacity (s M h k : ℕ) (pos : 0 < h) (bound : k*h ≤ M) :\n    k ≤ countLevel (window s M) h",
+    "status": "UNVERIFIED",
+    "dependencies": []
+  },
+  {
+    "id": "Erdos708.mixed_block_capacity",
+    "lean_file": "Erdos708/Placement.lean",
+    "source": "reports/01-coverings/erdos708-power-level-cover.md",
+    "location": "§2, distinct placement and interval capacity",
+    "statement": "theorem mixed_block_capacity (s M h k : ℕ) (pos : 0 < h)\n    (large : k^3 ≤ M) (mix : h^3 ≤ M^2) :\n    k ≤ countLevel (window s M) h",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.interval_multiple_capacity"
+    ]
   }
 ]
