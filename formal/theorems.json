@@ -1958,5 +1958,23 @@
     "statement": "theorem sum_levels_map {ι : Type*} (S : Finset ι) (g : ι → ℕ) {p K : ℕ} (hp : p.Prime)\n    (pos : ∀ x ∈ S, g x ≠ 0) (bound : ∀ x ∈ S, (g x).factorization p ≤ K) :\n    (∏ x ∈ S, g x).factorization p =\n      ∑ j ∈ Icc 1 K, (S.filter (fun x => p^j ∣ g x)).card",
     "status": "UNVERIFIED",
     "dependencies": []
+  },
+  {
+    "id": "Erdos708.additional_frequency_budget",
+    "lean_file": "Erdos708/BoundedShiftLoad.lean",
+    "source": "reports/02-density/erdos708-density-and-shifts.md",
+    "location": "§3, bounded-shift cofactor load",
+    "statement": "theorem additional_frequency_budget {A : Finset ℕ} {M W : ℕ}\n    (slots : ExtractedSlots A M W) (U : Finset Slot) (sub : U ⊆ A ×ˢ (univ : Finset Bool))\n    (bounds : ∀ a ∈ A, 0 < a ∧ a ≤ M) (h : ℕ) :\n    W * (h * additionalFrequency slots U h) ≤ M*A.card",
+    "status": "UNVERIFIED",
+    "dependencies": []
+  },
+  {
+    "id": "Erdos708.additional_point_load",
+    "lean_file": "Erdos708/BoundedShiftLoad.lean",
+    "source": "reports/02-density/erdos708-density-and-shifts.md",
+    "location": "§3, bounded-shift cofactor load",
+    "statement": "theorem additional_point_load {A : Finset ℕ} {M W : ℕ}\n    (slots : ExtractedSlots A M W) (U : Finset Slot) (sub : U ⊆ A ×ˢ (univ : Finset Bool))\n    (bounds : ∀ a ∈ A, 0 < a ∧ a ≤ M)\n    (s b : ℕ) (c : ℝ) (mp : 0 < M) (wp : 0 < W) (cp : 0 < c)\n    (lists : ∀ h, 0 < additionalFrequency slots U h → 0 < h →\n      c*((M : ℝ)/h) ≤ (exactList s M h).card) :\n    (∑ h ∈ b.divisors, (additionalFrequency slots U h : ℝ)/(exactList s M h).card) ≤\n      (b.divisors.card : ℝ) * ((A.card : ℝ)/(c*W))",
+    "status": "UNVERIFIED",
+    "dependencies": []
   }
 ]
