@@ -12,9 +12,13 @@
     ],
     "status": "PARTIALLY FORMALIZED",
     "verified_components": [
-      "Erdos708.tau_le_H"
+      "Erdos708.tau_le_H",
+      "Erdos708.H_deficit_formula",
+      "Erdos708.prime_power_atom_split",
+      "Erdos708.mixed_block_capacity",
+      "Erdos708.greedy_placement"
     ],
-    "next_goal": "Formalize the prime-power-preserving split and its collision and rounding estimates. The finite covering criterion alone gives no uniform power saving.",
+    "next_goal": "Index the two block positions per source row and allocate the reserve and mixed blocks. Show that the sum of residual suprema is bounded by the number of postponed singleton atoms. This closes the finite cubic regime before the asymptotic collision analysis.",
     "required_inputs": []
   },
   {
@@ -28,7 +32,10 @@
     "source_ids": [],
     "status": "PARTIALLY FORMALIZED",
     "verified_components": [
-      "Erdos708.whole_window_covers"
+      "Erdos708.whole_window_covers",
+      "Erdos708.H_le_window_length",
+      "Erdos708.weighted_objective_le_tau",
+      "Erdos708.objective_le_capped"
     ],
     "next_goal": "Prove the near-saturation moment lemma and quantify a fixed positive saving before LP rounding. Archived endpoint checks do not prove this theorem.",
     "required_inputs": []
@@ -42,8 +49,10 @@
     ],
     "original": "2. Для фиксированных ε>0 и K≥1 при M≥n^{1+ε} и x+M≤M^K равномерно H≤2n+O_{ε,K}(n^{1-η}) с некоторым η>0. То же верно для сдвигов, сравнимых с такими x по модулю НОК(1,…,M), поскольку все условия на уровни периодичны. Абсолютного ограничения на величину самого сдвига в задаче нет.",
     "source_ids": [],
-    "status": "UNVERIFIED",
-    "verified_components": [],
+    "status": "PARTIALLY FORMALIZED",
+    "verified_components": [
+      "Erdos708.H_periodic"
+    ],
     "next_goal": "Bound pointwise divisor multiplicities uniformly in the polynomial shift parameter.",
     "required_inputs": []
   },
@@ -106,8 +115,10 @@
     "source_ids": [
       "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md@5"
     ],
-    "status": "UNVERIFIED",
-    "verified_components": [],
+    "status": "PARTIALLY FORMALIZED",
+    "verified_components": [
+      "Erdos708.objective_le_capped"
+    ],
     "next_goal": "Track sieve constants, the order of limits and all imported sparse results.",
     "required_inputs": []
   },

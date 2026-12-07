@@ -13,3 +13,15 @@ The local Cloud proxy returned HTTP 403 for the Azure Mathlib binary cache. The 
 ## Continuation from PR #3
 
 The last failure at e41cf1a concerned the two directions of set equality in H_deficit_formula. Explicit witnesses resolved it. Clean CI subsequently verified the full minimum-deficit identity, the price-lowering inequality and the bounded-factor split, LCM, cube and multiplicity results. The working branch also contains the shift-period argument and a reserved-point proof of the coefficient-two bound for inputs with at most two distinct prime divisors per element.
+
+## Whole atoms, placement and the weighted cap
+
+The large-M report's arithmetic blocks now use a partition of the prime bases, so each full prime power remains intact. The proof removes the least atom before recursion and puts it into the smaller product. Mixed blocks satisfy the integral cube bound, which supplies the uniform capacity for distinct placement. For the finite cubic bound, the remaining task is to account for every postponed singleton atom in the exact deficit formula while keeping one reserved multiple. The asymptotic collision and rounding estimates are still unverified.
+
+The full interval gives H ≤ M. For weighted prices, the Lean proofs now include the direct weak dual bound and the exact comparison with capped prime-base loads. In the latter proof the excess is expressed as nonnegative increments of valuations. Level counts transfer each increment even when target valuations exceed the source cutoff. The LP equality, rounding and the dense moment saving are separate targets.
+
+The CI artifact includes the transitive axiom audit and the graph of local declaration dependencies, including private proof steps. The graphs for the original reports remain incomplete. The source intake tracks 614 entries and seven exact duplicate records. A complete semantic inventory and the count of distinct source claims are pending. The priority targets and their specific prerequisites are in [formal/targets.json](formal/targets.json).
+
+Reproduce with the Lean version in lean-toolchain. Run the module-level Mathlib cache command from [.github/workflows/lean.yml](.github/workflows/lean.yml), then run `lake build` and `python3 formal/audit.py`. The latter writes `formal-evidence.json` with the checked SHA, axiom sets and dependency graph.
+
+The full build and the axiom audit verified all 49 registered public theorems at 0db8213. The source intake now links 30 entries to checked theorems, including the duplicate historical Window entries. [CI evidence](https://github.com/redlydi/Erdos708-Research/actions/runs/47763968842)

@@ -3,43 +3,50 @@
     "source_id": "archive/sources/Erdos708-research (5)/formal/Window.lean@16",
     "role": "candidate assertion",
     "duplicate_of": null,
-    "status": "UNVERIFIED"
+    "status": "FORMALLY VERIFIED",
+    "lean_theorem": "IntervalTransfer.prefix_add"
   },
   {
     "source_id": "archive/sources/Erdos708-research (5)/formal/Window.lean@22",
     "role": "candidate assertion",
     "duplicate_of": null,
-    "status": "UNVERIFIED"
+    "status": "FORMALLY VERIFIED",
+    "lean_theorem": "IntervalTransfer.one_owner"
   },
   {
     "source_id": "archive/sources/Erdos708-research (5)/formal/Window.lean@28",
     "role": "candidate assertion",
     "duplicate_of": null,
-    "status": "UNVERIFIED"
+    "status": "FORMALLY VERIFIED",
+    "lean_theorem": "IntervalTransfer.total_load"
   },
   {
     "source_id": "archive/sources/Erdos708-research (5)/formal/Window.lean@40",
     "role": "candidate assertion",
     "duplicate_of": null,
-    "status": "UNVERIFIED"
+    "status": "FORMALLY VERIFIED",
+    "lean_theorem": "IntervalTransfer.prefix_lower"
   },
   {
     "source_id": "archive/sources/Erdos708-research (5)/formal/Window.lean@50",
     "role": "candidate assertion",
     "duplicate_of": null,
-    "status": "UNVERIFIED"
+    "status": "FORMALLY VERIFIED",
+    "lean_theorem": "IntervalTransfer.sparse_window"
   },
   {
     "source_id": "archive/sources/Erdos708-research (5)/formal/Window.lean@66",
     "role": "candidate assertion",
     "duplicate_of": null,
-    "status": "UNVERIFIED"
+    "status": "FORMALLY VERIFIED",
+    "lean_theorem": "IntervalTransfer.total_width"
   },
   {
     "source_id": "archive/sources/Erdos708-research (5)/formal/Window.lean@79",
     "role": "candidate assertion",
     "duplicate_of": null,
-    "status": "UNVERIFIED"
+    "status": "FORMALLY VERIFIED",
+    "lean_theorem": "IntervalTransfer.repair_level"
   },
   {
     "source_id": "archive/sources/Erdos708-research (5)/report.tex@55",
@@ -141,97 +148,113 @@
     "source_id": "archive/sources/Erdos708-research-2026-11-26/erdos708-study/formal/Dense708.lean@10",
     "role": "candidate assertion",
     "duplicate_of": null,
-    "status": "UNVERIFIED"
+    "status": "FORMALLY VERIFIED",
+    "lean_theorem": "Dense708.endpoint_bounds"
   },
   {
     "source_id": "archive/sources/Erdos708-research-2026-11-26/erdos708-study/formal/Dense708.lean@15",
     "role": "candidate assertion",
     "duplicate_of": null,
-    "status": "UNVERIFIED"
+    "status": "FORMALLY VERIFIED",
+    "lean_theorem": "Dense708.overlap_constants"
   },
   {
     "source_id": "archive/sources/Erdos708-research-2026-11-26/erdos708-study/formal/Dense708.lean@20",
     "role": "candidate assertion",
     "duplicate_of": null,
-    "status": "UNVERIFIED"
+    "status": "FORMALLY VERIFIED",
+    "lean_theorem": "Dense708.dense_budget"
   },
   {
     "source_id": "archive/sources/Erdos708-research-2026-11-26/erdos708-study/formal/Dense708.lean@23",
     "role": "candidate assertion",
     "duplicate_of": null,
-    "status": "UNVERIFIED"
+    "status": "FORMALLY VERIFIED",
+    "lean_theorem": "Dense708.density_endpoints"
   },
   {
     "source_id": "archive/sources/Erdos708-research-2026-11-26/erdos708-study/formal/Dense708.lean@32",
     "role": "candidate assertion",
     "duplicate_of": null,
-    "status": "UNVERIFIED"
+    "status": "FORMALLY VERIFIED",
+    "lean_theorem": "Dense708.third_density_endpoints"
   },
   {
     "source_id": "archive/sources/Erdos708-research-2026-11-26/erdos708-study/formal/Dense708.lean@37",
     "role": "candidate assertion",
     "duplicate_of": null,
-    "status": "UNVERIFIED"
+    "status": "FORMALLY VERIFIED",
+    "lean_theorem": "Dense708.endpoint_cuts"
   },
   {
     "source_id": "archive/sources/Erdos708-research-2026-11-26/erdos708-study/formal/Dense708.lean@44",
     "role": "candidate assertion",
     "duplicate_of": null,
-    "status": "UNVERIFIED"
+    "status": "FORMALLY VERIFIED",
+    "lean_theorem": "Dense708.average_bounds"
   },
   {
     "source_id": "archive/sources/Erdos708-research-2026-11-26/erdos708-study/formal/Dense708.lean@48",
     "role": "candidate assertion",
     "duplicate_of": null,
-    "status": "UNVERIFIED"
+    "status": "FORMALLY VERIFIED",
+    "lean_theorem": "Dense708.average_bounds_49_20"
   },
   {
     "source_id": "archive/sources/Erdos708-research-2026-11-26/erdos708-study/formal/Dense708.lean@55",
     "role": "candidate assertion",
     "duplicate_of": null,
-    "status": "UNVERIFIED"
+    "status": "FORMALLY VERIFIED",
+    "lean_theorem": "Dense708.strict_product_example"
   },
   {
     "source_id": "archive/sources/Erdos708-research-2026-11-26/erdos708-study/formal/Window.lean@16",
     "role": "candidate assertion",
     "duplicate_of": "archive/sources/Erdos708-research (5)/formal/Window.lean@16",
-    "status": "UNVERIFIED"
+    "status": "FORMALLY VERIFIED",
+    "lean_theorem": "IntervalTransfer.prefix_add"
   },
   {
     "source_id": "archive/sources/Erdos708-research-2026-11-26/erdos708-study/formal/Window.lean@22",
     "role": "candidate assertion",
     "duplicate_of": "archive/sources/Erdos708-research (5)/formal/Window.lean@22",
-    "status": "UNVERIFIED"
+    "status": "FORMALLY VERIFIED",
+    "lean_theorem": "IntervalTransfer.one_owner"
   },
   {
     "source_id": "archive/sources/Erdos708-research-2026-11-26/erdos708-study/formal/Window.lean@28",
     "role": "candidate assertion",
     "duplicate_of": "archive/sources/Erdos708-research (5)/formal/Window.lean@28",
-    "status": "UNVERIFIED"
+    "status": "FORMALLY VERIFIED",
+    "lean_theorem": "IntervalTransfer.total_load"
   },
   {
     "source_id": "archive/sources/Erdos708-research-2026-11-26/erdos708-study/formal/Window.lean@40",
     "role": "candidate assertion",
     "duplicate_of": "archive/sources/Erdos708-research (5)/formal/Window.lean@40",
-    "status": "UNVERIFIED"
+    "status": "FORMALLY VERIFIED",
+    "lean_theorem": "IntervalTransfer.prefix_lower"
   },
   {
     "source_id": "archive/sources/Erdos708-research-2026-11-26/erdos708-study/formal/Window.lean@50",
     "role": "candidate assertion",
     "duplicate_of": "archive/sources/Erdos708-research (5)/formal/Window.lean@50",
-    "status": "UNVERIFIED"
+    "status": "FORMALLY VERIFIED",
+    "lean_theorem": "IntervalTransfer.sparse_window"
   },
   {
     "source_id": "archive/sources/Erdos708-research-2026-11-26/erdos708-study/formal/Window.lean@66",
     "role": "candidate assertion",
     "duplicate_of": "archive/sources/Erdos708-research (5)/formal/Window.lean@66",
-    "status": "UNVERIFIED"
+    "status": "FORMALLY VERIFIED",
+    "lean_theorem": "IntervalTransfer.total_width"
   },
   {
     "source_id": "archive/sources/Erdos708-research-2026-11-26/erdos708-study/formal/Window.lean@79",
     "role": "candidate assertion",
     "duplicate_of": "archive/sources/Erdos708-research (5)/formal/Window.lean@79",
-    "status": "UNVERIFIED"
+    "status": "FORMALLY VERIFIED",
+    "lean_theorem": "IntervalTransfer.repair_level"
   },
   {
     "source_id": "archive/sources/dense-report.txt@521",
@@ -621,19 +644,22 @@
     "source_id": "reports/01-coverings/bounded-prime-factors.md@30",
     "role": "candidate assertion",
     "duplicate_of": null,
-    "status": "UNVERIFIED"
+    "status": "FORMALLY VERIFIED",
+    "lean_theorem": "Erdos708.prime_factor_split"
   },
   {
     "source_id": "reports/01-coverings/bounded-prime-factors.md@45",
     "role": "candidate assertion",
     "duplicate_of": null,
-    "status": "UNVERIFIED"
+    "status": "FORMALLY VERIFIED",
+    "lean_theorem": "Erdos708.conflicting_lcm_le"
   },
   {
     "source_id": "reports/01-coverings/bounded-prime-factors.md@58",
     "role": "candidate assertion",
     "duplicate_of": null,
-    "status": "UNVERIFIED"
+    "status": "FORMALLY VERIFIED",
+    "lean_theorem": "Erdos708.composite_label_cube"
   },
   {
     "source_id": "reports/01-coverings/bounded-prime-factors.md@75",
@@ -645,7 +671,8 @@
     "source_id": "reports/01-coverings/bounded-prime-factors.md@98",
     "role": "candidate assertion",
     "duplicate_of": null,
-    "status": "UNVERIFIED"
+    "status": "FORMALLY VERIFIED",
+    "lean_theorem": "Erdos708.divisible_label_count"
   },
   {
     "source_id": "reports/01-coverings/bounded-prime-factors.md@115",
@@ -699,7 +726,8 @@
     "source_id": "reports/01-coverings/erdos708-interval-transport.md@21",
     "role": "candidate assertion",
     "duplicate_of": null,
-    "status": "UNVERIFIED"
+    "status": "FORMALLY VERIFIED",
+    "lean_theorem": "Erdos708.tau_le_deficit_cost"
   },
   {
     "source_id": "reports/01-coverings/erdos708-interval-transport.md@25",
@@ -807,7 +835,8 @@
     "source_id": "reports/01-coverings/erdos708-power-level-cover.md@13",
     "role": "passage requiring review",
     "duplicate_of": null,
-    "status": "UNVERIFIED"
+    "status": "FORMALLY VERIFIED",
+    "lean_theorem": "Erdos708.H_deficit_formula"
   },
   {
     "source_id": "reports/01-coverings/erdos708-power-level-cover.md@45",
@@ -3393,7 +3422,8 @@
     "source_id": "reports/05-global/erdos708-rooted-half-quadratic-triggers.md@9",
     "role": "candidate assertion",
     "duplicate_of": null,
-    "status": "UNVERIFIED"
+    "status": "FORMALLY VERIFIED",
+    "lean_theorem": "Erdos708.rooted_half_partition"
   },
   {
     "source_id": "reports/05-global/erdos708-rooted-half-quadratic-triggers.md@26",
