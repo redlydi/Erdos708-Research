@@ -33,8 +33,16 @@ for row in rows:
     if set(axioms) - allowed:
         raise SystemExit(f"Unexpected axioms for {row['id']}: {axioms}")
     row.update(status="FORMALLY VERIFIED", axioms=axioms)
+# Record the local declaration graph, including private proof steps.
+graph_log = subprocess.check_output(
+    ["lake", "env", "lean", "formal/Dependencies.lean"], text=True
+)
+graph = dict(json.loads(line) for line in graph_log.splitlines())
+for name in names:
+    if name not in graph:
+        raise SystemExit(f"{name} is not defined in the project modules")
 sha = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
 run = os.environ.get("GITHUB_RUN_ID")
 Path("formal-evidence.json").write_text(json.dumps(dict(commit=sha,
     ci_run=f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{run}" if run else None,
-    theorems=rows), ensure_ascii=False, indent=2) + "\n")
+    theorems=rows, local_dependencies=graph), ensure_ascii=False, indent=2) + "\n")
