@@ -715,5 +715,36 @@
       "Erdos708.whole_window_covers",
       "Erdos708.admissible_of_covers"
     ]
+  },
+  {
+    "id": "Erdos708.cap_hinge",
+    "lean_file": "Erdos708/Cap.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§2, cap domination",
+    "statement": "theorem cap_hinge (P : Finset ℕ) (u : ℕ → ℝ) (pos : ∀ p ∈ P, 0 ≤ u p) :\n    max (P.sum u - 1) 0 - max ((∑ p ∈ P, min (u p) 1) - 1) 0 =\n      P.sum u - ∑ p ∈ P, min (u p) 1",
+    "status": "UNVERIFIED",
+    "dependencies": []
+  },
+  {
+    "id": "Erdos708.monotone_valuation_transfer",
+    "lean_file": "Erdos708/Cap.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§2, cap domination",
+    "statement": "theorem monotone_valuation_transfer {A B : Finset ℕ} {M p : ℕ}\n    (hp : p.Prime) (ha : ∀ a ∈ A, 0 < a ∧ a ≤ M) (hb : ∀ b ∈ B, 0 < b)\n    (cov : Covers M A B) (f : ℕ → ℝ) (mono : Monotone f) :\n    (∑ a ∈ A, (f (a.factorization p) - f 0)) ≤\n      ∑ b ∈ B, (f (b.factorization p) - f 0)",
+    "status": "UNVERIFIED",
+    "dependencies": []
+  },
+  {
+    "id": "Erdos708.objective_le_capped",
+    "lean_file": "Erdos708/Cap.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§2, cap domination",
+    "statement": "theorem objective_le_capped (A : Finset ℕ) (M s : ℕ) (P : Finset ℕ) (z : ℕ → ℝ)\n    (bounds : ∀ a ∈ A, 0 < a ∧ a ≤ M)\n    (primes : ∀ p ∈ P, p.Prime) (nonneg : ∀ p ∈ P, 0 ≤ z p) :\n    objective A (window s M) (fun b => ∑ p ∈ P, z p * (b.factorization p : ℝ)) ≤\n    objective A (window s M) (fun b => ∑ p ∈ P, min (z p * (b.factorization p : ℝ)) 1)",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.cap_hinge",
+      "Erdos708.monotone_valuation_transfer",
+      "Erdos708.whole_window_covers"
+    ]
   }
 ]
