@@ -1792,5 +1792,81 @@
       "Erdos708.H_le_expected_assignment_cost",
       "Erdos708.incompatible_unitary_requirements"
     ]
+  },
+  {
+    "id": "Erdos708.slotLabel_unitary",
+    "lean_file": "Erdos708/GcdAssembly.lean",
+    "source": "reports/01-coverings/erdos708-power-level-cover.md",
+    "location": "§4, global gcd budget",
+    "statement": "theorem slotLabel_unitary {A : Finset ℕ} {M W : ℕ}\n    (slots : ExtractedSlots A M W) (i : Slot) (row : i.1 ∈ A) (pos : 0 < i.1) :\n    Unitary (slotLabel slots i) i.1",
+    "status": "UNVERIFIED",
+    "dependencies": []
+  },
+  {
+    "id": "Erdos708.sum_additional_slot_gcd",
+    "lean_file": "Erdos708/GcdAssembly.lean",
+    "source": "reports/01-coverings/erdos708-power-level-cover.md",
+    "location": "§4, global gcd budget",
+    "statement": "theorem sum_additional_slot_gcd {A : Finset ℕ} {M W : ℕ}\n    (slots : ExtractedSlots A M W) (bounds : ∀ a ∈ A, 0 < a ∧ a ≤ M)\n    (U : Finset Slot) (sub : U ⊆ A ×ˢ (univ : Finset Bool))\n    (z : ℕ) (pos : 0 < z) :\n    W * (∑ i ∈ U.filter (additionalSlot slots), z.gcd (slotLabel slots i)) ≤\n      z.divisors.card * (M*A.card)",
+    "status": "UNVERIFIED",
+    "dependencies": []
+  },
+  {
+    "id": "Erdos708.main_slot_eligible",
+    "lean_file": "Erdos708/GcdAssembly.lean",
+    "source": "reports/01-coverings/erdos708-power-level-cover.md",
+    "location": "§4, global gcd budget",
+    "statement": "theorem main_slot_eligible {A : Finset ℕ} {M W : ℕ} (slots : ExtractedSlots A M W)\n    (i : Slot) (row : i.1 ∈ A) (nonadd : ¬ additionalSlot slots i)\n    (mixed : 2 ≤ (slotLabel slots i).primeFactors.card) :\n    slotLabel slots i ∈ slots.eligible ∧ (slotLabel slots i)^3 ≤ M^2",
+    "status": "UNVERIFIED",
+    "dependencies": []
+  },
+  {
+    "id": "Erdos708.compatible_pair_orientation",
+    "lean_file": "Erdos708/GcdAssembly.lean",
+    "source": "reports/01-coverings/erdos708-power-level-cover.md",
+    "location": "§4, global gcd budget",
+    "statement": "theorem compatible_pair_orientation {A : Finset ℕ} {M W : ℕ} (slots : ExtractedSlots A M W)\n    (i j : Slot) (hi : i.1 ∈ A) (hj : j.1 ∈ A)\n    (rel : relevantLabels (slotLabel slots i) (slotLabel slots j)) :\n    forwardPair slots i j ∨ forwardPair slots j i",
+    "status": "UNVERIFIED",
+    "dependencies": []
+  },
+  {
+    "id": "Erdos708.sum_forward_main_gcd",
+    "lean_file": "Erdos708/GcdAssembly.lean",
+    "source": "reports/01-coverings/erdos708-power-level-cover.md",
+    "location": "§4, global gcd budget",
+    "statement": "theorem sum_forward_main_gcd {A : Finset ℕ} {M W : ℕ}\n    (slots : ExtractedSlots A M W) (bounds : ∀ a ∈ A, 0 < a ∧ a ≤ M)\n    (U : Finset Slot) (sub : U ⊆ A ×ˢ (univ : Finset Bool))\n    (i : Slot) (hi : i ∈ U) (mixed : 2 ≤ (slotLabel slots i).primeFactors.card) :\n    (∑ j ∈ U.filter (fun j => relevantLabels (slotLabel slots i) (slotLabel slots j) ∧\n      forwardMain slots i j), (slotLabel slots i).gcd (slotLabel slots j)) ≤\n      (slotLabel slots i).divisors.card*(2*W)",
+    "status": "UNVERIFIED",
+    "dependencies": []
+  },
+  {
+    "id": "Erdos708.ordered_gcd_budget",
+    "lean_file": "Erdos708/GcdAssembly.lean",
+    "source": "reports/01-coverings/erdos708-power-level-cover.md",
+    "location": "§4, global gcd budget",
+    "statement": "theorem ordered_gcd_budget {A : Finset ℕ} {M W : ℕ}\n    (slots : ExtractedSlots A M W) (bounds : ∀ a ∈ A, 0 < a ∧ a ≤ M)\n    (U : Finset Slot) (sub : U ⊆ A ×ˢ (univ : Finset Bool)) (B : ℕ)\n    (mixed : ∀ i ∈ U, 2 ≤ (slotLabel slots i).primeFactors.card)\n    (divisors : ∀ i ∈ U, (slotLabel slots i).divisors.card ≤ B) :\n    W * (∑ ij ∈ compatiblePairs U (slotLabel slots),\n      (slotLabel slots ij.1).gcd (slotLabel slots ij.2)) ≤\n      2*U.card*B*(M*A.card+2*W^2)",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.later_label_gcd_sum",
+      "Erdos708.terminal_label_gcd_sum",
+      "Erdos708.extracted_cofactor_gcd_sum"
+    ]
+  },
+  {
+    "id": "Erdos708.mixed_slot_le",
+    "lean_file": "Erdos708/LargeM.lean",
+    "source": "reports/01-coverings/erdos708-power-level-cover.md",
+    "location": "§§5–6, finite covering bound",
+    "statement": "theorem mixed_slot_le {A : Finset ℕ} {M W : ℕ} (slots : ExtractedSlots A M W)\n    (i : Slot) (row : i.1 ∈ A) (mixed : 2 ≤ (slotLabel slots i).primeFactors.card)\n    (L : ℕ) (wp : 0 < W) (cube : M^2 ≤ L^3) (cofactor : M*A.card ≤ L*W) :\n    slotLabel slots i ≤ L",
+    "status": "UNVERIFIED",
+    "dependencies": []
+  },
+  {
+    "id": "Erdos708.H_le_largeM_finite",
+    "lean_file": "Erdos708/LargeM.lean",
+    "source": "reports/01-coverings/erdos708-power-level-cover.md",
+    "location": "§§5–6, finite covering bound",
+    "statement": "theorem H_le_largeM_finite (A : Finset ℕ) (s M W L B : ℕ)\n    (bounds : ∀ a ∈ A, 0 < a ∧ a ≤ M)\n    (mp : 0 < M) (wp : 0 < W) (lp : 0 < L) (bp : 0 < B)\n    (cube : M^2 ≤ L^3) (cofactor : M*A.card ≤ L*W)\n    (space : 4*L*B^2 ≤ M)\n    (divisors : ∀ h : ℕ, 0 < h → h ≤ M → h.divisors.card ≤ B) :\n    let n : ℝ := A.card\n    let E := 4*(B : ℝ)^2 *\n      (4*n*B*(n/W + 2*W/M) + (2*n)^2*(L : ℝ)^2/(M : ℝ)^2)\n    (H M A (window s M) : ℝ) ≤\n      2*n + (8*n*(B : ℝ)^2*L/M + 2*E)*B",
+    "status": "UNVERIFIED",
+    "dependencies": []
   }
 ]

@@ -26,3 +26,5 @@ import Erdos708.WeightedCollisions
 import Erdos708.DivisorGrowth
 import Erdos708.ExactAssignment
 import Erdos708.IndependentAssignment
+import Erdos708.GcdAssembly
+import Erdos708.LargeM

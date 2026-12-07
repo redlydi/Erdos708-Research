@@ -3,6 +3,27 @@ import Erdos708.ExactAssignment
 namespace Erdos708
 open Finset
 
+abbrev Slot := ℕ × Bool
+
+def slotLabel {A : Finset ℕ} {M W : ℕ} (slots : ExtractedSlots A M W) (i : Slot) : ℕ :=
+  if i.2 then slots.left i.1 else slots.right i.1
+
+def compatibleLabels (h k : ℕ) : Prop :=
+  ∀ p ∈ h.primeFactors, p ∈ k.primeFactors → h.factorization p = k.factorization p
+
+instance (h k : ℕ) : Decidable (compatibleLabels h k) :=
+  inferInstanceAs (Decidable (∀ p ∈ h.primeFactors,
+    p ∈ k.primeFactors → h.factorization p = k.factorization p))
+
+def relevantLabels (h k : ℕ) : Prop :=
+  h ≠ k ∧ 1 < h.gcd k ∧ compatibleLabels h k
+
+instance (h k : ℕ) : Decidable (relevantLabels h k) :=
+  inferInstanceAs (Decidable (h ≠ k ∧ 1 < h.gcd k ∧ compatibleLabels h k))
+
+def compatiblePairs (U : Finset Slot) (label : Slot → ℕ) : Finset (Slot × Slot) :=
+  (U ×ˢ U).filter (fun ij => relevantLabels (label ij.1) (label ij.2))
+
 /-- Under uniform sampling from a finite dependent product, a condition
 depending on just two distinct coordinates has its two-coordinate frequency. -/
 theorem dependent_pair_count {I : Type*} [Fintype I] [DecidableEq I]
@@ -49,10 +70,7 @@ theorem H_le_exact_list_ratios {A : Finset ℕ} {M W : ℕ}
     (U : Finset (ℕ × Bool)) (sub : U ⊆ A ×ˢ (univ : Finset Bool)) :
     let S := A ×ˢ (univ : Finset Bool)
     let label := fun i : ℕ × Bool => if i.2 then slots.left i.1 else slots.right i.1
-    let P := (U ×ˢ U).filter (fun ij =>
-      label ij.1 ≠ label ij.2 ∧ 1 < (label ij.1).gcd (label ij.2) ∧
-        ∀ p ∈ (label ij.1).primeFactors, p ∈ (label ij.2).primeFactors →
-          (label ij.1).factorization p = (label ij.2).factorization p)
+    let P := compatiblePairs U label
     (∀ i ∈ S, (label i).primeFactors.card ≤ r) →
     (∀ h, (U.filter (fun i => label i = h)).card ≤ (exactList s M h).card) →
     (H M A (window s M) : ℝ) ≤
@@ -63,10 +81,7 @@ theorem H_le_exact_list_ratios {A : Finset ℕ} {M W : ℕ}
   dsimp only
   intro rank fits
   let label := fun i : ℕ × Bool => if i.2 then slots.left i.1 else slots.right i.1
-  let P := (U ×ˢ U).filter (fun ij =>
-      label ij.1 ≠ label ij.2 ∧ 1 < (label ij.1).gcd (label ij.2) ∧
-        ∀ p ∈ (label ij.1).primeFactors, p ∈ (label ij.2).primeFactors →
-          (label ij.1).factorization p = (label ij.2).factorization p)
+  let P := compatiblePairs U label
   obtain ⟨base,into,inj⟩ := assignment_of_exact_capacity U label s M fits
   let I := {h // h ∈ U.image label}
   let Target := fun h : I => {v // v ∈ exactList s M h.val}
@@ -164,16 +179,14 @@ theorem H_le_exact_list_ratios {A : Finset ℕ} {M W : ℕ}
       (((exactList s M (label ij.1) ∩ exactList s M (label ij.2)).card : ℝ) /
         ((exactList s M (label ij.1)).card * (exactList s M (label ij.2)).card))
     change _ ≤ ∑ ij ∈ P, ratio ij
-    unfold P
+    unfold P compatiblePairs
     rw [sum_filter]
     apply sum_le_sum
     intro ij hprod
     obtain ⟨hi,hj⟩ := mem_product.mp hprod
     change (∑ ω : Ω, if ij.1 ≠ ij.2 ∧ point ω ij.1 = point ω ij.2 ∧
         1 < (label ij.1).gcd (label ij.2) then prob else 0) ≤ _
-    by_cases relevant : label ij.1 ≠ label ij.2 ∧ 1 < (label ij.1).gcd (label ij.2) ∧
-        ∀ p ∈ (label ij.1).primeFactors, p ∈ (label ij.2).primeFactors →
-          (label ij.1).factorization p = (label ij.2).factorization p
+    by_cases relevant : relevantLabels (label ij.1) (label ij.2)
     · have diff : ij.1 ≠ ij.2 := fun e => relevant.1 (congrArg label e)
       rw [if_pos relevant]
       simp only [show (ij.1 ≠ ij.2) = True from propext (iff_true_intro diff), true_and, relevant.2.1, and_true]
