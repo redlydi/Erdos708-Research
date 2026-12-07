@@ -1574,5 +1574,14 @@
     "statement": "theorem trim_mixed_slots {A : Finset ℕ} {M W : ℕ} (slots : ExtractedSlots A M W)\n    (bounds : ∀ a ∈ A, 0 < a ∧ a ≤ M) (s B minSize : ℕ) :\n    let S := A ×ˢ (univ : Finset Bool)\n    let label := fun i : ℕ × Bool => if i.2 then slots.left i.1 else slots.right i.1\n    let T := S.filter (fun i => 2 ≤ (label i).primeFactors.card)\n    (∀ i ∈ T, (label i).divisors.card ≤ B ∧ minSize ≤ (exactList s M (label i)).card) →\n    ∃ U ⊆ T,\n      (∀ h, (U.filter (fun i => label i = h)).card ≤ (exactList s M h).card) ∧\n      minSize*(T \\ U).card ≤ (2*A.card)*B",
     "status": "UNVERIFIED",
     "dependencies": []
+  },
+  {
+    "id": "Erdos708.product_collision_mass",
+    "lean_file": "Erdos708/ExactAssignment.lean",
+    "source": "reports/01-coverings/erdos708-power-level-cover.md",
+    "location": "§5, exact-list trimming and injective assignment",
+    "statement": "theorem product_collision_mass {α β γ : Type*} [DecidableEq γ]\n    (X : Finset α) (Y : Finset β) (U V : Finset γ) (f : α → γ) (g : β → γ)\n    (fx : ∀ x ∈ X, f x ∈ U) (gy : ∀ y ∈ Y, g y ∈ V)\n    (uniformX : ∀ z ∈ U, (X.filter (fun x => f x = z)).card * U.card = X.card)\n    (uniformY : ∀ z ∈ V, (Y.filter (fun y => g y = z)).card * V.card = Y.card) :\n    (((X ×ˢ Y).filter (fun xy => f xy.1 = g xy.2)).card * (U.card*V.card)) =\n      (U ∩ V).card * (X.card*Y.card)",
+    "status": "UNVERIFIED",
+    "dependencies": []
   }
 ]

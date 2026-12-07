@@ -171,4 +171,45 @@ theorem trim_mixed_slots {A : Finset ℕ} {M W : ℕ} (slots : ExtractedSlots A 
   exact total_overflow_bound (T.image label) (fun h => (exactList s M h).card) f
     minSize B (2*A.card) minCap excess total
 
+/-- For distinct types, the coincidence mass in the product of two
+uniform injection spaces is the intersection ratio of their target lists.
+The two equal-fibre hypotheses are supplied by embedding_marginal_card. -/
+theorem product_collision_mass {α β γ : Type*} [DecidableEq γ]
+    (X : Finset α) (Y : Finset β) (U V : Finset γ) (f : α → γ) (g : β → γ)
+    (fx : ∀ x ∈ X, f x ∈ U) (gy : ∀ y ∈ Y, g y ∈ V)
+    (uniformX : ∀ z ∈ U, (X.filter (fun x => f x = z)).card * U.card = X.card)
+    (uniformY : ∀ z ∈ V, (Y.filter (fun y => g y = z)).card * V.card = Y.card) :
+    (((X ×ˢ Y).filter (fun xy => f xy.1 = g xy.2)).card * (U.card*V.card)) =
+      (U ∩ V).card * (X.card*Y.card) := by
+  let Z := (X ×ˢ Y).filter (fun xy => f xy.1 = g xy.2)
+  have covers (xy : α × β) (mem : xy ∈ Z) : f xy.1 ∈ U ∩ V := by
+    obtain ⟨prod,same⟩ := mem_filter.mp mem
+    obtain ⟨x,y⟩ := mem_product.mp prod
+    exact mem_inter.mpr ⟨fx _ x,same.symm ▸ gy _ y⟩
+  have partition := sum_fiberwise_of_maps_to covers (fun _ => (1 : ℕ))
+  simp only [sum_const,Nat.nsmul_eq_mul,mul_one] at partition
+  change Z.card * _ = _
+  rw [← partition, sum_mul]
+  have buckets (z : γ) :
+      Z.filter (fun xy => f xy.1 = z) =
+        (X.filter (fun x => f x = z)) ×ˢ (Y.filter (fun y => g y = z)) := by
+    ext xy
+    simp only [Z,mem_filter,mem_product]
+    constructor
+    · rintro ⟨⟨⟨x,y⟩,same⟩,val⟩
+      exact ⟨⟨x,val⟩,⟨y,same.symm.trans val⟩⟩
+    · rintro ⟨⟨x,xv⟩,⟨y,yv⟩⟩
+      exact ⟨⟨⟨x,y⟩,xv.trans yv.symm⟩,xv⟩
+  calc
+    _ = ∑ z ∈ U ∩ V, X.card*Y.card := by
+      apply sum_congr rfl
+      intro z hz
+      have ⟨uz,vz⟩ := mem_inter.mp hz
+      rw [buckets, card_product]
+      calc
+        _ = ((X.filter (fun x => f x = z)).card * U.card) *
+            ((Y.filter (fun y => g y = z)).card * V.card) := by ac_rfl
+        _ = _ := by rw [uniformX z uz,uniformY z vz]
+    _ = _ := by simp
+
 end Erdos708
