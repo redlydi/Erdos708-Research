@@ -1666,7 +1666,9 @@
     "location": "§5, exact-list trimming and injective assignment",
     "statement": "theorem trim_exact_lists {ι : Type*} [DecidableEq ι] (S : Finset ι) (label : ι → ℕ)\n    (s M : ℕ) :\n    ∃ U ⊆ S,\n      (∀ h, (U.filter (fun i => label i = h)).card =\n        min (S.filter (fun i => label i = h)).card (exactList s M h).card) ∧\n      (S \\ U).card = ∑ h ∈ S.image label,\n        ((S.filter (fun i => label i = h)).card - (exactList s M h).card)",
     "status": "FORMALLY VERIFIED",
-    "dependencies": [],
+    "dependencies": [
+      "Erdos708.trim_to_capacities"
+    ],
     "axioms": [
       "propext",
       "Classical.choice",
@@ -1682,7 +1684,9 @@
     "location": "§5, exact-list trimming and injective assignment",
     "statement": "theorem assignment_of_exact_capacity {ι : Type*} [DecidableEq ι] (U : Finset ι)\n    (label : ι → ℕ) (s M : ℕ)\n    (fits : ∀ h, (U.filter (fun i => label i = h)).card ≤ (exactList s M h).card) :\n    ∃ f : ι → ℕ, (∀ i ∈ U, f i ∈ exactList s M (label i)) ∧\n      ∀ h, Set.InjOn f (↑(U.filter (fun i => label i = h)) : Set ι)",
     "status": "FORMALLY VERIFIED",
-    "dependencies": [],
+    "dependencies": [
+      "Erdos708.assignment_of_list_capacity"
+    ],
     "axioms": [
       "propext",
       "Classical.choice",
@@ -1797,12 +1801,7 @@
     "statement": "theorem H_le_exact_list_ratios {A : Finset ℕ} {M W : ℕ}\n    (slots : ExtractedSlots A M W) (s r : ℕ)\n    (bounds : ∀ a ∈ A, 0 < a ∧ a ≤ M)\n    (U : Finset (ℕ × Bool)) (sub : U ⊆ A ×ˢ (univ : Finset Bool)) :\n    let S",
     "status": "FORMALLY VERIFIED",
     "dependencies": [
-      "Erdos708.dependent_pair_count",
-      "Erdos708.product_collision_mass",
-      "Erdos708.embedding_marginal_card",
-      "Erdos708.assignment_of_exact_capacity",
-      "Erdos708.H_le_expected_assignment_cost",
-      "Erdos708.incompatible_unitary_requirements"
+      "Erdos708.H_le_supported_list_ratios"
     ],
     "axioms": [
       "propext",
@@ -2168,7 +2167,7 @@
     "statement": "theorem additional_point_load {A : Finset ℕ} {M W : ℕ}\n    (slots : ExtractedSlots A M W) (U : Finset Slot) (sub : U ⊆ A ×ˢ (univ : Finset Bool))\n    (bounds : ∀ a ∈ A, 0 < a ∧ a ≤ M)\n    (s b : ℕ) (c : ℝ) (mp : 0 < M) (wp : 0 < W) (cp : 0 < c)\n    (lists : ∀ h, 0 < additionalFrequency slots U h → 0 < h →\n      c*((M : ℝ)/h) ≤ (exactList s M h).card) :\n    (∑ h ∈ b.divisors, (additionalFrequency slots U h : ℝ)/(exactList s M h).card) ≤\n      (b.divisors.card : ℝ) * ((A.card : ℝ)/(c*W))",
     "status": "FORMALLY VERIFIED",
     "dependencies": [
-      "Erdos708.additional_frequency_budget"
+      "Erdos708.additional_divisor_load"
     ],
     "axioms": [
       "propext",
@@ -2399,5 +2398,124 @@
     ],
     "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
     "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+  },
+  {
+    "id": "Erdos708.trim_to_capacities",
+    "lean_file": "Erdos708/ExactAssignment.lean",
+    "source": "reports/02-density/erdos708-residue-certificates.md",
+    "location": "§1, arithmetic certificate and exceptional points",
+    "status": "UNVERIFIED",
+    "statement": "theorem trim_to_capacities {ι : Type*} [DecidableEq ι] (S : Finset ι) (label : ι → ℕ)\n    (capacity : ℕ → ℕ) :\n    ∃ U ⊆ S,\n      (∀ h, (U.filter (fun i => label i = h)).card =\n        min (S.filter (fun i => label i = h)).card (capacity h)) ∧\n      (S \\ U).card = ∑ h ∈ S.image label,\n        ((S.filter (fun i => label i = h)).card - capacity h)",
+    "dependencies": []
+  },
+  {
+    "id": "Erdos708.assignment_of_list_capacity",
+    "lean_file": "Erdos708/ExactAssignment.lean",
+    "source": "reports/02-density/erdos708-residue-certificates.md",
+    "location": "§1, arithmetic certificate and exceptional points",
+    "status": "UNVERIFIED",
+    "statement": "theorem assignment_of_list_capacity {ι : Type*} [DecidableEq ι] (U : Finset ι)\n    (label : ι → ℕ) (lists : ℕ → Finset ℕ)\n    (fits : ∀ h, (U.filter (fun i => label i = h)).card ≤ (lists h).card) :\n    ∃ f : ι → ℕ, (∀ i ∈ U, f i ∈ lists (label i)) ∧\n      ∀ h, Set.InjOn f (↑(U.filter (fun i => label i = h)) : Set ι)",
+    "dependencies": [
+      "Erdos708.greedy_placement"
+    ]
+  },
+  {
+    "id": "Erdos708.H_le_supported_list_ratios",
+    "lean_file": "Erdos708/IndependentAssignment.lean",
+    "source": "reports/02-density/erdos708-residue-certificates.md",
+    "location": "§1, arithmetic certificate and exceptional points",
+    "status": "UNVERIFIED",
+    "statement": "theorem H_le_supported_list_ratios {A : Finset ℕ} {M W : ℕ}\n    (slots : ExtractedSlots A M W) (s r : ℕ)\n    (bounds : ∀ a ∈ A, 0 < a ∧ a ≤ M)\n    (lists : ℕ → Finset ℕ) (valid : ∀ h, lists h ⊆ exactList s M h)\n    (U : Finset (ℕ × Bool)) (sub : U ⊆ A ×ˢ (univ : Finset Bool)) :\n    let S",
+    "dependencies": [
+      "Erdos708.assignment_of_list_capacity",
+      "Erdos708.dependent_pair_count",
+      "Erdos708.product_collision_mass",
+      "Erdos708.H_le_expected_assignment_cost"
+    ]
+  },
+  {
+    "id": "Erdos708.additional_divisor_load",
+    "lean_file": "Erdos708/BoundedShiftLoad.lean",
+    "source": "reports/02-density/erdos708-residue-certificates.md",
+    "location": "§1, arithmetic certificate and exceptional points",
+    "status": "UNVERIFIED",
+    "statement": "theorem additional_divisor_load {A : Finset ℕ} {M W : ℕ}\n    (slots : ExtractedSlots A M W) (U : Finset Slot) (sub : U ⊆ A ×ˢ (univ : Finset Bool))\n    (bounds : ∀ a ∈ A, 0 < a ∧ a ≤ M)\n    (b : ℕ) (size : ℕ → ℕ) (c : ℝ) (mp : 0 < M) (wp : 0 < W) (cp : 0 < c)\n    (lists : ∀ h, 0 < additionalFrequency slots U h → 0 < h →\n      c*((M : ℝ)/h) ≤ size h) :\n    (∑ h ∈ b.divisors, (additionalFrequency slots U h : ℝ)/size h) ≤\n      (b.divisors.card : ℝ) * ((A.card : ℝ)/(c*W))",
+    "dependencies": [
+      "Erdos708.additional_frequency_budget"
+    ]
+  },
+  {
+    "id": "Erdos708.dvd_eval_neg_of_dvd_shift",
+    "lean_file": "Erdos708/ResidueCertificates.lean",
+    "source": "reports/02-density/erdos708-residue-certificates.md",
+    "location": "§1, arithmetic certificate and exceptional points",
+    "status": "UNVERIFIED",
+    "statement": "theorem dvd_eval_neg_of_dvd_shift (F : ℤ[X]) (s i h : ℕ)\n    (cert : (h : ℤ) ∣ F.eval s) (hits : h ∣ s+i) :\n    h ∣ (F.eval (-(i : ℤ))).natAbs",
+    "dependencies": []
+  },
+  {
+    "id": "Erdos708.polynomial_shift_roots_card",
+    "lean_file": "Erdos708/ResidueCertificates.lean",
+    "source": "reports/02-density/erdos708-residue-certificates.md",
+    "location": "§1, arithmetic certificate and exceptional points",
+    "status": "UNVERIFIED",
+    "statement": "theorem polynomial_shift_roots_card (F : ℤ[X]) (nz : F ≠ 0) (s M : ℕ) :\n    ((window s M).filter (fun b => F.eval (-((b-s : ℕ) : ℤ)) = 0)).card ≤ F.natDegree",
+    "dependencies": []
+  },
+  {
+    "id": "Erdos708.polynomial_eval_neg_natAbs_le",
+    "lean_file": "Erdos708/ResidueCertificates.lean",
+    "source": "reports/02-density/erdos708-residue-certificates.md",
+    "location": "§1, arithmetic certificate and exceptional points",
+    "status": "UNVERIFIED",
+    "statement": "theorem polynomial_eval_neg_natAbs_le (F : ℤ[X]) (M D K i : ℕ)\n    (mp : 0 < M) (ip : i ≤ M) (deg : F.natDegree ≤ D)\n    (coeff : ∀ j, (F.coeff j).natAbs ≤ M^K) :\n    (F.eval (-(i : ℤ))).natAbs ≤ (D+1)*M^(D+K)",
+    "dependencies": []
+  },
+  {
+    "id": "Erdos708.certificate_list_loss",
+    "lean_file": "Erdos708/ResidueCertificates.lean",
+    "source": "reports/02-density/erdos708-residue-certificates.md",
+    "location": "§1, arithmetic certificate and exceptional points",
+    "status": "UNVERIFIED",
+    "statement": "theorem certificate_list_loss (F : ℤ[X]) (nz : F ≠ 0) (s M h : ℕ) :\n    (exactList s M h).card ≤ (certificateExactList F s M h).card + F.natDegree",
+    "dependencies": [
+      "Erdos708.polynomial_shift_roots_card"
+    ]
+  },
+  {
+    "id": "Erdos708.certificate_list_lower",
+    "lean_file": "Erdos708/ResidueCertificates.lean",
+    "source": "reports/02-density/erdos708-residue-certificates.md",
+    "location": "§1, arithmetic certificate and exceptional points",
+    "status": "UNVERIFIED",
+    "statement": "theorem certificate_list_lower (F : ℤ[X]) (nz : F ≠ 0) (s M h B D : ℕ)\n    (hp : 0 < h) (bp : 0 < B) (deg : F.natDegree ≤ D)\n    (divisors : h.divisors.card ≤ B) (large : 4*h*B*(B+D) ≤ M) :\n    ((M : ℝ)/h)/(4*(B : ℝ)) ≤ (certificateExactList F s M h).card",
+    "dependencies": [
+      "Erdos708.certificate_list_loss",
+      "Erdos708.exactList_lower_of_divisor_bound"
+    ]
+  },
+  {
+    "id": "Erdos708.certificate_list_overflow",
+    "lean_file": "Erdos708/ResidueCertificates.lean",
+    "source": "reports/02-density/erdos708-residue-certificates.md",
+    "location": "§1, arithmetic certificate and exceptional points",
+    "status": "UNVERIFIED",
+    "statement": "theorem certificate_list_overflow (A : Finset ℕ) (F : ℤ[X]) (nz : F ≠ 0)\n    (s M h μ : ℕ) (hp : 0 < h) (source : A ⊆ window 0 M)\n    (freq : μ ≤ unitaryFrequency A h) :\n    μ - (certificateExactList F s M h).card ≤ 2^h.primeFactors.card + F.natDegree",
+    "dependencies": [
+      "Erdos708.certificate_list_loss",
+      "Erdos708.exactList_overflow"
+    ]
+  },
+  {
+    "id": "Erdos708.certificate_additional_point_load",
+    "lean_file": "Erdos708/ResidueCertificates.lean",
+    "source": "reports/02-density/erdos708-residue-certificates.md",
+    "location": "§1, arithmetic certificate and exceptional points",
+    "status": "UNVERIFIED",
+    "statement": "theorem certificate_additional_point_load {A : Finset ℕ} {M W : ℕ}\n    (slots : ExtractedSlots A M W) (U : Finset Slot) (sub : U ⊆ A ×ˢ (univ : Finset Bool))\n    (bounds : ∀ a ∈ A, 0 < a ∧ a ≤ M)\n    (F : ℤ[X]) (s b : ℕ) (hb : b ∈ window s M)\n    (cert : ∀ h, 0 < additionalFrequency slots U h → (h : ℤ) ∣ F.eval s)\n    (c : ℝ) (mp : 0 < M) (wp : 0 < W) (cp : 0 < c)\n    (lists : ∀ h, 0 < additionalFrequency slots U h → 0 < h →\n      c*((M : ℝ)/h) ≤ (certificateExactList F s M h).card) :\n    let V",
+    "dependencies": [
+      "Erdos708.dvd_eval_neg_of_dvd_shift",
+      "Erdos708.additional_divisor_load"
+    ]
   }
 ]

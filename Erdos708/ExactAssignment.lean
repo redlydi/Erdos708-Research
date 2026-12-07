@@ -6,16 +6,16 @@ open Finset
 
 /-- Trimming each numerical label to its exact-list capacity retains the
 minimum of the multiplicity and capacity, with the precise loss summed by type. -/
-theorem trim_exact_lists {ι : Type*} [DecidableEq ι] (S : Finset ι) (label : ι → ℕ)
-    (s M : ℕ) :
+theorem trim_to_capacities {ι : Type*} [DecidableEq ι] (S : Finset ι) (label : ι → ℕ)
+    (capacity : ℕ → ℕ) :
     ∃ U ⊆ S,
       (∀ h, (U.filter (fun i => label i = h)).card =
-        min (S.filter (fun i => label i = h)).card (exactList s M h).card) ∧
+        min (S.filter (fun i => label i = h)).card (capacity h)) ∧
       (S \ U).card = ∑ h ∈ S.image label,
-        ((S.filter (fun i => label i = h)).card - (exactList s M h).card) := by
+        ((S.filter (fun i => label i = h)).card - capacity h) := by
   classical
   let V := fun h => S.filter (fun i => label i = h)
-  let N := fun h => min (V h).card (exactList s M h).card
+  let N := fun h => min (V h).card (capacity h)
   choose T sub size using fun h => exists_subset_card_eq
     (s := V h) (n := N h) (min_le_left _ _)
   let U := (S.image label).biUnion T
@@ -52,15 +52,26 @@ theorem trim_exact_lists {ι : Type*} [DecidableEq ι] (S : Finset ι) (label : 
   dsimp [N,V]
   omega
 
+/-- Trimming each numerical label to its exact-list capacity retains the
+minimum of the multiplicity and capacity, with the precise loss summed by type. -/
+theorem trim_exact_lists {ι : Type*} [DecidableEq ι] (S : Finset ι) (label : ι → ℕ)
+    (s M : ℕ) :
+    ∃ U ⊆ S,
+      (∀ h, (U.filter (fun i => label i = h)).card =
+        min (S.filter (fun i => label i = h)).card (exactList s M h).card) ∧
+      (S \ U).card = ∑ h ∈ S.image label,
+        ((S.filter (fun i => label i = h)).card - (exactList s M h).card) :=
+  trim_to_capacities S label (fun h => (exactList s M h).card)
+
 /-- One can place every trimmed slot, injectively within each numerical
 type, even though different types may still collide. -/
-theorem assignment_of_exact_capacity {ι : Type*} [DecidableEq ι] (U : Finset ι)
-    (label : ι → ℕ) (s M : ℕ)
-    (fits : ∀ h, (U.filter (fun i => label i = h)).card ≤ (exactList s M h).card) :
-    ∃ f : ι → ℕ, (∀ i ∈ U, f i ∈ exactList s M (label i)) ∧
+theorem assignment_of_list_capacity {ι : Type*} [DecidableEq ι] (U : Finset ι)
+    (label : ι → ℕ) (lists : ℕ → Finset ℕ)
+    (fits : ∀ h, (U.filter (fun i => label i = h)).card ≤ (lists h).card) :
+    ∃ f : ι → ℕ, (∀ i ∈ U, f i ∈ lists (label i)) ∧
       ∀ h, Set.InjOn f (↑(U.filter (fun i => label i = h)) : Set ι) := by
   let V := fun h => U.filter (fun i => label i = h)
-  have placement (h : ℕ) := greedy_placement (V h) (fun _ => exactList s M h)
+  have placement (h : ℕ) := greedy_placement (V h) (fun _ => lists h)
     (fun i _ => fits h)
   choose g inj placed using placement
   refine ⟨fun i => g (label i) i,?_,?_⟩
@@ -72,6 +83,15 @@ theorem assignment_of_exact_capacity {ι : Type*} [DecidableEq ι] (U : Finset �
     change g (label i) i = g (label j) j at eq
     rw [ih,jh] at eq
     exact inj h hi hj eq
+
+/-- One can place every trimmed slot, injectively within each numerical
+type, even though different types may still collide. -/
+theorem assignment_of_exact_capacity {ι : Type*} [DecidableEq ι] (U : Finset ι)
+    (label : ι → ℕ) (s M : ℕ)
+    (fits : ∀ h, (U.filter (fun i => label i = h)).card ≤ (exactList s M h).card) :
+    ∃ f : ι → ℕ, (∀ i ∈ U, f i ∈ exactList s M (label i)) ∧
+      ∀ h, Set.InjOn f (↑(U.filter (fun i => label i = h)) : Set ι) :=
+  assignment_of_list_capacity U label (exactList s M) fits
 
 /-- A nontrivial numeric label occurs at most once in each row. Projecting
 its slots onto their source rows proves the required frequency bound. -/

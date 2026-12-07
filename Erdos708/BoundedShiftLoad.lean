@@ -62,15 +62,15 @@ theorem additional_frequency_budget {A : Finset ℕ} {M W : ℕ}
     _ = M*(∑ z ∈ D, (B z).card) := (mul_sum ..).symm
     _ ≤ _ := Nat.mul_le_mul_left _ count
 
-/-- Expected extra-label load at a fixed positive target. The target's
-divisor count, rather than a bound on pairwise lcms, pays this part. -/
-theorem additional_point_load {A : Finset ℕ} {M W : ℕ}
+/-- Bound the load summed over the divisors of a positive certificate value.
+The denominators may be lengths of restricted assignment lists. -/
+theorem additional_divisor_load {A : Finset ℕ} {M W : ℕ}
     (slots : ExtractedSlots A M W) (U : Finset Slot) (sub : U ⊆ A ×ˢ (univ : Finset Bool))
     (bounds : ∀ a ∈ A, 0 < a ∧ a ≤ M)
-    (s b : ℕ) (c : ℝ) (mp : 0 < M) (wp : 0 < W) (cp : 0 < c)
+    (b : ℕ) (size : ℕ → ℕ) (c : ℝ) (mp : 0 < M) (wp : 0 < W) (cp : 0 < c)
     (lists : ∀ h, 0 < additionalFrequency slots U h → 0 < h →
-      c*((M : ℝ)/h) ≤ (exactList s M h).card) :
-    (∑ h ∈ b.divisors, (additionalFrequency slots U h : ℝ)/(exactList s M h).card) ≤
+      c*((M : ℝ)/h) ≤ size h) :
+    (∑ h ∈ b.divisors, (additionalFrequency slots U h : ℝ)/size h) ≤
       (b.divisors.card : ℝ) * ((A.card : ℝ)/(c*W)) := by
   rw [← nsmul_eq_mul, ← sum_const]
   apply sum_le_sum
@@ -95,6 +95,19 @@ theorem additional_point_load {A : Finset ℕ} {M W : ℕ}
         field_simp [hr.ne']; ring,
         show (A.card : ℝ)*(c*((M : ℝ)/h)) = (c/(h : ℝ))*(M*(A.card : ℝ)) by ring]
       exact mul_le_mul_of_nonneg_left castBudget (by positivity)
+
+/-- Expected extra-label load at a fixed positive target. The target's
+divisor count, rather than a bound on pairwise lcms, pays this part. -/
+theorem additional_point_load {A : Finset ℕ} {M W : ℕ}
+    (slots : ExtractedSlots A M W) (U : Finset Slot) (sub : U ⊆ A ×ˢ (univ : Finset Bool))
+    (bounds : ∀ a ∈ A, 0 < a ∧ a ≤ M)
+    (s b : ℕ) (c : ℝ) (mp : 0 < M) (wp : 0 < W) (cp : 0 < c)
+    (lists : ∀ h, 0 < additionalFrequency slots U h → 0 < h →
+      c*((M : ℝ)/h) ≤ (exactList s M h).card) :
+    (∑ h ∈ b.divisors, (additionalFrequency slots U h : ℝ)/(exactList s M h).card) ≤
+      (b.divisors.card : ℝ) * ((A.card : ℝ)/(c*W)) := by
+  exact additional_divisor_load slots U sub bounds b (fun h => (exactList s M h).card)
+    c mp wp cp lists
 
 /-- For compatible blocks a common prime contributes its whole atom
 to the gcd. The square bounds then force the lcm below M. -/

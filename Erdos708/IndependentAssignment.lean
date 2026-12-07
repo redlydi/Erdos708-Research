@@ -64,27 +64,28 @@ open scoped Classical in
 /-- Uniform per-type scramblings yield a valid exact-list assignment for
 every outcome, and the expected conflict budget is the sum of the
 intersection ratios over pairs of distinct compatible labels. -/
-theorem H_le_exact_list_ratios {A : Finset ℕ} {M W : ℕ}
+theorem H_le_supported_list_ratios {A : Finset ℕ} {M W : ℕ}
     (slots : ExtractedSlots A M W) (s r : ℕ)
     (bounds : ∀ a ∈ A, 0 < a ∧ a ≤ M)
+    (lists : ℕ → Finset ℕ) (valid : ∀ h, lists h ⊆ exactList s M h)
     (U : Finset (ℕ × Bool)) (sub : U ⊆ A ×ˢ (univ : Finset Bool)) :
     let S := A ×ˢ (univ : Finset Bool)
     let label := fun i : ℕ × Bool => if i.2 then slots.left i.1 else slots.right i.1
     let P := compatiblePairs U label
     (∀ i ∈ S, (label i).primeFactors.card ≤ r) →
-    (∀ h, (U.filter (fun i => label i = h)).card ≤ (exactList s M h).card) →
+    (∀ h, (U.filter (fun i => label i = h)).card ≤ (lists h).card) →
     (H M A (window s M) : ℝ) ≤
       2*A.card + ((((S \ U).filter (fun i => 2 ≤ (label i).primeFactors.card)).card : ℝ)
-        + 2*(∑ ij ∈ P, ((exactList s M (label ij.1) ∩ exactList s M (label ij.2)).card : ℝ) /
-          ((exactList s M (label ij.1)).card * (exactList s M (label ij.2)).card)))*r := by
+        + 2*(∑ ij ∈ P, ((lists (label ij.1) ∩ lists (label ij.2)).card : ℝ) /
+          ((lists (label ij.1)).card * (lists (label ij.2)).card)))*r := by
   classical
   dsimp only
   intro rank fits
   let label := fun i : ℕ × Bool => if i.2 then slots.left i.1 else slots.right i.1
   let P := compatiblePairs U label
-  obtain ⟨base,into,inj⟩ := assignment_of_exact_capacity U label s M fits
+  obtain ⟨base,into,inj⟩ := assignment_of_list_capacity U label lists fits
   let I := {h // h ∈ U.image label}
-  let Target := fun h : I => {v // v ∈ exactList s M h.val}
+  let Target := fun h : I => {v // v ∈ lists h.val}
   let F := fun h : I => Target h ↪ Target h
   letI (h : I) : Fintype (F h) := Fintype.ofFinite _
   let Ω := ∀ h : I, F h
@@ -94,7 +95,7 @@ theorem H_le_exact_list_ratios {A : Finset ℕ} {M W : ℕ}
   let input (i : ℕ × Bool) (hi : i ∈ U) : Target (typeOf i hi) := ⟨base i,into i hi⟩
   let point (ω : Ω) (i : ℕ × Bool) :=
     if hi : i ∈ U then ((ω (typeOf i hi)) (input i hi)).val else 0
-  have pl (ω : Ω) (i) (hi : i ∈ U) : point ω i ∈ exactList s M (label i) := by
+  have pl (ω : Ω) (i) (hi : i ∈ U) : point ω i ∈ lists (label i) := by
     simpa only [point,dif_pos hi] using ((ω (typeOf i hi)) (input i hi)).property
   have point_as (ω : Ω) (i) (hi : i ∈ U) (h : I) (same : label i = h.val)
       (b : Target h) (bi : b.val = base i) : point ω i = (ω h b).val := by
@@ -106,7 +107,7 @@ theorem H_le_exact_list_ratios {A : Finset ℕ} {M W : ℕ}
   have distinct (ω : Ω) (i j) (hi : i ∈ U) (hj : j ∈ U)
       (same : label i = label j) (eq : point ω i = point ω j) : i = j := by
     let x := input i hi
-    let y : Target (typeOf i hi) := ⟨base j,by change base j ∈ exactList s M (label i); rw [same]; exact into j hj⟩
+    let y : Target (typeOf i hi) := ⟨base j,by change base j ∈ lists (label i); rw [same]; exact into j hj⟩
     rw [point_as ω i hi (typeOf i hi) rfl x rfl,
       point_as ω j hj (typeOf i hi) same.symm y rfl] at eq
     have beq := congrArg Subtype.val ((ω (typeOf i hi)).injective (Subtype.ext eq))
@@ -114,12 +115,12 @@ theorem H_le_exact_list_ratios {A : Finset ℕ} {M W : ℕ}
   have pair_ratio (i j) (hi : i ∈ U) (hj : j ∈ U) (diff : label i ≠ label j) :
       (((univ : Finset Ω).filter (fun ω => point ω i = point ω j)).card : ℝ) /
         Fintype.card Ω =
-        (((exactList s M (label i) ∩ exactList s M (label j)).card : ℝ) /
-          ((exactList s M (label i)).card * (exactList s M (label j)).card)) := by
+        (((lists (label i) ∩ lists (label j)).card : ℝ) /
+          ((lists (label i)).card * (lists (label j)).card)) := by
     let x := typeOf i hi
     let y := typeOf j hj
-    let X := exactList s M (label i)
-    let Y := exactList s M (label j)
+    let X := lists (label i)
+    let Y := lists (label j)
     let f := fun u : F x => (u (input i hi)).val
     let g := fun v : F y => (v (input j hj)).val
     have ne : y ≠ x := fun e => diff (congrArg Subtype.val e.symm)
@@ -173,11 +174,11 @@ theorem H_le_exact_list_ratios {A : Finset ℕ} {M W : ℕ}
     Finset.univ_nonempty (fun _ => prob) (fun _ _ => inv_nonneg.mpr positive.le) ?_ _ ?_ rank ?_
   · simp [prob, nsmul_eq_mul, ne_of_gt positive]
   · intro f _ i hi
-    have h := mem_filter.mp (pl f i hi)
+    have h := mem_filter.mp (valid _ (pl f i hi))
     exact ⟨h.1,h.2.1⟩
   · let ratio := fun ij : (ℕ × Bool) × (ℕ × Bool) =>
-      (((exactList s M (label ij.1) ∩ exactList s M (label ij.2)).card : ℝ) /
-        ((exactList s M (label ij.1)).card * (exactList s M (label ij.2)).card))
+      (((lists (label ij.1) ∩ lists (label ij.2)).card : ℝ) /
+        ((lists (label ij.1)).card * (lists (label ij.2)).card))
     change _ ≤ ∑ ij ∈ P, ratio ij
     unfold P compatiblePairs
     rw [sum_filter]
@@ -205,9 +206,28 @@ theorem H_le_exact_list_ratios {A : Finset ℕ} {M W : ℕ}
       intro p ph pk
       apply Classical.byContradiction
       intro inequ
-      have lh := (mem_filter.mp (pl ω _ hi)).2
-      have lk := (mem_filter.mp (pl ω _ hj)).2
+      have lh := (mem_filter.mp (valid _ (pl ω _ hi))).2
+      have lk := (mem_filter.mp (valid _ (pl ω _ hj))).2
       rw [← same] at lk
       exact incompatible_unitary_requirements ph pk inequ lh.1 lk.1 ⟨lh.2,lk.2⟩
+
+open scoped Classical in
+/-- Uniform per-type scramblings yield a valid exact-list assignment for
+every outcome, and the expected conflict budget is the sum of the
+intersection ratios over pairs of distinct compatible labels. -/
+theorem H_le_exact_list_ratios {A : Finset ℕ} {M W : ℕ}
+    (slots : ExtractedSlots A M W) (s r : ℕ)
+    (bounds : ∀ a ∈ A, 0 < a ∧ a ≤ M)
+    (U : Finset (ℕ × Bool)) (sub : U ⊆ A ×ˢ (univ : Finset Bool)) :
+    let S := A ×ˢ (univ : Finset Bool)
+    let label := fun i : ℕ × Bool => if i.2 then slots.left i.1 else slots.right i.1
+    let P := compatiblePairs U label
+    (∀ i ∈ S, (label i).primeFactors.card ≤ r) →
+    (∀ h, (U.filter (fun i => label i = h)).card ≤ (exactList s M h).card) →
+    (H M A (window s M) : ℝ) ≤
+      2*A.card + ((((S \ U).filter (fun i => 2 ≤ (label i).primeFactors.card)).card : ℝ)
+        + 2*(∑ ij ∈ P, ((exactList s M (label ij.1) ∩ exactList s M (label ij.2)).card : ℝ) /
+          ((exactList s M (label ij.1)).card * (exactList s M (label ij.2)).card)))*r :=
+  H_le_supported_list_ratios slots s r bounds (exactList s M) (fun _ => Subset.rfl) U sub
 
 end Erdos708
