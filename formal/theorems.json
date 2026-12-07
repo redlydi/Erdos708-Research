@@ -809,14 +809,21 @@
     "source": "reports/01-coverings/erdos708-power-level-cover.md",
     "location": "§2, finite cubic regime",
     "statement": "theorem H_le_two_sub_one_of_cube (A : Finset ℕ) (M s : ℕ) (ne : A.Nonempty)\n    (bounds : ∀ a ∈ A, 0 < a ∧ a ≤ M) (large : (2*A.card-1)^3 ≤ M) :\n    H M A (window s M) ≤ 2*A.card-1",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.prime_power_atom_split",
       "Erdos708.interval_multiple_capacity",
       "Erdos708.mixed_block_capacity",
       "Erdos708.greedy_placement",
       "Erdos708.H_deficit_formula"
-    ]
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47764862323",
+    "commit": "ff338a3e24e4f3d0986ad84da5e52d7b1aa70e53"
   },
   {
     "id": "Erdos708.tau_le_two_sub_one_of_cube",
@@ -824,10 +831,69 @@
     "source": "reports/01-coverings/erdos708-power-level-cover.md",
     "location": "§2, finite cubic regime",
     "statement": "theorem tau_le_two_sub_one_of_cube (A : Finset ℕ) (M s : ℕ) (ne : A.Nonempty)\n    (bounds : ∀ a ∈ A, 0 < a ∧ a ≤ M) (large : (2*A.card-1)^3 ≤ M) :\n    tau A (window s M) ≤ 2*A.card-1",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.tau_le_H",
       "Erdos708.H_le_two_sub_one_of_cube"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47764862323",
+    "commit": "ff338a3e24e4f3d0986ad84da5e52d7b1aa70e53"
+  },
+  {
+    "id": "Erdos708.countLevel_window",
+    "lean_file": "Erdos708/MultipleCounts.lean",
+    "source": "reports/01-coverings/erdos708-power-level-cover.md",
+    "location": "§5, count of multiples in a shifted interval",
+    "statement": "theorem countLevel_window (s M q : ℕ) (pos : 0 < q) :\n    countLevel (window s M) q = (s+M)/q - s/q",
+    "status": "UNVERIFIED",
+    "dependencies": []
+  },
+  {
+    "id": "Erdos708.cofactor_gcd_sum",
+    "lean_file": "Erdos708/MultipleCounts.lean",
+    "source": "reports/01-coverings/erdos708-power-level-cover.md",
+    "location": "§4, pairs with an additional label",
+    "statement": "theorem cofactor_gcd_sum (z Q : ℕ) (pos : 0 < z) (S : Finset ℕ)\n    (bound : S ⊆ window 0 Q) :\n    (∑ m ∈ S, z.gcd m) ≤ ((window 0 z).filter (· ∣ z)).card * Q",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.countLevel_window"
     ]
+  },
+  {
+    "id": "Erdos708.countLevel_window_error",
+    "lean_file": "Erdos708/MultipleCounts.lean",
+    "source": "reports/01-coverings/erdos708-power-level-cover.md",
+    "location": "§5, rounding error in multiple counts",
+    "statement": "theorem countLevel_window_error (s M q : ℕ) (pos : 0 < q) :\n    M/q ≤ countLevel (window s M) q ∧ countLevel (window s M) q ≤ M/q+1",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.countLevel_window",
+      "Erdos708.interval_multiple_capacity"
+    ]
+  },
+  {
+    "id": "Erdos708.count_common_multiples",
+    "lean_file": "Erdos708/MultipleCounts.lean",
+    "source": "reports/01-coverings/erdos708-power-level-cover.md",
+    "location": "§5, pairwise collision counts",
+    "statement": "theorem count_common_multiples (s M h k : ℕ) (posh : 0 < h) (posk : 0 < k) :\n    ((window s M).filter (fun b => h ∣ b ∧ k ∣ b)).card ≤ M/(h.lcm k)+1",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.countLevel_window_error"
+    ]
+  },
+  {
+    "id": "Erdos708.incompatible_unitary_requirements",
+    "lean_file": "Erdos708/MultipleCounts.lean",
+    "source": "reports/01-coverings/erdos708-power-level-cover.md",
+    "location": "§5, incompatible exact lists",
+    "statement": "theorem incompatible_unitary_requirements {h k b p : ℕ}\n    (ph : p ∈ h.primeFactors) (pk : p ∈ k.primeFactors)\n    (diff : h.factorization p ≠ k.factorization p)\n    (dh : h ∣ b) (dk : k ∣ b) :\n    ¬ (h.Coprime (b/h) ∧ k.Coprime (b/k))",
+    "status": "UNVERIFIED",
+    "dependencies": []
   }
 ]
