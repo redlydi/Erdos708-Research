@@ -1895,5 +1895,68 @@
     "statement": "theorem tau_largeM_asymptotic (ε : ℝ) (eps : 0 < ε) :\n    ∃ c : ℝ, 0 < c ∧ ∃ N : ℕ, ∀ (A : Finset ℕ) (M s : ℕ),\n      N ≤ A.card →\n      (∀ a ∈ A, 0 < a ∧ a ≤ M) →\n      (A.card : ℝ)^(3/2+ε) ≤ M →\n      (tau A (window s M) : ℝ) ≤ 2*A.card + 304*(A.card : ℝ)^(1-c)",
     "status": "UNVERIFIED",
     "dependencies": []
+  },
+  {
+    "id": "Erdos708.signedH_le_positive_window",
+    "lean_file": "Erdos708/SignedWindow.lean",
+    "source": "reports/01-coverings/erdos708-power-level-cover.md",
+    "location": "§1 and §6, all integer shifts",
+    "statement": "theorem signedH_le_positive_window (A : Finset ℕ) (M : ℕ) (x : ℤ)\n    (bounds : ∀ a ∈ A, 0 < a ∧ a ≤ M) :\n    ∃ s : ℕ, signedH M A (signedWindow x M) ≤ H M A (window s M)",
+    "status": "UNVERIFIED",
+    "dependencies": []
+  },
+  {
+    "id": "Erdos708.signedH_largeM_asymptotic",
+    "lean_file": "Erdos708/SignedWindow.lean",
+    "source": "reports/01-coverings/erdos708-power-level-cover.md",
+    "location": "§1 and §6, all integer shifts",
+    "statement": "theorem signedH_largeM_asymptotic (ε : ℝ) (eps : 0 < ε) :\n    ∃ c : ℝ, 0 < c ∧ ∃ N : ℕ, ∀ (A : Finset ℕ) (M : ℕ) (x : ℤ),\n      N ≤ A.card →\n      (∀ a ∈ A, 0 < a ∧ a ≤ M) →\n      (A.card : ℝ)^(3/2+ε) ≤ M →\n      (signedH M A (signedWindow x M) : ℝ) ≤ 2*A.card + 304*(A.card : ℝ)^(1-c)",
+    "status": "UNVERIFIED",
+    "dependencies": []
+  },
+  {
+    "id": "Erdos708.signedH_le_two_sub_one_of_cube",
+    "lean_file": "Erdos708/SignedWindow.lean",
+    "source": "reports/01-coverings/erdos708-power-level-cover.md",
+    "location": "§1 and §6, all integer shifts",
+    "statement": "theorem signedH_le_two_sub_one_of_cube (A : Finset ℕ) (M : ℕ) (x : ℤ) (ne : A.Nonempty)\n    (bounds : ∀ a ∈ A, 0 < a ∧ a ≤ M) (large : (2*A.card-1)^3 ≤ M) :\n    signedH M A (signedWindow x M) ≤ 2*A.card-1",
+    "status": "UNVERIFIED",
+    "dependencies": []
+  },
+  {
+    "id": "Erdos708.signed_admissible_of_covers",
+    "lean_file": "Erdos708/SignedWindow.lean",
+    "source": "reports/01-coverings/erdos708-power-level-cover.md",
+    "location": "§1 and §6, all integer shifts",
+    "statement": "theorem signed_admissible_of_covers {A : Finset ℕ} {B : Finset ℤ} {M : ℕ}\n    (bounds : ∀ a ∈ A, 0 < a ∧ a ≤ M) (cov : signedCovers M A B) :\n    signedAdmissible A B",
+    "status": "UNVERIFIED",
+    "dependencies": []
+  },
+  {
+    "id": "Erdos708.signedTau_le_signedH",
+    "lean_file": "Erdos708/SignedWindow.lean",
+    "source": "reports/01-coverings/erdos708-power-level-cover.md",
+    "location": "§1 and §6, all integer shifts",
+    "statement": "theorem signedTau_le_signedH (A : Finset ℕ) (M : ℕ) (x : ℤ)\n    (bounds : ∀ a ∈ A, 0 < a ∧ a ≤ M) :\n    signedTau A (signedWindow x M) ≤ signedH M A (signedWindow x M)",
+    "status": "UNVERIFIED",
+    "dependencies": []
+  },
+  {
+    "id": "Erdos708.signedTau_largeM_asymptotic",
+    "lean_file": "Erdos708/SignedWindow.lean",
+    "source": "reports/01-coverings/erdos708-power-level-cover.md",
+    "location": "§1 and §6, all integer shifts",
+    "statement": "theorem signedTau_largeM_asymptotic (ε : ℝ) (eps : 0 < ε) :\n    ∃ c : ℝ, 0 < c ∧ ∃ N : ℕ, ∀ (A : Finset ℕ) (M : ℕ) (x : ℤ),\n      N ≤ A.card →\n      (∀ a ∈ A, 0 < a ∧ a ≤ M) →\n      (A.card : ℝ)^(3/2+ε) ≤ M →\n      (signedTau A (signedWindow x M) : ℝ) ≤ 2*A.card + 304*(A.card : ℝ)^(1-c)",
+    "status": "UNVERIFIED",
+    "dependencies": []
+  },
+  {
+    "id": "Erdos708.sum_levels_map",
+    "lean_file": "Erdos708/Cover.lean",
+    "source": "reports/01-coverings/erdos708-power-level-cover.md",
+    "location": "§1, prime-power levels and product divisibility",
+    "statement": "theorem sum_levels_map {ι : Type*} (S : Finset ι) (g : ι → ℕ) {p K : ℕ} (hp : p.Prime)\n    (pos : ∀ x ∈ S, g x ≠ 0) (bound : ∀ x ∈ S, (g x).factorization p ≤ K) :\n    (∏ x ∈ S, g x).factorization p =\n      ∑ j ∈ Icc 1 K, (S.filter (fun x => p^j ∣ g x)).card",
+    "status": "UNVERIFIED",
+    "dependencies": []
   }
 ]

@@ -29,3 +29,4 @@ import Erdos708.IndependentAssignment
 import Erdos708.GcdAssembly
 import Erdos708.LargeM
 import Erdos708.LargeMAsymptotic
+import Erdos708.SignedWindow
