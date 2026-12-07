@@ -1113,10 +1113,17 @@
     "source": "reports/01-coverings/erdos708-power-level-cover.md",
     "location": "§5, exact-list counts and overflow, (2)–(3)",
     "statement": "theorem exactList_inclusion_exclusion (s M h : ℕ) (pos : 0 < h) :\n    ((exactList s M h).card : ℤ) =\n      ∑ T ∈ h.primeFactors.powerset,\n        (-1 : ℤ)^T.card * (countLevel (window s M) (h*T.prod id) : ℤ)",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.unitary_profile_iff"
-    ]
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "b454c16bb1ddc716cb0e8742000343687d1c3316",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47766827086"
   },
   {
     "id": "Erdos708.exactList_shift_error",
@@ -1124,11 +1131,18 @@
     "source": "reports/01-coverings/erdos708-power-level-cover.md",
     "location": "§5, exact-list counts and overflow, (2)–(3)",
     "statement": "theorem exactList_shift_error (s t M h : ℕ) (pos : 0 < h) :\n    |((exactList s M h).card : ℤ) - (exactList t M h).card| ≤\n      (2 : ℤ)^h.primeFactors.card",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.exactList_inclusion_exclusion",
       "Erdos708.countLevel_window_error"
-    ]
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "b454c16bb1ddc716cb0e8742000343687d1c3316",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47766827086"
   },
   {
     "id": "Erdos708.exactList_euler_error",
@@ -1136,11 +1150,18 @@
     "source": "reports/01-coverings/erdos708-power-level-cover.md",
     "location": "§5, exact-list counts and overflow, (2)–(3)",
     "statement": "theorem exactList_euler_error (s M h : ℕ) (pos : 0 < h) :\n    |((exactList s M h).card : ℝ) -\n        (M : ℝ)/h * ∏ p ∈ h.primeFactors, (1 - 1/(p : ℝ))| ≤\n      (2 : ℝ)^h.primeFactors.card",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.exactList_inclusion_exclusion",
       "Erdos708.countLevel_window_error"
-    ]
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "b454c16bb1ddc716cb0e8742000343687d1c3316",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47766827086"
   },
   {
     "id": "Erdos708.exactList_overflow",
@@ -1148,10 +1169,17 @@
     "source": "reports/01-coverings/erdos708-power-level-cover.md",
     "location": "§5, exact-list counts and overflow, (2)–(3)",
     "statement": "theorem exactList_overflow (A : Finset ℕ) (s M h μ : ℕ) (pos : 0 < h)\n    (source : A ⊆ window 0 M) (freq : μ ≤ unitaryFrequency A h) :\n    μ - (exactList s M h).card ≤ 2^h.primeFactors.card",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.exactList_shift_error"
-    ]
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "b454c16bb1ddc716cb0e8742000343687d1c3316",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47766827086"
   },
   {
     "id": "Erdos708.total_overflow_bound",
@@ -1159,7 +1187,45 @@
     "source": "reports/01-coverings/erdos708-power-level-cover.md",
     "location": "§5, exact-list counts and overflow, (2)–(3)",
     "statement": "theorem total_overflow_bound {ι : Type*} (D : Finset ι) (capacity freq : ι → ℕ)\n    (minSize err n : ℕ) (sizes : ∀ i ∈ D, minSize ≤ capacity i)\n    (overflow : ∀ i ∈ D, freq i - capacity i ≤ err)\n    (total : (∑ i ∈ D, freq i) ≤ n) :\n    minSize * (∑ i ∈ D, (freq i - capacity i)) ≤ n*err",
+    "status": "FORMALLY VERIFIED",
+    "dependencies": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "b454c16bb1ddc716cb0e8742000343687d1c3316",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47766827086"
+  },
+  {
+    "id": "Erdos708.exactList_collision_bound",
+    "lean_file": "Erdos708/Collision.lean",
+    "source": "reports/01-coverings/erdos708-power-level-cover.md",
+    "location": "§§5–6, collision bound, pruning and repair",
+    "statement": "theorem exactList_collision_bound (s M h k : ℕ) (c : ℝ)\n    (pm : 0 < M) (ph : 0 < h) (pk : 0 < k) (pc : 0 < c)\n    (sizeh : c*((M : ℝ)/h) ≤ (exactList s M h).card)\n    (sizek : c*((M : ℝ)/k) ≤ (exactList s M k).card) :\n    (((exactList s M h ∩ exactList s M k).card : ℝ) /\n      ((exactList s M h).card * (exactList s M k).card)) ≤\n      (((h.gcd k : ℕ) : ℝ)/M + (h : ℝ)*k/(M : ℝ)^2) / c^2",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.count_common_multiples"
+    ]
+  },
+  {
+    "id": "Erdos708.prune_conflict_pairs",
+    "lean_file": "Erdos708/Collision.lean",
+    "source": "reports/01-coverings/erdos708-power-level-cover.md",
+    "location": "§§5–6, collision bound, pruning and repair",
+    "statement": "theorem prune_conflict_pairs {ι : Type*} [DecidableEq ι] (S : Finset ι)\n    (pairs : Finset (ι × ι)) :\n    ∃ T ⊆ S, S.card ≤ T.card + 2*pairs.card ∧\n      ∀ e ∈ pairs, e.1 ∉ T ∧ e.2 ∉ T",
     "status": "UNVERIFIED",
     "dependencies": []
+  },
+  {
+    "id": "Erdos708.H_le_slot_repair",
+    "lean_file": "Erdos708/Collision.lean",
+    "source": "reports/01-coverings/erdos708-power-level-cover.md",
+    "location": "§§5–6, collision bound, pruning and repair",
+    "statement": "theorem H_le_slot_repair {ι : Type*} [DecidableEq ι] (A : Finset ℕ) (s M : ℕ)\n    (bounds : ∀ a ∈ A, 0 < a ∧ a ≤ M)\n    (S K : Finset ι) (row label point : ι → ℕ)\n    (owns : ∀ a ∈ A, ∀ p : ℕ, p.Prime → ∀ j : ℕ, 0 < j → p^j ∣ a →\n      ∃ i ∈ S, row i = a ∧ p^j ∣ label i)\n    (place : ∀ i ∈ K, point i ∈ window s M ∧ label i ∣ point i)\n    (labelpos : ∀ i ∈ S, 0 < label i)\n    (conflictFree : ∀ p : ℕ, p.Prime → Set.InjOn point\n      (↑(K.filter (fun i => p ∣ label i)) : Set ι)) :\n    H M A (window s M) ≤ K.card + ∑ i ∈ S \\ K, (label i).primeFactors.card",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.H_deficit_formula"
+    ]
   }
 ]
