@@ -971,8 +971,15 @@
     "source": "reports/01-coverings/erdos708-power-level-cover.md",
     "location": "§§2–4, unitary extraction and the main/final label gcd budget",
     "statement": "theorem unitary_iff_exponents {d a : ℕ} (apos : 0 < a) (div : d ∣ a) :\n    Unitary d a ↔ ∀ p ∈ d.primeFactors, d.factorization p = a.factorization p",
-    "status": "UNVERIFIED",
-    "dependencies": []
+    "status": "FORMALLY VERIFIED",
+    "dependencies": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "a25ac2d9fbdc0d6ac7c345a492e3b7cb0b1ffec6",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47766333243"
   },
   {
     "id": "Erdos708.unitary_trans",
@@ -980,10 +987,17 @@
     "source": "reports/01-coverings/erdos708-power-level-cover.md",
     "location": "§§2–4, unitary extraction and the main/final label gcd budget",
     "statement": "theorem unitary_trans {d b a : ℕ} (apos : 0 < a) (db : Unitary d b) (ba : Unitary b a) :\n    Unitary d a",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.unitary_iff_exponents"
-    ]
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "a25ac2d9fbdc0d6ac7c345a492e3b7cb0b1ffec6",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47766333243"
   },
   {
     "id": "Erdos708.compatible_gcd_unitary",
@@ -991,10 +1005,17 @@
     "source": "reports/01-coverings/erdos708-power-level-cover.md",
     "location": "§§2–4, unitary extraction and the main/final label gcd budget",
     "statement": "theorem compatible_gcd_unitary {z k : ℕ} (hz : 0 < z) (hk : 0 < k)\n    (compatible : ∀ p ∈ z.primeFactors, p ∈ k.primeFactors →\n      z.factorization p = k.factorization p) :\n    Unitary (z.gcd k) z ∧ Unitary (z.gcd k) k",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.unitary_iff_exponents"
-    ]
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "a25ac2d9fbdc0d6ac7c345a492e3b7cb0b1ffec6",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47766333243"
   },
   {
     "id": "Erdos708.earlier_collision_light",
@@ -1002,11 +1023,18 @@
     "source": "reports/01-coverings/erdos708-power-level-cover.md",
     "location": "§§2–4, unitary extraction and the main/final label gcd budget",
     "statement": "theorem earlier_collision_light {A D : Finset ℕ} {a z k W : ℕ}\n    (apos : 0 < a) (hz : 0 < z) (ka : Unitary k a)\n    (survives : ¬ Unitary z a)\n    (closed : ∀ t, 1 < t → Unitary t z → t ∈ D)\n    (least : ∀ t ∈ D, t < z → t * unitaryFrequency A t < W)\n    (compatible : ∀ p ∈ z.primeFactors, p ∈ k.primeFactors →\n      z.factorization p = k.factorization p)\n    (overlap : 1 < z.gcd k) :\n    Unitary (z.gcd k) a ∧ z.gcd k * unitaryFrequency A (z.gcd k) < W",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.compatible_gcd_unitary",
       "Erdos708.unitary_trans"
-    ]
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "a25ac2d9fbdc0d6ac7c345a492e3b7cb0b1ffec6",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47766333243"
   },
   {
     "id": "Erdos708.light_gcd_sum",
@@ -1014,8 +1042,15 @@
     "source": "reports/01-coverings/erdos708-power-level-cover.md",
     "location": "§§2–4, unitary extraction and the main/final label gcd budget",
     "statement": "theorem light_gcd_sum {ι : Type*} [DecidableEq ι] (A : Finset ℕ) (S : Finset ι)\n    (row label : ι → ℕ) (z W : ℕ) (hz : 0 < z)\n    (inA : ∀ i ∈ S, row i ∈ A)\n    (slots : ∀ a ∈ A, (S.filter (fun i => row i = a)).card ≤ 2)\n    (light : ∀ i ∈ S, Unitary (z.gcd (label i)) (row i) ∧\n      z.gcd (label i) * unitaryFrequency A (z.gcd (label i)) < W) :\n    (∑ i ∈ S, z.gcd (label i)) ≤\n      ((window 0 z).filter (· ∣ z)).card * (2*W)",
-    "status": "UNVERIFIED",
-    "dependencies": []
+    "status": "FORMALLY VERIFIED",
+    "dependencies": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "a25ac2d9fbdc0d6ac7c345a492e3b7cb0b1ffec6",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47766333243"
   },
   {
     "id": "Erdos708.least_heavy_unitary",
@@ -1023,8 +1058,15 @@
     "source": "reports/01-coverings/erdos708-power-level-cover.md",
     "location": "§§2–4, unitary extraction and the main/final label gcd budget",
     "statement": "theorem least_heavy_unitary (A D : Finset ℕ) (W : ℕ)\n    (existsHeavy : ∃ t ∈ D, W ≤ t*unitaryFrequency A t) :\n    ∃ z ∈ D, W ≤ z*unitaryFrequency A z ∧\n      ∀ t ∈ D, t < z → t*unitaryFrequency A t < W",
-    "status": "UNVERIFIED",
-    "dependencies": []
+    "status": "FORMALLY VERIFIED",
+    "dependencies": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "a25ac2d9fbdc0d6ac7c345a492e3b7cb0b1ffec6",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47766333243"
   },
   {
     "id": "Erdos708.later_label_gcd_sum",
@@ -1032,11 +1074,18 @@
     "source": "reports/01-coverings/erdos708-power-level-cover.md",
     "location": "§§2–4, unitary extraction and the main/final label gcd budget",
     "statement": "theorem later_label_gcd_sum {ι : Type*} [DecidableEq ι] (A D : Finset ℕ) (S : Finset ι)\n    (row label : ι → ℕ) (z W : ℕ) (hz : 0 < z)\n    (inA : ∀ i ∈ S, row i ∈ A)\n    (slots : ∀ a ∈ A, (S.filter (fun i => row i = a)).card ≤ 2)\n    (closed : ∀ t, 1 < t → Unitary t z → t ∈ D)\n    (least : ∀ t ∈ D, t < z → t * unitaryFrequency A t < W)\n    (later : ∀ i ∈ S, 0 < row i ∧ Unitary (label i) (row i) ∧ ¬ Unitary z (row i))\n    (compat : ∀ i ∈ S, ∀ p ∈ z.primeFactors, p ∈ (label i).primeFactors →\n      z.factorization p = (label i).factorization p)\n    (overlap : ∀ i ∈ S, 1 < z.gcd (label i)) :\n    (∑ i ∈ S, z.gcd (label i)) ≤ ((window 0 z).filter (· ∣ z)).card * (2*W)",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.earlier_collision_light",
       "Erdos708.light_gcd_sum"
-    ]
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "a25ac2d9fbdc0d6ac7c345a492e3b7cb0b1ffec6",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47766333243"
   },
   {
     "id": "Erdos708.terminal_label_gcd_sum",
@@ -1044,11 +1093,73 @@
     "source": "reports/01-coverings/erdos708-power-level-cover.md",
     "location": "§§2–4, unitary extraction and the main/final label gcd budget",
     "statement": "theorem terminal_label_gcd_sum {ι : Type*} [DecidableEq ι] (A D : Finset ℕ) (S : Finset ι)\n    (row label : ι → ℕ) (z W : ℕ) (hz : 0 < z)\n    (inA : ∀ i ∈ S, row i ∈ A)\n    (slots : ∀ a ∈ A, (S.filter (fun i => row i = a)).card ≤ 2)\n    (closed : ∀ t, 1 < t → Unitary t z → t ∈ D)\n    (stopped : ∀ t ∈ D, t * unitaryFrequency A t < W)\n    (unitary : ∀ i ∈ S, 0 < row i ∧ Unitary (label i) (row i))\n    (compat : ∀ i ∈ S, ∀ p ∈ z.primeFactors, p ∈ (label i).primeFactors →\n      z.factorization p = (label i).factorization p)\n    (overlap : ∀ i ∈ S, 1 < z.gcd (label i)) :\n    (∑ i ∈ S, z.gcd (label i)) ≤ ((window 0 z).filter (· ∣ z)).card * (2*W)",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.compatible_gcd_unitary",
       "Erdos708.unitary_trans",
       "Erdos708.light_gcd_sum"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "a25ac2d9fbdc0d6ac7c345a492e3b7cb0b1ffec6",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47766333243"
+  },
+  {
+    "id": "Erdos708.exactList_inclusion_exclusion",
+    "lean_file": "Erdos708/ExactLists.lean",
+    "source": "reports/01-coverings/erdos708-power-level-cover.md",
+    "location": "§5, exact-list counts and overflow, (2)–(3)",
+    "statement": "theorem exactList_inclusion_exclusion (s M h : ℕ) (pos : 0 < h) :\n    ((exactList s M h).card : ℤ) =\n      ∑ T ∈ h.primeFactors.powerset,\n        (-1 : ℤ)^T.card * (countLevel (window s M) (h*T.prod id) : ℤ)",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.unitary_profile_iff"
     ]
+  },
+  {
+    "id": "Erdos708.exactList_shift_error",
+    "lean_file": "Erdos708/ExactLists.lean",
+    "source": "reports/01-coverings/erdos708-power-level-cover.md",
+    "location": "§5, exact-list counts and overflow, (2)–(3)",
+    "statement": "theorem exactList_shift_error (s t M h : ℕ) (pos : 0 < h) :\n    |((exactList s M h).card : ℤ) - (exactList t M h).card| ≤\n      (2 : ℤ)^h.primeFactors.card",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.exactList_inclusion_exclusion",
+      "Erdos708.countLevel_window_error"
+    ]
+  },
+  {
+    "id": "Erdos708.exactList_euler_error",
+    "lean_file": "Erdos708/ExactLists.lean",
+    "source": "reports/01-coverings/erdos708-power-level-cover.md",
+    "location": "§5, exact-list counts and overflow, (2)–(3)",
+    "statement": "theorem exactList_euler_error (s M h : ℕ) (pos : 0 < h) :\n    |((exactList s M h).card : ℝ) -\n        (M : ℝ)/h * ∏ p ∈ h.primeFactors, (1 - 1/(p : ℝ))| ≤\n      (2 : ℝ)^h.primeFactors.card",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.exactList_inclusion_exclusion",
+      "Erdos708.countLevel_window_error"
+    ]
+  },
+  {
+    "id": "Erdos708.exactList_overflow",
+    "lean_file": "Erdos708/ExactLists.lean",
+    "source": "reports/01-coverings/erdos708-power-level-cover.md",
+    "location": "§5, exact-list counts and overflow, (2)–(3)",
+    "statement": "theorem exactList_overflow (A : Finset ℕ) (s M h μ : ℕ) (pos : 0 < h)\n    (source : A ⊆ window 0 M) (freq : μ ≤ unitaryFrequency A h) :\n    μ - (exactList s M h).card ≤ 2^h.primeFactors.card",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.exactList_shift_error"
+    ]
+  },
+  {
+    "id": "Erdos708.total_overflow_bound",
+    "lean_file": "Erdos708/ExactLists.lean",
+    "source": "reports/01-coverings/erdos708-power-level-cover.md",
+    "location": "§5, exact-list counts and overflow, (2)–(3)",
+    "statement": "theorem total_overflow_bound {ι : Type*} (D : Finset ι) (capacity freq : ι → ℕ)\n    (minSize err n : ℕ) (sizes : ∀ i ∈ D, minSize ≤ capacity i)\n    (overflow : ∀ i ∈ D, freq i - capacity i ≤ err)\n    (total : (∑ i ∈ D, freq i) ≤ n) :\n    minSize * (∑ i ∈ D, (freq i - capacity i)) ≤ n*err",
+    "status": "UNVERIFIED",
+    "dependencies": []
   }
 ]

@@ -18,3 +18,4 @@ import Erdos708.Cap
 import Erdos708.Cubic
 import Erdos708.MultipleCounts
 import Erdos708.Extraction
+import Erdos708.ExactLists
