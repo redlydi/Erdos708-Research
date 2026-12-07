@@ -829,7 +829,12 @@
     "source_id": "reports/01-coverings/erdos708-power-level-cover.md@9",
     "role": "candidate assertion",
     "duplicate_of": null,
-    "status": "UNVERIFIED"
+    "status": "FORMALLY VERIFIED",
+    "lean_theorem": "Erdos708.signedH_largeM_asymptotic",
+    "lean_theorems": [
+      "Erdos708.signedH_largeM_asymptotic",
+      "Erdos708.signedH_le_two_sub_one_of_cube"
+    ]
   },
   {
     "source_id": "reports/01-coverings/erdos708-power-level-cover.md@13",

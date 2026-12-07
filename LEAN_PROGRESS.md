@@ -59,3 +59,13 @@ For each integer k > 0, the divisor count satisfies d(h)^k ≤ (k^k)^(2^k) h for
 A two-space product count now gives the exact intersection ratio for the coincidence mass of distinct types. Remaining for the large-M theorem are the full chronological gcd aggregation for the constructed slots, the dependent product distribution over all types, and uniform exponent and rounding estimates.
 
 The full build and transitive axiom audit verified all 105 registered declarations at 084c797. [CI evidence](https://github.com/redlydi/Erdos708-Research/actions/runs/47855786836)
+
+## The large-M power saving is complete
+
+For every ε > 0, the kernel checks H(A,I) ≤ 2n + 304 n^(1−cε) at M ≥ n^(3/2+ε), with cε = min(ε,1)/8 and a threshold for n depending only on ε. The chronological extraction rank establishes the global ordered gcd budget. A finite product of independent scramblings preserves within-type injectivity and gives the exact intersection ratio for distinct types. With these in place, the finite bound combines overflow and collision pruning. The exponent calculation uses t = n^(min(ε,1)/32) and rounded parameters W = ceil(M/t⁸), L = ceil(M/(sqrt(n)t⁸)), and B = floor(t). [Finite bound](Erdos708/LargeM.lean) · [Uniform power saving](Erdos708/LargeMAsymptotic.lean)
+
+Translation by a common multiple of the tested levels extends the covering bound to every integer interval, including those containing zero. The same extension gives the cubic bound. The signed product reduction sums valuations over the original indices, so opposite signs with equal absolute values are both counted. It also handles a selected zero directly. [Signed objectives and bounds](Erdos708/SignedWindow.lean)
+
+For the next range with polynomially bounded shifts, the cofactor multiplicity bound W·h·μ(h) ≤ Mn and the resulting expected pointwise load bound are checked. The next step is to retain the common-atom square bound through the unitary-divisor construction and use it to bound nonadditional collisions. The strict dense extension, shift certificates and global inequality (11) retain their previous status. [Bounded-shift load](Erdos708/BoundedShiftLoad.lean)
+
+The full build and transitive axiom audit verified all 128 registered declarations at 925ac0b. [CI evidence](https://github.com/redlydi/Erdos708-Research/actions/runs/47862429888)
