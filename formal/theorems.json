@@ -895,5 +895,25 @@
     "statement": "theorem incompatible_unitary_requirements {h k b p : ℕ}\n    (ph : p ∈ h.primeFactors) (pk : p ∈ k.primeFactors)\n    (diff : h.factorization p ≠ k.factorization p)\n    (dh : h ∣ b) (dk : k ∣ b) :\n    ¬ (h.Coprime (b/h) ∧ k.Coprime (b/k))",
     "status": "UNVERIFIED",
     "dependencies": []
+  },
+  {
+    "id": "Erdos708.unitary_profile_iff",
+    "lean_file": "Erdos708/MultipleCounts.lean",
+    "source": "reports/01-coverings/erdos708-power-level-cover.md",
+    "location": "§5, exact unitary lists",
+    "statement": "theorem unitary_profile_iff {h b : ℕ} (pos : 0 < h) (div : h ∣ b) :\n    h.Coprime (b/h) ↔ ∀ p ∈ h.primeFactors, ¬ h*p ∣ b",
+    "status": "UNVERIFIED",
+    "dependencies": []
+  },
+  {
+    "id": "Erdos708.extracted_cofactor_gcd_sum",
+    "lean_file": "Erdos708/MultipleCounts.lean",
+    "source": "reports/01-coverings/erdos708-power-level-cover.md",
+    "location": "§§3–4, additional-label contribution summed over extracted groups",
+    "statement": "theorem extracted_cofactor_gcd_sum (z M W n : ℕ) (posz : 0 < z)\n    (D : Finset ℕ) (C : ℕ → Finset ℕ)\n    (bound : ∀ d ∈ D, C d ⊆ window 0 (M/d))\n    (heavy : ∀ d ∈ D, W ≤ d * (C d).card)\n    (total : (∑ d ∈ D, (C d).card) ≤ n) :\n    W * (∑ d ∈ D, ∑ m ∈ C d, z.gcd m) ≤\n      ((window 0 z).filter (· ∣ z)).card * (M*n)",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.cofactor_gcd_sum"
+    ]
   }
 ]

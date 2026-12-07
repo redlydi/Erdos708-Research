@@ -103,4 +103,48 @@ theorem incompatible_unitary_requirements {h k b p : ℕ}
   rw [Nat.mul_comm, Nat.div_mul_cancel dk] at ek
   exact diff (eh.symm.trans ek)
 
+/-- Exact unitary lists are the multiples of h after excluding the
+multiples of hp for each distinct prime divisor p of h. -/
+theorem unitary_profile_iff {h b : ℕ} (pos : 0 < h) (div : h ∣ b) :
+    h.Coprime (b/h) ↔ ∀ p ∈ h.primeFactors, ¬ h*p ∣ b := by
+  classical
+  have cancel (p : ℕ) : h*p ∣ b ↔ p ∣ b/h := by
+    conv_lhs => rw [← Nat.div_mul_cancel div, Nat.mul_comm h p]
+    exact Nat.mul_dvd_mul_iff_right pos
+  constructor
+  · intro cop p hp bad
+    exact (Nat.prime_of_mem_primeFactors hp).coprime_iff_not_dvd.mp
+      (cop.of_dvd_left (Nat.dvd_of_mem_primeFactors hp)) ((cancel p).mp bad)
+  · intro clean
+    by_contra no
+    obtain ⟨p,hp,ph,pq⟩ := Nat.Prime.not_coprime_iff_dvd.mp no
+    exact clean p (Nat.mem_primeFactors.mpr ⟨hp,ph,pos.ne'⟩) ((cancel p).mpr pq)
+
+/-- Summing the additional-label gcd estimate over extracted groups.
+The frequency condition W ≤ d |G_d| and the total size bound account
+for all groups, even if numerical cofactors recur across groups. -/
+theorem extracted_cofactor_gcd_sum (z M W n : ℕ) (posz : 0 < z)
+    (D : Finset ℕ) (C : ℕ → Finset ℕ)
+    (bound : ∀ d ∈ D, C d ⊆ window 0 (M/d))
+    (heavy : ∀ d ∈ D, W ≤ d * (C d).card)
+    (total : (∑ d ∈ D, (C d).card) ≤ n) :
+    W * (∑ d ∈ D, ∑ m ∈ C d, z.gcd m) ≤
+      ((window 0 z).filter (· ∣ z)).card * (M*n) := by
+  let e := ((window 0 z).filter (· ∣ z)).card
+  calc
+    _ = ∑ d ∈ D, W * ∑ m ∈ C d, z.gcd m := mul_sum ..
+    _ ≤ ∑ d ∈ D, e * (M*(C d).card) := by
+      apply sum_le_sum
+      intro d hd
+      have gcd := cofactor_gcd_sum z (M/d) posz (C d) (bound d hd)
+      calc W * (∑ m ∈ C d, z.gcd m) ≤ W * (e*(M/d)) := Nat.mul_le_mul_left _ gcd
+           _ = e * ((M/d)*W) := by ac_rfl
+           _ ≤ e * ((M/d)*(d*(C d).card)) :=
+             Nat.mul_le_mul_left _ (Nat.mul_le_mul_left _ (heavy d hd))
+           _ = e * ((M/d*d)*(C d).card) := by rw [Nat.mul_assoc]
+           _ ≤ e * (M*(C d).card) :=
+             Nat.mul_le_mul_left _ (Nat.mul_le_mul_right _ (Nat.div_mul_le_self M d))
+    _ = e * (M * ∑ d ∈ D, (C d).card) := by simp only [mul_sum]
+    _ ≤ _ := Nat.mul_le_mul_left _ (Nat.mul_le_mul_left _ total)
+
 end Erdos708
