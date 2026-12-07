@@ -1,5 +1,20 @@
 [
   {
+    "id": "finite-cubic-cover",
+    "source": "reports/01-coverings/erdos708-power-level-cover.md",
+    "lines": [
+      23,
+      23
+    ],
+    "original": "При M≥(2n−1)^3 выбираем кратное одного полного модуля, остальные разбиваем описанным способом. Каждому смешанному блоку можно дать свою новую точку: кратных у него ≥2n−1. Блоки из одного атома откладываем. Для любого p и любого j число ещё не покрытых строк на этом уровне не больше числа отложенных атомов с основанием p. Действительно, каждый исходный p-показатель целиком принадлежал одному блоку, а выбранные для размещённых блоков точки различны. По тождеству §1 расход ≤1+2(n−1). Именно сохранение степеней целиком позволяет сделать вывод о H.",
+    "status": "FORMALLY VERIFIED",
+    "verified_components": [
+      "Erdos708.H_le_two_sub_one_of_cube",
+      "Erdos708.tau_le_two_sub_one_of_cube"
+    ],
+    "required_inputs": []
+  },
+  {
     "id": "large-M",
     "source": "reports/01-coverings/erdos708-power-level-cover.md",
     "lines": [
@@ -16,9 +31,12 @@
       "Erdos708.H_deficit_formula",
       "Erdos708.prime_power_atom_split",
       "Erdos708.mixed_block_capacity",
-      "Erdos708.greedy_placement"
+      "Erdos708.greedy_placement",
+      "Erdos708.H_le_two_sub_one_of_cube",
+      "Erdos708.extracted_cofactor_gcd_sum",
+      "Erdos708.incompatible_unitary_requirements"
     ],
-    "next_goal": "Index the two block positions per source row and allocate the reserve and mixed blocks. Show that the sum of residual suprema is bounded by the number of postponed singleton atoms. This closes the finite cubic regime before the asymptotic collision analysis.",
+    "next_goal": "Formalize the least-heavy-divisor extraction invariant for the earlier/later group collision sum, then the exact-representative counting and randomized placement in the range below the cubic threshold.",
     "required_inputs": []
   },
   {

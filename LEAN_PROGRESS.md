@@ -25,3 +25,13 @@ The CI artifact includes the transitive axiom audit and the graph of local decla
 Reproduce with the Lean version in lean-toolchain. Run the module-level Mathlib cache command from [.github/workflows/lean.yml](.github/workflows/lean.yml), then run `lake build` and `python3 formal/audit.py`. The latter writes `formal-evidence.json` with the checked SHA, axiom sets and dependency graph.
 
 The full build and the axiom audit verified all 49 registered public theorems at 0db8213. The source intake now links 30 entries to checked theorems, including the duplicate historical Window entries. [CI evidence](https://github.com/redlydi/Erdos708-Research/actions/runs/47763968842)
+
+## Finite cubic theorem and the additional-label estimate
+
+The finite cubic case is complete. For nonempty A with positive entries at most M and M ≥ (2|A|−1)³, `H_le_two_sub_one_of_cube` proves H ≤ 2|A|−1 uniformly over positive shifted windows. The proof separates slots from numerical block values. The reserved multiple and the images of placed mixed slots pay their levels injectively. Each postponed singleton slot belongs to exactly one prime base, so the sum of residual suprema is at most the number of postponed slots. `tau_le_two_sub_one_of_cube` follows from τ ≤ H. [Cubic proof](Erdos708/Cubic.lean) · [CI at ff338a3](https://github.com/redlydi/Erdos708-Research/actions/runs/47764862323)
+
+The next module proves exact shifted counts and bounds them between floor(M/q) and floor(M/q)+1. It also checks the exact exclusion test for unitary representatives, the collision bound via the lcm, and the sum of the gcd contributions for extracted additional labels. The least-heavy-divisor invariant for pairs of main and final labels, the size estimates for exact lists and the stochastic assignment remain to be formalized. [Proofs](Erdos708/MultipleCounts.lean)
+
+Use `lake env lean Erdos708/Cubic.lean` or `lake env lean Erdos708/MultipleCounts.lean` after building dependencies. The full reproduction still uses `lake build` and `python3 formal/audit.py`.
+
+The full build and axiom audit verified all 58 registered declarations at 9c285ee. [CI evidence](https://github.com/redlydi/Erdos708-Research/actions/runs/47765234137)
