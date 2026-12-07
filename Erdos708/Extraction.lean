@@ -182,4 +182,54 @@ theorem terminal_label_gcd_sum {ι : Type*} [DecidableEq ι] (A D : Finset ℕ) 
   have gcd := compatible_gcd_unitary hz (Nat.pos_of_dvd_of_pos u.1 pos) (compat i hi)
   exact ⟨unitary_trans pos gcd.2 u,stopped _ (closed _ (overlap i hi) gcd.1)⟩
 
+/-- A trace of least-heavy selections. Each transition deletes precisely
+the rows divisible by the selected label in the unitary sense. -/
+inductive ExtractionTrace (D : Finset ℕ) (W : ℕ) :
+    Finset ℕ → List ℕ → Finset ℕ → Prop
+  | stop {A} (light : ∀ t ∈ D, t * unitaryFrequency A t < W) :
+      ExtractionTrace D W A [] A
+  | step {A Z R z}
+      (eligible : z ∈ D) (heavy : W ≤ z * unitaryFrequency A z)
+      (least : ∀ t ∈ D, t < z → t * unitaryFrequency A t < W)
+      (tail : ExtractionTrace D W (A.filter (fun a => ¬ Unitary z a)) Z R) :
+      ExtractionTrace D W A (z :: Z) R
+
+/-- Positive thresholds yield a terminating extraction. A selected group
+is nonempty, so the remaining source set strictly decreases. -/
+theorem extraction_trace_exists (D A : Finset ℕ) (W : ℕ) (pos : 0 < W) :
+    ∃ Z R, ExtractionTrace D W A Z R := by
+  classical
+  induction A using Finset.strongInduction with
+  | H A ih =>
+    by_cases heavy : ∃ t ∈ D, W ≤ t*unitaryFrequency A t
+    · obtain ⟨z,zd,zh,zmin⟩ := least_heavy_unitary A D W heavy
+      have positive : 0 < unitaryFrequency A z :=
+        Nat.pos_of_mul_pos_left (pos.trans_le zh)
+      obtain ⟨a,ha⟩ := card_pos.mp positive
+      have yes := mem_filter.mp ha
+      have smaller : A.filter (fun a => ¬ Unitary z a) ⊂ A := by
+        apply ssubset_iff_subset_ne.mpr
+        refine ⟨filter_subset _ _,?_⟩
+        intro eq
+        have member : a ∈ A.filter (fun a => ¬ Unitary z a) := eq.symm ▸ yes.1
+        exact (mem_filter.mp member).2 yes.2
+      obtain ⟨Z,R,trace⟩ := ih _ smaller
+      exact ⟨z :: Z,R,ExtractionTrace.step zd zh zmin trace⟩
+    · exact ⟨[],A,ExtractionTrace.stop fun t ht => lt_of_not_ge (fun h => heavy ⟨t,ht,h⟩)⟩
+
+/-- All terminal rows are present at every preceding stage. -/
+theorem extraction_terminal_subset {D A R : Finset ℕ} {W : ℕ} {Z : List ℕ}
+    (trace : ExtractionTrace D W A Z R) : R ⊆ A := by
+  induction trace with
+  | stop => exact Finset.Subset.rfl
+  | step _ _ _ _ ih => exact ih.trans (filter_subset _ _)
+
+/-- The positive extraction threshold is not attained at the terminal state. -/
+theorem extraction_terminal_light {D A R : Finset ℕ} {W : ℕ} {Z : List ℕ}
+    (trace : ExtractionTrace D W A Z R) :
+    ∀ t ∈ D, t * unitaryFrequency R t < W := by
+  induction trace with
+  | stop h => exact h
+  | step _ _ _ _ ih => exact ih
+
 end Erdos708

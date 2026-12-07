@@ -1254,5 +1254,32 @@
     "statement": "theorem embedding_marginal_card {α β : Type*} [Fintype β] [Fintype (α ↪ β)]\n    (a : α) (b : β) :\n    (letI := Classical.decEq β; ((univ : Finset (α ↪ β)).filter (fun (f : α ↪ β) => f a = b)).card) * Fintype.card β =\n      Fintype.card (α ↪ β)",
     "status": "UNVERIFIED",
     "dependencies": []
+  },
+  {
+    "id": "Erdos708.extraction_trace_exists",
+    "lean_file": "Erdos708/Extraction.lean",
+    "source": "reports/01-coverings/erdos708-power-level-cover.md",
+    "location": "§§2–4, unitary extraction and the main/final label gcd budget",
+    "statement": "theorem extraction_trace_exists (D A : Finset ℕ) (W : ℕ) (pos : 0 < W) :\n    ∃ Z R, ExtractionTrace D W A Z R",
+    "status": "UNVERIFIED",
+    "dependencies": []
+  },
+  {
+    "id": "Erdos708.extraction_terminal_subset",
+    "lean_file": "Erdos708/Extraction.lean",
+    "source": "reports/01-coverings/erdos708-power-level-cover.md",
+    "location": "§§2–4, unitary extraction and the main/final label gcd budget",
+    "statement": "theorem extraction_terminal_subset {D A R : Finset ℕ} {W : ℕ} {Z : List ℕ}\n    (trace : ExtractionTrace D W A Z R) : R ⊆ A",
+    "status": "UNVERIFIED",
+    "dependencies": []
+  },
+  {
+    "id": "Erdos708.extraction_terminal_light",
+    "lean_file": "Erdos708/Extraction.lean",
+    "source": "reports/01-coverings/erdos708-power-level-cover.md",
+    "location": "§§2–4, unitary extraction and the main/final label gcd budget",
+    "statement": "theorem extraction_terminal_light {D A R : Finset ℕ} {W : ℕ} {Z : List ℕ}\n    (trace : ExtractionTrace D W A Z R) :\n    ∀ t ∈ D, t * unitaryFrequency R t < W",
+    "status": "UNVERIFIED",
+    "dependencies": []
   }
 ]
