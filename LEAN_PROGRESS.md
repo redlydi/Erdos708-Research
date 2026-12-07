@@ -47,3 +47,15 @@ The collision ratio has an explicit estimate in terms of the two list sizes. Rem
 The next work is to instantiate the actual slot construction, package the independent injection spaces, and prove the divisor estimates and exponent arithmetic with uniform constants. The full asymptotic theorem remains partially formalized. Reproduce the current checkpoint using the targeted cache command in Lean CI, then run `lake build` and `python3 formal/audit.py`.
 
 The full build and transitive axiom audit verified all 80 registered declarations at d52b62f. [CI evidence](https://github.com/redlydi/Erdos708-Research/actions/runs/47767397042)
+
+## Concrete slots and finite covering costs
+
+The original whole-power split and the extraction trace now produce actual factor pairs for each source row. The eligible set consists of nontrivial unitary divisors of original mixed blocks and is closed under further nontrivial unitary divisors. Extracted cofactors are distinct within a group, and the heavy-divisor test gives their quantitative size bound. Every demanded prime power belongs to a slot. [Slot construction](Erdos708/SlotConstruction.lean)
+
+The covering bound is now an explicit function of the omitted mixed slots and the total collision mass. Pruning pays for at most two endpoints per counted pair. The sum of the arithmetic coincidence ratios depends only on the aggregate gcd budget, the number of counted pairs and the maximum label. [Finite collision budget](Erdos708/WeightedCollisions.lean)
+
+For each integer k > 0, the divisor count satisfies d(h)^k ≤ (k^k)^(2^k) h for every h > 0. Large prime bases need no local constant, and a uniform bound for the finitely many smaller prime bases follows by grouping the exponent into k parts. This bounds the inclusion-exclusion error and gives a lower bound for exact-list density. The trimming lemma retains exactly min(multiplicity, capacity) for every type, and the trimmed slots admit assignments injective within each type. For the concrete mixed slots, projection to source rows gives the unitary multiplicity bound. This closes the overflow estimate when the divisor counts and list sizes have uniform bounds. [Divisor growth](Erdos708/DivisorGrowth.lean) · [Trimming](Erdos708/ExactAssignment.lean)
+
+A two-space product count now gives the exact intersection ratio for the coincidence mass of distinct types. Remaining for the large-M theorem are the full chronological gcd aggregation for the constructed slots, the dependent product distribution over all types, and uniform exponent and rounding estimates.
+
+The full build and transitive axiom audit verified all 105 registered declarations at 084c797. [CI evidence](https://github.com/redlydi/Erdos708-Research/actions/runs/47855786836)

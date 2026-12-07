@@ -43,9 +43,19 @@
       "Erdos708.exactList_collision_bound",
       "Erdos708.embedding_marginal_card",
       "Erdos708.exists_le_average_conflicts",
-      "Erdos708.H_le_slot_repair"
+      "Erdos708.H_le_slot_repair",
+      "Erdos708.extracted_slots_exists",
+      "Erdos708.extracted_slots_own_levels",
+      "Erdos708.H_le_expected_assignment_cost",
+      "Erdos708.sum_collision_ratios_le",
+      "Erdos708.divisor_count_power_bound",
+      "Erdos708.exactList_lower_of_divisor_bound",
+      "Erdos708.trim_exact_lists",
+      "Erdos708.assignment_of_exact_capacity",
+      "Erdos708.trim_mixed_slots",
+      "Erdos708.product_collision_mass"
     ],
-    "next_goal": "Instantiate trace groups and remaining atom slots in one finite construction. Use the independent product of the injection spaces to bound the sum of pair probabilities, and combine the three gcd contributions. Formalize the subpower divisor bounds, the exponent arithmetic, and the final uniform asymptotic statement.",
+    "next_goal": "Retain the chronological extraction state for each group and instantiate the global pair gcd bound for these slots. Build the dependent product of all within-type injection spaces, using the checked two-space marginal identity. Finish the uniform exponent and rounding estimates.",
     "required_inputs": []
   },
   {
