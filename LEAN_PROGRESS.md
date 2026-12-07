@@ -35,3 +35,15 @@ The next module proves exact shifted counts and bounds them between floor(M/q) a
 Use `lake env lean Erdos708/Cubic.lean` or `lake env lean Erdos708/MultipleCounts.lean` after building dependencies. The full reproduction still uses `lake build` and `python3 formal/audit.py`.
 
 The full build and axiom audit verified all 58 registered declarations at 9c285ee. [CI evidence](https://github.com/redlydi/Erdos708-Research/actions/runs/47765234137)
+
+## Components for the asymptotic large-M range
+
+Least-heavy extraction terminates at a light source set. Compatible gcds are unitary in both labels. At an earlier extraction, the gcd of a selected main label and a later surviving label must be a proper divisor of the main label. Minimality makes that divisor light at the earlier stage. A fibre count over at most two slots per row then bounds the entire gcd sum per main or final occurrence. [Extraction](Erdos708/Extraction.lean)
+
+Inclusion-exclusion gives the exact cardinality of each unitary list. Termwise multiple-count bounds give the Euler product error and the difference between two shifts, both at most 2^ω(h). Overflow is bounded by the maximum error times the number of types exceeding capacity. [Exact lists](Erdos708/ExactLists.lean)
+
+The collision ratio has an explicit estimate in terms of the two list sizes. Removing the endpoints loses at most two slots per conflict, and the covering deficit after pruning is bounded by the total prime support of the omitted slots. Uniform injective choices have uniform coordinate marginals, and a finite first moment lemma provides an assignment of no more than average cost. [Collision and repair](Erdos708/Collision.lean) · [First moment](Erdos708/FirstMoment.lean)
+
+The next work is to instantiate the actual slot construction, package the independent injection spaces, and prove the divisor estimates and exponent arithmetic with uniform constants. The full asymptotic theorem remains partially formalized. Reproduce the current checkpoint using the targeted cache command in Lean CI, then run `lake build` and `python3 formal/audit.py`.
+
+The full build and transitive axiom audit verified all 80 registered declarations at d52b62f. [CI evidence](https://github.com/redlydi/Erdos708-Research/actions/runs/47767397042)

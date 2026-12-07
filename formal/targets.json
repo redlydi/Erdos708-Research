@@ -34,9 +34,18 @@
       "Erdos708.greedy_placement",
       "Erdos708.H_le_two_sub_one_of_cube",
       "Erdos708.extracted_cofactor_gcd_sum",
-      "Erdos708.incompatible_unitary_requirements"
+      "Erdos708.incompatible_unitary_requirements",
+      "Erdos708.later_label_gcd_sum",
+      "Erdos708.terminal_label_gcd_sum",
+      "Erdos708.extraction_trace_exists",
+      "Erdos708.exactList_euler_error",
+      "Erdos708.total_overflow_bound",
+      "Erdos708.exactList_collision_bound",
+      "Erdos708.embedding_marginal_card",
+      "Erdos708.exists_le_average_conflicts",
+      "Erdos708.H_le_slot_repair"
     ],
-    "next_goal": "Formalize the least-heavy-divisor extraction invariant for the earlier/later group collision sum, then the exact-representative counting and randomized placement in the range below the cubic threshold.",
+    "next_goal": "Instantiate trace groups and remaining atom slots in one finite construction. Use the independent product of the injection spaces to bound the sum of pair probabilities, and combine the three gcd contributions. Formalize the subpower divisor bounds, the exponent arithmetic, and the final uniform asymptotic statement.",
     "required_inputs": []
   },
   {
