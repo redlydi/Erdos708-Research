@@ -1342,5 +1342,120 @@
     ],
     "commit": "d52b62f800b4b541911d70a4f0c8c1bad4abb452",
     "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47767397042"
+  },
+  {
+    "id": "Erdos708.extraction_group_map",
+    "lean_file": "Erdos708/SlotConstruction.lean",
+    "source": "reports/01-coverings/erdos708-power-level-cover.md",
+    "location": "§§2–4, actual slot construction and extraction groups",
+    "statement": "theorem extraction_group_map {D A R : Finset ℕ} {W : ℕ} {Z : List ℕ}\n    (trace : ExtractionTrace D W A Z R) :\n    ∃ main : ℕ → Option ℕ,\n      (∀ a ∈ A, main a = none ↔ a ∈ R) ∧\n      (∀ a ∈ A, ∀ d, main a = some d → d ∈ D ∧ Unitary d a) ∧\n      (∀ d, (A.filter (fun a => main a = some d)).Nonempty →\n        W ≤ d * (A.filter (fun a => main a = some d)).card)",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.extraction_terminal_subset"
+    ]
+  },
+  {
+    "id": "Erdos708.unitary_complement",
+    "lean_file": "Erdos708/SlotConstruction.lean",
+    "source": "reports/01-coverings/erdos708-power-level-cover.md",
+    "location": "§§2–4, actual slot construction and extraction groups",
+    "statement": "theorem unitary_complement {a d : ℕ} (apos : 0 < a) (u : Unitary d a) :\n    Unitary (a/d) a",
+    "status": "UNVERIFIED",
+    "dependencies": []
+  },
+  {
+    "id": "Erdos708.prime_power_owned",
+    "lean_file": "Erdos708/SlotConstruction.lean",
+    "source": "reports/01-coverings/erdos708-power-level-cover.md",
+    "location": "§§2–4, actual slot construction and extraction groups",
+    "statement": "theorem prime_power_owned {a d e p j : ℕ} (pos : 0 < a) (eq : a = d*e)\n    (cop : d.Coprime e) (hp : p.Prime) (hj : 0 < j) (div : p^j ∣ a) :\n    p^j ∣ d ∨ p^j ∣ e",
+    "status": "UNVERIFIED",
+    "dependencies": []
+  },
+  {
+    "id": "Erdos708.atom_products_coprime",
+    "lean_file": "Erdos708/SlotConstruction.lean",
+    "source": "reports/01-coverings/erdos708-power-level-cover.md",
+    "location": "§§2–4, actual slot construction and extraction groups",
+    "statement": "theorem atom_products_coprime (a : ℕ) {G T : Finset ℕ}\n    (gs : G ⊆ a.primeFactors) (ts : T ⊆ a.primeFactors) (dis : Disjoint G T) :\n    (G.prod (fun p => p^a.factorization p)).Coprime\n      (T.prod (fun p => p^a.factorization p))",
+    "status": "UNVERIFIED",
+    "dependencies": []
+  },
+  {
+    "id": "Erdos708.coprime_block_split",
+    "lean_file": "Erdos708/SlotConstruction.lean",
+    "source": "reports/01-coverings/erdos708-power-level-cover.md",
+    "location": "§§2–4, actual slot construction and extraction groups",
+    "statement": "theorem coprime_block_split (a : ℕ) (pos : 0 < a) :\n    ∃ d e : ℕ, d*e = a ∧ d.Coprime e ∧\n      (2 ≤ d.primeFactors.card → d^3 ≤ a^2) ∧\n      (2 ≤ e.primeFactors.card → e^3 ≤ a^2)",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.prime_power_atom_split",
+      "Erdos708.atom_products_coprime"
+    ]
+  },
+  {
+    "id": "Erdos708.extracted_cofactors_card",
+    "lean_file": "Erdos708/SlotConstruction.lean",
+    "source": "reports/01-coverings/erdos708-power-level-cover.md",
+    "location": "§§2–4, actual slot construction and extraction groups",
+    "statement": "theorem extracted_cofactors_card (B : Finset ℕ) (d M : ℕ)\n    (bounds : ∀ a ∈ B, 0 < a ∧ a ≤ M)\n    (unitary : ∀ a ∈ B, Unitary d a) :\n    (B.image (· / d)).card = B.card ∧ B.image (· / d) ⊆ window 0 (M/d)",
+    "status": "UNVERIFIED",
+    "dependencies": []
+  },
+  {
+    "id": "Erdos708.eligibleDivisors_closed",
+    "lean_file": "Erdos708/SlotConstruction.lean",
+    "source": "reports/01-coverings/erdos708-power-level-cover.md",
+    "location": "§§2–4, actual slot construction and extraction groups",
+    "statement": "theorem eligibleDivisors_closed {A : Finset ℕ} {M d t : ℕ} {left right : ℕ → ℕ}\n    (mem : d ∈ eligibleDivisors A M left right) (nt : 1 < t) (u : Unitary t d) :\n    t ∈ eligibleDivisors A M left right",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.unitary_trans"
+    ]
+  },
+  {
+    "id": "Erdos708.eligibleDivisors_cube",
+    "lean_file": "Erdos708/SlotConstruction.lean",
+    "source": "reports/01-coverings/erdos708-power-level-cover.md",
+    "location": "§§2–4, actual slot construction and extraction groups",
+    "statement": "theorem eligibleDivisors_cube {A : Finset ℕ} {M d : ℕ} {left right : ℕ → ℕ}\n    (mem : d ∈ eligibleDivisors A M left right)\n    (mixedBound : ∀ a ∈ A, ∀ b ∈ [left a,right a], 2 ≤ b.primeFactors.card → b^3 ≤ M^2) :\n    d^3 ≤ M^2",
+    "status": "UNVERIFIED",
+    "dependencies": []
+  },
+  {
+    "id": "Erdos708.heavy_group_cofactor_bound",
+    "lean_file": "Erdos708/SlotConstruction.lean",
+    "source": "reports/01-coverings/erdos708-power-level-cover.md",
+    "location": "§§2–4, actual slot construction and extraction groups",
+    "statement": "theorem heavy_group_cofactor_bound (A : Finset ℕ) (main : ℕ → Option ℕ)\n    (M W a d : ℕ) (ha : a ∈ A) (selected : main a = some d) (am : a ≤ M)\n    (heavy : ∀ d, (A.filter (fun a => main a = some d)).Nonempty →\n      W ≤ d*(A.filter (fun a => main a = some d)).card) :\n    (a/d)*W ≤ M*A.card",
+    "status": "UNVERIFIED",
+    "dependencies": []
+  },
+  {
+    "id": "Erdos708.extracted_slots_exists",
+    "lean_file": "Erdos708/SlotConstruction.lean",
+    "source": "reports/01-coverings/erdos708-power-level-cover.md",
+    "location": "§§2–4, actual slot construction and extraction groups",
+    "statement": "theorem extracted_slots_exists (A : Finset ℕ) (M W : ℕ) (wpos : 0 < W)\n    (bounds : ∀ a ∈ A, 0 < a ∧ a ≤ M) :\n    Nonempty (ExtractedSlots A M W)",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.coprime_block_split",
+      "Erdos708.extraction_trace_exists",
+      "Erdos708.extraction_group_map",
+      "Erdos708.eligibleDivisors_closed",
+      "Erdos708.eligibleDivisors_cube",
+      "Erdos708.heavy_group_cofactor_bound"
+    ]
+  },
+  {
+    "id": "Erdos708.extracted_slots_own_levels",
+    "lean_file": "Erdos708/SlotConstruction.lean",
+    "source": "reports/01-coverings/erdos708-power-level-cover.md",
+    "location": "§§2–4, actual slot construction and extraction groups",
+    "statement": "theorem extracted_slots_own_levels {A : Finset ℕ} {M W : ℕ}\n    (slots : ExtractedSlots A M W) (bounds : ∀ a ∈ A, 0 < a ∧ a ≤ M)\n    (a : ℕ) (ha : a ∈ A) (p j : ℕ) (prime : p.Prime) (pos : 0 < j) (div : p^j ∣ a) :\n    ∃ i ∈ A ×ˢ (univ : Finset Bool), i.1 = a ∧\n      p^j ∣ (if i.2 then slots.left i.1 else slots.right i.1)",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.prime_power_owned"
+    ]
   }
 ]
