@@ -802,5 +802,32 @@
     ],
     "commit": "0db821301583d613ff7061af64c73b14bc9e2d0a",
     "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47763968842"
+  },
+  {
+    "id": "Erdos708.H_le_two_sub_one_of_cube",
+    "lean_file": "Erdos708/Cubic.lean",
+    "source": "reports/01-coverings/erdos708-power-level-cover.md",
+    "location": "§2, finite cubic regime",
+    "statement": "theorem H_le_two_sub_one_of_cube (A : Finset ℕ) (M s : ℕ) (ne : A.Nonempty)\n    (bounds : ∀ a ∈ A, 0 < a ∧ a ≤ M) (large : (2*A.card-1)^3 ≤ M) :\n    H M A (window s M) ≤ 2*A.card-1",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.prime_power_atom_split",
+      "Erdos708.interval_multiple_capacity",
+      "Erdos708.mixed_block_capacity",
+      "Erdos708.greedy_placement",
+      "Erdos708.H_deficit_formula"
+    ]
+  },
+  {
+    "id": "Erdos708.tau_le_two_sub_one_of_cube",
+    "lean_file": "Erdos708/Cubic.lean",
+    "source": "reports/01-coverings/erdos708-power-level-cover.md",
+    "location": "§2, finite cubic regime",
+    "statement": "theorem tau_le_two_sub_one_of_cube (A : Finset ℕ) (M s : ℕ) (ne : A.Nonempty)\n    (bounds : ∀ a ∈ A, 0 < a ∧ a ≤ M) (large : (2*A.card-1)^3 ≤ M) :\n    tau A (window s M) ≤ 2*A.card-1",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.tau_le_H",
+      "Erdos708.H_le_two_sub_one_of_cube"
+    ]
   }
 ]
