@@ -20,3 +20,4 @@ import Erdos708.MultipleCounts
 import Erdos708.Extraction
 import Erdos708.ExactLists
 import Erdos708.Collision
+import Erdos708.FirstMoment

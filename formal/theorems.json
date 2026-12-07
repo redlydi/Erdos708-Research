@@ -1227,5 +1227,32 @@
     "dependencies": [
       "Erdos708.H_deficit_formula"
     ]
+  },
+  {
+    "id": "Erdos708.exists_le_average_conflicts",
+    "lean_file": "Erdos708/FirstMoment.lean",
+    "source": "reports/01-coverings/erdos708-power-level-cover.md",
+    "location": "§5, uniform injections and first moment",
+    "statement": "theorem exists_le_average_conflicts {Ω ι : Type*} [DecidableEq ι]\n    (outcomes : Finset Ω) (ne : outcomes.Nonempty) (pairs : Finset ι)\n    (conflict : Ω → ι → Prop) [DecidableRel conflict]\n    (w : Ω → ℝ) (nonneg : ∀ a ∈ outcomes, 0 ≤ w a)\n    (mass : ∑ a ∈ outcomes, w a = 1) :\n    ∃ a ∈ outcomes, ((pairs.filter (conflict a)).card : ℝ) ≤\n      ∑ i ∈ pairs, ∑ b ∈ outcomes, if conflict b i then w b else 0",
+    "status": "UNVERIFIED",
+    "dependencies": []
+  },
+  {
+    "id": "Erdos708.uniform_pair_coincidences",
+    "lean_file": "Erdos708/FirstMoment.lean",
+    "source": "reports/01-coverings/erdos708-power-level-cover.md",
+    "location": "§5, uniform injections and first moment",
+    "statement": "theorem uniform_pair_coincidences {α : Type*} [DecidableEq α] (U V : Finset α) :\n    (((U ×ˢ V).filter (fun x => x.1 = x.2)).card : ℝ) /\n      ((U.card : ℝ) * V.card) = ((U ∩ V).card : ℝ) / ((U.card : ℝ) * V.card)",
+    "status": "UNVERIFIED",
+    "dependencies": []
+  },
+  {
+    "id": "Erdos708.embedding_marginal_card",
+    "lean_file": "Erdos708/FirstMoment.lean",
+    "source": "reports/01-coverings/erdos708-power-level-cover.md",
+    "location": "§5, uniform injections and first moment",
+    "statement": "theorem embedding_marginal_card {α β : Type*} [Fintype β] [Fintype (α ↪ β)]\n    (a : α) (b : β) :\n    (letI := Classical.decEq β; ((univ : Finset (α ↪ β)).filter (fun (f : α ↪ β) => f a = b)).card) * Fintype.card β =\n      Fintype.card (α ↪ β)",
+    "status": "UNVERIFIED",
+    "dependencies": []
   }
 ]
