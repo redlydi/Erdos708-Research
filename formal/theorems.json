@@ -1529,5 +1529,23 @@
     "statement": "theorem exactList_lower_of_divisor_bound (s M h B : ℕ) (hp : 0 < h) (bp : 0 < B)\n    (divisors : h.divisors.card ≤ B) (large : 2*h*B^2 ≤ M) :\n    ((M : ℝ)/h)/(2*(B : ℝ)) ≤ ((exactList s M h).card : ℝ)",
     "status": "UNVERIFIED",
     "dependencies": []
+  },
+  {
+    "id": "Erdos708.trim_exact_lists",
+    "lean_file": "Erdos708/ExactAssignment.lean",
+    "source": "reports/01-coverings/erdos708-power-level-cover.md",
+    "location": "§5, exact-list trimming and injective assignment",
+    "statement": "theorem trim_exact_lists {ι : Type*} [DecidableEq ι] (S : Finset ι) (label : ι → ℕ)\n    (s M : ℕ) :\n    ∃ U ⊆ S,\n      (∀ h, (U.filter (fun i => label i = h)).card =\n        min (S.filter (fun i => label i = h)).card (exactList s M h).card) ∧\n      (S \\ U).card = ∑ h ∈ S.image label,\n        ((S.filter (fun i => label i = h)).card - (exactList s M h).card)",
+    "status": "UNVERIFIED",
+    "dependencies": []
+  },
+  {
+    "id": "Erdos708.assignment_of_exact_capacity",
+    "lean_file": "Erdos708/ExactAssignment.lean",
+    "source": "reports/01-coverings/erdos708-power-level-cover.md",
+    "location": "§5, exact-list trimming and injective assignment",
+    "statement": "theorem assignment_of_exact_capacity {ι : Type*} [DecidableEq ι] (U : Finset ι)\n    (label : ι → ℕ) (s M : ℕ)\n    (fits : ∀ h, (U.filter (fun i => label i = h)).card ≤ (exactList s M h).card) :\n    ∃ f : ι → ℕ, (∀ i ∈ U, f i ∈ exactList s M (label i)) ∧\n      ∀ h, Set.InjOn f (↑(U.filter (fun i => label i = h)) : Set ι)",
+    "status": "UNVERIFIED",
+    "dependencies": []
   }
 ]
