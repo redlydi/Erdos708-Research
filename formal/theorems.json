@@ -1457,5 +1457,32 @@
     "dependencies": [
       "Erdos708.prime_power_owned"
     ]
+  },
+  {
+    "id": "Erdos708.H_le_two_mul_add_omitted_mixed",
+    "lean_file": "Erdos708/WeightedCollisions.lean",
+    "source": "reports/01-coverings/erdos708-power-level-cover.md",
+    "location": "§§4–5, total collision bound",
+    "statement": "theorem H_le_two_mul_add_omitted_mixed {A : Finset ℕ} {M W : ℕ}\n    (slots : ExtractedSlots A M W) (s r : ℕ)\n    (bounds : ∀ a ∈ A, 0 < a ∧ a ≤ M)\n    (K : Finset (ℕ × Bool)) (point : ℕ × Bool → ℕ)\n    (sub : K ⊆ A ×ˢ (univ : Finset Bool)) :\n    let S := A ×ˢ (univ : Finset Bool)\n    let label := fun i : ℕ × Bool => if i.2 then slots.left i.1 else slots.right i.1\n    (∀ i ∈ K, point i ∈ window s M ∧ label i ∣ point i) →\n    (∀ p : ℕ, p.Prime → Set.InjOn point\n      (↑(K.filter (fun i => p ∣ label i)) : Set (ℕ × Bool))) →\n    (∀ i ∈ S, (label i).primeFactors.card ≤ r) →\n    H M A (window s M) ≤\n      2*A.card + ((S \\ K).filter (fun i => 2 ≤ (label i).primeFactors.card)).card*r",
+    "status": "UNVERIFIED",
+    "dependencies": []
+  },
+  {
+    "id": "Erdos708.H_le_assignment_cost",
+    "lean_file": "Erdos708/WeightedCollisions.lean",
+    "source": "reports/01-coverings/erdos708-power-level-cover.md",
+    "location": "§§4–5, total collision bound",
+    "statement": "theorem H_le_assignment_cost {A : Finset ℕ} {M W : ℕ}\n    (slots : ExtractedSlots A M W) (s r : ℕ)\n    (bounds : ∀ a ∈ A, 0 < a ∧ a ≤ M)\n    (U : Finset (ℕ × Bool)) (point : ℕ × Bool → ℕ)\n    (sub : U ⊆ A ×ˢ (univ : Finset Bool)) :\n    let S := A ×ˢ (univ : Finset Bool)\n    let label := fun i : ℕ × Bool => if i.2 then slots.left i.1 else slots.right i.1\n    let bad := (U ×ˢ U).filter (fun ij =>\n      ij.1 ≠ ij.2 ∧ point ij.1 = point ij.2 ∧ 1 < (label ij.1).gcd (label ij.2))\n    (∀ i ∈ U, point i ∈ window s M ∧ label i ∣ point i) →\n    (∀ i ∈ S, (label i).primeFactors.card ≤ r) →\n    H M A (window s M) ≤\n      2*A.card + (((S \\ U).filter (fun i => 2 ≤ (label i).primeFactors.card)).card +\n        2*bad.card)*r",
+    "status": "UNVERIFIED",
+    "dependencies": []
+  },
+  {
+    "id": "Erdos708.H_le_expected_assignment_cost",
+    "lean_file": "Erdos708/WeightedCollisions.lean",
+    "source": "reports/01-coverings/erdos708-power-level-cover.md",
+    "location": "§§4–5, total collision bound",
+    "statement": "theorem H_le_expected_assignment_cost {A : Finset ℕ} {M W : ℕ} {Ω : Type*}\n    (slots : ExtractedSlots A M W) (s r : ℕ)\n    (bounds : ∀ a ∈ A, 0 < a ∧ a ≤ M)\n    (U : Finset (ℕ × Bool)) (point : Ω → ℕ × Bool → ℕ)\n    (sub : U ⊆ A ×ˢ (univ : Finset Bool))\n    (outcomes : Finset Ω) (ne : outcomes.Nonempty) (weights : Ω → ℝ)\n    (wpos : ∀ f ∈ outcomes, 0 ≤ weights f) (mass : ∑ f ∈ outcomes, weights f = 1)\n    (E : ℝ) :\n    let S := A ×ˢ (univ : Finset Bool)\n    let label := fun i : ℕ × Bool => if i.2 then slots.left i.1 else slots.right i.1\n    let bad := fun f (ij : (ℕ × Bool) × (ℕ × Bool)) =>\n      ij.1 ≠ ij.2 ∧ point f ij.1 = point f ij.2 ∧ 1 < (label ij.1).gcd (label ij.2)\n    (∀ f ∈ outcomes, ∀ i ∈ U, point f i ∈ window s M ∧ label i ∣ point f i) →\n    (∀ i ∈ S, (label i).primeFactors.card ≤ r) →\n    (∑ ij ∈ U ×ˢ U, ∑ f ∈ outcomes, if bad f ij then weights f else 0) ≤ E →\n    (H M A (window s M) : ℝ) ≤\n      2*A.card + ((((S \\ U).filter (fun i => 2 ≤ (label i).primeFactors.card)).card : ℝ)\n        + 2*E)*r",
+    "status": "UNVERIFIED",
+    "dependencies": []
   }
 ]

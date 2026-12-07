@@ -22,3 +22,4 @@ import Erdos708.ExactLists
 import Erdos708.Collision
 import Erdos708.FirstMoment
 import Erdos708.SlotConstruction
+import Erdos708.WeightedCollisions
