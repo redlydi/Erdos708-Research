@@ -28,3 +28,4 @@ import Erdos708.ExactAssignment
 import Erdos708.IndependentAssignment
 import Erdos708.GcdAssembly
 import Erdos708.LargeM
+import Erdos708.LargeMAsymptotic

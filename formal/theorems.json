@@ -1868,5 +1868,32 @@
     "statement": "theorem H_le_largeM_finite (A : Finset ℕ) (s M W L B : ℕ)\n    (bounds : ∀ a ∈ A, 0 < a ∧ a ≤ M)\n    (mp : 0 < M) (wp : 0 < W) (lp : 0 < L) (bp : 0 < B)\n    (cube : M^2 ≤ L^3) (cofactor : M*A.card ≤ L*W)\n    (space : 4*L*B^2 ≤ M)\n    (divisors : ∀ h : ℕ, 0 < h → h ≤ M → h.divisors.card ≤ B) :\n    let n : ℝ := A.card\n    let E := 4*(B : ℝ)^2 *\n      (4*n*B*(n/W + 2*W/M) + (2*n)^2*(L : ℝ)^2/(M : ℝ)^2)\n    (H M A (window s M) : ℝ) ≤\n      2*n + (8*n*(B : ℝ)^2*L/M + 2*E)*B",
     "status": "UNVERIFIED",
     "dependencies": []
+  },
+  {
+    "id": "Erdos708.H_le_largeM_parameters",
+    "lean_file": "Erdos708/LargeMAsymptotic.lean",
+    "source": "reports/01-coverings/erdos708-power-level-cover.md",
+    "location": "§6, uniform exponent and rounding estimates",
+    "statement": "theorem H_le_largeM_parameters (A : Finset ℕ) (s M : ℕ) (y t : ℝ)\n    (bounds : ∀ a ∈ A, 0 < a ∧ a ≤ M)\n    (yone : 1 ≤ y) (tone : 2 ≤ t) (ysq : y^2 = (A.card : ℝ))\n    (large : y^3*t^24 ≤ (M : ℝ))\n    (divisors : ∀ h : ℕ, 0 < h → h ≤ M → (h.divisors.card : ℝ) ≤ t) :\n    (H M A (window s M) : ℝ) ≤ 2*A.card + 304*(A.card : ℝ)/t^4",
+    "status": "UNVERIFIED",
+    "dependencies": []
+  },
+  {
+    "id": "Erdos708.H_largeM_asymptotic",
+    "lean_file": "Erdos708/LargeMAsymptotic.lean",
+    "source": "reports/01-coverings/erdos708-power-level-cover.md",
+    "location": "§6, uniform exponent and rounding estimates",
+    "statement": "theorem H_largeM_asymptotic (ε : ℝ) (eps : 0 < ε) :\n    ∃ c : ℝ, 0 < c ∧ ∃ N : ℕ, ∀ (A : Finset ℕ) (M s : ℕ),\n      N ≤ A.card →\n      (∀ a ∈ A, 0 < a ∧ a ≤ M) →\n      (A.card : ℝ)^(3/2+ε) ≤ M →\n      (H M A (window s M) : ℝ) ≤ 2*A.card + 304*(A.card : ℝ)^(1-c)",
+    "status": "UNVERIFIED",
+    "dependencies": []
+  },
+  {
+    "id": "Erdos708.tau_largeM_asymptotic",
+    "lean_file": "Erdos708/LargeMAsymptotic.lean",
+    "source": "reports/01-coverings/erdos708-power-level-cover.md",
+    "location": "§6, uniform exponent and rounding estimates",
+    "statement": "theorem tau_largeM_asymptotic (ε : ℝ) (eps : 0 < ε) :\n    ∃ c : ℝ, 0 < c ∧ ∃ N : ℕ, ∀ (A : Finset ℕ) (M s : ℕ),\n      N ≤ A.card →\n      (∀ a ∈ A, 0 < a ∧ a ≤ M) →\n      (A.card : ℝ)^(3/2+ε) ≤ M →\n      (tau A (window s M) : ℝ) ≤ 2*A.card + 304*(A.card : ℝ)^(1-c)",
+    "status": "UNVERIFIED",
+    "dependencies": []
   }
 ]

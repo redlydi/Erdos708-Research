@@ -17,7 +17,7 @@ jobs:
           auto-config: false
           use-mathlib-cache: false
       - name: Fetch module dependencies
-        run: lake exe cache get Mathlib.Data.Nat.Factorization.Basic Mathlib.Algebra.BigOperators.Ring.Finset Mathlib.Data.Real.Basic Mathlib.Tactic.Linarith Mathlib.Data.Nat.Lattice Mathlib.Data.Nat.ModEq Mathlib.Algebra.GCDMonoid.Finset Mathlib.Algebra.GCDMonoid.Nat Mathlib.Combinatorics.Enumerative.InclusionExclusion Mathlib.Data.Fintype.Lattice Mathlib.Tactic.FieldSimp Mathlib.Tactic.Ring Mathlib.NumberTheory.ArithmeticFunction
+        run: lake exe cache get Mathlib.Data.Nat.Factorization.Basic Mathlib.Algebra.BigOperators.Ring.Finset Mathlib.Data.Real.Basic Mathlib.Tactic.Linarith Mathlib.Data.Nat.Lattice Mathlib.Data.Nat.ModEq Mathlib.Algebra.GCDMonoid.Finset Mathlib.Algebra.GCDMonoid.Nat Mathlib.Combinatorics.Enumerative.InclusionExclusion Mathlib.Data.Fintype.Lattice Mathlib.Tactic.FieldSimp Mathlib.Tactic.Ring Mathlib.NumberTheory.ArithmeticFunction Mathlib.Analysis.SpecialFunctions.Pow.Real
       - name: Build and audit
         shell: bash
         run: |
