@@ -1,4 +1,5 @@
 import Erdos708.WeightedCollisions
+import Erdos708.DivisorGrowth
 
 namespace Erdos708
 open Finset
@@ -71,5 +72,103 @@ theorem assignment_of_exact_capacity {ι : Type*} [DecidableEq ι] (U : Finset �
     change g (label i) i = g (label j) j at eq
     rw [ih,jh] at eq
     exact inj h hi hj eq
+
+/-- A nontrivial numeric label occurs at most once in each row. Projecting
+its slots onto their source rows proves the required frequency bound. -/
+theorem slot_multiplicity_le_frequency {A : Finset ℕ} {M W : ℕ}
+    (slots : ExtractedSlots A M W) (bounds : ∀ a ∈ A, 0 < a ∧ a ≤ M)
+    (S : Finset (ℕ × Bool)) (sub : S ⊆ A ×ˢ (univ : Finset Bool))
+    (h : ℕ) (large : 1 < h) :
+    ((S.filter (fun i => (if i.2 then slots.left i.1 else slots.right i.1) = h)).card) ≤
+      unitaryFrequency A h := by
+  let label := fun i : ℕ × Bool => if i.2 then slots.left i.1 else slots.right i.1
+  change (S.filter (fun i => label i = h)).card ≤ _
+  apply card_le_card_of_injOn Prod.fst
+  · intro i hi
+    obtain ⟨is,eq⟩ := mem_filter.mp hi
+    have row := (mem_product.mp (sub is)).1
+    have apos := (bounds i.1 row).1
+    have cop := slots.coprime i.1 row
+    have product := slots.product i.1 row
+    have u (d e : ℕ) (mul : d*e = i.1) (c : d.Coprime e) : Unitary d i.1 := by
+      have div : d ∣ i.1 := ⟨e,mul.symm⟩
+      have dpos := Nat.pos_of_dvd_of_pos div apos
+      exact ⟨div,by rw [Nat.div_eq_of_eq_mul_right dpos mul.symm]; exact c⟩
+    have whole : Unitary (label i) i.1 := by
+      cases flag : i.2
+      · simpa [label,flag] using u _ _ ((Nat.mul_comm _ _).trans product) cop.symm
+      · simpa [label,flag] using u _ _ product cop
+    exact mem_filter.mpr ⟨row,eq ▸ whole⟩
+  · rintro ⟨a,i⟩ hi ⟨b,j⟩ hj eq
+    change a = b at eq
+    subst b
+    have row := (mem_product.mp (sub (mem_filter.mp hi).1)).1
+    have cop := slots.coprime a row
+    have le := (mem_filter.mp hi).2
+    have ri := (mem_filter.mp hj).2
+    cases i <;> cases j <;> try rfl
+    all_goals
+      simp only [label, Bool.false_eq_true, if_false, if_true] at le ri
+      rw [le,ri] at cop
+      have one : h = 1 := by simpa [Nat.Coprime] using cop
+      omega
+
+/-- Each nontrivial label in the actual slot construction loses at most
+the exact inclusion-exclusion error when moved to the shifted window. -/
+theorem slot_overflow_le {A : Finset ℕ} {M W : ℕ}
+    (slots : ExtractedSlots A M W) (bounds : ∀ a ∈ A, 0 < a ∧ a ≤ M)
+    (S : Finset (ℕ × Bool)) (sub : S ⊆ A ×ˢ (univ : Finset Bool))
+    (s h : ℕ) (large : 1 < h) :
+    (S.filter (fun i => (if i.2 then slots.left i.1 else slots.right i.1) = h)).card -
+      (exactList s M h).card ≤ 2^h.primeFactors.card := by
+  apply exactList_overflow A s M h _ (by omega)
+  · intro a ha
+    exact mem_Ioc.mpr ⟨(bounds a ha).1, by simpa using (bounds a ha).2⟩
+  · exact slot_multiplicity_le_frequency slots bounds S sub h large
+
+/-- Uniformly bound the number of mixed slots dropped for overflow, on
+the actual extracted labels. Both the exact loss and the capacity
+constraints survive the construction. -/
+theorem trim_mixed_slots {A : Finset ℕ} {M W : ℕ} (slots : ExtractedSlots A M W)
+    (bounds : ∀ a ∈ A, 0 < a ∧ a ≤ M) (s B minSize : ℕ) :
+    let S := A ×ˢ (univ : Finset Bool)
+    let label := fun i : ℕ × Bool => if i.2 then slots.left i.1 else slots.right i.1
+    let T := S.filter (fun i => 2 ≤ (label i).primeFactors.card)
+    (∀ i ∈ T, (label i).divisors.card ≤ B ∧ minSize ≤ (exactList s M (label i)).card) →
+    ∃ U ⊆ T,
+      (∀ h, (U.filter (fun i => label i = h)).card ≤ (exactList s M h).card) ∧
+      minSize*(T \ U).card ≤ (2*A.card)*B := by
+  dsimp only
+  intro lists
+  let S := A ×ˢ (univ : Finset Bool)
+  let label := fun i : ℕ × Bool => if i.2 then slots.left i.1 else slots.right i.1
+  let T := S.filter (fun i => 2 ≤ (label i).primeFactors.card)
+  obtain ⟨U,sub,fit,loss⟩ := trim_exact_lists T label s M
+  refine ⟨U,sub,fun h => (fit h).trans_le (min_le_right _ _),?_⟩
+  let f := fun h => (T.filter (fun i => label i = h)).card
+  have minCap (h : ℕ) (hh : h ∈ T.image label) : minSize ≤ (exactList s M h).card := by
+    obtain ⟨i,hi,rfl⟩ := mem_image.mp hh
+    exact (lists i hi).2
+  have excess (h : ℕ) (hh : h ∈ T.image label) : f h - (exactList s M h).card ≤ B := by
+    obtain ⟨i,hi,rfl⟩ := mem_image.mp hh
+    have mixed := (mem_filter.mp hi).2
+    have nt : 1 < label i := by
+      by_contra no
+      have zeroOrOne : label i = 0 ∨ label i = 1 := by omega
+      rcases zeroOrOne with hz | ho
+      · simp [hz] at mixed
+      · simp [ho] at mixed
+    exact (slot_overflow_le slots bounds T (filter_subset _ _) s (label i) nt).trans
+      ((pow_prime_support_le_divisor_count _ (by omega)).trans (lists i hi).1)
+  have total : (∑ h ∈ T.image label, f h) ≤ 2*A.card := by
+    have part := sum_fiberwise_of_maps_to (s := T) (t := T.image label)
+      (g := label) (fun _ hi => mem_image_of_mem label hi) (fun _ => (1 : ℕ))
+    simp only [sum_const,Nat.nsmul_eq_mul,mul_one] at part
+    change (∑ h ∈ T.image label, f h) = T.card at part
+    rw [part, ← show S.card = 2*A.card by simp [S,Nat.mul_comm]]
+    exact card_filter_le _ _
+  rw [loss]
+  exact total_overflow_bound (T.image label) (fun h => (exactList s M h).card) f
+    minSize B (2*A.card) minCap excess total
 
 end Erdos708
