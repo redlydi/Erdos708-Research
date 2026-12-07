@@ -99,14 +99,22 @@
     ],
     "original": "2. Для фиксированных ε>0 и K≥1 при M≥n^{1+ε} и x+M≤M^K равномерно H≤2n+O_{ε,K}(n^{1-η}) с некоторым η>0. То же верно для сдвигов, сравнимых с такими x по модулю НОК(1,…,M), поскольку все условия на уровни периодичны. Абсолютного ограничения на величину самого сдвига в задаче нет.",
     "source_ids": [],
-    "status": "PARTIALLY FORMALIZED",
+    "status": "FORMALLY VERIFIED",
     "verified_components": [
-      "Erdos708.H_periodic",
-      "Erdos708.additional_frequency_budget",
-      "Erdos708.additional_point_load"
+      "Erdos708.H_polynomial_shift_asymptotic",
+      "Erdos708.H_polynomial_shift_periodic",
+      "Erdos708.tau_polynomial_shift_periodic"
     ],
-    "next_goal": "Prove preservation of the atom square bound under unitary divisors, use it to eliminate the floor-error term for pairs with no additional label, and sum the checked pointwise additional load over each first exact list.",
-    "required_inputs": []
+    "next_goal": null,
+    "required_inputs": [],
+    "lean_theorems": [
+      "Erdos708.H_polynomial_shift_asymptotic",
+      "Erdos708.H_polynomial_shift_periodic",
+      "Erdos708.tau_polynomial_shift_periodic"
+    ],
+    "lean_file": "Erdos708/PolynomialShift.lean",
+    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
   },
   {
     "id": "arithmetic-certificates",
