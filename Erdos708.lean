@@ -13,3 +13,4 @@ import Erdos708.Reserve
 import Erdos708.Deletion
 import Erdos708.Atoms
 import Erdos708.Placement
+import Erdos708.WeakDual

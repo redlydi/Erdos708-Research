@@ -51,6 +51,14 @@ theorem tau_le_H {A : Finset ℕ} {M : ℕ} (s : ℕ)
   have h := (Finset.mem_Ioc.mp (sub hb)).1
   omega
 
+/-- The full interval bound covers the range M ≤ 2n before the
+strict positive-density saving is needed. -/
+theorem H_le_window_length {A : Finset ℕ} {M : ℕ} (s : ℕ)
+    (bounds : ∀ a ∈ A, 0 < a ∧ a ≤ M) : H M A (window s M) ≤ M := by
+  apply Nat.sInf_le
+  exact ⟨window s M, Finset.Subset.rfl, whole_window_covers s bounds,
+    by simp [window]⟩
+
 /-- Uniform epsilon formulation of the open asymptotic upper bound. -/
 def UniversalCoefficientTwo : Prop :=
   ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ (A : Finset ℕ) (M s : ℕ),
