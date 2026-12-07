@@ -4,25 +4,39 @@ import Erdos708.Collision
 namespace Erdos708
 open Finset
 
+/-- The order counts extraction steps backwards, with zero for terminal
+rows. For each main row, the source set at its extraction is retained. -/
+structure ExtractionOrder (A D : Finset ℕ) (W : ℕ) (main : ℕ → Option ℕ) where
+  rank : ℕ → ℕ
+  before : ℕ → Finset ℕ
+  zero_iff : ∀ a ∈ A, rank a = 0 ↔ main a = none
+  same_rank : ∀ a ∈ A, ∀ b ∈ A, rank a = rank b → main a = main b
+  least : ∀ a ∈ A, ∀ d, main a = some d →
+    ∀ t ∈ D, t < d → t * unitaryFrequency (before a) t < W
+  later : ∀ a ∈ A, ∀ b ∈ A, ∀ d,
+    main a = some d → rank b < rank a → b ∈ before a ∧ ¬ Unitary d b
+
 /-- Each row belongs to its first selected group, or to the terminal set.
 The fibres of the chosen label map retain the size used at extraction. -/
-theorem extraction_group_map {D A R : Finset ℕ} {W : ℕ} {Z : List ℕ}
+theorem extraction_group_map_ordered {D A R : Finset ℕ} {W : ℕ} {Z : List ℕ}
     (trace : ExtractionTrace D W A Z R) :
     ∃ main : ℕ → Option ℕ,
       (∀ a ∈ A, main a = none ↔ a ∈ R) ∧
       (∀ a ∈ A, ∀ d, main a = some d → d ∈ D ∧ Unitary d a) ∧
       (∀ d, (A.filter (fun a => main a = some d)).Nonempty →
-        W ≤ d * (A.filter (fun a => main a = some d)).card) := by
+        W ≤ d * (A.filter (fun a => main a = some d)).card) ∧
+      ∃ order : ExtractionOrder A D W main, ∀ a ∈ A, order.rank a ≤ Z.length := by
   classical
   induction trace with
   | @stop A light =>
-    exact ⟨fun _ => none, by simp_all, by simp, by simp⟩
+    exact ⟨fun _ => none, by simp_all, by simp, by simp,
+      ⟨fun _ => 0, fun _ => A, by simp, by simp, by simp, by simp⟩, by simp⟩
   | @step A Z R z eligible heavy least tail ih =>
-    obtain ⟨f,terminal,unitary,freq⟩ := ih
+    obtain ⟨f,terminal,unitary,freq,old,oldBound⟩ := ih
     let B := A.filter (fun a => ¬ Unitary z a)
     let main := fun a => if Unitary z a then some z else f a
     have rsub : R ⊆ B := extraction_terminal_subset tail
-    refine ⟨main,?_,?_,?_⟩
+    refine ⟨main,?_,?_,?_,?_⟩
     · intro a ha
       by_cases u : Unitary z a
       · have out : a ∉ R := fun hr => (mem_filter.mp (rsub hr)).2 u
@@ -51,6 +65,63 @@ theorem extraction_group_map {D A R : Finset ℕ} {W : ℕ} {Z : List ℕ}
           by_cases u : Unitary z a <;> simp [main,B,u,Ne.symm eq]
         rw [same] at ne ⊢
         exact freq d ne
+
+    · let rank := fun a => if Unitary z a then Z.length+1 else old.rank a
+      let before := fun a => if Unitary z a then A else old.before a
+      have rankBound (a) (ha : a ∈ A) (no : ¬ Unitary z a) := oldBound a
+        (show a ∈ B from mem_filter.mpr ⟨ha,no⟩)
+      refine ⟨⟨rank,before,?_,?_,?_,?_⟩,?_⟩
+      · intro a ha
+        by_cases u : Unitary z a
+        · simp [rank,main,u]
+        · simpa [rank,main,u] using old.zero_iff a (mem_filter.mpr ⟨ha,u⟩)
+      · intro a ha b hb eq
+        by_cases u : Unitary z a <;> by_cases v : Unitary z b
+        · simp [main,u,v]
+        · have e : Z.length+1 = old.rank b := by simpa [rank,u,v] using eq
+          have := rankBound b hb v
+          omega
+        · have e : old.rank a = Z.length+1 := by simpa [rank,u,v] using eq
+          have := rankBound a ha u
+          omega
+        · exact by
+            simpa [main,u,v] using old.same_rank a (mem_filter.mpr ⟨ha,u⟩)
+              b (mem_filter.mpr ⟨hb,v⟩) (by simpa [rank,u,v] using eq)
+      · intro a ha d h t td lt
+        by_cases u : Unitary z a
+        · have eq : z = d := by simpa [main,u] using h
+          subst d
+          simpa [before,u] using least t td lt
+        · simpa [before,u] using old.least a (mem_filter.mpr ⟨ha,u⟩) d
+            (by simpa [main,u] using h) t td lt
+      · intro a ha b hb d h lt
+        by_cases u : Unitary z a <;> by_cases v : Unitary z b
+        · simp [rank,u,v] at lt
+        · have eq : z = d := by simpa [main,u] using h
+          subst d
+          exact ⟨by simpa [before,u] using hb,v⟩
+        · have e : Z.length+1 < old.rank a := by simpa [rank,u,v] using lt
+          have := rankBound a ha u
+          omega
+        · simpa [before,u] using old.later a (mem_filter.mpr ⟨ha,u⟩)
+            b (mem_filter.mpr ⟨hb,v⟩) d (by simpa [main,u] using h)
+            (by simpa [rank,u,v] using lt)
+      · intro a ha
+        by_cases u : Unitary z a
+        · simp [rank,u]
+        · simpa [rank,u] using (rankBound a ha u).trans (Nat.le_succ _)
+
+/-- The group map forgets the chronological data when only its fibres
+and the terminal set are needed. -/
+theorem extraction_group_map {D A R : Finset ℕ} {W : ℕ} {Z : List ℕ}
+    (trace : ExtractionTrace D W A Z R) :
+    ∃ main : ℕ → Option ℕ,
+      (∀ a ∈ A, main a = none ↔ a ∈ R) ∧
+      (∀ a ∈ A, ∀ d, main a = some d → d ∈ D ∧ Unitary d a) ∧
+      (∀ d, (A.filter (fun a => main a = some d)).Nonempty →
+        W ≤ d * (A.filter (fun a => main a = some d)).card) := by
+  obtain ⟨main,terminal,unitary,heavy,_⟩ := extraction_group_map_ordered trace
+  exact ⟨main,terminal,unitary,heavy⟩
 
 /-- The complementary factor to a unitary divisor is itself unitary. -/
 theorem unitary_complement {a d : ℕ} (apos : 0 < a) (u : Unitary d a) :
@@ -225,6 +296,7 @@ structure ExtractedSlots (A : Finset ℕ) (M W : ℕ) where
     left a = d ∧ right a = a/d ∧ d ∈ eligible ∧ d^3 ≤ M^2 ∧ (a/d)*W ≤ M*A.card
   terminal_mixed : ∀ a ∈ A, a ∈ terminal → ∀ b ∈ [left a,right a],
     2 ≤ b.primeFactors.card → b ∈ eligible ∧ b^3 ≤ M^2
+  chronology : ExtractionOrder A eligible W main
   group_heavy : ∀ d, (A.filter (fun a => main a = some d)).Nonempty →
     W ≤ d*(A.filter (fun a => main a = some d)).card
 
@@ -243,7 +315,7 @@ theorem extracted_slots_exists (A : Finset ℕ) (M W : ℕ) (wpos : 0 < W)
   choose L R original using split
   let D := eligibleDivisors A M L R
   obtain ⟨Z,T,trace⟩ := extraction_trace_exists D A W wpos
-  obtain ⟨main,terminal,unitary,heavy⟩ := extraction_group_map trace
+  obtain ⟨main,terminal,unitary,heavy,order,_⟩ := extraction_group_map_ordered trace
   let left := fun a => (main a).getD (L a)
   let right := fun a => match main a with
     | none => R a
@@ -254,7 +326,7 @@ theorem extracted_slots_exists (A : Finset ℕ) (M W : ℕ) (wpos : 0 < W)
     rcases hb with rfl | rfl
     · exact ((original a ha).2.2.1 mixed).trans (Nat.pow_le_pow_left (bounds a ha).2 2)
     · exact ((original a ha).2.2.2 mixed).trans (Nat.pow_le_pow_left (bounds a ha).2 2)
-  refine ⟨⟨left,right,main,T,D,?_,?_,terminal,extraction_terminal_light trace,?_,?_,?_,heavy⟩⟩
+  refine ⟨⟨left,right,main,T,D,?_,?_,terminal,extraction_terminal_light trace,?_,?_,?_,order,heavy⟩⟩
   · intro a ha
     cases hm : main a with
     | none => simpa [left,right,hm] using (original a ha).1
