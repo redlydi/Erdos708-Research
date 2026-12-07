@@ -141,4 +141,37 @@ theorem H_le_expected_assignment_cost {A : Finset ℕ} {M W : ℕ} {Ω : Type*}
       (add_le_add_left (mul_le_mul_of_nonneg_left pairBound (by norm_num)) _)
       (Nat.cast_nonneg _)) _)
 
+/-- Summing the arithmetic collision bound over a finite set of pairs
+uses only the total gcd budget and the largest numerical label. -/
+theorem sum_collision_ratios_le {ι : Type*} (P : Finset ι) (h k : ι → ℕ)
+    (s M L : ℕ) (c G : ℝ) (pm : 0 < M) (pc : 0 < c)
+    (bound : ∀ i ∈ P, 0 < h i ∧ 0 < k i ∧ h i ≤ L ∧ k i ≤ L)
+    (sizes : ∀ i ∈ P,
+      c*((M : ℝ)/h i) ≤ (exactList s M (h i)).card ∧
+      c*((M : ℝ)/k i) ≤ (exactList s M (k i)).card)
+    (gcdBudget : (∑ i ∈ P, ((h i).gcd (k i) : ℝ)) ≤ G) :
+    (∑ i ∈ P, (((exactList s M (h i) ∩ exactList s M (k i)).card : ℝ) /
+      ((exactList s M (h i)).card * (exactList s M (k i)).card))) ≤
+      (G/M + P.card*((L : ℝ)^2/(M : ℝ)^2))/c^2 := by
+  have pmr : 0 < (M : ℝ) := by exact_mod_cast pm
+  have globalPair (i : ι) (hi : i ∈ P) :
+      (((exactList s M (h i) ∩ exactList s M (k i)).card : ℝ) /
+      ((exactList s M (h i)).card * (exactList s M (k i)).card)) ≤
+      ((((h i).gcd (k i) : ℝ)/M + (L : ℝ)^2/(M : ℝ)^2) / c^2) := by
+    obtain ⟨ph,pk,hl,kl⟩ := bound i hi
+    have le : (h i : ℝ)*k i ≤ (L : ℝ)^2 := by
+      rw [pow_two]
+      exact mul_le_mul (by exact_mod_cast hl) (by exact_mod_cast kl) (by positivity) (by positivity)
+    exact (exactList_collision_bound s M (h i) (k i) c pm ph pk pc (sizes i hi).1
+      (sizes i hi).2).trans (div_le_div_of_nonneg_right
+        (add_le_add_left (div_le_div_of_nonneg_right le (by positivity)) _) (by positivity))
+  calc
+    _ ≤ ∑ i ∈ P, ((((h i).gcd (k i) : ℝ)/M + (L : ℝ)^2/(M : ℝ)^2) / c^2) :=
+      sum_le_sum globalPair
+    _ = ((∑ i ∈ P, ((h i).gcd (k i) : ℝ))/M +
+      P.card*((L : ℝ)^2/(M : ℝ)^2))/c^2 := by
+      simp only [div_eq_mul_inv, ← sum_mul, sum_add_distrib, sum_const, nsmul_eq_mul, mul_assoc]
+    _ ≤ _ := div_le_div_of_nonneg_right
+      (add_le_add_right (div_le_div_of_nonneg_right gcdBudget pmr.le) _) (by positivity)
+
 end Erdos708

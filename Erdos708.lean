@@ -23,3 +23,4 @@ import Erdos708.Collision
 import Erdos708.FirstMoment
 import Erdos708.SlotConstruction
 import Erdos708.WeightedCollisions
+import Erdos708.DivisorGrowth
