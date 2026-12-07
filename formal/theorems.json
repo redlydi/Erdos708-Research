@@ -1419,8 +1419,7 @@
     "statement": "theorem coprime_block_split (a : ℕ) (pos : 0 < a) :\n    ∃ d e : ℕ, d*e = a ∧ d.Coprime e ∧\n      (2 ≤ d.primeFactors.card → d^3 ≤ a^2) ∧\n      (2 ≤ e.primeFactors.card → e^3 ≤ a^2)",
     "status": "FORMALLY VERIFIED",
     "dependencies": [
-      "Erdos708.prime_power_atom_split",
-      "Erdos708.atom_products_coprime"
+      "Erdos708.coprime_block_split_with_atoms"
     ],
     "axioms": [
       "propext",
@@ -1503,12 +1502,8 @@
     "statement": "theorem extracted_slots_exists (A : Finset ℕ) (M W : ℕ) (wpos : 0 < W)\n    (bounds : ∀ a ∈ A, 0 < a ∧ a ≤ M) :\n    Nonempty (ExtractedSlots A M W)",
     "status": "FORMALLY VERIFIED",
     "dependencies": [
-      "Erdos708.coprime_block_split",
-      "Erdos708.extraction_trace_exists",
-      "Erdos708.extraction_group_map",
-      "Erdos708.eligibleDivisors_closed",
-      "Erdos708.eligibleDivisors_cube",
-      "Erdos708.heavy_group_cofactor_bound"
+      "Erdos708.atom_square_bound_of_unitary",
+      "Erdos708.coprime_block_split_with_atoms"
     ],
     "axioms": [
       "propext",
@@ -1949,15 +1944,14 @@
     "lean_file": "Erdos708/LargeM.lean",
     "source": "reports/01-coverings/erdos708-power-level-cover.md",
     "location": "§§5–6, finite covering bound",
-    "statement": "theorem H_le_largeM_finite (A : Finset ℕ) (s M W L B : ℕ)\n    (bounds : ∀ a ∈ A, 0 < a ∧ a ≤ M)\n    (mp : 0 < M) (wp : 0 < W) (lp : 0 < L) (bp : 0 < B)\n    (cube : M^2 ≤ L^3) (cofactor : M*A.card ≤ L*W)\n    (space : 4*L*B^2 ≤ M)\n    (divisors : ∀ h : ℕ, 0 < h → h ≤ M → h.divisors.card ≤ B) :\n    let n : ℝ",
+    "statement": "theorem H_le_largeM_finite (A : Finset ℕ) (s M W L B : ℕ)\n    (bounds : ∀ a ∈ A, 0 < a ∧ a ≤ M)\n    (mp : 0 < M) (wp : 0 < W) (lp : 0 < L) (bp : 0 < B)\n    (cube : M^2 ≤ L^3) (cofactor : M*A.card ≤ L*W)\n    (space : 4*L*B^2 ≤ M)\n    (divisors : ∀ h : ℕ, 0 < h → h ≤ M → h.divisors.card ≤ B) :\n    let n : ℝ := A.card\n    let E := 4*(B : ℝ)^2 *\n      (4*n*B*(n/W + 2*W/M) + (2*n)^2*(L : ℝ)^2/(M : ℝ)^2)\n    (H M A (window s M) : ℝ) ≤\n      2*n + (8*n*(B : ℝ)^2*L/M + 2*E)*B",
     "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.mixed_slot_le",
-      "Erdos708.trim_mixed_slots",
+      "Erdos708.mixed_slots_ready",
       "Erdos708.ordered_gcd_budget",
       "Erdos708.sum_collision_ratios_le",
-      "Erdos708.H_le_exact_list_ratios",
-      "Erdos708.exactList_lower_of_divisor_bound"
+      "Erdos708.H_le_exact_list_ratios"
     ],
     "axioms": [
       "propext",
@@ -2183,5 +2177,143 @@
     ],
     "commit": "925ac0b4ef2fffb8bc7ae8b39481658544501f4b",
     "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47862429888"
+  },
+  {
+    "id": "Erdos708.atom_square_bound_of_unitary",
+    "lean_file": "Erdos708/SlotConstruction.lean",
+    "source": "reports/02-density/erdos708-density-and-shifts.md",
+    "location": "Theorem 2 and §3, polynomially bounded shifts",
+    "status": "UNVERIFIED",
+    "statement": "theorem atom_square_bound_of_unitary {M d b : ℕ} (pos : 0 < b)\n    (u : Unitary d b) (bound : AtomSquareBound M b) : AtomSquareBound M d",
+    "dependencies": []
+  },
+  {
+    "id": "Erdos708.coprime_block_split_with_atoms",
+    "lean_file": "Erdos708/SlotConstruction.lean",
+    "source": "reports/02-density/erdos708-density-and-shifts.md",
+    "location": "Theorem 2 and §3, polynomially bounded shifts",
+    "status": "UNVERIFIED",
+    "statement": "theorem coprime_block_split_with_atoms (a : ℕ) (pos : 0 < a) :\n    ∃ d e : ℕ, d*e = a ∧ d.Coprime e ∧\n      (2 ≤ d.primeFactors.card → d^3 ≤ a^2) ∧\n      (2 ≤ e.primeFactors.card → e^3 ≤ a^2) ∧\n      AtomSquareBound a d ∧ AtomSquareBound a e",
+    "dependencies": []
+  },
+  {
+    "id": "Erdos708.mixed_slots_ready",
+    "lean_file": "Erdos708/LargeM.lean",
+    "source": "reports/02-density/erdos708-density-and-shifts.md",
+    "location": "Theorem 2 and §3, polynomially bounded shifts",
+    "status": "UNVERIFIED",
+    "statement": "theorem mixed_slots_ready {A : Finset ℕ} {M W : ℕ} (slots : ExtractedSlots A M W)\n    (s L B : ℕ) (bounds : ∀ a ∈ A, 0 < a ∧ a ≤ M)\n    (mp : 0 < M) (wp : 0 < W) (lp : 0 < L) (bp : 0 < B)\n    (cube : M^2 ≤ L^3) (cofactor : M*A.card ≤ L*W)\n    (space : 4*L*B^2 ≤ M)\n    (divisors : ∀ h : ℕ, 0 < h → h ≤ M → h.divisors.card ≤ B) :\n    let S := A ×ˢ (univ : Finset Bool)\n    let label := slotLabel slots\n    let T := S.filter (fun i => 2 ≤ (label i).primeFactors.card)\n    ∃ U ⊆ T,\n      (∀ h, (U.filter (fun i => label i = h)).card ≤ (exactList s M h).card) ∧\n      (∀ i ∈ U, ((M : ℝ)/label i)/(2*(B : ℝ)) ≤ (exactList s M (label i)).card) ∧\n      ((T \\ U).card : ℝ) ≤ 8*(A.card : ℝ)*(B : ℝ)^2*L/M",
+    "dependencies": [
+      "Erdos708.mixed_slot_le",
+      "Erdos708.trim_mixed_slots",
+      "Erdos708.exactList_lower_of_divisor_bound"
+    ]
+  },
+  {
+    "id": "Erdos708.atom_bounded_lcm_le",
+    "lean_file": "Erdos708/BoundedShiftLoad.lean",
+    "source": "reports/02-density/erdos708-density-and-shifts.md",
+    "location": "Theorem 2 and §3, polynomially bounded shifts",
+    "status": "UNVERIFIED",
+    "statement": "theorem atom_bounded_lcm_le {M h k : ℕ} (hp : 0 < h) (kp : 0 < k)\n    (hb : AtomSquareBound M h) (kb : AtomSquareBound M k)\n    (comp : compatibleLabels h k) (overlap : 1 < h.gcd k) : h.lcm k ≤ M",
+    "dependencies": []
+  },
+  {
+    "id": "Erdos708.exactList_collision_short",
+    "lean_file": "Erdos708/BoundedShiftLoad.lean",
+    "source": "reports/02-density/erdos708-density-and-shifts.md",
+    "location": "Theorem 2 and §3, polynomially bounded shifts",
+    "status": "UNVERIFIED",
+    "statement": "theorem exactList_collision_short (s M h k : ℕ) (c : ℝ)\n    (mp : 0 < M) (hp : 0 < h) (kp : 0 < k) (cp : 0 < c)\n    (short : h.lcm k ≤ M)\n    (hs : c*((M : ℝ)/h) ≤ (exactList s M h).card)\n    (ks : c*((M : ℝ)/k) ≤ (exactList s M k).card) :\n    (((exactList s M h ∩ exactList s M k).card : ℝ) /\n      ((exactList s M h).card * (exactList s M k).card)) ≤\n      (2*((h.gcd k : ℕ) : ℝ)/M) / c^2",
+    "dependencies": [
+      "Erdos708.exactList_collision_bound"
+    ]
+  },
+  {
+    "id": "Erdos708.sum_additional_collision_ratios",
+    "lean_file": "Erdos708/BoundedShiftLoad.lean",
+    "source": "reports/02-density/erdos708-density-and-shifts.md",
+    "location": "Theorem 2 and §3, polynomially bounded shifts",
+    "status": "UNVERIFIED",
+    "statement": "theorem sum_additional_collision_ratios {A : Finset ℕ} {M W : ℕ}\n    (slots : ExtractedSlots A M W) (U : Finset Slot) (sub : U ⊆ A ×ˢ (univ : Finset Bool))\n    (bounds : ∀ a ∈ A, 0 < a ∧ a ≤ M)\n    (s z D : ℕ) (c : ℝ) (mp : 0 < M) (wp : 0 < W) (cp : 0 < c)\n    (lists : ∀ h, 0 < additionalFrequency slots U h → 0 < h →\n      c*((M : ℝ)/h) ≤ (exactList s M h).card)\n    (target : ∀ b ∈ exactList s M z, b.divisors.card ≤ D) :\n    (∑ j ∈ U.filter (additionalSlot slots),\n      (((exactList s M z ∩ exactList s M (slotLabel slots j)).card : ℝ) /\n       ((exactList s M z).card * (exactList s M (slotLabel slots j)).card))) ≤\n      (D : ℝ)*((A.card : ℝ)/(c*W))",
+    "dependencies": [
+      "Erdos708.additional_point_load"
+    ]
+  },
+  {
+    "id": "Erdos708.bounded_shift_collision_budget",
+    "lean_file": "Erdos708/BoundedShiftLoad.lean",
+    "source": "reports/02-density/erdos708-density-and-shifts.md",
+    "location": "Theorem 2 and §3, polynomially bounded shifts",
+    "status": "UNVERIFIED",
+    "statement": "theorem bounded_shift_collision_budget {A : Finset ℕ} {M W : ℕ}\n    (slots : ExtractedSlots A M W) (U : Finset Slot) (sub : U ⊆ A ×ˢ (univ : Finset Bool))\n    (bounds : ∀ a ∈ A, 0 < a ∧ a ≤ M)\n    (s B D : ℕ) (c : ℝ) (mp : 0 < M) (wp : 0 < W) (cp : 0 < c)\n    (mixed : ∀ i ∈ U, 2 ≤ (slotLabel slots i).primeFactors.card)\n    (divisors : ∀ i ∈ U, (slotLabel slots i).divisors.card ≤ B)\n    (lists : ∀ i ∈ U, c*((M : ℝ)/slotLabel slots i) ≤ (exactList s M (slotLabel slots i)).card)\n    (target : ∀ b ∈ window s M, b.divisors.card ≤ D) :\n    let label := slotLabel slots\n    (∑ ij ∈ compatiblePairs U label,\n      (((exactList s M (label ij.1) ∩ exactList s M (label ij.2)).card : ℝ) /\n       ((exactList s M (label ij.1)).card * (exactList s M (label ij.2)).card))) ≤\n      (2*((2*(U.card : ℝ)*B*((M : ℝ)*A.card+2*(W : ℝ)^2))/W)/M)/c^2 +\n      2*(U.card : ℝ)*((D : ℝ)*((A.card : ℝ)/(c*W)))",
+    "dependencies": [
+      "Erdos708.ordered_gcd_budget",
+      "Erdos708.atom_bounded_lcm_le",
+      "Erdos708.exactList_collision_short",
+      "Erdos708.sum_additional_collision_ratios",
+      "Erdos708.main_slot_eligible"
+    ]
+  },
+  {
+    "id": "Erdos708.H_le_bounded_shift_finite",
+    "lean_file": "Erdos708/BoundedShiftLoad.lean",
+    "source": "reports/02-density/erdos708-density-and-shifts.md",
+    "location": "Theorem 2 and §3, polynomially bounded shifts",
+    "status": "UNVERIFIED",
+    "statement": "theorem H_le_bounded_shift_finite (A : Finset ℕ) (s M W L B D : ℕ)\n    (bounds : ∀ a ∈ A, 0 < a ∧ a ≤ M)\n    (mp : 0 < M) (wp : 0 < W) (lp : 0 < L) (bp : 0 < B)\n    (cube : M^2 ≤ L^3) (cofactor : M*A.card ≤ L*W)\n    (space : 4*L*B^2 ≤ M)\n    (divisors : ∀ h : ℕ, 0 < h → h ≤ M → h.divisors.card ≤ B)\n    (target : ∀ b ∈ window s M, b.divisors.card ≤ D) :\n    let n : ℝ := A.card\n    (H M A (window s M) : ℝ) ≤\n      2*n + (8*n*(B : ℝ)^2*L/M +\n        2*(32*n*B^3*(n/W + 2*W/M) + 8*n*(n/W)*B*D))*B",
+    "dependencies": [
+      "Erdos708.bounded_shift_collision_budget",
+      "Erdos708.mixed_slots_ready",
+      "Erdos708.H_le_exact_list_ratios"
+    ]
+  },
+  {
+    "id": "Erdos708.H_le_polynomial_shift_parameters",
+    "lean_file": "Erdos708/PolynomialShift.lean",
+    "source": "reports/02-density/erdos708-density-and-shifts.md",
+    "location": "Theorem 2 and §3, polynomially bounded shifts",
+    "status": "UNVERIFIED",
+    "statement": "theorem H_le_polynomial_shift_parameters (A : Finset ℕ) (s M : ℕ) (t : ℝ)\n    (bounds : ∀ a ∈ A, 0 < a ∧ a ≤ M)\n    (t2 : 2 ≤ t) (scale : (A.card : ℝ)*t^16 ≤ M) (scaleCube : t^24 ≤ M)\n    (divisors : ∀ h : ℕ, 0 < h → h ≤ M → (h.divisors.card : ℝ) ≤ t)\n    (target : ∀ b ∈ window s M, (b.divisors.card : ℝ) ≤ t) :\n    (H M A (window s M) : ℝ) ≤ 2*A.card + 352*(A.card : ℝ)/t^4",
+    "dependencies": [
+      "Erdos708.H_le_bounded_shift_finite"
+    ]
+  },
+  {
+    "id": "Erdos708.H_polynomial_shift_asymptotic",
+    "lean_file": "Erdos708/PolynomialShift.lean",
+    "source": "reports/02-density/erdos708-density-and-shifts.md",
+    "location": "Theorem 2 and §3, polynomially bounded shifts",
+    "status": "UNVERIFIED",
+    "statement": "theorem H_polynomial_shift_asymptotic (ε : ℝ) (eps : 0 < ε) (K : ℕ) (Kp : 0 < K) :\n    ∃ c : ℝ, 0 < c ∧ ∃ N : ℕ, ∀ (A : Finset ℕ) (M s : ℕ),\n      N ≤ A.card →\n      (∀ a ∈ A, 0 < a ∧ a ≤ M) →\n      (A.card : ℝ)^(1+ε) ≤ M →\n      s+M ≤ M^K →\n      (H M A (window s M) : ℝ) ≤ 2*A.card + 352*(A.card : ℝ)^(1-c)",
+    "dependencies": [
+      "Erdos708.H_le_polynomial_shift_parameters",
+      "Erdos708.divisor_count_power_bound",
+      "Erdos708.H_le_two_sub_one_of_cube"
+    ]
+  },
+  {
+    "id": "Erdos708.H_polynomial_shift_periodic",
+    "lean_file": "Erdos708/PolynomialShift.lean",
+    "source": "reports/02-density/erdos708-density-and-shifts.md",
+    "location": "Theorem 2 and §3, polynomially bounded shifts",
+    "status": "UNVERIFIED",
+    "statement": "theorem H_polynomial_shift_periodic (ε : ℝ) (eps : 0 < ε) (K : ℝ) (Kp : 1 ≤ K) :\n    ∃ c : ℝ, 0 < c ∧ ∃ N : ℕ, ∀ (A : Finset ℕ) (M s t : ℕ),\n      N ≤ A.card →\n      (∀ a ∈ A, 0 < a ∧ a ≤ M) →\n      (A.card : ℝ)^(1+ε) ≤ M →\n      (t : ℝ)+M ≤ (M : ℝ)^K →\n      Nat.ModEq (shiftPeriod M) s t →\n      (H M A (window s M) : ℝ) ≤ 2*A.card + 352*(A.card : ℝ)^(1-c)",
+    "dependencies": [
+      "Erdos708.H_polynomial_shift_asymptotic",
+      "Erdos708.H_periodic"
+    ]
+  },
+  {
+    "id": "Erdos708.tau_polynomial_shift_periodic",
+    "lean_file": "Erdos708/PolynomialShift.lean",
+    "source": "reports/02-density/erdos708-density-and-shifts.md",
+    "location": "Theorem 2 and §3, polynomially bounded shifts",
+    "status": "UNVERIFIED",
+    "statement": "theorem tau_polynomial_shift_periodic (ε : ℝ) (eps : 0 < ε) (K : ℝ) (Kp : 1 ≤ K) :\n    ∃ c : ℝ, 0 < c ∧ ∃ N : ℕ, ∀ (A : Finset ℕ) (M s t : ℕ),\n      N ≤ A.card →\n      (∀ a ∈ A, 0 < a ∧ a ≤ M) →\n      (A.card : ℝ)^(1+ε) ≤ M →\n      (t : ℝ)+M ≤ (M : ℝ)^K →\n      Nat.ModEq (shiftPeriod M) s t →\n      (tau A (window s M) : ℝ) ≤ 2*A.card + 352*(A.card : ℝ)^(1-c)",
+    "dependencies": [
+      "Erdos708.H_polynomial_shift_periodic",
+      "Erdos708.tau_le_H"
+    ]
   }
 ]

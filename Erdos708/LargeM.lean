@@ -20,28 +20,26 @@ theorem mixed_slot_le {A : Finset ℕ} {M W : ℕ} (slots : ExtractedSlots A M W
   · exact (Nat.pow_le_pow_iff_left (by decide : (3 : ℕ) ≠ 0)).mp
       ((main_slot_eligible slots i row add mixed).2.trans cube)
 
-set_option maxHeartbeats 600000 in
-/-- Finite error bound prior to choosing powers of n and M.
-The uniform divisor bound B is used for list losses, gcd budgets, and
-the repair charge per omitted mixed slot. -/
-theorem H_le_largeM_finite (A : Finset ℕ) (s M W L B : ℕ)
-    (bounds : ∀ a ∈ A, 0 < a ∧ a ≤ M)
+/-- Select the mixed slots that fit their exact lists and bound the number
+of omitted mixed slots. This trimming applies in both shift regimes. -/
+theorem mixed_slots_ready {A : Finset ℕ} {M W : ℕ} (slots : ExtractedSlots A M W)
+    (s L B : ℕ) (bounds : ∀ a ∈ A, 0 < a ∧ a ≤ M)
     (mp : 0 < M) (wp : 0 < W) (lp : 0 < L) (bp : 0 < B)
     (cube : M^2 ≤ L^3) (cofactor : M*A.card ≤ L*W)
     (space : 4*L*B^2 ≤ M)
     (divisors : ∀ h : ℕ, 0 < h → h ≤ M → h.divisors.card ≤ B) :
-    let n : ℝ := A.card
-    let E := 4*(B : ℝ)^2 *
-      (4*n*B*(n/W + 2*W/M) + (2*n)^2*(L : ℝ)^2/(M : ℝ)^2)
-    (H M A (window s M) : ℝ) ≤
-      2*n + (8*n*(B : ℝ)^2*L/M + 2*E)*B := by
+    let S := A ×ˢ (univ : Finset Bool)
+    let label := slotLabel slots
+    let T := S.filter (fun i => 2 ≤ (label i).primeFactors.card)
+    ∃ U ⊆ T,
+      (∀ h, (U.filter (fun i => label i = h)).card ≤ (exactList s M h).card) ∧
+      (∀ i ∈ U, ((M : ℝ)/label i)/(2*(B : ℝ)) ≤ (exactList s M (label i)).card) ∧
+      ((T \ U).card : ℝ) ≤ 8*(A.card : ℝ)*(B : ℝ)^2*L/M := by
   classical
   dsimp only
-  obtain ⟨slots⟩ := extracted_slots_exists A M W wp bounds
   let S := A ×ˢ (univ : Finset Bool)
   let label := slotLabel slots
   let T := S.filter (fun i => 2 ≤ (label i).primeFactors.card)
-  have sizeS : S.card = 2*A.card := by simp [S,Nat.mul_comm]
   have range (i : Slot) (hi : i ∈ S) : 0 < label i ∧ label i ≤ M := by
     have r := (mem_product.mp hi).1
     have ar := bounds i.1 r
@@ -49,10 +47,6 @@ theorem H_le_largeM_finite (A : Finset ℕ) (s M W L B : ℕ)
     exact ⟨Nat.pos_of_dvd_of_pos d ar.1,(Nat.le_of_dvd ar.1 d).trans ar.2⟩
   have divBound (i : Slot) (hi : i ∈ S) : (label i).divisors.card ≤ B :=
     divisors _ (range i hi).1 (range i hi).2
-  have rank (i : Slot) (hi : i ∈ S) : (label i).primeFactors.card ≤ B := by
-    have d := (pow_prime_support_le_divisor_count (label i) (range i hi).1).trans (divBound i hi)
-    have lt : (label i).primeFactors.card < 2 ^ (label i).primeFactors.card := Nat.lt_two_pow_self
-    omega
   have labelL (i : Slot) (hi : i ∈ T) : label i ≤ L :=
     mixed_slot_le slots i (mem_product.mp (mem_filter.mp hi).1).1
       (mem_filter.mp hi).2 L wp cube cofactor
@@ -89,10 +83,6 @@ theorem H_le_largeM_finite (A : Finset ℕ) (s M W L B : ℕ)
         _ = _ := by ring
     exact_mod_cast mdiv.trans (b.trans (ratioLower i hi))
   obtain ⟨U,ut,fits,overflow⟩ := trim_mixed_slots slots bounds s B m sufficient
-  have us : U ⊆ S := ut.trans (filter_subset _ _)
-  have diff : (S \ U).filter (fun i => 2 ≤ (label i).primeFactors.card) = T \ U := by
-    ext i
-    simp [T, and_left_comm, and_comm]
   have qfloor : M ≤ 2*q*m := by
     have mod := Nat.mod_lt M qp
     have eq := Nat.mod_add_div M q
@@ -110,6 +100,50 @@ theorem H_le_largeM_finite (A : Finset ℕ) (s M W L B : ℕ)
     have re : (M : ℝ)*(T \ U).card ≤ 2*(q : ℝ)*(2*(A.card : ℝ)*B) := by exact_mod_cast fin
     push_cast [q] at re
     convert re using 1 <;> ring
+  exact ⟨U,ut,fits,fun i hi => ratioLower i (ut hi),loss⟩
+
+set_option maxHeartbeats 600000 in
+/-- Finite error bound prior to choosing powers of n and M.
+The uniform divisor bound B is used for list losses, gcd budgets, and
+the repair charge per omitted mixed slot. -/
+theorem H_le_largeM_finite (A : Finset ℕ) (s M W L B : ℕ)
+    (bounds : ∀ a ∈ A, 0 < a ∧ a ≤ M)
+    (mp : 0 < M) (wp : 0 < W) (lp : 0 < L) (bp : 0 < B)
+    (cube : M^2 ≤ L^3) (cofactor : M*A.card ≤ L*W)
+    (space : 4*L*B^2 ≤ M)
+    (divisors : ∀ h : ℕ, 0 < h → h ≤ M → h.divisors.card ≤ B) :
+    let n : ℝ := A.card
+    let E := 4*(B : ℝ)^2 *
+      (4*n*B*(n/W + 2*W/M) + (2*n)^2*(L : ℝ)^2/(M : ℝ)^2)
+    (H M A (window s M) : ℝ) ≤
+      2*n + (8*n*(B : ℝ)^2*L/M + 2*E)*B := by
+  classical
+  dsimp only
+  obtain ⟨slots⟩ := extracted_slots_exists A M W wp bounds
+  let S := A ×ˢ (univ : Finset Bool)
+  let label := slotLabel slots
+  let T := S.filter (fun i => 2 ≤ (label i).primeFactors.card)
+  have sizeS : S.card = 2*A.card := by simp [S,Nat.mul_comm]
+  have range (i : Slot) (hi : i ∈ S) : 0 < label i ∧ label i ≤ M := by
+    have r := (mem_product.mp hi).1
+    have ar := bounds i.1 r
+    have d := (slotLabel_unitary slots i r ar.1).1
+    exact ⟨Nat.pos_of_dvd_of_pos d ar.1,(Nat.le_of_dvd ar.1 d).trans ar.2⟩
+  have divBound (i : Slot) (hi : i ∈ S) : (label i).divisors.card ≤ B :=
+    divisors _ (range i hi).1 (range i hi).2
+  have rank (i : Slot) (hi : i ∈ S) : (label i).primeFactors.card ≤ B := by
+    have d := (pow_prime_support_le_divisor_count (label i) (range i hi).1).trans (divBound i hi)
+    have lt : (label i).primeFactors.card < 2 ^ (label i).primeFactors.card := Nat.lt_two_pow_self
+    omega
+  have labelL (i : Slot) (hi : i ∈ T) : label i ≤ L :=
+    mixed_slot_le slots i (mem_product.mp (mem_filter.mp hi).1).1
+      (mem_filter.mp hi).2 L wp cube cofactor
+  obtain ⟨U,ut,fits,ratioLower,loss⟩ := mixed_slots_ready slots s L B bounds mp wp lp bp
+    cube cofactor space divisors
+  have us : U ⊆ S := ut.trans (filter_subset _ _)
+  have diff : (S \ U).filter (fun i => 2 ≤ (label i).primeFactors.card) = T \ U := by
+    ext i
+    simp [T, and_left_comm, and_comm]
   let P := compatiblePairs U label
   let gcdWeight := fun ij : Slot × Slot => (label ij.1).gcd (label ij.2)
   let n : ℝ := A.card
@@ -145,8 +179,8 @@ theorem H_le_largeM_finite (A : Finset ℕ) (s M W L B : ℕ)
       s M L c G mp cp
       (fun ij h => ⟨(range _ (us (pairPos ij h).1)).1,(range _ (us (pairPos ij h).2)).1,
         labelL _ (ut (pairPos ij h).1),labelL _ (ut (pairPos ij h).2)⟩)
-      (fun ij h => ⟨by simpa [c,div_eq_mul_inv,mul_comm] using ratioLower _ (ut (pairPos ij h).1),
-        by simpa [c,div_eq_mul_inv,mul_comm] using ratioLower _ (ut (pairPos ij h).2)⟩)
+      (fun ij h => ⟨by simpa [c,div_eq_mul_inv,mul_comm] using ratioLower _ (pairPos ij h).1,
+        by simpa [c,div_eq_mul_inv,mul_comm] using ratioLower _ (pairPos ij h).2⟩)
       gcdBudget
     calc
       _ ≤ (G/M + P.card*((L : ℝ)^2/(M : ℝ)^2))/c^2 := p

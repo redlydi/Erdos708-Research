@@ -171,12 +171,34 @@ theorem atom_products_coprime (a : ℕ) {G T : Finset ℕ}
   exact Nat.coprime_pow_primes _ _ (Nat.prime_of_mem_primeFactors (gs hp))
     (Nat.prime_of_mem_primeFactors (ts hq)) (fun e => disjoint_left.mp dis hp (e ▸ hq))
 
+private theorem unitary_of_pair {a d e : ℕ} (pos : 0 < a) (eq : d*e = a)
+    (cop : d.Coprime e) : Unitary d a := by
+  have div : d ∣ a := ⟨e,eq.symm⟩
+  have dp := Nat.pos_of_dvd_of_pos div pos
+  exact ⟨div,by rw [Nat.div_eq_of_eq_mul_right dp eq.symm]; exact cop⟩
+
+/-- The square bound from assigning whole prime powers to two products. -/
+def AtomSquareBound (M h : ℕ) : Prop :=
+  ∀ p ∈ h.primeFactors, h^2 ≤ M * p^h.factorization p
+
+/-- A unitary divisor of a block keeps its full atoms and can only
+decrease the left side of the square bound. -/
+theorem atom_square_bound_of_unitary {M d b : ℕ} (pos : 0 < b)
+    (u : Unitary d b) (bound : AtomSquareBound M b) : AtomSquareBound M d := by
+  intro p hp
+  obtain ⟨prime,div,_⟩ := Nat.mem_primeFactors.mp hp
+  have eq := (unitary_iff_exponents pos u.1).mp u p hp
+  rw [eq]
+  exact (Nat.pow_le_pow_left (Nat.le_of_dvd pos u.1) 2).trans
+    (bound p (Nat.mem_primeFactors.mpr ⟨prime,div.trans u.1,pos.ne'⟩))
+
 /-- The arithmetic split produces two coprime factors. Each factor whose
 block has at least two bases obeys the corresponding cube bound. -/
-theorem coprime_block_split (a : ℕ) (pos : 0 < a) :
+theorem coprime_block_split_with_atoms (a : ℕ) (pos : 0 < a) :
     ∃ d e : ℕ, d*e = a ∧ d.Coprime e ∧
       (2 ≤ d.primeFactors.card → d^3 ≤ a^2) ∧
-      (2 ≤ e.primeFactors.card → e^3 ≤ a^2) := by
+      (2 ≤ e.primeFactors.card → e^3 ≤ a^2) ∧
+      AtomSquareBound a d ∧ AtomSquareBound a e := by
   obtain ⟨G,T,dis,un,mul,bd⟩ := prime_power_atom_split a pos
   let x := fun (p : ℕ) => p^a.factorization p
   have gs : G ⊆ a.primeFactors := un ▸ subset_union_left
@@ -199,11 +221,28 @@ theorem coprime_block_split (a : ℕ) (pos : 0 < a) :
     have qprime := Nat.prime_of_mem_primeFactors (bs hq)
     have pq' := prime.dvd_of_dvd_pow pq
     exact (Nat.prime_dvd_prime_iff_eq prime qprime).mp pq' ▸ hq
-  refine ⟨G.prod x,T.prod x,mul,atom_products_coprime a gs ts dis,?_,?_⟩
+  have cop := atom_products_coprime a gs ts dis
+  have left := unitary_of_pair pos mul cop
+  have right := unitary_of_pair pos ((Nat.mul_comm _ _).trans mul) cop.symm
+  have square (B : Finset ℕ) (bs : B ⊆ a.primeFactors) (hb : B ∈ [G,T])
+      (u : Unitary (B.prod x) a) : AtomSquareBound a (B.prod x) := by
+    intro p hp
+    rw [(unitary_iff_exponents pos u.1).mp u p hp]
+    exact (bd B hb).1 p (support B bs hp)
+  refine ⟨G.prod x,T.prod x,mul,cop,?_,?_,square G gs (by simp) left,
+    square T ts (by simp) right⟩
   · intro hm
     exact (bd G (by simp)).2 (hm.trans (card_le_card (support G gs)))
   · intro hm
     exact (bd T (by simp)).2 (hm.trans (card_le_card (support T ts)))
+
+/-- The coprime split with only the mixed-block cube bounds exposed. -/
+theorem coprime_block_split (a : ℕ) (pos : 0 < a) :
+    ∃ d e : ℕ, d*e = a ∧ d.Coprime e ∧
+      (2 ≤ d.primeFactors.card → d^3 ≤ a^2) ∧
+      (2 ≤ e.primeFactors.card → e^3 ≤ a^2) := by
+  obtain ⟨d,e,mul,cop,dl,er,_,_⟩ := coprime_block_split_with_atoms a pos
+  exact ⟨d,e,mul,cop,dl,er⟩
 
 /-- The additional labels of an extracted group are distinct and the
 cofactor set has exactly the size used by the heavy-divisor test. -/
@@ -222,12 +261,6 @@ theorem extracted_cofactors_card (B : Finset ℕ) (d M : ℕ)
     obtain ⟨apos,am⟩ := bounds a ha
     have dp := Nat.pos_of_dvd_of_pos u.1 apos
     exact mem_Ioc.mpr ⟨Nat.div_pos (Nat.le_of_dvd apos u.1) dp, by simpa using (Nat.div_le_div_right am : a/d ≤ M/d)⟩
-
-private theorem unitary_of_pair {a d e : ℕ} (pos : 0 < a) (eq : d*e = a)
-    (cop : d.Coprime e) : Unitary d a := by
-  have div : d ∣ a := ⟨e,eq.symm⟩
-  have dp := Nat.pos_of_dvd_of_pos div pos
-  exact ⟨div,by rw [Nat.div_eq_of_eq_mul_right dp eq.symm]; exact cop⟩
 
 /-- An eligible divisor is a nontrivial unitary divisor of a mixed
 block in the original split. -/
@@ -296,6 +329,7 @@ structure ExtractedSlots (A : Finset ℕ) (M W : ℕ) where
     left a = d ∧ right a = a/d ∧ d ∈ eligible ∧ d^3 ≤ M^2 ∧ (a/d)*W ≤ M*A.card
   terminal_mixed : ∀ a ∈ A, a ∈ terminal → ∀ b ∈ [left a,right a],
     2 ≤ b.primeFactors.card → b ∈ eligible ∧ b^3 ≤ M^2
+  eligible_atoms : ∀ d ∈ eligible, AtomSquareBound M d
   chronology : ExtractionOrder A eligible W main
   group_heavy : ∀ d, (A.filter (fun a => main a = some d)).Nonempty →
     W ≤ d*(A.filter (fun a => main a = some d)).card
@@ -307,9 +341,10 @@ theorem extracted_slots_exists (A : Finset ℕ) (M W : ℕ) (wpos : 0 < W)
     Nonempty (ExtractedSlots A M W) := by
   classical
   have split (a : ℕ) : ∃ d e : ℕ, a ∈ A → d*e = a ∧ d.Coprime e ∧
-      (2 ≤ d.primeFactors.card → d^3 ≤ a^2) ∧ (2 ≤ e.primeFactors.card → e^3 ≤ a^2) := by
+      (2 ≤ d.primeFactors.card → d^3 ≤ a^2) ∧ (2 ≤ e.primeFactors.card → e^3 ≤ a^2) ∧
+      AtomSquareBound a d ∧ AtomSquareBound a e := by
     by_cases ha : a ∈ A
-    · obtain ⟨d,e,props⟩ := coprime_block_split a (bounds a ha).1
+    · obtain ⟨d,e,props⟩ := coprime_block_split_with_atoms a (bounds a ha).1
       exact ⟨d,e,fun _ => props⟩
     · exact ⟨1,1,fun h => (ha h).elim⟩
   choose L R original using split
@@ -325,8 +360,8 @@ theorem extracted_slots_exists (A : Finset ℕ) (M W : ℕ) (wpos : 0 < W)
     simp only [List.mem_cons,List.not_mem_nil,or_false] at hb
     rcases hb with rfl | rfl
     · exact ((original a ha).2.2.1 mixed).trans (Nat.pow_le_pow_left (bounds a ha).2 2)
-    · exact ((original a ha).2.2.2 mixed).trans (Nat.pow_le_pow_left (bounds a ha).2 2)
-  refine ⟨⟨left,right,main,T,D,?_,?_,terminal,extraction_terminal_light trace,?_,?_,?_,order,heavy⟩⟩
+    · exact ((original a ha).2.2.2.1 mixed).trans (Nat.pow_le_pow_left (bounds a ha).2 2)
+  refine ⟨⟨left,right,main,T,D,?_,?_,terminal,extraction_terminal_light trace,?_,?_,?_,?_,order,heavy⟩⟩
   · intro a ha
     cases hm : main a with
     | none => simpa [left,right,hm] using (original a ha).1
@@ -361,6 +396,21 @@ theorem extracted_slots_exists (A : Finset ℕ) (M W : ℕ) (wpos : 0 < W)
       simpa using (Nat.le_of_dvd (bounds a ha).1 own.1).trans (bounds a ha).2⟩,
       bne,a,ha,b,inB,mixed,u⟩
     exact ⟨mem,blockBound a ha b inB mixed⟩
+
+  · intro d hd
+    obtain ⟨_,_,a,ha,b,inB,hm,u⟩ := mem_filter.mp hd
+    have bp : 0 < b := by
+      by_contra no
+      have bz : b = 0 := by omega
+      simp [bz] at hm
+    have atoms : AtomSquareBound a b := by
+      simp only [List.mem_cons,List.not_mem_nil,or_false] at inB
+      rcases inB with rfl | rfl
+      · exact (original a ha).2.2.2.2.1
+      · exact (original a ha).2.2.2.2.2
+    intro p hp
+    exact (atom_square_bound_of_unitary bp u atoms p hp).trans
+      (Nat.mul_le_mul_right _ (bounds a ha).2)
 
 /-- The constructed slots discharge the ownership hypothesis of the
 covering-repair theorem on the actual source rows. -/

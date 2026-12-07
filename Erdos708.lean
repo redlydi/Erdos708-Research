@@ -31,3 +31,4 @@ import Erdos708.LargeM
 import Erdos708.LargeMAsymptotic
 import Erdos708.SignedWindow
 import Erdos708.BoundedShiftLoad
+import Erdos708.PolynomialShift

@@ -69,3 +69,7 @@ Translation by a common multiple of the tested levels extends the covering bound
 For the next range with polynomially bounded shifts, the cofactor multiplicity bound W·h·μ(h) ≤ Mn and the resulting expected pointwise load bound are checked. The next step is to retain the common-atom square bound through the unitary-divisor construction and use it to bound nonadditional collisions. The strict dense extension, shift certificates and global inequality (11) retain their previous status. [Bounded-shift load](Erdos708/BoundedShiftLoad.lean)
 
 The full build and transitive axiom audit verified all 128 registered declarations at 925ac0b. [CI evidence](https://github.com/redlydi/Erdos708-Research/actions/runs/47862429888)
+
+## Polynomially bounded shifts
+
+The full power-saving proof for Theorem 2 is in `Erdos708/PolynomialShift.lean`. The finite proof retains the whole-prime-power square bound through unitary divisors. Compatible, overlapping main/final labels then have lcm at most M. Additional collisions are bounded by averaging the pointwise load over each first exact list. The argument uses the shared mixed-slot trimming estimate. Taking W = L = ceil(M/t⁸), B = floor(t), and t = n^(min(ε,1)/32) gives the bound 2n + 352 n^(1−min(ε,1)/8). The threshold in n is uniform in the source and shift for fixed ε and K. The period is the lcm of 1 through M and the periodic statement accepts real K ≥ 1. [Finite proof](Erdos708/BoundedShiftLoad.lean) · [Asymptotic and periodic proof](Erdos708/PolynomialShift.lean)
