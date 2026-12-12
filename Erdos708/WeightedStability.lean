@@ -61,14 +61,16 @@ theorem deleted_load_le_log_moment {β : Type*} [DecidableEq β]
 
 /-- The moment argument for a nonnegative objective, expressed for
 arbitrary loads on an unshifted bank and the target bank. -/
-theorem price_mean_le_of_half_density {β : Type*} [DecidableEq β]
-    (A V I : Finset β) (X : β → ℝ) (μ : ℝ) (sub : A ⊆ V) (ne : V.Nonempty)
+theorem half_density_moment_inequalities {β : Type*} [DecidableEq β]
+    (A V I : Finset β) (X : β → ℝ) (μ E : ℝ) (sub : A ⊆ V) (ne : V.Nonempty)
     (size : I.card = V.card) (half : 2*A.card ≤ V.card)
     (dom : (∑ b ∈ V, X b) ≤ ∑ b ∈ I, X b)
     (good : 0 ≤ objective A I X)
-    (mean : μ-1 ≤ (∑ b ∈ V, X b)/(V.card : ℝ))
+    (mean : μ-E ≤ (∑ b ∈ V, X b)/(V.card : ℝ))
     (moment : (∑ b ∈ V, (X b)^2)/(V.card : ℝ) ≤ μ^2+3*μ) :
-    μ ≤ 16 := by
+    let a := (∑ b ∈ A, X b)/(V.card : ℝ)
+    μ-(E+1) ≤ a ∧ a^2 ≤ (μ^2+3*μ)/2 := by
+  dsimp only
   let m : ℝ := V.card
   have mp : 0 < m := by dsimp [m]; exact_mod_cast card_pos.mpr ne
   have half' : 2*(A.card : ℝ) ≤ m := by dsimp [m]; exact_mod_cast half
@@ -76,7 +78,7 @@ theorem price_mean_le_of_half_density {β : Type*} [DecidableEq β]
   have hinge : (∑ b ∈ I, X b) ≤ (I.card : ℝ) + ∑ b ∈ I, max (X b-1) 0 := by
     rw [show (I.card : ℝ) = ∑ _ ∈ I, (1 : ℝ) by simp, ← sum_add_distrib]
     exact sum_le_sum fun b _ => by have h := le_max_left (X b-1) (0 : ℝ); linarith
-  have lower : μ-2 ≤ a := by
+  have lower : μ-(E+1) ≤ a := by
     have part : (∑ b ∈ V, X b) ≤ m + ∑ b ∈ A, X b := by
       unfold objective at good
       rw [size] at hinge
@@ -101,7 +103,20 @@ theorem price_mean_le_of_half_density {β : Type*} [DecidableEq β]
     calc
       _ = ((∑ b ∈ V, X b^2)/m)/2 := by field_simp [mp.ne']; ring
       _ ≤ _ := div_le_div_of_nonneg_right moment (by norm_num)
-  exact bounded_price_mean_of_moments μ a lower second
+  exact ⟨lower,second⟩
+
+/-- The normalized moment bounds with floor error at most one. -/
+theorem price_mean_le_of_half_density {β : Type*} [DecidableEq β]
+    (A V I : Finset β) (X : β → ℝ) (μ : ℝ) (sub : A ⊆ V) (ne : V.Nonempty)
+    (size : I.card = V.card) (half : 2*A.card ≤ V.card)
+    (dom : (∑ b ∈ V, X b) ≤ ∑ b ∈ I, X b)
+    (good : 0 ≤ objective A I X)
+    (mean : μ-1 ≤ (∑ b ∈ V, X b)/(V.card : ℝ))
+    (moment : (∑ b ∈ V, (X b)^2)/(V.card : ℝ) ≤ μ^2+3*μ) :
+    μ ≤ 16 := by
+  obtain ⟨lower,second⟩ := half_density_moment_inequalities A V I X μ 1 sub ne
+    size half dom good mean moment
+  exact bounded_price_mean_of_moments μ _ (by linarith only [lower]) second
 
 /-- Every shifted bank has at least the total weighted valuation load
 of the canonical bank. -/

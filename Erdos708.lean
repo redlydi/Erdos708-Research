@@ -38,3 +38,5 @@ import Erdos708.WeightedStability
 import Erdos708.ValuationMoments
 import Erdos708.WeightedFirstMoment
 import Erdos708.DivisorExpansion
+import Erdos708.WeightedExponential
+import Erdos708.WeightedStabilityProof

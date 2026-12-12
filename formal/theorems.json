@@ -2882,6 +2882,7 @@
     "statement": "theorem price_mean_le_of_half_density {β : Type*} [DecidableEq β]\n    (A V I : Finset β) (X : β → ℝ) (μ : ℝ) (sub : A ⊆ V) (ne : V.Nonempty)\n    (size : I.card = V.card) (half : 2*A.card ≤ V.card)\n    (dom : (∑ b ∈ V, X b) ≤ ∑ b ∈ I, X b)\n    (good : 0 ≤ objective A I X)\n    (mean : μ-1 ≤ (∑ b ∈ V, X b)/(V.card : ℝ))\n    (moment : (∑ b ∈ V, (X b)^2)/(V.card : ℝ) ≤ μ^2+3*μ) :\n    μ ≤ 16",
     "status": "FORMALLY VERIFIED",
     "dependencies": [
+      "Erdos708.half_density_moment_inequalities",
       "Erdos708.bounded_price_mean_of_moments"
     ],
     "axioms": [
@@ -3187,6 +3188,114 @@
     "status": "UNVERIFIED",
     "dependencies": [
       "Erdos708.canonical_multiple_density"
+    ]
+  },
+  {
+    "id": "Erdos708.half_density_moment_inequalities",
+    "lean_file": "Erdos708/WeightedStability.lean",
+    "source": "reports/02-density/erdos708-residue-certificates.md",
+    "location": "§2, stability of the weighted optimum",
+    "statement": "theorem half_density_moment_inequalities {β : Type*} [DecidableEq β]\n    (A V I : Finset β) (X : β → ℝ) (μ E : ℝ) (sub : A ⊆ V) (ne : V.Nonempty)\n    (size : I.card = V.card) (half : 2*A.card ≤ V.card)\n    (dom : (∑ b ∈ V, X b) ≤ ∑ b ∈ I, X b)\n    (good : 0 ≤ objective A I X)\n    (mean : μ-E ≤ (∑ b ∈ V, X b)/(V.card : ℝ))\n    (moment : (∑ b ∈ V, (X b)^2)/(V.card : ℝ) ≤ μ^2+3*μ) :\n    let a",
+    "status": "UNVERIFIED",
+    "dependencies": []
+  },
+  {
+    "id": "Erdos708.exponential_layers",
+    "lean_file": "Erdos708/WeightedExponential.lean",
+    "source": "reports/02-density/erdos708-residue-certificates.md",
+    "location": "§2, stability of the weighted optimum",
+    "statement": "theorem exponential_layers (b p J : ℕ) (bp : b ≠ 0) (pp : p.Prime)\n    (cap : b.factorization p ≤ J) (x : ℝ) :\n    (∑ j ∈ range (J+1), if p^j ∣ b then exponentialLayer x j else 0) = x^(b.factorization p)",
+    "status": "UNVERIFIED",
+    "dependencies": []
+  },
+  {
+    "id": "Erdos708.exp_price_secant",
+    "lean_file": "Erdos708/WeightedExponential.lean",
+    "source": "reports/02-density/erdos708-residue-certificates.md",
+    "location": "§2, stability of the weighted optimum",
+    "statement": "theorem exp_price_secant (w : ℝ) (lo : 0 ≤ w) (hi : w ≤ 1) :\n    Real.exp (Real.log (3/2) * w) ≤ 1 + w/2",
+    "status": "UNVERIFIED",
+    "dependencies": []
+  },
+  {
+    "id": "Erdos708.priced_layer_series_le",
+    "lean_file": "Erdos708/WeightedExponential.lean",
+    "source": "reports/02-density/erdos708-residue-certificates.md",
+    "location": "§2, stability of the weighted optimum",
+    "statement": "theorem priced_layer_series_le (p J : ℕ) (pp : p.Prime) (w : ℝ) (lo : 0 ≤ w) (hi : w ≤ 1) :\n    (∑ j ∈ range (J+1), exponentialLayer (Real.exp (Real.log (3/2)*w)) j/(p : ℝ)^j)\n      ≤ 1+w/((p : ℝ)-1)",
+    "status": "UNVERIFIED",
+    "dependencies": []
+  },
+  {
+    "id": "Erdos708.canonical_load_exponential_moment",
+    "lean_file": "Erdos708/WeightedExponential.lean",
+    "source": "reports/02-density/erdos708-residue-certificates.md",
+    "location": "§2, stability of the weighted optimum",
+    "statement": "theorem canonical_load_exponential_moment (M : ℕ) (P : Finset ℕ) (w : ℕ → ℝ)\n    (mp : 0 < M) (primes : ∀ p ∈ P, p.Prime)\n    (weights : ∀ p ∈ P, 0 ≤ w p ∧ w p ≤ 1) :\n    let μ",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.canonical_divisor_layer_product",
+      "Erdos708.exponential_layers",
+      "Erdos708.priced_layer_series_le"
+    ]
+  },
+  {
+    "id": "Erdos708.canonical_price_mean_le",
+    "lean_file": "Erdos708/WeightedStabilityProof.lean",
+    "source": "reports/02-density/erdos708-residue-certificates.md",
+    "location": "§2, stability of the weighted optimum",
+    "statement": "theorem canonical_price_mean_le (A P : Finset ℕ) (M s : ℕ) (w : ℕ → ℝ)\n    (mp : 0 < M) (aBounds : ∀ a ∈ A, 0 < a ∧ a ≤ M)\n    (half : 2*A.card ≤ M) (primes : ∀ p ∈ P, p.Prime) (rangeP : ∀ p ∈ P, p ≤ M)\n    (weights : ∀ p ∈ P, 0 ≤ w p ∧ w p ≤ 1)\n    (good : 0 ≤ objective A (window s M) (load P (fun b p => (b.factorization p : ℝ)) w)) :\n    (∑ p ∈ P, w p/((p : ℝ)-1)) ≤ 32",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.weighted_load_unshifted_le_shifted",
+      "Erdos708.canonical_load_first_moment_lower",
+      "Erdos708.canonical_load_second_moment",
+      "Erdos708.half_density_moment_inequalities"
+    ]
+  },
+  {
+    "id": "Erdos708.weighted_stability",
+    "lean_file": "Erdos708/WeightedStabilityProof.lean",
+    "source": "reports/02-density/erdos708-residue-certificates.md",
+    "location": "§2, stability of the weighted optimum",
+    "statement": "theorem weighted_stability (A B P : Finset ℕ) (M s : ℕ)\n    (aBounds : ∀ a ∈ A, 0 < a ∧ a ≤ M) (bBounds : ∀ b ∈ B, 0 < b ∧ b ≤ M)\n    (half : 2*A.card ≤ M) (omitted : (A \\ B).Nonempty)\n    (primes : ∀ p ∈ P, p.Prime) (rangeP : ∀ p ∈ P, p ≤ M) :\n    let m : ℝ",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.canonical_load_exponential_moment",
+      "Erdos708.canonical_price_mean_le",
+      "Erdos708.weightedOptimum_stability_of_moment"
+    ]
+  },
+  {
+    "id": "Erdos708.weighted_optimum_stability",
+    "lean_file": "Erdos708/WeightedStabilityProof.lean",
+    "source": "reports/02-density/erdos708-residue-certificates.md",
+    "location": "§2, stability of the weighted optimum",
+    "statement": "theorem weighted_optimum_stability (A B : Finset ℕ) (M s : ℕ)\n    (aBounds : ∀ a ∈ A, 0 < a ∧ a ≤ M) (bBounds : ∀ b ∈ B, 0 < b ∧ b ≤ M)\n    (half : 2*A.card ≤ M) (omitted : (A \\ B).Nonempty) :\n    let P",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.weighted_stability"
+    ]
+  },
+  {
+    "id": "Erdos708.deletion_log_le_sqrt",
+    "lean_file": "Erdos708/WeightedStabilityProof.lean",
+    "source": "reports/02-density/erdos708-residue-certificates.md",
+    "location": "§2, stability of the weighted optimum",
+    "statement": "theorem deletion_log_le_sqrt (m M : ℝ) (mp : 0 < m) (size : m ≤ M) :\n    m*Real.log (Real.exp 1*M/m) ≤ 2*Real.sqrt (m*M)",
+    "status": "UNVERIFIED",
+    "dependencies": []
+  },
+  {
+    "id": "Erdos708.weighted_stability_sqrt",
+    "lean_file": "Erdos708/WeightedStabilityProof.lean",
+    "source": "reports/02-density/erdos708-residue-certificates.md",
+    "location": "§2, stability of the weighted optimum",
+    "statement": "theorem weighted_stability_sqrt (A B P : Finset ℕ) (M s : ℕ)\n    (aBounds : ∀ a ∈ A, 0 < a ∧ a ≤ M) (bBounds : ∀ b ∈ B, 0 < b ∧ b ≤ M)\n    (half : 2*A.card ≤ M) (omitted : (A \\ B).Nonempty)\n    (primes : ∀ p ∈ P, p.Prime) (rangeP : ∀ p ∈ P, p ≤ M) :\n    weightedOptimum A (window s M) P ≤ weightedOptimum B (window s M) P +\n      (64/Real.log (3/2))*Real.sqrt (((A \\ B).card : ℝ)*M)",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.weighted_stability",
+      "Erdos708.deletion_log_le_sqrt"
     ]
   }
 ]
