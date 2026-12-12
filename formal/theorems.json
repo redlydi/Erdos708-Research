@@ -2897,5 +2897,17 @@
     "statement": "theorem weighted_load_le_of_admissible (A B P : Finset ℕ) (w : ℕ → ℝ)\n    (posA : ∀ a ∈ A, a ≠ 0) (posB : ∀ b ∈ B, b ≠ 0)\n    (div : Admissible A B) (nonneg : ∀ p ∈ P, 0 ≤ w p) :\n    let X",
     "status": "UNVERIFIED",
     "dependencies": []
+  },
+  {
+    "id": "Erdos708.weightedOptimum_stability_of_moment",
+    "lean_file": "Erdos708/WeightedStability.lean",
+    "source": "reports/02-density/erdos708-residue-certificates.md",
+    "location": "§2, stability of the weighted optimum",
+    "statement": "theorem weightedOptimum_stability_of_moment (A B P : Finset ℕ) (s M : ℕ) (θ C : ℝ)\n    (aBounds : ∀ a ∈ A, 0 < a ∧ a ≤ M) (bBounds : ∀ b ∈ B, 0 < b ∧ b ≤ M)\n    (omitted : (A \\ B).Nonempty) (pos : 0 < θ) (big : 1 ≤ C)\n    (moment : ∀ w : ℕ → ℝ, (∀ p ∈ P, 0 ≤ w p ∧ w p ≤ 1) →\n      let X := load P (fun b p => (b.factorization p : ℝ)) w\n      0 ≤ objective A (window s M) X →\n      (∑ b ∈ window 0 M, Real.exp (θ*X b)) ≤ C*(window 0 M).card) :\n    let m : ℝ := (A \\ B).card\n    weightedOptimum A (window s M) P ≤\n      weightedOptimum B (window s M) P + m/θ * Real.log (C*(window 0 M).card/m)",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.objective_stability_of_exponential_moment",
+      "Erdos708.weighted_objective_le_tau"
+    ]
   }
 ]

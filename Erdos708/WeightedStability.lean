@@ -130,4 +130,55 @@ theorem objective_stability_of_exponential_moment {β : Type*} [DecidableEq β]
     (add_le_add_left (deleted_load_le_log_moment (A \ B) V (sdiff_subset.trans sub)
       omitted X θ C pos moment) _)
 
+/-- The supremum of the weighted objectives on the finite price cube. -/
+noncomputable def weightedOptimum (A I P : Finset ℕ) : ℝ :=
+  sSup {q | ∃ w : ℕ → ℝ, (∀ p ∈ P, 0 ≤ w p ∧ w p ≤ 1) ∧
+    q = objective A I (load P (fun b p => (b.factorization p : ℝ)) w)}
+
+/-- A uniform bound on the objectives of nonnegative value transfers
+to the optimum, without a choice of maximizing prices. -/
+theorem weightedOptimum_stability_of_moment (A B P : Finset ℕ) (s M : ℕ) (θ C : ℝ)
+    (aBounds : ∀ a ∈ A, 0 < a ∧ a ≤ M) (bBounds : ∀ b ∈ B, 0 < b ∧ b ≤ M)
+    (omitted : (A \ B).Nonempty) (pos : 0 < θ) (big : 1 ≤ C)
+    (moment : ∀ w : ℕ → ℝ, (∀ p ∈ P, 0 ≤ w p ∧ w p ≤ 1) →
+      let X := load P (fun b p => (b.factorization p : ℝ)) w
+      0 ≤ objective A (window s M) X →
+      (∑ b ∈ window 0 M, Real.exp (θ*X b)) ≤ C*(window 0 M).card) :
+    let m : ℝ := (A \ B).card
+    weightedOptimum A (window s M) P ≤
+      weightedOptimum B (window s M) P + m/θ * Real.log (C*(window 0 M).card/m) := by
+  let I := window s M
+  let V := window 0 M
+  let U := A \ B
+  let m : ℝ := U.card
+  let X := fun w : ℕ → ℝ => load P (fun (b : ℕ) p => (b.factorization p : ℝ)) w
+  let Q := fun T : Finset ℕ => {q | ∃ w : ℕ → ℝ, (∀ p ∈ P, 0 ≤ w p ∧ w p ≤ 1) ∧
+    q = objective T I (X w)}
+  have bdd : BddAbove (Q B) := by
+    refine ⟨(tau B I : ℝ),?_⟩
+    rintro q ⟨w,weights,rfl⟩
+    exact weighted_objective_le_tau B M s P w bBounds (fun p hp => (weights p hp).1)
+  have zero (T : Finset ℕ) : (0 : ℝ) ∈ Q T := by
+    exact ⟨fun _ => 0,by simp,by simp [objective,X,load]⟩
+  have sub : A ⊆ V := fun a ha =>
+    mem_Ioc.mpr ⟨(aBounds a ha).1,by simpa using (aBounds a ha).2⟩
+  have mp : 0 < m := by dsimp [m,U]; exact_mod_cast card_pos.mpr omitted
+  have mv : m ≤ (V.card : ℝ) := by
+    dsimp [m]
+    exact_mod_cast card_le_card (sdiff_subset.trans sub : U ⊆ V)
+  have err : 0 ≤ m/θ * Real.log (C*V.card/m) := by
+    apply mul_nonneg (div_nonneg mp.le pos.le) (Real.log_nonneg _)
+    apply (le_div_iff₀ mp).mpr
+    simpa using mv.trans (le_mul_of_one_le_left (Nat.cast_nonneg V.card) big)
+  change sSup (Q A) ≤ sSup (Q B) + m/θ * Real.log (C*V.card/m)
+  apply csSup_le ⟨0,zero A⟩
+  rintro _ ⟨w,weight,rfl⟩
+  by_cases h : 0 ≤ objective A I (X w)
+  · have loadPos (b : ℕ) (_ : b ∈ B) : 0 ≤ X w b :=
+      sum_nonneg fun p hp => mul_nonneg (weight p hp).1 (Nat.cast_nonneg _)
+    have fixed := objective_stability_of_exponential_moment A B V I (X w) θ C
+      sub omitted loadPos pos (moment w weight h)
+    exact fixed.trans (add_le_add_right (le_csSup bdd ⟨w,weight,rfl⟩) _)
+  · exact (le_of_not_ge h).trans (add_nonneg (le_csSup bdd (zero B)) err)
+
 end Erdos708
