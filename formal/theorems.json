@@ -3480,5 +3480,71 @@
     "dependencies": [
       "Erdos708.round_nonnegative_box"
     ]
+  },
+  {
+    "id": "Erdos708.saturated_bank_weight_sum",
+    "lean_file": "Erdos708/DenseRounding.lean",
+    "source": "reports/02-density/erdos708-density-and-shifts.md",
+    "location": "§2, saturated levels and fractional rounding",
+    "statement": "theorem saturated_bank_weight_sum (I V : Finset ℕ) (sub : V ⊆ I) (t : ℝ) :\n    (∑ b ∈ I, if b ∈ V then 1 else t) = t*(I.card : ℝ)+(1-t)*(V.card : ℝ)",
+    "status": "UNVERIFIED",
+    "dependencies": []
+  },
+  {
+    "id": "Erdos708.H_le_of_saturated_bank",
+    "lean_file": "Erdos708/DenseRounding.lean",
+    "source": "reports/02-density/erdos708-density-and-shifts.md",
+    "location": "§2, saturated levels and fractional rounding",
+    "statement": "theorem H_le_of_saturated_bank (A V : Finset ℕ) (M s : ℕ) (t : ℝ)\n    (bounds : ∀ a ∈ A, 0 < a ∧ a ≤ M) (sub : V ⊆ window s M) (t0 : 0 ≤ t) (t1 : t ≤ 1)\n    (saturated : ∀ p, p.Prime → ∀ j, 0 < j → p^j ≤ M →\n      t*((M/(p^j) : ℕ) : ℝ) < countLevel A (p^j) →\n      ∀ b ∈ window s M, p^j ∣ b → b ∈ V) :\n    (H M A (window s M) : ℝ) ≤ t*M+(1-t)*(V.card : ℝ) +\n      ((primesTo M).sigma (exponentsTo M)).card",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.H_le_fractional_level_cover",
+      "Erdos708.saturated_bank_weight_sum",
+      "Erdos708.whole_window_covers"
+    ]
+  },
+  {
+    "id": "Erdos708.saturated_bank_card_bound",
+    "lean_file": "Erdos708/DenseRounding.lean",
+    "source": "reports/02-density/erdos708-density-and-shifts.md",
+    "location": "§2, saturated levels and fractional rounding",
+    "statement": "theorem saturated_bank_card_bound (P : Finset ℕ) (d : ℕ → ℕ) (M s : ℕ)\n    (pos : ∀ p ∈ P, 0 < d p) :\n    ((P.biUnion (fun p => (window s M).filter (d p ∣ ·))).card : ℝ) ≤\n      (M : ℝ)*(∑ p ∈ P, 1/(d p : ℝ)) + P.card",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.countLevel_window_error"
+    ]
+  },
+  {
+    "id": "Erdos708.H_le_saturation_sum",
+    "lean_file": "Erdos708/DenseRounding.lean",
+    "source": "reports/02-density/erdos708-density-and-shifts.md",
+    "location": "§2, saturated levels and fractional rounding",
+    "statement": "theorem H_le_saturation_sum (A : Finset ℕ) (M s : ℕ) (t : ℝ)\n    (bounds : ∀ a ∈ A, 0 < a ∧ a ≤ M) (t0 : 0 ≤ t) (t1 : t ≤ 1) :\n    let P",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.H_le_of_saturated_bank",
+      "Erdos708.saturated_bank_card_bound"
+    ]
+  },
+  {
+    "id": "Erdos708.prime_power_level_count_le",
+    "lean_file": "Erdos708/DenseRounding.lean",
+    "source": "reports/02-density/erdos708-density-and-shifts.md",
+    "location": "§2, saturated levels and fractional rounding",
+    "statement": "theorem prime_power_level_count_le (M : ℕ) (mp : 0 < M) :\n    ((primesTo M).sigma (exponentsTo M)).card ≤\n      (primesTo M).card + M.sqrt * Nat.log 2 M",
+    "status": "UNVERIFIED",
+    "dependencies": []
+  },
+  {
+    "id": "Erdos708.H_le_dense_of_reciprocal_gap",
+    "lean_file": "Erdos708/DenseRounding.lean",
+    "source": "reports/02-density/erdos708-density-and-shifts.md",
+    "location": "§2, saturated levels and fractional rounding",
+    "statement": "theorem H_le_dense_of_reciprocal_gap (A : Finset ℕ) (M s : ℕ) (t ρ : ℝ)\n    (mp : 0 < M) (bounds : ∀ a ∈ A, 0 < a ∧ a ≤ M) (t0 : 0 ≤ t) (t1 : t ≤ 1)\n    (gap : (∑ p ∈ (primesTo M).filter (fun p => (saturatedExponents A M p t).Nonempty),\n      1/(firstSaturatedPower A M t p : ℝ)) ≤ 1-ρ) :\n    (H M A (window s M) : ℝ) ≤\n      (1-(1-t)*ρ)*M + 2*((primesTo M).card : ℝ) + (M.sqrt : ℝ)*Nat.log 2 M",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.H_le_saturation_sum",
+      "Erdos708.prime_power_level_count_le"
+    ]
   }
 ]

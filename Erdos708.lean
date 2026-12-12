@@ -42,3 +42,4 @@ import Erdos708.WeightedExponential
 import Erdos708.WeightedStabilityProof
 import Erdos708.BooleanDivisibility
 import Erdos708.FractionalRounding
+import Erdos708.DenseRounding
