@@ -4122,5 +4122,54 @@
       "Erdos708.saturation_third_control",
       "Erdos708.factorial_average_bounds"
     ]
+  },
+  {
+    "id": "Erdos708.prime_count_sublinear",
+    "lean_file": "Erdos708/DenseGap.lean",
+    "source": "reports/02-density/erdos708-density-and-shifts.md",
+    "location": "§1, near saturation",
+    "statement": "theorem prime_count_sublinear (d : ℝ) (hd : 0 < d) :\n    ∀ᶠ M : ℕ in atTop, ((primesTo M).card:ℝ)/M ≤ d",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.prime_count_log_bound"
+    ]
+  },
+  {
+    "id": "Erdos708.saturation_gap_of_middle_band",
+    "lean_file": "Erdos708/DenseGap.lean",
+    "source": "reports/02-density/erdos708-density-and-shifts.md",
+    "location": "§1, near saturation",
+    "statement": "theorem saturation_gap_of_middle_band (c : ℝ) (hc : c < 1) :\n    ∃ t ρ : ℝ, 0 < t ∧ t < 1 ∧ 0 < ρ ∧\n    ∀ᶠ M : ℕ in atTop, ∀ (A Q : Finset ℕ),\n      A ⊆ window 0 M → 2*A.card ≤ M →\n      (∀ q ∈ Q, 1 < q ∧ q ≤ M) →\n      (∀ q ∈ Q, ∀ p ∈ Q, q ≠ p → Nat.Coprime q p) →\n      (∀ q ∈ Q, t*(countLevel (window 0 M) q : ℝ) ≤ countLevel A q) →\n      reciprocalMass (Q.filter (fun q => q^2 ≤ M ∧ M < q^5)) ≤ c →\n      reciprocalMass Q ≤ 1-ρ",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.prime_count_sublinear",
+      "Erdos708.saturated_mass_upper",
+      "Erdos708.saturation_tail_bounds"
+    ]
+  },
+  {
+    "id": "Erdos708.near_saturation_of_band",
+    "lean_file": "Erdos708/DenseGap.lean",
+    "source": "reports/02-density/erdos708-density-and-shifts.md",
+    "location": "§1, near saturation",
+    "statement": "theorem near_saturation_of_band (band : PrimePowerMiddleBand) :\n    ∃ t ρ : ℝ, 0 < t ∧ t < 1 ∧ 0 < ρ ∧ ∀ᶠ M : ℕ in atTop, ∀ (A Q : Finset ℕ),\n      A ⊆ window 0 M → 2*A.card ≤ M →\n      (∀ q ∈ Q, (∃ p j : ℕ, p.Prime ∧ 0 < j ∧ q = p^j) ∧ q ≤ M) →\n      (∀ q ∈ Q, ∀ p ∈ Q, q ≠ p → Nat.Coprime q p) →\n      (∀ q ∈ Q, t*((M/q:ℕ):ℝ) < countLevel A q) →\n      reciprocalMass Q ≤ 1-ρ",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.saturation_gap_of_middle_band"
+    ]
+  },
+  {
+    "id": "Erdos708.strict_dense_of_band",
+    "lean_file": "Erdos708/DenseGap.lean",
+    "source": "reports/02-density/erdos708-density-and-shifts.md",
+    "location": "§1, near saturation",
+    "statement": "theorem strict_dense_of_band (band : PrimePowerMiddleBand) :\n    ∃ c : ℝ, 0 < c ∧ ∃ N : ℕ, ∀ (A : Finset ℕ) (M s : ℕ),\n      N ≤ A.card → (∀ a ∈ A, 0 < a ∧ a ≤ M) →\n      (M:ℝ) ≤ (2+c)*A.card → H M A (window s M) ≤ 2*A.card",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.near_saturation_of_band",
+      "Erdos708.H_le_dense_of_reciprocal_gap",
+      "Erdos708.prime_count_sublinear",
+      "Erdos708.H_le_window_length"
+    ]
   }
 ]

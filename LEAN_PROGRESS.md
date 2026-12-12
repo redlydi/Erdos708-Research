@@ -159,3 +159,5 @@ The [profile theorem](Erdos708/ProfileCriterion.lean) identifies the block-matri
 ## Higher moments in the dense reduction
 
 [DenseFactorial](Erdos708/DenseFactorial.lean) counts ordered distinct tuples with explicit floor loss, proves the fourth moment bound and controls the third factorial moment by Cauchy. [DenseMass](Erdos708/DenseMass.lean) bounds (4t−3)S by 1+4t|Q|/M and simultaneously controls the reciprocal masses of the large and small subfamilies. These proofs pass the local kernel and axiom checks.
+
+[DenseGap](Erdos708/DenseGap.lean) proves the uniform gap from a middle-band estimate, including the limit contradiction, prime count, small-modulus floor error, sublinear level rounding term, and choice of the dense extension constant. Both final statements in that module are conditional on PrimePowerMiddleBand. The local build and audit passed.
