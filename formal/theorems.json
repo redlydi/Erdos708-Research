@@ -3782,5 +3782,14 @@
       "Erdos708.canonical_multiple_density",
       "Erdos708.canonical_saturation_second_moment"
     ]
+  },
+  {
+    "id": "Erdos708.finite_quota_duality",
+    "lean_file": "Erdos708/FiniteQuota.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§5, finite global criterion",
+    "statement": "theorem finite_quota_duality {ι : Type*} (I : Finset ι) (z b : ι → ℝ)\n    (hb : ∀ i ∈ I, 0 ≤ b i) (m : ℝ) (hm : 0 ≤ m) :\n    let feasible := fun w : ι → ℝ => (∀ i ∈ I, 0 ≤ w i ∧ w i ≤ 1) ∧\n      (∑ i ∈ I, b i*w i) ≤ m\n    let primal := fun w : ι → ℝ => ∑ i ∈ I, z i*w i\n    let dual := fun l : ℝ => l*m + ∑ i ∈ I, max (z i-l*b i) 0\n    ∃ w l, feasible w ∧ 0 ≤ l ∧ primal w = dual l ∧\n      (∀ v, feasible v → primal v ≤ primal w) ∧ (∀ r, 0 ≤ r → dual l ≤ dual r)",
+    "status": "UNVERIFIED",
+    "dependencies": []
   }
 ]

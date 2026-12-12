@@ -127,3 +127,7 @@ The [interpolation module](Erdos708/Interpolation.lean) reconstructs a function 
 ## Near-saturation moments
 
 [DenseSaturationMoments](Erdos708/DenseSaturationMoments.lean) proves the canonical second moment with both the diagonal correction and the entire squared mass of any subfamily whose distinct products exceed M. The finite rigidity inequality bounds these losses and E[(Z−2Y)²] jointly by S+S²−4t(S−|Q|/M)+2. Next use Cauchy with the first moment to force S → 1 in a countersequence, bound the third factorial moment via the fourth moment, and estimate the middle band. No unconditional strict dense extension is claimed.
+
+## Global criterion
+
+[FiniteQuota](Erdos708/FiniteQuota.lean) proves exact one-quota duality in the last step of (9), with attained optima, for arbitrary real profits and nonnegative weights and budget. A common ratio cutoff and fractional participation at ties give equality. The profile minorant LP, the exchange of max and min, and the final assembly of (8)–(9) remain outstanding.
