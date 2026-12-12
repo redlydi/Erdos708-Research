@@ -3644,5 +3644,47 @@
     ],
     "commit": "39d06bdcb021f71d6156b6181da1d6471fa6ddcb",
     "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48971322037"
+  },
+  {
+    "id": "Erdos708.large_prime_count_log_le",
+    "lean_file": "Erdos708/ArithmeticMoments.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§2, arithmetic moment transfer",
+    "statement": "theorem large_prime_count_log_le (P : Finset ℕ) (Z N : ℕ) (z : 1 < Z)\n    (primes : ∀ p ∈ P, p.Prime) (band : ∀ p ∈ P, Z ≤ p ∧ p ≤ N) :\n    (P.card : ℝ)*Real.log Z ≤ (N : ℝ)*Real.log 4",
+    "status": "UNVERIFIED",
+    "dependencies": []
+  },
+  {
+    "id": "Erdos708.subproduct_reciprocal_weight_le",
+    "lean_file": "Erdos708/ArithmeticMoments.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§2, arithmetic moment transfer",
+    "statement": "theorem subproduct_reciprocal_weight_le (P : Finset ℕ) (C : ℝ)\n    (c : 0 ≤ C) :\n    (∑ D ∈ P.powerset, C^D.card / ((D.prod id : ℕ) : ℝ)) ≤\n      Real.exp (C*∑ p ∈ P, (1 : ℝ)/p)",
+    "status": "UNVERIFIED",
+    "dependencies": []
+  },
+  {
+    "id": "Erdos708.feasible_monomial_weight_le",
+    "lean_file": "Erdos708/ArithmeticMoments.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§2, arithmetic moment transfer",
+    "statement": "theorem feasible_monomial_weight_le (P : Finset ℕ) (Z N : ℕ) (z : 1 < Z) (C : ℝ)\n    (c : 0 ≤ C) (primes : ∀ p ∈ P, p.Prime) (lower : ∀ p ∈ P, Z ≤ p) :\n    (∑ D ∈ P.powerset.filter (fun D => D.Nonempty ∧ D.prod id ≤ N), C^D.card) ≤\n      C*((N : ℝ)*Real.log 4/Real.log Z)*Real.exp (C*∑ p ∈ P, (1 : ℝ)/p)",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.large_prime_count_log_le",
+      "Erdos708.subproduct_reciprocal_weight_le"
+    ]
+  },
+  {
+    "id": "Erdos708.arithmetic_moment_transfer",
+    "lean_file": "Erdos708/ArithmeticMoments.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§2, arithmetic moment transfer",
+    "statement": "theorem arithmetic_moment_transfer (P : Finset ℕ) (Z N : ℕ) (z : 1 < Z) (np : 0 < N)\n    (C : ℝ) (c : 0 ≤ C) (primes : ∀ p ∈ P, p.Prime) (lower : ∀ p ∈ P, Z ≤ p)\n    (a : Finset ℕ → ℝ) (coeff : ∀ D ⊆ P, D.Nonempty → D.prod id ≤ N → |a D| ≤ C^D.card) :\n    let S := P.powerset.filter (fun D => D.prod id ≤ N)\n    |(∑ D ∈ S, a D / ((D.prod id : ℕ) : ℝ)) -\n      (∑ b ∈ window 0 N, ∑ D ∈ S, if D.prod id ∣ b then a D else 0)/(N : ℝ)| ≤\n      C*(Real.log 4/Real.log Z)*Real.exp (C*∑ p ∈ P, (1 : ℝ)/p)",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.feasible_monomial_weight_le",
+      "Erdos708.canonical_multiple_density"
+    ]
   }
 ]

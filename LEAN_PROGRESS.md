@@ -113,3 +113,7 @@ The finite box rounding used for the strict dense extension is checked. A column
 The finite dense reduction selects the first saturated exponent for each prime and assigns weight one on the union of its multiples. The reciprocal sum controls the union size, and there are at most π(M)+⌊√M⌋⌊log₂ M⌋ level constraints. Consequently a reciprocal-sum gap ρ gives H ≤ [1−(1−t)ρ]M + 2π(M) + ⌊√M⌋⌊log₂ M⌋. The uniform near-saturation gap is still needed for the strict dense extension. The arithmetic inputs are the normalized second moment, the vanishing third factorial moment, and the reciprocal-prime bound in the middle band. [Dense reduction](Erdos708/DenseRounding.lean)
 
 The full build and transitive axiom audit passed for 209 declarations at 39d06bd. [CI evidence](https://github.com/redlydi/Erdos708-Research/actions/runs/48971322037)
+
+## Arithmetic moment transfer
+
+The main estimate of Lemma 1 in the joint-threshold report is formalized over an integer budget N = floor X. The floor comparison for each nonempty monomial is combined with a weighted count of feasible monomials. Marking one prime of each product and using the primorial bound gives an explicit constant log 4 in the Chebyshev error. The constant monomial cancels exactly. The signed interpolation measure and its total-variation corollary still need to be connected to this estimate. [Arithmetic moment proof](Erdos708/ArithmeticMoments.lean)
