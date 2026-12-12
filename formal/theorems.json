@@ -3042,5 +3042,39 @@
       "Erdos708.canonical_multiple_density",
       "Erdos708.valuation_layer_sum"
     ]
+  },
+  {
+    "id": "Erdos708.canonical_valuation_square_moment",
+    "lean_file": "Erdos708/ValuationMoments.lean",
+    "source": "reports/02-density/erdos708-residue-certificates.md",
+    "location": "§2, arithmetic valuation moments",
+    "statement": "theorem canonical_valuation_square_moment (M p J : ℕ) (mp : 0 < M)\n    (pp : p.Prime) (cap : ∀ b ∈ window 0 M, b.factorization p ≤ J) :\n    (∑ b ∈ window 0 M, (b.factorization p : ℝ)^2)/M ≤\n      ∑ j ∈ Icc 1 J, (2*(j : ℝ)-1)/(p : ℝ)^j",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.canonical_multiple_density"
+    ]
+  },
+  {
+    "id": "Erdos708.canonical_valuation_square_moment_geometric",
+    "lean_file": "Erdos708/ValuationMoments.lean",
+    "source": "reports/02-density/erdos708-residue-certificates.md",
+    "location": "§2, arithmetic valuation moments",
+    "statement": "theorem canonical_valuation_square_moment_geometric (M p : ℕ)\n    (mp : 0 < M) (pp : p.Prime) :\n    (∑ b ∈ window 0 M, (b.factorization p : ℝ)^2)/M ≤ 3/((p : ℝ)-1)",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.canonical_valuation_square_moment"
+    ]
+  },
+  {
+    "id": "Erdos708.canonical_load_second_moment",
+    "lean_file": "Erdos708/ValuationMoments.lean",
+    "source": "reports/02-density/erdos708-residue-certificates.md",
+    "location": "§2, arithmetic valuation moments",
+    "statement": "theorem canonical_load_second_moment (M : ℕ) (P : Finset ℕ) (w : ℕ → ℝ)\n    (mp : 0 < M) (primes : ∀ p ∈ P, p.Prime)\n    (weights : ∀ p ∈ P, 0 ≤ w p ∧ w p ≤ 1) :\n    let μ := ∑ p ∈ P, w p/((p : ℝ)-1)\n    let X := load P (fun b p => (b.factorization p : ℝ)) w\n    (∑ b ∈ window 0 M, (X b)^2)/M ≤ μ^2+3*μ",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.canonical_valuation_square_moment_geometric",
+      "Erdos708.canonical_valuation_cross_moment_geometric"
+    ]
   }
 ]

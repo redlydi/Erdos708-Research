@@ -1,4 +1,6 @@
 import Erdos708.MultipleCounts
+import Erdos708.Prices
+import Mathlib.Analysis.SpecificLimits.Normed
 import Mathlib.Algebra.GeomSum
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.FieldSimp
@@ -162,5 +164,165 @@ theorem canonical_valuation_first_moment (M p J : ℕ) (mp : 0 < M)
       (canonical_multiple_density M (p^j) mp (pow_pos pp.pos j)).1
   · simpa only [Nat.cast_pow, div_eq_mul_inv] using
       (canonical_multiple_density M (p^j) mp (pow_pos pp.pos j)).2
+
+private theorem sum_odd_layers (n : ℕ) :
+    (∑ j ∈ Icc 1 n, (2*(j : ℝ)-1)) = (n : ℝ)^2 := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    have eq : Icc 1 (n+1) = insert (n+1) (Icc 1 n) := by
+      ext j
+      simp only [mem_Icc,mem_insert]
+      omega
+    rw [eq,sum_insert (by simp),ih]
+    push_cast
+    ring
+
+/-- The diagonal square moment is bounded by the reciprocal-powered
+odd weights on the positive valuation layers. -/
+theorem canonical_valuation_square_moment (M p J : ℕ) (mp : 0 < M)
+    (pp : p.Prime) (cap : ∀ b ∈ window 0 M, b.factorization p ≤ J) :
+    (∑ b ∈ window 0 M, (b.factorization p : ℝ)^2)/M ≤
+      ∑ j ∈ Icc 1 J, (2*(j : ℝ)-1)/(p : ℝ)^j := by
+  have eq : (∑ b ∈ window 0 M, (b.factorization p : ℝ)^2) =
+      ∑ j ∈ Icc 1 J, (2*(j : ℝ)-1)*(countLevel (window 0 M) (p^j) : ℝ) := by
+    calc
+      _ = ∑ b ∈ window 0 M, ∑ j ∈ Icc 1 J, if p^j ∣ b then (2*(j : ℝ)-1) else 0 := by
+        apply sum_congr rfl
+        intro b hb
+        have nb := (mem_Ioc.mp hb).1.ne'
+        have layers : (Icc 1 J).filter (fun j => p^j ∣ b) = Icc 1 (b.factorization p) := by
+          ext j
+          simp only [mem_filter, mem_Icc, pp.pow_dvd_iff_le_factorization nb]
+          have := cap b hb
+          omega
+        rw [← sum_filter, layers, sum_odd_layers]
+      _ = _ := by
+        rw [sum_comm]
+        apply sum_congr rfl
+        intro j _
+        rw [← sum_filter, sum_const, nsmul_eq_mul,mul_comm]
+        rfl
+  simp only [eq,div_eq_mul_inv,sum_mul]
+  apply sum_le_sum
+  intro j hj
+  rw [mul_assoc]
+  have j1 : (1 : ℝ) ≤ j := by exact_mod_cast (mem_Icc.mp hj).1
+  have e := (canonical_multiple_density M (p^j) mp (pow_pos pp.pos j)).2
+  simp only [Nat.cast_pow, div_eq_mul_inv, one_mul] at e
+  exact mul_le_mul_of_nonneg_left e (by linarith)
+
+/-- The geometric upper bound on the diagonal valuation moment. -/
+theorem canonical_valuation_square_moment_geometric (M p : ℕ)
+    (mp : 0 < M) (pp : p.Prime) :
+    (∑ b ∈ window 0 M, (b.factorization p : ℝ)^2)/M ≤ 3/((p : ℝ)-1) := by
+  let V := window 0 M
+  let J := V.sup (fun b => b.factorization p)
+  refine (canonical_valuation_square_moment M p J mp pp
+    (fun _ hb => le_sup (f := fun b : ℕ => b.factorization p) hb)).trans ?_
+  have p2 : (2 : ℝ) ≤ p := by exact_mod_cast pp.two_le
+  have p0 : (0 : ℝ) < p := by linarith
+  let x : ℝ := (p : ℝ)⁻¹
+  have xp : 0 < x := inv_pos.mpr p0
+  have x1 : x < 1 := inv_lt_one_of_one_lt₀ (by linarith)
+  have hn : ‖x‖ < 1 := by simpa [Real.norm_of_nonneg xp.le] using x1
+  have series := (((hasSum_coe_mul_geometric_of_norm_lt_one hn).mul_left 2).add
+    (hasSum_geometric_of_norm_lt_one hn)).mul_left x
+  let term := fun i : ℕ => x*(2*((i : ℝ)*x^i) + x^i)
+  have nonneg (i : ℕ) : 0 ≤ term i := by dsimp [term]; positivity
+  have e := sum_le_hasSum (range J) (fun i _ => nonneg i) series
+  change (∑ i ∈ range J, term i) ≤ _ at e
+  have reindex : (∑ j ∈ Icc 1 J, (2*(j : ℝ)-1)/(p : ℝ)^j) =
+      ∑ i ∈ range J, term i := by
+    symm
+    apply sum_bij (fun i _ => i+1)
+    · intro i hi
+      exact mem_Icc.mpr ⟨by omega,mem_range.mp hi⟩
+    · intro i hi k hk heq
+      omega
+    · intro j hj
+      have h := mem_Icc.mp hj
+      exact ⟨j-1,mem_range.mpr (by omega),by omega⟩
+    · intro i hi
+      dsimp [term]
+      push_cast
+      rw [pow_succ, div_eq_mul_inv, mul_inv_rev, inv_pow]
+      dsimp [x]
+      ring
+  rw [reindex]
+  refine e.trans ?_
+  have p1 : (1 : ℝ) < p := by linarith
+  have dx : 1-x ≠ 0 := by linarith
+  calc
+    _ = ((p : ℝ)+1)/((p : ℝ)-1)^2 := by
+      dsimp [x] at dx ⊢
+      field_simp [p0.ne',dx,ne_of_gt (sub_pos.mpr p1)]
+      ring
+    _ ≤ _ := by
+      have rel : (3 : ℝ)/((p : ℝ)-1) = (3*((p : ℝ)-1))/((p : ℝ)-1)^2 := by
+        field_simp [ne_of_gt (sub_pos.mpr p1)]; ring
+      rw [rel]
+      exact div_le_div_of_nonneg_right (by linarith) (sq_nonneg _)
+
+set_option maxHeartbeats 600000 in
+/-- The upper second moment of the weighted valuation load is μ²+3μ,
+uniformly in the chosen primes and prices in the unit cube. -/
+theorem canonical_load_second_moment (M : ℕ) (P : Finset ℕ) (w : ℕ → ℝ)
+    (mp : 0 < M) (primes : ∀ p ∈ P, p.Prime)
+    (weights : ∀ p ∈ P, 0 ≤ w p ∧ w p ≤ 1) :
+    let μ := ∑ p ∈ P, w p/((p : ℝ)-1)
+    let X := load P (fun b p => (b.factorization p : ℝ)) w
+    (∑ b ∈ window 0 M, (X b)^2)/M ≤ μ^2+3*μ := by
+  dsimp only
+  classical
+  let V := window 0 M
+  let z := fun p : ℕ => (p : ℝ)-1
+  let u := fun p => w p/z p
+  let a := fun p r => (∑ b ∈ V, (b.factorization p : ℝ)*b.factorization r)/M
+  let E := fun p r => u p * u r + if p = r then 3*u p else 0
+  have zpos p (hp : p ∈ P) : 0 < z p := by
+    dsimp [z]
+    exact sub_pos.mpr (by exact_mod_cast (primes p hp).one_lt)
+  have upos p (hp : p ∈ P) : 0 ≤ u p := div_nonneg (weights p hp).1 (zpos p hp).le
+  have flip : (∑ b ∈ V, (load P (fun b p => (b.factorization p : ℝ)) w b)^2)/M =
+      ∑ p ∈ P, ∑ r ∈ P, w p*w r*a p r := by
+    dsimp [load,a]
+    simp_rw [pow_two, sum_mul_sum]
+    rw [sum_comm]
+    simp_rw [sum_comm (s := V)]
+    simp only [div_eq_mul_inv, sum_mul]
+    apply sum_congr rfl; intro p hp
+    apply sum_congr rfl; intro r hr
+    rw [mul_sum]
+    apply sum_congr rfl; intro b hb
+    ring
+  rw [flip]
+  have term (p : ℕ) (hp : p ∈ P) (r : ℕ) (hr : r ∈ P) : w p*w r*a p r ≤ E p r := by
+    by_cases eq : p = r
+    · subst r
+      have hm : a p p ≤ 3/z p := by
+        simpa only [a,z,pow_two] using canonical_valuation_square_moment_geometric M p mp (primes p hp)
+      have b := mul_le_mul_of_nonneg_left hm (mul_nonneg (weights p hp).1 (weights p hp).1)
+      have b' : w p*w p*(3/z p) ≤ 3*u p := by
+        have q := mul_le_mul_of_nonneg_right (weights p hp).2 (show 0 ≤ 3*u p by exact mul_nonneg (by norm_num) (upos p hp))
+        convert q using 1 <;> dsimp [u] <;> ring
+      exact (b.trans b').trans (by
+        simp only [E,if_pos rfl]
+        exact le_add_of_nonneg_left (mul_nonneg (upos p hp) (upos p hp)))
+    · have hm : a p r ≤ (1/z p)*(1/z r) :=
+        canonical_valuation_cross_moment_geometric M p r mp (primes p hp) (primes r hr) eq
+      have h := mul_le_mul_of_nonneg_left hm (mul_nonneg (weights p hp).1 (weights r hr).1)
+      exact h.trans_eq (by simp only [E,if_neg eq,add_zero,u]; ring)
+  refine (sum_le_sum fun p hp => sum_le_sum fun r hr => term p hp r hr).trans ?_
+  have diag (p : ℕ) (hp : p ∈ P) : (∑ r ∈ P, if p = r then 3*u p else 0) = 3*u p := by
+    simp [eq_comm,hp]
+  calc
+    _ = (∑ p ∈ P, u p)^2 + 3*∑ p ∈ P, u p := by
+      simp only [E,sum_add_distrib]
+      rw [show (∑ p ∈ P, ∑ r ∈ P, u p*u r) = (∑ p ∈ P, u p)^2 by rw [pow_two,sum_mul_sum]]
+      congr 1
+      rw [mul_sum]
+      exact sum_congr rfl diag
+    _ ≤ _ := le_rfl
 
 end Erdos708
