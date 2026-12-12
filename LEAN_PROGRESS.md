@@ -137,3 +137,7 @@ The [interpolation module](Erdos708/Interpolation.lean) reconstructs a function 
 [Full build and axiom audit](https://github.com/redlydi/Erdos708-Research/actions/runs/49003377035) verified 223 public declarations. [Result table](docs/key-results.md) covers the eight priorities and additional report families. The register adds explicit product LP and overlap targets. Lemma 1 through line 35 is complete. The total variation claim after it remains separate.
 
 Next prioritize the dense countersequence in §1 and product LP strong duality, which also unlocks the overlap corollary. Reuse the finite bounds above. Run `lake build` and `python3 formal/audit.py`. For a single module run `lake env lean Erdos708/DenseSaturationMoments.lean`.
+
+## Compact affine minimax
+
+[Minimax](Erdos708/Minimax.lean) proves the threshold form of minimax by separating finite payoff vectors from the negative orthant and using compactness. The minimizing set is compact and both domains are convex. The maximizing set may be unbounded. The local build and axiom audit passed. This supplies the minimax step for the valuation LP and is available for the profile comparison, whose payoff still needs to be instantiated.

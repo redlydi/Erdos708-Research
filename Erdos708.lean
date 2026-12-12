@@ -48,3 +48,4 @@ import Erdos708.AnchorFamilies
 import Erdos708.Interpolation
 import Erdos708.DenseSaturationMoments
 import Erdos708.FiniteQuota
+import Erdos708.Minimax

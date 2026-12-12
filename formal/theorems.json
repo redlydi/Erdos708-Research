@@ -3891,5 +3891,14 @@
     ],
     "commit": "3437ea6a9acc76c03f1944e7b65b70ff16eda2f5",
     "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49003377035"
+  },
+  {
+    "id": "Erdos708.affine_minimax",
+    "lean_file": "Erdos708/Minimax.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§5, finite global criterion",
+    "statement": "theorem affine_minimax {E F : Type*} [AddCommGroup E] [Module ℝ E]\n    [TopologicalSpace E] [AddCommGroup F] [Module ℝ F]\n    {X : Set E} {Y : Set F} (nx : X.Nonempty) (cx : Convex ℝ X)\n    (kx : IsCompact X) (cy : Convex ℝ Y) (f : E → F → ℝ)\n    (cont : ∀ y, Continuous (fun x => f x y))\n    (ax : ∀ x z y (a b : ℝ), a+b = 1 →\n      f (a • x + b • z) y = a*f x y+b*f z y)\n    (ay : ∀ x y z (a b : ℝ), a+b = 1 →\n      f x (a • y + b • z) = a*f x y+b*f x z)\n    (K : ℝ) (h : ∀ y ∈ Y, ∃ x ∈ X, f x y ≤ K) :\n    ∃ x ∈ X, ∀ y ∈ Y, f x y ≤ K",
+    "status": "UNVERIFIED",
+    "dependencies": []
   }
 ]
