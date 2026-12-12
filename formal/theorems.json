@@ -3651,8 +3651,15 @@
     "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
     "location": "§2, arithmetic moment transfer",
     "statement": "theorem large_prime_count_log_le (P : Finset ℕ) (Z N : ℕ) (z : 1 < Z)\n    (primes : ∀ p ∈ P, p.Prime) (band : ∀ p ∈ P, Z ≤ p ∧ p ≤ N) :\n    (P.card : ℝ)*Real.log Z ≤ (N : ℝ)*Real.log 4",
-    "status": "UNVERIFIED",
-    "dependencies": []
+    "status": "FORMALLY VERIFIED",
+    "dependencies": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "3437ea6a9acc76c03f1944e7b65b70ff16eda2f5",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49003377035"
   },
   {
     "id": "Erdos708.subproduct_reciprocal_weight_le",
@@ -3660,8 +3667,15 @@
     "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
     "location": "§2, arithmetic moment transfer",
     "statement": "theorem subproduct_reciprocal_weight_le (P : Finset ℕ) (C : ℝ)\n    (c : 0 ≤ C) :\n    (∑ D ∈ P.powerset, C^D.card / ((D.prod id : ℕ) : ℝ)) ≤\n      Real.exp (C*∑ p ∈ P, (1 : ℝ)/p)",
-    "status": "UNVERIFIED",
-    "dependencies": []
+    "status": "FORMALLY VERIFIED",
+    "dependencies": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "3437ea6a9acc76c03f1944e7b65b70ff16eda2f5",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49003377035"
   },
   {
     "id": "Erdos708.feasible_monomial_weight_le",
@@ -3669,11 +3683,18 @@
     "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
     "location": "§2, arithmetic moment transfer",
     "statement": "theorem feasible_monomial_weight_le (P : Finset ℕ) (Z N : ℕ) (z : 1 < Z) (C : ℝ)\n    (c : 0 ≤ C) (primes : ∀ p ∈ P, p.Prime) (lower : ∀ p ∈ P, Z ≤ p) :\n    (∑ D ∈ P.powerset.filter (fun D => D.Nonempty ∧ D.prod id ≤ N), C^D.card) ≤\n      C*((N : ℝ)*Real.log 4/Real.log Z)*Real.exp (C*∑ p ∈ P, (1 : ℝ)/p)",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.large_prime_count_log_le",
       "Erdos708.subproduct_reciprocal_weight_le"
-    ]
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "3437ea6a9acc76c03f1944e7b65b70ff16eda2f5",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49003377035"
   },
   {
     "id": "Erdos708.arithmetic_moment_transfer",
@@ -3681,11 +3702,18 @@
     "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
     "location": "§2, arithmetic moment transfer",
     "statement": "theorem arithmetic_moment_transfer (P : Finset ℕ) (Z N : ℕ) (z : 1 < Z) (np : 0 < N)\n    (C : ℝ) (c : 0 ≤ C) (primes : ∀ p ∈ P, p.Prime) (lower : ∀ p ∈ P, Z ≤ p)\n    (a : Finset ℕ → ℝ) (coeff : ∀ D ⊆ P, D.Nonempty → D.prod id ≤ N → |a D| ≤ C^D.card) :\n    let S := P.powerset.filter (fun D => D.prod id ≤ N)\n    |(∑ D ∈ S, a D / ((D.prod id : ℕ) : ℝ)) -\n      (∑ b ∈ window 0 N, ∑ D ∈ S, if D.prod id ∣ b then a D else 0)/(N : ℝ)| ≤\n      C*(Real.log 4/Real.log Z)*Real.exp (C*∑ p ∈ P, (1 : ℝ)/p)",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.feasible_monomial_weight_le",
       "Erdos708.canonical_multiple_density"
-    ]
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "3437ea6a9acc76c03f1944e7b65b70ff16eda2f5",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49003377035"
   },
   {
     "id": "Erdos708.family_union_second_moment",
@@ -3693,8 +3721,15 @@
     "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
     "location": "§4, family transfer",
     "statement": "theorem family_union_second_moment {ι β : Type*} [DecidableEq β]\n    (F : Finset ι) (C : ι → Finset β) :\n    (∑ d ∈ F, ((C d).card : ℝ))^2 ≤\n      ((F.biUnion C).card : ℝ)*(∑ d ∈ F, ∑ e ∈ F, ((C d ∩ C e).card : ℝ))",
-    "status": "UNVERIFIED",
-    "dependencies": []
+    "status": "FORMALLY VERIFIED",
+    "dependencies": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "3437ea6a9acc76c03f1944e7b65b70ff16eda2f5",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49003377035"
   },
   {
     "id": "Erdos708.anchor_reciprocal_lcm_sum",
@@ -3702,8 +3737,17 @@
     "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
     "location": "§4, family transfer",
     "statement": "theorem anchor_reciprocal_lcm_sum (P D : Finset ℕ) (F : Finset (Finset ℕ))\n    (primes : ∀ p ∈ P, p.Prime) (base : D ⊆ P) (support : ∀ E ∈ F, E ⊆ P) :\n    (∑ E ∈ F, 1/(((D.prod id).lcm (E.prod id) : ℕ) : ℝ)) ≤\n      (2 : ℝ)^D.card*Real.exp (∑ p ∈ P, (1 : ℝ)/p)/(D.prod id : ℕ)",
-    "status": "UNVERIFIED",
-    "dependencies": []
+    "status": "FORMALLY VERIFIED",
+    "dependencies": [
+      "Erdos708.subproduct_reciprocal_weight_le"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "3437ea6a9acc76c03f1944e7b65b70ff16eda2f5",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49003377035"
   },
   {
     "id": "Erdos708.anchor_family_transfer_of_bank_bounds",
@@ -3711,11 +3755,18 @@
     "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
     "location": "§4, family transfer",
     "statement": "theorem anchor_family_transfer_of_bank_bounds {β : Type*} [DecidableEq β]\n    (P : Finset ℕ) (F : Finset (Finset ℕ)) (C : Finset ℕ → Finset β)\n    (long : Finset ℕ → Finset ℕ → Prop) [DecidableRel long]\n    (primes : ∀ p ∈ P, p.Prime) (support : ∀ D ∈ F, D ⊆ P)\n    (R : ℕ) (rank : ∀ D ∈ F, D.card ≤ R)\n    (H K c : ℝ) (h0 : 0 ≤ H) (k0 : 0 ≤ K) (c0 : 0 ≤ c)\n    (oneBank : ∀ D ∈ F, c*(H/(D.prod id : ℕ)) ≤ (C D).card)\n    (longPair : ∀ D ∈ F, ∀ E ∈ F, long D E →\n      ((C D ∩ C E).card : ℝ) ≤ K*H/(((D.prod id).lcm (E.prod id) : ℕ) : ℝ)) :\n    let S := H*∑ D ∈ F, (1 : ℝ)/((D.prod id : ℕ) : ℝ)\n    let err := ∑ D ∈ F, ∑ E ∈ F.filter (fun E => ¬long D E), ((C D ∩ C E).card : ℝ)\n    (c*S)^2 ≤ ((F.biUnion C).card : ℝ)*\n      (K*(2 : ℝ)^R*Real.exp (∑ p ∈ P, (1 : ℝ)/p)*S+err)",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.family_union_second_moment",
       "Erdos708.anchor_reciprocal_lcm_sum"
-    ]
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "3437ea6a9acc76c03f1944e7b65b70ff16eda2f5",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49003377035"
   },
   {
     "id": "Erdos708.mask_interpolation",
@@ -3723,8 +3774,15 @@
     "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
     "location": "§2, arithmetic moment transfer",
     "statement": "theorem mask_interpolation (f : Finset ℕ → ℝ) (B : Finset ℕ) :\n    ∑ D ∈ B.powerset, maskDelta f D = f B",
-    "status": "UNVERIFIED",
-    "dependencies": []
+    "status": "FORMALLY VERIFIED",
+    "dependencies": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "3437ea6a9acc76c03f1944e7b65b70ff16eda2f5",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49003377035"
   },
   {
     "id": "Erdos708.interpolated_moment_transfer",
@@ -3732,11 +3790,18 @@
     "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
     "location": "§2, arithmetic moment transfer",
     "statement": "theorem interpolated_moment_transfer (P : Finset ℕ) (Z N : ℕ) (z : 1 < Z) (np : 0 < N)\n    (C : ℝ) (c : 0 ≤ C) (primes : ∀ p ∈ P, p.Prime) (lower : ∀ p ∈ P, Z ≤ p)\n    (f : Finset ℕ → ℝ) (coeff : ∀ D ⊆ P, D.Nonempty → D.prod id ≤ N →\n      |maskDelta f D| ≤ C^D.card) :\n    let S := P.powerset.filter (fun D => D.prod id ≤ N)\n    |(∑ D ∈ S, maskDelta f D / ((D.prod id : ℕ) : ℝ)) -\n      (∑ b ∈ window 0 N, f (P.filter (· ∣ b)))/(N : ℝ)| ≤\n      C*(Real.log 4/Real.log Z)*Real.exp (C*∑ p ∈ P, (1 : ℝ)/p)",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.arithmetic_moment_transfer",
       "Erdos708.mask_interpolation"
-    ]
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "3437ea6a9acc76c03f1944e7b65b70ff16eda2f5",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49003377035"
   },
   {
     "id": "Erdos708.lower_hinge_moment_transfer",
@@ -3744,10 +3809,17 @@
     "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
     "location": "§2, arithmetic moment transfer",
     "statement": "theorem lower_hinge_moment_transfer (P : Finset ℕ) (Z N : ℕ) (z : 1 < Z) (np : 0 < N)\n    (primes : ∀ p ∈ P, p.Prime) (lower : ∀ p ∈ P, Z ≤ p)\n    (w : ℕ → ℝ) (prices : ∀ p ∈ P, 0 ≤ w p ∧ w p ≤ 1) (d : ℝ) :\n    let S := P.powerset.filter (fun D => D.prod id ≤ N)\n    let L := fun B : Finset ℕ => max (B.sum w - d - 1) 0\n    |(∑ D ∈ S, maskDelta L D / ((D.prod id : ℕ) : ℝ)) -\n      (∑ b ∈ window 0 N, L (P.filter (· ∣ b)))/(N : ℝ)| ≤\n      2*(Real.log 4/Real.log Z)*Real.exp (2*∑ p ∈ P, (1 : ℝ)/p)",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.interpolated_moment_transfer"
-    ]
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "3437ea6a9acc76c03f1944e7b65b70ff16eda2f5",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49003377035"
   },
   {
     "id": "Erdos708.lower_hinge_transfer_uniform",
@@ -3755,10 +3827,17 @@
     "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
     "location": "§2, arithmetic moment transfer",
     "statement": "theorem lower_hinge_transfer_uniform (K ε : ℝ) (he : 0 < ε) :\n    ∃ Z : ℕ, ∀ (P : Finset ℕ) (N : ℕ), 0 < N →\n      (∀ p ∈ P, p.Prime) → (∀ p ∈ P, Z ≤ p) →\n      (∑ p ∈ P, (1 : ℝ)/p) ≤ K →\n      ∀ w : ℕ → ℝ, (∀ p ∈ P, 0 ≤ w p ∧ w p ≤ 1) → ∀ d : ℝ,\n        let S := P.powerset.filter (fun D => D.prod id ≤ N)\n        let L := fun B : Finset ℕ => max (B.sum w - d - 1) 0\n        |(∑ D ∈ S, maskDelta L D / ((D.prod id : ℕ) : ℝ)) -\n          (∑ b ∈ window 0 N, L (P.filter (· ∣ b)))/(N : ℝ)| < ε",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.lower_hinge_moment_transfer"
-    ]
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "3437ea6a9acc76c03f1944e7b65b70ff16eda2f5",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49003377035"
   },
   {
     "id": "Erdos708.canonical_saturation_second_moment",
@@ -3766,10 +3845,17 @@
     "source": "reports/02-density/erdos708-density-and-shifts.md",
     "location": "§1, near saturation",
     "statement": "theorem canonical_saturation_second_moment (M : ℕ) (mp : 0 < M) (Q T : Finset ℕ)\n    (sub : T ⊆ Q) (pos : ∀ q ∈ Q, 0 < q)\n    (cop : ∀ q ∈ Q, ∀ r ∈ Q, q ≠ r → Nat.Coprime q r)\n    (large : ∀ q ∈ T, ∀ r ∈ T, q ≠ r → M < q*r) :\n    let S := ∑ q ∈ Q, (1 : ℝ)/q\n    (∑ b ∈ window 0 M, (saturationLoad Q b)^2)/(M : ℝ) ≤\n      S+S^2-(∑ q ∈ T, (1 : ℝ)/q)^2-∑ q ∈ Q \\ T, ((1 : ℝ)/q)^2",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.canonical_multiple_density"
-    ]
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "3437ea6a9acc76c03f1944e7b65b70ff16eda2f5",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49003377035"
   },
   {
     "id": "Erdos708.saturation_rigidity",
@@ -3777,11 +3863,18 @@
     "source": "reports/02-density/erdos708-density-and-shifts.md",
     "location": "§1, near saturation",
     "statement": "theorem saturation_rigidity (M : ℕ) (mp : 0 < M) (Q T A : Finset ℕ)\n    (sub : T ⊆ Q) (pos : ∀ q ∈ Q, 0 < q)\n    (cop : ∀ q ∈ Q, ∀ r ∈ Q, q ≠ r → Nat.Coprime q r)\n    (large : ∀ q ∈ T, ∀ r ∈ T, q ≠ r → M < q*r)\n    (bank : A ⊆ window 0 M) (half : 2*A.card ≤ M)\n    (t : ℝ) (ht : 0 ≤ t)\n    (sat : ∀ q ∈ Q, t*(countLevel (window 0 M) q : ℝ) ≤ countLevel A q) :\n    let S := ∑ q ∈ Q, (1 : ℝ)/q\n    (∑ b ∈ window 0 M, (saturationLoad Q b - if b ∈ A then 2 else 0)^2)/(M : ℝ)\n      + (∑ q ∈ T, (1 : ℝ)/q)^2 + (∑ q ∈ Q \\ T, ((1 : ℝ)/q)^2) ≤\n      S+S^2-4*t*(S-Q.card/(M : ℝ))+2",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.canonical_multiple_density",
       "Erdos708.canonical_saturation_second_moment"
-    ]
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "3437ea6a9acc76c03f1944e7b65b70ff16eda2f5",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49003377035"
   },
   {
     "id": "Erdos708.finite_quota_duality",
@@ -3789,7 +3882,14 @@
     "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
     "location": "§5, finite global criterion",
     "statement": "theorem finite_quota_duality {ι : Type*} (I : Finset ι) (z b : ι → ℝ)\n    (hb : ∀ i ∈ I, 0 ≤ b i) (m : ℝ) (hm : 0 ≤ m) :\n    let feasible := fun w : ι → ℝ => (∀ i ∈ I, 0 ≤ w i ∧ w i ≤ 1) ∧\n      (∑ i ∈ I, b i*w i) ≤ m\n    let primal := fun w : ι → ℝ => ∑ i ∈ I, z i*w i\n    let dual := fun l : ℝ => l*m + ∑ i ∈ I, max (z i-l*b i) 0\n    ∃ w l, feasible w ∧ 0 ≤ l ∧ primal w = dual l ∧\n      (∀ v, feasible v → primal v ≤ primal w) ∧ (∀ r, 0 ≤ r → dual l ≤ dual r)",
-    "status": "UNVERIFIED",
-    "dependencies": []
+    "status": "FORMALLY VERIFIED",
+    "dependencies": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "3437ea6a9acc76c03f1944e7b65b70ff16eda2f5",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49003377035"
   }
 ]

@@ -131,3 +131,9 @@ The [interpolation module](Erdos708/Interpolation.lean) reconstructs a function 
 ## Global criterion
 
 [FiniteQuota](Erdos708/FiniteQuota.lean) proves exact one-quota duality in the last step of (9), with attained optima, for arbitrary real profits and nonnegative weights and budget. A common ratio cutoff and fractional participation at ties give equality. The profile minorant LP, the exchange of max and min, and the final assembly of (8)–(9) remain outstanding.
+
+## Checkpoint at 3437ea6
+
+[Full build and axiom audit](https://github.com/redlydi/Erdos708-Research/actions/runs/49003377035) verified 223 public declarations. [Result table](docs/key-results.md) covers the eight priorities and additional report families. The register adds explicit product LP and overlap targets. Lemma 1 through line 35 is complete. The total variation claim after it remains separate.
+
+Next prioritize the dense countersequence in §1 and product LP strong duality, which also unlocks the overlap corollary. Reuse the finite bounds above. Run `lake build` and `python3 formal/audit.py`. For a single module run `lake env lean Erdos708/DenseSaturationMoments.lean`.

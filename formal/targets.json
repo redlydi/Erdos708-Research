@@ -89,12 +89,14 @@
       "Erdos708.H_le_fractional_level_cover",
       "Erdos708.H_le_saturation_sum",
       "Erdos708.prime_power_level_count_le",
-      "Erdos708.H_le_dense_of_reciprocal_gap"
+      "Erdos708.H_le_dense_of_reciprocal_gap",
+      "Erdos708.canonical_saturation_second_moment",
+      "Erdos708.saturation_rigidity"
     ],
-    "next_goal": "Prove the uniform near-saturation reciprocal-sum gap, including the third factorial moment and the middle-band prime estimate. The finite two-weight cover and LP rounding are verified.",
+    "next_goal": "Force the reciprocal mass to one by Cauchy in the countersequence. Control third and fourth moments, the middle band and the final asymptotic rounding error.",
     "required_inputs": [],
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48971322037",
-    "commit": "39d06bdcb021f71d6156b6181da1d6471fa6ddcb"
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49003377035",
+    "commit": "3437ea6a9acc76c03f1944e7b65b70ff16eda2f5"
   },
   {
     "id": "polynomial-shifts",
@@ -188,16 +190,22 @@
     "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
     "lines": [
       128,
-      139
+      146
     ],
-    "original": "### Теорема 4 (семейная лемма)\n\nЕсли\n\n$$[d,e]\\le H/U\\quad\\text{для всех }d,e\\in\\mathcal F,\\tag{6}$$\n\nто\n\n$$\\left|\\bigcup_{d\\in\\mathcal F}C_d\\right|\\ge c\\,2^{-R}e^{-\\mu_B}S_1.\\tag{7}$$\n\nВ более общем случае положим\n",
+    "original": "### Теорема 4 (семейная лемма)\n\nЕсли\n\n$$[d,e]\\le H/U\\quad\\text{для всех }d,e\\in\\mathcal F,\\tag{6}$$\n\nто\n\n$$\\left|\\bigcup_{d\\in\\mathcal F}C_d\\right|\\ge c\\,2^{-R}e^{-\\mu_B}S_1.\\tag{7}$$\n\nВ более общем случае положим\n\n$$E_{\\rm short}=\\sum_{d,e\\in\\mathcal F:[d,e]>H/U}\\left(\\lfloor H/[d,e]\\rfloor+1\\right).$$\n\nТогда без (6) получаем\n\n$$\\left|\\bigcup_{d\\in\\mathcal F}C_d\\right|\\ge \\frac{(1-o(1))S_1}{C 2^R e^{\\mu_B}+E_{\\rm short}/S_1}.\\tag{8}$$\n\nВместо указанной верхней оценки $E_{\\rm short}$ разрешается взять фактическую сумму $|C_d\\cap C_e|$ по коротким парам, если она известна.",
     "source_ids": [
       "reports/03-transfer/erdos708-anchor-family-transfer.md@128"
     ],
-    "status": "UNVERIFIED",
-    "verified_components": [],
-    "next_goal": "Formalize the valuation-profile hypotheses and the family transfer inequality.",
-    "required_inputs": []
+    "status": "PARTIALLY FORMALIZED",
+    "verified_components": [
+      "Erdos708.family_union_second_moment",
+      "Erdos708.anchor_reciprocal_lcm_sum",
+      "Erdos708.anchor_family_transfer_of_bank_bounds"
+    ],
+    "next_goal": "Instantiate the valuation banks and prove uniform one-bank and long-pair sieve bounds.",
+    "required_inputs": [],
+    "commit": "3437ea6a9acc76c03f1944e7b65b70ff16eda2f5",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49003377035"
   },
   {
     "id": "slow-density",
@@ -228,10 +236,30 @@
     "source_ids": [
       "reports/05-global/erdos708-stage4-joint-threshold-duality.md@29"
     ],
-    "status": "UNVERIFIED",
-    "verified_components": [],
-    "next_goal": "Bound the total floor error for feasible monomials with the stated coefficient base.",
-    "required_inputs": []
+    "status": "FORMALLY VERIFIED",
+    "verified_components": [
+      "Erdos708.large_prime_count_log_le",
+      "Erdos708.subproduct_reciprocal_weight_le",
+      "Erdos708.feasible_monomial_weight_le",
+      "Erdos708.arithmetic_moment_transfer",
+      "Erdos708.mask_interpolation",
+      "Erdos708.interpolated_moment_transfer",
+      "Erdos708.lower_hinge_moment_transfer",
+      "Erdos708.lower_hinge_transfer_uniform"
+    ],
+    "next_goal": null,
+    "required_inputs": [],
+    "commit": "3437ea6a9acc76c03f1944e7b65b70ff16eda2f5",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49003377035",
+    "lean_theorems": [
+      "Erdos708.arithmetic_moment_transfer",
+      "Erdos708.lower_hinge_transfer_uniform"
+    ],
+    "lean_files": [
+      "Erdos708/ArithmeticMoments.lean",
+      "Erdos708/Interpolation.lean"
+    ],
+    "scope": "Lemma 1, lines 29–35. Use N = floor X and integer prime cutoff ceil Z₀. The separate signed-measure corollary is outside this target."
   },
   {
     "id": "joint-threshold",
@@ -246,29 +274,36 @@
     ],
     "status": "PARTIALLY FORMALIZED",
     "verified_components": [
-      "Erdos708.threshold_reserve"
+      "Erdos708.threshold_reserve",
+      "Erdos708.lower_hinge_transfer_uniform"
     ],
     "next_goal": "Construct the marked arithmetic limit and the spacing coupling, then prove uniformity.",
     "required_inputs": [
       "arithmetic-moment-transfer",
       "Arratia–Barbour–Tavaré spacing lemma"
-    ]
+    ],
+    "commit": "3437ea6a9acc76c03f1944e7b65b70ff16eda2f5",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49003377035"
   },
   {
     "id": "global-minimax",
     "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
     "lines": [
       136,
-      146
+      154
     ],
-    "original": "**Теорема 2 (глобальный критерий).** Обозначим через $V_{a,C}(w)$ максимальное $\\mu_a G$ по допустимым минорантам $(Q_a-1)_+$ с $|[y_D]G|\\le c_{aD}$, где $c_{aD}=C^{|D|}$ для $D\\ne\\varnothing$, а для константы берётся разрешённая конечная граница. Для фиксированного числа $m_*$ и неотрицательных весов $b_i$ ограничим общие цены условием $\\sum_i b_iw_i\\le m_*$, $0\\le w_i\\le1$. При отсутствии этого ограничения положим $b_i=0$, $m_*=0$. Тогда точное значение\n$$\n \\sup_w\\left[\\sum_a s_a(Q_a-2)-\\sum_a V_{a,C}(w)\\right] \\tag{8}\n$$\nравно следующей величине:\n$$\n \\sup_{\\nu_a\\ge0}\\left\\{\n -P_C(\\nu)+\\sum_a(t_a-2)|s_a|+\n \\min_{0\\le q_a\\le\\nu_a,\\ \\lambda\\ge0}\n \\left[\n \\sum_a(1-t_a)|q_a|+\\lambda m_*",
+    "original": "**Теорема 2 (глобальный критерий).** Обозначим через $V_{a,C}(w)$ максимальное $\\mu_a G$ по допустимым минорантам $(Q_a-1)_+$ с $|[y_D]G|\\le c_{aD}$, где $c_{aD}=C^{|D|}$ для $D\\ne\\varnothing$, а для константы берётся разрешённая конечная граница. Для фиксированного числа $m_*$ и неотрицательных весов $b_i$ ограничим общие цены условием $\\sum_i b_iw_i\\le m_*$, $0\\le w_i\\le1$. При отсутствии этого ограничения положим $b_i=0$, $m_*=0$. Тогда точное значение\n$$\n \\sup_w\\left[\\sum_a s_a(Q_a-2)-\\sum_a V_{a,C}(w)\\right] \\tag{8}\n$$\nравно следующей величине:\n$$\n \\sup_{\\nu_a\\ge0}\\left\\{\n -P_C(\\nu)+\\sum_a(t_a-2)|s_a|+\n \\min_{0\\le q_a\\le\\nu_a,\\ \\lambda\\ge0}\n \\left[\n \\sum_a(1-t_a)|q_a|+\\lambda m_*\n +\\sum_i\\left(\\sum_a(s_{ai}-q_{ai})-\\lambda b_i\\right)_+\n \\right]\\right\\}. \\tag{9}\n$$\nЗдесь $\\nu_a$ — любая конечная неотрицательная мера на всех целевых масках соответствующих совместимых меток, $q_a$ — её подмера, $q_{ai}$ — её одиночный момент. Через $m_\\rho(D)$ обозначим включающий момент меры $\\rho$; положим\n$$\n P_C(\\nu)=\\sum_{a,D\\text{ допустимо}} c_{aD}|m_{\\nu_a}(D)-m_{\\mu_a}(D)|.\n$$\nПустой моном учитывает полную массу; при фиксированной нулевой константе его множитель равен нулю.",
     "source_ids": [
       "reports/05-global/erdos708-stage4-joint-threshold-duality.md@136"
     ],
-    "status": "UNVERIFIED",
-    "verified_components": [],
-    "next_goal": "Prove finite LP duality and the constrained minimax identification for the fixed profile family.",
-    "required_inputs": []
+    "status": "PARTIALLY FORMALIZED",
+    "verified_components": [
+      "Erdos708.finite_quota_duality"
+    ],
+    "next_goal": "Prove the profile minorant LP and minimax exchange. Use the attained one-quota formula after aggregating all profiles.",
+    "required_inputs": [],
+    "commit": "3437ea6a9acc76c03f1944e7b65b70ff16eda2f5",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49003377035"
   },
   {
     "id": "inequality-11",
@@ -299,5 +334,52 @@
       "slow-density",
       "positive-density uniform estimate"
     ]
+  },
+  {
+    "id": "product-lp-duality",
+    "source": "reports/02-density/erdos708-density-and-shifts.md",
+    "lines": [
+      30,
+      30
+    ],
+    "original": "Для проверки исходной LP-редукции положим D_p=Σ_A v_p(a). Минимизируем Σ y_b+Σ z_p при 0≤y_b≤1, z_p≥0 и Σ v_p(b)y_b+z_p≥D_p. Максимум двойственной задачи после исключения множителей верхних границ равен Q=max_{0≤w≤1}[Σw_pD_p−Σ_b(Σ_p w_p v_p(b)−1)_+]. Целое покрытие допустимо, поэтому Q≤τ. В вершине ≤s дробных y (тот же аргумент по столбцам при фиксированных z), округляем их вверх. По каждому p остаётся целый дефицит ≤z_p. Пока показатель недостаточен, есть ещё не выбранное кратное p, так как C_I(q)≥C_A(q) на всех уровнях. Исправления стоят ≤Σz_p. Это даёт τ≤Q+s, но для теоремы 1 использовано более сильное округление непосредственно по уровням.",
+    "source_ids": [],
+    "required_inputs": [],
+    "verified_components": [
+      "Erdos708.weighted_objective_le_tau",
+      "Erdos708.weightedOptimum_le_tau",
+      "Erdos708.sparse_box_solution",
+      "Erdos708.round_nonnegative_box"
+    ],
+    "status": "PARTIALLY FORMALIZED",
+    "next_goal": "Establish price LP strong duality and round the valuation program with deficit repair to obtain the upper bound on tau.",
+    "commit": "3437ea6a9acc76c03f1944e7b65b70ff16eda2f5",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49003377035"
+  },
+  {
+    "id": "overlap",
+    "source": "reports/02-density/erdos708-residue-certificates.md",
+    "lines": [
+      39,
+      39
+    ],
+    "original": "**Следствие с перекрытиями.** Пусть M=Θ(n), n≤M/2. Допустим, все строки A кроме o(n) лежат в B, заданном произвольной булевой формулой от k условий d_i|a на [1,M], причём |B|≤2n+o(n) и 3^k=o(log M). Тогда τ(A,I)≤2n+o(n) при всех сдвигах, без ограничений на d_i и их взаимные НОД. Доказательство: индикатор формулы на {0,1}^k имеет мультилинейное разложение, коэффициент при T по обращению Мёбиуса по модулю ≤2^{|T|}; сумма модулей ≤3^k. Каждое произведение индикаторов есть кратность НОК. Поэтому для F — истинных точек формулы в I — имеем ||F|−|B||≤3^k, а для любого q также |C_F(q)−C_B(q)|≤3^k, присоединив q к НОК. Правило ремонта уровней даёт H(B,I)≤|B|+3^k(1+π(M)). Это |B|+o(n). Теперь применяем теорему устойчивости, Q(B)≤H(B,I) и τ(A,I)≤Q(A)+π(M). В доказательстве нигде не складываются независимо бюджеты перекрывающихся банков.",
+    "source_ids": [
+      "reports/02-density/erdos708-residue-certificates.md@39"
+    ],
+    "required_inputs": [
+      "weighted-stability",
+      "product-lp-duality"
+    ],
+    "verified_components": [
+      "Erdos708.booleanBank_count_discrepancy",
+      "Erdos708.H_le_booleanBank",
+      "Erdos708.weightedOptimum_le_booleanBank",
+      "Erdos708.normalized_deletion_error_tendsto_zero"
+    ],
+    "status": "PARTIALLY FORMALIZED",
+    "next_goal": "Combine product LP duality with the prime-count bound and the normalized Boolean-bank error.",
+    "commit": "3437ea6a9acc76c03f1944e7b65b70ff16eda2f5",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49003377035"
   }
 ]
