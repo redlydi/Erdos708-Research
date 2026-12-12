@@ -2965,5 +2965,82 @@
     ],
     "commit": "5f15fa77750e9a55bdd8a0d0720d6dafd3d26e9b",
     "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48968340938"
+  },
+  {
+    "id": "Erdos708.canonical_multiple_density",
+    "lean_file": "Erdos708/ValuationMoments.lean",
+    "source": "reports/02-density/erdos708-residue-certificates.md",
+    "location": "§2, arithmetic valuation moments",
+    "statement": "theorem canonical_multiple_density (M q : ℕ) (mp : 0 < M) (qp : 0 < q) :\n    1/(q : ℝ)-1/(M : ℝ) ≤ (countLevel (window 0 M) q : ℝ)/M ∧\n    (countLevel (window 0 M) q : ℝ)/M ≤ 1/(q : ℝ)",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.countLevel_window"
+    ]
+  },
+  {
+    "id": "Erdos708.canonical_distinct_prime_power_count",
+    "lean_file": "Erdos708/ValuationMoments.lean",
+    "source": "reports/02-density/erdos708-residue-certificates.md",
+    "location": "§2, arithmetic valuation moments",
+    "statement": "theorem canonical_distinct_prime_power_count (M p r j k : ℕ)\n    (pp : p.Prime) (rp : r.Prime) (ne : p ≠ r) :\n    ((window 0 M).filter (fun b => p^j ∣ b ∧ r^k ∣ b)).card = M/(p^j*r^k)",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.countLevel_window"
+    ]
+  },
+  {
+    "id": "Erdos708.valuation_layer_sum",
+    "lean_file": "Erdos708/ValuationMoments.lean",
+    "source": "reports/02-density/erdos708-residue-certificates.md",
+    "location": "§2, arithmetic valuation moments",
+    "statement": "theorem valuation_layer_sum (b p J : ℕ) (bp : b ≠ 0) (pp : p.Prime)\n    (cap : b.factorization p ≤ J) :\n    (b.factorization p : ℝ) = ∑ j ∈ Icc 1 J, if p^j ∣ b then 1 else 0",
+    "status": "UNVERIFIED",
+    "dependencies": []
+  },
+  {
+    "id": "Erdos708.canonical_valuation_cross_moment",
+    "lean_file": "Erdos708/ValuationMoments.lean",
+    "source": "reports/02-density/erdos708-residue-certificates.md",
+    "location": "§2, arithmetic valuation moments",
+    "statement": "theorem canonical_valuation_cross_moment (M p r J K : ℕ)\n    (mp : 0 < M) (pp : p.Prime) (rp : r.Prime) (ne : p ≠ r)\n    (pc : ∀ b ∈ window 0 M, b.factorization p ≤ J)\n    (rc : ∀ b ∈ window 0 M, b.factorization r ≤ K) :\n    (∑ b ∈ window 0 M, (b.factorization p : ℝ) * b.factorization r)/M ≤\n      (∑ j ∈ Icc 1 J, 1/(p : ℝ)^j) * ∑ k ∈ Icc 1 K, 1/(r : ℝ)^k",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.valuation_layer_sum",
+      "Erdos708.canonical_distinct_prime_power_count",
+      "Erdos708.canonical_multiple_density"
+    ]
+  },
+  {
+    "id": "Erdos708.reciprocal_layers_le",
+    "lean_file": "Erdos708/ValuationMoments.lean",
+    "source": "reports/02-density/erdos708-residue-certificates.md",
+    "location": "§2, arithmetic valuation moments",
+    "statement": "theorem reciprocal_layers_le (p J : ℕ) (pp : p.Prime) :\n    (∑ j ∈ Icc 1 J, 1/(p : ℝ)^j) ≤ 1/((p : ℝ)-1)",
+    "status": "UNVERIFIED",
+    "dependencies": []
+  },
+  {
+    "id": "Erdos708.canonical_valuation_cross_moment_geometric",
+    "lean_file": "Erdos708/ValuationMoments.lean",
+    "source": "reports/02-density/erdos708-residue-certificates.md",
+    "location": "§2, arithmetic valuation moments",
+    "statement": "theorem canonical_valuation_cross_moment_geometric (M p r : ℕ)\n    (mp : 0 < M) (pp : p.Prime) (rp : r.Prime) (ne : p ≠ r) :\n    (∑ b ∈ window 0 M, (b.factorization p : ℝ) * b.factorization r)/M ≤\n      (1/((p : ℝ)-1)) * (1/((r : ℝ)-1))",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.canonical_valuation_cross_moment",
+      "Erdos708.reciprocal_layers_le"
+    ]
+  },
+  {
+    "id": "Erdos708.canonical_valuation_first_moment",
+    "lean_file": "Erdos708/ValuationMoments.lean",
+    "source": "reports/02-density/erdos708-residue-certificates.md",
+    "location": "§2, arithmetic valuation moments",
+    "statement": "theorem canonical_valuation_first_moment (M p J : ℕ) (mp : 0 < M)\n    (pp : p.Prime) (cap : ∀ b ∈ window 0 M, b.factorization p ≤ J) :\n    (∑ j ∈ Icc 1 J, (1/(p : ℝ)^j-1/(M : ℝ))) ≤\n      (∑ b ∈ window 0 M, (b.factorization p : ℝ))/M ∧\n    (∑ b ∈ window 0 M, (b.factorization p : ℝ))/M ≤\n      ∑ j ∈ Icc 1 J, 1/(p : ℝ)^j",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.canonical_multiple_density",
+      "Erdos708.valuation_layer_sum"
+    ]
   }
 ]

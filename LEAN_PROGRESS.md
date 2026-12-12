@@ -95,3 +95,5 @@ The finite objective comparison, target domination for weighted valuations, and 
 To verify the full theorem, prove the unshifted bank's lower first moment and upper second moment for μ = Σ wₚ/(p−1). Then prove the exponential moment for a fixed 0 < θ < log 2 by the nonnegative divisor expansion in the report. The supremum argument is now in `weightedOptimum_stability_of_moment` and only needs moment control at weights giving a nonnegative objective. The absolute stability constant and overlap corollary remain pending.
 
 The full build and transitive axiom audit passed for 171 declarations at 5f15fa7. [CI evidence](https://github.com/redlydi/Erdos708-Research/actions/runs/48968340938)
+
+The canonical bank now has checked finite floor bounds for the valuation first moment and the geometric mixed second moment for distinct primes. Continue with the diagonal moment by summing the layer weights 2j−1, then bound the combined first-moment floor losses and geometric tails for the weighted sum uniformly in all prices. [Arithmetic valuation moments](Erdos708/ValuationMoments.lean)

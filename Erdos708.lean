@@ -35,3 +35,4 @@ import Erdos708.PolynomialShift
 import Erdos708.ResidueCertificates
 import Erdos708.ResidueAsymptotic
 import Erdos708.WeightedStability
+import Erdos708.ValuationMoments
