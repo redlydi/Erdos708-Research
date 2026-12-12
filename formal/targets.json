@@ -155,10 +155,16 @@
     "source_ids": [
       "reports/02-density/erdos708-residue-certificates.md@29"
     ],
-    "status": "UNVERIFIED",
-    "verified_components": [],
-    "next_goal": "Formalize the quantitative loss after deleting source elements; finite price redistribution is a different result.",
-    "required_inputs": []
+    "status": "PARTIALLY FORMALIZED",
+    "verified_components": [
+      "Erdos708.weightedOptimum_stability_of_moment",
+      "Erdos708.price_mean_le_of_half_density",
+      "Erdos708.weighted_load_unshifted_le_shifted"
+    ],
+    "next_goal": "Prove the uniform arithmetic first and second moments and the exponential moment on the canonical bank from the divisor expansion. The supremum reduction is verified.",
+    "required_inputs": [],
+    "commit": "5f15fa77750e9a55bdd8a0d0720d6dafd3d26e9b",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48968340938"
   },
   {
     "id": "anchor-family",

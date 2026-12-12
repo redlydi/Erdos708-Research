@@ -93,3 +93,5 @@ Lean CI built the full project and audited all 163 public declarations at 0645bf
 The finite objective comparison, target domination for weighted valuations, and the argument bounding the price mean from the first and second moments are in `Erdos708/WeightedStability.lean`. Jensen gives the logarithmic deletion estimate from an exponential moment, and the comparison applies it to the two objectives at the same prices. [Weighted stability components](Erdos708/WeightedStability.lean)
 
 To verify the full theorem, prove the unshifted bank's lower first moment and upper second moment for μ = Σ wₚ/(p−1). Then prove the exponential moment for a fixed 0 < θ < log 2 by the nonnegative divisor expansion in the report. The supremum argument is now in `weightedOptimum_stability_of_moment` and only needs moment control at weights giving a nonnegative objective. The absolute stability constant and overlap corollary remain pending.
+
+The full build and transitive axiom audit passed for 171 declarations at 5f15fa7. [CI evidence](https://github.com/redlydi/Erdos708-Research/actions/runs/48968340938)
