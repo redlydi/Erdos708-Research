@@ -161,3 +161,7 @@ The [profile theorem](Erdos708/ProfileCriterion.lean) identifies the block-matri
 [DenseFactorial](Erdos708/DenseFactorial.lean) counts ordered distinct tuples with explicit floor loss, proves the fourth moment bound and controls the third factorial moment by Cauchy. [DenseMass](Erdos708/DenseMass.lean) bounds (4t−3)S by 1+4t|Q|/M and simultaneously controls the reciprocal masses of the large and small subfamilies. These proofs pass the local kernel and axiom checks.
 
 [DenseGap](Erdos708/DenseGap.lean) proves the uniform gap from a middle-band estimate, including the limit contradiction, prime count, small-modulus floor error, sublinear level rounding term, and choice of the dense extension constant. Both final statements in that module are conditional on PrimePowerMiddleBand. The local build and audit passed.
+
+## Unconditional strict dense extension
+
+[PrimeLog](Erdos708/PrimeLog.lean) proves the weighted prime sum differs from log N by an absolute constant using the factorial and primorial. [PrimeBand](Erdos708/PrimeBand.lean) uses eight geometric strips in log p to bound the prime contribution by 0.992 and an explicit telescoping sum for the higher-power contribution. This proves PrimePowerMiddleBand with eventual bound 0.996 and discharges the last hypothesis of strict_dense_of_band. These numerical bounds are internal estimates in place of the report's invocation of Mertens. They do not give an explicit extension constant c. Lean accepted strict_dense_extension for all natural shifts with only the three permitted foundational axioms.

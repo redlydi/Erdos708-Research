@@ -4171,5 +4171,74 @@
       "Erdos708.prime_count_sublinear",
       "Erdos708.H_le_window_length"
     ]
+  },
+  {
+    "id": "Erdos708.prime_middle_band",
+    "lean_file": "Erdos708/PrimeBand.lean",
+    "source": "reports/02-density/erdos708-density-and-shifts.md",
+    "location": "§1, near saturation",
+    "statement": "theorem prime_middle_band :\n    ∀ᶠ M : ℕ in atTop, ∀ P : Finset ℕ,\n      (∀ p ∈ P, p.Prime ∧ p^2 ≤ M ∧ M < p^5) → reciprocalMass P ≤ 992/1000",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.prime_log_estimate"
+    ]
+  },
+  {
+    "id": "Erdos708.higher_power_log_bound",
+    "lean_file": "Erdos708/PrimeBand.lean",
+    "source": "reports/02-density/erdos708-density-and-shifts.md",
+    "location": "§1, near saturation",
+    "statement": "theorem higher_power_log_bound (M : ℕ) (hm : 1 ≤ M) (Q : Finset ℕ)\n    (powers : ∀ q ∈ Q, ∃ p j : ℕ, p.Prime ∧ 2 ≤ j ∧ q = p^j ∧ q ≤ M) :\n    (∑ q ∈ Q, log q / q) ≤ 12",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.prime_log_tail"
+    ]
+  },
+  {
+    "id": "Erdos708.prime_power_middle_band",
+    "lean_file": "Erdos708/PrimeBand.lean",
+    "source": "reports/02-density/erdos708-density-and-shifts.md",
+    "location": "§1, near saturation",
+    "statement": "theorem prime_power_middle_band : PrimePowerMiddleBand",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.prime_middle_band",
+      "Erdos708.higher_power_log_bound"
+    ]
+  },
+  {
+    "id": "Erdos708.strict_dense_extension",
+    "lean_file": "Erdos708/PrimeBand.lean",
+    "source": "reports/02-density/erdos708-density-and-shifts.md",
+    "location": "§1, near saturation",
+    "statement": "theorem strict_dense_extension :\n    ∃ c : ℝ, 0 < c ∧ ∃ N : ℕ, ∀ (A : Finset ℕ) (M s : ℕ),\n      N ≤ A.card → (∀ a ∈ A, 0 < a ∧ a ≤ M) →\n      (M:ℝ) ≤ (2+c)*A.card → H M A (window s M) ≤ 2*A.card",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.prime_power_middle_band",
+      "Erdos708.strict_dense_of_band"
+    ]
+  },
+  {
+    "id": "Erdos708.prime_log_tail",
+    "lean_file": "Erdos708/PrimeLog.lean",
+    "source": "reports/02-density/erdos708-density-and-shifts.md",
+    "location": "§1, near saturation",
+    "statement": "theorem prime_log_tail (N : ℕ) :\n    (∑ p ∈ primesTo N, Real.log p / ((p:ℝ)*(p-1))) ≤ 2",
+    "status": "UNVERIFIED",
+    "dependencies": []
+  },
+  {
+    "id": "Erdos708.prime_log_estimate",
+    "lean_file": "Erdos708/PrimeLog.lean",
+    "source": "reports/02-density/erdos708-density-and-shifts.md",
+    "location": "§1, near saturation",
+    "statement": "theorem prime_log_estimate (N : ℕ) (np : 0 < N) :\n    log N - 3 ≤ primeLogSum N ∧ primeLogSum N ≤ log N + log 4",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.prime_log_tail",
+      "Erdos708.canonical_valuation_first_moment",
+      "Erdos708.canonical_multiple_density",
+      "Erdos708.reciprocal_layers_le"
+    ]
   }
 ]

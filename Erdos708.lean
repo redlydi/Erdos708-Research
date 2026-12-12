@@ -58,3 +58,5 @@ import Erdos708.ProfileCriterion
 import Erdos708.DenseFactorial
 import Erdos708.DenseMass
 import Erdos708.DenseGap
+import Erdos708.PrimeLog
+import Erdos708.PrimeBand
