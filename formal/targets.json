@@ -127,10 +127,22 @@
     "source_ids": [
       "reports/02-density/erdos708-residue-certificates.md@9"
     ],
-    "status": "UNVERIFIED",
-    "verified_components": [],
-    "next_goal": "Formalize the congruence and exceptional-polynomial-value counting argument.",
-    "required_inputs": []
+    "status": "FORMALLY VERIFIED",
+    "verified_components": [
+      "Erdos708.H_residue_certificate_asymptotic",
+      "Erdos708.H_residue_certificate_additional",
+      "Erdos708.tau_residue_certificate_asymptotic"
+    ],
+    "next_goal": null,
+    "required_inputs": [],
+    "lean_theorems": [
+      "Erdos708.H_residue_certificate_asymptotic",
+      "Erdos708.H_residue_certificate_additional",
+      "Erdos708.tau_residue_certificate_asymptotic"
+    ],
+    "lean_file": "Erdos708/ResidueAsymptotic.lean",
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "weighted-stability",

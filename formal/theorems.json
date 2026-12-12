@@ -14,8 +14,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.admissible_of_covers",
@@ -32,8 +32,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Dense708.endpoint_bounds",
@@ -44,8 +44,8 @@
     "dependencies": [],
     "status": "FORMALLY VERIFIED",
     "axioms": [],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030",
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114",
     "original_statement": "theorem endpoint_bounds :\n    endpointNumerator 975 < 1951000000 ∧\n    endpointNumerator 1000 < 1951000000 ∧\n    endpointNumerator 1099 < 1951000000"
   },
   {
@@ -57,8 +57,8 @@
     "dependencies": [],
     "status": "FORMALLY VERIFIED",
     "axioms": [],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030",
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114",
     "original_statement": "theorem overlap_constants :\n    (6 * (500 : Int) - (1099 - 406) > 6 * 384) ∧\n    (217 * (1000 + 2 * 384) ≤ 1000 * 384) ∧\n    (500 : Int) - 217 > 0"
   },
   {
@@ -70,8 +70,8 @@
     "dependencies": [],
     "status": "FORMALLY VERIFIED",
     "axioms": [],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030",
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114",
     "original_statement": "theorem dense_budget : (1951 : Int) * 41 < 2 * 2000 * 20"
   },
   {
@@ -83,8 +83,8 @@
     "dependencies": [],
     "status": "FORMALLY VERIFIED",
     "axioms": [],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030",
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114",
     "original_statement": "theorem density_endpoints :\n    endpointNumerator 949 - 1000000000 < 949500000 ∧\n    endpointNumerator 1000 - 1000000000 < 949500000 ∧\n    endpointNumerator 1093 - 1000000000 < 949500000"
   },
   {
@@ -96,8 +96,8 @@
     "dependencies": [],
     "status": "FORMALLY VERIFIED",
     "axioms": [],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030",
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114",
     "original_statement": "theorem third_density_endpoints :\n    thirdNumerator 786 < 11554200000 ∧\n    thirdNumerator 1000 < 11554200000 ∧\n    thirdNumerator 1080 < 11554200000"
   },
   {
@@ -109,8 +109,8 @@
     "dependencies": [],
     "status": "FORMALLY VERIFIED",
     "axioms": [],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030",
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114",
     "original_statement": "theorem endpoint_cuts :\n    (9747 : Int) * 9747 > 95000000 ∧\n    (24950 : Int) * 1000 < 93 * 268975 ∧\n    (8165 : Int) * 8165 * 3 > 2 * 100000000 ∧\n    (305 : Int) * 4 * 1000 < 80 * (40000 - 3 * 8165)"
   },
   {
@@ -125,8 +125,8 @@
       "propext",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030",
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114",
     "original_statement": "theorem average_bounds (objective source c d : Int)\n    (one : objective ≤ source - d)\n    (two : objective ≤ c - source) : 2 * objective ≤ c - d"
   },
   {
@@ -141,8 +141,8 @@
       "propext",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030",
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114",
     "original_statement": "theorem average_bounds_49_20 (objective source c d : Int)\n    (one : objective ≤ source - d)\n    (two : 20 * objective ≤ c - 29 * source) :\n    49 * objective ≤ c - 29 * d"
   },
   {
@@ -156,8 +156,8 @@
     "axioms": [
       "propext"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030",
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114",
     "original_statement": "theorem strict_product_example :\n    2 * 4 ∣ (8 : Nat) ∧\n    (interval.filter (fun b => b % 2 == 0)).length = 2 ∧\n    (interval.filter (fun b => b % 4 == 0)).length = 1"
   },
   {
@@ -173,8 +173,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "IntervalTransfer.prefix_add",
@@ -188,8 +188,8 @@
       "propext",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030",
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114",
     "original_statement": "theorem prefix_add (f g : Nat → Nat) (r : Nat) :\n    sumBelow (fun i => f i + g i) r = sumBelow f r + sumBelow g r"
   },
   {
@@ -204,8 +204,8 @@
       "propext",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030",
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114",
     "original_statement": "theorem one_owner (j r : Nat) :\n    sumBelow (fun i => if i = j then 1 else 0) r = (if j < r then 1 else 0)"
   },
   {
@@ -223,8 +223,8 @@
       "propext",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030",
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114",
     "original_statement": "theorem total_load (owners : List Nat) (r : Nat) :\n    sumBelow (fun i => hits i owners) r ≤ owners.length"
   },
   {
@@ -239,8 +239,8 @@
       "propext",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030",
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114",
     "original_statement": "theorem prefix_lower (f : Nat → Nat) (r k : Nat)\n    (h : ∀ i, i < r → k ≤ f i) : k*r ≤ sumBelow f r"
   },
   {
@@ -259,8 +259,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030",
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114",
     "original_statement": "theorem sparse_window (owners : List Nat) (r : Nat) (hr : 0 < r) :\n    ∃ i, i < r ∧ hits i owners ≤ owners.length / r"
   },
   {
@@ -275,8 +275,8 @@
       "propext",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030",
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114",
     "original_statement": "theorem total_width (q size : Nat → Nat) (r W M L : Nat)\n    (localCapacity : ∀ i, i < r → W * q i ≤ M * size i) :\n    W * sumBelow (fun i => q i * L) r ≤ M * sumBelow size r * L"
   },
   {
@@ -291,8 +291,8 @@
       "propext",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030",
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114",
     "original_statement": "theorem repair_level (need used available k : Nat)\n    (enough : need ≤ used + available) (deficit : need ≤ used + k) :\n    need ≤ used + min k available"
   },
   {
@@ -308,8 +308,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.tau_le_H",
@@ -327,8 +327,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.rooted_half_partition",
@@ -343,8 +343,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.lowering_prices",
@@ -359,8 +359,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.nested_repair",
@@ -375,8 +375,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.minimum_deficit_formula",
@@ -393,8 +393,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.valuation_level",
@@ -409,8 +409,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.H_deficit_formula",
@@ -429,8 +429,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.prime_factor_split",
@@ -445,8 +445,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.conflicting_lcm_le",
@@ -459,8 +459,8 @@
     "axioms": [
       "propext"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.composite_label_cube",
@@ -475,8 +475,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.divisible_label_count",
@@ -491,8 +491,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.tau_le_deficit_cost",
@@ -510,8 +510,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.H_periodic",
@@ -526,8 +526,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.one_reserved_bound",
@@ -544,8 +544,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.two_prime_support",
@@ -562,8 +562,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.deletion_identity",
@@ -578,8 +578,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.deletion_reserve",
@@ -594,8 +594,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.deletion_dominates",
@@ -612,8 +612,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.atom_partition",
@@ -628,8 +628,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.mixed_atom_cube",
@@ -644,8 +644,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.prime_power_atom_split",
@@ -663,8 +663,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.greedy_placement",
@@ -679,8 +679,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.interval_multiple_capacity",
@@ -695,8 +695,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.mixed_block_capacity",
@@ -713,8 +713,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.H_le_window_length",
@@ -731,8 +731,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.weighted_objective_le_tau",
@@ -750,8 +750,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.cap_hinge",
@@ -766,8 +766,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.monotone_valuation_transfer",
@@ -782,8 +782,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.objective_le_capped",
@@ -802,8 +802,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.H_le_two_sub_one_of_cube",
@@ -824,8 +824,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030",
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6"
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114",
+    "commit": "0645bffd51846c307479938dee5498b5f548c348"
   },
   {
     "id": "Erdos708.tau_le_two_sub_one_of_cube",
@@ -843,8 +843,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030",
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6"
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114",
+    "commit": "0645bffd51846c307479938dee5498b5f548c348"
   },
   {
     "id": "Erdos708.countLevel_window",
@@ -859,8 +859,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.cofactor_gcd_sum",
@@ -877,8 +877,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.countLevel_window_error",
@@ -896,8 +896,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.count_common_multiples",
@@ -914,8 +914,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.incompatible_unitary_requirements",
@@ -930,8 +930,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.unitary_profile_iff",
@@ -946,8 +946,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.extracted_cofactor_gcd_sum",
@@ -964,8 +964,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.unitary_iff_exponents",
@@ -980,8 +980,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.unitary_trans",
@@ -998,8 +998,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.compatible_gcd_unitary",
@@ -1016,8 +1016,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.earlier_collision_light",
@@ -1035,8 +1035,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.light_gcd_sum",
@@ -1051,8 +1051,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.least_heavy_unitary",
@@ -1067,8 +1067,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.later_label_gcd_sum",
@@ -1086,8 +1086,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.terminal_label_gcd_sum",
@@ -1106,8 +1106,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.exactList_inclusion_exclusion",
@@ -1124,8 +1124,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.exactList_shift_error",
@@ -1143,8 +1143,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.exactList_euler_error",
@@ -1162,8 +1162,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.exactList_overflow",
@@ -1180,8 +1180,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.total_overflow_bound",
@@ -1196,8 +1196,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.exactList_collision_bound",
@@ -1214,8 +1214,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.prune_conflict_pairs",
@@ -1230,8 +1230,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.H_le_slot_repair",
@@ -1248,8 +1248,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.exists_le_average_conflicts",
@@ -1264,8 +1264,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.uniform_pair_coincidences",
@@ -1280,8 +1280,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.embedding_marginal_card",
@@ -1296,8 +1296,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.extraction_trace_exists",
@@ -1312,8 +1312,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.extraction_terminal_subset",
@@ -1327,8 +1327,8 @@
       "propext",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.extraction_terminal_light",
@@ -1342,8 +1342,8 @@
       "propext",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.extraction_group_map",
@@ -1360,8 +1360,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.unitary_complement",
@@ -1376,8 +1376,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.prime_power_owned",
@@ -1392,8 +1392,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.atom_products_coprime",
@@ -1408,8 +1408,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.coprime_block_split",
@@ -1426,8 +1426,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.extracted_cofactors_card",
@@ -1442,8 +1442,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.eligibleDivisors_closed",
@@ -1460,8 +1460,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.eligibleDivisors_cube",
@@ -1476,8 +1476,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.heavy_group_cofactor_bound",
@@ -1491,8 +1491,8 @@
       "propext",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.extracted_slots_exists",
@@ -1510,8 +1510,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.extracted_slots_own_levels",
@@ -1528,8 +1528,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.H_le_two_mul_add_omitted_mixed",
@@ -1544,8 +1544,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.H_le_assignment_cost",
@@ -1560,8 +1560,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.H_le_expected_assignment_cost",
@@ -1576,8 +1576,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.sum_collision_ratios_le",
@@ -1592,8 +1592,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.divisor_count_power_bound",
@@ -1608,8 +1608,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.pow_prime_support_le_divisor_count",
@@ -1624,8 +1624,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.canonical_divisors_eq",
@@ -1640,8 +1640,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.exactList_lower_of_divisor_bound",
@@ -1656,8 +1656,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.trim_exact_lists",
@@ -1674,8 +1674,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.assignment_of_exact_capacity",
@@ -1692,8 +1692,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.slot_multiplicity_le_frequency",
@@ -1708,8 +1708,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.slot_overflow_le",
@@ -1724,8 +1724,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.trim_mixed_slots",
@@ -1743,8 +1743,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.product_collision_mass",
@@ -1759,8 +1759,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.extraction_group_map_ordered",
@@ -1777,8 +1777,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.dependent_pair_count",
@@ -1793,8 +1793,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.H_le_exact_list_ratios",
@@ -1811,8 +1811,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.slotLabel_unitary",
@@ -1829,8 +1829,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.sum_additional_slot_gcd",
@@ -1849,8 +1849,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.main_slot_eligible",
@@ -1865,8 +1865,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.compatible_pair_orientation",
@@ -1881,8 +1881,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.sum_forward_main_gcd",
@@ -1902,8 +1902,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.ordered_gcd_budget",
@@ -1922,8 +1922,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.mixed_slot_le",
@@ -1938,8 +1938,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.H_le_largeM_finite",
@@ -1960,8 +1960,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.H_le_largeM_parameters",
@@ -1978,8 +1978,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.H_largeM_asymptotic",
@@ -1998,8 +1998,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.tau_largeM_asymptotic",
@@ -2017,8 +2017,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.signedH_le_positive_window",
@@ -2033,8 +2033,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.signedH_largeM_asymptotic",
@@ -2052,8 +2052,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.signedH_le_two_sub_one_of_cube",
@@ -2071,8 +2071,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.signed_admissible_of_covers",
@@ -2090,8 +2090,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.signedTau_le_signedH",
@@ -2108,8 +2108,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.signedTau_largeM_asymptotic",
@@ -2127,8 +2127,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.sum_levels_map",
@@ -2143,8 +2143,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.additional_frequency_budget",
@@ -2159,8 +2159,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.additional_point_load",
@@ -2177,8 +2177,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.atom_square_bound_of_unitary",
@@ -2193,8 +2193,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.coprime_block_split_with_atoms",
@@ -2209,8 +2209,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.mixed_slots_ready",
@@ -2229,8 +2229,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.atom_bounded_lcm_le",
@@ -2245,8 +2245,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.exactList_collision_short",
@@ -2263,8 +2263,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.sum_additional_collision_ratios",
@@ -2282,8 +2282,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.bounded_shift_collision_budget",
@@ -2301,8 +2301,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.H_le_bounded_shift_finite",
@@ -2321,8 +2321,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.H_le_polynomial_shift_parameters",
@@ -2339,8 +2339,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.H_polynomial_shift_asymptotic",
@@ -2359,8 +2359,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.H_polynomial_shift_periodic",
@@ -2378,8 +2378,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.tau_polynomial_shift_periodic",
@@ -2397,271 +2397,432 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.trim_to_capacities",
     "lean_file": "Erdos708/ExactAssignment.lean",
     "source": "reports/02-density/erdos708-residue-certificates.md",
     "location": "§1, arithmetic certificate and exceptional points",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "statement": "theorem trim_to_capacities {ι : Type*} [DecidableEq ι] (S : Finset ι) (label : ι → ℕ)\n    (capacity : ℕ → ℕ) :\n    ∃ U ⊆ S,\n      (∀ h, (U.filter (fun i => label i = h)).card =\n        min (S.filter (fun i => label i = h)).card (capacity h)) ∧\n      (S \\ U).card = ∑ h ∈ S.image label,\n        ((S.filter (fun i => label i = h)).card - capacity h)",
-    "dependencies": []
+    "dependencies": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.assignment_of_list_capacity",
     "lean_file": "Erdos708/ExactAssignment.lean",
     "source": "reports/02-density/erdos708-residue-certificates.md",
     "location": "§1, arithmetic certificate and exceptional points",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "statement": "theorem assignment_of_list_capacity {ι : Type*} [DecidableEq ι] (U : Finset ι)\n    (label : ι → ℕ) (lists : ℕ → Finset ℕ)\n    (fits : ∀ h, (U.filter (fun i => label i = h)).card ≤ (lists h).card) :\n    ∃ f : ι → ℕ, (∀ i ∈ U, f i ∈ lists (label i)) ∧\n      ∀ h, Set.InjOn f (↑(U.filter (fun i => label i = h)) : Set ι)",
     "dependencies": [
       "Erdos708.greedy_placement"
-    ]
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.H_le_supported_list_ratios",
     "lean_file": "Erdos708/IndependentAssignment.lean",
     "source": "reports/02-density/erdos708-residue-certificates.md",
     "location": "§1, arithmetic certificate and exceptional points",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "statement": "theorem H_le_supported_list_ratios {A : Finset ℕ} {M W : ℕ}\n    (slots : ExtractedSlots A M W) (s r : ℕ)\n    (bounds : ∀ a ∈ A, 0 < a ∧ a ≤ M)\n    (lists : ℕ → Finset ℕ) (valid : ∀ h, lists h ⊆ exactList s M h)\n    (U : Finset (ℕ × Bool)) (sub : U ⊆ A ×ˢ (univ : Finset Bool)) :\n    let S",
     "dependencies": [
       "Erdos708.assignment_of_list_capacity",
       "Erdos708.dependent_pair_count",
       "Erdos708.product_collision_mass",
       "Erdos708.H_le_expected_assignment_cost"
-    ]
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.additional_divisor_load",
     "lean_file": "Erdos708/BoundedShiftLoad.lean",
     "source": "reports/02-density/erdos708-residue-certificates.md",
     "location": "§1, arithmetic certificate and exceptional points",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "statement": "theorem additional_divisor_load {A : Finset ℕ} {M W : ℕ}\n    (slots : ExtractedSlots A M W) (U : Finset Slot) (sub : U ⊆ A ×ˢ (univ : Finset Bool))\n    (bounds : ∀ a ∈ A, 0 < a ∧ a ≤ M)\n    (b : ℕ) (size : ℕ → ℕ) (c : ℝ) (mp : 0 < M) (wp : 0 < W) (cp : 0 < c)\n    (lists : ∀ h, 0 < additionalFrequency slots U h → 0 < h →\n      c*((M : ℝ)/h) ≤ size h) :\n    (∑ h ∈ b.divisors, (additionalFrequency slots U h : ℝ)/size h) ≤\n      (b.divisors.card : ℝ) * ((A.card : ℝ)/(c*W))",
     "dependencies": [
       "Erdos708.additional_frequency_budget"
-    ]
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.dvd_eval_neg_of_dvd_shift",
     "lean_file": "Erdos708/ResidueCertificates.lean",
     "source": "reports/02-density/erdos708-residue-certificates.md",
     "location": "§1, arithmetic certificate and exceptional points",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "statement": "theorem dvd_eval_neg_of_dvd_shift (F : ℤ[X]) (s i h : ℕ)\n    (cert : (h : ℤ) ∣ F.eval s) (hits : h ∣ s+i) :\n    h ∣ (F.eval (-(i : ℤ))).natAbs",
-    "dependencies": []
+    "dependencies": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.polynomial_shift_roots_card",
     "lean_file": "Erdos708/ResidueCertificates.lean",
     "source": "reports/02-density/erdos708-residue-certificates.md",
     "location": "§1, arithmetic certificate and exceptional points",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "statement": "theorem polynomial_shift_roots_card (F : ℤ[X]) (nz : F ≠ 0) (s M : ℕ) :\n    ((window s M).filter (fun b => F.eval (-((b-s : ℕ) : ℤ)) = 0)).card ≤ F.natDegree",
-    "dependencies": []
+    "dependencies": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.polynomial_eval_neg_natAbs_le",
     "lean_file": "Erdos708/ResidueCertificates.lean",
     "source": "reports/02-density/erdos708-residue-certificates.md",
     "location": "§1, arithmetic certificate and exceptional points",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "statement": "theorem polynomial_eval_neg_natAbs_le (F : ℤ[X]) (M D K i : ℕ)\n    (mp : 0 < M) (ip : i ≤ M) (deg : F.natDegree ≤ D)\n    (coeff : ∀ j, (F.coeff j).natAbs ≤ M^K) :\n    (F.eval (-(i : ℤ))).natAbs ≤ (D+1)*M^(D+K)",
-    "dependencies": []
+    "dependencies": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.certificate_list_loss",
     "lean_file": "Erdos708/ResidueCertificates.lean",
     "source": "reports/02-density/erdos708-residue-certificates.md",
     "location": "§1, arithmetic certificate and exceptional points",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "statement": "theorem certificate_list_loss (F : ℤ[X]) (nz : F ≠ 0) (s M h : ℕ) :\n    (exactList s M h).card ≤ (certificateExactList F s M h).card + F.natDegree",
     "dependencies": [
       "Erdos708.polynomial_shift_roots_card"
-    ]
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.certificate_list_lower",
     "lean_file": "Erdos708/ResidueCertificates.lean",
     "source": "reports/02-density/erdos708-residue-certificates.md",
     "location": "§1, arithmetic certificate and exceptional points",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "statement": "theorem certificate_list_lower (F : ℤ[X]) (nz : F ≠ 0) (s M h B D : ℕ)\n    (hp : 0 < h) (bp : 0 < B) (deg : F.natDegree ≤ D)\n    (divisors : h.divisors.card ≤ B) (large : 4*h*B*(B+D) ≤ M) :\n    ((M : ℝ)/h)/(4*(B : ℝ)) ≤ (certificateExactList F s M h).card",
     "dependencies": [
       "Erdos708.certificate_list_loss",
       "Erdos708.exactList_lower_of_divisor_bound"
-    ]
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.certificate_list_overflow",
     "lean_file": "Erdos708/ResidueCertificates.lean",
     "source": "reports/02-density/erdos708-residue-certificates.md",
     "location": "§1, arithmetic certificate and exceptional points",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "statement": "theorem certificate_list_overflow (A : Finset ℕ) (F : ℤ[X]) (nz : F ≠ 0)\n    (s M h μ : ℕ) (hp : 0 < h) (source : A ⊆ window 0 M)\n    (freq : μ ≤ unitaryFrequency A h) :\n    μ - (certificateExactList F s M h).card ≤ 2^h.primeFactors.card + F.natDegree",
     "dependencies": [
       "Erdos708.certificate_list_loss",
       "Erdos708.exactList_overflow"
-    ]
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.certificate_additional_point_load",
     "lean_file": "Erdos708/ResidueCertificates.lean",
     "source": "reports/02-density/erdos708-residue-certificates.md",
     "location": "§1, arithmetic certificate and exceptional points",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "statement": "theorem certificate_additional_point_load {A : Finset ℕ} {M W : ℕ}\n    (slots : ExtractedSlots A M W) (U : Finset Slot) (sub : U ⊆ A ×ˢ (univ : Finset Bool))\n    (bounds : ∀ a ∈ A, 0 < a ∧ a ≤ M)\n    (F : ℤ[X]) (s b : ℕ) (hb : b ∈ window s M)\n    (cert : ∀ h, 0 < additionalFrequency slots U h → (h : ℤ) ∣ F.eval s)\n    (c : ℝ) (mp : 0 < M) (wp : 0 < W) (cp : 0 < c)\n    (lists : ∀ h, 0 < additionalFrequency slots U h → 0 < h →\n      c*((M : ℝ)/h) ≤ (certificateExactList F s M h).card) :\n    let V",
     "dependencies": [
       "Erdos708.dvd_eval_neg_of_dvd_shift",
       "Erdos708.additional_divisor_load"
-    ]
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.trim_mixed_slots_from_capacities",
     "lean_file": "Erdos708/ExactAssignment.lean",
     "source": "reports/02-density/erdos708-residue-certificates.md",
     "location": "§1, arithmetic certificate and exceptional points",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "statement": "theorem trim_mixed_slots_from_capacities {A : Finset ℕ} {M W : ℕ}\n    (slots : ExtractedSlots A M W) (capacity : ℕ → ℕ) (err minSize : ℕ) :\n    let S",
     "dependencies": [
       "Erdos708.trim_to_capacities",
       "Erdos708.total_overflow_bound"
-    ]
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.supportedList_collision_short",
     "lean_file": "Erdos708/BoundedShiftLoad.lean",
     "source": "reports/02-density/erdos708-residue-certificates.md",
     "location": "§1, arithmetic certificate and exceptional points",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "statement": "theorem supportedList_collision_short (s M h k : ℕ) (c : ℝ)\n    (X Y : Finset ℕ) (subX : X ⊆ exactList s M h) (subY : Y ⊆ exactList s M k)\n    (mp : 0 < M) (hp : 0 < h) (kp : 0 < k) (cp : 0 < c)\n    (short : h.lcm k ≤ M)\n    (hs : c*((M : ℝ)/h) ≤ (X).card)\n    (ks : c*((M : ℝ)/k) ≤ (Y).card) :\n    (((X ∩ Y).card : ℝ) /\n      ((X).card * (Y).card)) ≤\n      (2*((h.gcd k : ℕ) : ℝ)/M) / c^2",
     "dependencies": [
       "Erdos708.supportedList_collision_bound"
-    ]
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.sum_additional_supported_ratios",
     "lean_file": "Erdos708/BoundedShiftLoad.lean",
     "source": "reports/02-density/erdos708-residue-certificates.md",
     "location": "§1, arithmetic certificate and exceptional points",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "statement": "theorem sum_additional_supported_ratios {A : Finset ℕ} {M W : ℕ}\n    (slots : ExtractedSlots A M W) (U : Finset Slot)\n    (X : Finset ℕ) (Y : ℕ → Finset ℕ) (types : ℕ → Finset ℕ) (K : ℝ)\n    (nonneg : 0 ≤ K)\n    (support : ∀ b ∈ X, ∀ h, b ∈ Y h → 0 < additionalFrequency slots U h → h ∈ types b)\n    (point : ∀ b ∈ X, (∑ h ∈ types b, (additionalFrequency slots U h : ℝ)/(Y h).card) ≤ K) :\n    (∑ j ∈ U.filter (additionalSlot slots),\n      (((X ∩ Y (slotLabel slots j)).card : ℝ) /\n       ((X.card : ℝ) * (Y (slotLabel slots j)).card))) ≤ K",
-    "dependencies": []
+    "dependencies": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.supported_shift_collision_budget",
     "lean_file": "Erdos708/BoundedShiftLoad.lean",
     "source": "reports/02-density/erdos708-residue-certificates.md",
     "location": "§1, arithmetic certificate and exceptional points",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "statement": "theorem supported_shift_collision_budget {A : Finset ℕ} {M W : ℕ}\n    (slots : ExtractedSlots A M W) (U : Finset Slot) (sub : U ⊆ A ×ˢ (univ : Finset Bool))\n    (bounds : ∀ a ∈ A, 0 < a ∧ a ≤ M)\n    (s B : ℕ) (E : ℝ) (c : ℝ) (mp : 0 < M) (wp : 0 < W) (cp : 0 < c)\n    (mixed : ∀ i ∈ U, 2 ≤ (slotLabel slots i).primeFactors.card)\n    (divisors : ∀ i ∈ U, (slotLabel slots i).divisors.card ≤ B)\n    (Y : ℕ → Finset ℕ) (valid : ∀ h, Y h ⊆ exactList s M h)\n    (lists : ∀ i ∈ U, c*((M : ℝ)/slotLabel slots i) ≤ (Y (slotLabel slots i)).card)\n    (extra : ∀ i ∈ U, (∑ j ∈ U.filter (additionalSlot slots),\n      (((Y (slotLabel slots i) ∩ Y (slotLabel slots j)).card : ℝ) /\n       ((Y (slotLabel slots i)).card * (Y (slotLabel slots j)).card))) ≤ E) :\n    let label",
     "dependencies": [
       "Erdos708.atom_bounded_lcm_le",
       "Erdos708.supportedList_collision_short",
       "Erdos708.ordered_gcd_budget"
-    ]
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.sum_certificate_additional_ratios",
     "lean_file": "Erdos708/ResidueCertificates.lean",
     "source": "reports/02-density/erdos708-residue-certificates.md",
     "location": "§1, arithmetic certificate and exceptional points",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "statement": "theorem sum_certificate_additional_ratios {A : Finset ℕ} {M W : ℕ}\n    (slots : ExtractedSlots A M W) (U : Finset Slot) (sub : U ⊆ A ×ˢ (univ : Finset Bool))\n    (bounds : ∀ a ∈ A, 0 < a ∧ a ≤ M)\n    (F : ℤ[X]) (s z D : ℕ)\n    (cert : ∀ h, 0 < additionalFrequency slots U h → (h : ℤ) ∣ F.eval s)\n    (c : ℝ) (mp : 0 < M) (wp : 0 < W) (cp : 0 < c)\n    (lists : ∀ h, 0 < additionalFrequency slots U h → 0 < h →\n      c*((M : ℝ)/h) ≤ (certificateExactList F s M h).card)\n    (target : ∀ b ∈ certificateExactList F s M z,\n      (F.eval (-((b-s : ℕ) : ℤ))).natAbs.divisors.card ≤ D) :\n    let Y",
     "dependencies": [
       "Erdos708.sum_additional_supported_ratios",
       "Erdos708.certificate_additional_point_load"
-    ]
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.certificate_mixed_slots_ready",
     "lean_file": "Erdos708/ResidueCertificates.lean",
     "source": "reports/02-density/erdos708-residue-certificates.md",
     "location": "§1, arithmetic certificate and exceptional points",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "statement": "theorem certificate_mixed_slots_ready {A : Finset ℕ} {M W : ℕ} (slots : ExtractedSlots A M W)\n    (F : ℤ[X]) (nz : F ≠ 0) (s L B D : ℕ) (deg : F.natDegree ≤ D) (smallD : D ≤ B) (bounds : ∀ a ∈ A, 0 < a ∧ a ≤ M)\n    (mp : 0 < M) (wp : 0 < W) (lp : 0 < L) (bp : 0 < B)\n    (cube : M^2 ≤ L^3) (cofactor : M*A.card ≤ L*W)\n    (space : 8*L*B^2 ≤ M)\n    (divisors : ∀ h : ℕ, 0 < h → h ≤ M → h.divisors.card ≤ B) :\n    let S",
     "dependencies": [
       "Erdos708.certificate_list_lower",
       "Erdos708.certificate_list_overflow",
       "Erdos708.trim_mixed_slots_from_capacities"
-    ]
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.H_le_residue_certificate_finite",
     "lean_file": "Erdos708/ResidueCertificates.lean",
     "source": "reports/02-density/erdos708-residue-certificates.md",
     "location": "§1, arithmetic certificate and exceptional points",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "statement": "theorem H_le_residue_certificate_finite {A : Finset ℕ} {M W : ℕ}\n    (slots : ExtractedSlots A M W) (F : ℤ[X]) (nz : F ≠ 0) (s L B D C : ℕ)\n    (deg : F.natDegree ≤ D) (smallD : D ≤ B)\n    (cert : ∀ i ∈ A ×ˢ (univ : Finset Bool), additionalSlot slots i →\n      2 ≤ (slotLabel slots i).primeFactors.card → (slotLabel slots i : ℤ) ∣ F.eval s)\n    (bounds : ∀ a ∈ A, 0 < a ∧ a ≤ M)\n    (mp : 0 < M) (wp : 0 < W) (lp : 0 < L) (bp : 0 < B)\n    (cube : M^2 ≤ L^3) (cofactor : M*A.card ≤ L*W)\n    (space : 8*L*B^2 ≤ M)\n    (divisors : ∀ h : ℕ, 0 < h → h ≤ M → h.divisors.card ≤ B)\n    (target : ∀ b ∈ window s M, (F.eval (-((b-s : ℕ) : ℤ))).natAbs.divisors.card ≤ C) :\n    let n : ℝ",
     "dependencies": [
       "Erdos708.certificate_mixed_slots_ready",
       "Erdos708.sum_certificate_additional_ratios",
       "Erdos708.supported_shift_collision_budget",
       "Erdos708.H_le_supported_list_ratios"
-    ]
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.supportedList_collision_bound",
     "lean_file": "Erdos708/Collision.lean",
     "source": "reports/02-density/erdos708-residue-certificates.md",
     "location": "§1, arithmetic certificate and exceptional points",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "statement": "theorem supportedList_collision_bound (s M h k : ℕ) (c : ℝ)\n    (X Y : Finset ℕ) (subX : X ⊆ exactList s M h) (subY : Y ⊆ exactList s M k)\n    (pm : 0 < M) (ph : 0 < h) (pk : 0 < k) (pc : 0 < c)\n    (sizeh : c*((M : ℝ)/h) ≤ (X).card)\n    (sizek : c*((M : ℝ)/k) ≤ (Y).card) :\n    (((X ∩ Y).card : ℝ) /\n      ((X).card * (Y).card)) ≤\n      (((h.gcd k : ℕ) : ℝ)/M + (h : ℝ)*k/(M : ℝ)^2) / c^2",
     "dependencies": [
       "Erdos708.count_common_multiples"
-    ]
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.H_le_residue_certificate_parameters",
     "lean_file": "Erdos708/ResidueAsymptotic.lean",
     "source": "reports/02-density/erdos708-residue-certificates.md",
     "location": "§1, arithmetic certificate and exceptional points",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "statement": "theorem H_le_residue_certificate_parameters (A : Finset ℕ) (s M : ℕ) (t : ℝ)\n    (F : ℤ[X]) (nz : F ≠ 0) (D : ℕ) (deg : F.natDegree ≤ D) (dt : (D : ℝ) ≤ t)\n    (slots : ExtractedSlots A M ⌈(M : ℝ)/t^8⌉₊)\n    (cert : ∀ i ∈ A ×ˢ (univ : Finset Bool), additionalSlot slots i →\n      2 ≤ (slotLabel slots i).primeFactors.card → (slotLabel slots i : ℤ) ∣ F.eval s)\n    (bounds : ∀ a ∈ A, 0 < a ∧ a ≤ M)\n    (t2 : 2 ≤ t) (scale : (A.card : ℝ)*t^16 ≤ M) (scaleCube : t^24 ≤ M)\n    (divisors : ∀ h : ℕ, 0 < h → h ≤ M → (h.divisors.card : ℝ) ≤ t)\n    (target : ∀ b ∈ window s M, ((F.eval (-((b-s : ℕ) : ℤ))).natAbs.divisors.card : ℝ) ≤ t) :\n    (H M A (window s M) : ℝ) ≤ 2*A.card + 1376*(A.card : ℝ)/t^4",
     "dependencies": [
       "Erdos708.H_le_residue_certificate_finite"
-    ]
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.H_residue_certificate_additional",
     "lean_file": "Erdos708/ResidueAsymptotic.lean",
     "source": "reports/02-density/erdos708-residue-certificates.md",
     "location": "§1, arithmetic certificate and exceptional points",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "statement": "theorem H_residue_certificate_additional (ε : ℝ) (eps : 0 < ε) (D K : ℕ) :\n    ∃ c : ℝ, 0 < c ∧ ∃ N : ℕ, ∀ (A : Finset ℕ) (M s : ℕ) (F : ℤ[X]),\n      N ≤ A.card →\n      (∀ a ∈ A, 0 < a ∧ a ≤ M) →\n      (A.card : ℝ)^(1+ε) ≤ M →\n      F ≠ 0 → F.natDegree ≤ D → (∀ j, (F.coeff j).natAbs ≤ M^K) →\n      (∃ slots : ExtractedSlots A M ⌈(M : ℝ)/((A.card : ℝ)^(min ε 1 / 32 : ℝ))^8⌉₊,\n        ∀ i ∈ A ×ˢ (univ : Finset Bool), additionalSlot slots i →\n          2 ≤ (slotLabel slots i).primeFactors.card → (slotLabel slots i : ℤ) ∣ F.eval s) →\n      (H M A (window s M) : ℝ) ≤ 2*A.card + 1376*(A.card : ℝ)^(1-c)",
     "dependencies": [
       "Erdos708.H_le_residue_certificate_parameters",
       "Erdos708.divisor_count_power_bound",
       "Erdos708.polynomial_eval_neg_natAbs_le",
       "Erdos708.H_le_two_sub_one_of_cube"
-    ]
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.H_residue_certificate_asymptotic",
     "lean_file": "Erdos708/ResidueAsymptotic.lean",
     "source": "reports/02-density/erdos708-residue-certificates.md",
     "location": "§1, arithmetic certificate and exceptional points",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "statement": "theorem H_residue_certificate_asymptotic (ε : ℝ) (eps : 0 < ε) (D : ℕ) (K : ℝ) :\n    ∃ c : ℝ, 0 < c ∧ ∃ N : ℕ, ∀ (A : Finset ℕ) (M s : ℕ) (F : ℤ[X]),\n      N ≤ A.card →\n      (∀ a ∈ A, 0 < a ∧ a ≤ M) →\n      (A.card : ℝ)^(1+ε) ≤ M →\n      F ≠ 0 → F.natDegree ≤ D → (∀ j, ((F.coeff j).natAbs : ℝ) ≤ (M : ℝ)^K) →\n      (shiftPeriod M : ℤ) ∣ F.eval s →\n      (H M A (window s M) : ℝ) ≤ 2*A.card + 1376*(A.card : ℝ)^(1-c)",
     "dependencies": [
       "Erdos708.H_residue_certificate_additional",
       "Erdos708.extracted_slots_exists",
       "Erdos708.slotLabel_unitary"
-    ]
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   },
   {
     "id": "Erdos708.tau_residue_certificate_asymptotic",
     "lean_file": "Erdos708/ResidueAsymptotic.lean",
     "source": "reports/02-density/erdos708-residue-certificates.md",
     "location": "§1, arithmetic certificate and exceptional points",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "statement": "theorem tau_residue_certificate_asymptotic (ε : ℝ) (eps : 0 < ε) (D : ℕ) (K : ℝ) :\n    ∃ c : ℝ, 0 < c ∧ ∃ N : ℕ, ∀ (A : Finset ℕ) (M s : ℕ) (F : ℤ[X]),\n      N ≤ A.card →\n      (∀ a ∈ A, 0 < a ∧ a ≤ M) →\n      (A.card : ℝ)^(1+ε) ≤ M →\n      F ≠ 0 → F.natDegree ≤ D → (∀ j, ((F.coeff j).natAbs : ℝ) ≤ (M : ℝ)^K) →\n      (shiftPeriod M : ℤ) ∣ F.eval s →\n      (tau A (window s M) : ℝ) ≤ 2*A.card + 1376*(A.card : ℝ)^(1-c)",
     "dependencies": [
       "Erdos708.H_residue_certificate_asymptotic",
       "Erdos708.tau_le_H"
-    ]
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
   }
 ]
