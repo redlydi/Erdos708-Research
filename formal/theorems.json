@@ -1207,7 +1207,7 @@
     "statement": "theorem exactList_collision_bound (s M h k : ℕ) (c : ℝ)\n    (pm : 0 < M) (ph : 0 < h) (pk : 0 < k) (pc : 0 < c)\n    (sizeh : c*((M : ℝ)/h) ≤ (exactList s M h).card)\n    (sizek : c*((M : ℝ)/k) ≤ (exactList s M k).card) :\n    (((exactList s M h ∩ exactList s M k).card : ℝ) /\n      ((exactList s M h).card * (exactList s M k).card)) ≤\n      (((h.gcd k : ℕ) : ℝ)/M + (h : ℝ)*k/(M : ℝ)^2) / c^2",
     "status": "FORMALLY VERIFIED",
     "dependencies": [
-      "Erdos708.count_common_multiples"
+      "Erdos708.supportedList_collision_bound"
     ],
     "axioms": [
       "propext",
@@ -1734,7 +1734,10 @@
     "location": "§5, exact-list trimming and injective assignment",
     "statement": "theorem trim_mixed_slots {A : Finset ℕ} {M W : ℕ} (slots : ExtractedSlots A M W)\n    (bounds : ∀ a ∈ A, 0 < a ∧ a ≤ M) (s B minSize : ℕ) :\n    let S",
     "status": "FORMALLY VERIFIED",
-    "dependencies": [],
+    "dependencies": [
+      "Erdos708.trim_mixed_slots_from_capacities",
+      "Erdos708.slot_overflow_le"
+    ],
     "axioms": [
       "propext",
       "Classical.choice",
@@ -2253,7 +2256,7 @@
     "status": "FORMALLY VERIFIED",
     "statement": "theorem exactList_collision_short (s M h k : ℕ) (c : ℝ)\n    (mp : 0 < M) (hp : 0 < h) (kp : 0 < k) (cp : 0 < c)\n    (short : h.lcm k ≤ M)\n    (hs : c*((M : ℝ)/h) ≤ (exactList s M h).card)\n    (ks : c*((M : ℝ)/k) ≤ (exactList s M k).card) :\n    (((exactList s M h ∩ exactList s M k).card : ℝ) /\n      ((exactList s M h).card * (exactList s M k).card)) ≤\n      (2*((h.gcd k : ℕ) : ℝ)/M) / c^2",
     "dependencies": [
-      "Erdos708.exactList_collision_bound"
+      "Erdos708.supportedList_collision_short"
     ],
     "axioms": [
       "propext",
@@ -2271,6 +2274,7 @@
     "status": "FORMALLY VERIFIED",
     "statement": "theorem sum_additional_collision_ratios {A : Finset ℕ} {M W : ℕ}\n    (slots : ExtractedSlots A M W) (U : Finset Slot) (sub : U ⊆ A ×ˢ (univ : Finset Bool))\n    (bounds : ∀ a ∈ A, 0 < a ∧ a ≤ M)\n    (s z D : ℕ) (c : ℝ) (mp : 0 < M) (wp : 0 < W) (cp : 0 < c)\n    (lists : ∀ h, 0 < additionalFrequency slots U h → 0 < h →\n      c*((M : ℝ)/h) ≤ (exactList s M h).card)\n    (target : ∀ b ∈ exactList s M z, b.divisors.card ≤ D) :\n    (∑ j ∈ U.filter (additionalSlot slots),\n      (((exactList s M z ∩ exactList s M (slotLabel slots j)).card : ℝ) /\n       ((exactList s M z).card * (exactList s M (slotLabel slots j)).card))) ≤\n      (D : ℝ)*((A.card : ℝ)/(c*W))",
     "dependencies": [
+      "Erdos708.sum_additional_supported_ratios",
       "Erdos708.additional_point_load"
     ],
     "axioms": [
@@ -2287,13 +2291,10 @@
     "source": "reports/02-density/erdos708-density-and-shifts.md",
     "location": "Theorem 2 and §3, polynomially bounded shifts",
     "status": "FORMALLY VERIFIED",
-    "statement": "theorem bounded_shift_collision_budget {A : Finset ℕ} {M W : ℕ}\n    (slots : ExtractedSlots A M W) (U : Finset Slot) (sub : U ⊆ A ×ˢ (univ : Finset Bool))\n    (bounds : ∀ a ∈ A, 0 < a ∧ a ≤ M)\n    (s B D : ℕ) (c : ℝ) (mp : 0 < M) (wp : 0 < W) (cp : 0 < c)\n    (mixed : ∀ i ∈ U, 2 ≤ (slotLabel slots i).primeFactors.card)\n    (divisors : ∀ i ∈ U, (slotLabel slots i).divisors.card ≤ B)\n    (lists : ∀ i ∈ U, c*((M : ℝ)/slotLabel slots i) ≤ (exactList s M (slotLabel slots i)).card)\n    (target : ∀ b ∈ window s M, b.divisors.card ≤ D) :\n    let label := slotLabel slots\n    (∑ ij ∈ compatiblePairs U label,\n      (((exactList s M (label ij.1) ∩ exactList s M (label ij.2)).card : ℝ) /\n       ((exactList s M (label ij.1)).card * (exactList s M (label ij.2)).card))) ≤\n      (2*((2*(U.card : ℝ)*B*((M : ℝ)*A.card+2*(W : ℝ)^2))/W)/M)/c^2 +\n      2*(U.card : ℝ)*((D : ℝ)*((A.card : ℝ)/(c*W)))",
+    "statement": "theorem bounded_shift_collision_budget {A : Finset ℕ} {M W : ℕ}\n    (slots : ExtractedSlots A M W) (U : Finset Slot) (sub : U ⊆ A ×ˢ (univ : Finset Bool))\n    (bounds : ∀ a ∈ A, 0 < a ∧ a ≤ M)\n    (s B D : ℕ) (c : ℝ) (mp : 0 < M) (wp : 0 < W) (cp : 0 < c)\n    (mixed : ∀ i ∈ U, 2 ≤ (slotLabel slots i).primeFactors.card)\n    (divisors : ∀ i ∈ U, (slotLabel slots i).divisors.card ≤ B)\n    (lists : ∀ i ∈ U, c*((M : ℝ)/slotLabel slots i) ≤ (exactList s M (slotLabel slots i)).card)\n    (target : ∀ b ∈ window s M, b.divisors.card ≤ D) :\n    let label",
     "dependencies": [
-      "Erdos708.ordered_gcd_budget",
-      "Erdos708.atom_bounded_lcm_le",
-      "Erdos708.exactList_collision_short",
-      "Erdos708.sum_additional_collision_ratios",
-      "Erdos708.main_slot_eligible"
+      "Erdos708.supported_shift_collision_budget",
+      "Erdos708.sum_additional_collision_ratios"
     ],
     "axioms": [
       "propext",
@@ -2516,6 +2517,151 @@
     "dependencies": [
       "Erdos708.dvd_eval_neg_of_dvd_shift",
       "Erdos708.additional_divisor_load"
+    ]
+  },
+  {
+    "id": "Erdos708.trim_mixed_slots_from_capacities",
+    "lean_file": "Erdos708/ExactAssignment.lean",
+    "source": "reports/02-density/erdos708-residue-certificates.md",
+    "location": "§1, arithmetic certificate and exceptional points",
+    "status": "UNVERIFIED",
+    "statement": "theorem trim_mixed_slots_from_capacities {A : Finset ℕ} {M W : ℕ}\n    (slots : ExtractedSlots A M W) (capacity : ℕ → ℕ) (err minSize : ℕ) :\n    let S",
+    "dependencies": [
+      "Erdos708.trim_to_capacities",
+      "Erdos708.total_overflow_bound"
+    ]
+  },
+  {
+    "id": "Erdos708.supportedList_collision_short",
+    "lean_file": "Erdos708/BoundedShiftLoad.lean",
+    "source": "reports/02-density/erdos708-residue-certificates.md",
+    "location": "§1, arithmetic certificate and exceptional points",
+    "status": "UNVERIFIED",
+    "statement": "theorem supportedList_collision_short (s M h k : ℕ) (c : ℝ)\n    (X Y : Finset ℕ) (subX : X ⊆ exactList s M h) (subY : Y ⊆ exactList s M k)\n    (mp : 0 < M) (hp : 0 < h) (kp : 0 < k) (cp : 0 < c)\n    (short : h.lcm k ≤ M)\n    (hs : c*((M : ℝ)/h) ≤ (X).card)\n    (ks : c*((M : ℝ)/k) ≤ (Y).card) :\n    (((X ∩ Y).card : ℝ) /\n      ((X).card * (Y).card)) ≤\n      (2*((h.gcd k : ℕ) : ℝ)/M) / c^2",
+    "dependencies": [
+      "Erdos708.supportedList_collision_bound"
+    ]
+  },
+  {
+    "id": "Erdos708.sum_additional_supported_ratios",
+    "lean_file": "Erdos708/BoundedShiftLoad.lean",
+    "source": "reports/02-density/erdos708-residue-certificates.md",
+    "location": "§1, arithmetic certificate and exceptional points",
+    "status": "UNVERIFIED",
+    "statement": "theorem sum_additional_supported_ratios {A : Finset ℕ} {M W : ℕ}\n    (slots : ExtractedSlots A M W) (U : Finset Slot)\n    (X : Finset ℕ) (Y : ℕ → Finset ℕ) (types : ℕ → Finset ℕ) (K : ℝ)\n    (nonneg : 0 ≤ K)\n    (support : ∀ b ∈ X, ∀ h, b ∈ Y h → 0 < additionalFrequency slots U h → h ∈ types b)\n    (point : ∀ b ∈ X, (∑ h ∈ types b, (additionalFrequency slots U h : ℝ)/(Y h).card) ≤ K) :\n    (∑ j ∈ U.filter (additionalSlot slots),\n      (((X ∩ Y (slotLabel slots j)).card : ℝ) /\n       ((X.card : ℝ) * (Y (slotLabel slots j)).card))) ≤ K",
+    "dependencies": []
+  },
+  {
+    "id": "Erdos708.supported_shift_collision_budget",
+    "lean_file": "Erdos708/BoundedShiftLoad.lean",
+    "source": "reports/02-density/erdos708-residue-certificates.md",
+    "location": "§1, arithmetic certificate and exceptional points",
+    "status": "UNVERIFIED",
+    "statement": "theorem supported_shift_collision_budget {A : Finset ℕ} {M W : ℕ}\n    (slots : ExtractedSlots A M W) (U : Finset Slot) (sub : U ⊆ A ×ˢ (univ : Finset Bool))\n    (bounds : ∀ a ∈ A, 0 < a ∧ a ≤ M)\n    (s B : ℕ) (E : ℝ) (c : ℝ) (mp : 0 < M) (wp : 0 < W) (cp : 0 < c)\n    (mixed : ∀ i ∈ U, 2 ≤ (slotLabel slots i).primeFactors.card)\n    (divisors : ∀ i ∈ U, (slotLabel slots i).divisors.card ≤ B)\n    (Y : ℕ → Finset ℕ) (valid : ∀ h, Y h ⊆ exactList s M h)\n    (lists : ∀ i ∈ U, c*((M : ℝ)/slotLabel slots i) ≤ (Y (slotLabel slots i)).card)\n    (extra : ∀ i ∈ U, (∑ j ∈ U.filter (additionalSlot slots),\n      (((Y (slotLabel slots i) ∩ Y (slotLabel slots j)).card : ℝ) /\n       ((Y (slotLabel slots i)).card * (Y (slotLabel slots j)).card))) ≤ E) :\n    let label",
+    "dependencies": [
+      "Erdos708.atom_bounded_lcm_le",
+      "Erdos708.supportedList_collision_short",
+      "Erdos708.ordered_gcd_budget"
+    ]
+  },
+  {
+    "id": "Erdos708.sum_certificate_additional_ratios",
+    "lean_file": "Erdos708/ResidueCertificates.lean",
+    "source": "reports/02-density/erdos708-residue-certificates.md",
+    "location": "§1, arithmetic certificate and exceptional points",
+    "status": "UNVERIFIED",
+    "statement": "theorem sum_certificate_additional_ratios {A : Finset ℕ} {M W : ℕ}\n    (slots : ExtractedSlots A M W) (U : Finset Slot) (sub : U ⊆ A ×ˢ (univ : Finset Bool))\n    (bounds : ∀ a ∈ A, 0 < a ∧ a ≤ M)\n    (F : ℤ[X]) (s z D : ℕ)\n    (cert : ∀ h, 0 < additionalFrequency slots U h → (h : ℤ) ∣ F.eval s)\n    (c : ℝ) (mp : 0 < M) (wp : 0 < W) (cp : 0 < c)\n    (lists : ∀ h, 0 < additionalFrequency slots U h → 0 < h →\n      c*((M : ℝ)/h) ≤ (certificateExactList F s M h).card)\n    (target : ∀ b ∈ certificateExactList F s M z,\n      (F.eval (-((b-s : ℕ) : ℤ))).natAbs.divisors.card ≤ D) :\n    let Y",
+    "dependencies": [
+      "Erdos708.sum_additional_supported_ratios",
+      "Erdos708.certificate_additional_point_load"
+    ]
+  },
+  {
+    "id": "Erdos708.certificate_mixed_slots_ready",
+    "lean_file": "Erdos708/ResidueCertificates.lean",
+    "source": "reports/02-density/erdos708-residue-certificates.md",
+    "location": "§1, arithmetic certificate and exceptional points",
+    "status": "UNVERIFIED",
+    "statement": "theorem certificate_mixed_slots_ready {A : Finset ℕ} {M W : ℕ} (slots : ExtractedSlots A M W)\n    (F : ℤ[X]) (nz : F ≠ 0) (s L B D : ℕ) (deg : F.natDegree ≤ D) (smallD : D ≤ B) (bounds : ∀ a ∈ A, 0 < a ∧ a ≤ M)\n    (mp : 0 < M) (wp : 0 < W) (lp : 0 < L) (bp : 0 < B)\n    (cube : M^2 ≤ L^3) (cofactor : M*A.card ≤ L*W)\n    (space : 8*L*B^2 ≤ M)\n    (divisors : ∀ h : ℕ, 0 < h → h ≤ M → h.divisors.card ≤ B) :\n    let S",
+    "dependencies": [
+      "Erdos708.certificate_list_lower",
+      "Erdos708.certificate_list_overflow",
+      "Erdos708.trim_mixed_slots_from_capacities"
+    ]
+  },
+  {
+    "id": "Erdos708.H_le_residue_certificate_finite",
+    "lean_file": "Erdos708/ResidueCertificates.lean",
+    "source": "reports/02-density/erdos708-residue-certificates.md",
+    "location": "§1, arithmetic certificate and exceptional points",
+    "status": "UNVERIFIED",
+    "statement": "theorem H_le_residue_certificate_finite {A : Finset ℕ} {M W : ℕ}\n    (slots : ExtractedSlots A M W) (F : ℤ[X]) (nz : F ≠ 0) (s L B D C : ℕ)\n    (deg : F.natDegree ≤ D) (smallD : D ≤ B)\n    (cert : ∀ i ∈ A ×ˢ (univ : Finset Bool), additionalSlot slots i →\n      2 ≤ (slotLabel slots i).primeFactors.card → (slotLabel slots i : ℤ) ∣ F.eval s)\n    (bounds : ∀ a ∈ A, 0 < a ∧ a ≤ M)\n    (mp : 0 < M) (wp : 0 < W) (lp : 0 < L) (bp : 0 < B)\n    (cube : M^2 ≤ L^3) (cofactor : M*A.card ≤ L*W)\n    (space : 8*L*B^2 ≤ M)\n    (divisors : ∀ h : ℕ, 0 < h → h ≤ M → h.divisors.card ≤ B)\n    (target : ∀ b ∈ window s M, (F.eval (-((b-s : ℕ) : ℤ))).natAbs.divisors.card ≤ C) :\n    let n : ℝ",
+    "dependencies": [
+      "Erdos708.certificate_mixed_slots_ready",
+      "Erdos708.sum_certificate_additional_ratios",
+      "Erdos708.supported_shift_collision_budget",
+      "Erdos708.H_le_supported_list_ratios"
+    ]
+  },
+  {
+    "id": "Erdos708.supportedList_collision_bound",
+    "lean_file": "Erdos708/Collision.lean",
+    "source": "reports/02-density/erdos708-residue-certificates.md",
+    "location": "§1, arithmetic certificate and exceptional points",
+    "status": "UNVERIFIED",
+    "statement": "theorem supportedList_collision_bound (s M h k : ℕ) (c : ℝ)\n    (X Y : Finset ℕ) (subX : X ⊆ exactList s M h) (subY : Y ⊆ exactList s M k)\n    (pm : 0 < M) (ph : 0 < h) (pk : 0 < k) (pc : 0 < c)\n    (sizeh : c*((M : ℝ)/h) ≤ (X).card)\n    (sizek : c*((M : ℝ)/k) ≤ (Y).card) :\n    (((X ∩ Y).card : ℝ) /\n      ((X).card * (Y).card)) ≤\n      (((h.gcd k : ℕ) : ℝ)/M + (h : ℝ)*k/(M : ℝ)^2) / c^2",
+    "dependencies": [
+      "Erdos708.count_common_multiples"
+    ]
+  },
+  {
+    "id": "Erdos708.H_le_residue_certificate_parameters",
+    "lean_file": "Erdos708/ResidueAsymptotic.lean",
+    "source": "reports/02-density/erdos708-residue-certificates.md",
+    "location": "§1, arithmetic certificate and exceptional points",
+    "status": "UNVERIFIED",
+    "statement": "theorem H_le_residue_certificate_parameters (A : Finset ℕ) (s M : ℕ) (t : ℝ)\n    (F : ℤ[X]) (nz : F ≠ 0) (D : ℕ) (deg : F.natDegree ≤ D) (dt : (D : ℝ) ≤ t)\n    (slots : ExtractedSlots A M ⌈(M : ℝ)/t^8⌉₊)\n    (cert : ∀ i ∈ A ×ˢ (univ : Finset Bool), additionalSlot slots i →\n      2 ≤ (slotLabel slots i).primeFactors.card → (slotLabel slots i : ℤ) ∣ F.eval s)\n    (bounds : ∀ a ∈ A, 0 < a ∧ a ≤ M)\n    (t2 : 2 ≤ t) (scale : (A.card : ℝ)*t^16 ≤ M) (scaleCube : t^24 ≤ M)\n    (divisors : ∀ h : ℕ, 0 < h → h ≤ M → (h.divisors.card : ℝ) ≤ t)\n    (target : ∀ b ∈ window s M, ((F.eval (-((b-s : ℕ) : ℤ))).natAbs.divisors.card : ℝ) ≤ t) :\n    (H M A (window s M) : ℝ) ≤ 2*A.card + 1376*(A.card : ℝ)/t^4",
+    "dependencies": [
+      "Erdos708.H_le_residue_certificate_finite"
+    ]
+  },
+  {
+    "id": "Erdos708.H_residue_certificate_additional",
+    "lean_file": "Erdos708/ResidueAsymptotic.lean",
+    "source": "reports/02-density/erdos708-residue-certificates.md",
+    "location": "§1, arithmetic certificate and exceptional points",
+    "status": "UNVERIFIED",
+    "statement": "theorem H_residue_certificate_additional (ε : ℝ) (eps : 0 < ε) (D K : ℕ) :\n    ∃ c : ℝ, 0 < c ∧ ∃ N : ℕ, ∀ (A : Finset ℕ) (M s : ℕ) (F : ℤ[X]),\n      N ≤ A.card →\n      (∀ a ∈ A, 0 < a ∧ a ≤ M) →\n      (A.card : ℝ)^(1+ε) ≤ M →\n      F ≠ 0 → F.natDegree ≤ D → (∀ j, (F.coeff j).natAbs ≤ M^K) →\n      (∃ slots : ExtractedSlots A M ⌈(M : ℝ)/((A.card : ℝ)^(min ε 1 / 32 : ℝ))^8⌉₊,\n        ∀ i ∈ A ×ˢ (univ : Finset Bool), additionalSlot slots i →\n          2 ≤ (slotLabel slots i).primeFactors.card → (slotLabel slots i : ℤ) ∣ F.eval s) →\n      (H M A (window s M) : ℝ) ≤ 2*A.card + 1376*(A.card : ℝ)^(1-c)",
+    "dependencies": [
+      "Erdos708.H_le_residue_certificate_parameters",
+      "Erdos708.divisor_count_power_bound",
+      "Erdos708.polynomial_eval_neg_natAbs_le",
+      "Erdos708.H_le_two_sub_one_of_cube"
+    ]
+  },
+  {
+    "id": "Erdos708.H_residue_certificate_asymptotic",
+    "lean_file": "Erdos708/ResidueAsymptotic.lean",
+    "source": "reports/02-density/erdos708-residue-certificates.md",
+    "location": "§1, arithmetic certificate and exceptional points",
+    "status": "UNVERIFIED",
+    "statement": "theorem H_residue_certificate_asymptotic (ε : ℝ) (eps : 0 < ε) (D : ℕ) (K : ℝ) :\n    ∃ c : ℝ, 0 < c ∧ ∃ N : ℕ, ∀ (A : Finset ℕ) (M s : ℕ) (F : ℤ[X]),\n      N ≤ A.card →\n      (∀ a ∈ A, 0 < a ∧ a ≤ M) →\n      (A.card : ℝ)^(1+ε) ≤ M →\n      F ≠ 0 → F.natDegree ≤ D → (∀ j, ((F.coeff j).natAbs : ℝ) ≤ (M : ℝ)^K) →\n      (shiftPeriod M : ℤ) ∣ F.eval s →\n      (H M A (window s M) : ℝ) ≤ 2*A.card + 1376*(A.card : ℝ)^(1-c)",
+    "dependencies": [
+      "Erdos708.H_residue_certificate_additional",
+      "Erdos708.extracted_slots_exists",
+      "Erdos708.slotLabel_unitary"
+    ]
+  },
+  {
+    "id": "Erdos708.tau_residue_certificate_asymptotic",
+    "lean_file": "Erdos708/ResidueAsymptotic.lean",
+    "source": "reports/02-density/erdos708-residue-certificates.md",
+    "location": "§1, arithmetic certificate and exceptional points",
+    "status": "UNVERIFIED",
+    "statement": "theorem tau_residue_certificate_asymptotic (ε : ℝ) (eps : 0 < ε) (D : ℕ) (K : ℝ) :\n    ∃ c : ℝ, 0 < c ∧ ∃ N : ℕ, ∀ (A : Finset ℕ) (M s : ℕ) (F : ℤ[X]),\n      N ≤ A.card →\n      (∀ a ∈ A, 0 < a ∧ a ≤ M) →\n      (A.card : ℝ)^(1+ε) ≤ M →\n      F ≠ 0 → F.natDegree ≤ D → (∀ j, ((F.coeff j).natAbs : ℝ) ≤ (M : ℝ)^K) →\n      (shiftPeriod M : ℤ) ∣ F.eval s →\n      (tau A (window s M) : ℝ) ≤ 2*A.card + 1376*(A.card : ℝ)^(1-c)",
+    "dependencies": [
+      "Erdos708.H_residue_certificate_asymptotic",
+      "Erdos708.tau_le_H"
     ]
   }
 ]

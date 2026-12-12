@@ -9,34 +9,35 @@ open Finset
 /-- Arithmetic part of the collision bound in equation (4), with an
 explicit retained density c in the two lists. The ratio is the coincidence
 probability of two independent uniform draws when lists are nonempty. -/
-theorem exactList_collision_bound (s M h k : ℕ) (c : ℝ)
+theorem supportedList_collision_bound (s M h k : ℕ) (c : ℝ)
+    (X Y : Finset ℕ) (subX : X ⊆ exactList s M h) (subY : Y ⊆ exactList s M k)
     (pm : 0 < M) (ph : 0 < h) (pk : 0 < k) (pc : 0 < c)
-    (sizeh : c*((M : ℝ)/h) ≤ (exactList s M h).card)
-    (sizek : c*((M : ℝ)/k) ≤ (exactList s M k).card) :
-    (((exactList s M h ∩ exactList s M k).card : ℝ) /
-      ((exactList s M h).card * (exactList s M k).card)) ≤
+    (sizeh : c*((M : ℝ)/h) ≤ (X).card)
+    (sizek : c*((M : ℝ)/k) ≤ (Y).card) :
+    (((X ∩ Y).card : ℝ) /
+      ((X).card * (Y).card)) ≤
       (((h.gcd k : ℕ) : ℝ)/M + (h : ℝ)*k/(M : ℝ)^2) / c^2 := by
   have pmr : (0 : ℝ) < M := by exact_mod_cast pm
   have phr : (0 : ℝ) < h := by exact_mod_cast ph
   have pkr : (0 : ℝ) < k := by exact_mod_cast pk
   have pl : (0 : ℝ) < h.lcm k := by
     exact_mod_cast Nat.pos_of_ne_zero (Nat.lcm_ne_zero ph.ne' pk.ne')
-  have inc : exactList s M h ∩ exactList s M k ⊆
+  have inc : X ∩ Y ⊆
       (window s M).filter (fun b => h ∣ b ∧ k ∣ b) := by
     intro b hb
     obtain ⟨hl,kl⟩ := mem_inter.mp hb
-    obtain ⟨inI,hd⟩ := mem_filter.mp hl
-    exact mem_filter.mpr ⟨inI,hd.1,(mem_filter.mp kl).2.1⟩
+    obtain ⟨inI,hd⟩ := mem_filter.mp (subX hl)
+    exact mem_filter.mpr ⟨inI,hd.1,(mem_filter.mp (subY kl)).2.1⟩
   have count := (card_le_card inc).trans (count_common_multiples s M h k ph pk)
-  have countR : (((exactList s M h ∩ exactList s M k).card : ℕ) : ℝ) ≤
+  have countR : (((X ∩ Y).card : ℕ) : ℝ) ≤
       (M : ℝ)/h.lcm k + 1 := by
     have div : ((M / h.lcm k : ℕ) : ℝ) ≤ (M : ℝ)/h.lcm k :=
       (le_div_iff₀ pl).mpr (by exact_mod_cast Nat.div_mul_le_self M (h.lcm k))
     exact (by exact_mod_cast count : _ ≤ ((M / h.lcm k : ℕ) : ℝ)+1).trans
       (add_le_add_right div 1)
-  have sh : (0 : ℝ) < (exactList s M h).card :=
+  have sh : (0 : ℝ) < (X).card :=
     (mul_pos pc (div_pos pmr phr)).trans_le sizeh
-  have sk : (0 : ℝ) < (exactList s M k).card :=
+  have sk : (0 : ℝ) < (Y).card :=
     (mul_pos pc (div_pos pmr pkr)).trans_le sizek
   have den := mul_le_mul sizeh sizek (mul_nonneg pc.le (div_nonneg pmr.le pkr.le)) sh.le
   have gcd : (h.gcd k : ℝ) * (h.lcm k : ℝ) = (h : ℝ)*k := by
@@ -51,6 +52,16 @@ theorem exactList_collision_bound (s M h k : ℕ) (c : ℝ)
       rw [← gcd]
       field_simp [ne_of_gt pl, ne_of_gt pmr, ne_of_gt phr, ne_of_gt pkr, ne_of_gt pc, Nat.lcm_ne_zero ph.ne' pk.ne']
       ring
+
+/-- Collision bound for the full exact lists. -/
+theorem exactList_collision_bound (s M h k : ℕ) (c : ℝ)
+    (pm : 0 < M) (ph : 0 < h) (pk : 0 < k) (pc : 0 < c)
+    (sizeh : c*((M : ℝ)/h) ≤ (exactList s M h).card)
+    (sizek : c*((M : ℝ)/k) ≤ (exactList s M k).card) :
+    (((exactList s M h ∩ exactList s M k).card : ℝ) /
+      ((exactList s M h).card * (exactList s M k).card)) ≤
+      (((h.gcd k : ℕ) : ℝ)/M + (h : ℝ)*k/(M : ℝ)^2) / c^2 :=
+  supportedList_collision_bound s M h k c _ _ Subset.rfl Subset.rfl pm ph pk pc sizeh sizek
 
 /-- Removing both endpoints costs at most two labels per counted pair.
 The pair set may contain both orientations without affecting validity. -/

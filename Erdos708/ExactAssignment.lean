@@ -146,6 +146,40 @@ theorem slot_overflow_le {A : Finset ℕ} {M W : ℕ}
     exact mem_Ioc.mpr ⟨(bounds a ha).1, by simpa using (bounds a ha).2⟩
   · exact slot_multiplicity_le_frequency slots bounds S sub h large
 
+/-- Trim mixed slots for a supplied capacity and a uniform per-type
+bound on overflow. -/
+theorem trim_mixed_slots_from_capacities {A : Finset ℕ} {M W : ℕ}
+    (slots : ExtractedSlots A M W) (capacity : ℕ → ℕ) (err minSize : ℕ) :
+    let S := A ×ˢ (univ : Finset Bool)
+    let label := fun i : ℕ × Bool => if i.2 then slots.left i.1 else slots.right i.1
+    let T := S.filter (fun i => 2 ≤ (label i).primeFactors.card)
+    (∀ i ∈ T, minSize ≤ capacity (label i)) →
+    (∀ h ∈ T.image label, (T.filter (fun i => label i = h)).card - capacity h ≤ err) →
+    ∃ U ⊆ T,
+      (∀ h, (U.filter (fun i => label i = h)).card ≤ capacity h) ∧
+      minSize*(T \ U).card ≤ (2*A.card)*err := by
+  dsimp only
+  intro sizes excess
+  let S := A ×ˢ (univ : Finset Bool)
+  let label := fun i : ℕ × Bool => if i.2 then slots.left i.1 else slots.right i.1
+  let T := S.filter (fun i => 2 ≤ (label i).primeFactors.card)
+  obtain ⟨U,sub,fit,loss⟩ := trim_to_capacities T label capacity
+  refine ⟨U,sub,fun h => (fit h).trans_le (min_le_right _ _),?_⟩
+  let f := fun h => (T.filter (fun i => label i = h)).card
+  have minCap (h : ℕ) (hh : h ∈ T.image label) : minSize ≤ capacity h := by
+    obtain ⟨i,hi,rfl⟩ := mem_image.mp hh
+    exact sizes i hi
+  have total : (∑ h ∈ T.image label, f h) ≤ 2*A.card := by
+    have part := sum_fiberwise_of_maps_to (s := T) (t := T.image label)
+      (g := label) (fun _ hi => mem_image_of_mem label hi) (fun _ => (1 : ℕ))
+    simp only [sum_const,Nat.nsmul_eq_mul,mul_one] at part
+    change (∑ h ∈ T.image label, f h) = T.card at part
+    rw [part, ← show S.card = 2*A.card by simp [S,Nat.mul_comm]]
+    exact card_filter_le _ _
+  rw [loss]
+  exact total_overflow_bound (T.image label) capacity f
+    minSize err (2*A.card) minCap (fun h hh => excess h hh) total
+
 /-- Uniformly bound the number of mixed slots dropped for overflow, on
 the actual extracted labels. Both the exact loss and the capacity
 constraints survive the construction. -/
@@ -163,33 +197,19 @@ theorem trim_mixed_slots {A : Finset ℕ} {M W : ℕ} (slots : ExtractedSlots A 
   let S := A ×ˢ (univ : Finset Bool)
   let label := fun i : ℕ × Bool => if i.2 then slots.left i.1 else slots.right i.1
   let T := S.filter (fun i => 2 ≤ (label i).primeFactors.card)
-  obtain ⟨U,sub,fit,loss⟩ := trim_exact_lists T label s M
-  refine ⟨U,sub,fun h => (fit h).trans_le (min_le_right _ _),?_⟩
-  let f := fun h => (T.filter (fun i => label i = h)).card
-  have minCap (h : ℕ) (hh : h ∈ T.image label) : minSize ≤ (exactList s M h).card := by
-    obtain ⟨i,hi,rfl⟩ := mem_image.mp hh
-    exact (lists i hi).2
-  have excess (h : ℕ) (hh : h ∈ T.image label) : f h - (exactList s M h).card ≤ B := by
-    obtain ⟨i,hi,rfl⟩ := mem_image.mp hh
-    have mixed := (mem_filter.mp hi).2
-    have nt : 1 < label i := by
-      by_contra no
-      have zeroOrOne : label i = 0 ∨ label i = 1 := by omega
-      rcases zeroOrOne with hz | ho
-      · simp [hz] at mixed
-      · simp [ho] at mixed
-    exact (slot_overflow_le slots bounds T (filter_subset _ _) s (label i) nt).trans
-      ((pow_prime_support_le_divisor_count _ (by omega)).trans (lists i hi).1)
-  have total : (∑ h ∈ T.image label, f h) ≤ 2*A.card := by
-    have part := sum_fiberwise_of_maps_to (s := T) (t := T.image label)
-      (g := label) (fun _ hi => mem_image_of_mem label hi) (fun _ => (1 : ℕ))
-    simp only [sum_const,Nat.nsmul_eq_mul,mul_one] at part
-    change (∑ h ∈ T.image label, f h) = T.card at part
-    rw [part, ← show S.card = 2*A.card by simp [S,Nat.mul_comm]]
-    exact card_filter_le _ _
-  rw [loss]
-  exact total_overflow_bound (T.image label) (fun h => (exactList s M h).card) f
-    minSize B (2*A.card) minCap excess total
+  refine trim_mixed_slots_from_capacities slots (fun h => (exactList s M h).card)
+    B minSize (fun i hi => (lists i hi).2) ?_
+  intro h hh
+  obtain ⟨i,hi,rfl⟩ := mem_image.mp hh
+  have mixed : 2 ≤ (label i).primeFactors.card := (mem_filter.mp hi).2
+  have nt : 1 < label i := by
+    by_contra no
+    have zeroOrOne : label i = 0 ∨ label i = 1 := by omega
+    rcases zeroOrOne with hz | ho
+    · simp [hz] at mixed
+    · simp [ho] at mixed
+  exact (slot_overflow_le slots bounds T (filter_subset _ _) s (label i) nt).trans
+    ((pow_prime_support_le_divisor_count _ (by omega)).trans (lists i hi).1)
 
 /-- For distinct types, the coincidence mass in the product of two
 uniform injection spaces is the intersection ratio of their target lists.

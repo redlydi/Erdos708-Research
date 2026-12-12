@@ -136,13 +136,14 @@ theorem atom_bounded_lcm_le {M h k : ℕ} (hp : 0 < h) (kp : 0 < k)
 
 /-- For a short lcm the rounding error in the collision bound costs at
 most a second copy of the gcd term. -/
-theorem exactList_collision_short (s M h k : ℕ) (c : ℝ)
+theorem supportedList_collision_short (s M h k : ℕ) (c : ℝ)
+    (X Y : Finset ℕ) (subX : X ⊆ exactList s M h) (subY : Y ⊆ exactList s M k)
     (mp : 0 < M) (hp : 0 < h) (kp : 0 < k) (cp : 0 < c)
     (short : h.lcm k ≤ M)
-    (hs : c*((M : ℝ)/h) ≤ (exactList s M h).card)
-    (ks : c*((M : ℝ)/k) ≤ (exactList s M k).card) :
-    (((exactList s M h ∩ exactList s M k).card : ℝ) /
-      ((exactList s M h).card * (exactList s M k).card)) ≤
+    (hs : c*((M : ℝ)/h) ≤ (X).card)
+    (ks : c*((M : ℝ)/k) ≤ (Y).card) :
+    (((X ∩ Y).card : ℝ) /
+      ((X).card * (Y).card)) ≤
       (2*((h.gcd k : ℕ) : ℝ)/M) / c^2 := by
   have eq : ((h.gcd k : ℕ) : ℝ) * (h.lcm k : ℝ) = (h : ℝ)*k := by
     exact_mod_cast Nat.gcd_mul_lcm h k
@@ -154,32 +155,37 @@ theorem exactList_collision_short (s M h k : ℕ) (c : ℝ)
     have h := mul_le_mul_of_nonneg_left lp
       (show 0 ≤ (((h.gcd k : ℕ) : ℝ)*(M : ℝ)) by positivity)
     convert h using 1 <;> ring
-  refine (exactList_collision_bound s M h k c mp hp kp cp hs ks).trans ?_
+  refine (supportedList_collision_bound s M h k c X Y subX subY mp hp kp cp hs ks).trans ?_
   apply div_le_div_of_nonneg_right _ (by positivity)
   have bound := add_le_add_left term (((h.gcd k : ℕ) : ℝ)/M)
   convert bound using 1; ring
 
-/-- Summing the arithmetic ratios over the additional slots amounts to
-averaging their pointwise load over the exact list of the first label. -/
-theorem sum_additional_collision_ratios {A : Finset ℕ} {M W : ℕ}
-    (slots : ExtractedSlots A M W) (U : Finset Slot) (sub : U ⊆ A ×ˢ (univ : Finset Bool))
-    (bounds : ∀ a ∈ A, 0 < a ∧ a ≤ M)
-    (s z D : ℕ) (c : ℝ) (mp : 0 < M) (wp : 0 < W) (cp : 0 < c)
-    (lists : ∀ h, 0 < additionalFrequency slots U h → 0 < h →
-      c*((M : ℝ)/h) ≤ (exactList s M h).card)
-    (target : ∀ b ∈ exactList s M z, b.divisors.card ≤ D) :
+/-- Short-lcm bound for the full exact lists. -/
+theorem exactList_collision_short (s M h k : ℕ) (c : ℝ)
+    (mp : 0 < M) (hp : 0 < h) (kp : 0 < k) (cp : 0 < c)
+    (short : h.lcm k ≤ M)
+    (hs : c*((M : ℝ)/h) ≤ (exactList s M h).card)
+    (ks : c*((M : ℝ)/k) ≤ (exactList s M k).card) :
+    (((exactList s M h ∩ exactList s M k).card : ℝ) /
+      ((exactList s M h).card * (exactList s M k).card)) ≤
+      (2*((h.gcd k : ℕ) : ℝ)/M) / c^2 :=
+  supportedList_collision_short s M h k c _ _ Subset.rfl Subset.rfl mp hp kp cp short hs ks
+
+/-- A pointwise bound on a sum by numerical type gives the same
+bound on the sum of coincidence ratios averaged over the first list. -/
+theorem sum_additional_supported_ratios {A : Finset ℕ} {M W : ℕ}
+    (slots : ExtractedSlots A M W) (U : Finset Slot)
+    (X : Finset ℕ) (Y : ℕ → Finset ℕ) (types : ℕ → Finset ℕ) (K : ℝ)
+    (nonneg : 0 ≤ K)
+    (support : ∀ b ∈ X, ∀ h, b ∈ Y h → 0 < additionalFrequency slots U h → h ∈ types b)
+    (point : ∀ b ∈ X, (∑ h ∈ types b, (additionalFrequency slots U h : ℝ)/(Y h).card) ≤ K) :
     (∑ j ∈ U.filter (additionalSlot slots),
-      (((exactList s M z ∩ exactList s M (slotLabel slots j)).card : ℝ) /
-       ((exactList s M z).card * (exactList s M (slotLabel slots j)).card))) ≤
-      (D : ℝ)*((A.card : ℝ)/(c*W)) := by
+      (((X ∩ Y (slotLabel slots j)).card : ℝ) /
+       ((X.card : ℝ) * (Y (slotLabel slots j)).card))) ≤ K := by
   classical
   let V := U.filter (additionalSlot slots)
-  let X := exactList s M z
-  let Y := fun h => exactList s M h
   let w := fun h => ((Y h).card : ℝ)⁻¹
   let L := slotLabel slots
-  let K := (D : ℝ)*((A.card : ℝ)/(c*W))
-  have nonneg : 0 ≤ K := by positivity
   change (∑ j ∈ V, ((X ∩ Y (L j)).card : ℝ)/((X.card : ℝ)*(Y (L j)).card)) ≤ K
   by_cases emp : X = ∅
   · simpa [emp] using nonneg
@@ -187,14 +193,15 @@ theorem sum_additional_collision_ratios {A : Finset ℕ} {M W : ℕ}
     exact_mod_cast card_pos.mpr (Finset.nonempty_iff_ne_empty.mpr emp)
   have byPoint (b : ℕ) (hb : b ∈ X) :
       (∑ j ∈ V, if b ∈ Y (L j) then w (L j) else 0) ≤ K := by
-    have bpos := (Nat.zero_le s).trans_lt (mem_Ioc.mp (mem_filter.mp hb).1).1
-    have inc : V.filter (fun j => b ∈ Y (L j)) ⊆ V.filter (fun j => L j ∈ b.divisors) := by
+    have inc : V.filter (fun j => b ∈ Y (L j)) ⊆ V.filter (fun j => L j ∈ types b) := by
       intro i hi
       obtain ⟨mem,exactMem⟩ := mem_filter.mp hi
-      exact mem_filter.mpr ⟨mem,Nat.mem_divisors.mpr ⟨(mem_filter.mp exactMem).2.1,bpos.ne'⟩⟩
+      obtain ⟨memU,add⟩ := mem_filter.mp mem
+      refine mem_filter.mpr ⟨mem,support b hb (L i) exactMem ?_⟩
+      exact card_pos.mpr ⟨i,mem_filter.mpr ⟨memU,add,rfl⟩⟩
     rw [← sum_filter]
     refine (sum_le_sum_of_subset_of_nonneg inc (fun _ _ _ => by dsimp [w]; positivity)).trans ?_
-    rw [← sum_fiberwise_eq_sum_filter V b.divisors L]
+    rw [← sum_fiberwise_eq_sum_filter V (types b) L]
     have eq (h : ℕ) :
         (∑ j ∈ V.filter (fun j => L j = h), w (L j)) =
           (additionalFrequency slots U h : ℝ)/(Y h).card := by
@@ -209,8 +216,7 @@ theorem sum_additional_collision_ratios {A : Finset ℕ} {M W : ℕ}
       rw [same]
       rfl
     simp_rw [eq]
-    exact (additional_point_load slots U sub bounds s b c mp wp cp lists).trans
-      (mul_le_mul_of_nonneg_right (by exact_mod_cast target b hb) (by positivity))
+    exact point b hb
   have each (j : Slot) :
       ((X ∩ Y (L j)).card : ℝ)/((X.card : ℝ)*(Y (L j)).card) =
         (∑ b ∈ X, if b ∈ Y (L j) then w (L j) else 0) /X.card := by
@@ -224,27 +230,52 @@ theorem sum_additional_collision_ratios {A : Finset ℕ} {M W : ℕ}
     _ = K * ((X.card : ℝ) * (X.card : ℝ)⁻¹) := by ac_rfl
     _ ≤ K := by simp [pos.ne']
 
+/-- Summing the arithmetic ratios over the additional slots amounts to
+averaging their pointwise load over the exact list of the first label. -/
+theorem sum_additional_collision_ratios {A : Finset ℕ} {M W : ℕ}
+    (slots : ExtractedSlots A M W) (U : Finset Slot) (sub : U ⊆ A ×ˢ (univ : Finset Bool))
+    (bounds : ∀ a ∈ A, 0 < a ∧ a ≤ M)
+    (s z D : ℕ) (c : ℝ) (mp : 0 < M) (wp : 0 < W) (cp : 0 < c)
+    (lists : ∀ h, 0 < additionalFrequency slots U h → 0 < h →
+      c*((M : ℝ)/h) ≤ (exactList s M h).card)
+    (target : ∀ b ∈ exactList s M z, b.divisors.card ≤ D) :
+    (∑ j ∈ U.filter (additionalSlot slots),
+      (((exactList s M z ∩ exactList s M (slotLabel slots j)).card : ℝ) /
+       ((exactList s M z).card * (exactList s M (slotLabel slots j)).card))) ≤
+      (D : ℝ)*((A.card : ℝ)/(c*W)) := by
+  refine sum_additional_supported_ratios slots U (exactList s M z) (exactList s M)
+    Nat.divisors _ (by positivity) ?_ ?_
+  · intro b hb h bh _
+    have bpos := (Nat.zero_le s).trans_lt (mem_Ioc.mp (mem_filter.mp hb).1).1
+    exact Nat.mem_divisors.mpr ⟨(mem_filter.mp bh).2.1,bpos.ne'⟩
+  · intro b hb
+    exact (additional_point_load slots U sub bounds s b c mp wp cp lists).trans
+      (mul_le_mul_of_nonneg_right (by exact_mod_cast target b hb) (by positivity))
+
 /-- The expected ordered collision count in the bounded-shift proof.
 Use the short lcm bound on main/final pairs and the divisor bound on
 target entries whenever an additional label occurs. -/
-theorem bounded_shift_collision_budget {A : Finset ℕ} {M W : ℕ}
+theorem supported_shift_collision_budget {A : Finset ℕ} {M W : ℕ}
     (slots : ExtractedSlots A M W) (U : Finset Slot) (sub : U ⊆ A ×ˢ (univ : Finset Bool))
     (bounds : ∀ a ∈ A, 0 < a ∧ a ≤ M)
-    (s B D : ℕ) (c : ℝ) (mp : 0 < M) (wp : 0 < W) (cp : 0 < c)
+    (s B : ℕ) (E : ℝ) (c : ℝ) (mp : 0 < M) (wp : 0 < W) (cp : 0 < c)
     (mixed : ∀ i ∈ U, 2 ≤ (slotLabel slots i).primeFactors.card)
     (divisors : ∀ i ∈ U, (slotLabel slots i).divisors.card ≤ B)
-    (lists : ∀ i ∈ U, c*((M : ℝ)/slotLabel slots i) ≤ (exactList s M (slotLabel slots i)).card)
-    (target : ∀ b ∈ window s M, b.divisors.card ≤ D) :
+    (Y : ℕ → Finset ℕ) (valid : ∀ h, Y h ⊆ exactList s M h)
+    (lists : ∀ i ∈ U, c*((M : ℝ)/slotLabel slots i) ≤ (Y (slotLabel slots i)).card)
+    (extra : ∀ i ∈ U, (∑ j ∈ U.filter (additionalSlot slots),
+      (((Y (slotLabel slots i) ∩ Y (slotLabel slots j)).card : ℝ) /
+       ((Y (slotLabel slots i)).card * (Y (slotLabel slots j)).card))) ≤ E) :
     let label := slotLabel slots
     (∑ ij ∈ compatiblePairs U label,
-      (((exactList s M (label ij.1) ∩ exactList s M (label ij.2)).card : ℝ) /
-       ((exactList s M (label ij.1)).card * (exactList s M (label ij.2)).card))) ≤
+      (((Y (label ij.1) ∩ Y (label ij.2)).card : ℝ) /
+       ((Y (label ij.1)).card * (Y (label ij.2)).card))) ≤
       (2*((2*(U.card : ℝ)*B*((M : ℝ)*A.card+2*(W : ℝ)^2))/W)/M)/c^2 +
-      2*(U.card : ℝ)*((D : ℝ)*((A.card : ℝ)/(c*W))) := by
+      2*(U.card : ℝ)*E := by
   classical
   dsimp only
   let L := slotLabel slots
-  let X := fun i => exactList s M (L i)
+  let X := fun i => Y (L i)
   let r := fun i j => (((X i ∩ X j).card : ℝ)/((X i).card*(X j).card))
   let a := fun i j => if additionalSlot slots j then r i j else 0
   let g := fun i j => (2*((L i).gcd (L j) : ℝ)/M)/c^2
@@ -271,7 +302,8 @@ theorem bounded_shift_collision_budget {A : Finset ℕ} {M W : ℕ}
       have short := atom_bounded_lcm_le (pos i hi) (pos j hj)
         (atoms i hi ai) (atoms j hj aj) rel.2.2 rel.2.1
       simpa only [a,if_neg aj,if_neg ai,add_zero] using
-        (exactList_collision_short s M (L i) (L j) c mp (pos i hi) (pos j hj) cp short
+        (supportedList_collision_short s M (L i) (L j) c (X i) (X j) (valid _) (valid _)
+          mp (pos i hi) (pos j hj) cp short
           (lists i hi) (lists j hj))
     · rw [if_neg rel, if_neg rel]
       have nonneg (k l : Slot) : 0 ≤ a k l := by dsimp [a,r]; split <;> positivity
@@ -292,14 +324,9 @@ theorem bounded_shift_collision_budget {A : Finset ℕ} {M W : ℕ}
         (Nat.cast_nonneg M)) (sq_nonneg c)
     simpa only [div_eq_mul_inv] using e
   have byRow (i : Slot) (hi : i ∈ U) :
-      (∑ j ∈ U, a i j) ≤ (D : ℝ)*((A.card : ℝ)/(c*W)) := by
+      (∑ j ∈ U, a i j) ≤ E := by
     simp only [a, ← sum_filter]
-    refine sum_additional_collision_ratios slots U sub bounds s (L i) D c mp wp cp ?_ ?_
-    · intro h freq _
-      obtain ⟨j,hj⟩ := card_pos.mp freq
-      obtain ⟨mem,_,eq⟩ := mem_filter.mp hj
-      simpa [eq] using lists j mem
-    · exact fun b hb => target b (mem_filter.mp hb).1
+    exact extra i hi
   have pairBound := sum_le_sum (fun i (hi : i ∈ U) =>
     sum_le_sum (fun j (hj : j ∈ U) => estimate i j hi hj))
   simp only [sum_add_distrib] at pairBound
@@ -311,6 +338,31 @@ theorem bounded_shift_collision_budget {A : Finset ℕ} {M W : ℕ}
   simp only [compatiblePairs,sum_filter,sum_product] at enrich ⊢
   exact pairBound.trans (by simpa only [mul_assoc] using enrich)
 
+/-- The expected collision budget for the full exact lists in a
+window where the target divisor counts are bounded. -/
+theorem bounded_shift_collision_budget {A : Finset ℕ} {M W : ℕ}
+    (slots : ExtractedSlots A M W) (U : Finset Slot) (sub : U ⊆ A ×ˢ (univ : Finset Bool))
+    (bounds : ∀ a ∈ A, 0 < a ∧ a ≤ M)
+    (s B D : ℕ) (c : ℝ) (mp : 0 < M) (wp : 0 < W) (cp : 0 < c)
+    (mixed : ∀ i ∈ U, 2 ≤ (slotLabel slots i).primeFactors.card)
+    (divisors : ∀ i ∈ U, (slotLabel slots i).divisors.card ≤ B)
+    (lists : ∀ i ∈ U, c*((M : ℝ)/slotLabel slots i) ≤ (exactList s M (slotLabel slots i)).card)
+    (target : ∀ b ∈ window s M, b.divisors.card ≤ D) :
+    let label := slotLabel slots
+    (∑ ij ∈ compatiblePairs U label,
+      (((exactList s M (label ij.1) ∩ exactList s M (label ij.2)).card : ℝ) /
+       ((exactList s M (label ij.1)).card * (exactList s M (label ij.2)).card))) ≤
+      (2*((2*(U.card : ℝ)*B*((M : ℝ)*A.card+2*(W : ℝ)^2))/W)/M)/c^2 +
+      2*(U.card : ℝ)*((D : ℝ)*((A.card : ℝ)/(c*W))) := by
+  refine supported_shift_collision_budget slots U sub bounds s B _ c mp wp cp mixed divisors
+    (exactList s M) (fun _ => Subset.rfl) lists ?_
+  intro i hi
+  refine sum_additional_collision_ratios slots U sub bounds s (slotLabel slots i) D c mp wp cp ?_ ?_
+  · intro h freq _
+    obtain ⟨j,hj⟩ := card_pos.mp freq
+    obtain ⟨mem,_,eq⟩ := mem_filter.mp hj
+    simpa [eq] using lists j mem
+  · exact fun b hb => target b (mem_filter.mp hb).1
 set_option maxHeartbeats 600000 in
 /-- Finite covering bound in the polynomial-shift argument, before
 choosing the cutoffs. The divisor cap D is only for the target window. -/
