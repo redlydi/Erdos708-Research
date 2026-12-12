@@ -85,10 +85,16 @@
       "Erdos708.whole_window_covers",
       "Erdos708.H_le_window_length",
       "Erdos708.weighted_objective_le_tau",
-      "Erdos708.objective_le_capped"
+      "Erdos708.objective_le_capped",
+      "Erdos708.H_le_fractional_level_cover",
+      "Erdos708.H_le_saturation_sum",
+      "Erdos708.prime_power_level_count_le",
+      "Erdos708.H_le_dense_of_reciprocal_gap"
     ],
-    "next_goal": "Prove the near-saturation moment lemma and quantify a fixed positive saving before LP rounding. Archived endpoint checks do not prove this theorem.",
-    "required_inputs": []
+    "next_goal": "Prove the uniform near-saturation reciprocal-sum gap, including the third factorial moment and the middle-band prime estimate. The finite two-weight cover and LP rounding are verified.",
+    "required_inputs": [],
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48971322037",
+    "commit": "39d06bdcb021f71d6156b6181da1d6471fa6ddcb"
   },
   {
     "id": "polynomial-shifts",
