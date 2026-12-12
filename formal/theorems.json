@@ -743,7 +743,8 @@
     "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.whole_window_covers",
-      "Erdos708.admissible_of_covers"
+      "Erdos708.admissible_of_covers",
+      "Erdos708.weighted_load_le_of_admissible"
     ],
     "axioms": [
       "propext",
@@ -2824,5 +2825,77 @@
     ],
     "commit": "0645bffd51846c307479938dee5498b5f548c348",
     "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
+  },
+  {
+    "id": "Erdos708.objective_le_objective_add_deleted",
+    "lean_file": "Erdos708/WeightedStability.lean",
+    "source": "reports/02-density/erdos708-residue-certificates.md",
+    "location": "§2, stability of the weighted optimum",
+    "statement": "theorem objective_le_objective_add_deleted {β : Type*} [DecidableEq β]\n    (A B I : Finset β) (X : β → ℝ) (nonneg : ∀ b ∈ B, 0 ≤ X b) :\n    objective A I X ≤ objective B I X + ∑ a ∈ A \\ B, X a",
+    "status": "UNVERIFIED",
+    "dependencies": []
+  },
+  {
+    "id": "Erdos708.bounded_price_mean_of_moments",
+    "lean_file": "Erdos708/WeightedStability.lean",
+    "source": "reports/02-density/erdos708-residue-certificates.md",
+    "location": "§2, stability of the weighted optimum",
+    "statement": "theorem bounded_price_mean_of_moments (μ a : ℝ)\n    (low : μ-2 ≤ a) (second : a^2 ≤ (μ^2+3*μ)/2) : μ ≤ 16",
+    "status": "UNVERIFIED",
+    "dependencies": []
+  },
+  {
+    "id": "Erdos708.deleted_load_le_log_moment",
+    "lean_file": "Erdos708/WeightedStability.lean",
+    "source": "reports/02-density/erdos708-residue-certificates.md",
+    "location": "§2, stability of the weighted optimum",
+    "statement": "theorem deleted_load_le_log_moment {β : Type*} [DecidableEq β]\n    (S V : Finset β) (sub : S ⊆ V) (ne : S.Nonempty)\n    (X : β → ℝ) (θ C : ℝ) (pos : 0 < θ)\n    (moment : (∑ b ∈ V, Real.exp (θ * X b)) ≤ C*V.card) :\n    (∑ b ∈ S, X b) ≤ (S.card : ℝ)/θ * Real.log (C*V.card/S.card)",
+    "status": "UNVERIFIED",
+    "dependencies": []
+  },
+  {
+    "id": "Erdos708.price_mean_le_of_half_density",
+    "lean_file": "Erdos708/WeightedStability.lean",
+    "source": "reports/02-density/erdos708-residue-certificates.md",
+    "location": "§2, stability of the weighted optimum",
+    "statement": "theorem price_mean_le_of_half_density {β : Type*} [DecidableEq β]\n    (A V I : Finset β) (X : β → ℝ) (μ : ℝ) (sub : A ⊆ V) (ne : V.Nonempty)\n    (size : I.card = V.card) (half : 2*A.card ≤ V.card)\n    (dom : (∑ b ∈ V, X b) ≤ ∑ b ∈ I, X b)\n    (good : 0 ≤ objective A I X)\n    (mean : μ-1 ≤ (∑ b ∈ V, X b)/(V.card : ℝ))\n    (moment : (∑ b ∈ V, (X b)^2)/(V.card : ℝ) ≤ μ^2+3*μ) :\n    μ ≤ 16",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.bounded_price_mean_of_moments"
+    ]
+  },
+  {
+    "id": "Erdos708.weighted_load_unshifted_le_shifted",
+    "lean_file": "Erdos708/WeightedStability.lean",
+    "source": "reports/02-density/erdos708-residue-certificates.md",
+    "location": "§2, stability of the weighted optimum",
+    "statement": "theorem weighted_load_unshifted_le_shifted (M s : ℕ) (P : Finset ℕ) (w : ℕ → ℝ)\n    (nonneg : ∀ p ∈ P, 0 ≤ w p) :\n    let X",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.weighted_load_le_of_admissible",
+      "Erdos708.whole_window_covers",
+      "Erdos708.admissible_of_covers"
+    ]
+  },
+  {
+    "id": "Erdos708.objective_stability_of_exponential_moment",
+    "lean_file": "Erdos708/WeightedStability.lean",
+    "source": "reports/02-density/erdos708-residue-certificates.md",
+    "location": "§2, stability of the weighted optimum",
+    "statement": "theorem objective_stability_of_exponential_moment {β : Type*} [DecidableEq β]\n    (A B V I : Finset β) (X : β → ℝ) (θ C : ℝ)\n    (sub : A ⊆ V) (omitted : (A \\ B).Nonempty)\n    (nonneg : ∀ b ∈ B, 0 ≤ X b) (pos : 0 < θ)\n    (moment : (∑ b ∈ V, Real.exp (θ * X b)) ≤ C*V.card) :\n    let m : ℝ",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.objective_le_objective_add_deleted",
+      "Erdos708.deleted_load_le_log_moment"
+    ]
+  },
+  {
+    "id": "Erdos708.weighted_load_le_of_admissible",
+    "lean_file": "Erdos708/WeakDual.lean",
+    "source": "reports/02-density/erdos708-residue-certificates.md",
+    "location": "§2, stability of the weighted optimum",
+    "statement": "theorem weighted_load_le_of_admissible (A B P : Finset ℕ) (w : ℕ → ℝ)\n    (posA : ∀ a ∈ A, a ≠ 0) (posB : ∀ b ∈ B, b ≠ 0)\n    (div : Admissible A B) (nonneg : ∀ p ∈ P, 0 ≤ w p) :\n    let X",
+    "status": "UNVERIFIED",
+    "dependencies": []
   }
 ]
