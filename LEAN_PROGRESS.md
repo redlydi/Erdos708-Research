@@ -145,3 +145,7 @@ Next prioritize the dense countersequence in §1 and product LP strong duality, 
 ## Product LP and integer repair
 
 [ProductLP](Erdos708/ProductLP.lean) proves equality and attainment for the valuation program and its price objective. For each selection the least nonnegative slack equals the positive part of its deficit. [ProductRounding](Erdos708/ProductRounding.lean) rounds with at most one extra point per prime. It uses the full window's divisibility to supply missing valuations and charges at most the total integer deficit for repair. Together the proofs give Q ≤ τ ≤ Q + π(M) for every shift. The local build and axiom audit passed.
+
+## Overlap corollary
+
+[Overlap](Erdos708/Overlap.lean) now proves the finite price-to-integer bound and the asymptotic corollary for varying Boolean formulas, including overlapping tests. The prime count follows by splitting at the square root and using the primorial inequality. The final threshold is uniform over shifts. The hypotheses are the linear size bound, half-density, sublinear omissions, Boolean-bank size at most (2+o(1))n and 3^k=o(log M).

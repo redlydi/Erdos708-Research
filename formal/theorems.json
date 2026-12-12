@@ -3937,5 +3937,41 @@
       "Erdos708.round_nonnegative_box",
       "Erdos708.tau_le_valuation_repair"
     ]
+  },
+  {
+    "id": "Erdos708.prime_count_log_bound",
+    "lean_file": "Erdos708/Overlap.lean",
+    "source": "reports/02-density/erdos708-residue-certificates.md",
+    "location": "§2, overlap corollary",
+    "statement": "theorem prime_count_log_bound (M : ℕ) (hm : 1 < M) :\n    (1+((primesTo M).card : ℝ))*Real.log M ≤ (6+2*Real.log 4)*M",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.large_prime_count_log_le"
+    ]
+  },
+  {
+    "id": "Erdos708.overlap_bound",
+    "lean_file": "Erdos708/Overlap.lean",
+    "source": "reports/02-density/erdos708-residue-certificates.md",
+    "location": "§2, overlap corollary",
+    "statement": "theorem overlap_bound (A : Finset ℕ) (M s k : ℕ) (d : Fin k → ℕ)\n    (F : (Fin k → Bool) → Bool) (D : ℝ)\n    (bounds : ∀ a ∈ A, 0 < a ∧ a ≤ M) (hn : 0 < A.card)\n    (half : 2*A.card ≤ M) (linear : (M : ℝ)/A.card ≤ D) :\n    let B := booleanBank d F 0 M\n    (tau A (window s M) : ℝ)/A.card ≤ (B.card : ℝ)/A.card +\n      2*(6+2*Real.log 4)*D*((3:ℝ)^k/Real.log M) +\n      (64/Real.log (3/2))*(Real.sqrt (((A \\ B).card : ℝ)*M)/A.card)",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.product_lp_sandwich",
+      "Erdos708.weightedOptimum_le_booleanBank",
+      "Erdos708.prime_count_log_bound"
+    ]
+  },
+  {
+    "id": "Erdos708.overlap_corollary",
+    "lean_file": "Erdos708/Overlap.lean",
+    "source": "reports/02-density/erdos708-residue-certificates.md",
+    "location": "§2, overlap corollary",
+    "statement": "theorem overlap_corollary {ι : Type*} {l : Filter ι}\n    (A : ι → Finset ℕ) (M k : ι → ℕ) (d : ∀ i, Fin (k i) → ℕ)\n    (F : ∀ i, (Fin (k i) → Bool) → Bool) (D : ℝ)\n    (bounds : ∀ i, ∀ a ∈ A i, 0 < a ∧ a ≤ M i) (hn : ∀ i, 0 < (A i).card)\n    (half : ∀ i, 2*(A i).card ≤ M i) (linear : ∀ i, (M i : ℝ)/(A i).card ≤ D)\n    (tests : Tendsto (fun i => (3:ℝ)^(k i)/Real.log (M i)) l (nhds 0))\n    (omitted : Tendsto (fun i => (((A i) \\ booleanBank (d i) (F i) 0 (M i)).card : ℝ) /\n      (A i).card) l (nhds 0))\n    (size : ∀ δ : ℝ, 0 < δ → ∀ᶠ i in l,\n      ((booleanBank (d i) (F i) 0 (M i)).card : ℝ)/(A i).card ≤ 2+δ) :\n    ∀ ε : ℝ, 0 < ε → ∀ᶠ i in l, ∀ s : ℕ,\n      (tau (A i) (window s (M i)) : ℝ) ≤ (2+ε)*(A i).card",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.overlap_bound",
+      "Erdos708.normalized_deletion_error_tendsto_zero"
+    ]
   }
 ]
