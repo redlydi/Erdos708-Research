@@ -121,3 +121,5 @@ The main estimate of Lemma 1 in the joint-threshold report is formalized over an
 ## Anchor-family transfer
 
 The bank union second-moment inequality, reciprocal LCM sum and the resulting finite family transfer inequality (including the exact short-pair contribution) compile in [AnchorFamilies](Erdos708/AnchorFamilies.lean). To finish Theorem 4, instantiate the valuation banks and prove the single-bank and long-pair sieve estimates with uniform constants. The arithmetic moment estimate passed [Lean CI](https://github.com/redlydi/Erdos708-Research/actions/runs/48972660342).
+
+The [interpolation module](Erdos708/Interpolation.lean) reconstructs a function on the canonical divisor mask by Boolean inversion. It proves the lower-hinge specialization with coefficient base 2 via paired differences and the uniform epsilon statement of Lemma 1. The prime cutoff depends only on K and epsilon. This does not prove the independent-law comparison (3) or the subsequent signed-measure total-variation assertion.

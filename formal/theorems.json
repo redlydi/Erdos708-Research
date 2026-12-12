@@ -3716,5 +3716,48 @@
       "Erdos708.family_union_second_moment",
       "Erdos708.anchor_reciprocal_lcm_sum"
     ]
+  },
+  {
+    "id": "Erdos708.mask_interpolation",
+    "lean_file": "Erdos708/Interpolation.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§2, arithmetic moment transfer",
+    "statement": "theorem mask_interpolation (f : Finset ℕ → ℝ) (B : Finset ℕ) :\n    ∑ D ∈ B.powerset, maskDelta f D = f B",
+    "status": "UNVERIFIED",
+    "dependencies": []
+  },
+  {
+    "id": "Erdos708.interpolated_moment_transfer",
+    "lean_file": "Erdos708/Interpolation.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§2, arithmetic moment transfer",
+    "statement": "theorem interpolated_moment_transfer (P : Finset ℕ) (Z N : ℕ) (z : 1 < Z) (np : 0 < N)\n    (C : ℝ) (c : 0 ≤ C) (primes : ∀ p ∈ P, p.Prime) (lower : ∀ p ∈ P, Z ≤ p)\n    (f : Finset ℕ → ℝ) (coeff : ∀ D ⊆ P, D.Nonempty → D.prod id ≤ N →\n      |maskDelta f D| ≤ C^D.card) :\n    let S := P.powerset.filter (fun D => D.prod id ≤ N)\n    |(∑ D ∈ S, maskDelta f D / ((D.prod id : ℕ) : ℝ)) -\n      (∑ b ∈ window 0 N, f (P.filter (· ∣ b)))/(N : ℝ)| ≤\n      C*(Real.log 4/Real.log Z)*Real.exp (C*∑ p ∈ P, (1 : ℝ)/p)",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.arithmetic_moment_transfer",
+      "Erdos708.mask_interpolation"
+    ]
+  },
+  {
+    "id": "Erdos708.lower_hinge_moment_transfer",
+    "lean_file": "Erdos708/Interpolation.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§2, arithmetic moment transfer",
+    "statement": "theorem lower_hinge_moment_transfer (P : Finset ℕ) (Z N : ℕ) (z : 1 < Z) (np : 0 < N)\n    (primes : ∀ p ∈ P, p.Prime) (lower : ∀ p ∈ P, Z ≤ p)\n    (w : ℕ → ℝ) (prices : ∀ p ∈ P, 0 ≤ w p ∧ w p ≤ 1) (d : ℝ) :\n    let S := P.powerset.filter (fun D => D.prod id ≤ N)\n    let L := fun B : Finset ℕ => max (B.sum w - d - 1) 0\n    |(∑ D ∈ S, maskDelta L D / ((D.prod id : ℕ) : ℝ)) -\n      (∑ b ∈ window 0 N, L (P.filter (· ∣ b)))/(N : ℝ)| ≤\n      2*(Real.log 4/Real.log Z)*Real.exp (2*∑ p ∈ P, (1 : ℝ)/p)",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.interpolated_moment_transfer"
+    ]
+  },
+  {
+    "id": "Erdos708.lower_hinge_transfer_uniform",
+    "lean_file": "Erdos708/Interpolation.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§2, arithmetic moment transfer",
+    "statement": "theorem lower_hinge_transfer_uniform (K ε : ℝ) (he : 0 < ε) :\n    ∃ Z : ℕ, ∀ (P : Finset ℕ) (N : ℕ), 0 < N →\n      (∀ p ∈ P, p.Prime) → (∀ p ∈ P, Z ≤ p) →\n      (∑ p ∈ P, (1 : ℝ)/p) ≤ K →\n      ∀ w : ℕ → ℝ, (∀ p ∈ P, 0 ≤ w p ∧ w p ≤ 1) → ∀ d : ℝ,\n        let S := P.powerset.filter (fun D => D.prod id ≤ N)\n        let L := fun B : Finset ℕ => max (B.sum w - d - 1) 0\n        |(∑ D ∈ S, maskDelta L D / ((D.prod id : ℕ) : ℝ)) -\n          (∑ b ∈ window 0 N, L (P.filter (· ∣ b)))/(N : ℝ)| < ε",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.lower_hinge_moment_transfer"
+    ]
   }
 ]
