@@ -149,3 +149,7 @@ Next prioritize the dense countersequence in §1 and product LP strong duality, 
 ## Overlap corollary
 
 [Overlap](Erdos708/Overlap.lean) now proves the finite price-to-integer bound and the asymptotic corollary for varying Boolean formulas, including overlapping tests. The prime count follows by splitting at the square root and using the primorial inequality. The final threshold is uniform over shifts. The hypotheses are the linear size bound, half-density, sublinear omissions, Boolean-bank size at most (2+o(1))n and 3^k=o(log M).
+
+## Global minimax in matrix form
+
+[MomentDuality](Erdos708/MomentDuality.lean) and [GlobalCriterion](Erdos708/GlobalCriterion.lean) prove the boxed minorant duality for arbitrary nonnegative competing measures, the shared-price hinge exchange, attainment of the two inner minima, and exact equality of the outer suprema. Rows are profile/mask pairs and monomial columns belong to individual profiles. A constant fixed at zero uses a zero box radius. The quota budget is nonnegative, as required for the feasible set of prices to be nonempty. Inequality (11) is outside this identity.

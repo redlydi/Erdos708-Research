@@ -3973,5 +3973,84 @@
       "Erdos708.overlap_bound",
       "Erdos708.normalized_deletion_error_tendsto_zero"
     ]
+  },
+  {
+    "id": "Erdos708.mask_moment_pairing",
+    "lean_file": "Erdos708/MomentDuality.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§5, finite global criterion",
+    "statement": "theorem mask_moment_pairing (M : R → D → ℝ) (x : D → ℝ) (ν : R → ℝ) :\n    ∑ r, ν r * maskEval M x r = ∑ j, x j * maskMoment M ν j",
+    "status": "UNVERIFIED",
+    "dependencies": []
+  },
+  {
+    "id": "Erdos708.minorant_moment_duality",
+    "lean_file": "Erdos708/MomentDuality.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§5, finite global criterion",
+    "statement": "theorem minorant_moment_duality (M : R → D → ℝ) (c : D → ℝ) (hc : 0 ≤ c)\n    (μ U : R → ℝ) (K : ℝ) :\n    (∃ x ∈ Set.Icc (-c) c, maskEval M x ≤ U ∧ K ≤ ∑ r, μ r * maskEval M x r) ↔\n    ∀ ν : R → ℝ, 0 ≤ ν → K ≤ (∑ r, ν r * U r) + momentPenalty M c μ ν",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.mask_moment_pairing",
+      "Erdos708.affine_minimax"
+    ]
+  },
+  {
+    "id": "Erdos708.shared_hinge_minimax",
+    "lean_file": "Erdos708/GlobalCriterion.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§5, finite global criterion",
+    "statement": "theorem shared_hinge_minimax (B : R → L → ℝ) (t s ν : R → ℝ) (hn : 0 ≤ ν)\n    (b : L → ℝ) (hb : 0 ≤ b) (m : ℝ) (hm : 0 ≤ m) (K : ℝ) :\n    (∀ w ∈ quotaPrices b m,\n      sourcePrice B t s w - (∑ r, ν r * targetHinge B t w r) ≤ K) ↔\n    ∃ q ∈ Set.Icc 0 ν, ∃ l : ℝ, 0 ≤ l ∧ paidCost B t s b m q l ≤ K",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.mask_moment_pairing",
+      "Erdos708.finite_quota_duality",
+      "Erdos708.affine_minimax"
+    ]
+  },
+  {
+    "id": "Erdos708.global_minimax_criterion",
+    "lean_file": "Erdos708/GlobalCriterion.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§5, finite global criterion",
+    "statement": "theorem global_minimax_criterion (M : R → D → ℝ) (B : R → L → ℝ)\n    (c : D → ℝ) (hc : 0 ≤ c) (μ t s : R → ℝ)\n    (b : L → ℝ) (hb : 0 ≤ b) (m : ℝ) (hm : 0 ≤ m) (K : ℝ) :\n    (∀ w ∈ quotaPrices b m, ∃ x ∈ Set.Icc (-c) c, maskEval M x ≤ targetHinge B t w ∧\n      sourcePrice B t s w - (∑ r, μ r * maskEval M x r) ≤ K) ↔\n    ∀ ν : R → ℝ, 0 ≤ ν → ∃ q ∈ Set.Icc 0 ν, ∃ l : ℝ, 0 ≤ l ∧\n      paidCost B t s b m q l - momentPenalty M c μ ν ≤ K",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.minorant_moment_duality",
+      "Erdos708.shared_hinge_minimax"
+    ]
+  },
+  {
+    "id": "Erdos708.minorant_minimum",
+    "lean_file": "Erdos708/GlobalCriterion.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§5, finite global criterion",
+    "statement": "theorem minorant_minimum (M : R → D → ℝ) (B : R → L → ℝ) (c : D → ℝ) (hc : 0 ≤ c)\n    (μ t s : R → ℝ) (w : L → ℝ) :\n    IsLeast (minorantCosts M B c μ t s w) (sInf (minorantCosts M B c μ t s w))",
+    "status": "UNVERIFIED",
+    "dependencies": []
+  },
+  {
+    "id": "Erdos708.extension_minimum",
+    "lean_file": "Erdos708/GlobalCriterion.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§5, finite global criterion",
+    "statement": "theorem extension_minimum (M : R → D → ℝ) (B : R → L → ℝ) (c : D → ℝ)\n    (μ t s ν : R → ℝ) (hn : 0 ≤ ν) (b : L → ℝ) (hb : 0 ≤ b) (m : ℝ) (hm : 0 ≤ m) :\n    let S := extensionCosts M B c μ t s b m ν\n    IsLeast S (sInf S)",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.shared_hinge_minimax"
+    ]
+  },
+  {
+    "id": "Erdos708.global_minimax_value",
+    "lean_file": "Erdos708/GlobalCriterion.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§5, finite global criterion",
+    "statement": "theorem global_minimax_value (M : R → D → ℝ) (B : R → L → ℝ)\n    (c : D → ℝ) (hc : 0 ≤ c) (μ t s : R → ℝ)\n    (b : L → ℝ) (hb : 0 ≤ b) (m : ℝ) (hm : 0 ≤ m) :\n    sSup ((fun w => sInf (minorantCosts M B c μ t s w)) '' quotaPrices b m) =\n    sSup ((fun ν => sInf (extensionCosts M B c μ t s b m ν)) '' Set.Ici 0)",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.global_minimax_criterion",
+      "Erdos708.minorant_minimum",
+      "Erdos708.extension_minimum"
+    ]
   }
 ]

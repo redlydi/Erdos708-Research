@@ -52,3 +52,5 @@ import Erdos708.Minimax
 import Erdos708.ProductLP
 import Erdos708.ProductRounding
 import Erdos708.Overlap
+import Erdos708.MomentDuality
+import Erdos708.GlobalCriterion
