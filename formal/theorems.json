@@ -3412,7 +3412,10 @@
     "location": "§2, stability of the weighted optimum",
     "statement": "theorem H_le_booleanBank (k : ℕ) (d : Fin k → ℕ)\n    (F : (Fin k → Bool) → Bool) (s M : ℕ) :\n    H M (booleanBank d F 0 M) (window s M) ≤\n      (booleanBank d F 0 M).card + (3 : ℕ)^k*(1+(primesTo M).card)",
     "status": "UNVERIFIED",
-    "dependencies": []
+    "dependencies": [
+      "Erdos708.booleanBank_count_discrepancy",
+      "Erdos708.H_deficit_formula"
+    ]
   },
   {
     "id": "Erdos708.weightedOptimum_le_tau",
@@ -3421,7 +3424,9 @@
     "location": "§2, stability of the weighted optimum",
     "statement": "theorem weightedOptimum_le_tau (A P : Finset ℕ) (M s : ℕ)\n    (bounds : ∀ a ∈ A, 0 < a ∧ a ≤ M) :\n    weightedOptimum A (window s M) P ≤ tau A (window s M)",
     "status": "UNVERIFIED",
-    "dependencies": []
+    "dependencies": [
+      "Erdos708.weighted_objective_le_tau"
+    ]
   },
   {
     "id": "Erdos708.weightedOptimum_le_booleanBank",
@@ -3430,7 +3435,11 @@
     "location": "§2, stability of the weighted optimum",
     "statement": "theorem weightedOptimum_le_booleanBank (A P : Finset ℕ) (k : ℕ) (d : Fin k → ℕ)\n    (F : (Fin k → Bool) → Bool) (s M : ℕ)\n    (bounds : ∀ a ∈ A, 0 < a ∧ a ≤ M) (half : 2*A.card ≤ M)\n    (primes : ∀ p ∈ P, p.Prime) (rangeP : ∀ p ∈ P, p ≤ M) :\n    let B",
     "status": "UNVERIFIED",
-    "dependencies": []
+    "dependencies": [
+      "Erdos708.weighted_stability_sqrt",
+      "Erdos708.H_le_booleanBank",
+      "Erdos708.weightedOptimum_le_tau"
+    ]
   },
   {
     "id": "Erdos708.normalized_deletion_error_tendsto_zero",
@@ -3440,5 +3449,36 @@
     "statement": "theorem normalized_deletion_error_tendsto_zero {ι : Type*} {l : Filter ι}\n    (m M n : ι → ℝ) (D : ℝ)\n    (hn : ∀ i, 0 < n i) (hm : ∀ i, 0 ≤ m i) (hM : ∀ i, 0 ≤ M i)\n    (linear : ∀ i, M i / n i ≤ D)\n    (small : Filter.Tendsto (fun i => m i / n i) l (nhds 0)) :\n    Filter.Tendsto (fun i => Real.sqrt (m i * M i) / n i) l (nhds 0)",
     "status": "UNVERIFIED",
     "dependencies": []
+  },
+  {
+    "id": "Erdos708.sparse_box_solution",
+    "lean_file": "Erdos708/FractionalRounding.lean",
+    "source": "reports/02-density/erdos708-density-and-shifts.md",
+    "location": "§2, rounding a fractional level cover",
+    "statement": "theorem sparse_box_solution {ι κ : Type*} [Fintype ι] [Fintype κ]\n    (a : ι → κ → ℝ) (b : κ → ℝ) (x : ι → ℝ)\n    (box : ∀ i, 0 ≤ x i ∧ x i ≤ 1)\n    (rows : ∀ j, ∑ i, x i*a i j = b j) :\n    ∃ y : ι → ℝ, (∀ i, 0 ≤ y i ∧ y i ≤ 1) ∧\n      (∀ j, ∑ i, y i*a i j = b j) ∧ (∑ i, y i) ≤ ∑ i, x i ∧\n      ((univ : Finset ι).filter (fun i => 0 < y i ∧ y i < 1)).card ≤ Fintype.card κ",
+    "status": "UNVERIFIED",
+    "dependencies": []
+  },
+  {
+    "id": "Erdos708.round_nonnegative_box",
+    "lean_file": "Erdos708/FractionalRounding.lean",
+    "source": "reports/02-density/erdos708-density-and-shifts.md",
+    "location": "§2, rounding a fractional level cover",
+    "statement": "theorem round_nonnegative_box {ι κ : Type*} [Fintype ι] [Fintype κ]\n    (a : ι → κ → ℝ) (b : κ → ℝ) (x : ι → ℝ)\n    (nonneg : ∀ i j, 0 ≤ a i j) (box : ∀ i, 0 ≤ x i ∧ x i ≤ 1)\n    (rows : ∀ j, b j ≤ ∑ i, x i*a i j) :\n    ∃ y : Finset ι, (∀ j, b j ≤ ∑ i ∈ y, a i j) ∧\n      (y.card : ℝ) ≤ (∑ i, x i) + Fintype.card κ",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.sparse_box_solution"
+    ]
+  },
+  {
+    "id": "Erdos708.H_le_fractional_level_cover",
+    "lean_file": "Erdos708/FractionalRounding.lean",
+    "source": "reports/02-density/erdos708-density-and-shifts.md",
+    "location": "§2, rounding a fractional level cover",
+    "statement": "theorem H_le_fractional_level_cover (A : Finset ℕ) (M s : ℕ) (x : ℕ → ℝ)\n    (box : ∀ b ∈ window s M, 0 ≤ x b ∧ x b ≤ 1)\n    (rows : ∀ p, p.Prime → ∀ j, 0 < j → p^j ≤ M →\n      (countLevel A (p^j) : ℝ) ≤ ∑ b ∈ window s M, if p^j ∣ b then x b else 0) :\n    (H M A (window s M) : ℝ) ≤\n      (∑ b ∈ window s M, x b) + ((primesTo M).sigma (exponentsTo M)).card",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.round_nonnegative_box"
+    ]
   }
 ]
