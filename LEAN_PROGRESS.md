@@ -117,3 +117,7 @@ The full build and transitive axiom audit passed for 209 declarations at 39d06bd
 ## Arithmetic moment transfer
 
 The main estimate of Lemma 1 in the joint-threshold report is formalized over an integer budget N = floor X. The floor comparison for each nonempty monomial is combined with a weighted count of feasible monomials. Marking one prime of each product and using the primorial bound gives an explicit constant log 4 in the Chebyshev error. The constant monomial cancels exactly. The signed interpolation measure and its total-variation corollary still need to be connected to this estimate. [Arithmetic moment proof](Erdos708/ArithmeticMoments.lean)
+
+## Anchor-family transfer
+
+The bank union second-moment inequality, reciprocal LCM sum and the resulting finite family transfer inequality (including the exact short-pair contribution) compile in [AnchorFamilies](Erdos708/AnchorFamilies.lean). To finish Theorem 4, instantiate the valuation banks and prove the single-bank and long-pair sieve estimates with uniform constants. The arithmetic moment estimate passed [Lean CI](https://github.com/redlydi/Erdos708-Research/actions/runs/48972660342).

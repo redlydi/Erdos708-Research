@@ -3686,5 +3686,35 @@
       "Erdos708.feasible_monomial_weight_le",
       "Erdos708.canonical_multiple_density"
     ]
+  },
+  {
+    "id": "Erdos708.family_union_second_moment",
+    "lean_file": "Erdos708/AnchorFamilies.lean",
+    "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
+    "location": "§4, family transfer",
+    "statement": "theorem family_union_second_moment {ι β : Type*} [DecidableEq β]\n    (F : Finset ι) (C : ι → Finset β) :\n    (∑ d ∈ F, ((C d).card : ℝ))^2 ≤\n      ((F.biUnion C).card : ℝ)*(∑ d ∈ F, ∑ e ∈ F, ((C d ∩ C e).card : ℝ))",
+    "status": "UNVERIFIED",
+    "dependencies": []
+  },
+  {
+    "id": "Erdos708.anchor_reciprocal_lcm_sum",
+    "lean_file": "Erdos708/AnchorFamilies.lean",
+    "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
+    "location": "§4, family transfer",
+    "statement": "theorem anchor_reciprocal_lcm_sum (P D : Finset ℕ) (F : Finset (Finset ℕ))\n    (primes : ∀ p ∈ P, p.Prime) (base : D ⊆ P) (support : ∀ E ∈ F, E ⊆ P) :\n    (∑ E ∈ F, 1/(((D.prod id).lcm (E.prod id) : ℕ) : ℝ)) ≤\n      (2 : ℝ)^D.card*Real.exp (∑ p ∈ P, (1 : ℝ)/p)/(D.prod id : ℕ)",
+    "status": "UNVERIFIED",
+    "dependencies": []
+  },
+  {
+    "id": "Erdos708.anchor_family_transfer_of_bank_bounds",
+    "lean_file": "Erdos708/AnchorFamilies.lean",
+    "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
+    "location": "§4, family transfer",
+    "statement": "theorem anchor_family_transfer_of_bank_bounds {β : Type*} [DecidableEq β]\n    (P : Finset ℕ) (F : Finset (Finset ℕ)) (C : Finset ℕ → Finset β)\n    (long : Finset ℕ → Finset ℕ → Prop) [DecidableRel long]\n    (primes : ∀ p ∈ P, p.Prime) (support : ∀ D ∈ F, D ⊆ P)\n    (R : ℕ) (rank : ∀ D ∈ F, D.card ≤ R)\n    (H K c : ℝ) (h0 : 0 ≤ H) (k0 : 0 ≤ K) (c0 : 0 ≤ c)\n    (oneBank : ∀ D ∈ F, c*(H/(D.prod id : ℕ)) ≤ (C D).card)\n    (longPair : ∀ D ∈ F, ∀ E ∈ F, long D E →\n      ((C D ∩ C E).card : ℝ) ≤ K*H/(((D.prod id).lcm (E.prod id) : ℕ) : ℝ)) :\n    let S := H*∑ D ∈ F, (1 : ℝ)/((D.prod id : ℕ) : ℝ)\n    let err := ∑ D ∈ F, ∑ E ∈ F.filter (fun E => ¬long D E), ((C D ∩ C E).card : ℝ)\n    (c*S)^2 ≤ ((F.biUnion C).card : ℝ)*\n      (K*(2 : ℝ)^R*Real.exp (∑ p ∈ P, (1 : ℝ)/p)*S+err)",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.family_union_second_moment",
+      "Erdos708.anchor_reciprocal_lcm_sum"
+    ]
   }
 ]
