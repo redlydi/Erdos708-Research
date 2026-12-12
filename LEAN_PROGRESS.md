@@ -1,0 +1,171 @@
+# Formal verification checkpoint
+
+Baseline: PR #2 merged at 1aa9c5f. The 614 source entries in docs/claims.json include 149 status rows, 176 labelled passages and 289 candidate assertions. formal/intake.json points back to each original record. Duplicate links require identical file content and line number. Semantic duplicates, unnamed steps and dependencies across reports still need manual review. Counts of distinct mathematical claims across the corpus remain undetermined.
+
+The historical Window files are byte-identical. Dense708 contains arithmetic endpoint certificates and two general inequalities. The original source files are preserved under archive/sources. Neither collection establishes the asymptotic dense theorem.
+
+## Local kernel replay and build notes
+
+Lean 4.19.0 accepted both distinct historical modules. In the first Mathlib run, the runner accepted the pathwise hinge identity (joint-threshold report, equation 5). The original cache command used filenames relative to the dependency checkout; the project-level command requires dotted module names. The covering proof was revised after the runner exposed an unexpanded cardinality and an ambiguous supremum function. The rooted-half partition proof uses insertion into the lighter bin, tracking every nonempty subset of either bin.
+
+The local Cloud proxy returned HTTP 403 for the Azure Mathlib binary cache. The GitHub runner can access it. Local source builds may take longer. Use the module names in the workflow for targeted cache retrieval.
+
+## Continuation from PR #3
+
+The last failure at e41cf1a concerned the two directions of set equality in H_deficit_formula. Explicit witnesses resolved it. Clean CI subsequently verified the full minimum-deficit identity, the price-lowering inequality and the bounded-factor split, LCM, cube and multiplicity results. The working branch also contains the shift-period argument and a reserved-point proof of the coefficient-two bound for inputs with at most two distinct prime divisors per element.
+
+## Whole atoms, placement and the weighted cap
+
+The large-M report's arithmetic blocks now use a partition of the prime bases, so each full prime power remains intact. The proof removes the least atom before recursion and puts it into the smaller product. Mixed blocks satisfy the integral cube bound, which supplies the uniform capacity for distinct placement. For the finite cubic bound, the remaining task is to account for every postponed singleton atom in the exact deficit formula while keeping one reserved multiple. The asymptotic collision and rounding estimates are still unverified.
+
+The full interval gives H ≤ M. For weighted prices, the Lean proofs now include the direct weak dual bound and the exact comparison with capped prime-base loads. In the latter proof the excess is expressed as nonnegative increments of valuations. Level counts transfer each increment even when target valuations exceed the source cutoff. The LP equality, rounding and the dense moment saving are separate targets.
+
+The CI artifact includes the transitive axiom audit and the graph of local declaration dependencies, including private proof steps. The graphs for the original reports remain incomplete. The source intake tracks 614 entries and seven exact duplicate records. A complete semantic inventory and the count of distinct source claims are pending. The priority targets and their specific prerequisites are in [formal/targets.json](formal/targets.json).
+
+Reproduce with the Lean version in lean-toolchain. Run the module-level Mathlib cache command from [.github/workflows/lean.yml](.github/workflows/lean.yml), then run `lake build` and `python3 formal/audit.py`. The latter writes `formal-evidence.json` with the checked SHA, axiom sets and dependency graph.
+
+The full build and the axiom audit verified all 49 registered public theorems at 0db8213. The source intake now links 30 entries to checked theorems, including the duplicate historical Window entries. [CI evidence](https://github.com/redlydi/Erdos708-Research/actions/runs/47763968842)
+
+## Finite cubic theorem and the additional-label estimate
+
+The finite cubic case is complete. For nonempty A with positive entries at most M and M ≥ (2|A|−1)³, `H_le_two_sub_one_of_cube` proves H ≤ 2|A|−1 uniformly over positive shifted windows. The proof separates slots from numerical block values. The reserved multiple and the images of placed mixed slots pay their levels injectively. Each postponed singleton slot belongs to exactly one prime base, so the sum of residual suprema is at most the number of postponed slots. `tau_le_two_sub_one_of_cube` follows from τ ≤ H. [Cubic proof](Erdos708/Cubic.lean) · [CI at ff338a3](https://github.com/redlydi/Erdos708-Research/actions/runs/47764862323)
+
+The next module proves exact shifted counts and bounds them between floor(M/q) and floor(M/q)+1. It also checks the exact exclusion test for unitary representatives, the collision bound via the lcm, and the sum of the gcd contributions for extracted additional labels. The least-heavy-divisor invariant for pairs of main and final labels, the size estimates for exact lists and the stochastic assignment remain to be formalized. [Proofs](Erdos708/MultipleCounts.lean)
+
+Use `lake env lean Erdos708/Cubic.lean` or `lake env lean Erdos708/MultipleCounts.lean` after building dependencies. The full reproduction still uses `lake build` and `python3 formal/audit.py`.
+
+The full build and axiom audit verified all 58 registered declarations at 9c285ee. [CI evidence](https://github.com/redlydi/Erdos708-Research/actions/runs/47765234137)
+
+## Components for the asymptotic large-M range
+
+Least-heavy extraction terminates at a light source set. Compatible gcds are unitary in both labels. At an earlier extraction, the gcd of a selected main label and a later surviving label must be a proper divisor of the main label. Minimality makes that divisor light at the earlier stage. A fibre count over at most two slots per row then bounds the entire gcd sum per main or final occurrence. [Extraction](Erdos708/Extraction.lean)
+
+Inclusion-exclusion gives the exact cardinality of each unitary list. Termwise multiple-count bounds give the Euler product error and the difference between two shifts, both at most 2^ω(h). Overflow is bounded by the maximum error times the number of types exceeding capacity. [Exact lists](Erdos708/ExactLists.lean)
+
+The collision ratio has an explicit estimate in terms of the two list sizes. Removing the endpoints loses at most two slots per conflict, and the covering deficit after pruning is bounded by the total prime support of the omitted slots. Uniform injective choices have uniform coordinate marginals, and a finite first moment lemma provides an assignment of no more than average cost. [Collision and repair](Erdos708/Collision.lean) · [First moment](Erdos708/FirstMoment.lean)
+
+The next work is to instantiate the actual slot construction, package the independent injection spaces, and prove the divisor estimates and exponent arithmetic with uniform constants. The full asymptotic theorem remains partially formalized. Reproduce the current checkpoint using the targeted cache command in Lean CI, then run `lake build` and `python3 formal/audit.py`.
+
+The full build and transitive axiom audit verified all 80 registered declarations at d52b62f. [CI evidence](https://github.com/redlydi/Erdos708-Research/actions/runs/47767397042)
+
+## Concrete slots and finite covering costs
+
+The original whole-power split and the extraction trace now produce actual factor pairs for each source row. The eligible set consists of nontrivial unitary divisors of original mixed blocks and is closed under further nontrivial unitary divisors. Extracted cofactors are distinct within a group, and the heavy-divisor test gives their quantitative size bound. Every demanded prime power belongs to a slot. [Slot construction](Erdos708/SlotConstruction.lean)
+
+The covering bound is now an explicit function of the omitted mixed slots and the total collision mass. Pruning pays for at most two endpoints per counted pair. The sum of the arithmetic coincidence ratios depends only on the aggregate gcd budget, the number of counted pairs and the maximum label. [Finite collision budget](Erdos708/WeightedCollisions.lean)
+
+For each integer k > 0, the divisor count satisfies d(h)^k ≤ (k^k)^(2^k) h for every h > 0. Large prime bases need no local constant, and a uniform bound for the finitely many smaller prime bases follows by grouping the exponent into k parts. This bounds the inclusion-exclusion error and gives a lower bound for exact-list density. The trimming lemma retains exactly min(multiplicity, capacity) for every type, and the trimmed slots admit assignments injective within each type. For the concrete mixed slots, projection to source rows gives the unitary multiplicity bound. This closes the overflow estimate when the divisor counts and list sizes have uniform bounds. [Divisor growth](Erdos708/DivisorGrowth.lean) · [Trimming](Erdos708/ExactAssignment.lean)
+
+A two-space product count now gives the exact intersection ratio for the coincidence mass of distinct types. Remaining for the large-M theorem are the full chronological gcd aggregation for the constructed slots, the dependent product distribution over all types, and uniform exponent and rounding estimates.
+
+The full build and transitive axiom audit verified all 105 registered declarations at 084c797. [CI evidence](https://github.com/redlydi/Erdos708-Research/actions/runs/47855786836)
+
+## The large-M power saving is complete
+
+For every ε > 0, the kernel checks H(A,I) ≤ 2n + 304 n^(1−cε) at M ≥ n^(3/2+ε), with cε = min(ε,1)/8 and a threshold for n depending only on ε. The chronological extraction rank establishes the global ordered gcd budget. A finite product of independent scramblings preserves within-type injectivity and gives the exact intersection ratio for distinct types. With these in place, the finite bound combines overflow and collision pruning. The exponent calculation uses t = n^(min(ε,1)/32) and rounded parameters W = ceil(M/t⁸), L = ceil(M/(sqrt(n)t⁸)), and B = floor(t). [Finite bound](Erdos708/LargeM.lean) · [Uniform power saving](Erdos708/LargeMAsymptotic.lean)
+
+Translation by a common multiple of the tested levels extends the covering bound to every integer interval, including those containing zero. The same extension gives the cubic bound. The signed product reduction sums valuations over the original indices, so opposite signs with equal absolute values are both counted. It also handles a selected zero directly. [Signed objectives and bounds](Erdos708/SignedWindow.lean)
+
+For the next range with polynomially bounded shifts, the cofactor multiplicity bound W·h·μ(h) ≤ Mn and the resulting expected pointwise load bound are checked. The next step is to retain the common-atom square bound through the unitary-divisor construction and use it to bound nonadditional collisions. The strict dense extension, shift certificates and global inequality (11) retain their previous status. [Bounded-shift load](Erdos708/BoundedShiftLoad.lean)
+
+The full build and transitive axiom audit verified all 128 registered declarations at 925ac0b. [CI evidence](https://github.com/redlydi/Erdos708-Research/actions/runs/47862429888)
+
+## Polynomially bounded shifts
+
+The full power-saving proof for Theorem 2 is in `Erdos708/PolynomialShift.lean`. The finite proof retains the whole-prime-power square bound through unitary divisors. Compatible, overlapping main/final labels then have lcm at most M. Additional collisions are bounded by averaging the pointwise load over each first exact list. The argument uses the shared mixed-slot trimming estimate. Taking W = L = ceil(M/t⁸), B = floor(t), and t = n^(min(ε,1)/32) gives the bound 2n + 352 n^(1−min(ε,1)/8). The threshold in n is uniform in the source and shift for fixed ε and K. The period is the lcm of 1 through M and the periodic statement accepts real K ≥ 1. [Finite proof](Erdos708/BoundedShiftLoad.lean) · [Asymptotic and periodic proof](Erdos708/PolynomialShift.lean)
+
+Lean CI built the full project and audited all 140 public declarations at addf398. [CI evidence](https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030)
+
+## Arithmetic shift certificates
+
+For the certificate theorem in the residue report, the congruence transfers a divisor of both F(s) and s+i to a divisor of the nonzero integer |F(−i)|. Its size is at most (D+1)M^(D+K). A nonzero polynomial removes at most D target points, and the per-label list lower bound and overflow estimate include this loss. The certificate pointwise load is bounded by the divisor count of |F(−i)|. Trimming and independent injections can now use restricted lists contained in the exact lists. [Arithmetic proofs](Erdos708/ResidueCertificates.lean) · [Restricted-list assignments](Erdos708/IndependentAssignment.lean)
+
+Next, construct the trimmed mixed-slot set with `trim_to_capacities` and `total_overflow_bound` for `certificateExactList`. Average `certificate_additional_point_load` over the first restricted list and assemble with the short-lcm estimate for the main/final pairs. Apply `H_le_supported_list_ratios`. For the exponent substitution, cap |F(−i)| by (D+1)n^(4(D+K)) after the cubic case and use `divisor_count_power_bound`. The theorem must quantify uniformly over certificates and also cover the weakened hypothesis that each additional mixed label divides F(s). Reproduce this checkpoint with `lake env lean Erdos708/ResidueCertificates.lean` after `lake build`, then run `python3 formal/audit.py`.
+
+The uniform arithmetic-certificate covering estimate is now in `Erdos708/ResidueAsymptotic.lean`. Its constant is 1376 and the saving is min(ε,1)/8. The size threshold depends only on ε, the degree cap D and the coefficient exponent K. The shift and polynomial may vary with the source. The proof uses the same W = L = ceil(M/t⁸) as for bounded shifts and applies the divisor bound to the certificate value, with a separate cubic case. The weaker form takes an extraction at that cutoff and needs divisibility only for its additional mixed labels. [Asymptotic proof](Erdos708/ResidueAsymptotic.lean)
+
+The next target is weighted stability (§2 of the residue report). The finite comparison of objectives uses the sum of the weights of the deleted entries. Jensen bounds that sum by m log(eM/m) once the uniform exponential moment for the chosen weights is available. To obtain the moment bound, first bound the price mean μ for nonnegative objective values at density at most one half using the first and second valuation moments.
+
+Lean CI built the full project and audited all 163 public declarations at 0645bff. [CI evidence](https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114)
+
+## Weighted stability
+
+The finite objective comparison, target domination for weighted valuations, and the argument bounding the price mean from the first and second moments are in `Erdos708/WeightedStability.lean`. Jensen gives the logarithmic deletion estimate from an exponential moment, and the comparison applies it to the two objectives at the same prices. [Weighted stability components](Erdos708/WeightedStability.lean)
+
+To verify the full theorem, prove the unshifted bank's lower first moment and upper second moment for μ = Σ wₚ/(p−1). Then prove the exponential moment for a fixed 0 < θ < log 2 by the nonnegative divisor expansion in the report. The supremum argument is now in `weightedOptimum_stability_of_moment` and only needs moment control at weights giving a nonnegative objective. The absolute stability constant and overlap corollary remain pending.
+
+The full build and transitive axiom audit passed for 171 declarations at 5f15fa7. [CI evidence](https://github.com/redlydi/Erdos708-Research/actions/runs/48968340938)
+
+The canonical bank now has checked finite floor bounds for the valuation first moment and the geometric mixed second moment for distinct primes. The diagonal valuation moment is at most 3/(p−1). Together with the distinct-prime bound, this gives the full upper second moment μ²+3μ for any prices in the unit cube. The next arithmetic steps are to sum the first-moment floor losses and geometric tails uniformly, using the fact that each prime contributes only its positive levels pʲ ≤ M, and to prove the divisor expansion for the exponential moment. [Arithmetic valuation moments](Erdos708/ValuationMoments.lean)
+
+The full build and transitive axiom audit passed for 181 declarations at d8a1e92. [CI evidence](https://github.com/redlydi/Erdos708-Research/actions/runs/48968906903)
+
+The weighted first moment now has uniform lower bound μ−3. The finite floor loss is at most one, since the prime-power layers inject into [1,M], and the geometric tails add at most two. This absolute error suffices for the stability conclusion. The general nonnegative divisor expansion also bounds the canonical average of a product of layer sums by the product of the local reciprocal-modulus sums. [Lower first moment](Erdos708/WeightedFirstMoment.lean) · [Divisor expansion](Erdos708/DivisorExpansion.lean)
+
+The weighted stability theorem in §2 of the residue report is proved in `weighted_optimum_stability`. The common price cube consists of all primes at most M. For sources occupying at most half of [1,M], the total price mean of any nonnegative objective is at most 32. At θ = log(3/2), expansion by divisors and the exponential secant bound give a canonical exponential moment at most exp(μ). The resulting deletion error is bounded by (32/θ)m log(eM/m). A square-root corollary gives an error at most (64/θ)√(mM). The moment proof uses an absolute first-moment error of three. The report's sharper vanishing error, LP rounding, and the overlap corollary still require separate proofs. [Exponential moment](Erdos708/WeightedExponential.lean) · [Weighted stability proof](Erdos708/WeightedStabilityProof.lean)
+
+The full build and transitive axiom audit passed for 195 declarations at d60d9d8. [CI evidence](https://github.com/redlydi/Erdos708-Research/actions/runs/48970297880)
+
+For the overlap corollary, a Boolean rule with k divisibility tests has discrepancy at most 3^k between equal-length banks, even after conditioning on another divisor. This follows by splitting on one test and taking three smaller discrepancies. Applying the repair identity gives the finite covering bound for the Boolean bank. Weighted stability transfers this to the weighted optimum of a source with omissions. The normalized square-root error vanishes when m/n tends to zero and M/n is bounded. The remaining step for the full product-divisibility corollary is the LP upper bound for τ by the weighted optimum plus the prime-support count. [Boolean-bank estimates](Erdos708/BooleanDivisibility.lean)
+
+The finite box rounding used for the strict dense extension is checked. A column dependence supplies a direction preserving every row total. Orienting the direction by total cost and moving to the first box boundary reduces the number of fractional entries without increasing cost. This gives a sparse feasible solution and rounds a prime-power fractional cover at cost at most the number of levels. [Fractional rounding](Erdos708/FractionalRounding.lean)
+
+The finite dense reduction selects the first saturated exponent for each prime and assigns weight one on the union of its multiples. The reciprocal sum controls the union size, and there are at most π(M)+⌊√M⌋⌊log₂ M⌋ level constraints. Consequently a reciprocal-sum gap ρ gives H ≤ [1−(1−t)ρ]M + 2π(M) + ⌊√M⌋⌊log₂ M⌋. The uniform near-saturation gap is still needed for the strict dense extension. The arithmetic inputs are the normalized second moment, the vanishing third factorial moment, and the reciprocal-prime bound in the middle band. [Dense reduction](Erdos708/DenseRounding.lean)
+
+The full build and transitive axiom audit passed for 209 declarations at 39d06bd. [CI evidence](https://github.com/redlydi/Erdos708-Research/actions/runs/48971322037)
+
+## Arithmetic moment transfer
+
+The main estimate of Lemma 1 in the joint-threshold report is formalized over an integer budget N = floor X. The floor comparison for each nonempty monomial is combined with a weighted count of feasible monomials. Marking one prime of each product and using the primorial bound gives an explicit constant log 4 in the Chebyshev error. The constant monomial cancels exactly. The signed interpolation measure and its total-variation corollary still need to be connected to this estimate. [Arithmetic moment proof](Erdos708/ArithmeticMoments.lean)
+
+## Anchor-family transfer
+
+The bank union second-moment inequality, reciprocal LCM sum and the resulting finite family transfer inequality (including the exact short-pair contribution) compile in [AnchorFamilies](Erdos708/AnchorFamilies.lean). To finish Theorem 4, instantiate the valuation banks and prove the single-bank and long-pair sieve estimates with uniform constants. The arithmetic moment estimate passed [Lean CI](https://github.com/redlydi/Erdos708-Research/actions/runs/48972660342).
+
+The [interpolation module](Erdos708/Interpolation.lean) reconstructs a function on the canonical divisor mask by Boolean inversion. It proves the lower-hinge specialization with coefficient base 2 via paired differences and the uniform epsilon statement of Lemma 1. The prime cutoff depends only on K and epsilon. This does not prove the independent-law comparison (3) or the subsequent signed-measure total-variation assertion.
+
+## Near-saturation moments
+
+[DenseSaturationMoments](Erdos708/DenseSaturationMoments.lean) proves the canonical second moment with both the diagonal correction and the entire squared mass of any subfamily whose distinct products exceed M. The finite rigidity inequality bounds these losses and E[(Z−2Y)²] jointly by S+S²−4t(S−|Q|/M)+2. Next use Cauchy with the first moment to force S → 1 in a countersequence, bound the third factorial moment via the fourth moment, and estimate the middle band. No unconditional strict dense extension is claimed.
+
+## Global criterion
+
+[FiniteQuota](Erdos708/FiniteQuota.lean) proves exact one-quota duality in the last step of (9), with attained optima, for arbitrary real profits and nonnegative weights and budget. A common ratio cutoff and fractional participation at ties give equality. The profile minorant LP, the exchange of max and min, and the final assembly of (8)–(9) remain outstanding.
+
+## Checkpoint at 3437ea6
+
+[Full build and axiom audit](https://github.com/redlydi/Erdos708-Research/actions/runs/49003377035) verified 223 public declarations. [Result table](docs/key-results.md) covers the eight priorities and additional report families. The register adds explicit product LP and overlap targets. Lemma 1 through line 35 is complete. The total variation claim after it remains separate.
+
+Next prioritize the dense countersequence in §1 and product LP strong duality, which also unlocks the overlap corollary. Reuse the finite bounds above. Run `lake build` and `python3 formal/audit.py`. For a single module run `lake env lean Erdos708/DenseSaturationMoments.lean`.
+
+## Compact affine minimax
+
+[Minimax](Erdos708/Minimax.lean) proves the threshold form of minimax by separating finite payoff vectors from the negative orthant and using compactness. The minimizing set is compact and both domains are convex. The maximizing set may be unbounded. The local build and axiom audit passed. This supplies the minimax step for the valuation LP and is available for the profile comparison, whose payoff still needs to be instantiated.
+
+## Product LP and integer repair
+
+[ProductLP](Erdos708/ProductLP.lean) proves equality and attainment for the valuation program and its price objective. For each selection the least nonnegative slack equals the positive part of its deficit. [ProductRounding](Erdos708/ProductRounding.lean) rounds with at most one extra point per prime. It uses the full window's divisibility to supply missing valuations and charges at most the total integer deficit for repair. Together the proofs give Q ≤ τ ≤ Q + π(M) for every shift. The local build and axiom audit passed.
+
+## Overlap corollary
+
+[Overlap](Erdos708/Overlap.lean) now proves the finite price-to-integer bound and the asymptotic corollary for varying Boolean formulas, including overlapping tests. The prime count follows by splitting at the square root and using the primorial inequality. The final threshold is uniform over shifts. The hypotheses are the linear size bound, half-density, sublinear omissions, Boolean-bank size at most (2+o(1))n and 3^k=o(log M).
+
+## Global minimax in matrix form
+
+[MomentDuality](Erdos708/MomentDuality.lean) and [GlobalCriterion](Erdos708/GlobalCriterion.lean) prove the boxed minorant duality for arbitrary nonnegative competing measures, the shared-price hinge exchange, attainment of the two inner minima, and exact equality of the outer suprema. Rows are profile/mask pairs and monomial columns belong to individual profiles. A constant fixed at zero uses a zero box radius. The quota budget is nonnegative, as required for the feasible set of prices to be nonempty. Inequality (11) is outside this identity.
+
+The [profile theorem](Erdos708/ProfileCriterion.lean) identifies the block-matrix optimum with the sum of individual profile optima in (8). Columns in separate profiles have independent bounds. Only the label prices and their quota are shared. For unequal sizes, pad unused coefficient slots with radius zero and unused rows with zero incidence and zero source and canonical mass. All proofs passed the local axiom audit.
+
+## Higher moments in the dense reduction
+
+[DenseFactorial](Erdos708/DenseFactorial.lean) counts ordered distinct tuples with explicit floor loss, proves the fourth moment bound and controls the third factorial moment by Cauchy. [DenseMass](Erdos708/DenseMass.lean) bounds (4t−3)S by 1+4t|Q|/M and simultaneously controls the reciprocal masses of the large and small subfamilies. These proofs pass the local kernel and axiom checks.
+
+[DenseGap](Erdos708/DenseGap.lean) proves the uniform gap from a middle-band estimate, including the limit contradiction, prime count, small-modulus floor error, sublinear level rounding term, and choice of the dense extension constant. Both final statements in that module are conditional on PrimePowerMiddleBand. The local build and audit passed.
+
+## Unconditional strict dense extension
+
+[PrimeLog](Erdos708/PrimeLog.lean) proves the weighted prime sum differs from log N by an absolute constant using the factorial and primorial. [PrimeBand](Erdos708/PrimeBand.lean) uses eight geometric strips in log p to bound the prime contribution by 0.992 and an explicit telescoping sum for the higher-power contribution. This proves PrimePowerMiddleBand with eventual bound 0.996 and discharges the last hypothesis of strict_dense_of_band. These numerical bounds are internal estimates in place of the report's invocation of Mertens. They do not give an explicit extension constant c. Lean accepted strict_dense_extension for all natural shifts with only the three permitted foundational axioms.
+
+## Slow-density inputs
+
+[CappedMoments](Erdos708/CappedMoments.lean) verifies the mean error, second moment, exponential estimate (2), mean bound 8 and the subset entropy inequality of §2. The common increment cutoff J can be any integer at least M. This includes the full finite increment support of min(j z_p,1) once J is chosen sufficiently large for all positive prices. The theorem allows general monotone capped weights and states its conclusion for each such truncation. The profile and sieve arguments in §§3–8 are separate.
