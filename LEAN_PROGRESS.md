@@ -123,3 +123,7 @@ The main estimate of Lemma 1 in the joint-threshold report is formalized over an
 The bank union second-moment inequality, reciprocal LCM sum and the resulting finite family transfer inequality (including the exact short-pair contribution) compile in [AnchorFamilies](Erdos708/AnchorFamilies.lean). To finish Theorem 4, instantiate the valuation banks and prove the single-bank and long-pair sieve estimates with uniform constants. The arithmetic moment estimate passed [Lean CI](https://github.com/redlydi/Erdos708-Research/actions/runs/48972660342).
 
 The [interpolation module](Erdos708/Interpolation.lean) reconstructs a function on the canonical divisor mask by Boolean inversion. It proves the lower-hinge specialization with coefficient base 2 via paired differences and the uniform epsilon statement of Lemma 1. The prime cutoff depends only on K and epsilon. This does not prove the independent-law comparison (3) or the subsequent signed-measure total-variation assertion.
+
+## Near-saturation moments
+
+[DenseSaturationMoments](Erdos708/DenseSaturationMoments.lean) proves the canonical second moment with both the diagonal correction and the entire squared mass of any subfamily whose distinct products exceed M. The finite rigidity inequality bounds these losses and E[(Z−2Y)²] jointly by S+S²−4t(S−|Q|/M)+2. Next use Cauchy with the first moment to force S → 1 in a countersequence, bound the third factorial moment via the fourth moment, and estimate the middle band. No unconditional strict dense extension is claimed.

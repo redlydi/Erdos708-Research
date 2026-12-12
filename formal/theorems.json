@@ -3759,5 +3759,28 @@
     "dependencies": [
       "Erdos708.lower_hinge_moment_transfer"
     ]
+  },
+  {
+    "id": "Erdos708.canonical_saturation_second_moment",
+    "lean_file": "Erdos708/DenseSaturationMoments.lean",
+    "source": "reports/02-density/erdos708-density-and-shifts.md",
+    "location": "§1, near saturation",
+    "statement": "theorem canonical_saturation_second_moment (M : ℕ) (mp : 0 < M) (Q T : Finset ℕ)\n    (sub : T ⊆ Q) (pos : ∀ q ∈ Q, 0 < q)\n    (cop : ∀ q ∈ Q, ∀ r ∈ Q, q ≠ r → Nat.Coprime q r)\n    (large : ∀ q ∈ T, ∀ r ∈ T, q ≠ r → M < q*r) :\n    let S := ∑ q ∈ Q, (1 : ℝ)/q\n    (∑ b ∈ window 0 M, (saturationLoad Q b)^2)/(M : ℝ) ≤\n      S+S^2-(∑ q ∈ T, (1 : ℝ)/q)^2-∑ q ∈ Q \\ T, ((1 : ℝ)/q)^2",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.canonical_multiple_density"
+    ]
+  },
+  {
+    "id": "Erdos708.saturation_rigidity",
+    "lean_file": "Erdos708/DenseSaturationMoments.lean",
+    "source": "reports/02-density/erdos708-density-and-shifts.md",
+    "location": "§1, near saturation",
+    "statement": "theorem saturation_rigidity (M : ℕ) (mp : 0 < M) (Q T A : Finset ℕ)\n    (sub : T ⊆ Q) (pos : ∀ q ∈ Q, 0 < q)\n    (cop : ∀ q ∈ Q, ∀ r ∈ Q, q ≠ r → Nat.Coprime q r)\n    (large : ∀ q ∈ T, ∀ r ∈ T, q ≠ r → M < q*r)\n    (bank : A ⊆ window 0 M) (half : 2*A.card ≤ M)\n    (t : ℝ) (ht : 0 ≤ t)\n    (sat : ∀ q ∈ Q, t*(countLevel (window 0 M) q : ℝ) ≤ countLevel A q) :\n    let S := ∑ q ∈ Q, (1 : ℝ)/q\n    (∑ b ∈ window 0 M, (saturationLoad Q b - if b ∈ A then 2 else 0)^2)/(M : ℝ)\n      + (∑ q ∈ T, (1 : ℝ)/q)^2 + (∑ q ∈ Q \\ T, ((1 : ℝ)/q)^2) ≤\n      S+S^2-4*t*(S-Q.card/(M : ℝ))+2",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.canonical_multiple_density",
+      "Erdos708.canonical_saturation_second_moment"
+    ]
   }
 ]
