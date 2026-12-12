@@ -3146,5 +3146,47 @@
     ],
     "commit": "d8a1e922b25ebbc895e2cf679c462ff3e1cc2290",
     "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48968906903"
+  },
+  {
+    "id": "Erdos708.total_prime_power_layers_le",
+    "lean_file": "Erdos708/WeightedFirstMoment.lean",
+    "source": "reports/02-density/erdos708-residue-certificates.md",
+    "location": "§2, stability of the weighted optimum",
+    "statement": "theorem total_prime_power_layers_le (M : ℕ) (P : Finset ℕ) (mp : 0 < M)\n    (primes : ∀ p ∈ P, p.Prime) : (∑ p ∈ P, Nat.log p M) ≤ M",
+    "status": "UNVERIFIED",
+    "dependencies": []
+  },
+  {
+    "id": "Erdos708.reciprocal_layers_log_lower",
+    "lean_file": "Erdos708/WeightedFirstMoment.lean",
+    "source": "reports/02-density/erdos708-residue-certificates.md",
+    "location": "§2, stability of the weighted optimum",
+    "statement": "theorem reciprocal_layers_log_lower (M p : ℕ) (mp : 0 < M) (pp : p.Prime) :\n    1/((p : ℝ)-1) - 2/(M : ℝ) ≤ ∑ j ∈ Icc 1 (Nat.log p M), 1/(p : ℝ)^j",
+    "status": "UNVERIFIED",
+    "dependencies": []
+  },
+  {
+    "id": "Erdos708.canonical_load_first_moment_lower",
+    "lean_file": "Erdos708/WeightedFirstMoment.lean",
+    "source": "reports/02-density/erdos708-residue-certificates.md",
+    "location": "§2, stability of the weighted optimum",
+    "statement": "theorem canonical_load_first_moment_lower (M : ℕ) (P : Finset ℕ) (w : ℕ → ℝ)\n    (mp : 0 < M) (primes : ∀ p ∈ P, p.Prime) (rangeP : ∀ p ∈ P, p ≤ M)\n    (weights : ∀ p ∈ P, 0 ≤ w p ∧ w p ≤ 1) :\n    let μ",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.canonical_valuation_first_moment",
+      "Erdos708.total_prime_power_layers_le",
+      "Erdos708.reciprocal_layers_log_lower"
+    ]
+  },
+  {
+    "id": "Erdos708.canonical_divisor_layer_product",
+    "lean_file": "Erdos708/DivisorExpansion.lean",
+    "source": "reports/02-density/erdos708-residue-certificates.md",
+    "location": "§2, stability of the weighted optimum",
+    "statement": "theorem canonical_divisor_layer_product (M : ℕ) (P : Finset ℕ) (J : ℕ → ℕ)\n    (c : ℕ → ℕ → ℝ) (mp : 0 < M) (primes : ∀ p ∈ P, p.Prime)\n    (nonneg : ∀ p ∈ P, ∀ j ∈ range (J p+1), 0 ≤ c p j) :\n    (∑ b ∈ window 0 M, ∏ p ∈ P, ∑ j ∈ range (J p+1), if p^j ∣ b then c p j else 0)/M ≤\n      ∏ p ∈ P, ∑ j ∈ range (J p+1), c p j/(p : ℝ)^j",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.canonical_multiple_density"
+    ]
   }
 ]

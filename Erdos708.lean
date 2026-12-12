@@ -36,3 +36,5 @@ import Erdos708.ResidueCertificates
 import Erdos708.ResidueAsymptotic
 import Erdos708.WeightedStability
 import Erdos708.ValuationMoments
+import Erdos708.WeightedFirstMoment
+import Erdos708.DivisorExpansion
