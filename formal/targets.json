@@ -159,12 +159,14 @@
     "verified_components": [
       "Erdos708.weightedOptimum_stability_of_moment",
       "Erdos708.price_mean_le_of_half_density",
-      "Erdos708.weighted_load_unshifted_le_shifted"
+      "Erdos708.weighted_load_unshifted_le_shifted",
+      "Erdos708.canonical_valuation_first_moment",
+      "Erdos708.canonical_load_second_moment"
     ],
-    "next_goal": "Prove the uniform arithmetic first and second moments and the exponential moment on the canonical bank from the divisor expansion. The supremum reduction is verified.",
+    "next_goal": "Prove the uniform lower first moment and the exponential moment on the canonical bank using the nonnegative divisor expansion. The upper second moment and supremum reduction are verified.",
     "required_inputs": [],
-    "commit": "5f15fa77750e9a55bdd8a0d0720d6dafd3d26e9b",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48968340938"
+    "commit": "d8a1e922b25ebbc895e2cf679c462ff3e1cc2290",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48968906903"
   },
   {
     "id": "anchor-family",

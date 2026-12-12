@@ -97,3 +97,5 @@ To verify the full theorem, prove the unshifted bank's lower first moment and up
 The full build and transitive axiom audit passed for 171 declarations at 5f15fa7. [CI evidence](https://github.com/redlydi/Erdos708-Research/actions/runs/48968340938)
 
 The canonical bank now has checked finite floor bounds for the valuation first moment and the geometric mixed second moment for distinct primes. The diagonal valuation moment is at most 3/(p−1). Together with the distinct-prime bound, this gives the full upper second moment μ²+3μ for any prices in the unit cube. The next arithmetic steps are to sum the first-moment floor losses and geometric tails uniformly, using the fact that each prime contributes only its positive levels pʲ ≤ M, and to prove the divisor expansion for the exponential moment. [Arithmetic valuation moments](Erdos708/ValuationMoments.lean)
+
+The full build and transitive axiom audit passed for 181 declarations at d8a1e92. [CI evidence](https://github.com/redlydi/Erdos708-Research/actions/runs/48968906903)

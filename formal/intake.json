@@ -1525,7 +1525,10 @@
     "source_id": "reports/02-density/erdos708-residue-certificates.md@9",
     "role": "candidate assertion",
     "duplicate_of": null,
-    "status": "UNVERIFIED"
+    "status": "FORMALLY VERIFIED",
+    "target": "arithmetic-certificates",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114",
+    "commit": "0645bffd51846c307479938dee5498b5f548c348"
   },
   {
     "source_id": "reports/02-density/erdos708-residue-certificates.md@21",
@@ -1543,7 +1546,10 @@
     "source_id": "reports/02-density/erdos708-residue-certificates.md@29",
     "role": "candidate assertion",
     "duplicate_of": null,
-    "status": "UNVERIFIED"
+    "status": "PARTIALLY FORMALIZED",
+    "target": "weighted-stability",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48968906903",
+    "commit": "d8a1e922b25ebbc895e2cf679c462ff3e1cc2290"
   },
   {
     "source_id": "reports/02-density/erdos708-residue-certificates.md@39",
