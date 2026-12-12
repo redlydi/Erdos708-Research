@@ -4052,5 +4052,17 @@
       "Erdos708.minorant_minimum",
       "Erdos708.extension_minimum"
     ]
+  },
+  {
+    "id": "Erdos708.profile_global_minimax",
+    "lean_file": "Erdos708/ProfileCriterion.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§5, finite global criterion",
+    "statement": "theorem profile_global_minimax (M : A → R → D → ℝ) (B : A → R → L → ℝ)\n    (c : A → D → ℝ) (hc : ∀ a, 0 ≤ c a) (μ s : A → R → ℝ) (t : A → ℝ)\n    (b : L → ℝ) (hb : 0 ≤ b) (m : ℝ) (hm : 0 ≤ m) :\n    sSup ((fun w => (∑ a, sourcePrice (B a) (fun _ => t a) (s a) w) -\n      ∑ a, sSup (profileValues (M a) (B a) (c a) (μ a) (fun _ => t a) w)) '' quotaPrices b m) =\n    sSup ((fun ν => sInf (extensionCosts (profileMatrix M) (Function.uncurry B)\n      (Function.uncurry c) (Function.uncurry μ) (fun r => t r.1) (Function.uncurry s) b m ν))\n      '' Set.Ici 0)",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.minorant_minimum",
+      "Erdos708.global_minimax_value"
+    ]
   }
 ]

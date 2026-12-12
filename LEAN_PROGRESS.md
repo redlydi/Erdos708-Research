@@ -153,3 +153,5 @@ Next prioritize the dense countersequence in §1 and product LP strong duality, 
 ## Global minimax in matrix form
 
 [MomentDuality](Erdos708/MomentDuality.lean) and [GlobalCriterion](Erdos708/GlobalCriterion.lean) prove the boxed minorant duality for arbitrary nonnegative competing measures, the shared-price hinge exchange, attainment of the two inner minima, and exact equality of the outer suprema. Rows are profile/mask pairs and monomial columns belong to individual profiles. A constant fixed at zero uses a zero box radius. The quota budget is nonnegative, as required for the feasible set of prices to be nonempty. Inequality (11) is outside this identity.
+
+The [profile theorem](Erdos708/ProfileCriterion.lean) identifies the block-matrix optimum with the sum of individual profile optima in (8). Columns in separate profiles have independent bounds. Only the label prices and their quota are shared. For unequal sizes, pad unused coefficient slots with radius zero and unused rows with zero incidence and zero source and canonical mass. All proofs passed the local axiom audit.

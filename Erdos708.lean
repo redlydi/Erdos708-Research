@@ -54,3 +54,4 @@ import Erdos708.ProductRounding
 import Erdos708.Overlap
 import Erdos708.MomentDuality
 import Erdos708.GlobalCriterion
+import Erdos708.ProfileCriterion
