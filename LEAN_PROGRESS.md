@@ -141,3 +141,7 @@ Next prioritize the dense countersequence in §1 and product LP strong duality, 
 ## Compact affine minimax
 
 [Minimax](Erdos708/Minimax.lean) proves the threshold form of minimax by separating finite payoff vectors from the negative orthant and using compactness. The minimizing set is compact and both domains are convex. The maximizing set may be unbounded. The local build and axiom audit passed. This supplies the minimax step for the valuation LP and is available for the profile comparison, whose payoff still needs to be instantiated.
+
+## Product LP and integer repair
+
+[ProductLP](Erdos708/ProductLP.lean) proves equality and attainment for the valuation program and its price objective. For each selection the least nonnegative slack equals the positive part of its deficit. [ProductRounding](Erdos708/ProductRounding.lean) rounds with at most one extra point per prime. It uses the full window's divisibility to supply missing valuations and charges at most the total integer deficit for repair. Together the proofs give Q ≤ τ ≤ Q + π(M) for every shift. The local build and axiom audit passed.

@@ -3900,5 +3900,42 @@
     "statement": "theorem affine_minimax {E F : Type*} [AddCommGroup E] [Module ℝ E]\n    [TopologicalSpace E] [AddCommGroup F] [Module ℝ F]\n    {X : Set E} {Y : Set F} (nx : X.Nonempty) (cx : Convex ℝ X)\n    (kx : IsCompact X) (cy : Convex ℝ Y) (f : E → F → ℝ)\n    (cont : ∀ y, Continuous (fun x => f x y))\n    (ax : ∀ x z y (a b : ℝ), a+b = 1 →\n      f (a • x + b • z) y = a*f x y+b*f z y)\n    (ay : ∀ x y z (a b : ℝ), a+b = 1 →\n      f x (a • y + b • z) = a*f x y+b*f x z)\n    (K : ℝ) (h : ∀ y ∈ Y, ∃ x ∈ X, f x y ≤ K) :\n    ∃ x ∈ X, ∀ y ∈ Y, f x y ≤ K",
     "status": "UNVERIFIED",
     "dependencies": []
+  },
+  {
+    "id": "Erdos708.product_lp_duality",
+    "lean_file": "Erdos708/ProductLP.lean",
+    "source": "reports/02-density/erdos708-density-and-shifts.md",
+    "location": "§2, product LP duality and repair",
+    "statement": "theorem product_lp_duality (A I P : Finset ℕ) :\n    (∃ w : ℕ → ℝ, (∀ p ∈ P, 0 ≤ w p ∧ w p ≤ 1) ∧\n      weightedOptimum A I P =\n        objective A I (load P (fun b p => (b.factorization p : ℝ)) w)) ∧\n    (∃ x : ℕ → ℝ, (∀ b ∈ I, 0 ≤ x b ∧ x b ≤ 1) ∧\n      productLPCost A I P x = weightedOptimum A I P) ∧\n    (∀ x : ℕ → ℝ, (∀ b ∈ I, 0 ≤ x b ∧ x b ≤ 1) →\n      weightedOptimum A I P ≤ productLPCost A I P x)",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.affine_minimax"
+    ]
+  },
+  {
+    "id": "Erdos708.tau_le_valuation_repair",
+    "lean_file": "Erdos708/ProductRounding.lean",
+    "source": "reports/02-density/erdos708-density-and-shifts.md",
+    "location": "§2, product LP duality and repair",
+    "statement": "theorem tau_le_valuation_repair (A : Finset ℕ) (M s : ℕ) (B : Finset ℕ)\n    (bounds : ∀ a ∈ A, 0 < a ∧ a ≤ M) (sub : B ⊆ window s M) :\n    tau A (window s M) ≤ B.card + ∑ p ∈ primesTo M,\n      ((∑ a ∈ A, a.factorization p) - ∑ b ∈ B, b.factorization p)",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.admissible_of_covers",
+      "Erdos708.whole_window_covers"
+    ]
+  },
+  {
+    "id": "Erdos708.product_lp_sandwich",
+    "lean_file": "Erdos708/ProductRounding.lean",
+    "source": "reports/02-density/erdos708-density-and-shifts.md",
+    "location": "§2, product LP duality and repair",
+    "statement": "theorem product_lp_sandwich (A : Finset ℕ) (M s : ℕ)\n    (bounds : ∀ a ∈ A, 0 < a ∧ a ≤ M) :\n    weightedOptimum A (window s M) (primesTo M) ≤ (tau A (window s M) : ℝ) ∧\n    (tau A (window s M) : ℝ) ≤ weightedOptimum A (window s M) (primesTo M) +\n      (primesTo M).card",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.weightedOptimum_le_tau",
+      "Erdos708.product_lp_duality",
+      "Erdos708.round_nonnegative_box",
+      "Erdos708.tau_le_valuation_repair"
+    ]
   }
 ]

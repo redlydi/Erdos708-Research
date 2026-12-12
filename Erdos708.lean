@@ -49,3 +49,5 @@ import Erdos708.Interpolation
 import Erdos708.DenseSaturationMoments
 import Erdos708.FiniteQuota
 import Erdos708.Minimax
+import Erdos708.ProductLP
+import Erdos708.ProductRounding
