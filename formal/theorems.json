@@ -4240,5 +4240,44 @@
       "Erdos708.canonical_multiple_density",
       "Erdos708.reciprocal_layers_le"
     ]
+  },
+  {
+    "id": "Erdos708.capped_exponential_moment",
+    "lean_file": "Erdos708/CappedMoments.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§2, capped mean and entropy",
+    "statement": "theorem capped_exponential_moment (M J : ℕ) (P : Finset ℕ) (w : ℕ → ℕ → ℝ)\n    (mp : 0 < M) (mj : M ≤ J) (primes : ∀ p ∈ P, p.Prime)\n    (zero : ∀ p ∈ P, w p 0 = 0) (mono : ∀ p ∈ P, Monotone (w p))\n    (cap : ∀ p ∈ P, ∀ j, w p j ≤ 1) :\n    (∑ b ∈ window 0 M, exp (cappedLoad P w b))/M ≤\n      exp (exp 1 * ∑ p ∈ P, priceMass w J p)",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.canonical_divisor_layer_product"
+    ]
+  },
+  {
+    "id": "Erdos708.capped_moments",
+    "lean_file": "Erdos708/CappedMoments.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§2, capped mean and entropy",
+    "statement": "theorem capped_moments (M J : ℕ) (P : Finset ℕ) (w : ℕ → ℕ → ℝ)\n    (mp : 0 < M) (mj : M ≤ J) (primes : ∀ p ∈ P, p.Prime)\n    (zero : ∀ p ∈ P, w p 0 = 0) (mono : ∀ p ∈ P, Monotone (w p))\n    (cap : ∀ p ∈ P, ∀ j, w p j ≤ 1) :\n    let μ := ∑ p ∈ P, priceMass w J p\n    let Z := cappedLoad P w\n    μ-(P.card:ℝ)/M ≤ (∑ b ∈ window 0 M, Z b)/M ∧\n      (∑ b ∈ window 0 M, (Z b)^2)/M ≤ μ^2+μ",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.canonical_multiple_density",
+      "Erdos708.canonical_divisor_layer_product"
+    ]
+  },
+  {
+    "id": "Erdos708.capped_mean_and_entropy",
+    "lean_file": "Erdos708/CappedMoments.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§2, capped mean and entropy",
+    "statement": "theorem capped_mean_and_entropy (M J s : ℕ) (A P : Finset ℕ) (w : ℕ → ℕ → ℝ)\n    (mp : 0 < M) (mj : M ≤ J) (primes : ∀ p ∈ P, p.Prime)\n    (size : P.card ≤ M) (zero : ∀ p ∈ P, w p 0 = 0) (mono : ∀ p ∈ P, Monotone (w p))\n    (cap : ∀ p ∈ P, ∀ j, w p j ≤ 1) (bank : A ⊆ window 0 M)\n    (half : 2*A.card ≤ M) (good : 0 ≤ objective A (window s M) (cappedLoad P w)) :\n    (∑ p ∈ P, priceMass w J p) ≤ 8 ∧\n    ∀ C ⊆ window 0 M, C.Nonempty →\n      (∑ b ∈ C, cappedLoad P w b) ≤\n        C.card * log (exp (exp 1 * 8) * M / C.card)",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.monotone_valuation_transfer",
+      "Erdos708.whole_window_covers",
+      "Erdos708.half_density_moment_inequalities",
+      "Erdos708.capped_moments",
+      "Erdos708.capped_exponential_moment",
+      "Erdos708.deleted_load_le_log_moment"
+    ]
   }
 ]

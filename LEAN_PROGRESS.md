@@ -165,3 +165,7 @@ The [profile theorem](Erdos708/ProfileCriterion.lean) identifies the block-matri
 ## Unconditional strict dense extension
 
 [PrimeLog](Erdos708/PrimeLog.lean) proves the weighted prime sum differs from log N by an absolute constant using the factorial and primorial. [PrimeBand](Erdos708/PrimeBand.lean) uses eight geometric strips in log p to bound the prime contribution by 0.992 and an explicit telescoping sum for the higher-power contribution. This proves PrimePowerMiddleBand with eventual bound 0.996 and discharges the last hypothesis of strict_dense_of_band. These numerical bounds are internal estimates in place of the report's invocation of Mertens. They do not give an explicit extension constant c. Lean accepted strict_dense_extension for all natural shifts with only the three permitted foundational axioms.
+
+## Slow-density inputs
+
+[CappedMoments](Erdos708/CappedMoments.lean) verifies the mean error, second moment, exponential estimate (2), mean bound 8 and the subset entropy inequality of §2. The common increment cutoff J can be any integer at least M. This includes the full finite increment support of min(j z_p,1) once J is chosen sufficiently large for all positive prices. The theorem allows general monotone capped weights and states its conclusion for each such truncation. The profile and sieve arguments in §§3–8 are separate.
