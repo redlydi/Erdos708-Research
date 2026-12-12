@@ -4064,5 +4064,63 @@
       "Erdos708.minorant_minimum",
       "Erdos708.global_minimax_value"
     ]
+  },
+  {
+    "id": "Erdos708.factorial_average_bounds",
+    "lean_file": "Erdos708/DenseFactorial.lean",
+    "source": "reports/02-density/erdos708-density-and-shifts.md",
+    "location": "§1, near saturation",
+    "statement": "theorem factorial_average_bounds (M d : ℕ) (Q : Finset ℕ) (k : ℕ)\n    (mp : 0 < M) (dp : 0 < d) (pos : ∀ q ∈ Q, 0 < q)\n    (cop : ∀ q ∈ Q, ∀ p ∈ Q, q ≠ p → Nat.Coprime q p)\n    (cd : ∀ q ∈ Q, Nat.Coprime d q)\n    (r δ : ℝ) (rp : 0 ≤ r) (del : 0 ≤ δ) (atom : ∀ q ∈ Q, (1:ℝ)/q ≤ δ)\n    (room : r = 0 ∨ r+k*δ ≤ reciprocalMass Q) :\n    r^k/(d:ℝ) - (Q.card:ℝ)^k/M ≤ factorialAverage M d Q k ∧\n      factorialAverage M d Q k ≤ (reciprocalMass Q)^k/(d:ℝ)",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.canonical_multiple_density"
+    ]
+  },
+  {
+    "id": "Erdos708.saturation_fourth_moment",
+    "lean_file": "Erdos708/DenseFactorial.lean",
+    "source": "reports/02-density/erdos708-density-and-shifts.md",
+    "location": "§1, near saturation",
+    "statement": "theorem saturation_fourth_moment (M : ℕ) (Q : Finset ℕ) (mp : 0 < M)\n    (pos : ∀ q ∈ Q, 0 < q) (cop : ∀ q ∈ Q, ∀ p ∈ Q, q ≠ p → Nat.Coprime q p) :\n    let S := reciprocalMass Q\n    (∑ b ∈ window 0 M, (saturationLoad Q b)^4)/(M:ℝ) ≤ S^4+6*S^3+7*S^2+S",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.factorial_average_bounds"
+    ]
+  },
+  {
+    "id": "Erdos708.saturation_third_control",
+    "lean_file": "Erdos708/DenseFactorial.lean",
+    "source": "reports/02-density/erdos708-density-and-shifts.md",
+    "location": "§1, near saturation",
+    "statement": "theorem saturation_third_control (M : ℕ) (Q A : Finset ℕ) (mp : 0 < M)\n    (pos : ∀ q ∈ Q, 0 < q) (cop : ∀ q ∈ Q, ∀ p ∈ Q, q ≠ p → Nat.Coprime q p) :\n    let S := reciprocalMass Q\n    (factorialAverage M 1 Q 3)^2 ≤ (S^4+6*S^3+7*S^2+S) *\n      ((∑ b ∈ window 0 M, (saturationLoad Q b - if b ∈ A then 2 else 0)^2)/(M:ℝ))",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.saturation_fourth_moment"
+    ]
+  },
+  {
+    "id": "Erdos708.saturated_mass_upper",
+    "lean_file": "Erdos708/DenseMass.lean",
+    "source": "reports/02-density/erdos708-density-and-shifts.md",
+    "location": "§1, near saturation",
+    "statement": "theorem saturated_mass_upper (M : ℕ) (Q A : Finset ℕ) (mp : 0 < M)\n    (pos : ∀ q ∈ Q, 0 < q) (cop : ∀ q ∈ Q, ∀ p ∈ Q, q ≠ p → Nat.Coprime q p)\n    (bank : A ⊆ window 0 M) (half : 2*A.card ≤ M)\n    (t : ℝ) (ht : 0 ≤ t)\n    (sat : ∀ q ∈ Q, t*(countLevel (window 0 M) q : ℝ) ≤ countLevel A q) :\n    (4*t-3)*reciprocalMass Q ≤ 1+4*t*(Q.card/(M:ℝ))",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.canonical_multiple_density",
+      "Erdos708.canonical_saturation_second_moment"
+    ]
+  },
+  {
+    "id": "Erdos708.saturation_tail_bounds",
+    "lean_file": "Erdos708/DenseMass.lean",
+    "source": "reports/02-density/erdos708-density-and-shifts.md",
+    "location": "§1, near saturation",
+    "statement": "theorem saturation_tail_bounds (M : ℕ) (Q T U A : Finset ℕ) (mp : 0 < M)\n    (sub : T ⊆ Q) (small : U ⊆ Q \\ T)\n    (pos : ∀ q ∈ Q, 0 < q) (cop : ∀ q ∈ Q, ∀ p ∈ Q, q ≠ p → Nat.Coprime q p)\n    (large : ∀ q ∈ T, ∀ r ∈ T, q ≠ r → M < q*r)\n    (bank : A ⊆ window 0 M) (half : 2*A.card ≤ M)\n    (t : ℝ) (ht : 0 ≤ t)\n    (sat : ∀ q ∈ Q, t*(countLevel (window 0 M) q : ℝ) ≤ countLevel A q) :\n    let S := reciprocalMass Q\n    let E := S+S^2-4*t*(S-Q.card/(M:ℝ))+2\n    reciprocalMass T ≤ Real.sqrt E ∧\n      (max (reciprocalMass U - 3*Real.sqrt E) 0)^3 ≤\n        Real.sqrt ((S^4+6*S^3+7*S^2+S)*E) + (U.card:ℝ)^3/M",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.saturation_rigidity",
+      "Erdos708.saturation_third_control",
+      "Erdos708.factorial_average_bounds"
+    ]
   }
 ]
