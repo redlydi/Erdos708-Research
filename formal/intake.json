@@ -1546,10 +1546,10 @@
     "source_id": "reports/02-density/erdos708-residue-certificates.md@29",
     "role": "candidate assertion",
     "duplicate_of": null,
-    "status": "PARTIALLY FORMALIZED",
+    "status": "FORMALLY VERIFIED",
     "target": "weighted-stability",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48968906903",
-    "commit": "d8a1e922b25ebbc895e2cf679c462ff3e1cc2290"
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48970297880",
+    "commit": "d60d9d880d586e3d92fa102d449984ddec046e7f"
   },
   {
     "source_id": "reports/02-density/erdos708-residue-certificates.md@39",

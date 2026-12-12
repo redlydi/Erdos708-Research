@@ -155,18 +155,27 @@
     "source_ids": [
       "reports/02-density/erdos708-residue-certificates.md@29"
     ],
-    "status": "PARTIALLY FORMALIZED",
+    "status": "FORMALLY VERIFIED",
     "verified_components": [
       "Erdos708.weightedOptimum_stability_of_moment",
       "Erdos708.price_mean_le_of_half_density",
       "Erdos708.weighted_load_unshifted_le_shifted",
       "Erdos708.canonical_valuation_first_moment",
-      "Erdos708.canonical_load_second_moment"
+      "Erdos708.canonical_load_second_moment",
+      "Erdos708.canonical_load_first_moment_lower",
+      "Erdos708.canonical_load_exponential_moment",
+      "Erdos708.weighted_optimum_stability",
+      "Erdos708.weighted_stability_sqrt"
     ],
-    "next_goal": "Prove the uniform lower first moment and the exponential moment on the canonical bank using the nonnegative divisor expansion. The upper second moment and supremum reduction are verified.",
+    "next_goal": null,
     "required_inputs": [],
-    "commit": "d8a1e922b25ebbc895e2cf679c462ff3e1cc2290",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48968906903"
+    "commit": "d60d9d880d586e3d92fa102d449984ddec046e7f",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48970297880",
+    "lean_theorems": [
+      "Erdos708.weighted_optimum_stability",
+      "Erdos708.weighted_stability_sqrt"
+    ],
+    "lean_file": "Erdos708/WeightedStabilityProof.lean"
   },
   {
     "id": "anchor-family",

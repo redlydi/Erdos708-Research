@@ -40,3 +40,4 @@ import Erdos708.WeightedFirstMoment
 import Erdos708.DivisorExpansion
 import Erdos708.WeightedExponential
 import Erdos708.WeightedStabilityProof
+import Erdos708.BooleanDivisibility
