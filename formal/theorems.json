@@ -4561,5 +4561,61 @@
       "Erdos708.sieve_pass",
       "Erdos708.countLevel_window_error"
     ]
+  },
+  {
+    "id": "Erdos708.sieve_band_mass",
+    "lean_file": "Erdos708/PrimeBand.lean",
+    "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
+    "location": "§2, reciprocal mass of second block",
+    "statement": "theorem sieve_band_mass (P : Finset ℕ) (a T : ℝ) (ha : 10000 ≤ a) (ht : 1 ≤ T)\n    (band : ∀ p ∈ P, p.Prime ∧ a < log p ∧ log p ≤ a*exp (2*T)) :\n    reciprocalMass P ≤ 3*T",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.prime_log_estimate"
+    ]
+  },
+  {
+    "id": "Erdos708.relative_window_sieve",
+    "lean_file": "Erdos708/SieveRelative.lean",
+    "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
+    "location": "§2, combined relative error",
+    "statement": "theorem relative_window_sieve (s M d j k : ℕ) (Q P : Finset ℕ) (D T : ℝ)\n    (dp : 0 < d) (pq : ∀ q ∈ Q, q.Prime) (pp : ∀ p ∈ P, p.Prime)\n    (dis : Disjoint P Q) (dq : ∀ q ∈ Q, Nat.Coprime d q) (cd : ∀ p ∈ P, Nat.Coprime d p)\n    (tp : 0 ≤ T) (td : T ≤ D) (mq : reciprocalMass Q ≤ 3*D) (mp : reciprocalMass P ≤ 3*T)\n    (dj : 100*D ≤ j) (tk : 100*T ≤ k)\n    (budget : ((Q.card:ℝ)+1)^j*((P.card:ℝ)+1)^k ≤ (M:ℝ)/d * exp (-40*D)) :\n    |(countLevel (siftRows (siftRows (window s M) Q) P) d : ℝ) -\n      M*sieveProd Q (-1)*sieveProd P (-1)/d| ≤\n      3*exp (-26*T)*(M*sieveProd Q (-1)*sieveProd P (-1)/d)",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.two_block_sieve"
+    ]
+  },
+  {
+    "id": "Erdos708.long_window_sieve",
+    "lean_file": "Erdos708/LongSieve.lean",
+    "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
+    "location": "§2, (3), explicit uniform window estimate",
+    "statement": "theorem long_window_sieve (s M d : ℕ) (Q P : Finset ℕ) (D A B : ℝ)\n    (dp : 0 < d) (large : exp 10000 ≤ D) (lo : 10000 ≤ A)\n    (scale : B = A*D^2) (upper : B ≤ exp D)\n    (small : ∀ q ∈ Q, q.Prime ∧ log q ≤ A)\n    (band : ∀ p ∈ P, p.Prime ∧ A < log p ∧ log p ≤ B)\n    (dq : ∀ q ∈ Q, Nat.Coprime d q) (cd : ∀ p ∈ P, Nat.Coprime d p)\n    (length : exp (199*log D*B) ≤ (M:ℝ)/d) :\n    |(countLevel (siftRows (siftRows (window s M) Q) P) d : ℝ) -\n      M*sieveProd Q (-1)*sieveProd P (-1)/d| ≤\n      3*exp (-26*log D)*(M*sieveProd Q (-1)*sieveProd P (-1)/d)",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.relative_window_sieve",
+      "Erdos708.sieve_band_mass"
+    ]
+  },
+  {
+    "id": "Erdos708.real_window_sieve",
+    "lean_file": "Erdos708/LongSieve.lean",
+    "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
+    "location": "§2, (3), explicit uniform window estimate",
+    "statement": "theorem real_window_sieve (z H D A B : ℝ) (Q P : Finset ℕ)\n    (zp : 0 ≤ z) (large : exp 10000 ≤ D) (lo : 10000 ≤ A)\n    (scale : B = A*D^2) (upper : B ≤ exp D)\n    (small : ∀ q ∈ Q, q.Prime ∧ log q ≤ A)\n    (band : ∀ p ∈ P, p.Prime ∧ A < log p ∧ log p ≤ B)\n    (length : exp (200*log D*B) ≤ H) :\n    let V := sieveProd Q (-1)*sieveProd P (-1)\n    let K := Ioc ⌊z⌋₊ ⌊z+H⌋₊\n    |((siftRows (siftRows K Q) P).card:ℝ) - H*V| ≤ 7*exp (-26*log D)*(H*V)",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.long_window_sieve"
+    ]
+  },
+  {
+    "id": "Erdos708.anchor_sieve_asymptotic",
+    "lean_file": "Erdos708/AnchorSieve.lean",
+    "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
+    "location": "§2, Lemma 1 (3), uniform asymptotic",
+    "statement": "theorem anchor_sieve_asymptotic (ε : ℝ) (ep : 0 < ε) :\n    ∀ᶠ D : ℝ in atTop, let B := exp D / (D^2 * log D)\n                       ∀ (z H : ℝ) (Q P : Finset ℕ),\n                        0 ≤ z →\n                        (∀ q ∈ Q, q.Prime ∧ log q ≤ B/D^2) →\n                        (∀ p ∈ P, p.Prime ∧ B/D^2 < log p ∧ log p ≤ B) →\n                        exp (200*log D*B) ≤ H →\n                        let V := sieveProd Q (-1)*sieveProd P (-1)\n                        let K := Ioc ⌊z⌋₊ ⌊z+H⌋₊\n                        |((siftRows (siftRows K Q) P).card:ℝ) - H*V| ≤ ε*(H*V)",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.real_window_sieve"
+    ]
   }
 ]

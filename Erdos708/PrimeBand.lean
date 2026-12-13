@@ -200,4 +200,25 @@ theorem strict_dense_extension :
       (M:ℝ) ≤ (2+c)*A.card → H M A (window s M) ≤ 2*A.card := by
   exact strict_dense_of_band prime_power_middle_band
 
+
+/-- Reciprocal mass in a moving logarithmic band for the two-stage sieve. -/
+theorem sieve_band_mass (P : Finset ℕ) (a T : ℝ) (ha : 10000 ≤ a) (ht : 1 ≤ T)
+    (band : ∀ p ∈ P, p.Prime ∧ a < log p ∧ log p ≤ a*exp (2*T)) :
+    reciprocalMass P ≤ 3*T := by
+  let k := ⌈20*T⌉₊
+  have kl : 20*T ≤ k := Nat.le_ceil _
+  have ku : (k:ℝ) < 20*T+1 := Nat.ceil_lt_add_one (by linarith)
+  have l := log_le_sub_one_of_pos (by norm_num : (0:ℝ) < (1123/1000)⁻¹)
+  rw [log_inv] at l
+  have scale : exp (2*T) ≤ (1123/1000:ℝ)^k := by
+    rw [← log_le_log_iff (exp_pos _) (by positivity),log_exp,log_pow]
+    linarith [mul_le_mul_of_nonneg_left (show 1/10 ≤ log (1123/1000) by linarith)
+      (Nat.cast_nonneg (α := ℝ) k)]
+  have big : 1000*(3+log 2+log 4) ≤ a := by
+    linarith [log_le_sub_one_of_pos (by norm_num : (0:ℝ)<2),
+      log_le_sub_one_of_pos (by norm_num : (0:ℝ)<4)]
+  refine (log_strips k P a (by linarith) big ?_).trans (by linarith)
+  exact fun p h => ⟨(band p h).1,(band p h).2.1,
+    (band p h).2.2.trans (mul_le_mul_of_nonneg_left scale (by linarith))⟩
+
 end Erdos708
