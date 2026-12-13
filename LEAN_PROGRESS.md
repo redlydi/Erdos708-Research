@@ -346,3 +346,7 @@ Four candidates cover the exact two- and three-predecessor unpaid weights includ
 ## Full 435-declaration checkpoint
 
 [CI #306](https://github.com/redlydi/Erdos708-Research/actions/runs/49102776564) at `e3f913c` passed the full build, axiom and dependency audit and all 85 coverage rows. The five pending proof declarations are confirmed with only the standard three axioms, and the relevant proof blobs are unchanged. All 435 entries have evidence. No target or whole report group is promoted.
+
+## Remaining finite transfer package (pending)
+
+12 candidate declarations link the simultaneous interval placement and floor estimates, synthesis compensation and cheap deletion, concentrated-prime obstruction, full-atom exact exclusions and common-root overlap, adaptive family support and actual root charges, mixed-rank budget, and exact anchor pair-bank identity to the original reports. The analytic sieve inputs are not promoted. All new declarations await kernel evidence.
