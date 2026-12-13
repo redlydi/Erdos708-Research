@@ -31,7 +31,7 @@ private theorem positive_lp_sparse_minimum {ι κ : Type*} [Fintype ι] [Fintype
     apply sum_congr rfl
     intro i _
     dsimp [enc,A]
-    field_simp
+    field_simp [bp.ne', (cp i).ne'] <;> ring
   have dr (z : ι → ℝ) (j : κ) : (∑ i, dec z i*a i j)=∑ i, z i*A i j := by
     apply sum_congr rfl
     intro i _
@@ -43,7 +43,7 @@ private theorem positive_lp_sparse_minimum {ι κ : Type*} [Fintype ι] [Fintype
     apply sum_congr rfl
     intro i _
     dsimp [dec]
-    field_simp
+    field_simp [(cp i).ne'] <;> ring
   have enc_pos (x : ι → ℝ) (h : ∀ i, 0 ≤ x i) (i : ι) : 0 ≤ enc x i :=
     div_nonneg (mul_nonneg (cp i).le (h i)) bp.le
   have box (x : ι → ℝ) (h : ∀ i, 0 ≤ x i) (bd : cost x ≤ cost x₀) :
@@ -83,7 +83,7 @@ private theorem positive_lp_sparse_minimum {ι κ : Type*} [Fintype ι] [Fintype
       rw [dc]
       have e := vc.trans (opt x0)
       rw [esc] at e
-      exact (le_div_iff₀ bp).mp (by simpa [mul_comm] using e)
+      simpa [mul_comm] using (le_div_iff₀ bp).mp e
     by_cases h : cost x ≤ cost x₀
     · rw [dc]
       have e := vc.trans (opt (inside x hp hr h))
@@ -99,7 +99,7 @@ private theorem positive_lp_sparse_minimum {ι κ : Type*} [Fintype ι] [Fintype
       · intro h
         have hv : 0 < v i := by
           by_contra hn
-          have e := div_nonpos_of_nonpos_of_nonneg
+          have e : dec v i ≤ 0 := div_nonpos_of_nonpos_of_nonneg
             (mul_nonpos_of_nonneg_of_nonpos bp.le (le_of_not_gt hn)) (cp i).le
           exact (not_lt_of_ge e) h
         exact ⟨hv,vlt i⟩
