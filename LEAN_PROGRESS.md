@@ -286,3 +286,7 @@ The last complete green build covered all 366 declarations at `9683481` (PR CI [
 ## Further scoped verification
 
 At `00a4761`, the [scoped audit](https://github.com/redlydi/Erdos708-Research/actions/runs/49097484715) passed for 19 additional declarations in JointCoverConstants, FiniteSignedTransfer and StoppingPrefix. The source blobs of those modules are unchanged at this registry update. The aggregate build at that commit failed in AnchoredOverlap, so this does not certify the full branch. The registry records 390 of 398 verified declarations. Four more report groups move from unverified to partial; target statuses and open problems are unchanged. The remaining arithmetic dependencies are recorded per report.
+
+## Anchored overlap checkpoint
+
+Seven further declarations in AnchoredOverlap passed the [scoped audit](https://github.com/redlydi/Erdos708-Research/actions/runs/49097708995) at `7a5302e`. The module blob is unchanged. The overall build at that commit failed in SignedReserveCompletion, with a section-closing error; it has since been corrected and awaits aggregate CI. There are 397 verified of 400 registered declarations. No full report-group or research-target status is upgraded on the basis of this finite overlap package alone.

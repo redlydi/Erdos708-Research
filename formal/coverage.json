@@ -786,9 +786,16 @@
     "status": "PARTIALLY VERIFIED",
     "declarations": [
       "Erdos708.overlap_hinge_union",
-      "Erdos708.overlap_tax_from_union"
+      "Erdos708.overlap_tax_from_union",
+      "Erdos708.anchored_hinge_supermodular",
+      "Erdos708.anchored_ordered_hinges",
+      "Erdos708.anchored_layer_payment",
+      "Erdos708.anchored_fractional_layer_payment",
+      "Erdos708.anchored_fractional_coefficient_bound",
+      "Erdos708.anchored_quadratic_overlap_bound",
+      "Erdos708.anchored_tiny_block_obstruction"
     ],
-    "limitations": "The two-block hinge supermodularity and finite tax implication from the union and discarded-suffix estimates are verified. The full anchored certificate, multi-block gluing, fractional layer construction and arithmetic application remain."
+    "limitations": "Finite hinge supermodularity, ordered multi-block gluing with exact incremental intersections, finite fractional layer payment, coefficient base and weighted quadratic/cubic overlap bounds are verified. The uniform anchored polynomial construction, derivation of the tax certificates from the arithmetic interfaces and full arithmetic comparison remain."
   },
   {
     "id": "erdos708-xor-compensation-and-low-load-1",
