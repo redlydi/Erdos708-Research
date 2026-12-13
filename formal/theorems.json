@@ -8507,5 +8507,45 @@
     "axioms": [],
     "commit": null,
     "ci_run": null
+  },
+  {
+    "id": "Erdos708.selberg_real_short_window",
+    "lean_file": "Erdos708/SelbergWeights.lean",
+    "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
+    "location": "§2 (2), extension to real quotient windows",
+    "statement": "theorem selberg_real_short_window (z H U : ℝ) (zp : 0 ≤ z)\n    (hu : 2 ≤ U) (hH : U ≤ H) (P : Finset ℕ)\n    (primes : ∀ p : ℕ, p.Prime → (p:ℝ) ≤ U → p ∈ P) :\n    ((siftRows (Ioc ⌊z⌋₊ ⌊z+H⌋₊) P).card:ℝ) ≤ 72*H/Real.log U",
+    "dependencies": [
+      "Erdos708.selberg_uniform_short_window"
+    ],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
+  },
+  {
+    "id": "Erdos708.joint_bernoulli_inclusion",
+    "lean_file": "Erdos708/AnalyticFiniteInputs.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§4.2, all inclusion moments of the independent law",
+    "statement": "theorem joint_bernoulli_inclusion (P D : Finset ℕ) (r : ℕ → ℝ) (sub : D ⊆ P) :\n    (∑ B ∈ P.powerset, if D ⊆ B then jointBernoulliMass P r B else 0) =\n      ∏ p ∈ D, r p",
+    "dependencies": [],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
+  },
+  {
+    "id": "Erdos708.joint_heavy_dual_probability",
+    "lean_file": "Erdos708/AnalyticFiniteInputs.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§4.2, explicit heavy dual probability, matching moments and upper hinge cost",
+    "statement": "theorem joint_heavy_dual_probability (P : Finset ℕ) (r : ℕ → ℝ) (s : ℝ)\n    (sp : 0 < s) (su : s ≤ 1) (rp : ∀ p ∈ P, 0 ≤ r p ∧ r p ≤ s)\n    (mass : (∑ p ∈ P,r p) ≤ 1) :\n    let ν := jointHeavyDualMass P r s\n    (∀ B ∈ P.powerset, 0 ≤ ν B) ∧\n    (∑ B ∈ P.powerset, ν B)=1 ∧\n    (∀ p ∈ P, (∑ B ∈ P.powerset, if p ∈ B then ν B else 0)=r p) ∧\n    (∀ p ∈ P, ∀ q ∈ P, p ≠ q →\n      (∑ B ∈ P.powerset, if p ∈ B ∧ q ∈ B then ν B else 0)=r p*r q) ∧\n    (∑ B ∈ P.powerset, ν B*max ((B.card:ℝ)-1) 0) ≤ s*(∑ p ∈ P,r p)",
+    "dependencies": [
+      "Erdos708.joint_bernoulli_inclusion"
+    ],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
   }
 ]

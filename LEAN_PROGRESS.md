@@ -453,3 +453,7 @@ The actual Boolean-mask three-way equivalence of the high-moment report, Theorem
 4. **Category C, feasible monomial moment duality §§2–6:** exact unboxed converse is already checked and coverage updated. Ordered stopping parity and mixed certificates remain. Use existing queue and close actual source results, not isolated auxiliary lemmas.
 
 Use the full-build evidence, not pending declarations, when promoting rows. Keep original reports, CI checks, and open problems unchanged.
+
+## Source-theorem completion checkpoint (pending CI)
+
+The preceding full Lean CI #406 failed in SelbergWeights, HighRatioOptimization and JointCoverConstants. Commit `87a78f66fff6d1b628b62418b222f6c0546b2979` addresses all seven reported errors without changing theorem statements. New unverified source-proof candidates extend the short upper sieve to real quotient windows and implement the exact finite heavy dual probability law (mass, singleton/pair inclusion and heavy hinge cost), including the independent-law inclusion identity. No group coverage or verified declaration count is increased pending kernel and axiom evidence. The Mertens product comparison, mixed light law and arithmetic limit passage remain.

@@ -408,5 +408,50 @@ theorem selberg_uniform_short_window (s H U : ℕ) (hu : 2 ≤ U)
     _ ≤ 16*(H:ℝ)/Real.log (U:ℝ)+8*(H:ℝ)/Real.log (U:ℝ) := add_le_add main err
     _ = 24*(H:ℝ)/Real.log (U:ℝ) := by ring
 
+/-- The short Selberg upper bound applies to real quotient windows,
+uniformly in both endpoints, with no integrality assumption on U. -/
+theorem selberg_real_short_window (z H U : ℝ) (zp : 0 ≤ z)
+    (hu : 2 ≤ U) (hH : U ≤ H) (P : Finset ℕ)
+    (primes : ∀ p : ℕ, p.Prime → (p:ℝ) ≤ U → p ∈ P) :
+    ((siftRows (Ioc ⌊z⌋₊ ⌊z+H⌋₊) P).card:ℝ) ≤ 72*H/Real.log U := by
+  let u := ⌊U⌋₊
+  let M := ⌊z+H⌋₊ - ⌊z⌋₊
+  have u2 : 2 ≤ u := Nat.le_floor (by simpa using hu)
+  have up : (u:ℝ) ≤ U := Nat.floor_le (by linarith)
+  have le := Nat.floor_mono (show z ≤ z+H by linarith)
+  have um : u ≤ M := by
+    have q : u+⌊z⌋₊ ≤ ⌊z+H⌋₊ := Nat.le_floor (by
+      push_cast
+      linarith [Nat.floor_le zp])
+    dsimp [M]
+    omega
+  have w : window ⌊z⌋₊ M = Ioc ⌊z⌋₊ ⌊z+H⌋₊ := by
+    unfold window M
+    rw [Nat.add_sub_of_le le]
+  have mb : (M:ℝ) ≤ H+1 := by
+    rw [show (M:ℝ) = (⌊z+H⌋₊:ℝ)-⌊z⌋₊ from Nat.cast_sub le]
+    linarith [Nat.floor_le (show 0 ≤ z+H by linarith),Nat.lt_floor_add_one z]
+  have ur : (2:ℝ) ≤ u := by exact_mod_cast u2
+  have uu : U ≤ (u:ℝ)^2 := by
+    have q : U < (u:ℝ)+1 := Nat.lt_floor_add_one U
+    nlinarith only [q,ur,mul_nonneg (show 0 ≤ (u:ℝ)-2 by linarith)
+      (show 0 ≤ (u:ℝ) by linarith)]
+  have lu : 0 < Real.log (u:ℝ) := Real.log_pos (by linarith)
+  have lU : 0 < Real.log U := Real.log_pos (by linarith)
+  have ll := Real.log_le_log (show 0 < U by linarith) uu
+  rw [Real.log_pow] at ll
+  norm_num at ll
+  have bd := selberg_uniform_short_window ⌊z⌋₊ M u u2 um P
+    (fun p hp hpu => primes p hp ((Nat.cast_le.mpr hpu).trans up))
+  rw [w] at bd
+  calc
+    _ ≤ 24*(M:ℝ)/Real.log (u:ℝ) := bd
+    _ ≤ 36*H/Real.log (u:ℝ) := by
+      apply (div_le_div_iff_of_pos_right lu).mpr
+      linarith
+    _ ≤ 72*H/Real.log U := by
+      apply (div_le_div_iff₀ lu lU).mpr
+      nlinarith only [mul_le_mul_of_nonneg_left ll (show 0 ≤ 36*H by linarith)]
+
 end
 end Erdos708
