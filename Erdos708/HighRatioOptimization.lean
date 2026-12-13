@@ -229,5 +229,83 @@ theorem normalized_high_ratio_optimum (H R : Finset (Finset ℕ))
     rw [← count univ (fun i : H => 0 < μ i),← count univ (fun i : R => 0 < ν i)] at sparse
     exact sparse
 
+/-- High-moment report §4: the normalized minimum characterizes the original
+comparison, with its diagonal upper bound and sparse optimal measures. -/
+theorem normalized_high_ratio_characterization (H R : Finset (Finset ℕ))
+    (hr : H ⊆ R) (L U : Finset ℕ → ℝ)
+    (lp : ∀ B ∈ H, 0 ≤ L B) (up : ∀ T ∈ R, 0 < U T)
+    (nz : ∃ B ∈ H, 0 < L B) :
+    let matching := fun (m : H → ℝ) (n : R → ℝ) =>
+      (∀ B, 0 ≤ m B) ∧ (∀ T, 0 ≤ n T) ∧
+      (∀ D : H, (∑ B : H, m B*maskInc D.val B.val)=
+        ∑ T : R, n T*maskInc D.val T.val)
+    let src := fun (m : H → ℝ) => ∑ B, m B*L B.val
+    let tgt := fun (n : R → ℝ) => ∑ T, n T*U T.val
+    ∃ μ : H → ℝ, ∃ ν : R → ℝ, matching μ ν ∧ src μ=1 ∧
+      (∀ m n, matching m n → src m=1 → tgt ν ≤ tgt n) ∧
+      ((∀ m n, matching m n → src m ≤ tgt n) ↔ 1 ≤ tgt ν) ∧
+      (∀ B ∈ H, 0 < L B → tgt ν ≤ U B/L B) ∧
+      ((univ : Finset H).filter (fun B => 0 < μ B)).card+
+        ((univ : Finset R).filter (fun T => 0 < ν T)).card ≤ H.card+1 := by
+  classical
+  intro matching src tgt
+  obtain ⟨μ,ν,hv,opt,sparse⟩ := normalized_high_ratio_optimum H R hr L U lp up nz
+  have hm0 : matching μ ν := ⟨hv.1,hv.2.1,hv.2.2.2⟩
+  have norm0 : src μ=1 := hv.2.2.1
+  have minimum (m : H → ℝ) (n : R → ℝ) (hm : matching m n)
+      (hn : src m=1) : tgt ν ≤ tgt n :=
+    opt m n ⟨hm.1,hm.2.1,hn,hm.2.2⟩
+  have scale {ι : Type} [Fintype ι] (m w : ι → ℝ) (c : ℝ) :
+      (∑ i, (m i/c)*w i) = (∑ i, m i*w i)/c := by
+    simp only [div_eq_mul_inv,sum_mul]
+    apply sum_congr rfl
+    intro i _
+    ring
+  refine ⟨μ,ν,hm0,norm0,minimum,?_,?_,sparse⟩
+  · constructor
+    · intro h
+      simpa only [norm0] using h μ ν hm0
+    · intro h m n hm
+      have sn : 0 ≤ src m := sum_nonneg fun B _ => mul_nonneg (hm.1 B) (lp B.val B.property)
+      have tn : 0 ≤ tgt n := sum_nonneg fun T _ => mul_nonneg (hm.2.1 T) (up T.val T.property).le
+      rcases eq_or_lt_of_le sn with hz|hp
+      · rw [← hz]
+        exact tn
+      · let m' : H → ℝ := fun B => m B/src m
+        let n' : R → ℝ := fun T => n T/src m
+        have mm : matching m' n' := by
+          refine ⟨fun B => div_nonneg (hm.1 B) hp.le,
+            fun T => div_nonneg (hm.2.1 T) hp.le,fun D => ?_⟩
+          dsimp [m',n']
+          rw [scale,scale,hm.2.2 D]
+        have nn : src m'=1 := by
+          dsimp [src,m']
+          rw [scale]
+          change src m/src m=1
+          exact div_self hp.ne'
+        have e : 1 ≤ tgt n' := h.trans (minimum m' n' mm nn)
+        have eq : tgt n'=tgt n/src m := by
+          dsimp [tgt,n']
+          exact scale n (fun T => U T.val) (src m)
+        rw [eq] at e
+        simpa only [one_mul] using (le_div_iff₀ hp).mp e
+  · intro B hB hL
+    let h₀ : H := ⟨B,hB⟩
+    let r₀ : R := ⟨B,hr hB⟩
+    let m : H → ℝ := fun D => if D=h₀ then 1/L B else 0
+    let n : R → ℝ := fun T => if T=r₀ then 1/L B else 0
+    have hm : matching m n := by
+      refine ⟨fun D => ?_,fun T => ?_,fun D => ?_⟩
+      · dsimp [m]
+        split <;> positivity
+      · dsimp [n]
+        split <;> positivity
+      · simp [m,n,h₀,r₀,ite_mul]
+    have hn : src m=1 := by
+      simp [src,m,h₀,ite_mul,hL.ne']
+    calc
+      tgt ν ≤ tgt n := minimum m n hm hn
+      _ = U B/L B := by simp [tgt,n,r₀,ite_mul] <;> ring
+
 end
 end Erdos708

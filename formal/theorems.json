@@ -8464,5 +8464,19 @@
     "axioms": [],
     "commit": null,
     "ci_run": null
+  },
+  {
+    "id": "Erdos708.normalized_high_ratio_characterization",
+    "lean_file": "Erdos708/HighRatioOptimization.lean",
+    "source": "reports/04-certificates/erdos708-global-high-moment-cone.md",
+    "location": "§4, normalized minimum iff original comparison, diagonal bound and sparse attainment",
+    "statement": "theorem normalized_high_ratio_characterization (H R : Finset (Finset ℕ))\n    (hr : H ⊆ R) (L U : Finset ℕ → ℝ)\n    (lp : ∀ B ∈ H, 0 ≤ L B) (up : ∀ T ∈ R, 0 < U T)\n    (nz : ∃ B ∈ H, 0 < L B) :\n    let matching := fun (m : H → ℝ) (n : R → ℝ) =>\n      (∀ B, 0 ≤ m B) ∧ (∀ T, 0 ≤ n T) ∧\n      (∀ D : H, (∑ B : H, m B*maskInc D.val B.val)=\n        ∑ T : R, n T*maskInc D.val T.val)\n    let src := fun (m : H → ℝ) => ∑ B, m B*L B.val\n    let tgt := fun (n : R → ℝ) => ∑ T, n T*U T.val\n    ∃ μ : H → ℝ, ∃ ν : R → ℝ, matching μ ν ∧ src μ=1 ∧\n      (∀ m n, matching m n → src m=1 → tgt ν ≤ tgt n) ∧\n      ((∀ m n, matching m n → src m ≤ tgt n) ↔ 1 ≤ tgt ν) ∧\n      (∀ B ∈ H, 0 < L B → tgt ν ≤ U B/L B) ∧\n      ((univ : Finset H).filter (fun B => 0 < μ B)).card+\n        ((univ : Finset R).filter (fun T => 0 < ν T)).card ≤ H.card+1",
+    "dependencies": [
+      "Erdos708.normalized_high_ratio_optimum"
+    ],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
   }
 ]
