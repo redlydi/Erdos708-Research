@@ -237,7 +237,7 @@ private theorem prime_reciprocal_potential (N : ℕ) (hn : 2 ≤ N) :
         · simp only [if_pos q,add_sub_cancel_left]
           change 1/((n+1:ℕ):ℝ) = (b/((n+1:ℕ):ℝ))/b
           have bn : b ≠ 0 := bp.ne'
-          field_simp [bn] <;> ring
+          rw [div_right_comm b _ b,div_self bn]
         · simp [q]
       have old := ih h
       change primeRecipSum n ≤ log a+(log 4/log 2-log (log 2))+X/a at old
@@ -310,7 +310,7 @@ theorem prime_mertens_product_lower (N : ℕ) (hn : 2 ≤ N) :
   change (∑ p ∈ P, log p/((p:ℝ)*(p-1)))/log 2 ≤ _ at tail
   have bd : -log (log N) ≤ (1+log 4/log 2-log (log 2)+2/log 2) +
       log (∏ p ∈ P, (1-1/(p:ℝ))) := by
-    simp only [div_eq_mul_inv] at tail recip ⊢
+    simp only [div_eq_mul_inv] at tail recip logs ⊢
     linarith only [sum,tail,recip,logs]
   have ex := exp_le_exp.mpr bd
   rw [exp_neg,exp_log ln,exp_add,exp_log prodp] at ex
@@ -372,7 +372,7 @@ private theorem prime_mertens_error_step (n : ℕ) (hn : 2 ≤ n) :
     · simp only [if_pos q,add_sub_cancel_left]
       change 1/((n+1:ℕ):ℝ) = (b/((n+1:ℕ):ℝ))/b
       have bn : b ≠ 0 := bp.ne'
-      field_simp [bn] <;> ring
+      rw [div_right_comm b _ b,div_self bn]
     · simp [q]
   have step : primeMertensError (n+1)-primeMertensError n =
       A*g-(log b-log a) := by

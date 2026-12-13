@@ -257,7 +257,10 @@ theorem free_block_projection_certificate (C P : Finset ℕ) (r : ℕ)
           exact mem_erase.mpr ⟨(mem_erase.mp hi).1,hb (mem_erase.mp hi).2⟩
         have e := u₁ (B.erase p) bs
         rw [insert_erase pe] at e
-        rw [← insert_erase pe,eval₁ _ (not_mem_erase _ _)]
+        have ev : booleanValue a B=booleanValue a₁ (B.erase p) := by
+          conv_lhs => rw [← insert_erase pe]
+          exact eval₁ _ (not_mem_erase _ _)
+        rw [ev]
         exact e
       · rw [eval₀ B pe]
         exact u₀ B (fun i hi=>mem_erase.mpr ⟨fun eq=>pe (eq ▸ hi),hb hi⟩)
@@ -269,7 +272,10 @@ theorem free_block_projection_certificate (C P : Finset ℕ) (r : ℕ)
           exact mem_erase.mpr ⟨(mem_erase.mp hi).1,hb (mem_erase.mp hi).2⟩
         have e := l₁ (B.erase p) bs hr
         rw [insert_erase pe] at e
-        rw [← insert_erase pe,eval₁ _ (not_mem_erase _ _)]
+        have ev : booleanValue a B=booleanValue a₁ (B.erase p) := by
+          conv_lhs => rw [← insert_erase pe]
+          exact eval₁ _ (not_mem_erase _ _)
+        rw [ev]
         exact e
       · rw [erase_eq_of_not_mem pe] at hr
         rw [eval₀ B pe]

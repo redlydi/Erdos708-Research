@@ -353,7 +353,7 @@ theorem joint_heavy_light_dual (P Q : Finset ℕ) (r : ℕ → ℝ) (s : ℝ)
   dsimp only at law
   obtain ⟨nn,nt,ns,np,nh⟩ := law
   have pn (C : Finset ℕ) (hc : C∈Q.powerset) : 0≤π C := by
-    change 0≤(∏ p∈C,r p)*(∏ p∈Q\C,1-r p)
+    change 0 ≤ (∏ p ∈ C, r p)*(∏ p ∈ (Q \ C), (1-r p))
     apply mul_nonneg <;> apply prod_nonneg
     · intro p hp
       exact (rq p (mem_powerset.mp hc hp)).1

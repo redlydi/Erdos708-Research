@@ -799,7 +799,13 @@ theorem anchor_exact_family_transfer (ε δ : ℝ) (ep : 0<ε) (dp : 0<δ) (du :
     have dd := Nat.mul_pos qp (pos A ha)
     have k := anchor_exact_profile_quotient s M h (q*A.prod id) Q hp dd prime (free A ha)
     rw [← Nat.mul_assoc] at k
-    rw [← add_div,Nat.floor_div_eq_div,Nat.floor_div_natCast,Nat.floor_natCast,Nat.cast_add]
+    have z₁ : ⌊(s:ℝ)/(h*q*(A.prod id):ℕ)⌋₊=s/(h*q*A.prod id) :=
+      Nat.floor_div_eq_div s _
+    have z₂ : ⌊(s:ℝ)/(h*q*(A.prod id):ℕ)+(M:ℝ)/(h*q*(A.prod id):ℕ)⌋₊=
+        (s+M)/(h*q*A.prod id) := by
+      rw [← add_div,← Nat.cast_add]
+      exact Nat.floor_div_eq_div (s+M) _
+    rw [z₁,z₂]
     exact k
   have Hn : 0≤H := by dsimp [H]; positivity
   have oneBank (A : Finset ℕ) (ha : A∈F) :
@@ -838,12 +844,11 @@ theorem anchor_exact_family_transfer (ε δ : ℝ) (ep : 0<ε) (dp : 0<δ) (du :
     have bd := short ((s:ℝ)/(h*q*(J.prod id):ℕ)) ((M:ℝ)/(h*q*(J.prod id):ℕ))
       U (by positivity) u2 room
     rw [inter A E ha he,quotient J js]
-    convert bd using 1
-    · rfl
-    · dsimp [H,V,Q]
-      rw [e]
-      push_cast
-      ring
+    refine bd.trans_eq ?_
+    dsimp [H,V,Q]
+    rw [e]
+    push_cast
+    ring
   have bd := anchor_family_transfer_of_bank_bounds P F banks long
     (fun p hp=>(outer p hp).1) (fun A ha=>(fam A ha).1) R (fun A ha=>(fam A ha).2)
     (H*V) C (1-δ) (mul_nonneg Hn vn) cp.le (by linarith) oneBank longPair
