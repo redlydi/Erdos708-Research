@@ -1,6 +1,7 @@
 import Erdos708.SelbergDiagonal
 import Erdos708.ShortSieveCompletion
 import Mathlib.NumberTheory.ArithmeticFunction
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
 namespace Erdos708
 open Finset
@@ -207,6 +208,139 @@ theorem selberg_explicit_upper (s H R : ℕ) (P : Finset ℕ)
     (selbergWeight_one R h) support (fun d _ => selbergWeight_abs_le R d h)
   rw [selberg_explicit_quadratic_value R h] at bd
   simpa [div_eq_mul_inv] using bd
+
+private theorem selberg_Icc_succ (N : ℕ) :
+    Icc 1 (N+1) = insert (N+1) (Icc 1 N) := by
+  ext k
+  simp only [mem_Icc,mem_insert]
+  omega
+
+private theorem selberg_harmonic_log (N : ℕ) :
+    Real.log ((N:ℝ)+1) ≤ ∑ n ∈ Icc 1 N, 1/(n:ℝ) := by
+  induction N with
+  | zero => norm_num
+  | succ N ih =>
+    rw [show N.succ=N+1 from rfl,selberg_Icc_succ,
+      sum_insert (by intro h; have h' := (mem_Icc.mp h).2; omega)]
+    have pp : 0 < (N:ℝ)+1 := by positivity
+    have qq : 0 < (N:ℝ)+2 := by positivity
+    have bd := Real.log_le_sub_one_of_pos (div_pos qq pp)
+    rw [Real.log_div qq.ne' pp.ne'] at bd
+    have e : ((N:ℝ)+2)/((N:ℝ)+1)-1=1/((N:ℝ)+1) := by
+      field_simp [pp.ne'] <;> ring
+    rw [e] at bd
+    push_cast
+    have eq : (N:ℝ)+1+1=(N:ℝ)+2 := by ring
+    rw [eq]
+    linarith only [ih,bd]
+
+private theorem selberg_square_reciprocal_bound (N : ℕ) :
+    (∑ b ∈ Icc 1 N, 1/(b:ℝ)^2) ≤ 2-1/(N:ℝ) := by
+  induction N with
+  | zero => norm_num
+  | succ N ih =>
+    rw [show N.succ=N+1 from rfl,selberg_Icc_succ,
+      sum_insert (by intro h; have h' := (mem_Icc.mp h).2; omega)]
+    by_cases h : N=0
+    · subst N
+      norm_num
+    · have pp : 0 < (N:ℝ) := by exact_mod_cast Nat.pos_of_ne_zero h
+      have qq : 0 < (N:ℝ)+1 := by positivity
+      have eq : 1/(N:ℝ)-1/((N:ℝ)+1)=1/((N:ℝ)*((N:ℝ)+1)) := by
+        field_simp [pp.ne',qq.ne'] <;> ring
+      have bd : 1/((N:ℝ)+1)^2 ≤ 1/(N:ℝ)-1/((N:ℝ)+1) := by
+        rw [eq]
+        apply (div_le_div_iff₀ (by positivity : 0 < ((N:ℝ)+1)^2)
+          (mul_pos pp qq)).mpr
+        nlinarith only [pp]
+      push_cast
+      linarith only [ih,bd]
+
+/-- Anchor-family report §2, equation (2): an explicit logarithmic lower
+bound for the Selberg normalizer via squarefree decomposition. -/
+theorem selbergG_log_lower (R : ℕ) (h : 1 ≤ R) :
+    Real.log ((R:ℝ)+1) ≤ 2*selbergG R := by
+  classical
+  let D := Icc 1 R
+  let f := fun a : ℕ => (ArithmeticFunction.moebius a:ℝ)^2/(a.totient:ℝ)
+  let w := fun b : ℕ => 1/(b:ℝ)^2
+  have fn (a : ℕ) : 0 ≤ f a := by dsimp [f]; positivity
+  have wn (b : ℕ) : 0 ≤ w b := by dsimp [w]; positivity
+  have nn (b a n : ℕ) : 0 ≤ (if b^2*a=n then w b*f a else 0) := by
+    split
+    · exact mul_nonneg (wn _) (fn _)
+    · exact le_rfl
+  have point (n : ℕ) (hn : n ∈ D) :
+      1/(n:ℝ) ≤ ∑ b ∈ D, ∑ a ∈ D, if b^2*a=n then w b*f a else 0 := by
+    have np : 0 < n := (mem_Icc.mp hn).1
+    obtain ⟨a,b,ap,bp,e,sq⟩ := Nat.sq_mul_squarefree_of_pos np
+    have ad : a ∣ n := ⟨b^2,by rw [← e]; ring⟩
+    have bd : b ∣ n := ⟨b*a,by rw [← e]; ring⟩
+    have ha : a ∈ D := mem_Icc.mpr ⟨ap,(Nat.le_of_dvd np ad).trans (mem_Icc.mp hn).2⟩
+    have hb : b ∈ D := mem_Icc.mpr ⟨bp,(Nat.le_of_dvd np bd).trans (mem_Icc.mp hn).2⟩
+    have arp : 0 < (a:ℝ) := by exact_mod_cast ap
+    have brp : 0 < (b:ℝ) := by exact_mod_cast bp
+    have tp : 0 < (a.totient:ℝ) := by exact_mod_cast Nat.totient_pos.mpr ap
+    have mu : (ArithmeticFunction.moebius a:ℝ)^2=1 := by
+      exact_mod_cast ArithmeticFunction.moebius_sq_eq_one_of_squarefree sq
+    have fbd : 1/(a:ℝ) ≤ f a := by
+      dsimp [f]
+      rw [mu]
+      apply (div_le_div_iff₀ arp tp).mpr
+      simpa only [one_mul] using (show (a.totient:ℝ) ≤ a by exact_mod_cast Nat.totient_le a)
+    have cast_e : (b:ℝ)^2*(a:ℝ)=(n:ℝ) := by exact_mod_cast e
+    have splitrec : 1/(n:ℝ)=w b*(1/(a:ℝ)) := by
+      dsimp [w]
+      rw [← cast_e]
+      field_simp [arp.ne',brp.ne'] <;> ring
+    calc
+      1/(n:ℝ)=w b*(1/(a:ℝ)) := splitrec
+      _ ≤ w b*f a := mul_le_mul_of_nonneg_left fbd (wn b)
+      _ = (if b^2*a=n then w b*f a else 0) := by rw [if_pos e]
+      _ ≤ ∑ a' ∈ D, if b^2*a'=n then w b*f a' else 0 :=
+        single_le_sum (fun a' _ => nn b a' n) ha
+      _ ≤ ∑ b' ∈ D, ∑ a' ∈ D, if b'^2*a'=n then w b'*f a' else 0 :=
+        single_le_sum (fun b' _ => sum_nonneg fun a' _ => nn b' a' n) hb
+  have inner (b a : ℕ) :
+      (∑ n ∈ D, if b^2*a=n then w b*f a else 0) ≤ w b*f a := by
+    by_cases hd : b^2*a ∈ D
+    · rw [sum_eq_single (b^2*a)]
+      · simp
+      · intro n _ hn
+        rw [if_neg (Ne.symm hn)]
+      · intro hn
+        exact (hn hd).elim
+    · have z : (∑ n ∈ D, if b^2*a=n then w b*f a else 0)=0 := by
+        apply sum_eq_zero
+        intro n hn
+        exact if_neg (fun e => hd (e ▸ hn))
+      rw [z]
+      exact mul_nonneg (wn b) (fn a)
+  have ws : (∑ b ∈ D, w b) ≤ 2 := by
+    have q := selberg_square_reciprocal_bound R
+    have z : 0 ≤ (1:ℝ)/(R:ℝ) := by positivity
+    change (∑ b ∈ D, w b) ≤ 2-1/(R:ℝ) at q
+    linarith only [q,z]
+  calc
+    Real.log ((R:ℝ)+1) ≤ ∑ n ∈ D, 1/(n:ℝ) := selberg_harmonic_log R
+    _ ≤ ∑ n ∈ D, ∑ b ∈ D, ∑ a ∈ D,
+        if b^2*a=n then w b*f a else 0 := sum_le_sum point
+    _ = ∑ b ∈ D, ∑ a ∈ D, ∑ n ∈ D,
+        if b^2*a=n then w b*f a else 0 := by
+      rw [sum_comm]
+      apply sum_congr rfl
+      intro b _
+      rw [sum_comm]
+    _ ≤ ∑ b ∈ D, ∑ a ∈ D, w b*f a :=
+      sum_le_sum fun b _ => sum_le_sum fun a _ => inner b a
+    _ = (∑ b ∈ D, w b)*(∑ a ∈ D, f a) := by
+      rw [sum_mul]
+      apply sum_congr rfl
+      intro b _
+      rw [mul_sum]
+    _ ≤ 2*selbergG R := by
+      change (∑ b ∈ D, w b)*selbergG R ≤ 2*selbergG R
+      exact mul_le_mul_of_nonneg_right ws (selbergG_pos R h).le
 
 end
 end Erdos708

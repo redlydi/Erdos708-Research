@@ -8478,5 +8478,19 @@
     "axioms": [],
     "commit": null,
     "ci_run": null
+  },
+  {
+    "id": "Erdos708.selbergG_log_lower",
+    "lean_file": "Erdos708/SelbergWeights.lean",
+    "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
+    "location": "§2 proof of (2), logarithmic lower bound for G by squarefree decomposition",
+    "statement": "theorem selbergG_log_lower (R : ℕ) (h : 1 ≤ R) :\n    Real.log ((R:ℝ)+1) ≤ 2*selbergG R",
+    "dependencies": [
+      "Erdos708.selbergG_pos"
+    ],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
   }
 ]
