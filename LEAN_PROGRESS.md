@@ -302,3 +302,7 @@ All 46 reports were inspected for coverage inventory (45 Markdown files and the 
 ## Full 403-declaration checkpoint
 
 The [full build and axiom audit](https://github.com/redlydi/Erdos708-Research/actions/runs/49098649298) at `e5d1215` verified the three Stage4Arithmetic declarations, with only `propext`, `Classical.choice` and `Quot.sound`. The selected-prime polynomial transfer, including the canonical width estimate and the unnormalized form of Theorem 1 (2), is checked. All 403 registered declarations have kernel evidence. The coverage row remains partial: the additional moment bounds, asymptotic band theorem and projection obstruction are not completely discharged. No open research target is promoted.
+
+## Pending coverage-completion package
+
+`CoverageCompletion.lean` contains eight candidate declarations for the rank-three pointwise certificate and its explicit obstruction, the gap-removal Euler factor, the fixed-gap constant offset and second-maximum split, and the aggregate signed hinge reserve. All are pending kernel evidence. The coverage index is unchanged until CI confirms the declarations; no asymptotic group is marked complete on their account.
