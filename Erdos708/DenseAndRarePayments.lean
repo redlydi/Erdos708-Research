@@ -19,8 +19,8 @@ theorem mixed_triple_pointwise (B : Finset ι) (T : Finset (Finset ι))
     exact (mul_nonpos_of_nonpos_of_nonneg (sub_nonpos.mpr a) nn).trans (le_max_right _ _)
   by_cases small : B.card < 3
   · have empty : T = ∅ := by
-      apply eq_empty_iff_forall_notMem.mpr
-      intro E he
+      apply Finset.not_nonempty_iff_eq_empty.mp
+      rintro ⟨E,he⟩
       have h := card_le_card (triple E he).2
       rw [(triple E he).1] at h
       omega
@@ -35,12 +35,13 @@ theorem mixed_triple_pointwise (B : Finset ι) (T : Finset (Finset ι))
     rw [sum_singleton] at h
     rw [bc]
     norm_num
-    exact h.trans (max_le_max (by linarith) le_rfl)
+    exact h.trans (max_le_max (show B.sum w-1 ≤ X-1 by linarith only [load]) le_rfl)
 
 theorem dense_two_band_profile (i j : ℕ)
     (cost : 144*i+269*j ≤ 1000) (over : 2000 < 300*i+550*j) :
     i=5 ∧ j=1 := by
-  omega
+  have cases : j=0 ∨ j=1 ∨ j=2 ∨ j=3 := by omega
+  rcases cases with rfl|rfl|rfl|rfl <;> omega
 
 theorem dense_two_band_payment :
     (5:ℝ)*(3/10)+11/20-2 = 1/20 ∧

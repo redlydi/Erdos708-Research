@@ -64,6 +64,7 @@ theorem central_bank_minimum (P : Finset ι) (I : Finset β) (c : β)
   have cap (i : ι) (hi : i ∈ P) : k-1 ≤ (D i).card := by
     dsimp [D]
     rw [card_erase_of_mem (center i hi)]
+    have e := enough i hi
     omega
   have hcap (i : ι) : ∃ T ⊆ D i, T.card = (if i ∈ P then k-1 else 0) := by
     apply exists_subset_card_eq
@@ -82,11 +83,13 @@ theorem central_bank_minimum (P : Finset ι) (I : Finset β) (c : β)
     exact (mem_erase.mp (ts i ht)).1 rfl
   have eqU : U.card = P.card*(k-1) := by
     rw [disjoint_bank_card P T (fun i hi j hj ne => (dis i hi j hj ne).mono (ts i) (ts j))]
-    simp only [tc]
     calc
-      _ = ∑ _i ∈ P, k-1 := sum_congr rfl fun i hi => if_pos hi
+      _ = ∑ _i ∈ P, k-1 := by
+        apply sum_congr rfl
+        intro i hi
+        rw [tc i,if_pos hi]
       _ = _ := by simp [Nat.nsmul_eq_mul]
-  have top : (insert c U).card = 1+P.card*(k-1) := by rw [card_insert_of_notMem cu,eqU]; omega
+  have top : (insert c U).card = 1+P.card*(k-1) := by rw [card_insert_of_not_mem cu,eqU]; omega
   have valid : ∀ i ∈ P, k ≤ ((insert c U) ∩ V i).card := by
     intro i hi
     have tsub : insert c (T i) ⊆ (insert c U) ∩ V i := by
@@ -97,7 +100,7 @@ theorem central_bank_minimum (P : Finset ι) (I : Finset β) (c : β)
       · exact mem_inter.mpr ⟨mem_insert_of_mem (mem_biUnion.mpr ⟨i,hi,e⟩),mem_of_mem_erase (ts i e)⟩
     have n : c ∉ T i := fun h => (mem_erase.mp (ts i h)).1 rfl
     have h := card_le_card tsub
-    rw [card_insert_of_notMem n,tc i,if_pos hi] at h
+    rw [card_insert_of_not_mem n,tc i,if_pos hi] at h
     omega
   refine le_antisymm (Nat.sInf_le ⟨insert c U,insert_subset hc ut,valid,top⟩) ?_
   apply le_csInf
@@ -121,22 +124,29 @@ theorem central_bank_minimum (P : Finset ι) (I : Finset β) (c : β)
         rw [card_erase_of_mem (mem_inter.mpr ⟨bc,center i hi⟩)]
         have := validB i hi
         omega
-      have h := sum_le_sum each
-      simp only [sum_const,Nat.nsmul_eq_mul] at h
+      have h : P.card*(k-1) ≤ ∑ i ∈ P, (R i).card := by
+        calc
+          _ = ∑ _i ∈ P, k-1 := by simp [Nat.nsmul_eq_mul]
+          _ ≤ _ := sum_le_sum each
       rw [card_erase_of_mem bc] at ct
+      have l := h.trans ct
+      have bp := card_pos.mpr ⟨c,bc⟩
       omega
     · have each (i : ι) (hi : i ∈ P) : k ≤ (R i).card := by
         dsimp [R]
         rw [erase_eq_of_not_mem (fun h => bc (mem_inter.mp h).1)]
         exact validB i hi
-      have h := sum_le_sum each
-      simp only [sum_const,Nat.nsmul_eq_mul] at h
+      have h : P.card*k ≤ ∑ i ∈ P, (R i).card := by
+        calc
+          _ = ∑ _i ∈ P, k := by simp [Nat.nsmul_eq_mul]
+          _ ≤ _ := sum_le_sum each
       rw [erase_eq_of_not_mem bc] at ct
       have pc := card_pos.mpr hp
       have e : P.card*k = P.card*(k-1)+P.card := by
-        rw [← Nat.mul_add]
-        congr 1
-        omega
+        calc
+          P.card*k = P.card*((k-1)+1) := by congr 1; omega
+          _ = _ := by rw [Nat.mul_add,Nat.mul_one]
+      have l := h.trans ct
       omega
 
 theorem central_prime_bank_disjoint (p q b c : ℕ)
