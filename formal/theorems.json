@@ -6498,5 +6498,117 @@
     "commit": null,
     "ci_run": null,
     "axioms": []
+  },
+  {
+    "id": "Erdos708.signed_source_selection_identity",
+    "lean_file": "Erdos708/FiniteSignedTransfer.lean",
+    "source": "reports/05-global/erdos708-stage4-signed-transfer.md",
+    "location": "§1 identity (1), exact source-selection slack on an arbitrary canonical source subset",
+    "statement": "theorem signed_source_selection_identity (A J I : Finset ℕ) (Z : ℕ → ℝ)\n    (sub : A ⊆ J) :\n    0 ≤ sourceSelectionSlack A J Z ∧\n    objective A I Z - 2*(A.card:ℝ) + sourceSelectionSlack A J Z =\n      (∑ a ∈ J, max (Z a-2) 0) - ∑ b ∈ I, max (Z b-1) 0",
+    "status": "UNVERIFIED",
+    "dependencies": [],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
+  },
+  {
+    "id": "Erdos708.signed_one_sided_count_transfer",
+    "lean_file": "Erdos708/FiniteSignedTransfer.lean",
+    "source": "reports/05-global/erdos708-stage4-signed-transfer.md",
+    "location": "§2 and §4, signed transfer with unit count errors; only negative monomials can lose mass",
+    "statement": "theorem signed_one_sided_count_transfer (D : Finset ι) (a J I : ι → ℝ)\n    (count : ∀ d ∈ D, 0 ≤ I d-J d ∧ I d-J d ≤ 1) :\n    (∑ d ∈ D, a d*J d) - (∑ d ∈ D, a d*I d) ≤\n      (∑ d ∈ D, max (-a d) 0) ∧\n    (∑ d ∈ D, max (-a d) 0) ≤ ∑ d ∈ D, |a d|",
+    "status": "UNVERIFIED",
+    "dependencies": [],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
+  },
+  {
+    "id": "Erdos708.signed_band_transfer_finite",
+    "lean_file": "Erdos708/FiniteSignedTransfer.lean",
+    "source": "reports/05-global/erdos708-stage4-signed-transfer.md",
+    "location": "§2 Theorem 1 (2), finite unnormalized signed comparison with the actual source-selection slack",
+    "statement": "theorem signed_band_transfer_finite (A J I : Finset ℕ) (Z Y Hminus Hplus : ℕ → ℝ)\n    (T E : ℝ) (sub : A ⊆ J)\n    (low : ∀ a ∈ J, Hminus a ≤ max (Y a-1) 0)\n    (high : ∀ a ∈ J, max (Y a-1) 0 ≤ Hplus a)\n    (target : ∀ b ∈ I, Hminus b ≤ max (Z b-1) 0)\n    (width : (∑ a ∈ J, Hplus a-Hminus a) ≤ T)\n    (transfer : J.sum Hminus ≤ I.sum Hminus+E) :\n    objective A I Z-2*(A.card:ℝ)+sourceSelectionSlack A J Z ≤\n      (∑ a ∈ J, max (Z a-2) 0-max (Y a-1) 0)+T+E",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.signed_source_selection_identity"
+    ],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
+  },
+  {
+    "id": "Erdos708.signed_band_hinge_gap",
+    "lean_file": "Erdos708/FiniteSignedTransfer.lean",
+    "source": "reports/05-global/erdos708-stage4-signed-transfer.md",
+    "location": "§2 (3), exact hinge difference below unit residual and its pointwise signed upper bound",
+    "statement": "theorem signed_band_hinge_gap (Y V r D : ℝ) (vp : 0 ≤ V)\n    (rp : 0 ≤ r) (ru : r ≤ 1)\n    (heavy : 0 < D → r ≤ max (Y-1) 0) :\n    (V ≤ 1 → max (Y+V-2) 0-max (Y-1) 0 =\n      -min (1-V) (max (Y-1) 0)) ∧\n    max (Y+V-2) 0-max (Y-1) 0 ≤\n      max (V-1) 0-r*(if 0 < D then max (1-V) 0 else 0)",
+    "status": "UNVERIFIED",
+    "dependencies": [],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
+  },
+  {
+    "id": "Erdos708.signed_band_moment_reserve",
+    "lean_file": "Erdos708/FiniteSignedTransfer.lean",
+    "source": "reports/05-global/erdos708-stage4-signed-transfer.md",
+    "location": "§2 (3), conditional residual lower bound from the weighted Cauchy inequality, with zero-denominator convention",
+    "statement": "theorem signed_band_moment_reserve (S : Finset ι) (p V D : ι → ℝ)\n    (pos : ∀ i ∈ S, 0 ≤ p i) (dp : ∀ i ∈ S, 0 ≤ D i)\n    (vp : ∀ i ∈ S, 0 ≤ V i)\n    (cs : (∑ i ∈ S, p i*D i*max (1-V i) 0)^2 ≤\n      (∑ i ∈ S, p i*(D i)^2*max (1-V i) 0)*\n      (∑ i ∈ S, p i*(if 0 < D i then max (1-V i) 0 else 0))) :\n    let A := ∑ i ∈ S, p i*D i\n    let B := ∑ i ∈ S, p i*D i*V i\n    let C := ∑ i ∈ S, p i*(D i)^2\n    (max (A-B) 0)^2/C ≤ ∑ i ∈ S, p i*(if 0 < D i then max (1-V i) 0 else 0)",
+    "status": "UNVERIFIED",
+    "dependencies": [],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
+  },
+  {
+    "id": "Erdos708.overlap_hinge_union",
+    "lean_file": "Erdos708/FiniteSignedTransfer.lean",
+    "source": "reports/04-certificates/erdos708-overlap-compensation.md",
+    "location": "§3–5, supermodularity of the actual target hinge on overlapping blocks",
+    "statement": "theorem overlap_hinge_union (B C : Finset ℕ) (w : ℕ → ℝ)\n    (pos : ∀ i ∈ B ∪ C, 0 ≤ w i) :\n    max (B.sum w-1) 0 + max (C.sum w-1) 0 -\n      max ((B ∩ C).sum w-1) 0 ≤ max ((B ∪ C).sum w-1) 0",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.forest_hinge_increment"
+    ],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
+  },
+  {
+    "id": "Erdos708.overlap_tax_from_union",
+    "lean_file": "Erdos708/FiniteSignedTransfer.lean",
+    "source": "reports/04-certificates/erdos708-overlap-compensation.md",
+    "location": "§4 Lemma 4, finite independent thinning tax bound under the unique discarded-suffix event",
+    "statement": "theorem overlap_tax_from_union (W pUnion pDiscard pair expensive : ℝ)\n    (u : pUnion ≤ min W 1) (p : 0 ≤ pDiscard)\n    (bonferroni : W-pUnion ≤ pair) (discard : pDiscard ≤ expensive+pair) :\n    max (W-1) 0 ≤ W-pUnion+pDiscard ∧\n    W-pUnion+pDiscard ≤ expensive+2*pair",
+    "status": "UNVERIFIED",
+    "dependencies": [],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
+  },
+  {
+    "id": "Erdos708.canonical_fractional_variance_bound",
+    "lean_file": "Erdos708/FiniteSignedTransfer.lean",
+    "source": "reports/04-certificates/erdos708-moment-projection-and-fractional-variance.md",
+    "location": "§6 (18), exact finite bound on the canonical variance residual by reciprocal prime mass",
+    "statement": "theorem canonical_fractional_variance_bound (M : ℕ) (P : Finset ℕ) (w : ℕ → ℝ)\n    (mp : 0 < M) (pp : ∀ p ∈ P, 0 < p)\n    (prices : ∀ p ∈ P, 0 ≤ w p ∧ w p ≤ 1) :\n    (∑ a ∈ window 0 M, (1/2:ℝ)*(∑ p ∈ P, if p ∣ a then w p*(1-w p) else 0)) ≤\n      (M:ℝ)/2*(∑ p ∈ P, w p*(1-w p)/(p:ℝ))",
+    "status": "UNVERIFIED",
+    "dependencies": [],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
+  },
+  {
+    "id": "Erdos708.fractional_variance_inverse",
+    "lean_file": "Erdos708/FiniteSignedTransfer.lean",
+    "source": "reports/04-certificates/erdos708-moment-projection-and-fractional-variance.md",
+    "location": "§6 inverse bound (19), finite deduction with exactly half the fixed gap absorbed by transfer errors",
+    "statement": "theorem fractional_variance_inverse (M n ρ ε Φ v e : ℝ)\n    (mp : 0 < M) (ep : 0 ≤ ε) (density : ρ*M ≤ n)\n    (witness : (2+ε)*n ≤ Φ) (bound : Φ ≤ 2*n+M*v/2+e)\n    (error : e ≤ ε*n/2) :\n    ε*ρ ≤ v",
+    "status": "UNVERIFIED",
+    "dependencies": [],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
   }
 ]
