@@ -120,15 +120,19 @@ theorem selbergWeight_abs_le (R d : ℕ) (h : 1 ≤ R) :
       rcases ArithmeticFunction.moebius_eq_or k with z|o|m
       · simp [z]
       · have b : |(ArithmeticFunction.moebius (k/d):ℝ)| ≤ 1 := by
-          exact_mod_cast ArithmeticFunction.abs_moebius_le_one (k/d)
+          have hb : |ArithmeticFunction.moebius (k/d)| ≤ 1 := ArithmeticFunction.abs_moebius_le_one
+          exact_mod_cast hb
         simpa [o] using b
       · have b : |(ArithmeticFunction.moebius (k/d):ℝ)| ≤ 1 := by
-          exact_mod_cast ArithmeticFunction.abs_moebius_le_one (k/d)
+          have hb : |ArithmeticFunction.moebius (k/d)| ≤ 1 := ArithmeticFunction.abs_moebius_le_one
+          exact_mod_cast hb
         simpa [m] using b
     · rw [if_neg dk,abs_zero]
       positivity
-  have hh := mul_le_mul_of_nonneg_left bd (div_nonneg (Nat.cast_nonneg _) gp.le)
-  rwa [div_mul_cancel₀ _ gp.ne'] at hh
+  calc
+    _ ≤ (d:ℝ)/selbergG R*selbergG R :=
+      mul_le_mul_of_nonneg_left bd (div_nonneg (Nat.cast_nonneg _) gp.le)
+    _ = (d:ℝ) := div_mul_cancel₀ _ gp.ne'
 
 theorem selbergWeight_inversion (R k : ℕ) (h : 1 ≤ R) (hk : k ∈ Icc 1 R) :
     (∑ d ∈ Icc 1 R, if k ∣ d then selbergWeight R d/(d:ℝ) else 0) =
