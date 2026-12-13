@@ -7983,5 +7983,67 @@
     "commit": null,
     "ci_run": null,
     "axioms": []
+  },
+  {
+    "id": "Erdos708.joint_independent_laplace_product",
+    "lean_file": "Erdos708/AnalyticFiniteInputs.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3, product of marked independent Laplace transforms before passage to Poisson limit",
+    "statement": "theorem joint_independent_laplace_product (P : Finset ℕ) (r w : ℕ → ℝ) (s : ℝ) :\n    (∑ B ∈ P.powerset, (∏ p ∈ B, r p)*(∏ p ∈ P \\ B, 1-r p)*\n      Real.exp (-s*∑ p ∈ B, w p)) =\n      ∏ p ∈ P, (r p*Real.exp (-s*w p)+(1-r p))",
+    "status": "UNVERIFIED",
+    "dependencies": [],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
+  },
+  {
+    "id": "Erdos708.joint_independent_exponential_moment",
+    "lean_file": "Erdos708/AnalyticFiniteInputs.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3, uniform exponential moment of independent marked loads, finite Bernoulli product bound",
+    "statement": "theorem joint_independent_exponential_moment (P : Finset ℕ) (r w : ℕ → ℝ)\n    (rp : ∀ p ∈ P, 0 ≤ r p ∧ r p ≤ 1)\n    (wp : ∀ p ∈ P, w p ≤ 1) :\n    (∑ B ∈ P.powerset, (∏ p ∈ B, r p)*(∏ p ∈ P \\ B, 1-r p)*\n      Real.exp (∑ p ∈ B, w p)) ≤ Real.exp ((Real.exp 1-1)*∑ p ∈ P, r p)",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.joint_independent_laplace_product"
+    ],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
+  },
+  {
+    "id": "Erdos708.joint_hinge_exponential_tail",
+    "lean_file": "Erdos708/AnalyticFiniteInputs.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3, uniform integrability of hinge expectations from bounded exponential moments",
+    "statement": "theorem joint_hinge_exponential_tail (S : Finset ℕ) (m X : ℕ → ℝ) (d K C : ℝ)\n    (mp : ∀ b ∈ S, 0 ≤ m b) (xp : ∀ b ∈ S, 0 ≤ X b)\n    (dp : 0 ≤ d) (mom : (∑ b ∈ S, m b*Real.exp (X b)) ≤ C) :\n    (∑ b ∈ S.filter (fun b => K ≤ X b), m b*max (X b-d) 0) ≤\n      (2*Real.exp (-K/2))*C",
+    "status": "UNVERIFIED",
+    "dependencies": [],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
+  },
+  {
+    "id": "Erdos708.slow_short_pair_coprime",
+    "lean_file": "Erdos708/AnalyticFiniteInputs.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§6, short common-root intersections force coprime complementary factors",
+    "statement": "theorem slow_short_pair_coprime (p u v U N : ℕ)\n    (pp : 0 < p) (uv : p*u*v ≤ N)\n    (rough : u.gcd v ≠ 1 → U ≤ u.gcd v)\n    (short : N < U*(p*u).lcm (p*v)) : u.gcd v = 1",
+    "status": "UNVERIFIED",
+    "dependencies": [],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
+  },
+  {
+    "id": "Erdos708.slow_relative_forbidden_bank",
+    "lean_file": "Erdos708/AnalyticFiniteInputs.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§8, relative bank estimate after deleting earlier forbidden primes, conditional on source sieve counts",
+    "statement": "theorem slow_relative_forbidden_bank (R Q : Finset ℕ) (H V C e : ℝ)\n    (lower : (1-e)*H*V ≤ (R.card:ℝ))\n    (each : ∀ q ∈ Q, ((R.filter (q ∣ ·)).card:ℝ) ≤ C*H*V/(q:ℝ)) :\n    (1-e-C*(∑ q ∈ Q, 1/(q:ℝ)))*H*V ≤\n      ((R.filter (fun b => ∀ q ∈ Q, ¬ q ∣ b)).card:ℝ)",
+    "status": "UNVERIFIED",
+    "dependencies": [],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
   }
 ]
