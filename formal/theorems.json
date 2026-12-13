@@ -8492,5 +8492,20 @@
     "axioms": [],
     "commit": null,
     "ci_run": null
+  },
+  {
+    "id": "Erdos708.selberg_uniform_short_window",
+    "lean_file": "Erdos708/SelbergWeights.lean",
+    "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
+    "location": "§2 proof of (2), uniform short-window H/log U upper bound, before Mertens comparison",
+    "statement": "theorem selberg_uniform_short_window (s H U : ℕ) (hu : 2 ≤ U)\n    (hH : U ≤ H) (P : Finset ℕ)\n    (primes : ∀ p : ℕ, p.Prime → p ≤ U → p ∈ P) :\n    ((siftRows (window s H) P).card:ℝ) ≤ 24*(H:ℝ)/Real.log (U:ℝ)",
+    "dependencies": [
+      "Erdos708.selbergG_log_lower",
+      "Erdos708.selberg_explicit_upper"
+    ],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
   }
 ]

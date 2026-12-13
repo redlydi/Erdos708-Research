@@ -342,5 +342,69 @@ theorem selbergG_log_lower (R : ℕ) (h : 1 ≤ R) :
       change (∑ b ∈ D, w b)*selbergG R ≤ 2*selbergG R
       exact mul_le_mul_of_nonneg_right ws (selbergG_pos R h).le
 
+/-- Anchor-family report §2, equation (2): uniform short-window estimate
+with an explicit constant before the Mertens product comparison. -/
+theorem selberg_uniform_short_window (s H U : ℕ) (hu : 2 ≤ U)
+    (hH : U ≤ H) (P : Finset ℕ)
+    (primes : ∀ p : ℕ, p.Prime → p ≤ U → p ∈ P) :
+    ((siftRows (window s H) P).card:ℝ) ≤ 24*(H:ℝ)/Real.log (U:ℝ) := by
+  classical
+  have ex : ∃ k : ℕ, U < (k+1)^8 := by
+    have q : U+1 ≤ (U+1)^8 :=
+      Nat.le_of_dvd (by positivity) ⟨(U+1)^7,by ring⟩
+    exact ⟨U,(Nat.lt_succ_self U).trans_le q⟩
+  let R := Nat.find ex
+  have nxt : U < (R+1)^8 := Nat.find_spec ex
+  have rp : 1 ≤ R := by
+    by_contra h
+    have z : R=0 := by omega
+    rw [z] at nxt
+    norm_num at nxt
+    omega
+  have powU : R^8 ≤ U := by
+    have q := Nat.find_min ex (show R-1 < Nat.find ex by change R-1<R; omega)
+    change ¬ U < (R-1+1)^8 at q
+    rw [show R-1+1=R by omega] at q
+    omega
+  have rpos : 0 < R := rp
+  have ru : R ≤ U :=
+    (Nat.le_of_dvd (by positivity : 0 < R^8) ⟨R^7,by ring⟩).trans powU
+  have support : ∀ d ∈ Icc 2 R, ∃ p ∈ P, p ∣ d := by
+    intro d hd
+    have hd' := mem_Icc.mp hd
+    have pd : d.minFac ∣ d := Nat.minFac_dvd d
+    exact ⟨d.minFac,primes _ (Nat.minFac_prime (by omega))
+      ((Nat.le_of_dvd (by omega : 0<d) pd).trans (hd'.2.trans ru)),pd⟩
+  have lu : 0 < Real.log (U:ℝ) := Real.log_pos (by exact_mod_cast (show 1<U by omega))
+  have ur : 0 < (U:ℝ) := by exact_mod_cast (show 0<U by omega)
+  have rreal : 0 < (R:ℝ) := by exact_mod_cast rpos
+  have logbd : Real.log (U:ℝ) ≤ 8*Real.log ((R:ℝ)+1) := by
+    have e : (U:ℝ) ≤ ((R:ℝ)+1)^8 := by exact_mod_cast nxt.le
+    have b := Real.log_le_log ur e
+    rw [Real.log_pow] at b
+    norm_num at b
+    exact b
+  have gbd := selbergG_log_lower R rp
+  have gp := selbergG_pos R rp
+  have gl : Real.log (U:ℝ) ≤ 16*selbergG R := by linarith only [logbd,gbd]
+  have main : (H:ℝ)/selbergG R ≤ 16*(H:ℝ)/Real.log (U:ℝ) := by
+    apply (div_le_div_iff₀ gp lu).mpr
+    nlinarith only [mul_le_mul_of_nonneg_left gl (Nat.cast_nonneg H : (0:ℝ) ≤ H)]
+  have logR := Real.log_le_sub_one_of_pos (show 0 < (R:ℝ)+1 by positivity)
+  have lr : Real.log (U:ℝ) ≤ 8*(R:ℝ) := by linarith only [logR,logbd]
+  have pow5 : R^5 ≤ R^8 := Nat.le_of_dvd (by positivity) ⟨R^3,by ring⟩
+  have ph : (R:ℝ)^5 ≤ (H:ℝ) := by exact_mod_cast pow5.trans (powU.trans hH)
+  have err : (R:ℝ)^4 ≤ 8*(H:ℝ)/Real.log (U:ℝ) := by
+    apply (le_div_iff₀ lu).mpr
+    calc
+      (R:ℝ)^4*Real.log (U:ℝ) ≤ (R:ℝ)^4*(8*(R:ℝ)) :=
+        mul_le_mul_of_nonneg_left lr (by positivity)
+      _ = 8*(R:ℝ)^5 := by ring
+      _ ≤ 8*(H:ℝ) := by linarith only [ph]
+  calc
+    _ ≤ (H:ℝ)/selbergG R+(R:ℝ)^4 := selberg_explicit_upper s H R P rp support
+    _ ≤ 16*(H:ℝ)/Real.log (U:ℝ)+8*(H:ℝ)/Real.log (U:ℝ) := add_le_add main err
+    _ = 24*(H:ℝ)/Real.log (U:ℝ) := by ring
+
 end
 end Erdos708
