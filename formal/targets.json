@@ -227,12 +227,19 @@
       "Erdos708.family_union_second_moment",
       "Erdos708.anchor_reciprocal_lcm_sum",
       "Erdos708.anchor_family_transfer_of_bank_bounds",
-      "Erdos708.anchor_rank_tail"
+      "Erdos708.anchor_rank_tail",
+      "Erdos708.anchor_omitted_load",
+      "Erdos708.two_block_sieve",
+      "Erdos708.relative_window_sieve",
+      "Erdos708.long_window_sieve",
+      "Erdos708.real_window_sieve",
+      "Erdos708.anchor_sieve_asymptotic",
+      "Erdos708.anchor_single_bank"
     ],
-    "next_goal": "Convert the rank count to a load loss. Prove the two uniform sieve estimates of Lemma 1 and instantiate the bank hypotheses of Theorem 4.",
+    "next_goal": "Prove the upper sieve (2) for quotient length H ≥ U. Identify the exact h-profile bank with the quotient by hqd, and the pair bank with the quotient by h q lcm(d,e). Apply the singleton lower bound and the pair estimate to Theorem 4.",
     "required_inputs": [],
-    "commit": "0af8aa2ea6f4df5968941efa163276dfbec4fc13",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49083735387"
+    "commit": "8e12b4dc0b87739913aa15a761010861c0563633",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49086456599"
   },
   {
     "id": "slow-density",
@@ -252,7 +259,7 @@
       "Erdos708.capped_moments",
       "Erdos708.capped_mean_and_entropy"
     ],
-    "next_goal": "Prove uniform profile counts and sieve errors in §§3–4, then the rank and boundary estimates in §§5–8.",
+    "next_goal": "Establish §3 (3) with U = M^(B^(-3)), H ≥ U^(200 log B), relative error O(B^(-90)), plus upper and fixed-level lower sieves. Then prove saturation (4), rare pools, rank pruning, ordered short intersections and the shifted boundary in §§4–8.",
     "required_inputs": [],
     "commit": "c90f894ca174e1a933f61382caba81716605bcec",
     "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49007003215",
@@ -310,7 +317,7 @@
       "Erdos708.threshold_reserve",
       "Erdos708.lower_hinge_transfer_uniform"
     ],
-    "next_goal": "Construct the marked arithmetic limit and the spacing coupling, then prove uniformity.",
+    "next_goal": "Prove convergence of the marked factorial measures (4) and uniform integrability for fixed c. Construct the scale-invariant Poisson spacings of ABT Lemma 7.1 on the entire positive axis. Couple marks on common spacings and prove uniformity by subsequences. The abstract obstruction in §4.3 is separate.",
     "required_inputs": [
       "arithmetic-moment-transfer",
       "Arratia–Barbour–Tavaré spacing lemma"

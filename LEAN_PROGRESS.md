@@ -189,3 +189,15 @@ The [profile theorem](Erdos708/ProfileCriterion.lean) identifies the block-matri
 [Lean CI f623069](https://github.com/redlydi/Erdos708-Research/actions/runs/49085826287) matched all 265 local axiom lists. [AbstractObstruction](Erdos708/AbstractObstruction.lean) now builds for joint-threshold §4.3. The source interpolation uses all ranks through 201 and the target minorant bound holds even without a degree restriction. No distribution supported on feasible masks realizes the prescribed moments. This does not refute the arithmetic theorem.
 
 [AnchorBank](Erdos708/AnchorBank.lean) builds. For the quotient b = a/(hqd), each active residual prime except q divides b. Its high residual sum and the pointwise price bound force at least 200 log D distinct remaining primes above U eventually. This proves the lower bound for sifted quotient windows without a window length hypothesis. Still needed are the identification of these quotient rows with exact-profile banks and the pair upper bound at H ≥ U.
+
+## Evidence for 8e12b4d
+
+[Clean Lean CI](https://github.com/redlydi/Erdos708-Research/actions/runs/49086456599) and the local audit agree on all 268 public declarations. The 13 non-open targets still have ten complete and three partial proofs. The abstract obstruction is a separate result. See the [result table](docs/key-results.md) for additional unverified families.
+
+### Remaining mathematical inputs
+
+1. Anchor Theorem 4 uses two different window ranges. The single-bank proof uses a residual witness in the quotient and works for arbitrary shift. Pair moduli can leave only H ≥ U. Substitution into formula (3) fails at that endpoint. For (2), supply the Selberg weights of §2, evaluate the quadratic main term and control the floor remainder. Then transport both counts through the exact small profile and keep the actual short-pair sum in the finite inequality.
+2. Slow density uses B = 1+t, which may grow much more slowly than D = log log M. Its cutoff is log U = log M/B³. The present long-window proof uses a second block of reciprocal mass at most 3 log D. It gives neither the short threshold 200 log B nor the required B⁻⁹⁰ accuracy. The smooth-part tail, saturated comparison, rare-profile separation, ordered intersections and forbidden-prime removal at the shifted boundary still need proofs.
+3. Joint thresholds require a marked limit on [c,1] for arbitrary prices, the simplex factorial law (4), uniform integrability and ABT Lemma 7.1 for all spacings on the positive axis. Restricting the process before taking spacings loses the crossing interval. The shared spacings must receive identical marks while the terminal piece gets a fresh mark. There is no Lean proof of these steps here. The finite hinge identity alone does not give the coupling.
+
+These are formalization requirements. No defect in the source proofs follows from the missing steps. Reproduce with `lake build` followed by `python3 formal/audit.py`. The latter writes `formal-evidence.json` with the dependency graph.

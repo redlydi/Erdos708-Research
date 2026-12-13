@@ -4680,8 +4680,15 @@
     "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
     "location": "§4.3, abstract product-moment counterexample",
     "statement": "theorem abstract_threshold_obstruction (P : Finset ℕ) (n : P.card = 10000000) :\n    let r := (90:ℝ)/10000000\n    (10:ℝ)^13 < (∑ D ∈ P.powerset.filter (fun D => D.card ≤ 201),\n      maskDelta (fun B => max ((B.card:ℝ)/100-2) 0) D * r^D.card) ∧\n    ∀ a : Finset ℕ → ℝ, (∀ B ⊆ P, ∑ D ∈ B.powerset, a D ≤ max ((B.card:ℝ)/100-1) 0) →\n      ∑ D ∈ P.powerset, a D * r^D.card ≤ 9/10",
-    "status": "UNVERIFIED",
-    "dependencies": []
+    "status": "FORMALLY VERIFIED",
+    "dependencies": [],
+    "commit": "8e12b4dc0b87739913aa15a761010861c0563633",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49086456599",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   {
     "id": "Erdos708.abstract_no_positive_extension",
@@ -4689,10 +4696,17 @@
     "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
     "location": "§4.3, abstract product-moment counterexample",
     "statement": "theorem abstract_no_positive_extension (P : Finset ℕ) (n : P.card = 10000000) :\n    let S := P.powerset.filter (fun D => D.card ≤ 201)\n    ¬ ∃ μ : Finset ℕ → ℝ, (∀ B ∈ S, 0 ≤ μ B) ∧ (∑ B ∈ S, μ B) = 1 ∧\n      ∀ D ∈ S, (∑ B ∈ S, if D ⊆ B then μ B else 0) = ((90:ℝ)/10000000)^D.card",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.abstract_threshold_obstruction",
       "Erdos708.mask_interpolation"
+    ],
+    "commit": "8e12b4dc0b87739913aa15a761010861c0563633",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49086456599",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   {
@@ -4701,9 +4715,16 @@
     "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
     "location": "§4, Theorem 4, uniform singleton lower bound on quotient windows",
     "statement": "theorem anchor_single_bank (ε δ : ℝ) (ep : 0 < ε) (hp : 0 < δ) :\n    ∀ᶠ D : ℝ in atTop, let B := exp D / (D^2 * log D)\n                       ∀ (z H : ℝ) (Q P R : Finset ℕ) (q b : ℕ) (t : ℕ → ℝ),\n                        0 ≤ z → 0 < b → (b:ℝ) ≤ H →\n                        (∀ p ∈ R, p.Prime ∧ B < log p ∧ (p ≠ q → p ∣ b)) →\n                        ε ≤ ∑ p ∈ R, t p → (∀ p ∈ R, t p ≤ 2*log D/D) →\n                        (∀ p ∈ Q, p.Prime ∧ log p ≤ B/D^2) →\n                        (∀ p ∈ P, p.Prime ∧ B/D^2 < log p ∧ log p ≤ B) →\n                        let V := sieveProd Q (-1)*sieveProd P (-1)\n                        let K := Ioc ⌊z⌋₊ ⌊z+H⌋₊\n                        (1-δ)*(H*V) ≤ ((siftRows (siftRows K Q) P).card:ℝ)",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.anchor_sieve_asymptotic"
+    ],
+    "commit": "8e12b4dc0b87739913aa15a761010861c0563633",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49086456599",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   }
 ]
