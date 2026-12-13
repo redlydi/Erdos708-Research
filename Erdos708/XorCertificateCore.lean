@@ -83,7 +83,7 @@ theorem critical_suffix_average (S : Finset ι) (p A : ι → ℝ) (empty distin
     apply sum_congr rfl
     intro i hi
     rw [point i hi]
-    by_cases a : i=empty <;> by_cases b : i=distinguished <;> simp [a,b] <;> ring
+    by_cases a : i=empty <;> by_cases b : i=distinguished <;> simp only [if_pos,if_neg,a,b] <;> ring
   rw [e,sum_add_distrib,sum_sub_distrib,mass]
 
 theorem xor_no_selection_exp (B : Finset ι) (w : ι → ℝ)
@@ -103,15 +103,14 @@ theorem xor_exponential_constants :
   have h₂ := pow_le_pow_left₀ (by norm_num : (0:ℝ) ≤ 33/32) b 32
   rw [← Real.exp_nat_mul] at h₁ h₂
   norm_num at h₁ h₂
-  exact ⟨(by norm_num : (4:ℝ) < (9/8)^12).trans_le h₁,
-    (by norm_num : (8/3:ℝ) < (33/32)^32).trans_le h₂⟩
+  constructor <;> linarith only [h₁,h₂]
 
 theorem xor_exponential_correction (V : ℝ) (vp : 0 ≤ V) :
     min (V/2) (Real.exp (-1)) ≤ (1-Real.exp (-2*V))/2 := by
   have cn := xor_exponential_constants
   have b : Real.exp (-(3/2)) ≤ 1/4 := by
     rw [Real.exp_neg]
-    exact (inv_le_inv₀ (Real.exp_pos _) (by norm_num : (0:ℝ) < 4)).mpr cn.1.le
+    simpa only [one_div] using (inv_le_inv₀ (Real.exp_pos _) (by norm_num : (0:ℝ) < 4)).mpr cn.1.le
   have c : Real.exp (-1) ≤ 3/8 := by
     rw [Real.exp_neg]
     have e := (inv_le_inv₀ (Real.exp_pos 1) (by norm_num : (0:ℝ) < 8/3)).mpr cn.2.le
@@ -171,12 +170,16 @@ theorem xor_target_from_union (B : Finset ι) (w : ι → ℝ) (P Q : ℝ)
   rw [sumTheta] at q
   have hq : (1-Real.exp (-2*V))/2 ≤ Q/2 := by
     change (∏ i ∈ B, (1-2*w i*(1-w i))) ≤ Real.exp (-(2*V)) at q
-    linarith
+    rw [show -(2*V) = -2*V by ring] at q
+    linarith only [q,hQ]
   have a := fractional_variance_bound B w pos
+  have av : min (B.sum w) 1-1+∏ i ∈ B, (1-w i) ≤ V/2 := by
+    change _ ≤ (∑ i ∈ B, w i*(1-w i))/2
+    linarith only [a]
   have b := xor_union_error_exp B w pos
   have c := xor_exponential_correction V vp
   have d : min (B.sum w) 1-1+∏ i ∈ B, (1-w i) ≤ Q/2 :=
-    (le_min a b).trans (c.trans hq)
+    (le_min av b).trans (c.trans hq)
   have h : B.sum w-max (B.sum w-1) 0 = min (B.sum w) 1 := by
     simp only [max_def,min_def]
     split_ifs <;> linarith
@@ -228,7 +231,7 @@ theorem xor_core_hinges (B : Finset ι) (w : ι → ℝ) (s : ℝ)
         have sub : ({i,j}:Finset ι) ⊆ B := insert_subset hi (singleton_subset_iff.mpr hj)
         have e := sum_le_sum_of_subset_of_nonneg (f := u) sub (fun j hj _ => (up j hj).1)
         rw [sum_insert (by simpa using Ne.symm ne),sum_singleton,ui,uj] at e
-        change 2 ≤ U at e
+        change (1:ℝ)+1 ≤ U at e
         linarith
       have e : A = b i := sum_eq_single_of_mem i hi other
       rw [e]
@@ -261,7 +264,8 @@ theorem xor_core_hinges (B : Finset ι) (w : ι → ℝ) (s : ℝ)
     dsimp [d] at h ⊢
     nlinarith
   · intro h
-    by_contra! small
+    by_contra hn
+    have small : U < 2 := lt_of_not_ge hn
     have am := Amedium small
     have t := mul_pos dp (sub_pos.mpr small)
     dsimp [d] at t h
