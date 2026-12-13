@@ -52,7 +52,8 @@ theorem stage4_canonical_width (P : Finset ℕ)
   let c := fun D => stage4Down f k D+stage4Up f k D
   have cp (D : Finset ℕ) : 0 ≤ c D := by
     dsimp [c,stage4Down,stage4Up]
-    positivity
+    exact add_nonneg (sum_nonneg fun S _ => le_max_right _ _) 
+      (add_nonneg (Nat.cast_nonneg k) (sum_nonneg fun S _ => le_max_right _ _))
   have rep (b : ℕ) :
       stage4Upper f k (P.filter (· ∣ b))-stage4Lower f k (P.filter (· ∣ b)) =
         ∑ D ∈ P.powersetCard k, if D.prod id ∣ b then c D else 0 := by
@@ -89,7 +90,7 @@ theorem stage4_canonical_width (P : Finset ℕ)
       have m : (0:ℝ) < M := by exact_mod_cast mp
       have h := (div_le_iff₀ m).mp q
       apply mul_le_mul_of_nonneg_left _ (cp D)
-      simpa only [div_eq_mul_inv,mul_comm] using h
+      simpa only [div_eq_mul_inv,mul_comm,mul_one,one_mul] using h
     _ = _ := by
       rw [mul_sum]
       apply sum_congr rfl
