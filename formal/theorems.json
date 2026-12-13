@@ -6424,5 +6424,79 @@
     "commit": null,
     "ci_run": null,
     "axioms": []
+  },
+  {
+    "id": "Erdos708.joint_cover_grid_bounds",
+    "lean_file": "Erdos708/JointCoverConstants.lean",
+    "source": "reports/01-coverings/erdos708-joint-cover-33-200.md",
+    "location": "§§6 and 10: exact rational upper grid bounds, with outward integer rounding in every cell",
+    "statement": "theorem joint_cover_grid_bounds :\n    jointGrid 64 64 < 155/1000 ∧ jointGrid 64 128 < 415/1000 ∧\n    jointGrid 128 264 < 428/1000 ∧ jointGrid 128 136 < 168/1000",
+    "status": "UNVERIFIED",
+    "dependencies": [],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
+  },
+  {
+    "id": "Erdos708.joint_cover_log_constants",
+    "lean_file": "Erdos708/JointCoverConstants.lean",
+    "source": "reports/01-coverings/erdos708-joint-cover-33-200.md",
+    "location": "§§6 and 10: rigorous logarithmic mass bounds for all four exceptional bands and the original triple reserve",
+    "statement": "theorem joint_cover_log_constants :\n    Real.log (3/2) < 41/100 ∧\n    Real.log (35/33)+Real.log (34/33) < 91/1000 ∧\n    Real.log (34/33)+Real.log (51/50) < 51/1000 ∧\n    Real.log (35/33) < 60/1000 ∧ Real.log (50/33) < 417/1000",
+    "status": "UNVERIFIED",
+    "dependencies": [],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
+  },
+  {
+    "id": "Erdos708.joint_cover_original_reserves",
+    "lean_file": "Erdos708/JointCoverConstants.lean",
+    "source": "reports/01-coverings/erdos708-joint-cover-33-200.md",
+    "location": "§6: both original strict reserve coefficients under the exact stated integral bounds",
+    "statement": "theorem joint_cover_original_reserves (J23 J24 J34 : ℝ)\n    (a : J23 < 155/1000) (b : J24 < 415/1000) (c : J34 ≤ 1/36) :\n    101/13500 < 4/15-3*J24/5-11*J34/30 ∧\n    81/4000 < (1-Real.log (3/2))/10-J23/4",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.joint_cover_log_constants"
+    ],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
+  },
+  {
+    "id": "Erdos708.joint_cover_strengthened_reserves",
+    "lean_file": "Erdos708/JointCoverConstants.lean",
+    "source": "reports/01-coverings/erdos708-joint-cover-33-200.md",
+    "location": "§10: final strengthened positive margins K2>0.003 and K3>0.005 with all exceptions included",
+    "statement": "theorem joint_cover_strengthened_reserves (J2 J3 J2' : ℝ)\n    (a : J2 < 428/1000) (b : J3 ≤ (35/33)^3/36) (c : J2' < 168/1000) :\n    let l4 := (91/1000:ℝ)\n    let l5 := (51/1000:ℝ)\n    let l6 := (60/1000:ℝ)\n    let μ := (417/1000:ℝ)\n    3/1000 < 5/18-11*J2/18-3*J3/8-l4^2/12-l5^3/8-l6^4/24 ∧\n    5/1000 < (1-μ)/12-J2'/4-3*l5^2/8",
+    "status": "UNVERIFIED",
+    "dependencies": [],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
+  },
+  {
+    "id": "Erdos708.stage4_band_constant_margin",
+    "lean_file": "Erdos708/JointCoverConstants.lean",
+    "source": "reports/05-global/erdos708-stage4-signed-transfer.md",
+    "location": "§3 and §4: exact order-20 Taylor-tail reserve and the strict 1/200 band margin",
+    "statement": "theorem stage4_band_constant_margin :\n    ((20:ℚ)+20*3^19)*(6/5)^20/(Nat.factorial 20:ℚ) =\n      9882774349046208/26980173587799072265625 ∧\n    ((20:ℝ)+20*3^19)*(6/5)^20/(Nat.factorial 20:ℝ) < 1/1000000 ∧\n    (6:ℝ)/103*(1-Real.log 2)^2-((20:ℝ)+20*3^19)*(6/5)^20/(Nat.factorial 20:ℝ) > 1/200",
+    "status": "UNVERIFIED",
+    "dependencies": [],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
+  },
+  {
+    "id": "Erdos708.stage4_projection_obstruction_margin",
+    "lean_file": "Erdos708/JointCoverConstants.lean",
+    "source": "reports/05-global/erdos708-stage4-signed-transfer.md",
+    "location": "§5 Theorem 3: strict positive limiting obstruction to the single-projection optimization",
+    "statement": "theorem stage4_projection_obstruction_margin :\n    (Real.log (37/36))^2*(1/100)/8-5*(1/100)^5/120 > (0:ℝ)",
+    "status": "UNVERIFIED",
+    "dependencies": [],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
   }
 ]
