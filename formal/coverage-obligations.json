@@ -1,5 +1,5 @@
 {
-  "basis": "856acc9e34590afba36f9e2bd325bbfa6a29bb6b",
+  "basis": "3d047f02b13a39889362fd71f2d9f8e050e2c733",
   "description": "Coverage obligation graph. Edges from rows to checked declarations are register evidence; blocker-family edges are explicit triage of written limitations, not asserted logical implications. Exact transitive Lean dependency graph is generated independently from kernel evidence in CI.",
   "nodes": [
     {
@@ -162,8 +162,8 @@
       ],
       "remaining": "Original 11-page PDF visually inspected; exact finite density, concentration, cubic/square mass, three numerical envelopes and Hall-deficit components checked. Analytic floor-to-moment transfer, price localization and complete 4/3 asymptotic assembly remain.",
       "blocker_families": [
-        "source_pdf_visual",
-        "asymptotic_uniformity"
+        "asymptotic_uniformity",
+        "arithmetic_transport"
       ]
     },
     {
@@ -915,9 +915,7 @@
     }
   ],
   "shared_blockers": {
-    "source_pdf_visual": [
-      "Erdos708-report-2026-11-26-1"
-    ],
+    "source_pdf_visual": [],
     "short_uniform_sieve": [
       "erdos708-anchor-family-transfer-4",
       "erdos708-anchor-family-transfer-5",
@@ -961,7 +959,8 @@
       "erdos708-exact-budget-signed-envelope-2",
       "erdos708-rooted-half-quadratic-triggers-2",
       "erdos708-stage4-joint-threshold-duality-3",
-      "erdos708-stage4-signed-transfer-1"
+      "erdos708-stage4-signed-transfer-1",
+      "Erdos708-report-2026-11-26-1"
     ],
     "asymptotic_uniformity": [
       "bounded-prime-factors-2",
@@ -1076,9 +1075,13 @@
         "Erdos708.long_window_sieve",
         "Erdos708.real_window_sieve",
         "Erdos708.anchor_sieve_asymptotic",
-        "Erdos708.anchor_single_bank"
+        "Erdos708.anchor_single_bank",
+        "Erdos708.anchor_pair_bank_identity",
+        "Erdos708.selberg_window_floor_error",
+        "Erdos708.selberg_square_upper",
+        "Erdos708.anchor_exact_profile_quotient"
       ],
-      "next_goal": "Prove the upper sieve (2) for quotient length H ≥ U. Identify the exact h-profile bank with the quotient by hqd, and the pair bank with the quotient by h q lcm(d,e). Apply the singleton lower bound and the pair estimate to Theorem 4."
+      "next_goal": "Exact singleton quotient and pair-bank lcm identity and finite Selberg square upper estimate are verified. Complete explicit Selberg weight inversion and normalizer lower bound, then upper sieve (2) and apply to Theorem 4."
     },
     {
       "id": "slow-density",

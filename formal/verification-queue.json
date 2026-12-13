@@ -1,5 +1,5 @@
 {
-  "basis": "52d1baaa31951ad063c794fa4613e2fab9c5357a",
+  "basis": "3d047f02b13a39889362fd71f2d9f8e050e2c733",
   "scope": "All non-complete non-open coverage rows; priority is provisional, not a mathematical status. A = immediately available, B = finite components plus remaining dependencies, C = substantial formalization, D = source or external dependency not yet available. A also lists executable finite subproblems separately from the group-level B–D queue; entries there are not additional coverage groups.",
   "categories": {
     "A": [
