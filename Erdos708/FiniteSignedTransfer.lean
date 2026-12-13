@@ -58,16 +58,16 @@ theorem signed_band_transfer_finite (A J I : Finset ℕ) (Z Y Hminus Hplus : ℕ
     (low : ∀ a ∈ J, Hminus a ≤ max (Y a-1) 0)
     (high : ∀ a ∈ J, max (Y a-1) 0 ≤ Hplus a)
     (target : ∀ b ∈ I, Hminus b ≤ max (Z b-1) 0)
-    (width : (∑ a ∈ J, Hplus a-Hminus a) ≤ T)
+    (width : (∑ a ∈ J, (Hplus a-Hminus a)) ≤ T)
     (transfer : J.sum Hminus ≤ I.sum Hminus+E) :
     objective A I Z-2*(A.card:ℝ)+sourceSelectionSlack A J Z ≤
-      (∑ a ∈ J, max (Z a-2) 0-max (Y a-1) 0)+T+E := by
+      (∑ a ∈ J, (max (Z a-2) 0-max (Y a-1) 0))+T+E := by
   have e := (signed_source_selection_identity A J I Z sub).2
   have h : (∑ a ∈ J, max (Y a-1) 0) ≤ J.sum Hplus := sum_le_sum high
   have b : I.sum Hminus ≤ ∑ i ∈ I, max (Z i-1) 0 := sum_le_sum target
   have wd : J.sum Hplus - J.sum Hminus ≤ T := by
     simpa only [sum_sub_distrib] using width
-  have eq : (∑ a ∈ J, max (Z a-2) 0-max (Y a-1) 0) =
+  have eq : (∑ a ∈ J, (max (Z a-2) 0-max (Y a-1) 0)) =
       (∑ a ∈ J, max (Z a-2) 0)-(∑ a ∈ J, max (Y a-1) 0) := by
     exact sum_sub_distrib
   rw [eq]

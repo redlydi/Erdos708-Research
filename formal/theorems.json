@@ -6548,7 +6548,7 @@
     "lean_file": "Erdos708/FiniteSignedTransfer.lean",
     "source": "reports/05-global/erdos708-stage4-signed-transfer.md",
     "location": "§2 Theorem 1 (2), finite unnormalized signed comparison with the actual source-selection slack",
-    "statement": "theorem signed_band_transfer_finite (A J I : Finset ℕ) (Z Y Hminus Hplus : ℕ → ℝ)\n    (T E : ℝ) (sub : A ⊆ J)\n    (low : ∀ a ∈ J, Hminus a ≤ max (Y a-1) 0)\n    (high : ∀ a ∈ J, max (Y a-1) 0 ≤ Hplus a)\n    (target : ∀ b ∈ I, Hminus b ≤ max (Z b-1) 0)\n    (width : (∑ a ∈ J, Hplus a-Hminus a) ≤ T)\n    (transfer : J.sum Hminus ≤ I.sum Hminus+E) :\n    objective A I Z-2*(A.card:ℝ)+sourceSelectionSlack A J Z ≤\n      (∑ a ∈ J, max (Z a-2) 0-max (Y a-1) 0)+T+E",
+    "statement": "theorem signed_band_transfer_finite (A J I : Finset ℕ) (Z Y Hminus Hplus : ℕ → ℝ)\n    (T E : ℝ) (sub : A ⊆ J)\n    (low : ∀ a ∈ J, Hminus a ≤ max (Y a-1) 0)\n    (high : ∀ a ∈ J, max (Y a-1) 0 ≤ Hplus a)\n    (target : ∀ b ∈ I, Hminus b ≤ max (Z b-1) 0)\n    (width : (∑ a ∈ J, (Hplus a-Hminus a)) ≤ T)\n    (transfer : J.sum Hminus ≤ I.sum Hminus+E) :\n    objective A I Z-2*(A.card:ℝ)+sourceSelectionSlack A J Z ≤\n      (∑ a ∈ J, (max (Z a-2) 0-max (Y a-1) 0))+T+E",
     "status": "UNVERIFIED",
     "dependencies": [
       "Erdos708.signed_source_selection_identity"
