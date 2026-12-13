@@ -6610,5 +6610,93 @@
     "commit": null,
     "ci_run": null,
     "axioms": []
+  },
+  {
+    "id": "Erdos708.anchored_hinge_supermodular",
+    "lean_file": "Erdos708/AnchoredOverlap.lean",
+    "source": "reports/04-certificates/erdos708-overlap-compensation.md",
+    "location": "§2–3, hinge supermodularity at an arbitrary nonnegative threshold, without a small-overlap hypothesis",
+    "statement": "theorem anchored_hinge_supermodular (C D : Finset ℕ) (w : ℕ → ℝ) (d : ℝ)\n    (p : ∀ i, 0 ≤ w i) :\n    max (C.sum w-d) 0+max (D.sum w-d) 0 ≤\n      max ((C ∪ D).sum w-d) 0+max ((C ∩ D).sum w-d) 0",
+    "status": "UNVERIFIED",
+    "dependencies": [],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
+  },
+  {
+    "id": "Erdos708.anchored_ordered_hinges",
+    "lean_file": "Erdos708/AnchoredOverlap.lean",
+    "source": "reports/04-certificates/erdos708-overlap-compensation.md",
+    "location": "§3 Theorem 3 and §5 Theorem 5: ordered block hinge inequality with exact incremental intersections, arbitrary incidence",
+    "statement": "theorem anchored_ordered_hinges (J : Finset ℕ) (P : ℕ → Finset ℕ)\n    (w : ℕ → ℝ) (d : ℝ) (dp : 0 ≤ d) (p : ∀ i, 0 ≤ w i) :\n    (∑ j ∈ J, (max ((P j).sum w-d) 0 -\n      max ((P j ∩ (J.filter (· < j)).biUnion P).sum w-d) 0)) ≤\n      max ((J.biUnion P).sum w-d) 0",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.anchored_hinge_supermodular"
+    ],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
+  },
+  {
+    "id": "Erdos708.anchored_layer_payment",
+    "lean_file": "Erdos708/AnchoredOverlap.lean",
+    "source": "reports/04-certificates/erdos708-overlap-compensation.md",
+    "location": "§5 Theorem 5 (9)–(10), exact layer-wise upper and lower certificate bounds with arbitrary overlap tax",
+    "statement": "theorem anchored_layer_payment (J : Finset ℕ) (P : ℕ → Finset ℕ)\n    (w : ℕ → ℝ) (d : ℝ) (dp : 0 ≤ d) (p : ∀ i, 0 ≤ w i)\n    (G H : ℕ → ℝ)\n    (up : ∀ j ∈ J, G j ≤ max ((P j).sum w-d) 0)\n    (low : ∀ j ∈ J, max ((P j).sum w-d-1) 0 ≤ G j)\n    (tax : ∀ j ∈ J, max ((P j ∩ (J.filter (· < j)).biUnion P).sum w-d) 0 ≤ H j) :\n    (∑ j ∈ J, (G j-H j)) ≤ max ((J.biUnion P).sum w-d) 0 ∧\n    (∑ j ∈ J, max ((P j).sum w-d-1) 0)-(∑ j ∈ J,H j) ≤\n      ∑ j ∈ J, (G j-H j)",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.anchored_ordered_hinges"
+    ],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
+  },
+  {
+    "id": "Erdos708.anchored_fractional_layer_payment",
+    "lean_file": "Erdos708/AnchoredOverlap.lean",
+    "source": "reports/04-certificates/erdos708-overlap-compensation.md",
+    "location": "§5 Theorem 5, finite weighted integration over constant layers and exact tax residual",
+    "statement": "theorem anchored_fractional_layer_payment {ι : Type*} (T J : Finset ι)\n    (θ : ι → ℝ) (active : ι → ι → ℝ) (L : ι → ℝ)\n    (g tax : ι → ℝ) (U : ℝ)\n    (nonneg : ∀ t ∈ T, 0 ≤ θ t) (mass : T.sum θ = 1)\n    (upper : ∀ t ∈ T, g t ≤ U)\n    (lower : ∀ t ∈ T, (∑ j ∈ J, active t j * L j)-tax t ≤ g t) :\n    (∑ t ∈ T, θ t*g t) ≤ U ∧\n    (∑ j ∈ J, (∑ t ∈ T, θ t*active t j)*L j) -\n      (∑ t ∈ T, θ t*tax t) ≤ ∑ t ∈ T, θ t*g t",
+    "status": "UNVERIFIED",
+    "dependencies": [],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
+  },
+  {
+    "id": "Erdos708.anchored_fractional_coefficient_bound",
+    "lean_file": "Erdos708/AnchoredOverlap.lean",
+    "source": "reports/04-certificates/erdos708-overlap-compensation.md",
+    "location": "§5 Theorem 5, monomial coefficient base 6Δ for nonempty monomials from the weighted multiplicity bound",
+    "statement": "theorem anchored_fractional_coefficient_bound (Δ : ℝ) (k : ℕ)\n    (one : 1 ≤ Δ) (positive : 0 < k) :\n    Δ*((3:ℝ)^k+1) ≤ (6*Δ)^k",
+    "status": "UNVERIFIED",
+    "dependencies": [],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
+  },
+  {
+    "id": "Erdos708.anchored_quadratic_overlap_bound",
+    "lean_file": "Erdos708/AnchoredOverlap.lean",
+    "source": "reports/04-certificates/erdos708-overlap-compensation.md",
+    "location": "§6 (15), finite weighted overlap reciprocal mass bound and quadratic small-overlap criterion",
+    "statement": "theorem anchored_quadratic_overlap_bound {ι : Type*} (T : Finset ι)\n    (θ λ : ι → ℝ) (δ K Δ : ℝ)\n    (tp : ∀ t ∈ T, 0 ≤ θ t) (lp : ∀ t ∈ T, 0 ≤ λ t)\n    (cap : ∀ t ∈ T, λ t ≤ δ) (dp : 0 ≤ δ)\n    (mass : (∑ t ∈ T, θ t*λ t) ≤ Δ*K) :\n    (∑ t ∈ T, θ t*(λ t)^2) ≤ δ*Δ*K",
+    "status": "UNVERIFIED",
+    "dependencies": [],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
+  },
+  {
+    "id": "Erdos708.anchored_tiny_block_obstruction",
+    "lean_file": "Erdos708/AnchoredOverlap.lean",
+    "source": "reports/04-certificates/erdos708-overlap-compensation.md",
+    "location": "§7 (16), small-block obstruction from the cube bound and weighted reciprocal multiplicity",
+    "statement": "theorem anchored_tiny_block_obstruction {ι : Type*} (J : Finset ι)\n    (α λ L : ι → ℝ) (C a Δ K : ℝ)\n    (cp : 0 ≤ C) (ap : 0 ≤ a)\n    (pos : ∀ j ∈ J, 0 ≤ α j ∧ 0 ≤ λ j)\n    (small : ∀ j ∈ J, λ j ≤ a)\n    (local : ∀ j ∈ J, L j ≤ C*(λ j)^3/6)\n    (mass : (∑ j ∈ J, α j*λ j) ≤ Δ*K) :\n    (∑ j ∈ J, α j*L j) ≤ C*a^2*Δ*K/6",
+    "status": "UNVERIFIED",
+    "dependencies": [],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
   }
 ]
