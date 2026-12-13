@@ -8,7 +8,7 @@
     "local_nodes": 2087,
     "group_count": 54
   },
-  "scope": "Original 54 incomplete rows. No category A closure is justified solely by prior graph; B are provisional finite integration priorities, C are source-proof work, D is the existing external ABT dependency rather than a claimed mathematical gap. Step counts are rough counts of written obligations, not proof-length estimates.",
+  "scope": "Original 54 incomplete rows. No category A closure is justified solely by prior graph; B are provisional finite integration priorities, C are source-proof work, D is the existing external ABT dependency rather than a claimed mathematical gap. Step counts are rough counts of written obligations, not proof-length estimates. This is the original triage, not a new queue: two category-B rows are now closed. The original per-group graph-size fields are historical; the latest full audit is recorded in latest_full_evidence.",
   "counts": {
     "A": 0,
     "B": 4,
@@ -39,13 +39,13 @@
         "Erdos708.diagonal_target_obstruction",
         "Erdos708.diagonal_general_penalty",
         "Erdos708.diagonal_general_masses",
-        "Erdos708.diagonal_general_moment_balance"
+        "Erdos708.diagonal_general_moment_balance",
+        "Erdos708.exact_moment_certificate",
+        "Erdos708.high_only_certificate_equivalence"
       ],
       "remaining": "Exact low-face augmentation of the dual lower bounds, source Möbius inversion and reduced cone are kernel-checked. Attained normalized ratio and support bound have an implementation awaiting Lean; original normalization equivalence still needs semantic closure.",
       "remaining_obligation_count_rough": 1,
       "candidate_declarations": [
-        "Erdos708.exact_moment_certificate",
-        "Erdos708.high_only_certificate_equivalence",
         "Erdos708.normalized_high_ratio_optimum"
       ],
       "shared_blockers": [],
@@ -545,25 +545,28 @@
       "category_confidence": "provisional triage; never promotes a result",
       "checked_roots": [
         "Erdos708.seven_label_threshold_obstruction",
-        "Erdos708.cap_fourth_difference_obstruction"
+        "Erdos708.cap_fourth_difference_obstruction",
+        "Erdos708.exact_moment_certificate",
+        "Erdos708.indexed_unboxed_farkas",
+        "Erdos708.finite_unboxed_farkas"
       ],
       "verified_cross_module_dependencies": [],
       "kernel_transitive_node_count": 9,
       "other_verified_same_report": [
         "Erdos708.certificate_inversion",
-        "Erdos708.automatic_certificate_norm"
-      ],
-      "remaining": "The finite seven-label threshold and fourth-difference obstructions are checked; the unboxed converse, ordered stopping parity and mixed certificates remain.",
-      "remaining_obligation_count_rough": 1,
-      "candidate_declarations": [
+        "Erdos708.automatic_certificate_norm",
         "Erdos708.finite_unboxed_farkas",
         "Erdos708.indexed_unboxed_farkas"
       ],
+      "remaining": "The exact unboxed moment/certificate converse and finite Farkas alternatives, seven-label threshold and fourth-difference obstructions are checked. Ordered stopping parity and mixed certificates remain.",
+      "remaining_obligation_count_rough": 1,
+      "candidate_declarations": [],
       "shared_blockers": [
         "finite_polynomial_certificate",
         "source_obstruction"
       ],
-      "without_new_research": "Original proof or existing finite reduction to be formalized; semantic audit not yet complete."
+      "without_new_research": "Original proof or existing finite reduction to be formalized; semantic audit not yet complete.",
+      "scoped_evidence": "https://github.com/redlydi/Erdos708-Research/actions/runs/49110059909"
     },
     {
       "id": "erdos708-interaction-repair-and-canonical-obstruction-1",
@@ -822,11 +825,7 @@
         "Erdos708.anchor_exact_profile_quotient",
         "Erdos708.selberg_pair_diagonal",
         "Erdos708.selberg_quadratic_diagonal",
-        "Erdos708.selberg_normalized_diagonal_value"
-      ],
-      "remaining": "Assumes the single-bank lower bound and long-pair upper bound for the actual banks.",
-      "remaining_obligation_count_rough": 2,
-      "candidate_declarations": [
+        "Erdos708.selberg_normalized_diagonal_value",
         "Erdos708.selberg_mobius_divisor_sum",
         "Erdos708.selberg_mobius_interval_sum",
         "Erdos708.selbergG_pos",
@@ -836,6 +835,9 @@
         "Erdos708.selberg_explicit_quadratic_value",
         "Erdos708.selberg_explicit_upper"
       ],
+      "remaining": "Assumes the single-bank lower bound and long-pair upper bound for the actual banks.",
+      "remaining_obligation_count_rough": 2,
+      "candidate_declarations": [],
       "shared_blockers": [],
       "without_new_research": "Original proof or existing finite reduction to be formalized; semantic audit not yet complete."
     },
@@ -859,14 +861,13 @@
         "Erdos708.low_face_vanishing",
         "Erdos708.global_certificate_gluing",
         "Erdos708.low_moment_completion",
-        "Erdos708.high_only_moment_comparison"
-      ],
-      "remaining": "The finite binary and diagonal obstructions, general diagonal nonnegative masses, singleton and total mass identities and penalty formula (5) are checked. The full general mask-law construction and arbitrary fixed-order family remain.",
-      "remaining_obligation_count_rough": 2,
-      "candidate_declarations": [
+        "Erdos708.high_only_moment_comparison",
         "Erdos708.exact_moment_certificate",
         "Erdos708.high_only_certificate_equivalence"
       ],
+      "remaining": "The finite binary and diagonal obstructions, general diagonal nonnegative masses, singleton and total mass identities and penalty formula (5) are checked. The full general mask-law construction and arbitrary fixed-order family remain.",
+      "remaining_obligation_count_rough": 2,
+      "candidate_declarations": [],
       "shared_blockers": [
         "source_obstruction"
       ],
@@ -1244,7 +1245,15 @@
         "Erdos708.anchor_exact_profile_quotient",
         "Erdos708.selberg_pair_diagonal",
         "Erdos708.selberg_quadratic_diagonal",
-        "Erdos708.selberg_normalized_diagonal_value"
+        "Erdos708.selberg_normalized_diagonal_value",
+        "Erdos708.selberg_mobius_divisor_sum",
+        "Erdos708.selberg_mobius_interval_sum",
+        "Erdos708.selbergG_pos",
+        "Erdos708.selbergWeight_one",
+        "Erdos708.selbergWeight_abs_le",
+        "Erdos708.selbergWeight_inversion",
+        "Erdos708.selberg_explicit_quadratic_value",
+        "Erdos708.selberg_explicit_upper"
       ],
       "verified_cross_module_dependencies": [
         "Erdos708.anchor_reciprocal_lcm_sum",
@@ -1283,11 +1292,7 @@
         "Erdos708.anchor_weighted_hypergraph_capacity",
         "Erdos708.anchor_weighted_hypergraph_penalty",
         "Erdos708.anchor_convex_payment",
-        "Erdos708.anchor_residual_row_bound"
-      ],
-      "remaining": "Exact arithmetic profile quotient, pair-bank lcm identity, uniform floor error, finite Selberg square upper bound and full quadratic diagonalization with normalized value verified. Explicit Möbius inversion of the weights and logarithmic lower bound for the normalizer remain, then upper sieve (2) and Theorem 4.",
-      "remaining_obligation_count_rough": 4,
-      "candidate_declarations": [
+        "Erdos708.anchor_residual_row_bound",
         "Erdos708.selberg_mobius_divisor_sum",
         "Erdos708.selberg_mobius_interval_sum",
         "Erdos708.selbergG_pos",
@@ -1297,11 +1302,15 @@
         "Erdos708.selberg_explicit_quadratic_value",
         "Erdos708.selberg_explicit_upper"
       ],
+      "remaining": "The explicit Möbius weights, their normalization and inversion, the exact quadratic value and finite upper sieve H/G+R^4 are now checked. The logarithmic lower bound for G, uniform upper sieve (2) and Theorem 4 remain.",
+      "remaining_obligation_count_rough": 4,
+      "candidate_declarations": [],
       "shared_blockers": [
         "short_uniform_sieve",
         "arithmetic_transport"
       ],
-      "without_new_research": "Original proof or existing finite reduction to be formalized; semantic audit not yet complete."
+      "without_new_research": "Original proof or existing finite reduction to be formalized; semantic audit not yet complete.",
+      "scoped_evidence": "https://github.com/redlydi/Erdos708-Research/actions/runs/49110059909"
     },
     {
       "id": "erdos708-anchor-family-transfer-5",
@@ -1338,11 +1347,7 @@
         "Erdos708.anchor_exact_profile_quotient",
         "Erdos708.selberg_pair_diagonal",
         "Erdos708.selberg_quadratic_diagonal",
-        "Erdos708.selberg_normalized_diagonal_value"
-      ],
-      "remaining": "The finite weighted hypergraph capacity and bank-sum payment of §7, the single-penalty convex split and the pointwise residual bound in §5.1 are checked. The conditional tail (5), sieve asymptotics, full rooted-bank application and two-prime obstruction remain.",
-      "remaining_obligation_count_rough": 4,
-      "candidate_declarations": [
+        "Erdos708.selberg_normalized_diagonal_value",
         "Erdos708.selberg_mobius_divisor_sum",
         "Erdos708.selberg_mobius_interval_sum",
         "Erdos708.selbergG_pos",
@@ -1352,6 +1357,9 @@
         "Erdos708.selberg_explicit_quadratic_value",
         "Erdos708.selberg_explicit_upper"
       ],
+      "remaining": "The finite weighted hypergraph capacity and bank-sum payment of §7, the single-penalty convex split and the pointwise residual bound in §5.1 are checked. The conditional tail (5), sieve asymptotics, full rooted-bank application and two-prime obstruction remain.",
+      "remaining_obligation_count_rough": 4,
+      "candidate_declarations": [],
       "shared_blockers": [
         "short_uniform_sieve",
         "arithmetic_transport",
@@ -1803,5 +1811,11 @@
       ],
       "without_new_research": "Known external theorem (ABT); missing formal dependency, not evidence of a mathematical gap."
     }
-  ]
+  ],
+  "latest_full_evidence": {
+    "run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49110059909",
+    "artifact_id": 16673824541,
+    "checked_commit": "e453b4a735f8e3e74fcffc72b152509425bee79b",
+    "public_declarations": 489
+  }
 }

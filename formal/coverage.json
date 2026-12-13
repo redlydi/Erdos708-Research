@@ -708,9 +708,12 @@
     "status": "PARTIALLY VERIFIED",
     "declarations": [
       "Erdos708.seven_label_threshold_obstruction",
-      "Erdos708.cap_fourth_difference_obstruction"
+      "Erdos708.cap_fourth_difference_obstruction",
+      "Erdos708.exact_moment_certificate",
+      "Erdos708.indexed_unboxed_farkas",
+      "Erdos708.finite_unboxed_farkas"
     ],
-    "limitations": "The finite seven-label threshold and fourth-difference obstructions are checked; the unboxed converse, ordered stopping parity and mixed certificates remain."
+    "limitations": "The exact unboxed moment/certificate converse and finite Farkas alternatives, seven-label threshold and fourth-difference obstructions are checked. Ordered stopping parity and mixed certificates remain."
   },
   {
     "id": "erdos708-global-high-moment-cone-1",
