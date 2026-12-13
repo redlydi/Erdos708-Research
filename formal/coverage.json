@@ -1009,8 +1009,11 @@
       "Erdos708.signed_band_transfer_finite",
       "Erdos708.signed_band_hinge_gap",
       "Erdos708.signed_band_moment_reserve",
-      "Erdos708.signed_band_moment_reserve_unconditional"
+      "Erdos708.signed_band_moment_reserve_unconditional",
+      "Erdos708.stage4_lower_prime_polynomial",
+      "Erdos708.stage4_canonical_width",
+      "Erdos708.stage4_arithmetic_band_transfer"
     ],
-    "limitations": "The finite polynomial sandwich and coefficient estimates, exact source-selection slack, signed unit-count transfer, finite band comparison, hinge gap, moment-reserve inequality (with weighted Cauchy–Schwarz proved) and explicit strict margins are checked. The arithmetic identification of the polynomial transfer, asymptotic band theorem and general projection obstruction remain."
+    "limitations": "The finite polynomial sandwich and coefficient estimates, exact source-selection slack, signed unit-count transfer, finite band comparison, hinge gap, moment-reserve inequality (with weighted Cauchy–Schwarz proved), explicit strict margins and the arithmetic selected-prime polynomial transfer (Theorem 1 (2), unnormalized) are checked. The remaining moment bounds in (3), asymptotic band theorem and general projection obstruction are not fully verified."
   }
 ]

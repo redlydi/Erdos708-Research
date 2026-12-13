@@ -83,3 +83,5 @@ The [mixed-anchor finite reductions](../Erdos708/MixedAnchorReduction.lean) also
 ### December 13: finite Stage 4 and rank components
 
 The [full 400-declaration build](https://github.com/redlydi/Erdos708-Research/actions/runs/49098011933) verifies the finite sandwich, exact joint-cover constants, signed transfer identities and weighted reserve, anchored overlap gluing, stopping prefixes and significant-rank finite configuration. These certify finite components, not the full asymptotic report groups. See [coverage](report-coverage.md) for remaining inputs.
+
+The [403-declaration full build and audit](https://github.com/redlydi/Erdos708-Research/actions/runs/49098649298) verifies [Stage4Arithmetic](../Erdos708/Stage4Arithmetic.lean): prime-mask identification, canonical width, and the unnormalized arithmetic form of signed-transfer Theorem 1 (2). The full signed-band report group remains partial.

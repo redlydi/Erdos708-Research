@@ -6932,11 +6932,15 @@
     "source": "reports/05-global/erdos708-stage4-signed-transfer.md",
     "location": "§2 Lemma 1 and Theorem 1, actual prime-divisibility interpretation of the lower polynomial",
     "statement": "theorem stage4_lower_prime_polynomial (P : Finset ℕ)\n    (primes : ∀ p ∈ P, p.Prime) (f : Finset ℕ → ℝ) (k b : ℕ) :\n    stage4Lower f k (P.filter (· ∣ b)) =\n      ∑ D ∈ P.powerset, if D.prod id ∣ b then stage4Coefficient f k D else 0",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [],
-    "commit": null,
-    "ci_run": null,
-    "axioms": []
+    "commit": "e5d121566ace8cebd8b5d1305179756a745427f4",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49098649298",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   {
     "id": "Erdos708.stage4_canonical_width",
@@ -6944,13 +6948,17 @@
     "source": "reports/05-global/erdos708-stage4-signed-transfer.md",
     "location": "§2 Theorem 1, exact canonical averaging bound for the polynomial sandwich width",
     "statement": "theorem stage4_canonical_width (P : Finset ℕ)\n    (primes : ∀ p ∈ P, p.Prime) (f : Finset ℕ → ℝ) (k M : ℕ) (mp : 0 < M) :\n    (∑ b ∈ window 0 M, (stage4Upper f k (P.filter (· ∣ b))-\n      stage4Lower f k (P.filter (· ∣ b)))) ≤\n      (M:ℝ)*(∑ D ∈ P.powersetCard k,\n        (stage4Down f k D+stage4Up f k D)/(D.prod id:ℕ))",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.canonical_multiple_density"
     ],
-    "commit": null,
-    "ci_run": null,
-    "axioms": []
+    "commit": "e5d121566ace8cebd8b5d1305179756a745427f4",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49098649298",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   {
     "id": "Erdos708.stage4_arithmetic_band_transfer",
@@ -6958,7 +6966,7 @@
     "source": "reports/05-global/erdos708-stage4-signed-transfer.md",
     "location": "§2 Theorem 1 (2), unnormalized signed comparison with exact counts on arbitrary shifted intervals",
     "statement": "theorem stage4_arithmetic_band_transfer (s M k : ℕ) (A P : Finset ℕ)\n    (w Z : ℕ → ℝ) (mp : 0 < M) (kp : 0 < k)\n    (sub : A ⊆ window 0 M) (primes : ∀ p ∈ P, p.Prime)\n    (prices : ∀ p ∈ P, 0 ≤ w p ∧ w p ≤ 1)\n    (dom : ∀ b ∈ window s M, (P.filter (· ∣ b)).sum w ≤ Z b) :\n    let f := fun B : Finset ℕ => max (B.sum w-1) 0\n    let Y := fun b : ℕ => (P.filter (· ∣ b)).sum w\n    let T := ∑ D ∈ P.powersetCard k, (stage4Down f k D+stage4Up f k D)/(D.prod id:ℕ)\n    let E := ∑ D ∈ P.powerset, |stage4Coefficient f k D|\n    objective A (window s M) Z-2*(A.card:ℝ)+sourceSelectionSlack A (window 0 M) Z ≤\n      (∑ b ∈ window 0 M, (max (Z b-2) 0-max (Y b-1) 0))+(M:ℝ)*T+E",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.stage4_lower_prime_polynomial",
       "Erdos708.stage4_canonical_width",
@@ -6968,8 +6976,12 @@
       "Erdos708.signed_one_sided_count_transfer",
       "Erdos708.signed_band_transfer_finite"
     ],
-    "commit": null,
-    "ci_run": null,
-    "axioms": []
+    "commit": "e5d121566ace8cebd8b5d1305179756a745427f4",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49098649298",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   }
 ]

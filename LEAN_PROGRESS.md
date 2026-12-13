@@ -298,3 +298,7 @@ The [complete build and audit](https://github.com/redlydi/Erdos708-Research/acti
 ### Source inventory scope
 
 All 46 reports were inspected for coverage inventory (45 Markdown files and the extracted text of the 11-page PDF). The 85 indexed groups remain tracked. This was a structural and targeted mathematical review, not a full proof-by-proof source audit; some PDF equation glyphs could not be checked visually. The explicit dense-band numerical bounds and 4/3 audit in that PDF remain unverified. The remaining unverified groups and missing dependencies are listed in the coverage register. The original open problems are unchanged.
+
+## Full 403-declaration checkpoint
+
+The [full build and axiom audit](https://github.com/redlydi/Erdos708-Research/actions/runs/49098649298) at `e5d1215` verified the three Stage4Arithmetic declarations, with only `propext`, `Classical.choice` and `Quot.sound`. The selected-prime polynomial transfer, including the canonical width estimate and the unnormalized form of Theorem 1 (2), is checked. All 403 registered declarations have kernel evidence. The coverage row remains partial: the additional moment bounds, asymptotic band theorem and projection obstruction are not completely discharged. No open research target is promoted.
