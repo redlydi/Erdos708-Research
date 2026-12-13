@@ -31,11 +31,12 @@ private theorem joint_grid_scaled_bound (d m : ℕ) (dp : 0 < d) :
     jointGrid d m ≤ (jointGridUnits d m:ℝ)/1000000000 := by
   unfold jointGrid jointGridUnits
   push_cast
-  rw [sum_div]
+  simp only [div_eq_mul_inv,sum_mul]
   apply sum_le_sum
   intro i hi
-  rw [sum_div]
-  exact sum_le_sum fun j _ => grid_cell_bound d i j dp
+  apply sum_le_sum
+  intro j hj
+  simpa only [Nat.cast_mul,Nat.cast_add,Nat.cast_ofNat,div_eq_mul_inv] using grid_cell_bound d i j dp
 
 private theorem exp_grid_bound (x : ℝ) (xp : 0 ≤ x) :
     (1+x/128)^128 ≤ Real.exp x := by
