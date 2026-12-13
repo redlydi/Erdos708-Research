@@ -5913,5 +5913,126 @@
     "commit": null,
     "ci_run": null,
     "axioms": []
+  },
+  {
+    "id": "Erdos708.critical_suffix_location",
+    "lean_file": "Erdos708/XorCertificateCore.lean",
+    "source": "reports/04-certificates/erdos708-xor-compensation-and-low-load.md",
+    "location": "§2 Lemma 1, every discarded node inside a feasible face is a suffix of that face",
+    "statement": "theorem critical_suffix_location (B D : Finset ℕ) (x : ℕ → ℝ) (m : ℕ)\n    (sub : D ⊆ B) (pos : ∀ i ∈ B, 0 ≤ x i) (order : Monotone x)\n    (budget : B.sum x ≤ 1) (stop : criticalSuffix x D m) :\n    D = B.filter (fun i => m ≤ i)",
+    "status": "UNVERIFIED",
+    "dependencies": [],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
+  },
+  {
+    "id": "Erdos708.unique_critical_suffix",
+    "lean_file": "Erdos708/XorCertificateCore.lean",
+    "source": "reports/04-certificates/erdos708-xor-compensation-and-low-load.md",
+    "location": "§2 Lemma 1, uniqueness of the first discarded even suffix among all subfaces",
+    "statement": "theorem unique_critical_suffix (B D E : Finset ℕ) (x : ℕ → ℝ) (m n : ℕ)\n    (ds : D ⊆ B) (es : E ⊆ B) (pos : ∀ i ∈ B, 0 ≤ x i)\n    (order : Monotone x) (budget : B.sum x ≤ 1)\n    (sd : criticalSuffix x D m) (se : criticalSuffix x E n) :\n    D=E ∧ m=n",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.critical_suffix_location"
+    ],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
+  },
+  {
+    "id": "Erdos708.critical_suffix_average",
+    "lean_file": "Erdos708/XorCertificateCore.lean",
+    "source": "reports/04-certificates/erdos708-xor-compensation-and-low-load.md",
+    "location": "§2 equation (2), exact averaging of the unique-suffix indicator for arbitrary finite mask law",
+    "statement": "theorem critical_suffix_average (S : Finset ι) (p A : ι → ℝ) (empty distinguished : ι)\n    (mass : S.sum p = 1)\n    (point : ∀ i ∈ S, A i = (if i=empty then 0 else 1)+(if i=distinguished then 1 else 0)) :\n    (∑ i ∈ S, p i*A i) =\n      1-(∑ i ∈ S, if i=empty then p i else 0)+\n        ∑ i ∈ S, if i=distinguished then p i else 0",
+    "status": "UNVERIFIED",
+    "dependencies": [],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
+  },
+  {
+    "id": "Erdos708.xor_no_selection_exp",
+    "lean_file": "Erdos708/XorCertificateCore.lean",
+    "source": "reports/04-certificates/erdos708-xor-compensation-and-low-load.md",
+    "location": "§3 product-to-exponential bound for the independent mask probabilities",
+    "statement": "theorem xor_no_selection_exp (B : Finset ι) (w : ι → ℝ)\n    (pos : ∀ i ∈ B, 0 ≤ w i ∧ w i ≤ 1) :\n    (∏ i ∈ B, (1-w i)) ≤ Real.exp (-B.sum w)",
+    "status": "UNVERIFIED",
+    "dependencies": [],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
+  },
+  {
+    "id": "Erdos708.xor_exponential_constants",
+    "lean_file": "Erdos708/XorCertificateCore.lean",
+    "source": "reports/04-certificates/erdos708-xor-compensation-and-low-load.md",
+    "location": "§3 numerical exponential bounds used in the target minorant",
+    "statement": "theorem xor_exponential_constants :\n    (4:ℝ) < Real.exp (3/2) ∧ (8/3:ℝ) < Real.exp 1",
+    "status": "UNVERIFIED",
+    "dependencies": [],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
+  },
+  {
+    "id": "Erdos708.xor_exponential_correction",
+    "lean_file": "Erdos708/XorCertificateCore.lean",
+    "source": "reports/04-certificates/erdos708-xor-compensation-and-low-load.md",
+    "location": "§3 target correction scalar bound for all variance loads",
+    "statement": "theorem xor_exponential_correction (V : ℝ) (vp : 0 ≤ V) :\n    min (V/2) (Real.exp (-1)) ≤ (1-Real.exp (-2*V))/2",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.xor_exponential_constants"
+    ],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
+  },
+  {
+    "id": "Erdos708.xor_union_error_exp",
+    "lean_file": "Erdos708/XorCertificateCore.lean",
+    "source": "reports/04-certificates/erdos708-xor-compensation-and-low-load.md",
+    "location": "§3 bound J1 by 1/e, with the full finite price-vector product",
+    "statement": "theorem xor_union_error_exp (B : Finset ι) (w : ι → ℝ)\n    (pos : ∀ i ∈ B, 0 ≤ w i ∧ w i ≤ 1) :\n    min (B.sum w) 1-1+∏ i ∈ B, (1-w i) ≤ Real.exp (-1)",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.xor_no_selection_exp"
+    ],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
+  },
+  {
+    "id": "Erdos708.xor_target_from_union",
+    "lean_file": "Erdos708/XorCertificateCore.lean",
+    "source": "reports/04-certificates/erdos708-xor-compensation-and-low-load.md",
+    "location": "§3 inequality (4), complete finite target bound given the established upper-union sieve inputs",
+    "statement": "theorem xor_target_from_union (B : Finset ι) (w : ι → ℝ) (P Q : ℝ)\n    (pos : ∀ i ∈ B, 0 ≤ w i ∧ w i ≤ 1)\n    (hP : 1-∏ i ∈ B, (1-w i) ≤ P)\n    (hQ : 1-∏ i ∈ B, (1-2*w i*(1-w i)) ≤ Q) :\n    B.sum w-P-Q/2 ≤ max (B.sum w-1) 0",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.fractional_variance_bound",
+      "Erdos708.xor_no_selection_exp",
+      "Erdos708.xor_union_error_exp",
+      "Erdos708.xor_exponential_correction"
+    ],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
+  },
+  {
+    "id": "Erdos708.xor_core_hinges",
+    "lean_file": "Erdos708/XorCertificateCore.lean",
+    "source": "reports/04-certificates/erdos708-xor-compensation-and-low-load.md",
+    "location": "§3 arbitrary-core normalization, target hinge identity, source inequality and overloaded implication",
+    "statement": "theorem xor_core_hinges (B : Finset ι) (w : ι → ℝ) (s : ℝ)\n    (sp : 0 ≤ s) (su : s < 1) (pos : ∀ i ∈ B, 0 ≤ w i ∧ w i ≤ 1) :\n    let d := 1-s\n    let u := fun i => min (w i/d) 1\n    let b := fun i => max (w i-d) 0\n    let U := B.sum u\n    let A := B.sum b\n    max (s+B.sum w-1) 0 = A+d*max (U-1) 0 ∧\n      max (s+B.sum w-2) 0 ≤ A+d*max (U-2) 0 ∧\n      (2 ≤ s+B.sum w → 2 ≤ U)",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.xor_core_price_split"
+    ],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
   }
 ]

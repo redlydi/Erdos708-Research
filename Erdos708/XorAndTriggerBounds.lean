@@ -144,9 +144,9 @@ theorem rooted_half_union_cost (i : ι) (D E : Finset ι) (x : ι → ℝ)
     (hi : i ∉ D ∪ E) :
     (insert i (D ∪ E)).sum x ≤ 1 := by
   rw [sum_insert hi]
-  have dis : Disjoint D (E \\ D) := disjoint_sdiff
+  have dis : Disjoint D (E \ D) := disjoint_sdiff
   rw [← union_sdiff_self_eq_union,sum_union dis]
-  have bd : (E \\ D).sum x ≤ E.sum x :=
+  have bd : (E \ D).sum x ≤ E.sum x :=
     sum_le_sum_of_subset_of_nonneg sdiff_subset (fun j hj _ => pos j (mem_union_right _ hj))
   linarith
 

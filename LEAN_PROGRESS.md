@@ -258,3 +258,7 @@ The original seven-label clipping and systematic-rounding counterexamples have b
 ## Pending grouped-cover and rare-payment batch
 
 Added the finite off-center bank minimum and prime-bank disjointness, second-moment Hall slack, local lemma numerical/product conditions, explicit cyclic-placement witness, signed mixed-triple pointwise theorem, rare hinge resource identities, and exact triangle LP component. The arithmetic prime-family existence, probabilistic local lemma applications and asymptotic sieve inputs are distinct remaining obligations.
+
+## Pending exact XOR core batch
+
+Added uniqueness of the first critical even suffix, the finite averaging identity, exponential correction bounds, the full algebraic target comparison given the ordered upper-sieve bound, and arbitrary-core normalization. The proof that the ordered sieve has the required global polynomial and the complete arithmetic covariance/no-gain argument are still distinct. The prior batch was repaired for sum normalization and notation.

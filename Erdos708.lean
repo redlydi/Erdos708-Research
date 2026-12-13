@@ -89,3 +89,4 @@ import Erdos708.XorObstructions
 import Erdos708.XorAndTriggerBounds
 import Erdos708.GroupAndBankBounds
 import Erdos708.DenseAndRarePayments
+import Erdos708.XorCertificateCore
