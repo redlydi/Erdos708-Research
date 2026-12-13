@@ -43,7 +43,6 @@ theorem xor_core_price_split (d w : ℝ) (dp : 0 < d) (wp : 0 ≤ w) :
   by_cases h : w ≤ d
   · rw [max_eq_right (sub_nonpos.mpr h),min_eq_left ((div_le_iff₀ dp).2 (by simpa using h))]
     field_simp
-    ring
   · rw [max_eq_left (sub_nonneg.mpr (le_of_not_ge h)),min_eq_right ((le_div_iff₀ dp).2 (by linarith))]
     ring
 
@@ -79,12 +78,12 @@ theorem integer_hinge_variance (S : Finset ι) (p : ι → ℝ) (N : ι → ℕ)
     calc
       h ≤ ∑ i ∈ S, p i*((N i : ℝ)*((N i : ℝ)-1)/2) :=
         sum_le_sum fun i hi => mul_le_mul_of_nonneg_left (point (N i)) (pos i hi)
+      _ = ∑ i ∈ S, (p i*(N i:ℝ)^2-p i*(N i:ℝ))*(1/2) :=
+        sum_congr rfl fun i _ => by ring
       _ = _ := by
-        rw [← sum_div]
-        congr 1
-        change _ = _ - ∑ i ∈ S, p i*(N i:ℝ)
-        rw [← sum_sub_distrib]
-        exact sum_congr rfl fun i _ => by ring
+        rw [← sum_mul,sum_sub_distrib]
+        change _ = _ 
+        ring
   rcases le_total m 1 with a|a
   · rw [max_eq_right (by linarith)]
     nlinarith only [sec,bound,mul_nonneg mn (sub_nonneg.mpr a)]
@@ -104,8 +103,12 @@ theorem integer_hinge_variance (S : Finset ι) (p : ι → ℝ) (N : ι → ℕ)
       calc
         h ≤ ∑ i ∈ S, p i*((N i:ℝ)-1+((N i:ℝ)-m)^2/2) :=
           sum_le_sum fun i hi => mul_le_mul_of_nonneg_left (point' (N i)) (pos i hi)
+        _ = ∑ i ∈ S, (p i*(N i:ℝ)-p i+(p i*((N i:ℝ)-m)^2)*(1/2)) :=
+          sum_congr rfl fun i _ => by ring
         _ = _ := by
-          simp only [mul_add,sum_add_distrib,mul_sub,mul_one,mul_div_assoc,sum_div,mass,m,v]
+          rw [sum_add_distrib,sum_sub_distrib,← sum_mul,mass]
+          change m-1+v*(1/2) = m-1+v/2
+          ring
     linarith
 
 theorem rooted_quadratic_indicator (a : ℝ) (n : ℕ) :
@@ -128,8 +131,8 @@ theorem rooted_quadratic_optimum (T Q a : ℝ) (ht : 0 ≤ T) (hq : T ≤ Q) :
     dsimp [α]
     rw [if_neg z]
     refine ⟨div_nonneg ht qp.le,(div_le_iff₀ qp).2 (by simpa using hq),?_,?_⟩
-    · field_simp
-      ring
+    · rw [if_neg z]
+      field_simp [z] <;> ring
     · have e : 2*(T/Q)*T-(T/Q)^2*Q-(2*a*T-a^2*Q) = Q*(a-T/Q)^2 := by
         field_simp
         ring
@@ -141,9 +144,10 @@ theorem rooted_half_union_cost (i : ι) (D E : Finset ι) (x : ι → ℝ)
     (hi : i ∉ D ∪ E) :
     (insert i (D ∪ E)).sum x ≤ 1 := by
   rw [sum_insert hi]
-  have e := sum_union_inter (s := D) (t := E) (f := x)
-  have nn : 0 ≤ (D ∩ E).sum x :=
-    sum_nonneg fun j hj => pos j (mem_union_left _ (mem_inter.mp hj).1)
+  have dis : Disjoint D (E \\ D) := disjoint_sdiff
+  rw [← union_sdiff_self_eq_union,sum_union dis]
+  have bd : (E \\ D).sum x ≤ E.sum x :=
+    sum_le_sum_of_subset_of_nonneg sdiff_subset (fun j hj _ => pos j (mem_union_right _ hj))
   linarith
 
 theorem rooted_outside_rank (S B : Finset ι) (w : ι → ℝ) (a : ℝ)
