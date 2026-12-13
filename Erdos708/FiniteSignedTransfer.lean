@@ -65,7 +65,7 @@ theorem signed_band_transfer_finite (A J I : Finset ℕ) (Z Y Hminus Hplus : ℕ
   have e := (signed_source_selection_identity A J I Z sub).2
   have h : (∑ a ∈ J, max (Y a-1) 0) ≤ J.sum Hplus := sum_le_sum high
   have b : I.sum Hminus ≤ ∑ i ∈ I, max (Z i-1) 0 := sum_le_sum target
-  rw [sum_sub_distrib] at width ⊢
+  simp only [sum_sub_distrib] at width ⊢
   linarith only [e,h,b,width,transfer]
 
 theorem signed_band_hinge_gap (Y V r D : ℝ) (vp : 0 ≤ V)
@@ -92,9 +92,12 @@ theorem signed_band_hinge_gap (Y V r D : ℝ) (vp : 0 ≤ V)
     · rw [if_neg d,mul_zero,sub_zero]
       exact neg_nonpos.mpr (le_min (sub_nonneg.mpr h) (le_max_right _ _))
   · have hv : 1 ≤ V := le_of_not_ge h
-    rw [max_eq_left (by linarith),max_eq_right (by linarith)]
-    split_ifs <;> simp only [mul_zero,sub_zero] <;>
-      simp only [max_def] <;> split_ifs <;> linarith
+    rw [max_eq_left (show 0 ≤ V-1 by linarith),
+      max_eq_right (show 1-V ≤ 0 by linarith)]
+    have hn : (if 0 < D then (0:ℝ) else 0) = 0 := by split_ifs <;> rfl
+    rw [hn,mul_zero,sub_zero]
+    simp only [max_def]
+    split_ifs <;> linarith
 
 theorem signed_band_moment_reserve (S : Finset ι) (p V D : ι → ℝ)
     (pos : ∀ i ∈ S, 0 ≤ p i) (dp : ∀ i ∈ S, 0 ≤ D i)
@@ -132,7 +135,8 @@ theorem signed_band_moment_reserve (S : Finset ι) (p V D : ι → ℝ)
   · rw [cz,div_zero]
     exact hp
   · apply (div_le_iff₀ (lt_of_le_of_ne cp (Ne.symm cz))).mpr
-    exact z.trans (cs.trans (mul_le_mul_of_nonneg_right b hp))
+    have q := z.trans (cs.trans (mul_le_mul_of_nonneg_right b hp))
+    simpa only [H,mul_comm C] using q
 
 theorem overlap_hinge_union (B C : Finset ℕ) (w : ℕ → ℝ)
     (pos : ∀ i ∈ B ∪ C, 0 ≤ w i) :
@@ -188,6 +192,9 @@ theorem canonical_fractional_variance_bound (M : ℕ) (P : Finset ℕ) (w : ℕ 
   have m : (0:ℝ) < M := by exact_mod_cast mp
   have b := (div_le_iff₀ m).mp h
   rw [e]
+  have count : (∑ a ∈ window 0 M, if p ∣ a then (1:ℝ) else 0) = (countLevel (window 0 M) p:ℝ) := by
+    simp [countLevel]
+  rw [count]
   have q := mul_le_mul_of_nonneg_right b v
   nlinarith only [q]
 
