@@ -7989,7 +7989,7 @@
     "lean_file": "Erdos708/AnalyticFiniteInputs.lean",
     "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
     "location": "§3, product of marked independent Laplace transforms before passage to Poisson limit",
-    "statement": "theorem joint_independent_laplace_product (P : Finset ℕ) (r w : ℕ → ℝ) (s : ℝ) :\n    (∑ B ∈ P.powerset, (∏ p ∈ B, r p)*(∏ p ∈ P \\ B, 1-r p)*\n      Real.exp (-s*∑ p ∈ B, w p)) =\n      ∏ p ∈ P, (r p*Real.exp (-s*w p)+(1-r p))",
+    "statement": "theorem joint_independent_laplace_product (P : Finset ℕ) (r w : ℕ → ℝ) (s : ℝ) :\n    (∑ B ∈ P.powerset, (∏ p ∈ B, r p)*(∏ p ∈ P \\ B, (1-r p))*\n      Real.exp (-s*∑ p ∈ B, w p)) =\n      ∏ p ∈ P, (r p*Real.exp (-s*w p)+(1-r p))",
     "status": "UNVERIFIED",
     "dependencies": [],
     "commit": null,
@@ -8001,7 +8001,7 @@
     "lean_file": "Erdos708/AnalyticFiniteInputs.lean",
     "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
     "location": "§3, uniform exponential moment of independent marked loads, finite Bernoulli product bound",
-    "statement": "theorem joint_independent_exponential_moment (P : Finset ℕ) (r w : ℕ → ℝ)\n    (rp : ∀ p ∈ P, 0 ≤ r p ∧ r p ≤ 1)\n    (wp : ∀ p ∈ P, w p ≤ 1) :\n    (∑ B ∈ P.powerset, (∏ p ∈ B, r p)*(∏ p ∈ P \\ B, 1-r p)*\n      Real.exp (∑ p ∈ B, w p)) ≤ Real.exp ((Real.exp 1-1)*∑ p ∈ P, r p)",
+    "statement": "theorem joint_independent_exponential_moment (P : Finset ℕ) (r w : ℕ → ℝ)\n    (rp : ∀ p ∈ P, 0 ≤ r p ∧ r p ≤ 1)\n    (wp : ∀ p ∈ P, w p ≤ 1) :\n    (∑ B ∈ P.powerset, (∏ p ∈ B, r p)*(∏ p ∈ P \\ B, (1-r p))*\n      Real.exp (∑ p ∈ B, w p)) ≤ Real.exp ((Real.exp 1-1)*∑ p ∈ P, r p)",
     "status": "UNVERIFIED",
     "dependencies": [
       "Erdos708.joint_independent_laplace_product"

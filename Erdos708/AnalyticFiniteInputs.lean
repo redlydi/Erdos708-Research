@@ -6,7 +6,7 @@ open Finset
 noncomputable section
 
 theorem joint_independent_laplace_product (P : Finset ℕ) (r w : ℕ → ℝ) (s : ℝ) :
-    (∑ B ∈ P.powerset, (∏ p ∈ B, r p)*(∏ p ∈ P \ B, 1-r p)*
+    (∑ B ∈ P.powerset, (∏ p ∈ B, r p)*(∏ p ∈ P \ B, (1-r p))*
       Real.exp (-s*∑ p ∈ B, w p)) =
       ∏ p ∈ P, (r p*Real.exp (-s*w p)+(1-r p)) := by
   classical
@@ -19,7 +19,7 @@ theorem joint_independent_laplace_product (P : Finset ℕ) (r w : ℕ → ℝ) (
 theorem joint_independent_exponential_moment (P : Finset ℕ) (r w : ℕ → ℝ)
     (rp : ∀ p ∈ P, 0 ≤ r p ∧ r p ≤ 1)
     (wp : ∀ p ∈ P, w p ≤ 1) :
-    (∑ B ∈ P.powerset, (∏ p ∈ B, r p)*(∏ p ∈ P \ B, 1-r p)*
+    (∑ B ∈ P.powerset, (∏ p ∈ B, r p)*(∏ p ∈ P \ B, (1-r p))*
       Real.exp (∑ p ∈ B, w p)) ≤ Real.exp ((Real.exp 1-1)*∑ p ∈ P, r p) := by
   classical
   have eq := joint_independent_laplace_product P r w (-1)
