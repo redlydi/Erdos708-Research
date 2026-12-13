@@ -4,7 +4,7 @@ Each row covers the named result or group only. Shared lemmas appear under more 
 
 A proof link on a partial row covers only a component. A conditional row links a checked implication and lists the inputs still required for the application. An unverified row makes no judgment about the written proof.
 
-4 conditionally verified · 29 formally verified · 2 open · 49 partially verified · 1 unverified
+4 conditionally verified · 29 formally verified · 2 open · 50 partially verified
 
 ## 01-coverings
 
@@ -29,7 +29,7 @@ A proof link on a partial row covers only a component. A conditional row links a
 
 | Report and location | Result | Status | Proofs and limits |
 |---|---|---|---|
-| [Erdos708 report 2026 11 26](../reports/02-density/Erdos708-report-2026-11-26.pdf) PDF pp. 1–11 | Explicit dense band, price localization and 4/3 audit | UNVERIFIED | The asymptotic dense extension does not certify the numerical constants in this PDF. |
+| [Erdos708 report 2026 11 26](../reports/02-density/Erdos708-report-2026-11-26.pdf) PDF pp. 1–11 | Explicit dense band, price localization and 4/3 audit | PARTIALLY VERIFIED | [DensePdfCompletion](../Erdos708/DensePdfCompletion.lean) Original 11-page PDF visually inspected; exact finite density, concentration, cubic/square mass, three numerical envelopes and Hall-deficit components checked. Analytic floor-to-moment transfer, price localization and complete 4/3 asymptotic assembly remain. |
 | [density and shifts](../reports/02-density/erdos708-density-and-shifts.md) §§1–2 | Strict dense extension | FORMALLY VERIFIED | [PrimeBand](../Erdos708/PrimeBand.lean) |
 | [density and shifts](../reports/02-density/erdos708-density-and-shifts.md) §3 | Polynomial endpoint and period shifts | FORMALLY VERIFIED | [PolynomialShift](../Erdos708/PolynomialShift.lean) |
 | [density and shifts](../reports/02-density/erdos708-density-and-shifts.md) LP | Product LP duality and rounding | FORMALLY VERIFIED | [ProductLP](../Erdos708/ProductLP.lean) [ProductRounding](../Erdos708/ProductRounding.lean) |

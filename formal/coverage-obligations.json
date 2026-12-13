@@ -1,5 +1,5 @@
 {
-  "basis": "52d1baaa31951ad063c794fa4613e2fab9c5357a",
+  "basis": "7128f7b1a82d07638919b0cb7a798700a65e0a98",
   "description": "Coverage obligation graph. Edges from rows to checked declarations are register evidence; blocker-family edges are explicit triage of written limitations, not asserted logical implications. Exact transitive Lean dependency graph is generated independently from kernel evidence in CI.",
   "nodes": [
     {
@@ -147,9 +147,20 @@
       "id": "Erdos708-report-2026-11-26-1",
       "source": "reports/02-density/Erdos708-report-2026-11-26.pdf",
       "location": "PDF pp. 1–11",
-      "status": "UNVERIFIED",
-      "verified_declarations": [],
-      "remaining": "The asymptotic dense extension does not certify the numerical constants in this PDF.",
+      "status": "PARTIALLY VERIFIED",
+      "verified_declarations": [
+        "Erdos708.dense_pdf_cauchy_linear",
+        "Erdos708.dense_pdf_concentration_interval",
+        "Erdos708.dense_pdf_cubic_mass",
+        "Erdos708.dense_pdf_mass_square",
+        "Erdos708.dense_pdf_joint_density_bound",
+        "Erdos708.dense_pdf_half_density_envelope",
+        "Erdos708.dense_pdf_actual_density_envelope",
+        "Erdos708.dense_pdf_third_density_envelope",
+        "Erdos708.dense_pdf_density_window",
+        "Erdos708.dense_pdf_hall_deficit"
+      ],
+      "remaining": "Original 11-page PDF visually inspected; exact finite density, concentration, cubic/square mass, three numerical envelopes and Hall-deficit components checked. Analytic floor-to-moment transfer, price localization and complete 4/3 asymptotic assembly remain.",
       "blocker_families": [
         "source_pdf_visual",
         "asymptotic_uniformity"

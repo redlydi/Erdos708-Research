@@ -642,8 +642,8 @@
       {
         "id": "Erdos708-report-2026-11-26-1",
         "result": "Explicit dense band, price localization and 4/3 audit",
-        "status": "UNVERIFIED",
-        "remaining": "The asymptotic dense extension does not certify the numerical constants in this PDF."
+        "status": "PARTIALLY VERIFIED",
+        "remaining": "Original 11-page PDF visually inspected; exact finite density, concentration, cubic/square mass, three numerical envelopes and Hall-deficit components checked. Analytic floor-to-moment transfer, price localization and complete 4/3 asymptotic assembly remain."
       },
       {
         "id": "erdos708-stage4-joint-threshold-duality-2",
@@ -921,17 +921,16 @@
     }
   ],
   "confirmed_checkpoint": {
-    "commit": "bc239ea1d6a94b2c4ece8838b73dcb791d5e3d89",
-    "ci": "https://github.com/redlydi/Erdos708-Research/actions/runs/49104462304",
-    "verified": 447,
+    "commit": "7128f7b1a82d07638919b0cb7a798700a65e0a98",
+    "ci": "https://github.com/redlydi/Erdos708-Research/actions/runs/49104713834",
+    "verified": 457,
     "registered": 464,
     "coverage_counts": {
       "FORMALLY VERIFIED": 29,
-      "PARTIALLY VERIFIED": 49,
-      "UNVERIFIED": 1,
+      "PARTIALLY VERIFIED": 50,
       "CONDITIONALLY VERIFIED": 4,
       "OPEN": 2
     },
-    "scope": "435-declaration full build plus 12 independently audited declarations; aggregate build not certified"
+    "scope": "435 full + 12 and 10 scoped; aggregate current build pending"
   }
 }

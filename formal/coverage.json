@@ -190,9 +190,20 @@
     "source": "reports/02-density/Erdos708-report-2026-11-26.pdf",
     "location": "PDF pp. 1–11",
     "result": "Explicit dense band, price localization and 4/3 audit",
-    "status": "UNVERIFIED",
-    "declarations": [],
-    "limitations": "The asymptotic dense extension does not certify the numerical constants in this PDF."
+    "status": "PARTIALLY VERIFIED",
+    "declarations": [
+      "Erdos708.dense_pdf_cauchy_linear",
+      "Erdos708.dense_pdf_concentration_interval",
+      "Erdos708.dense_pdf_cubic_mass",
+      "Erdos708.dense_pdf_mass_square",
+      "Erdos708.dense_pdf_joint_density_bound",
+      "Erdos708.dense_pdf_half_density_envelope",
+      "Erdos708.dense_pdf_actual_density_envelope",
+      "Erdos708.dense_pdf_third_density_envelope",
+      "Erdos708.dense_pdf_density_window",
+      "Erdos708.dense_pdf_hall_deficit"
+    ],
+    "limitations": "Original 11-page PDF visually inspected; exact finite density, concentration, cubic/square mass, three numerical envelopes and Hall-deficit components checked. Analytic floor-to-moment transfer, price localization and complete 4/3 asymptotic assembly remain."
   },
   {
     "id": "erdos708-density-and-shifts-1",

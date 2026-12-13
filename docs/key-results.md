@@ -99,3 +99,7 @@ The independent-module scoped kernel/axiom audit in [Lean CI #292](https://githu
 ## Remaining finite transfer audit
 
 [Lean CI #322](https://github.com/redlydi/Erdos708-Research/actions/runs/49104462304) independently built and audited all 12 declarations in [RemainingFiniteTransfer](../Erdos708/RemainingFiniteTransfer.lean) at `bc239ea`. The full build failed in separate dense-PDF and short-sieve modules; the exact audited proof blob is unchanged. 447 declarations now have kernel evidence of 464 registered. Five previously unverified report groups move to partial coverage; no complete report group or selected analytic target is promoted. The exact same-profile pair-bank identity advances the anchor target. The last successful full build is still the 435-declaration checkpoint.
+
+## Dense PDF scoped audit
+
+[Lean CI #326](https://github.com/redlydi/Erdos708-Research/actions/runs/49104713834) built and independently audited all ten DensePdfCompletion declarations, with unchanged proof blob from `9a25b6d`. All six formerly unverified report groups now have checked components. No whole group or priority analytic target is promoted. 457 of 464 registered declarations have kernel evidence. The aggregate failed in older revisions of the separate sieve modules; the last fully successful checkpoint remains 435 declarations.
