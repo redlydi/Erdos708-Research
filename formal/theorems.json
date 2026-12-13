@@ -4694,5 +4694,16 @@
       "Erdos708.abstract_threshold_obstruction",
       "Erdos708.mask_interpolation"
     ]
+  },
+  {
+    "id": "Erdos708.anchor_single_bank",
+    "lean_file": "Erdos708/AnchorBank.lean",
+    "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
+    "location": "§4, Theorem 4, uniform singleton lower bound on quotient windows",
+    "statement": "theorem anchor_single_bank (ε δ : ℝ) (ep : 0 < ε) (hp : 0 < δ) :\n    ∀ᶠ D : ℝ in atTop, let B := exp D / (D^2 * log D)\n                       ∀ (z H : ℝ) (Q P R : Finset ℕ) (q b : ℕ) (t : ℕ → ℝ),\n                        0 ≤ z → 0 < b → (b:ℝ) ≤ H →\n                        (∀ p ∈ R, p.Prime ∧ B < log p ∧ (p ≠ q → p ∣ b)) →\n                        ε ≤ ∑ p ∈ R, t p → (∀ p ∈ R, t p ≤ 2*log D/D) →\n                        (∀ p ∈ Q, p.Prime ∧ log p ≤ B/D^2) →\n                        (∀ p ∈ P, p.Prime ∧ B/D^2 < log p ∧ log p ≤ B) →\n                        let V := sieveProd Q (-1)*sieveProd P (-1)\n                        let K := Ioc ⌊z⌋₊ ⌊z+H⌋₊\n                        (1-δ)*(H*V) ≤ ((siftRows (siftRows K Q) P).card:ℝ)",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.anchor_sieve_asymptotic"
+    ]
   }
 ]
