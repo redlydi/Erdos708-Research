@@ -81,10 +81,10 @@ def fiveLinkExpectedFacets (q : Fin 5) : Finset ℕ :=
   else if q.val = 3 then {17,18,20,7}
   else {9,10,12,7}
 
-/-- Every possible last label has the listed facets, rank three, and no
-common facet vertex. The counts 13 or 12 exclude a uniform rank-three link. -/
 set_option maxRecDepth 16000 in
 set_option maxHeartbeats 8000000 in
+/-- Every possible last label has the listed facets, rank three, and no
+common facet vertex. The counts 13 or 12 exclude a uniform rank-three link. -/
 theorem five_label_order_obstruction :
     ∀ q : Fin 5,
       (fiveLinkFaces q).card = (if q.val < 3 then 13 else 12) ∧
