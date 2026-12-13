@@ -6698,5 +6698,58 @@
     "commit": null,
     "ci_run": null,
     "axioms": []
+  },
+  {
+    "id": "Erdos708.stopping_prefix_unique",
+    "lean_file": "Erdos708/StoppingPrefix.lean",
+    "source": "reports/03-transfer/erdos708-stopping-prefix-transfer.md",
+    "location": "§2, uniqueness of the first strict crossing, including the empty-prefix case",
+    "statement": "theorem stopping_prefix_unique (P : Finset ℕ) (w : ℕ → ℝ) (s t : ℝ)\n    (wp : ∀ i ∈ P, 0 ≤ w i) (v u : Option ℕ)\n    (hv : IsStoppingPrefix P w s t v) (hu : IsStoppingPrefix P w s t u) : v = u",
+    "status": "UNVERIFIED",
+    "dependencies": [],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
+  },
+  {
+    "id": "Erdos708.stopping_prefix_exists",
+    "lean_file": "Erdos708/StoppingPrefix.lean",
+    "source": "reports/03-transfer/erdos708-stopping-prefix-transfer.md",
+    "location": "§2, existence of the first strict crossing on any finite ordered support",
+    "statement": "theorem stopping_prefix_exists (P : Finset ℕ) (w : ℕ → ℝ) (s t : ℝ)\n    (wp : ∀ i ∈ P, 0 ≤ w i) (cross : t < s+P.sum w) :\n    ∃ v : Option ℕ, IsStoppingPrefix P w s t v",
+    "status": "UNVERIFIED",
+    "dependencies": [],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
+  },
+  {
+    "id": "Erdos708.stopping_prefix_bank_disjoint",
+    "lean_file": "Erdos708/StoppingPrefix.lean",
+    "source": "reports/03-transfer/erdos708-stopping-prefix-transfer.md",
+    "location": "§2, disjointness of first-crossing target banks at fixed core and threshold",
+    "statement": "theorem stopping_prefix_bank_disjoint (I : Finset ℕ) (P : ℕ → Finset ℕ)\n    (w : ℕ → ℝ) (s t : ℝ) (wp : ∀ i, 0 ≤ w i) :\n    (Set.univ : Set (Option ℕ)).PairwiseDisjoint\n      (fun v => I.filter (fun b => IsStoppingPrefix (P b) w s t v))",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.stopping_prefix_unique"
+    ],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
+  },
+  {
+    "id": "Erdos708.stopping_prefix_inside_retained",
+    "lean_file": "Erdos708/StoppingPrefix.lean",
+    "source": "reports/03-transfer/erdos708-stopping-prefix-transfer.md",
+    "location": "§4, separated-support corollary: every crossing before X−1 lies in a prefix retaining all but at most one unit of load",
+    "statement": "theorem stopping_prefix_inside_retained (P : Finset ℕ) (w : ℕ → ℝ)\n    (s t X : ℝ) (v : Option ℕ) (wp : ∀ i ∈ P, 0 ≤ w i)\n    (load : X = s+P.sum w) (early : t < X-1)\n    (retained : s+(stoppingPrefixMask P v).sum w ≥ X-1) :\n    ∃ u : Option ℕ, IsStoppingPrefix P w s t u ∧\n      stoppingPrefixMask P u ⊆ stoppingPrefixMask P v",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.stopping_prefix_exists",
+      "Erdos708.stopping_prefix_unique"
+    ],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
   }
 ]
