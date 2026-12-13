@@ -5338,5 +5338,57 @@
     "commit": null,
     "ci_run": null,
     "axioms": []
+  },
+  {
+    "id": "Erdos708.pair_correction_target",
+    "lean_file": "Erdos708/PairAndIsolation.lean",
+    "source": "reports/04-certificates/erdos708-interaction-repair-and-canonical-obstruction.md",
+    "location": "§3 Theorem 2, target bound in (4) from the ordered union-sieve bounds",
+    "statement": "theorem pair_correction_target (B : Finset ℕ) (E : Finset (ℕ × ℕ))\n    (w : ℕ → ℝ) (G₀ : ℝ)\n    (price : ∀ i ∈ B, 0 ≤ w i ∧ w i ≤ 1)\n    (edges : ∀ e ∈ E, e.1 ∈ B ∧ e.2 ∈ B ∧ e.1 ≠ e.2)\n    (unionBound : G₀ ≤ ∑ e ∈ E, w e.1*w e.2)\n    (errorBound : G₀ - max (B.sum w-1) 0 ≤\n      min (B.sum w) 1-1 + ∏ i ∈ B, (1-w i)) :\n    G₀ - ∑ e ∈ E, pairTax w e ≤ max (B.sum w-1) 0",
+    "status": "UNVERIFIED",
+    "dependencies": [],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
+  },
+  {
+    "id": "Erdos708.isolated_mask_decomposition",
+    "lean_file": "Erdos708/PairAndIsolation.lean",
+    "source": "reports/04-certificates/erdos708-interaction-repair-and-canonical-obstruction.md",
+    "location": "§2 Lemma 1, decomposition of a polynomial at isolated present vertices",
+    "statement": "theorem isolated_mask_decomposition (B S : Finset ℕ) (a : Finset ℕ → ℝ)\n    (sub : S ⊆ B)\n    (noCross : ∀ D ⊆ B, 2 ≤ D.card → a D ≠ 0 → D ⊆ B \\ S) :\n    booleanValue a B = booleanValue a (B \\ S) + ∑ i ∈ S, a {i}",
+    "status": "UNVERIFIED",
+    "dependencies": [],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
+  },
+  {
+    "id": "Erdos708.isolation_repair_target",
+    "lean_file": "Erdos708/PairAndIsolation.lean",
+    "source": "reports/04-certificates/erdos708-interaction-repair-and-canonical-obstruction.md",
+    "location": "§2 Lemma 1, simultaneous pointwise isolation repair with one target budget",
+    "statement": "theorem isolation_repair_target (B S : Finset ℕ) (a : Finset ℕ → ℝ)\n    (N : ℕ → Finset ℕ) (A : ℕ → Finset ℕ → ℝ) (γ : ℕ → ℝ)\n    (U : Finset ℕ → ℝ)\n    (sub : S ⊆ B) (iso : ∀ i ∈ B, i ∈ S ↔ B ∩ N i = ∅)\n    (noCross : ∀ D ⊆ B, 2 ≤ D.card → a D ≠ 0 → D ⊆ B \\ S)\n    (upper : ∀ D ⊆ B, booleanValue a D ≤ U D)\n    (mono : ∀ D ⊆ B, U D ≤ U B)\n    (zero : ∀ i ∈ B, A i ∅ = 0)\n    (sieve : ∀ i ∈ B, (B ∩ N i).Nonempty → 1 ≤ A i (B ∩ N i))\n    (gain : ∀ i ∈ B, 0 ≤ γ i ∧ γ i ≤ -a {i}) :\n    booleanValue a B + (∑ i ∈ B, γ i*(1-A i (B ∩ N i))) ≤ U B",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.isolated_mask_decomposition"
+    ],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
+  },
+  {
+    "id": "Erdos708.canonical_cap_equality",
+    "lean_file": "Erdos708/PairAndIsolation.lean",
+    "source": "reports/02-density/erdos708_heavy_optima.md",
+    "location": "§4, exact characterization of equality at the canonical optimum",
+    "statement": "theorem canonical_cap_equality (A J : Finset ℕ) (X : ℕ → ℝ) (sub : A ⊆ J) :\n    objective A J X = A.card ↔\n      (∀ a ∈ A, 1 ≤ X a) ∧ (∀ b ∈ J \\ A, X b ≤ 1)",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.canonical_objective_cap"
+    ],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
   }
 ]

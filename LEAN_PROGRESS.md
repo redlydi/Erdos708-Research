@@ -229,3 +229,7 @@ Added the original seven-label marginal threshold witness, finite convex-order e
 ## Confirmed obstruction checkpoint at a5511b4
 
 [Lean push CI](https://github.com/redlydi/Erdos708-Research/actions/runs/49091455859) completed the full build, transitive dependency and axiom audit, and report-index check. Both five-label and rank-eight statements were accepted with exactly propext, Classical.choice and Quot.sound. The first group of obstructions is fully verified; 288 declarations have confirmed evidence. The later two batches remain pending.
+
+## Pending pair and isolation batch
+
+The finite compensation runner reported two tactic failures in the forest induction, repaired at c76c435 by explicitly adding the two hinge inequalities. The next module records the pointwise pair-correction proof, the exact isolated-mask decomposition and its simultaneous pointwise repair, and the canonical equality test for heavy prices. The ordered union-sieve bounds and support of the repair polynomials remain separate application inputs. Await kernel confirmation before assigning any new verified status.
