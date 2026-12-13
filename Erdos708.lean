@@ -116,3 +116,4 @@ import Erdos708.ExactFarkas
 import Erdos708.HighMomentIntegration
 import Erdos708.SelbergWeights
 import Erdos708.BooleanLowAugmentation
+import Erdos708.HighRatioOptimization

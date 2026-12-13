@@ -8396,10 +8396,14 @@
     "dependencies": [
       "Erdos708.boolean_signed_low_completion"
     ],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "8fcee820e2236b4080920196de8224f50830ffb8",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49109856077"
   },
   {
     "id": "Erdos708.boolean_reduced_high_cone",
@@ -8409,6 +8413,24 @@
     "statement": "theorem boolean_reduced_high_cone (K H R : Finset (Finset ℕ))\n    (hk : H ⊆ K) (down : ∀ B ∈ K, ∀ E ⊆ B, E ∈ K)\n    (up : ∀ D ∈ H, ∀ E ∈ K, D ⊆ E → E ∈ H)\n    (L U : Finset ℕ → ℝ) :\n    (∀ μ ν : Finset ℕ → ℝ, (∀ B ∈ H, 0 ≤ μ B) → (∀ T ∈ R, 0 ≤ ν T) →\n      (∀ D ∈ H, (∑ B ∈ H, maskInc D B*μ B)=∑ T ∈ R, maskInc D T*ν T) →\n      (∑ B ∈ H, μ B*L B) ≤ ∑ T ∈ R, ν T*U T) ↔\n    (∀ ν : Finset ℕ → ℝ, (∀ T ∈ R, 0 ≤ ν T) →\n      (∀ D ∈ H, 0 ≤ ∑ T ∈ R, highConeKernel K D T*ν T) →\n      0 ≤ ∑ T ∈ R, ν T*(U T-∑ D ∈ H, highConeKernel K D T*L D))",
     "dependencies": [
       "Erdos708.boolean_high_cone_inversion"
+    ],
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "8fcee820e2236b4080920196de8224f50830ffb8",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49109856077"
+  },
+  {
+    "id": "Erdos708.normalized_high_ratio_optimum",
+    "lean_file": "Erdos708/HighRatioOptimization.lean",
+    "source": "reports/04-certificates/erdos708-global-high-moment-cone.md",
+    "location": "§4, attained normalized LP minimum with at most |H|+1 positive variables",
+    "statement": "theorem normalized_high_ratio_optimum (H R : Finset (Finset ℕ))\n    (hr : H ⊆ R) (L U : Finset ℕ → ℝ)\n    (lp : ∀ B ∈ H, 0 ≤ L B) (up : ∀ T ∈ R, 0 < U T)\n    (nz : ∃ B ∈ H, 0 < L B) :\n    let valid := fun (μ : H → ℝ) (ν : R → ℝ) =>\n      (∀ B, 0 ≤ μ B) ∧ (∀ T, 0 ≤ ν T) ∧\n      (∑ B, μ B*L B.val)=1 ∧\n      (∀ D : H, (∑ B : H, μ B*maskInc D.val B.val)=\n        ∑ T : R, ν T*maskInc D.val T.val)\n    ∃ μ : H → ℝ, ∃ ν : R → ℝ, valid μ ν ∧\n      (∀ m n, valid m n → (∑ T, ν T*U T.val) ≤ ∑ T, n T*U T.val) ∧\n      ((univ : Finset H).filter (fun B => 0 < μ B)).card+\n        ((univ : Finset R).filter (fun T => 0 < ν T)).card ≤ H.card+1",
+    "dependencies": [
+      "Erdos708.sparse_box_solution"
     ],
     "status": "UNVERIFIED",
     "axioms": [],

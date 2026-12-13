@@ -737,9 +737,11 @@
     "declarations": [
       "Erdos708.low_moment_completion",
       "Erdos708.high_only_moment_comparison",
-      "Erdos708.boolean_robust_augmentation"
+      "Erdos708.boolean_robust_augmentation",
+      "Erdos708.boolean_high_cone_inversion",
+      "Erdos708.boolean_reduced_high_cone"
     ],
-    "limitations": "Exact low-face augmentation of the dual lower bounds (§3) is checked. The explicit source inversion and reduced cone (§4) are candidates; the attained ratio optimum and support bound remain."
+    "limitations": "Exact low-face augmentation of the dual lower bounds, source Möbius inversion and reduced cone are kernel-checked. Attained normalized ratio and support bound have an implementation awaiting Lean; original normalization equivalence still needs semantic closure."
   },
   {
     "id": "erdos708-global-high-moment-cone-3",
