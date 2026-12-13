@@ -448,7 +448,7 @@ theorem prime_reciprocal_band_estimate (L M : ℕ) (hl : 2≤L) (hm : L≤M) :
     (primeLogSum M/b-1)) (primeLogSum L/a-1) 0)
   simp only [sub_zero] at q
   have t := abs_add_le (primeMertensError M-primeMertensError L) (primeLogSum M/b-1)
-  simp only [div_eq_mul_inv] at e x y inv ⊢
+  simp only [div_eq_mul_inv] at e x y inv q t ⊢
   linarith only [q,t,e,x,y,inv,inv_nonneg.mpr bp.le]
 
 end

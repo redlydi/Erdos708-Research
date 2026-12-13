@@ -8620,5 +8620,21 @@
     "axioms": [],
     "commit": null,
     "ci_run": null
+  },
+  {
+    "id": "Erdos708.anchor_conditional_sifted_tail",
+    "lean_file": "Erdos708/SelbergWeights.lean",
+    "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
+    "location": "§3 Lemma 2, finite conditional tail (5) in the exact quotient",
+    "statement": "theorem anchor_conditional_sifted_tail :\n    ∃ C : ℝ, 0<C ∧ ∀ (H U k : ℕ) (Q : Finset ℕ),\n      2≤U → (∀ q∈Q,q.Prime ∧ U<q) →\n      let E := (siftRows (window 0 H) (primesTo U)).filter\n        (fun b=>k+1≤(Q.filter (·∣b)).card)\n      (E.card:ℝ)≤C*(H:ℝ)*(∏ p∈primesTo U,(1-1/(p:ℝ)))*\n        (reciprocalMass Q)^k/(k.factorial:ℝ)",
+    "dependencies": [
+      "Erdos708.anchor_exact_profile_quotient",
+      "Erdos708.selberg_uniform_short_window",
+      "Erdos708.prime_mertens_product_lower"
+    ],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
   }
 ]

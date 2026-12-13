@@ -461,3 +461,5 @@ The preceding full Lean CI #406 failed in SelbergWeights, HighRatioOptimization 
 Discrete partial summation from the existing first Mertens estimate now supplies a candidate reciprocal-prime log-log upper bound, the absolute lower bound on the Euler product, and the original real-window bound (2). All three remain UNVERIFIED until Lean CI; no coverage status is promoted.
 
 The quantitative two-sided reciprocal-prime band estimate and the full finite heavy/light product-law matching all moments with at most two heavy labels are registered as UNVERIFIED. This supplies the finite dual law and the analytic band input for the original §4.2 obstruction, but does not yet formalize the canonical factorial-moment limit or the final arithmetic separation. No group has been promoted.
+
+The finite conditional sifted-tail estimate of Lemma 2 (5) has been implemented by ordered distinct tuples: the remaining extra prime guarantees the short-sieve length in every terminal quotient. It is pending kernel verification; the asymptotic decay rate and full payment/transfer conclusion remain unclosed.

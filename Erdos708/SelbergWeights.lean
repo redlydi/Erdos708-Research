@@ -485,5 +485,210 @@ theorem selberg_short_window_mertens :
         _ ≤ (72*H)*(K*(∏ p ∈ primesTo u,(1-1/(p:ℝ)))) := h
         _ = _ := by ring
 
+
+private def anchorSiftedMoment (E Q : Finset ℕ) (d k : ℕ) : ℝ :=
+  ∑ b∈E, if d∣b then falling k (saturationLoad Q b) else 0
+
+private theorem anchor_sifted_moment_step (E Q : Finset ℕ) (d k : ℕ)
+    (cd : ∀ q∈Q, Nat.Coprime d q) :
+    anchorSiftedMoment E Q d (k+1)=
+      ∑ q∈Q,anchorSiftedMoment E (Q.erase q) (d*q) k := by
+  have expand (b : ℕ) :
+      (if d∣b then falling (k+1) (saturationLoad Q b) else 0)=
+        ∑ q∈Q,if d*q∣b then falling k (saturationLoad (Q.erase q) b) else 0 := by
+    rw [falling]
+    by_cases h : d∣b
+    · rw [if_pos h]
+      conv_lhs => lhs; unfold saturationLoad
+      rw [sum_mul]
+      refine sum_congr rfl fun q hq=>?_
+      by_cases qb : q∣b
+      · have eq : saturationLoad Q b=1+saturationLoad (Q.erase q) b := by
+          unfold saturationLoad
+          rw [← add_sum_erase Q _ hq,if_pos qb]
+        rw [if_pos qb,if_pos ((cd q hq).mul_dvd_of_dvd_of_dvd h qb),one_mul,eq,add_sub_cancel_left]
+      · have no : ¬d*q∣b := fun dv=>qb ((dvd_mul_left q d).trans dv)
+        rw [if_neg qb,if_neg no,zero_mul]
+    · rw [if_neg h]
+      exact (sum_eq_zero fun q _=>if_neg fun dv=>h ((dvd_mul_right d q).trans dv)).symm
+  unfold anchorSiftedMoment
+  simp_rw [expand]
+  exact sum_comm
+
+private def anchorShortConstant : ℝ :=
+  24*Real.exp (1+Real.log 4/Real.log 2-Real.log (Real.log 2)+2/Real.log 2)
+
+private theorem anchor_short_constant_pos : 0<anchorShortConstant := by
+  unfold anchorShortConstant
+  positivity
+
+private theorem anchor_sifted_prefix_bound (H U d : ℕ) (E Q : Finset ℕ)
+    (hu : 2≤U) (dp : 0<d)
+    (es : E⊆siftRows (window 0 H) (primesTo U))
+    (qp : ∀ q∈Q,q.Prime ∧ U<q)
+    (cd : ∀ q∈Q,Nat.Coprime d q)
+    (room : ∀ b∈E,d∣b → 1≤(Q.filter (·∣b)).card) :
+    anchorSiftedMoment E Q d 0 ≤
+      anchorShortConstant*(H:ℝ)*(∏ p∈primesTo U,(1-1/(p:ℝ)))/(d:ℝ) := by
+  classical
+  let P := primesTo U
+  let S := E.filter (d∣·)
+  let V := ∏ p∈P,(1-1/(p:ℝ))
+  have pp (p : ℕ) (hp : p∈P) : p.Prime := (mem_filter.mp hp).2
+  have vp : 0≤V := by
+    apply prod_nonneg
+    intro p hp
+    have r : (2:ℝ)≤p := by exact_mod_cast (pp p hp).two_le
+    exact sub_nonneg.mpr ((div_le_one (by linarith)).mpr (by linarith))
+  have eq : anchorSiftedMoment E Q d 0=(S.card:ℝ) := by
+    simp [anchorSiftedMoment,falling,sum_boole,S]
+  rw [eq]
+  change (S.card:ℝ)≤anchorShortConstant*(H:ℝ)*V/(d:ℝ)
+  by_cases hn : S.Nonempty
+  · obtain ⟨b,hb⟩ := hn
+    obtain ⟨be,dv⟩ := mem_filter.mp hb
+    have bb := es be
+    have bw : b∈window 0 H := (mem_filter.mp bb).1
+    have bc : 0<b ∧ b≤H := by simpa [window] using bw
+    obtain ⟨q,hq⟩ := card_pos.mp (room b be dv)
+    obtain ⟨qQ,qb⟩ := mem_filter.mp hq
+    have dqb := (cd q qQ).mul_dvd_of_dvd_of_dvd dv qb
+    have qlen : U≤H/d := by
+      apply (Nat.le_div_iff_mul_le dp).mpr
+      have h := (Nat.mul_le_mul_left d (qp q qQ).2.le).trans
+        ((Nat.le_of_dvd bc.1 dqb).trans bc.2)
+      simpa [mul_comm] using h
+    have free (p : ℕ) (hp : p∈P) : ¬p∣d :=
+      fun hd=>(mem_filter.mp bb).2 p hp (hd.trans dv)
+    have sub : S⊆(window 0 H).filter (fun b=>1*d∣b ∧
+        ∀ p∈P,¬p∣b/1) := by
+      intro a ha
+      obtain ⟨ae,da⟩ := mem_filter.mp ha
+      obtain ⟨aw,clean⟩ := mem_filter.mp (es ae)
+      exact mem_filter.mpr ⟨aw,by simpa using And.intro da clean⟩
+    have ce := anchor_exact_profile_quotient 0 H 1 d P one_pos dp pp free
+    simp only [one_mul,Nat.div_one,Nat.zero_div,zero_add] at ce
+    have c : (S.card:ℝ)≤((siftRows (window 0 (H/d)) P).card:ℝ) := by
+      have h := card_le_card sub
+      change S.card≤((window 0 H).filter (fun b=>1*d∣b ∧
+        ∀ p∈P,¬p∣b/1)).card at h
+      simp only [one_mul,Nat.div_one] at h
+      rw [ce] at h
+      exact_mod_cast (show S.card≤(siftRows (Ioc 0 (H/d)) P).card from h)
+    have bd := selberg_uniform_short_window 0 (H/d) U hu qlen P
+      (fun p hp hpu=>mem_filter.mpr ⟨mem_range.mpr (Nat.lt_succ_of_le hpu),hp⟩)
+    have m := prime_mertens_product_lower U hu
+    have hd : ((H/d:ℕ):ℝ)≤(H:ℝ)/(d:ℝ) := by
+      apply (le_div_iff₀ (by exact_mod_cast dp : (0:ℝ)<d)).mpr
+      exact_mod_cast Nat.div_mul_le_self H d
+    let K := Real.exp (1+Real.log 4/Real.log 2-Real.log (Real.log 2)+2/Real.log 2)
+    change 1/Real.log (U:ℝ)≤K*V at m
+    calc
+      _ ≤ 24*((H/d:ℕ):ℝ)/Real.log (U:ℝ) := c.trans bd
+      _ = (24*((H/d:ℕ):ℝ))*(1/Real.log (U:ℝ)) := by ring
+      _ ≤ (24*((H/d:ℕ):ℝ))*(K*V) := mul_le_mul_of_nonneg_left m (by positivity)
+      _ ≤ (24*((H:ℝ)/(d:ℝ)))*(K*V) := by
+        exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hd (by norm_num))
+          (mul_nonneg (by dsimp [K]; positivity) vp)
+      _ = _ := by unfold anchorShortConstant; dsimp [K]; ring
+  · have e : S=∅ := not_nonempty_iff_eq_empty.mp hn
+    rw [e,card_empty,Nat.cast_zero]
+    exact div_nonneg (mul_nonneg (mul_nonneg anchor_short_constant_pos.le (Nat.cast_nonneg _)) vp)
+      (Nat.cast_nonneg _)
+
+private theorem anchor_sifted_moment_bound (H U d k : ℕ) (E Q : Finset ℕ)
+    (hu : 2≤U) (dp : 0<d)
+    (es : E⊆siftRows (window 0 H) (primesTo U))
+    (qp : ∀ q∈Q,q.Prime ∧ U<q)
+    (cd : ∀ q∈Q,Nat.Coprime d q)
+    (room : ∀ b∈E,d∣b → k+1≤(Q.filter (·∣b)).card) :
+    anchorSiftedMoment E Q d k ≤
+      anchorShortConstant*(H:ℝ)*(∏ p∈primesTo U,(1-1/(p:ℝ)))*
+        (reciprocalMass Q)^k/(d:ℝ) := by
+  induction k generalizing d Q with
+  | zero =>
+    simpa only [pow_zero,mul_one] using anchor_sifted_prefix_bound H U d E Q hu dp es qp cd room
+  | succ k ih =>
+    let K := anchorShortConstant*(H:ℝ)*(∏ p∈primesTo U,(1-1/(p:ℝ)))
+    have kn : 0≤K := by
+      apply mul_nonneg (mul_nonneg anchor_short_constant_pos.le (Nat.cast_nonneg _))
+      apply prod_nonneg
+      intro p hp
+      have q : (2:ℝ)≤p := by exact_mod_cast (mem_filter.mp hp).2.two_le
+      exact sub_nonneg.mpr ((div_le_one (by linarith)).mpr (by linarith))
+    have masspos (S : Finset ℕ) : 0≤reciprocalMass S := sum_nonneg fun _ _=>by positivity
+    have step (q : ℕ) (hq : q∈Q) :
+        anchorSiftedMoment E (Q.erase q) (d*q) k≤
+          K*(reciprocalMass Q)^k/((d*q:ℕ):ℝ) := by
+      have sub := erase_subset q Q
+      have cop (p : ℕ) (hp : p∈Q.erase q) : Nat.Coprime (d*q) p :=
+        Nat.coprime_mul_iff_left.mpr ⟨cd p (sub hp),
+          (Nat.coprime_primes (qp q hq).1 (qp p (sub hp)).1).mpr
+            (Ne.symm (mem_erase.mp hp).1)⟩
+      have rm (b : ℕ) (hb : b∈E) (dv : d*q∣b) :
+          k+1≤((Q.erase q).filter (·∣b)).card := by
+        have qb : q∣b := (dvd_mul_left q d).trans dv
+        have bd := room b hb ((dvd_mul_right d q).trans dv)
+        have eq : (Q.erase q).filter (·∣b)=(Q.filter (·∣b)).erase q := by
+          ext p
+          simp only [mem_filter,mem_erase]
+          tauto
+        rw [eq,card_erase_of_mem (mem_filter.mpr ⟨hq,qb⟩)]
+        omega
+      have b := ih (d*q) (Q.erase q) (Nat.mul_pos dp (qp q hq).1.pos)
+        (fun p hp=>qp p (sub hp)) cop rm
+      have m : reciprocalMass (Q.erase q)≤reciprocalMass Q := by
+        exact sum_le_sum_of_subset_of_nonneg sub (fun _ _ _=>by positivity)
+      exact b.trans (div_le_div_of_nonneg_right
+        (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (masspos _) m k) kn) (by positivity))
+    rw [anchor_sifted_moment_step E Q d k cd]
+    refine (sum_le_sum step).trans_eq ?_
+    change (∑ q∈Q,K*(reciprocalMass Q)^k/((d*q:ℕ):ℝ))=
+      K*(reciprocalMass Q)^(k+1)/(d:ℝ)
+    calc
+      _ = ∑ q∈Q,(K*(reciprocalMass Q)^k/(d:ℝ))*(1/(q:ℝ)) := by
+        apply sum_congr rfl
+        intro q _
+        rw [Nat.cast_mul]
+        ring
+      _ = _ := by rw [← mul_sum,← reciprocalMass,pow_succ]; ring
+
+/-- Finite conditional tail (5) on the exact small-prime quotient.
+The extra residual prime guarantees sufficient room for the short sieve
+at every terminal ordered tuple; no independence of divisibility is used. -/
+theorem anchor_conditional_sifted_tail :
+    ∃ C : ℝ, 0<C ∧ ∀ (H U k : ℕ) (Q : Finset ℕ),
+      2≤U → (∀ q∈Q,q.Prime ∧ U<q) →
+      let E := (siftRows (window 0 H) (primesTo U)).filter
+        (fun b=>k+1≤(Q.filter (·∣b)).card)
+      (E.card:ℝ)≤C*(H:ℝ)*(∏ p∈primesTo U,(1-1/(p:ℝ)))*
+        (reciprocalMass Q)^k/(k.factorial:ℝ) := by
+  refine ⟨anchorShortConstant,anchor_short_constant_pos,?_⟩
+  intro H U k Q hu qp E
+  have es : E⊆siftRows (window 0 H) (primesTo U) := filter_subset _ _
+  have room (b : ℕ) (hb : b∈E) : k+1≤(Q.filter (·∣b)).card := (mem_filter.mp hb).2
+  have bd := anchor_sifted_moment_bound H U 1 k E Q hu one_pos es qp
+    (fun q _=>Nat.coprime_one_left q) (fun b hb _=>room b hb)
+  have rank (n j : ℕ) :
+      0≤falling j (n:ℝ) ∧ (j≤n → (j.factorial:ℝ)≤falling j (n:ℝ)) := by
+    induction j generalizing n with
+    | zero => simp [falling]
+    | succ j ih =>
+      cases n with
+      | zero => simp [falling]
+      | succ n =>
+        rw [falling,Nat.cast_succ,add_sub_cancel_right,Nat.factorial_succ,Nat.cast_mul,Nat.cast_succ]
+        exact ⟨mul_nonneg (by positivity) (ih n).1,fun h=>
+          mul_le_mul (by exact_mod_cast h) ((ih n).2 (Nat.le_of_succ_le_succ h))
+            (Nat.cast_nonneg _) (by positivity)⟩
+  have each (b : ℕ) (hb : b∈E) : (k.factorial:ℝ)≤falling k (saturationLoad Q b) := by
+    rw [show saturationLoad Q b=((Q.filter (·∣b)).card:ℝ) by simp [saturationLoad,sum_boole]]
+    exact (rank _ k).2 (by have h:=room b hb; omega)
+  have e := sum_le_sum each
+  simp only [sum_const,nsmul_eq_mul] at e
+  have hp : (0:ℝ)<k.factorial := by exact_mod_cast Nat.factorial_pos k
+  simp only [anchorSiftedMoment,one_dvd,if_true,Nat.cast_one,div_one] at bd
+  exact (le_div_iff₀ hp).mpr (e.trans bd)
+
 end
 end Erdos708
