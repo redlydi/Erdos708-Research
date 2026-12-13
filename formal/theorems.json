@@ -6771,5 +6771,19 @@
     "commit": null,
     "ci_run": null,
     "axioms": []
+  },
+  {
+    "id": "Erdos708.signed_band_moment_reserve_unconditional",
+    "lean_file": "Erdos708/SignedReserveCompletion.lean",
+    "source": "reports/05-global/erdos708-stage4-signed-transfer.md",
+    "location": "§2 Theorem 1 (3), weighted Cauchy–Schwarz reserve with the Cauchy premise derived and zero-denominator convention",
+    "statement": "theorem signed_band_moment_reserve_unconditional (S : Finset ι) (p V D : ι → ℝ)\n    (pos : ∀ i ∈ S, 0 ≤ p i) (dp : ∀ i ∈ S, 0 ≤ D i)\n    (vp : ∀ i ∈ S, 0 ≤ V i) :\n    let A := ∑ i ∈ S, p i*D i\n    let B := ∑ i ∈ S, p i*D i*V i\n    let C := ∑ i ∈ S, p i*(D i)^2\n    (max (A-B) 0)^2/C ≤ ∑ i ∈ S, p i*(if 0 < D i then max (1-V i) 0 else 0)",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.signed_band_moment_reserve"
+    ],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
   }
 ]
