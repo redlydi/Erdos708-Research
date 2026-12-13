@@ -18,18 +18,21 @@ theorem signed_five_factor_binomial (n : ℕ) (h : 5 ≤ n) :
       · subst k
         decide
       · have k5 : 5 ≤ k := by omega
-        have p := Nat.choose_pos (show 4 ≤ k by omega)
+        have p : 1 ≤ k.choose 4 := Nat.choose_pos (by omega)
         have prev := ih k5
-        rw [Nat.choose_succ_succ]
+        rw [show (Nat.succ k).choose 5 = k.choose 4 + k.choose 5 from
+          Nat.choose_succ_succ k 4]
         omega
-  have eq := Nat.choose_mul (n := n) (k := 5) (s := 3) h (by decide)
-  norm_num at eq
+  have eq : n.choose 5 * 10 = n.choose 3 * (n-3).choose 2 := by
+    simpa only [show (5:ℕ).choose 3 = 10 by decide,show (5:ℕ)-3 = 2 by decide]
+      using (Nat.choose_mul (n := n) (k := 5) (s := 3) h (by decide))
   have p : 1 ≤ (n-3).choose 2 := Nat.choose_pos (by omega)
   have second : n.choose 3 ≤ 10*n.choose 5 := by
     calc
       n.choose 3 = n.choose 3*1 := by simp
       _ ≤ n.choose 3*((n-3).choose 2) := Nat.mul_le_mul_left _ p
-      _ = 10*n.choose 5 := by omega
+      _ = 10*n.choose 5 := eq.symm.trans (Nat.mul_comm _ _)
+  have prev := first n h
   omega
 
 theorem signed_four_label_unpaid_total (a b : ℝ)
@@ -161,7 +164,7 @@ theorem hyperforest_pair_capacity (J : Finset ℕ) (P : ℕ → Finset ℕ)
     by_cases hp : p ∈ P j <;> by_cases hq : q ∈ P j
     · have e : ({p,q}:Finset ℕ) ∩ P j = {p,q} := by ext x; simp; aesop
       rw [e,card]
-      simp [hp,hq]
+      norm_num [hp,hq]
     · have e : ({p,q}:Finset ℕ) ∩ P j = {p} := by ext x; simp; aesop
       rw [e,card_singleton]
       simp [hp,hq]
