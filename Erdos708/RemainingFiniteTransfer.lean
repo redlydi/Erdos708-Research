@@ -28,7 +28,7 @@ theorem interval_simultaneous_progressions (J : Finset ℕ) (d N : ℕ → ℕ)
       omega
     obtain ⟨G,gb,gd⟩ := ih (fun j hj => dp j (mem_insert_of_mem hj)) (s+L) (M-L) tail
     have cap := interval_multiple_capacity s L (d i) (N i) (dp i (mem_insert_self _ _))
-      (by dsimp [L]; omega)
+      (by dsimp [L]; exact (Nat.mul_comm _ _).le)
     change N i ≤ ((window s L).filter (d i ∣ ·)).card at cap
     obtain ⟨T,ts,tc⟩ := exists_subset_card_eq cap
     have tm : T ⊆ window s L := ts.trans (filter_subset _ _)
@@ -47,7 +47,7 @@ theorem interval_simultaneous_progressions (J : Finset ℕ) (d N : ℕ → ℕ)
         intro b hb
         obtain ⟨lo,up⟩ := mem_Ioc.mp (tm hb)
         exact mem_Ioc.mpr ⟨lo,by omega⟩
-      · rw [if_neg e]
+      · simp only [if_neg e]
         have hJ := (mem_insert.mp hj).resolve_left e
         refine ⟨?_,(gb j hJ).2⟩
         intro b hb
@@ -75,14 +75,16 @@ theorem interval_source_level_budget (J : Finset ℕ) (s l : ℕ → ℕ) (q : �
       have e := Nat.div_eq_of_lt (lt_of_not_ge h)
       rw [e]
       simp
-  have bound := sum_le_sum point
-  rw [sum_add_distrib,← sum_filter] at bound
-  simp only [sum_const,nsmul_eq_mul,mul_one] at bound
+  have bound : (∑ j ∈ J, countLevel (window (s j) (l j)) q) ≤
+      (∑ j ∈ J, l j/q) + (J.filter (fun j => q ≤ s j+l j)).card := by
+    calc
+      _ ≤ ∑ j ∈ J, (l j/q + if q ≤ s j+l j then 1 else 0) := sum_le_sum point
+      _ = _ := by rw [sum_add_distrib,← sum_filter]; simp
   have floor : (∑ j ∈ J, l j/q) ≤ (∑ j ∈ J, l j)/q := by
     apply (Nat.le_div_iff_mul_le qp).mpr
     rw [sum_mul]
     exact sum_le_sum fun j _ => Nat.div_mul_le_self (l j) q
-  omega
+  exact bound.trans (Nat.add_le_add_right floor _)
 
 theorem interval_large_profile_witness (s M d : ℕ) (h : M < d) :
     countLevel (window s M) d ≤ 1 := by
@@ -172,9 +174,11 @@ theorem prefix_concentrated_prime_demand (U : Finset ℕ) (q n : ℕ)
       have mul := (Nat.mul_le_mul_right (q^j) cc).trans (Nat.div_mul_le_self (q*n) (q^j))
       have rr : (countLevel U (q^j):ℝ)*(q:ℝ)^j ≤ (q:ℝ)*n := by exact_mod_cast mul
       have qR : 0 < (q:ℝ) := by exact_mod_cast qp.pos
-      rw [show j=(j-1)+1 by omega,pow_succ] at rr
+      have ep : (q:ℝ)^j = (q:ℝ)^(j-1)*(q:ℝ) := by
+        conv_lhs => rw [show j=(j-1)+1 by omega,pow_succ]
+      rw [ep,← mul_assoc,mul_comm (q:ℝ) (n:ℝ)] at rr
       apply (le_div_iff₀ (pow_pos qR _)).mpr
-      nlinarith only [rr]
+      exact (mul_le_mul_right qR).mp rr
     have h := sum_le_sum point
     refine h.trans ?_
     have shift : (∑ j ∈ Icc 2 K, 1/(q:ℝ)^(j-1)) =
@@ -194,7 +198,7 @@ theorem prefix_concentrated_prime_demand (U : Finset ℕ) (q n : ℕ)
         rfl
     simp only [div_eq_mul_inv,← mul_sum,one_mul] at shift h ⊢
     rw [shift]
-    exact mul_le_mul_of_nonneg_left (reciprocal_layers_le q (K-1) qp) (Nat.cast_nonneg _)
+    simpa only [one_div] using mul_le_mul_of_nonneg_left (reciprocal_layers_le q (K-1) qp) (Nat.cast_nonneg (α := ℝ) n)
   linarith only [first,tail]
 
 theorem atom_exact_exclusion_cost (s H : ℕ) (R Q : Finset ℕ)
@@ -293,7 +297,7 @@ theorem prefix_mixed_rank_budget {ι : Type*} [DecidableEq ι]
       (∑ a ∈ A.filter (fun a => l a < 3), l a)+A.sum j =
       ∑ a ∈ A, (j a+min 2 (l a)) := by
   classical
-  rw [sum_add_distrib,← sum_filter,← sum_filter]
+  rw [sum_add_distrib]
   have cardeq : 2*(A.filter (fun a => 3 ≤ l a)).card =
       ∑ a ∈ A.filter (fun a => 3 ≤ l a), 2 := by simp [mul_comm]
   rw [cardeq,sum_filter,sum_filter]
