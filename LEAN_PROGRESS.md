@@ -274,3 +274,7 @@ Five further declarations passed the scoped audit at `b5aad0b` ([CI](https://git
 ## Full green checkpoint — 13 December 2026
 
 The full Lean build at `9683481` passed ([CI](https://github.com/redlydi/Erdos708-Research/actions/runs/49095631100)), including axiom audit, local dependency graph and the index of 85 groups across 46 reports. All 366 declarations are now confirmed, including the five previously pending. The finite central level separation/collision correction and reciprocal covariance inequality are covered. No group is promoted to fully verified on the basis of these components alone. Target register statuses unchanged.
+
+## Pending Stage 4 selected-prime certificate
+
+Encoded the entire finite polynomial sandwich in Lemma 1 of the signed transfer report, with exact degree-independent coefficient control. The arithmetic averaging, moment residual and asymptotic band applications are distinct. The new declarations await a fresh kernel audit.
