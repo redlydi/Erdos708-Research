@@ -7407,5 +7407,61 @@
     "commit": null,
     "ci_run": null,
     "axioms": []
+  },
+  {
+    "id": "Erdos708.normalized_two_unpaid_bounds",
+    "lean_file": "Erdos708/FourLabelCompletion.lean",
+    "source": "reports/04-certificates/erdos708-dense-signed-four-factor.md",
+    "location": "§3, exact two-predecessor unpaid weight and its bounds",
+    "statement": "theorem normalized_two_unpaid_bounds (z a b : ℝ)\n    (zp : 0 ≤ z) (ap : 0 ≤ a) (au : a ≤ 1)\n    (bp : 0 ≤ b) (bu : b ≤ 1) :\n    0 ≤ normalizedUnpaidTwo z a b ∧\n    normalizedUnpaidTwo z a b ≤ z ∧\n    normalizedUnpaidTwo z a b ≤ min (1-a) (1-b)",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.signed_two_predecessor_unpaid"
+    ],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
+  },
+  {
+    "id": "Erdos708.normalized_three_unpaid_bounds",
+    "lean_file": "Erdos708/FourLabelCompletion.lean",
+    "source": "reports/04-certificates/erdos708-dense-signed-four-factor.md",
+    "location": "§3, exact three-predecessor unpaid weight and its bounds for the fourth label",
+    "statement": "theorem normalized_three_unpaid_bounds (z a b c : ℝ)\n    (zp : 0 ≤ z) (zu : z ≤ 1) (ap : 0 ≤ a) (au : a ≤ 1)\n    (bp : 0 ≤ b) (bu : b ≤ 1) (cp : 0 ≤ c) (cu : c ≤ 1) :\n    0 ≤ normalizedUnpaidThree z a b c ∧\n    normalizedUnpaidThree z a b c ≤ z ∧\n    normalizedUnpaidThree z a b c ≤ max (max (1-a) (1-b)) (a*b)",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.signed_two_predecessor_unpaid"
+    ],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
+  },
+  {
+    "id": "Erdos708.normalized_four_label_source",
+    "lean_file": "Erdos708/FourLabelCompletion.lean",
+    "source": "reports/04-certificates/erdos708-dense-signed-four-factor.md",
+    "location": "§3 Lemma 2, full four-label normalized source inequality for the exact eligible-predecessor patterns",
+    "statement": "theorem normalized_four_label_source (a b c z : ℝ) (third : Bool)\n    (ap : 0 ≤ a) (au : a ≤ 1) (bp : 0 ≤ b) (bu : b ≤ 1)\n    (cp : 0 ≤ c) (cu : c ≤ 1) (zp : 0 ≤ z) (zu : z ≤ 1) :\n    let U3 := normalizedUnpaidTwo c a b\n    let U4 := if third then normalizedUnpaidThree z a b c else normalizedUnpaidTwo z a b\n    let G := normalizedPair b a+(c-U3)+(z-U4)\n    0 ≤ G ∧ max (a+b+c+z-2) 0 ≤ G",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.normalized_two_unpaid_bounds",
+      "Erdos708.normalized_three_unpaid_bounds",
+      "Erdos708.signed_four_label_unpaid_total"
+    ],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
+  },
+  {
+    "id": "Erdos708.four_label_eligible_costs",
+    "lean_file": "Erdos708/FourLabelCompletion.lean",
+    "source": "reports/04-certificates/erdos708-dense-signed-four-factor.md",
+    "location": "§3 Lemma 2, ordered four-label feasibility implies all mandatory eligible predecessors",
+    "statement": "theorem four_label_eligible_costs (x1 x2 x3 x4 : ℝ)\n    (p1 : 0 ≤ x1) (o12 : x1 ≤ x2) (o23 : x2 ≤ x3) (o34 : x3 ≤ x4)\n    (budget : x1+x2+x3+x4 ≤ 1) :\n    x2+2*x1 ≤ 1 ∧ x3+2*x1 ≤ 1 ∧ x3+2*x2 ≤ 1 ∧\n    x4+2*x1 ≤ 1 ∧ x4+2*x2 ≤ 1",
+    "status": "UNVERIFIED",
+    "dependencies": [],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
   }
 ]

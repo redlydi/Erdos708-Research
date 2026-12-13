@@ -122,6 +122,30 @@
         "location": "§4 Theorem 3, global weighted certificate",
         "declaration": "fractional_hyperforest_certificate",
         "state": "candidate written; kernel evidence pending"
+      },
+      {
+        "source": "reports/04-certificates/erdos708-dense-signed-four-factor.md",
+        "location": "§3, exact two-predecessor unpaid weight and its bounds",
+        "declaration": "normalized_two_unpaid_bounds",
+        "state": "candidate written; kernel evidence pending"
+      },
+      {
+        "source": "reports/04-certificates/erdos708-dense-signed-four-factor.md",
+        "location": "§3, exact three-predecessor unpaid weight and its bounds for the fourth label",
+        "declaration": "normalized_three_unpaid_bounds",
+        "state": "candidate written; kernel evidence pending"
+      },
+      {
+        "source": "reports/04-certificates/erdos708-dense-signed-four-factor.md",
+        "location": "§3 Lemma 2, full four-label normalized source inequality for the exact eligible-predecessor patterns",
+        "declaration": "normalized_four_label_source",
+        "state": "candidate written; kernel evidence pending"
+      },
+      {
+        "source": "reports/04-certificates/erdos708-dense-signed-four-factor.md",
+        "location": "§3 Lemma 2, ordered four-label feasibility implies all mandatory eligible predecessors",
+        "declaration": "four_label_eligible_costs",
+        "state": "candidate written; kernel evidence pending"
       }
     ],
     "B": [
@@ -555,6 +579,26 @@
       "source": "reports/05-global/erdos708-decomposition-rigidity.md",
       "location": "§4 Theorem 3, global weighted certificate",
       "declaration": "fractional_hyperforest_certificate"
+    },
+    {
+      "source": "reports/04-certificates/erdos708-dense-signed-four-factor.md",
+      "location": "§3, exact two-predecessor unpaid weight and its bounds",
+      "declaration": "normalized_two_unpaid_bounds"
+    },
+    {
+      "source": "reports/04-certificates/erdos708-dense-signed-four-factor.md",
+      "location": "§3, exact three-predecessor unpaid weight and its bounds for the fourth label",
+      "declaration": "normalized_three_unpaid_bounds"
+    },
+    {
+      "source": "reports/04-certificates/erdos708-dense-signed-four-factor.md",
+      "location": "§3 Lemma 2, full four-label normalized source inequality for the exact eligible-predecessor patterns",
+      "declaration": "normalized_four_label_source"
+    },
+    {
+      "source": "reports/04-certificates/erdos708-dense-signed-four-factor.md",
+      "location": "§3 Lemma 2, ordered four-label feasibility implies all mandatory eligible predecessors",
+      "declaration": "four_label_eligible_costs"
     }
   ],
   "confirmed_checkpoint": {

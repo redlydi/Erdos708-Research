@@ -106,3 +106,4 @@ import Erdos708.IndependentCoverage
 import Erdos708.AnchorPaymentCompletion
 import Erdos708.HyperforestCompletion
 import Erdos708.HyperforestCertificate
+import Erdos708.FourLabelCompletion

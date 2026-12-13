@@ -330,3 +330,7 @@ A candidate for the complete finite weighted certificate conclusion of Decomposi
 ## Scoped 423-declaration checkpoint
 
 The independently built IndependentCoverage module passed the scoped audit in [Lean CI #292](https://github.com/redlydi/Erdos708-Research/actions/runs/49102132026) at `c50308d`. All twelve new declarations have recorded kernel evidence; eleven use the standard three axioms and the exact six-label integer obstruction uses none. The aggregate workflow failed in AnchorPaymentCompletion and HyperforestCompletion at that revision; subsequent repairs are recorded in commits. The last successful full build remains CI #282 (411 declarations). The register now contains 423 verified and 8 pending. Two additional groups move from unverified to partial; no complete group or open target changes.
+
+## Four-label source polynomial algebra (pending)
+
+Four candidates cover the exact two- and three-predecessor unpaid weights including zero prices, the complete normalized four-label source inequality for its two eligible-predecessor patterns, and the cost-order constraints that force mandatory predecessors. The remaining general core lift and mask assembly are separately tracked; no asymptotic result is promoted.
