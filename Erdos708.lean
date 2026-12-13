@@ -100,3 +100,4 @@ import Erdos708.AnchoredOverlap
 import Erdos708.StoppingPrefix
 import Erdos708.SignedReserveCompletion
 import Erdos708.SignificantRankFinite
+import Erdos708.Stage4Arithmetic
