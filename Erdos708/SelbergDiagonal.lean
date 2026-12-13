@@ -56,6 +56,8 @@ theorem selberg_quadratic_diagonal (R : ℕ) (w : ℕ → ℝ) :
           _ = ∑ k ∈ D, (w d*w e)*(if k ∣ d ∧ k ∣ e then (k.totient:ℝ) else 0)/
               ((d:ℝ)*(e:ℝ)) := by
             simp only [div_eq_mul_inv, D, mul_sum, sum_mul]
+            apply sum_congr rfl
+            intro k _
             ring
           _ = _ := by
             apply sum_congr rfl
