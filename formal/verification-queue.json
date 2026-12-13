@@ -374,6 +374,54 @@
         "location": "§2 Theorem 1, combine high-only low-face correction with exact finite LP converse",
         "declaration": "high_only_certificate_equivalence",
         "state": "candidate written; kernel evidence pending"
+      },
+      {
+        "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
+        "location": "§2 Lemma 1 (2), standard Möbius divisor cancellation",
+        "declaration": "selberg_mobius_divisor_sum",
+        "state": "candidate written; kernel evidence pending"
+      },
+      {
+        "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
+        "location": "§2 Lemma 1 (2), Möbius cancellation over a finite divisibility interval",
+        "declaration": "selberg_mobius_interval_sum",
+        "state": "candidate written; kernel evidence pending"
+      },
+      {
+        "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
+        "location": "§2 Lemma 1 (2), positivity of the explicit normalizer",
+        "declaration": "selbergG_pos",
+        "state": "candidate written; kernel evidence pending"
+      },
+      {
+        "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
+        "location": "§2 Lemma 1 (2), explicit Selberg weights normalized at one",
+        "declaration": "selbergWeight_one",
+        "state": "candidate written; kernel evidence pending"
+      },
+      {
+        "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
+        "location": "§2 Lemma 1 (2), |λ_d|≤d for the actual weights",
+        "declaration": "selbergWeight_abs_le",
+        "state": "candidate written; kernel evidence pending"
+      },
+      {
+        "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
+        "location": "§2 Lemma 1 (2), exact Möbius inversion of the source's explicit Selberg weights",
+        "declaration": "selbergWeight_inversion",
+        "state": "candidate written; kernel evidence pending"
+      },
+      {
+        "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
+        "location": "§2 Lemma 1 (2), quadratic form for the exact weights equals 1/G",
+        "declaration": "selberg_explicit_quadratic_value",
+        "state": "candidate written; kernel evidence pending"
+      },
+      {
+        "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
+        "location": "§2 Lemma 1 (2), complete finite upper sieve H/G + R^4 with explicit weights",
+        "declaration": "selberg_explicit_upper",
+        "state": "candidate written; kernel evidence pending"
       }
     ],
     "B": [

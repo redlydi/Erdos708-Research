@@ -394,3 +394,7 @@ Two candidates formalize the standard finite Farkas alternative with free coeffi
 ## Stage 2: high-moment integration (pending)
 
 The exact unboxed moment/certificate alternative and its composition with the existing high-only moment correction are registered as two integration candidates. They depend on the finite Farkas module and are not counted before successful kernel checks. The theorem asserts equivalence, not feasibility of the open comparison.
+
+## Stage 2: explicit Selberg weights (pending)
+
+Eight candidates implement the original report's normalizer and explicit Möbius weights, the finite divisibility interval inversion, positivity, weight normalization and absolute bound, the quadratic form identity, and the finite upper bound H/G+R^4. The logarithmic lower estimate for G and the asymptotic uniform bound remain separate obligations. No group promoted before kernel evidence.
