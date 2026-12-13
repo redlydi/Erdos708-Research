@@ -119,3 +119,7 @@ Five candidates transcribe the marked independent Laplace product, exponential-m
 ## Stage 2: 469-declaration full build restored
 
 [Lean CI #346](https://github.com/redlydi/Erdos708-Research/actions/runs/49106453845) and [#348](https://github.com/redlydi/Erdos708-Research/actions/runs/49106592005) completed the full build, axiom and transitive dependency audit, and coverage check. The corrected AnalyticFiniteInputs module has five new confirmed declarations and unchanged blob. The original 469-declaration checkpoint is now fully verified. 12 subsequent candidates await evidence. No report group promoted; the three analytic targets remain partial.
+
+## Stage 2: Boolean augmentation scoped audit
+
+[Lean CI #364](https://github.com/redlydi/Erdos708-Research/actions/runs/49107748026) built and audited the three BooleanLowAugmentation declarations at `947c9f0`; the module blob is unchanged. All three use only the standard three Lean axioms. The same run failed in separate ExactFarkas and SelbergWeights modules. Their latest corrections are committed but not yet certified. The register now has 472 verified of 485 declarations, including 469 from the last successful full build and three with scoped evidence. No group has been promoted. The original 54 incomplete rows remain. The stage 2 queue's transitive counts refer to the successful 469-declaration artifact, supplemented by the separately audited Boolean roots.

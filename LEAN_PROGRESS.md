@@ -412,3 +412,7 @@ The actual full 469-declaration artifact contains 2,087 local dependency nodes a
 Three candidates replace the abstract numerical order of low faces with the actual finite Boolean face family. Descending cardinality and exact nonnegative correction prove the all-moment to high-moment comparison on actual masks. The final certificate equivalence still requires the unboxed LP alternative. These are not counted until CI evidence.
 
 The actual Boolean-mask three-way equivalence of the high-moment report, Theorem 1, has been registered. This combines the full moment comparison, the high-only comparison, and exact feasible polynomial existence without a numerical ordering assumption. It awaits both the Farkas and Boolean augmentation audits.
+
+## Stage 2: Boolean augmentation scoped audit
+
+[Lean CI #364](https://github.com/redlydi/Erdos708-Research/actions/runs/49107748026) built and audited the three BooleanLowAugmentation declarations at `947c9f0`; the module blob is unchanged. All three use only the standard three Lean axioms. The same run failed in separate ExactFarkas and SelbergWeights modules. Their latest corrections are committed but not yet certified. The register now has 472 verified of 485 declarations, including 469 from the last successful full build and three with scoped evidence. No group has been promoted. The original 54 incomplete rows remain. The stage 2 queue's transitive counts refer to the successful 469-declaration artifact, supplemented by the separately audited Boolean roots.

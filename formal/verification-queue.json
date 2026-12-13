@@ -1,5 +1,5 @@
 {
-  "basis": "3d047f02b13a39889362fd71f2d9f8e050e2c733",
+  "basis": "2e89bafef73db211a2953e16b0b8f5ccbbbe1539",
   "scope": "All non-complete non-open coverage rows; priority is provisional, not a mathematical status. A = immediately available, B = finite components plus remaining dependencies, C = substantial formalization, D = source or external dependency not yet available. A also lists executable finite subproblems separately from the group-level B–D queue; entries there are not additional coverage groups.",
   "categories": {
     "A": [
@@ -427,19 +427,19 @@
         "source": "reports/04-certificates/erdos708-global-high-moment-cone.md",
         "location": "§2 Theorem 1, descending-cardinality completion on actual Boolean faces",
         "declaration": "boolean_signed_low_completion",
-        "state": "candidate written; kernel evidence pending"
+        "state": "kernel evidence confirmed"
       },
       {
         "source": "reports/04-certificates/erdos708-global-high-moment-cone.md",
         "location": "§2 Theorem 1, nonnegative low-face augmentations with exact moment correction",
         "declaration": "boolean_low_moment_completion",
-        "state": "candidate written; kernel evidence pending"
+        "state": "kernel evidence confirmed"
       },
       {
         "source": "reports/04-certificates/erdos708-global-high-moment-cone.md",
         "location": "§2 Theorem 1, exact all-versus-high comparison on Boolean incidence without numerical encoding",
         "declaration": "boolean_high_only_comparison",
-        "state": "candidate written; kernel evidence pending"
+        "state": "kernel evidence confirmed"
       },
       {
         "source": "reports/04-certificates/erdos708-global-high-moment-cone.md",
@@ -489,7 +489,7 @@
         "id": "erdos708-global-high-moment-cone-1",
         "result": "High-only equivalence",
         "status": "PARTIALLY VERIFIED",
-        "remaining": "Low coefficients vanish and the simultaneous low-moment correction and high-only comparison equivalence are checked; the unboxed converse remains."
+        "remaining": "Low coefficients vanish; simultaneous low-moment correction and high-only comparison are checked also on the actual finite Boolean masks. Exact unboxed converse and final three-way assembly still need checked evidence."
       },
       {
         "id": "erdos708-global-high-moment-cone-2",
@@ -1074,15 +1074,17 @@
   "confirmed_checkpoint": {
     "commit": "d1f58fc38eec16f41a0f895cb16aaebbd3486167",
     "ci": "https://github.com/redlydi/Erdos708-Research/actions/runs/49106592005",
-    "verified": 469,
-    "registered": 481,
+    "verified": 472,
+    "registered": 485,
     "coverage_counts": {
       "FORMALLY VERIFIED": 29,
       "PARTIALLY VERIFIED": 50,
       "CONDITIONALLY VERIFIED": 4,
       "OPEN": 2
     },
-    "scope": "full build 469; later integration candidates pending"
+    "scope": "469 full build plus three separately audited declarations; new aggregate pending",
+    "additional_scoped_ci": "https://github.com/redlydi/Erdos708-Research/actions/runs/49107748026",
+    "additional_scoped_commit": "947c9f050ea470f665f82610199fcb17c7f843c4"
   },
   "stage2": {
     "path": "formal/stage2-queue.json",

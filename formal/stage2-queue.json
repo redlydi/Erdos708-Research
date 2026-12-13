@@ -138,7 +138,10 @@
       "checked_roots": [
         "Erdos708.low_face_vanishing",
         "Erdos708.low_moment_completion",
-        "Erdos708.high_only_moment_comparison"
+        "Erdos708.high_only_moment_comparison",
+        "Erdos708.boolean_signed_low_completion",
+        "Erdos708.boolean_low_moment_completion",
+        "Erdos708.boolean_high_only_comparison"
       ],
       "verified_cross_module_dependencies": [
         "Erdos708.certificate_inversion",
@@ -153,16 +156,18 @@
         "Erdos708.diagonal_general_masses",
         "Erdos708.diagonal_general_moment_balance"
       ],
-      "remaining": "Low coefficients vanish and the simultaneous low-moment correction and high-only comparison equivalence are checked; the unboxed converse remains.",
+      "remaining": "Low coefficients vanish; simultaneous low-moment correction and high-only comparison are checked also on the actual finite Boolean masks. Exact unboxed converse and final three-way assembly still need checked evidence.",
       "remaining_obligation_count_rough": 4,
       "candidate_declarations": [
         "Erdos708.exact_moment_certificate",
-        "Erdos708.high_only_certificate_equivalence"
+        "Erdos708.high_only_certificate_equivalence",
+        "Erdos708.boolean_high_only_three_way"
       ],
       "shared_blockers": [
         "finite_combinatorial_assembly"
       ],
-      "without_new_research": "Original proof or existing finite reduction to be formalized; semantic audit not yet complete."
+      "without_new_research": "Original proof or existing finite reduction to be formalized; semantic audit not yet complete.",
+      "scoped_evidence": "https://github.com/redlydi/Erdos708-Research/actions/runs/49107748026"
     },
     {
       "id": "REPORT-2",

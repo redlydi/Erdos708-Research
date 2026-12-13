@@ -713,9 +713,12 @@
     "declarations": [
       "Erdos708.low_face_vanishing",
       "Erdos708.low_moment_completion",
-      "Erdos708.high_only_moment_comparison"
+      "Erdos708.high_only_moment_comparison",
+      "Erdos708.boolean_signed_low_completion",
+      "Erdos708.boolean_low_moment_completion",
+      "Erdos708.boolean_high_only_comparison"
     ],
-    "limitations": "Low coefficients vanish and the simultaneous low-moment correction and high-only comparison equivalence are checked; the unboxed converse remains."
+    "limitations": "Low coefficients vanish; simultaneous low-moment correction and high-only comparison are checked also on the actual finite Boolean masks. Exact unboxed converse and final three-way assembly still need checked evidence."
   },
   {
     "id": "erdos708-global-high-moment-cone-2",

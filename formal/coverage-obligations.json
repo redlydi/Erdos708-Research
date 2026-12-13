@@ -1,5 +1,5 @@
 {
-  "basis": "3d047f02b13a39889362fd71f2d9f8e050e2c733",
+  "basis": "2e89bafef73db211a2953e16b0b8f5ccbbbe1539",
   "description": "Coverage obligation graph. Edges from rows to checked declarations are register evidence; blocker-family edges are explicit triage of written limitations, not asserted logical implications. Exact transitive Lean dependency graph is generated independently from kernel evidence in CI.",
   "nodes": [
     {
@@ -592,9 +592,12 @@
       "verified_declarations": [
         "Erdos708.low_face_vanishing",
         "Erdos708.low_moment_completion",
-        "Erdos708.high_only_moment_comparison"
+        "Erdos708.high_only_moment_comparison",
+        "Erdos708.boolean_signed_low_completion",
+        "Erdos708.boolean_low_moment_completion",
+        "Erdos708.boolean_high_only_comparison"
       ],
-      "remaining": "Low coefficients vanish and the simultaneous low-moment correction and high-only comparison equivalence are checked; the unboxed converse remains.",
+      "remaining": "Low coefficients vanish; simultaneous low-moment correction and high-only comparison are checked also on the actual finite Boolean masks. Exact unboxed converse and final three-way assembly still need checked evidence.",
       "blocker_families": [
         "finite_combinatorial_assembly"
       ]
