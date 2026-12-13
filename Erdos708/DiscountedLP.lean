@@ -59,7 +59,7 @@ theorem discounted_price_cap (A I P : Finset ℕ) (v : ℕ → ℕ → ℕ) (c w
     exact sum_congr rfl fun b _ => delta b
   have mono (b : ℕ) : Y b ≤ X b :=
     sum_le_sum fun p _ => mul_le_mul_of_nonneg_right (min_le_left _ _) (by positivity)
-  have local (b : ℕ) (hb : b ∈ I) :
+  have rowPay (b : ℕ) (hb : b ∈ I) :
       max (X b-c b) 0 - max (Y b-c b) 0 = X b-Y b := by
     by_cases h : ∃ p ∈ P, 1 < w p ∧ 0 < v b p
     · obtain ⟨p,hp,hw,hv⟩ := h
@@ -92,7 +92,7 @@ theorem discounted_price_cap (A I P : Finset ℕ) (v : ℕ → ℕ → ℕ) (c w
   have pay : (∑ b ∈ I, max (X b-c b) 0) - ∑ b ∈ I, max (Y b-c b) 0 =
       (∑ b ∈ I, X b) - ∑ b ∈ I, Y b := by
     rw [← sum_sub_distrib,← sum_sub_distrib]
-    exact sum_congr rfl fun b hb => local b hb
+    exact sum_congr rfl fun b hb => rowPay b hb
   change (∑ a ∈ A, X a) - (∑ b ∈ I, max (X b-c b) 0) ≤
     (∑ a ∈ A, Y a) - ∑ b ∈ I, max (Y b-c b) 0
   linarith only [gains,pay]
