@@ -221,3 +221,7 @@ For an independent check, run `lake build`, `python3 formal/audit.py`, then `pyt
 ## Pending finite compensation batch
 
 The previous obstruction module had a parser failure in the scoped options, repaired in a5511b4. This batch adds exact finite obstruction certificates, the root-ordered forest hinge argument and algebraic dependencies for pair compensation and heavy prices. All new declarations remain unverified in the register until the kernel and audit complete. The forest arithmetic transfer, arbitrary fixed-order obstruction family, and asymptotic estimates are not claimed complete.
+
+## Pending low-moment and group-deficit batch
+
+Added the original seven-label marginal threshold witness, finite convex-order example, signed triangular low-moment completion, residual hinge and canonical objective identities, and group-level loss bounds. These are pending kernel checks; the asymptotic arithmetic applications and the unboxed duality have not been marked verified. No change to open targets.

@@ -5234,5 +5234,101 @@
     "commit": null,
     "ci_run": null,
     "axioms": []
+  },
+  {
+    "id": "Erdos708.seven_label_threshold_obstruction",
+    "lean_file": "Erdos708/ThresholdObstructions.lean",
+    "source": "reports/04-certificates/erdos708-feasible-monomial-moment-duality.md",
+    "location": "§5, complete seven-label marginal-threshold counterexample",
+    "statement": "theorem seven_label_threshold_obstruction :\n    (∀ b ∈ sevenSource, b.1 < 128 ∧ sevenCost b.1 ≤ 19) ∧\n    (∀ b ∈ sevenTarget, b.1 < 128) ∧\n    ((range 128).filter (fun d => sevenCost d ≤ 19)).card = 47 ∧\n    sevenSource.sum Prod.snd = 30 ∧ sevenTarget.sum Prod.snd = 30 ∧\n    (∀ d : Fin 128, sevenCost d ≤ 19 → sevenMoment sevenSource d = sevenMoment sevenTarget d) ∧\n    (sevenSource.filter (fun b => 14 < sevenPrice b.1)).sum Prod.snd = 30 ∧\n    (sevenTarget.filter (fun b => 4 < sevenPrice b.1)).sum Prod.snd = 27 ∧\n    (∑ b ∈ sevenSource, b.2*(sevenPrice b.1-20)) = 68 ∧\n    (∑ b ∈ sevenTarget, b.2*(sevenPrice b.1-10)) = 355",
+    "status": "UNVERIFIED",
+    "dependencies": [],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
+  },
+  {
+    "id": "Erdos708.cap_fourth_difference_obstruction",
+    "lean_file": "Erdos708/ThresholdObstructions.lean",
+    "source": "reports/04-certificates/erdos708-feasible-monomial-moment-duality.md",
+    "location": "§5, fourth finite difference of cap-one at two offsets (scaled by two)",
+    "statement": "theorem cap_fourth_difference_obstruction :\n    (∑ j ∈ range 5, (-1:ℤ)^(4-j) * (Nat.choose 4 j : ℤ) * (min j 2 : ℤ)) = 2 ∧\n    (∑ j ∈ range 5, (-1:ℤ)^(4-j) * (Nat.choose 4 j : ℤ) * (min (j+1) 2 : ℤ)) = -1",
+    "status": "UNVERIFIED",
+    "dependencies": [],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
+  },
+  {
+    "id": "Erdos708.independent_convex_order_obstruction",
+    "lean_file": "Erdos708/ThresholdObstructions.lean",
+    "source": "reports/05-global/erdos708-exact-budget-signed-envelope.md",
+    "location": "§7, finite obstruction to independent convex order",
+    "statement": "theorem independent_convex_order_obstruction :\n    (∀ b : Fin 16, 0 < convexSource b → convexRank b ≤ 3) ∧\n    (∑ b ∈ range 16, convexSource b) = 10000 ∧\n    (∑ b ∈ range 16, convexIndependent b) = 10000 ∧\n    (∀ d : Fin 16, convexRank d ≤ 3 →\n      (∑ b ∈ (range 16).filter (fun b => (b &&& d.val) = d.val), convexSource b) =\n      (∑ b ∈ (range 16).filter (fun b => (b &&& d.val) = d.val), convexIndependent b)) ∧\n    (∑ b ∈ range 16, convexSource b * (4*convexRank b-10)) = 80 ∧\n    (∑ b ∈ range 16, convexIndependent b * (4*convexRank b-10)) = 78",
+    "status": "UNVERIFIED",
+    "dependencies": [],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
+  },
+  {
+    "id": "Erdos708.low_moment_completion",
+    "lean_file": "Erdos708/LowMomentCompletion.lean",
+    "source": "reports/04-certificates/erdos708-global-high-moment-cone.md",
+    "location": "§2, descending low-face completion with nonnegative added measures and preserved high moments",
+    "statement": "theorem low_moment_completion (J : Finset ℕ) (I : ℕ → ℕ → ℝ)\n    (diag : ∀ i, I i i = 1) (tri : ∀ i j, j < i → I i j = 0)\n    (δ : ℕ → ℝ) :\n    ∃ λ κ : ℕ → ℝ, (∀ i, 0 ≤ λ i ∧ 0 ≤ κ i) ∧\n      (∀ i ∉ J, λ i = 0 ∧ κ i = 0) ∧\n      (∀ i ∈ J, (∑ j ∈ J, I i j*(λ j-κ j)) = δ i) ∧\n      (∀ i, (∀ j ∈ J, I i j = 0) →\n        (∑ j ∈ J, I i j*λ j) = 0 ∧ (∑ j ∈ J, I i j*κ j) = 0)",
+    "status": "UNVERIFIED",
+    "dependencies": [],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
+  },
+  {
+    "id": "Erdos708.residual_hinge_split",
+    "lean_file": "Erdos708/LowMomentCompletion.lean",
+    "source": "reports/02-density/erdos708_profile_compensation.md",
+    "location": "§1, exact residual hinge splitting underlying partial price optimization",
+    "statement": "theorem residual_hinge_split (x v : ℝ) (xp : 0 ≤ x) (vp : 0 ≤ v) :\n    max (x+v-1) 0 = max (v-1) 0 + max (x-max (1-v) 0) 0",
+    "status": "UNVERIFIED",
+    "dependencies": [],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
+  },
+  {
+    "id": "Erdos708.canonical_objective_cap",
+    "lean_file": "Erdos708/LowMomentCompletion.lean",
+    "source": "reports/02-density/erdos708_heavy_optima.md",
+    "location": "§4, canonical objective identity",
+    "statement": "theorem canonical_objective_cap (A J : Finset ℕ) (X : ℕ → ℝ) (sub : A ⊆ J) :\n    objective A J X =\n      (∑ a ∈ A, min (X a) 1) - ∑ b ∈ J \\ A, max (X b-1) 0",
+    "status": "UNVERIFIED",
+    "dependencies": [],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
+  },
+  {
+    "id": "Erdos708.group_level_deficit",
+    "lean_file": "Erdos708/LowMomentCompletion.lean",
+    "source": "reports/01-coverings/group-deficit-and-repair.md",
+    "location": "§2 Lemma 2.1 and (2.3), level-incidence deficit relative to the LCM",
+    "statement": "theorem group_level_deficit (S L : Finset ℕ) (hasLevel : ℕ → ℕ → Bool) :\n    let m := fun q => ((S.filter (fun i => hasLevel i q = true)).card : ℝ)\n    let R := L.filter (fun q => 0 < m q)\n    (∑ q ∈ L, max (m q-1) 0) = (∑ q ∈ L, m q) - R.card",
+    "status": "UNVERIFIED",
+    "dependencies": [],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
+  },
+  {
+    "id": "Erdos708.group_common_level_loss",
+    "lean_file": "Erdos708/LowMomentCompletion.lean",
+    "source": "reports/01-coverings/group-deficit-and-repair.md",
+    "location": "§2, common-level lower bound for group loss",
+    "statement": "theorem group_common_level_loss (S L C : Finset ℕ) (hasLevel : ℕ → ℕ → Bool)\n    (sub : C ⊆ L) (nonempty : S.Nonempty)\n    (common : ∀ q ∈ C, ∀ i ∈ S, hasLevel i q = true) :\n    (C.card:ℝ)*((S.card:ℝ)-1) ≤\n      ∑ q ∈ L, max (((S.filter (fun i => hasLevel i q = true)).card : ℝ)-1) 0",
+    "status": "UNVERIFIED",
+    "dependencies": [],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
   }
 ]
