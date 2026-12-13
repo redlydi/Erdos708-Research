@@ -146,6 +146,78 @@
         "location": "§3 Lemma 2, ordered four-label feasibility implies all mandatory eligible predecessors",
         "declaration": "four_label_eligible_costs",
         "state": "kernel evidence confirmed"
+      },
+      {
+        "source": "reports/01-coverings/erdos708-interval-transport.md",
+        "location": "§3 Theorem 3, simultaneous allocation of progression blocks (the complete placement step)",
+        "declaration": "interval_simultaneous_progressions",
+        "state": "candidate written; kernel evidence pending"
+      },
+      {
+        "source": "reports/01-coverings/erdos708-interval-transport.md",
+        "location": "§3 Theorem 3, sum of floor counts in the source quotient intervals",
+        "declaration": "interval_source_level_budget",
+        "state": "candidate written; kernel evidence pending"
+      },
+      {
+        "source": "reports/01-coverings/erdos708-interval-transport.md",
+        "location": "§5 Theorem 5, a modulus larger than the window has at most one witness",
+        "declaration": "interval_large_profile_witness",
+        "state": "candidate written; kernel evidence pending"
+      },
+      {
+        "source": "reports/02-density/erdos708-global-synthesis.md",
+        "location": "§5 Corollary 2.1 equation (18), exact finite compensation implication from (17) and capacity",
+        "declaration": "synthesis_compensation_bound",
+        "state": "candidate written; kernel evidence pending"
+      },
+      {
+        "source": "reports/02-density/erdos708-global-synthesis.md",
+        "location": "§8 Corollary 4.1, finite simultaneous deletion bound for all cheap prices",
+        "declaration": "synthesis_cheap_price_deletion",
+        "state": "candidate written; kernel evidence pending"
+      },
+      {
+        "source": "reports/03-transfer/erdos708-relative-prefix-compression.md",
+        "location": "§6.1 Proposition 1, full finite concentrated-prime lower bound used in the counterexample",
+        "declaration": "prefix_concentrated_prime_demand",
+        "state": "candidate written; kernel evidence pending"
+      },
+      {
+        "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+        "location": "§4 equation (7), finite bound on loss caused by exact atom base exclusions",
+        "declaration": "atom_exact_exclusion_cost",
+        "state": "candidate written; kernel evidence pending"
+      },
+      {
+        "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+        "location": "§6 equation (13), common-root overlap modulus bound, valid for arbitrary full atoms",
+        "declaration": "full_atom_common_root_lcm",
+        "state": "candidate written; kernel evidence pending"
+      },
+      {
+        "source": "reports/03-transfer/erdos708-density-adaptive-square-root.md",
+        "location": "§5 equation (11), common-root family support lower bound after pair and single-bank estimates",
+        "declaration": "adaptive_family_support_bound",
+        "state": "candidate written; kernel evidence pending"
+      },
+      {
+        "source": "reports/03-transfer/erdos708-density-adaptive-square-root.md",
+        "location": "§5 equation (11), actual weighted root charge to the single unsaturated hinge budget",
+        "declaration": "adaptive_root_charge",
+        "state": "candidate written; kernel evidence pending"
+      },
+      {
+        "source": "reports/03-transfer/erdos708-relative-prefix-compression.md",
+        "location": "§4 Theorem 3 equation (4.1), exact aggregation of mixed rank budgets",
+        "declaration": "prefix_mixed_rank_budget",
+        "state": "candidate written; kernel evidence pending"
+      },
+      {
+        "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
+        "location": "§3 Theorem 4, exact pair-bank identity in a fixed profile, with lcm of both divisibility labels",
+        "declaration": "anchor_pair_bank_identity",
+        "state": "candidate written; kernel evidence pending"
       }
     ],
     "B": [
@@ -599,6 +671,66 @@
       "source": "reports/04-certificates/erdos708-dense-signed-four-factor.md",
       "location": "§3 Lemma 2, ordered four-label feasibility implies all mandatory eligible predecessors",
       "declaration": "four_label_eligible_costs"
+    },
+    {
+      "source": "reports/01-coverings/erdos708-interval-transport.md",
+      "location": "§3 Theorem 3, simultaneous allocation of progression blocks (the complete placement step)",
+      "declaration": "interval_simultaneous_progressions"
+    },
+    {
+      "source": "reports/01-coverings/erdos708-interval-transport.md",
+      "location": "§3 Theorem 3, sum of floor counts in the source quotient intervals",
+      "declaration": "interval_source_level_budget"
+    },
+    {
+      "source": "reports/01-coverings/erdos708-interval-transport.md",
+      "location": "§5 Theorem 5, a modulus larger than the window has at most one witness",
+      "declaration": "interval_large_profile_witness"
+    },
+    {
+      "source": "reports/02-density/erdos708-global-synthesis.md",
+      "location": "§5 Corollary 2.1 equation (18), exact finite compensation implication from (17) and capacity",
+      "declaration": "synthesis_compensation_bound"
+    },
+    {
+      "source": "reports/02-density/erdos708-global-synthesis.md",
+      "location": "§8 Corollary 4.1, finite simultaneous deletion bound for all cheap prices",
+      "declaration": "synthesis_cheap_price_deletion"
+    },
+    {
+      "source": "reports/03-transfer/erdos708-relative-prefix-compression.md",
+      "location": "§6.1 Proposition 1, full finite concentrated-prime lower bound used in the counterexample",
+      "declaration": "prefix_concentrated_prime_demand"
+    },
+    {
+      "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+      "location": "§4 equation (7), finite bound on loss caused by exact atom base exclusions",
+      "declaration": "atom_exact_exclusion_cost"
+    },
+    {
+      "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+      "location": "§6 equation (13), common-root overlap modulus bound, valid for arbitrary full atoms",
+      "declaration": "full_atom_common_root_lcm"
+    },
+    {
+      "source": "reports/03-transfer/erdos708-density-adaptive-square-root.md",
+      "location": "§5 equation (11), common-root family support lower bound after pair and single-bank estimates",
+      "declaration": "adaptive_family_support_bound"
+    },
+    {
+      "source": "reports/03-transfer/erdos708-density-adaptive-square-root.md",
+      "location": "§5 equation (11), actual weighted root charge to the single unsaturated hinge budget",
+      "declaration": "adaptive_root_charge"
+    },
+    {
+      "source": "reports/03-transfer/erdos708-relative-prefix-compression.md",
+      "location": "§4 Theorem 3 equation (4.1), exact aggregation of mixed rank budgets",
+      "declaration": "prefix_mixed_rank_budget"
+    },
+    {
+      "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
+      "location": "§3 Theorem 4, exact pair-bank identity in a fixed profile, with lcm of both divisibility labels",
+      "declaration": "anchor_pair_bank_identity"
     }
   ],
   "confirmed_checkpoint": {

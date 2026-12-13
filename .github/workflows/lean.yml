@@ -26,6 +26,7 @@ jobs:
           lake build 2>&1 | tee lean-build.log
           python3 formal/audit.py 2>&1 | tee lean-axioms.log
           python3 formal/check_coverage.py
+          python3 formal/group_dependencies.py
       - name: Audit independently built modules after a failed full build
         if: failure() && steps.full_build.outcome == 'failure'
         shell: bash
@@ -42,3 +43,5 @@ jobs:
             formal-evidence.json
             lean-partial-axioms.log
             formal-partial-evidence.json
+            formal-group-dependencies.json
+            reports/02-density/Erdos708-report-2026-11-26.pdf

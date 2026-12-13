@@ -350,3 +350,7 @@ Four candidates cover the exact two- and three-predecessor unpaid weights includ
 ## Remaining finite transfer package (pending)
 
 12 candidate declarations link the simultaneous interval placement and floor estimates, synthesis compensation and cheap deletion, concentrated-prime obstruction, full-atom exact exclusions and common-root overlap, adaptive family support and actual root charges, mixed-rank budget, and exact anchor pair-bank identity to the original reports. The analytic sieve inputs are not promoted. All new declarations await kernel evidence.
+
+## Dependency graph and source-PDF evidence
+
+The coverage obligation graph enumerates every non-complete non-open row and the explicit shared blocker families. Its classification is a triage aid, not a claim of logical dependence. The new CI post-audit script joins checked row roots to the actual transitive local dependency graph emitted by the Lean kernel audit. The existing checks remain unchanged; the CI artifact additionally carries that graph and the unchanged dense-band PDF to enable visual source inspection.
