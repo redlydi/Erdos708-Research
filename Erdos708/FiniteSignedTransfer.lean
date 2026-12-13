@@ -65,8 +65,13 @@ theorem signed_band_transfer_finite (A J I : Finset ℕ) (Z Y Hminus Hplus : ℕ
   have e := (signed_source_selection_identity A J I Z sub).2
   have h : (∑ a ∈ J, max (Y a-1) 0) ≤ J.sum Hplus := sum_le_sum high
   have b : I.sum Hminus ≤ ∑ i ∈ I, max (Z i-1) 0 := sum_le_sum target
-  simp only [sum_sub_distrib] at width ⊢
-  linarith only [e,h,b,width,transfer]
+  have wd : J.sum Hplus - J.sum Hminus ≤ T := by
+    simpa only [sum_sub_distrib] using width
+  have eq : (∑ a ∈ J, max (Z a-2) 0-max (Y a-1) 0) =
+      (∑ a ∈ J, max (Z a-2) 0)-(∑ a ∈ J, max (Y a-1) 0) := by
+    exact sum_sub_distrib
+  rw [eq]
+  linarith only [e,h,b,wd,transfer]
 
 theorem signed_band_hinge_gap (Y V r D : ℝ) (vp : 0 ≤ V)
     (rp : 0 ≤ r) (ru : r ≤ 1)
@@ -196,7 +201,10 @@ theorem canonical_fractional_variance_bound (M : ℕ) (P : Finset ℕ) (w : ℕ 
     simp [countLevel]
   rw [count]
   have q := mul_le_mul_of_nonneg_right b v
-  nlinarith only [q]
+  calc
+    _ ≤ (1/2:ℝ)*(1/(p:ℝ)*M*(w p*(1-w p))) :=
+      mul_le_mul_of_nonneg_left q (by norm_num)
+    _ = _ := by ring
 
 theorem fractional_variance_inverse (M n ρ ε Φ v e : ℝ)
     (mp : 0 < M) (ep : 0 ≤ ε) (density : ρ*M ≤ n)
