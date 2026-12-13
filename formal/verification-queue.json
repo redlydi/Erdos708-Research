@@ -79,31 +79,31 @@
         "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
         "location": "§7 Theorem 8, finite weighted hypergraph capacity inequality",
         "declaration": "anchor_weighted_hypergraph_capacity",
-        "state": "candidate written; kernel evidence pending"
+        "state": "kernel evidence confirmed"
       },
       {
         "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
         "location": "§7 Theorem 8, finite bank-sum bound, before the explicit sieve estimates",
         "declaration": "anchor_weighted_hypergraph_penalty",
-        "state": "candidate written; kernel evidence pending"
+        "state": "kernel evidence confirmed"
       },
       {
         "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
         "location": "§5.1 equation (13), convex splitting of one penalty without double counting",
         "declaration": "anchor_convex_payment",
-        "state": "candidate written; kernel evidence pending"
+        "state": "kernel evidence confirmed"
       },
       {
         "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
         "location": "§5.1, pointwise estimate for the remaining residual in (14)",
         "declaration": "anchor_residual_row_bound",
-        "state": "candidate written; kernel evidence pending"
+        "state": "kernel evidence confirmed"
       },
       {
         "source": "reports/01-coverings/erdos708-rank-three-2026-11-27.md",
         "location": "§3, at most three distinct active large prime divisors on a canonical row",
         "declaration": "rank_three_arithmetic_rank",
-        "state": "candidate written; kernel evidence pending"
+        "state": "kernel evidence confirmed"
       },
       {
         "source": "reports/05-global/erdos708-decomposition-rigidity.md",
@@ -153,7 +153,7 @@
         "id": "erdos708-rank-three-2026-11-27-1",
         "result": "Rank-three certificate and transfer",
         "status": "PARTIALLY VERIFIED",
-        "remaining": "LP foundation, the pointwise target and canonical threshold inequalities under the stated predecessor geometry, and the exact four-label obstruction arithmetic are verified. The arithmetic predecessor geometry, integration and uniform mean transfer remain."
+        "remaining": "LP foundation, the pointwise target and canonical threshold inequalities under the stated predecessor geometry, and the exact four-label obstruction arithmetic are verified. The canonical rank bound of three is also checked. The remaining predecessor geometry, integration and uniform mean transfer remain."
       },
       {
         "id": "erdos708-gap-removal-1",
@@ -316,8 +316,8 @@
       {
         "id": "erdos708-anchor-family-transfer-5",
         "result": "Residual tail, rooted compensation, weighted hypergraph and localization",
-        "status": "UNVERIFIED",
-        "remaining": "The conditional tail (5) requires (2). The penalty, hypergraph and two-prime obstruction remain separate."
+        "status": "PARTIALLY VERIFIED",
+        "remaining": "The finite weighted hypergraph capacity and bank-sum payment of §7, the single-penalty convex split and the pointwise residual bound in §5.1 are checked. The conditional tail (5), sieve asymptotics, full rooted-bank application and two-prime obstruction remain."
       },
       {
         "id": "erdos708-capped-prime-power-atoms-2",
@@ -602,17 +602,17 @@
     }
   ],
   "confirmed_checkpoint": {
-    "commit": "c50308d8c1d13d5bd03bca1faefaa4a13d942cd9",
-    "ci": "https://github.com/redlydi/Erdos708-Research/actions/runs/49102132026",
-    "verified": 423,
-    "registered": 431,
+    "commit": "13064f2144b087a9a77d18170371c913bd531d86",
+    "ci": "https://github.com/redlydi/Erdos708-Research/actions/runs/49102236198",
+    "verified": 428,
+    "registered": 435,
     "coverage_counts": {
       "FORMALLY VERIFIED": 29,
-      "PARTIALLY VERIFIED": 43,
-      "UNVERIFIED": 7,
+      "PARTIALLY VERIFIED": 44,
+      "UNVERIFIED": 6,
       "CONDITIONALLY VERIFIED": 4,
       "OPEN": 2
     },
-    "scope": "scoped IndependentCoverage; last full build #282 with 411 declarations"
+    "scope": "scoped AnchorPaymentCompletion; last full build #282 with 411 declarations"
   }
 }

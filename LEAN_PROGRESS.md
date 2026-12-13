@@ -334,3 +334,7 @@ The independently built IndependentCoverage module passed the scoped audit in [L
 ## Four-label source polynomial algebra (pending)
 
 Four candidates cover the exact two- and three-predecessor unpaid weights including zero prices, the complete normalized four-label source inequality for its two eligible-predecessor patterns, and the cost-order constraints that force mandatory predecessors. The remaining general core lift and mask assembly are separately tracked; no asymptotic result is promoted.
+
+## Scoped 428-declaration checkpoint
+
+[Lean CI #294](https://github.com/redlydi/Erdos708-Research/actions/runs/49102236198) at `13064f2` built and independently audited all five AnchorPaymentCompletion declarations, with only the standard three axioms. The proof blob is unchanged at this update. The register now has 428 confirmed declarations out of 435, with 7 pending. One more report group advances from unverified to partial. Last successful full build remains CI #282 (411); the scoped evidence is not an aggregate build pass. No complete group or selected research target is promoted.

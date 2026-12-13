@@ -128,9 +128,10 @@
       "Erdos708.product_lp_duality",
       "Erdos708.rank_three_target_indicator",
       "Erdos708.rank_three_canonical_indicator",
-      "Erdos708.rank_three_four_label_obstruction"
+      "Erdos708.rank_three_four_label_obstruction",
+      "Erdos708.rank_three_arithmetic_rank"
     ],
-    "limitations": "LP foundation, the pointwise target and canonical threshold inequalities under the stated predecessor geometry, and the exact four-label obstruction arithmetic are verified. The arithmetic predecessor geometry, integration and uniform mean transfer remain."
+    "limitations": "LP foundation, the pointwise target and canonical threshold inequalities under the stated predecessor geometry, and the exact four-label obstruction arithmetic are verified. The canonical rank bound of three is also checked. The remaining predecessor geometry, integration and uniform mean transfer remain."
   },
   {
     "id": "four-prime-lll-1",
@@ -396,9 +397,14 @@
     "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
     "location": "§§3,5–9",
     "result": "Residual tail, rooted compensation, weighted hypergraph and localization",
-    "status": "UNVERIFIED",
-    "declarations": [],
-    "limitations": "The conditional tail (5) requires (2). The penalty, hypergraph and two-prime obstruction remain separate."
+    "status": "PARTIALLY VERIFIED",
+    "declarations": [
+      "Erdos708.anchor_weighted_hypergraph_capacity",
+      "Erdos708.anchor_weighted_hypergraph_penalty",
+      "Erdos708.anchor_convex_payment",
+      "Erdos708.anchor_residual_row_bound"
+    ],
+    "limitations": "The finite weighted hypergraph capacity and bank-sum payment of §7, the single-penalty convex split and the pointwise residual bound in §5.1 are checked. The conditional tail (5), sieve asymptotics, full rooted-bank application and two-prime obstruction remain."
   },
   {
     "id": "erdos708-capped-prime-power-atoms-1",
