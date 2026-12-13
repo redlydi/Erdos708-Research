@@ -4726,5 +4726,74 @@
       "Classical.choice",
       "Quot.sound"
     ]
+  },
+  {
+    "id": "Erdos708.signed_marginal_minorant",
+    "lean_file": "Erdos708/SignedMarginal.lean",
+    "source": "reports/04-certificates/erdos708-dense-signed-four-factor.md",
+    "location": "§2, Lemma 1, equation (4)",
+    "statement": "theorem signed_marginal_minorant (B : Finset ℕ) (C : ℕ → Finset ℕ)\n    (w : ℕ → ℝ) (d : ℝ) (dp : 0 ≤ d) (p : ∀ i ∈ B, 0 ≤ w i)\n    (pred : ∀ q ∈ B, ∀ i ∈ C q, i < q) :\n    (∑ q ∈ B, signedBracket (B ∩ C q) w d q) ≤ max (B.sum w-d) 0",
+    "status": "UNVERIFIED",
+    "dependencies": []
+  },
+  {
+    "id": "Erdos708.fractional_variance_bound",
+    "lean_file": "Erdos708/FractionalVariance.lean",
+    "source": "reports/04-certificates/erdos708-moment-projection-and-fractional-variance.md",
+    "location": "§5, inequality (14), product form",
+    "statement": "theorem fractional_variance_bound (B : Finset ι) (w : ι → ℝ)\n    (p : ∀ i ∈ B, 0 ≤ w i ∧ w i ≤ 1) :\n    min (B.sum w) 1 - 1 + ∏ i ∈ B, (1-w i) ≤\n      1/2 * ∑ i ∈ B, w i*(1-w i)",
+    "status": "UNVERIFIED",
+    "dependencies": []
+  },
+  {
+    "id": "Erdos708.prefix_bank_transfer",
+    "lean_file": "Erdos708/PrefixTransfer.lean",
+    "source": "reports/03-transfer/erdos708-exact-prefix-antichain.md",
+    "location": "§3, finite layer-cake step in (A)",
+    "statement": "theorem prefix_bank_transfer {ι : Type*} (G I : Finset ℕ) (X : ℕ → ℝ)\n    (η c : ℝ) (ep : 0 ≤ η) (cp : 0 ≤ c)\n    (banks : ∀ t : ℝ, 0 ≤ t → ∃ (F : Finset ι) (J K : ι → Finset ℕ),\n      G.filter (fun a => t < X a - 2 - η) ⊆ F.biUnion J ∧\n      (F : Set ι).PairwiseDisjoint K ∧\n      F.biUnion K ⊆ I.filter (fun b => t < X b - 1) ∧\n      ∀ j ∈ F, ((J j).card:ℝ) ≤ c * (K j).card) :\n    ∑ a ∈ G, max (X a-2) 0 ≤ c * (∑ b ∈ I, max (X b-1) 0) + G.card*η",
+    "status": "UNVERIFIED",
+    "dependencies": []
+  },
+  {
+    "id": "Erdos708.certificate_inversion",
+    "lean_file": "Erdos708/CertificateBounds.lean",
+    "source": "reports/04-certificates/erdos708-feasible-monomial-moment-duality.md",
+    "location": "§1, Boolean inversion",
+    "statement": "theorem certificate_inversion (a : Finset ℕ → ℝ) (D : Finset ℕ) :\n    maskDelta (booleanValue a) D = a D",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.mask_interpolation"
+    ]
+  },
+  {
+    "id": "Erdos708.automatic_certificate_norm",
+    "lean_file": "Erdos708/CertificateBounds.lean",
+    "source": "reports/04-certificates/erdos708-feasible-monomial-moment-duality.md",
+    "location": "§1, Proposition 1",
+    "statement": "theorem automatic_certificate_norm (a : Finset ℕ → ℝ) (D : Finset ℕ)\n    (w : ℕ → ℝ) (s : ℝ) (core : s < 1) (price : ∀ i ∈ D, w i ≤ 1)\n    (sandwich : ∀ E ⊆ D, max (s + E.sum w - 2) 0 ≤ booleanValue a E ∧\n      booleanValue a E ≤ max (s + E.sum w - 1) 0) :\n    |a D| ≤ 3^D.card",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.certificate_inversion"
+    ]
+  },
+  {
+    "id": "Erdos708.low_face_vanishing",
+    "lean_file": "Erdos708/CertificateBounds.lean",
+    "source": "reports/04-certificates/erdos708-global-high-moment-cone.md",
+    "location": "§2, Theorem 1, low coefficient elimination",
+    "statement": "theorem low_face_vanishing (a : Finset ℕ → ℝ) (D : Finset ℕ) (w : ℕ → ℝ) (s : ℝ)\n    (positive : ∀ i ∈ D, 0 ≤ w i) (low : s + D.sum w ≤ 1)\n    (sandwich : ∀ E ⊆ D, 0 ≤ booleanValue a E ∧\n      booleanValue a E ≤ max (s + E.sum w - 1) 0) : a D = 0",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.certificate_inversion"
+    ]
+  },
+  {
+    "id": "Erdos708.global_certificate_gluing",
+    "lean_file": "Erdos708/GlobalGluing.lean",
+    "source": "reports/04-certificates/erdos708-global-high-moment-cone.md",
+    "location": "§5, Theorem 3",
+    "statement": "theorem global_certificate_gluing (J : Finset ℕ) (P : ℕ → Finset ℕ)\n    (K : Finset (Finset ℕ)) (w : ℕ → ℝ) (d : ℝ) (dp : 0 ≤ d) (p : ∀ i, 0 ≤ w i)\n    (down : ∀ B ∈ K, ∀ D ⊆ B, D ∈ K)\n    (ov : ∀ j ∈ J, (P j ∩ (J.filter (· < j)).biUnion P).sum w ≤ d)\n    (cover : ∀ B ∈ K, d < B.sum w → ∃ j ∈ J, B ⊆ P j)\n    (a : ℕ → Finset ℕ → ℝ)\n    (supp : ∀ j ∈ J, ∀ D, a j D ≠ 0 → D.Nonempty ∧ D ∈ K ∧ D ⊆ P j)\n    (upper : ∀ j ∈ J, ∀ B ⊆ P j, booleanValue (a j) B ≤ max (B.sum w-d) 0)\n    (lower : ∀ j ∈ J, ∀ B ∈ K, B ⊆ P j →\n      max (B.sum w-1-d) 0 ≤ booleanValue (a j) B) :\n    let g := fun D => ∑ j ∈ J, a j D\n    (∀ D, g D ≠ 0 → D.Nonempty ∧ D ∈ K) ∧\n    (∀ B, booleanValue g B ≤ max (B.sum w-d) 0) ∧\n    ∀ B ∈ K, max (B.sum w-1-d) 0 ≤ booleanValue g B",
+    "status": "UNVERIFIED",
+    "dependencies": []
   }
 ]

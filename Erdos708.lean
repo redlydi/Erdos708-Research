@@ -69,3 +69,8 @@ import Erdos708.LongSieve
 import Erdos708.AnchorSieve
 import Erdos708.AbstractObstruction
 import Erdos708.AnchorBank
+import Erdos708.CertificateBounds
+import Erdos708.FractionalVariance
+import Erdos708.SignedMarginal
+import Erdos708.GlobalGluing
+import Erdos708.PrefixTransfer

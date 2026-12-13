@@ -201,3 +201,7 @@ The [profile theorem](Erdos708/ProfileCriterion.lean) identifies the block-matri
 3. Joint thresholds require a marked limit on [c,1] for arbitrary prices, the simplex factorial law (4), uniform integrability and ABT Lemma 7.1 for all spacings on the positive axis. Restricting the process before taking spacings loses the crossing interval. The shared spacings must receive identical marks while the terminal piece gets a fresh mark. There is no Lean proof of these steps here. The finite hinge identity alone does not give the coupling.
 
 These are formalization requirements. No defect in the source proofs follows from the missing steps. Reproduce with `lake build` followed by `python3 formal/audit.py`. The latter writes `formal-evidence.json` with the dependency graph.
+
+## Strict verification of existing proofs
+
+The first batch covers the signed marginal target inequality, Boolean inversion and the automatic coefficient bound, low-face vanishing, global gluing, the product inequality in (14), and the finite prefix comparison. The last result requires bank coverage, disjoint target banks, threshold containment and relative counts. It does not prove the sieve input or the full asymptotic statement.
