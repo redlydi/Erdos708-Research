@@ -39,9 +39,9 @@ theorem rank_three_target_indicator (P : Finset ℕ) (q M : ℕ)
     by_cases h : P.sum w < u
     · rw [if_pos h]
       have empty : P.filter (fun p => p < q ∧ p^2*q ≤ M ∧ u < w p) = ∅ := by
-        apply eq_empty_iff_forall_notMem.mpr
-        intro p hp
-        have hp' := mem_filter.mp hp
+        ext p
+        simp only [mem_filter,not_mem_empty,iff_false]
+        intro hp'
         have le : w p ≤ P.sum w := single_le_sum (fun j hj => wp j hj) hp'.1
         linarith [hp'.2.2.2]
       simp [rankThreeCount,empty,rankThreeKernel]
@@ -190,17 +190,14 @@ theorem stage4_aggregate_hinge_reserve (J : Finset ℕ)
   classical
   have point := sum_le_sum (s := J) (fun b hb =>
     (signed_band_hinge_gap (Y b) (V b) r (D b) (vp b hb) rp ru (heavy b hb)).2)
-  rw [sum_sub_distrib,← mul_sum] at point
+  simp only [sum_sub_distrib,← mul_sum] at point
   have reserve := signed_band_moment_reserve_unconditional J (fun _ => 1) V D
     (fun _ _ => zero_le_one) dp vp
   dsimp only at reserve
   simp only [one_mul] at reserve
   have paid := mul_le_mul_of_nonneg_left reserve rp
-  calc
-    _ ≤ _ := point
-    _ ≤ _ := by
-      rw [mul_div_assoc]
-      linarith only [paid]
+  rw [sum_sub_distrib,mul_div_assoc]
+  linarith only [point,paid]
 
 end
 
