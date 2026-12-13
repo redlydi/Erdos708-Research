@@ -270,3 +270,7 @@ At `6e25d06`, the [scoped audit](https://github.com/redlydi/Erdos708-Research/ac
 ### Mixed-anchor checkpoint
 
 Five further declarations passed the scoped audit at `b5aad0b` ([CI](https://github.com/redlydi/Erdos708-Research/actions/runs/49094594442)), with unchanged module blob. Confirmed: 361 of 366 declarations; five remain pending. The mixed-anchor report moves to partial verification. Aggregate CI at this checkpoint still failed in CentralSeparation.
+
+## Full green checkpoint — 13 December 2026
+
+The full Lean build at `9683481` passed ([CI](https://github.com/redlydi/Erdos708-Research/actions/runs/49095631100)), including axiom audit, local dependency graph and the index of 85 groups across 46 reports. All 366 declarations are now confirmed, including the five previously pending. The finite central level separation/collision correction and reciprocal covariance inequality are covered. No group is promoted to fully verified on the basis of these components alone. Target register statuses unchanged.

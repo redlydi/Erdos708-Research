@@ -64,3 +64,7 @@ The scoped kernel and transitive dependency audit at `6e25d06` accepted 38 new d
 - [Dense and rare payments](../Erdos708/DenseAndRarePayments.lean): mixed triple, rare payment identities and triangle LP gap.
 
 The [mixed-anchor finite reductions](../Erdos708/MixedAnchorReduction.lean) also passed the scoped audit at `b5aad0b` ([CI](https://github.com/redlydi/Erdos708-Research/actions/runs/49094594442)). Their asymptotic applications remain incomplete.
+
+### Full build restored
+
+[Central separation](../Erdos708/CentralSeparation.lean) and [reciprocal covariance payment](../Erdos708/CovariancePayment.lean) passed the complete build, axiom and dependency audit with all 366 public declarations at `9683481` ([CI](https://github.com/redlydi/Erdos708-Research/actions/runs/49095631100)). The arithmetic/asymptotic applications remain separate obligations.

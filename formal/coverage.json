@@ -107,9 +107,11 @@
     "status": "PARTIALLY VERIFIED",
     "declarations": [
       "Erdos708.central_bank_minimum",
-      "Erdos708.central_prime_bank_disjoint"
+      "Erdos708.central_prime_bank_disjoint",
+      "Erdos708.central_prime_level_separation",
+      "Erdos708.local_collision_correction"
     ],
-    "limitations": "The disjoint off-center prime banks and their exact finite minimum are checked; the full central prime-pair construction and lower-growth-regime separation remain."
+    "limitations": "Exact prime-bank minimum, central H/tau separation under the stated prime-level profile and window conditions, and signed local collision identity are checked; the asymptotic prime-pair construction and lower-growth-regime separation remain."
   },
   {
     "id": "erdos708-rank-three-2026-11-27-1",
@@ -793,9 +795,12 @@
       "Erdos708.xor_exponential_correction",
       "Erdos708.xor_union_error_exp",
       "Erdos708.xor_target_from_union",
-      "Erdos708.xor_core_hinges"
+      "Erdos708.xor_core_hinges",
+      "Erdos708.finite_centered_quadratic",
+      "Erdos708.covariance_pair_budget",
+      "Erdos708.covariance_reciprocal_no_gain"
     ],
-    "limitations": "Critical even-suffix uniqueness, averaging, finite-law variance, source/target bounds from sieve inputs, normalization, and both exact seven-label obstructions are checked; global ordered polynomial construction, covariance no-gain and arithmetic transfer remain."
+    "limitations": "Critical suffix, finite-law variance, source/target bounds from sieve inputs, normalization, both exact seven-label obstructions, and the finite direct reciprocal covariance obstruction (12) are checked. The global ordered polynomial construction and full arithmetic transfer remain."
   },
   {
     "id": "erdos708-decomposition-rigidity-1",
