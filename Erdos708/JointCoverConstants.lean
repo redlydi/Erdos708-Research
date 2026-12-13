@@ -148,11 +148,11 @@ theorem joint_arithmetic_obstruction_margins (x : ℝ) (xp : 0 < x) :
   have lin (a b t : ℝ) : HasDerivAt (fun z : ℝ => a*z+b) a t := by
     simpa using ((hasDerivAt_id t).const_mul a).add_const b
   have ex (t : ℝ) : HasDerivAt (fun z : ℝ => Real.exp (-z)) (-Real.exp (-t)) t := by
-    convert (Real.hasDerivAt_exp (-t)).comp t ((hasDerivAt_id t).neg) using 1 <;> ring
+    convert (Real.hasDerivAt_exp (-t)).comp t ((hasDerivAt_id t).neg) using 1 <;> simp only [id_eq] <;> ring
   have p2 (a t : ℝ) : HasDerivAt (fun z : ℝ => a*z^2) (2*a*t) t := by
-    convert ((hasDerivAt_id t).mul (hasDerivAt_id t)).const_mul a using 1 <;> ring
+    convert ((hasDerivAt_id t).mul (hasDerivAt_id t)).const_mul a using 1 <;> simp only [id_eq] <;> ring
   have p3 (a t : ℝ) : HasDerivAt (fun z : ℝ => a*z^3) (3*a*t^2) t := by
-    convert (((hasDerivAt_id t).mul (hasDerivAt_id t)).mul (hasDerivAt_id t)).const_mul a using 1 <;> ring
+    convert (((hasDerivAt_id t).mul (hasDerivAt_id t)).mul (hasDerivAt_id t)).const_mul a using 1 <;> simp only [id_eq] <;> ring
   have d₀ (t : ℝ) : HasDerivAt g₀ (g₁ t) t := by
     convert ((((lin (4/5) (-1) t).add ((ex t).mul (lin (1/5) 1 t))).sub
       (p2 (3/10) t)).add (p3 (1/15) t)) using 1 <;> simp [g₀,g₁] <;> ring

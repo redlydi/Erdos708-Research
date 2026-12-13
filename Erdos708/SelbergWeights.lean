@@ -220,7 +220,7 @@ private theorem selberg_harmonic_log (N : ℕ) :
   induction N with
   | zero => norm_num
   | succ N ih =>
-    rw [show N.succ=N+1 from rfl,selberg_Icc_succ,
+    rw [selberg_Icc_succ,
       sum_insert (by intro h; have h' := (mem_Icc.mp h).2; omega)]
     have pp : 0 < (N:ℝ)+1 := by positivity
     have qq : 0 < (N:ℝ)+2 := by positivity
@@ -239,7 +239,7 @@ private theorem selberg_square_reciprocal_bound (N : ℕ) :
   induction N with
   | zero => norm_num
   | succ N ih =>
-    rw [show N.succ=N+1 from rfl,selberg_Icc_succ,
+    rw [selberg_Icc_succ,
       sum_insert (by intro h; have h' := (mem_Icc.mp h).2; omega)]
     by_cases h : N=0
     · subst N
@@ -313,7 +313,9 @@ theorem selbergG_log_lower (R : ℕ) (h : 1 ≤ R) :
     · have z : (∑ n ∈ D, if b^2*a=n then w b*f a else 0)=0 := by
         apply sum_eq_zero
         intro n hn
-        exact if_neg (fun e => hd (e ▸ hn))
+        apply if_neg
+        intro e
+        exact hd (by rw [e]; exact hn)
       rw [z]
       exact mul_nonneg (wn b) (fn a)
   have ws : (∑ b ∈ D, w b) ≤ 2 := by

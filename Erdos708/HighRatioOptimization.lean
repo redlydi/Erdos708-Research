@@ -276,13 +276,18 @@ theorem normalized_high_ratio_characterization (H R : Finset (Finset ℕ))
         have mm : matching m' n' := by
           refine ⟨fun B => div_nonneg (hm.1 B) hp.le,
             fun T => div_nonneg (hm.2.1 T) hp.le,fun D => ?_⟩
-          dsimp [m',n']
-          rw [scale,scale,hm.2.2 D]
+          change (∑ B : H, (m B/src m)*maskInc D.val B.val) =
+            ∑ T : R, (n T/src m)*maskInc D.val T.val
+          calc
+            _ = (∑ B : H, m B*maskInc D.val B.val)/src m :=
+              scale m (fun B => maskInc D.val B.val) (src m)
+            _ = (∑ T : R, n T*maskInc D.val T.val)/src m := by rw [hm.2.2 D]
+            _ = _ := (scale n (fun T => maskInc D.val T.val) (src m)).symm
         have nn : src m'=1 := by
-          dsimp [src,m']
-          rw [scale]
-          change src m/src m=1
-          exact div_self hp.ne'
+          change (∑ B : H, (m B/src m)*L B.val)=1
+          calc
+            _ = src m/src m := scale m (fun B => L B.val) (src m)
+            _ = 1 := div_self hp.ne'
         have e : 1 ≤ tgt n' := h.trans (minimum m' n' mm nn)
         have eq : tgt n'=tgt n/src m := by
           dsimp [tgt,n']
