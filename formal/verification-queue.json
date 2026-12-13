@@ -1059,5 +1059,15 @@
       "OPEN": 2
     },
     "scope": "full build 469; later integration candidates pending"
+  },
+  "stage2": {
+    "path": "formal/stage2-queue.json",
+    "counts": {
+      "A": 0,
+      "B": 4,
+      "C": 49,
+      "D": 1
+    },
+    "scope": "Original 54 incomplete rows. No category A closure is justified solely by prior graph; B are provisional finite integration priorities, C are source-proof work, D is the existing external ABT dependency rather than a claimed mathematical gap. Step counts are rough counts of written obligations, not proof-length estimates."
   }
 }

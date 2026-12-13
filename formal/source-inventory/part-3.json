@@ -1,0 +1,1547 @@
+[
+  {
+    "source": "reports/03-transfer/erdos708-mixed-anchor-compensation.md",
+    "blob": "2a97e21da222accd53685058acbba33d1d6928af",
+    "format": "Markdown",
+    "line_count": 417,
+    "headings": [
+      {
+        "line": 1,
+        "text": "# Эрдёш–Сураньи №708: смешанные якоря, двухблочное разбиение и завершение компенсации малых цен"
+      },
+      {
+        "line": 8,
+        "text": "## 0. Главный результат"
+      },
+      {
+        "line": 32,
+        "text": "## 1. Проверка конкретной конструкции раздела 9 исходного отчёта"
+      },
+      {
+        "line": 36,
+        "text": "**Утверждение 1.** Равномерно по всем сдвигам $I$ для этих цен"
+      },
+      {
+        "line": 56,
+        "text": "## 2. Предварительные оценки и единый бюджет штрафа"
+      },
+      {
+        "line": 60,
+        "text": "### 2.1. Экспоненциальный момент"
+      },
+      {
+        "line": 72,
+        "text": "### 2.2. Внешние квадраты и ранги"
+      },
+      {
+        "line": 84,
+        "text": "## 3. Решето, действительное на коротких окнах"
+      },
+      {
+        "line": 110,
+        "text": "## 4. Смешанное семейство: условный хвост, НОК и корневой платёж"
+      },
+      {
+        "line": 118,
+        "text": "### 4.1. Условная редкость"
+      },
+      {
+        "line": 126,
+        "text": "### 4.2. Семейство с общим корнем"
+      },
+      {
+        "line": 136,
+        "text": "**Лемма 2 (смешанный семейный перенос).** При указанных условиях, для непустого класса,"
+      },
+      {
+        "line": 150,
+        "text": "### 4.3. Платёж между корнями из полного штрафа"
+      },
+      {
+        "line": 166,
+        "text": "## 5. Комбинаторная лемма, устраняющая большие НОК"
+      },
+      {
+        "line": 168,
+        "text": "### Лемма 3 (двухблочное разбиение с собственными корнями)"
+      },
+      {
+        "line": 184,
+        "text": "## 6. Исключение большого ранга для произвольных цен"
+      },
+      {
+        "line": 186,
+        "text": "**Теорема 4.** Пусть $n\\ge M/L^K$, $K$ фиксировано, $0\\le z_p\\le1$, $\\Phi_A(X)\\ge0$. Для каждого фиксированного $0<\\delta\\le1$ существует константа $C_\\delta$, такая что"
+      },
+      {
+        "line": 224,
+        "text": "### 6.1. Количественный вариант непосредственно для прежних остаточных цен"
+      },
+      {
+        "line": 240,
+        "text": "## 7. Универсальная совместная компенсация в исходном классе"
+      },
+      {
+        "line": 242,
+        "text": "**Теорема 5.** При условиях (0.1), равномерно по всем допустимым ценам, сдвигам и источникам с $n\\ge M/L^K$, выполняется (0.1). В частности, если $T$ — остаток предыдущего запуска с $t_*\\le2\\log D/D$, то утверждение выполнено без дополнительных условий на $T$."
+      },
+      {
+        "line": 254,
+        "text": "### 7.1. Синтез с базовой теоремой и резервом"
+      },
+      {
+        "line": 276,
+        "text": "## 8. Третий этап: полный двойственный вектор и более высокий порог малых цен"
+      },
+      {
+        "line": 278,
+        "text": "### 8.1. Новый класс полного двойственного вектора"
+      },
+      {
+        "line": 288,
+        "text": "### 8.2. Использование прежней локализации высоких цен"
+      },
+      {
+        "line": 306,
+        "text": "**Следствие 6 (новый остаточный класс).** При условиях предыдущей огибающей, если $\\Phi_A(X)>(2+\\delta)n$, $0<\\delta\\le1$ фиксировано, то существует $\\gg_\\delta n$ строк, для которых одновременно"
+      },
+      {
+        "line": 320,
+        "text": "### 8.3. Почему третий этап не закрыт автоматически"
+      },
+      {
+        "line": 328,
+        "text": "## 9. Четвёртый этап: целочисленный переход и область оставшихся плотностей"
+      },
+      {
+        "line": 350,
+        "text": "## 10. Независимые проверки и источники"
+      },
+      {
+        "line": 352,
+        "text": "### 10.1. Wolfram Language"
+      },
+      {
+        "line": 382,
+        "text": "### 10.2. Контроль критических мест"
+      },
+      {
+        "line": 391,
+        "text": "### 10.3. Исходные материалы"
+      },
+      {
+        "line": 402,
+        "text": "## 11. Итог и точная следующая цель"
+      }
+    ],
+    "coverage": [
+      {
+        "id": "erdos708-mixed-anchor-compensation-1",
+        "location": "§§1–9",
+        "status": "PARTIALLY VERIFIED",
+        "proofs": [
+          "Erdos708.mixed_anchor_selection",
+          "Erdos708.mixed_rank_removal_margin",
+          "Erdos708.mixed_rank_from_price_cap",
+          "Erdos708.mixed_compensation_bad_rows",
+          "Erdos708.mixed_positive_synthesis"
+        ]
+      }
+    ],
+    "registry_entries": [
+      {
+        "id": "Erdos708.mixed_anchor_selection",
+        "location": "§5 Lemma 3 and its saturation consequence, selecting one block with its own root; the previously checked atom partition supplies the stronger square bound",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.mixed_rank_removal_margin",
+        "location": "§6 Theorem 4, precise overload margin after deleting cheapest and tiny-price factors",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.mixed_rank_from_price_cap",
+        "location": "§6 and §7, squarefree residual weight versus external rank",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.mixed_compensation_bad_rows",
+        "location": "§7 Theorem 5, finite decomposition of the total residual into the ordinary rows and the high-load high-residual rows",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.mixed_positive_synthesis",
+        "location": "§7.1 equations (7.2)–(7.3), exact finite synthesis with explicit error budgets and the nonnegative witness condition",
+        "status": "FORMALLY VERIFIED"
+      }
+    ]
+  },
+  {
+    "source": "reports/03-transfer/erdos708-relative-prefix-compression.md",
+    "blob": "8e0f26d02efd459de62071a9638bbee587b475a3",
+    "format": "Markdown",
+    "line_count": 535,
+    "headings": [
+      {
+        "line": 1,
+        "text": "# Эрдёш–Сураньи №708: относительное префиксное сравнение и сжатие гладких кофакторов"
+      },
+      {
+        "line": 7,
+        "text": "## Аннотация"
+      },
+      {
+        "line": 13,
+        "text": "## 1. Постановка, обозначения, предыдущие редукции"
+      },
+      {
+        "line": 29,
+        "text": "### 1.1. Исходные результаты из предыдущих работ"
+      },
+      {
+        "line": 58,
+        "text": "### 1.2. Лемма о полной ёмкости и восстановлении"
+      },
+      {
+        "line": 60,
+        "text": "**Лемма 1.** Для любого $F\\subseteq I$ и любого множества простых $S$ остаточный спрос $d_p=(\\nu_p(A)-\\nu_p(F))_+$ ($p\\in S$) можно покрыть, добавив к $F$ не более $\\sum_{p\\in S}d_p$ различных свежих позиций."
+      },
+      {
+        "line": 68,
+        "text": "### 1.3. Лемма о двойственной задаче и округлении"
+      },
+      {
+        "line": 78,
+        "text": "**Лемма 2.** $Q_S=\\max_{0\\le w_p\\le1}\\Phi_A(w)$ и $Q_S\\le\\tau_S\\le Q_S+|S|$."
+      },
+      {
+        "line": 82,
+        "text": "## 2. Относительный префиксный метод: порог $50/351$"
+      },
+      {
+        "line": 90,
+        "text": "**Теорема 1 (сравнение положительных частей и относительная двойственная оценка).** Пусть $0\\le w_p\\le1$ для простых $p\\le M$, причём $w_p=0$ для $p\\le Y$. Определим"
+      },
+      {
+        "line": 104,
+        "text": "### 2.1. Разложение на префиксные классы"
+      },
+      {
+        "line": 132,
+        "text": "### 2.2. Малая обратная масса"
+      },
+      {
+        "line": 138,
+        "text": "### 2.3. Большая обратная масса: гладкий резерв"
+      },
+      {
+        "line": 164,
+        "text": "### 2.4. Сопоставление запрещённых пар"
+      },
+      {
+        "line": 182,
+        "text": "### 2.5. Строгий конечный сертификат"
+      },
+      {
+        "line": 198,
+        "text": "**Лемма 3 (рациональный запас).** При $\\beta=351/50$, $e_0=2717/1000$ для всех $t\\in[1,\\beta-2e_0]$"
+      },
+      {
+        "line": 223,
+        "text": "### 2.6. Возвращение степеней простых"
+      },
+      {
+        "line": 245,
+        "text": "## 3. Обобщённое мультипликативное сжатие кофакторов"
+      },
+      {
+        "line": 253,
+        "text": "**Теорема 2 (бесплатное сжатие при растущем негладком ранге).** Пусть $n\\asymp M/L$ (константы сравнимости фиксированы), выполнено (3.1), и для всех $a\\in A$ имеем"
+      },
+      {
+        "line": 263,
+        "text": "### 3.1. Отбрасывание строк малого размера и с чрезмерно большой гладкой частью"
+      },
+      {
+        "line": 281,
+        "text": "### 3.2. Частоты гладких кофакторов"
+      },
+      {
+        "line": 283,
+        "text": "**Лемма 4.** Для оставшихся строк кратность фиксированной гладкой части $h$, обозначенная $m_h$, удовлетворяет"
+      },
+      {
+        "line": 299,
+        "text": "### 3.3. Усечение величины и ранга гладкого кофактора"
+      },
+      {
+        "line": 321,
+        "text": "### 3.4. Свёртка растущего порядка"
+      },
+      {
+        "line": 337,
+        "text": "### 3.5. Подсчёт точных гладких профилей в произвольном сдвиге"
+      },
+      {
+        "line": 339,
+        "text": "**Лемма 5.** Для всех профилей $d$ из носителя свёртки справедливо равномерно по $d,x$"
+      },
+      {
+        "line": 347,
+        "text": "### 3.6. Выбор свежих целых позиций и остаточный спрос"
+      },
+      {
+        "line": 361,
+        "text": "## 4. Смешанная ранговая оценка и новые классы источников"
+      },
+      {
+        "line": 367,
+        "text": "**Теорема 3 (смешанная ранговая оценка).** При $n\\asymp M/L$, (3.1), (3.2), для каждого допустимого $A,I$ равномерно справедливо"
+      },
+      {
+        "line": 390,
+        "text": "**Следствие 1 (коэффициент 2 для смешанных классов).** Пусть $n\\asymp M/L$, выполнено (3.1), и каждое $a\\in A$ удовлетворяет хотя бы одному из двух условий:"
+      },
+      {
+        "line": 413,
+        "text": "## 5. Расширенный логарифмический диапазон плотности"
+      },
+      {
+        "line": 415,
+        "text": "**Следствие 2 (расширение теорем 2 и 3).** Зафиксируем $0<c_0<1$ и функцию $\\varepsilon(M)\\ge0$, $\\varepsilon(M)\\to0$. Теоремы 2 и 3, а также следствие 1 остаются верны при замене $n\\asymp M/L$ на условие"
+      },
+      {
+        "line": 429,
+        "text": "## 6. Контрпримеры, отрицательные результаты и ограничения подходов"
+      },
+      {
+        "line": 431,
+        "text": "### 6.1. Концентрированный гладкий спрос: бесплатное сжатие не универсально"
+      },
+      {
+        "line": 433,
+        "text": "**Предложение 1.** Существует последовательность источников при $n\\asymp M/\\log M$, для которой отдельная оплата показателей одного малого простого требует $(1-o(1))n$ целевых позиций. Следовательно, теорему 2 нельзя расширить на произвольные источники без изменения утверждения."
+      },
+      {
+        "line": 447,
+        "text": "### 6.2. Почему более ранние редукции не решают остаточную задачу"
+      },
+      {
+        "line": 459,
+        "text": "### 6.3. Ограничение прежних локальных сертификатов"
+      },
+      {
+        "line": 465,
+        "text": "### 6.4. Неудачные направления текущего запуска"
+      },
+      {
+        "line": 469,
+        "text": "## 7. Точный остаток до универсальной асимптотики"
+      },
+      {
+        "line": 488,
+        "text": "## 8. Воспроизводимость и классификация статуса"
+      },
+      {
+        "line": 511,
+        "text": "## 9. Исходные материалы и ссылки"
+      },
+      {
+        "line": 528,
+        "text": "## 10. Итог"
+      }
+    ],
+    "coverage": [
+      {
+        "id": "erdos708-relative-prefix-compression-1",
+        "location": "§§2–7",
+        "status": "PARTIALLY VERIFIED",
+        "proofs": [
+          "Erdos708.prefix_concentrated_prime_demand",
+          "Erdos708.prefix_mixed_rank_budget"
+        ]
+      }
+    ],
+    "registry_entries": [
+      {
+        "id": "Erdos708.prefix_concentrated_prime_demand",
+        "location": "§6.1 Proposition 1, full finite concentrated-prime lower bound used in the counterexample",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.prefix_mixed_rank_budget",
+        "location": "§4 Theorem 3 equation (4.1), exact aggregation of mixed rank budgets",
+        "status": "FORMALLY VERIFIED"
+      }
+    ]
+  },
+  {
+    "source": "reports/03-transfer/erdos708-rooted-short-bank-transfer.md",
+    "blob": "4994b275637c0b8555eae12c47b5df694c65bb6c",
+    "format": "Markdown",
+    "line_count": 301,
+    "headings": [
+      {
+        "line": 1,
+        "text": "# Эрдёш–Сураньи №708: корневой перенос штрафа и контрпример к сравнению коротких банков"
+      },
+      {
+        "line": 5,
+        "text": "## 0. Итоги и зависимости"
+      },
+      {
+        "line": 18,
+        "text": "## 1. Адаптивное условное решето короткого банка"
+      },
+      {
+        "line": 43,
+        "text": "### Лемма 1.1 (агрегированные первые моменты после малого решета)"
+      },
+      {
+        "line": 69,
+        "text": "### Теорема 1 (адаптивный критерий переноса)"
+      },
+      {
+        "line": 90,
+        "text": "## 2. Корневой перенос с оплатой действительного hinge"
+      },
+      {
+        "line": 109,
+        "text": "### Теорема 2 (корневой дефицит)"
+      },
+      {
+        "line": 146,
+        "text": "### 2.1. Старые длинные строки автоматически оплачиваются"
+      },
+      {
+        "line": 154,
+        "text": "### 2.2. Новый класс коротких строк"
+      },
+      {
+        "line": 163,
+        "text": "### 2.3. Редукция общего коэффициента 2"
+      },
+      {
+        "line": 172,
+        "text": "## 3. Усиленное совместное логарифмическое ограничение"
+      },
+      {
+        "line": 176,
+        "text": "### Теорема 3 (второй максимум вместо первого)"
+      },
+      {
+        "line": 204,
+        "text": "## 4. Контрпример к универсальному сравнению коротких банков"
+      },
+      {
+        "line": 208,
+        "text": "### Теорема 4"
+      },
+      {
+        "line": 223,
+        "text": "### 4.1. Обнуление целевого банка"
+      },
+      {
+        "line": 252,
+        "text": "### 4.2. Положительная двойственная цель на полном интервале"
+      },
+      {
+        "line": 278,
+        "text": "## 5. Проверки и дальнейший переход"
+      }
+    ],
+    "coverage": [
+      {
+        "id": "erdos708-rooted-short-bank-transfer-1",
+        "location": "§§1–4",
+        "status": "PARTIALLY VERIFIED",
+        "proofs": [
+          "Erdos708.rooted_deficit_integrand",
+          "Erdos708.rooted_hinge_endpoint_identity"
+        ]
+      }
+    ],
+    "registry_entries": [
+      {
+        "id": "Erdos708.rooted_deficit_integrand",
+        "location": "§2, exact integrated source deficit scalar comparison",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.rooted_hinge_endpoint_identity",
+        "location": "§2, normalized target and source hinge endpoint evaluations",
+        "status": "FORMALLY VERIFIED"
+      }
+    ]
+  },
+  {
+    "source": "reports/03-transfer/erdos708-second-maximum-payment.md",
+    "blob": "2c44a7bb035e04a7ef209c5360bce9bc95d846b5",
+    "format": "Markdown",
+    "line_count": 278,
+    "headings": [
+      {
+        "line": 1,
+        "text": "# Second-maximum payment and the logarithmically sparse coefficient two"
+      },
+      {
+        "line": 7,
+        "text": "## 1. Statement and precise dependencies"
+      },
+      {
+        "line": 40,
+        "text": "## 2. Three resources from a single actual hinge"
+      },
+      {
+        "line": 69,
+        "text": "## 3. A relative count for the banks actually used"
+      },
+      {
+        "line": 82,
+        "text": "## 4. Large rare primes paid by the increment alone"
+      },
+      {
+        "line": 123,
+        "text": "## 5. Small rare and saturated expanded profiles"
+      },
+      {
+        "line": 156,
+        "text": "## 6. The decisive second-maximum payment: all unsaturated expanded profiles"
+      },
+      {
+        "line": 208,
+        "text": "## 7. Conclusion of the third stage"
+      },
+      {
+        "line": 233,
+        "text": "## 8. Ordinary integer product covering in the logarithmic range"
+      },
+      {
+        "line": 258,
+        "text": "## 9. Scope, other density regimes, and checks"
+      }
+    ],
+    "coverage": [
+      {
+        "id": "erdos708-second-maximum-payment-1",
+        "location": "§§2–8",
+        "status": "PARTIALLY VERIFIED",
+        "proofs": [
+          "Erdos708.rare_hinge_sum",
+          "Erdos708.rare_increment_payment",
+          "Erdos708.rare_three_resource_identity"
+        ]
+      }
+    ],
+    "registry_entries": [
+      {
+        "id": "Erdos708.rare_hinge_sum",
+        "location": "§4 equation (E) superadditivity of positive excesses for nonnegative terms",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.rare_increment_payment",
+        "location": "§4 equations (D)-(E), pointwise rare contribution paid by one hinge increment",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.rare_three_resource_identity",
+        "location": "§2 exact partition of actual target hinge into the three resources",
+        "status": "FORMALLY VERIFIED"
+      }
+    ]
+  },
+  {
+    "source": "reports/03-transfer/erdos708-significant-rank-separation.md",
+    "blob": "94a36ad1797bcd4d8bd22e0844867a6d98cf3408",
+    "format": "Markdown",
+    "line_count": 342,
+    "headings": [
+      {
+        "line": 1,
+        "text": "# Significant-rank compression and separation of rare factors"
+      },
+      {
+        "line": 5,
+        "text": "## 1. Setup and dependencies"
+      },
+      {
+        "line": 48,
+        "text": "## 2. A constant-factor sieve and a rooted family inequality"
+      },
+      {
+        "line": 86,
+        "text": "## 3. Significant-rank compression"
+      },
+      {
+        "line": 88,
+        "text": "**Theorem 1.** With the hypotheses in §1 there is a fixed C'_delta such that"
+      },
+      {
+        "line": 111,
+        "text": "## 4. Low *total* rank exclusion using an aggregated boundary estimate"
+      },
+      {
+        "line": 115,
+        "text": "**Lemma 2.** Suppose in a family at fixed h,p each anchor d is supported on S, has omega(d)<=R, contains p, and satisfies"
+      },
+      {
+        "line": 137,
+        "text": "**Theorem 3.** For any fixed C>0 the overloaded unsaturated rows with r_U<=C log ell have total full load o_delta(n)."
+      },
+      {
+        "line": 151,
+        "text": "## 5. Two rare factors cannot coexist on a linear overloaded unsaturated source"
+      },
+      {
+        "line": 159,
+        "text": "**Theorem 4 (separation of rare factors).**"
+      },
+      {
+        "line": 175,
+        "text": "**Theorem 5 (one rare factor with a balanced saturated complement).** Fix sigma>0. The total weight of retained overloaded unsaturated rows that contain a rare prime e and possess a nonempty squarefree regular-prime anchor d|a/h and root p|d such that"
+      },
+      {
+        "line": 182,
+        "text": "## 6. Consequences of the second-maximum inequality"
+      },
+      {
+        "line": 207,
+        "text": "## 7. Further compression at any fixed number of iterated scales"
+      },
+      {
+        "line": 231,
+        "text": "## 8. Root-deficit consequence and unresolved global step"
+      },
+      {
+        "line": 244,
+        "text": "## 9. Computational check"
+      },
+      {
+        "line": 262,
+        "text": "## 10. Addendum: uniform price-tail tightness and reduction to fixed significant rank"
+      },
+      {
+        "line": 266,
+        "text": "### 10.1. Uniform counting lemma"
+      },
+      {
+        "line": 290,
+        "text": "### 10.2. Fixed significant-rank reduction"
+      },
+      {
+        "line": 292,
+        "text": "**Theorem 6.** Fix 0<delta<=1. For every sufficiently large fixed integer R (depending on delta and density constants), put beta_*=R^{-2}. Except for a set of overloaded unsaturated rows of total full price"
+      },
+      {
+        "line": 317,
+        "text": "**Corollary (uniform tightness of small external price).** Let A_delta be the set of overloaded unsaturated rows before exclusions. Then"
+      },
+      {
+        "line": 327,
+        "text": "### 10.3. What this changes for the full dual inequality"
+      }
+    ],
+    "coverage": [
+      {
+        "id": "erdos708-significant-rank-separation-1",
+        "location": "§§2–8,10",
+        "status": "PARTIALLY VERIFIED",
+        "proofs": [
+          "Erdos708.significant_rank_abstract_configuration",
+          "Erdos708.significant_rank_pruning_margin"
+        ]
+      }
+    ],
+    "registry_entries": [
+      {
+        "id": "Erdos708.significant_rank_abstract_configuration",
+        "location": "§6 and §9, abstract size/price configuration; all natural multiplicities of the two regular types, not just the finite range of the script",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.significant_rank_pruning_margin",
+        "location": "§3 Theorem 2 and §9, uniform real-algebraic pruning inequality",
+        "status": "FORMALLY VERIFIED"
+      }
+    ]
+  },
+  {
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "blob": "8d7470178f945ee2be533b4718d8bb85799f69c2",
+    "format": "Markdown",
+    "line_count": 279,
+    "headings": [
+      {
+        "line": 1,
+        "text": "# Arbitrarily slow vanishing density and a fixed-gap reduction at positive density"
+      },
+      {
+        "line": 7,
+        "text": "## 1. Notation, dependencies, and scope"
+      },
+      {
+        "line": 22,
+        "text": "## 2. Bounded weighted mean and exponential moment"
+      },
+      {
+        "line": 53,
+        "text": "## 3. New parameters and exact profile estimates"
+      },
+      {
+        "line": 89,
+        "text": "## 4. Rare pools at the scale of the actual density deficit"
+      },
+      {
+        "line": 111,
+        "text": "## 5. Root-family estimates and rank pruning"
+      },
+      {
+        "line": 134,
+        "text": "## 6. The new boundary estimate: order the two anchors"
+      },
+      {
+        "line": 162,
+        "text": "## 7. Rare-factor separation"
+      },
+      {
+        "line": 168,
+        "text": "## 8. Shift the rare-profile boundary: no short forbidden quotient"
+      },
+      {
+        "line": 195,
+        "text": "## 9. Positive-density fixed-gap reduction: eliminate diffuse light prices"
+      },
+      {
+        "line": 225,
+        "text": "## 10. Dense fixed-gap inverse bound using the second-largest prime"
+      },
+      {
+        "line": 252,
+        "text": "## 11. Integer covering and complete density bookkeeping"
+      },
+      {
+        "line": 265,
+        "text": "## 12. Verification and scientific status"
+      }
+    ],
+    "coverage": [
+      {
+        "id": "erdos708-slow-density-and-fixed-gap-1",
+        "location": "§2",
+        "status": "FORMALLY VERIFIED",
+        "proofs": [
+          "Erdos708.capped_mean_and_entropy"
+        ]
+      },
+      {
+        "id": "erdos708-slow-density-and-fixed-gap-2",
+        "location": "§§3–8,11",
+        "status": "PARTIALLY VERIFIED",
+        "proofs": [
+          "Erdos708.capped_mean_and_entropy",
+          "Erdos708.slow_short_pair_coprime",
+          "Erdos708.slow_relative_forbidden_bank"
+        ]
+      },
+      {
+        "id": "erdos708-slow-density-and-fixed-gap-3",
+        "location": "§§9–11",
+        "status": "PARTIALLY VERIFIED",
+        "proofs": [
+          "Erdos708.fixed_gap_constant_offset",
+          "Erdos708.fixed_gap_saturated_offset",
+          "Erdos708.fixed_gap_second_maximum_split"
+        ]
+      }
+    ],
+    "registry_entries": [
+      {
+        "id": "Erdos708.capped_exponential_moment",
+        "location": "§2, capped mean and entropy",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.capped_moments",
+        "location": "§2, capped mean and entropy",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.capped_mean_and_entropy",
+        "location": "§2, capped mean and entropy",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.fixed_gap_constant_offset",
+        "location": "§9, exact constant-offset identity before recapping",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.fixed_gap_saturated_offset",
+        "location": "§9, saturated constant eliminates the fixed-gap witness",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.fixed_gap_second_maximum_split",
+        "location": "§10 equation (13), pointwise split of the second-largest-prime charge",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.slow_short_pair_coprime",
+        "location": "§6, short common-root intersections force coprime complementary factors",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.slow_relative_forbidden_bank",
+        "location": "§8, relative bank estimate after deleting earlier forbidden primes, conditional on source sieve counts",
+        "status": "FORMALLY VERIFIED"
+      }
+    ]
+  },
+  {
+    "source": "reports/03-transfer/erdos708-stopping-prefix-transfer.md",
+    "blob": "5bb23ec445b5fb603a0c9bb901ed68dec6ba045a",
+    "format": "Markdown",
+    "line_count": 60,
+    "headings": [
+      {
+        "line": 1,
+        "text": "# Перенос останавливающихся префиксов без потери по числу шаблонов"
+      },
+      {
+        "line": 5,
+        "text": "## 1. Постановка и зависимость"
+      },
+      {
+        "line": 11,
+        "text": "## 2. Точный принцип переноса"
+      },
+      {
+        "line": 17,
+        "text": "**Теорема 1.** Пусть для каждого t>=1 выделено множество G_t исходных строк с X(a)>t+1, на которых первый префикс существует, и для каждого реализованного ими банка C_{h,d} выполняется"
+      },
+      {
+        "line": 27,
+        "text": "## 3. Достаточное условие длинного условного окна"
+      },
+      {
+        "line": 39,
+        "text": "## 4. Полный коэффициент для разделённых носителей"
+      },
+      {
+        "line": 41,
+        "text": "**Следствие 2.** Пусть для каждой исходной строки, кроме множества суммарной полной цены o(n), существует делитель f, содержащий точный малый профиль h, такой что X(a)-X(f)<=1, а при v=max(U, крупнейший внешний простой f) выполнено M/f>=v^{1000D}. Предполагаем, что f содержит начальный отрезок всех положительно оценённых внешних простых строки и не содержит других внешних простых (можно брать f=h times этот отрезок). Тогда Phi_A(X)<=2n+o(n)."
+      },
+      {
+        "line": 47,
+        "text": "## 5. Точный барьер и отрицательная проверка"
+      },
+      {
+        "line": 53,
+        "text": "## 6. Статус и проверки"
+      }
+    ],
+    "coverage": [
+      {
+        "id": "erdos708-stopping-prefix-transfer-1",
+        "location": "§§2–5",
+        "status": "PARTIALLY VERIFIED",
+        "proofs": [
+          "Erdos708.stopping_prefix_unique",
+          "Erdos708.stopping_prefix_exists",
+          "Erdos708.stopping_prefix_bank_disjoint",
+          "Erdos708.stopping_prefix_inside_retained"
+        ]
+      }
+    ],
+    "registry_entries": [
+      {
+        "id": "Erdos708.stopping_prefix_unique",
+        "location": "§2, uniqueness of the first strict crossing, including the empty-prefix case",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.stopping_prefix_exists",
+        "location": "§2, existence of the first strict crossing on any finite ordered support",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.stopping_prefix_bank_disjoint",
+        "location": "§2, disjointness of first-crossing target banks at fixed core and threshold",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.stopping_prefix_inside_retained",
+        "location": "§4, separated-support corollary: every crossing before X−1 lies in a prefix retaining all but at most one unit of load",
+        "status": "FORMALLY VERIFIED"
+      }
+    ]
+  },
+  {
+    "source": "reports/04-certificates/erdos708-dense-signed-four-factor.md",
+    "blob": "0580b895f08ccde6cb17a132c0612e941c7cb3d4",
+    "format": "Markdown",
+    "line_count": 251,
+    "headings": [
+      {
+        "line": 1,
+        "text": "# Signed marginal-hinge polynomials: four significant factors and a dense certificate problem"
+      },
+      {
+        "line": 5,
+        "text": "## 1. Setup and dependencies"
+      },
+      {
+        "line": 42,
+        "text": "## 2. A pointwise signed polynomial for arbitrary target profiles"
+      },
+      {
+        "line": 60,
+        "text": "**Lemma 1 (target inequality).** For every B, without any bound on |B|,"
+      },
+      {
+        "line": 77,
+        "text": "## 3. Exact four-label compensation"
+      },
+      {
+        "line": 79,
+        "text": "**Lemma 2 (source inequality).** For every feasible B with |B|<=4,"
+      },
+      {
+        "line": 120,
+        "text": "## 4. Uniform arithmetic transfer of the signed polynomial"
+      },
+      {
+        "line": 150,
+        "text": "## 5. Remaining five-factor term"
+      },
+      {
+        "line": 170,
+        "text": "**Corollary (improved inverse localization).** Every five-prime product <=M has a prime <=M^(1/5), so"
+      },
+      {
+        "line": 184,
+        "text": "## 6. Obstruction to naive higher-order extensions"
+      },
+      {
+        "line": 196,
+        "text": "## 7. A sufficient finite combinatorial problem for the whole dense regime"
+      },
+      {
+        "line": 227,
+        "text": "## 8. Finite computational tests and limitations"
+      },
+      {
+        "line": 235,
+        "text": "## 9. Status and relation to independent work"
+      }
+    ],
+    "coverage": [
+      {
+        "id": "erdos708-dense-signed-four-factor-1",
+        "location": "§2 Lemma 1",
+        "status": "FORMALLY VERIFIED",
+        "proofs": [
+          "Erdos708.signed_marginal_minorant"
+        ]
+      },
+      {
+        "id": "erdos708-dense-signed-four-factor-2",
+        "location": "§§3–6",
+        "status": "PARTIALLY VERIFIED",
+        "proofs": [
+          "Erdos708.signed_marginal_minorant",
+          "Erdos708.signed_five_factor_binomial",
+          "Erdos708.signed_four_label_unpaid_total",
+          "Erdos708.signed_two_predecessor_unpaid",
+          "Erdos708.signed_four_core_lift",
+          "Erdos708.signed_six_label_negative",
+          "Erdos708.normalized_two_unpaid_bounds",
+          "Erdos708.normalized_three_unpaid_bounds",
+          "Erdos708.normalized_four_label_source",
+          "Erdos708.four_label_eligible_costs"
+        ]
+      },
+      {
+        "id": "erdos708-dense-signed-four-factor-3",
+        "location": "§7",
+        "status": "OPEN",
+        "proofs": []
+      }
+    ],
+    "registry_entries": [
+      {
+        "id": "Erdos708.signed_marginal_minorant",
+        "location": "§2, Lemma 1, equation (4)",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.signed_five_factor_binomial",
+        "location": "§5 equation (8), rank-five binomial domination",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.signed_four_label_unpaid_total",
+        "location": "§3, exact scalar last step in four-label unpaid weight bound",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.signed_two_predecessor_unpaid",
+        "location": "§3, bound on the unpaid third label for two eligible predecessors",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.signed_four_core_lift",
+        "location": "§3, core normalization of the source excess",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.signed_six_label_negative",
+        "location": "§6, six unit labels with all triples allowed",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.normalized_two_unpaid_bounds",
+        "location": "§3, exact two-predecessor unpaid weight and its bounds",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.normalized_three_unpaid_bounds",
+        "location": "§3, exact three-predecessor unpaid weight and its bounds for the fourth label",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.normalized_four_label_source",
+        "location": "§3 Lemma 2, full four-label normalized source inequality for the exact eligible-predecessor patterns",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.four_label_eligible_costs",
+        "location": "§3 Lemma 2, ordered four-label feasibility implies all mandatory eligible predecessors",
+        "status": "FORMALLY VERIFIED"
+      }
+    ]
+  },
+  {
+    "source": "reports/04-certificates/erdos708-feasible-monomial-moment-duality.md",
+    "blob": "497a47f44825aaeb570c349b365dd14538fcb9b1",
+    "format": "Markdown",
+    "line_count": 250,
+    "headings": [
+      {
+        "line": 1,
+        "text": "# Feasible-monomial conjecture: automatic coefficient bound, moment duality, and two-sided ordered sieve certificates"
+      },
+      {
+        "line": 7,
+        "text": "## 1. The question and the automatic norm bound"
+      },
+      {
+        "line": 17,
+        "text": "**Proposition 1.** If such a polynomial exists, then it automatically satisfies the required uniform exponential coefficient estimate, with C=3."
+      },
+      {
+        "line": 40,
+        "text": "## 2. Exact dual characterization: matching feasible moments"
+      },
+      {
+        "line": 67,
+        "text": "## 3. Ordered sieve polynomials for the Boolean union"
+      },
+      {
+        "line": 97,
+        "text": "## 4. Finite certificate for binary prices and a mixed class"
+      },
+      {
+        "line": 107,
+        "text": "**Theorem (fractional mass at most one on feasible faces).** The full finite certificate exists if"
+      },
+      {
+        "line": 145,
+        "text": "## 5. A strict obstruction to the stronger marginal-threshold approach"
+      },
+      {
+        "line": 187,
+        "text": "## 6. A weaker sufficient arithmetic formulation with an exact robust dual"
+      },
+      {
+        "line": 222,
+        "text": "## 7. Arithmetic implications and density status"
+      },
+      {
+        "line": 230,
+        "text": "## 8. Verification, limitations, and status"
+      }
+    ],
+    "coverage": [
+      {
+        "id": "erdos708-feasible-monomial-moment-duality-1",
+        "location": "§1 Proposition 1",
+        "status": "FORMALLY VERIFIED",
+        "proofs": [
+          "Erdos708.automatic_certificate_norm"
+        ]
+      },
+      {
+        "id": "erdos708-feasible-monomial-moment-duality-2",
+        "location": "§§2–6",
+        "status": "PARTIALLY VERIFIED",
+        "proofs": [
+          "Erdos708.seven_label_threshold_obstruction",
+          "Erdos708.cap_fourth_difference_obstruction"
+        ]
+      }
+    ],
+    "registry_entries": [
+      {
+        "id": "Erdos708.certificate_inversion",
+        "location": "§1, Boolean inversion",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.automatic_certificate_norm",
+        "location": "§1, Proposition 1",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.seven_label_threshold_obstruction",
+        "location": "§5, complete seven-label marginal-threshold counterexample",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.cap_fourth_difference_obstruction",
+        "location": "§5, fourth finite difference of cap-one at two offsets (scaled by two)",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.finite_unboxed_farkas",
+        "location": "§2, finite Farkas alternative for free coefficients",
+        "status": "UNVERIFIED"
+      },
+      {
+        "id": "Erdos708.indexed_unboxed_farkas",
+        "location": "§2, indexed finite Farkas alternative for the upper and lower rows",
+        "status": "UNVERIFIED"
+      }
+    ]
+  },
+  {
+    "source": "reports/04-certificates/erdos708-global-high-moment-cone.md",
+    "blob": "1c0a6f4ab415752c3308077705d85b6c3b23fbaf",
+    "format": "Markdown",
+    "line_count": 137,
+    "headings": [
+      {
+        "line": 1,
+        "text": "# Global high-moment elimination and the reduced penalty cone"
+      },
+      {
+        "line": 5,
+        "text": "## 1. Setup"
+      },
+      {
+        "line": 11,
+        "text": "## 2. Exact elimination of low moments"
+      },
+      {
+        "line": 13,
+        "text": "**Theorem 1 (high-only equivalence).** The following are equivalent for fixed x,w,s:"
+      },
+      {
+        "line": 24,
+        "text": "## 3. Exact robust identity for global low-face augmentation"
+      },
+      {
+        "line": 32,
+        "text": "**Theorem 2.** Let Lambda be the cone of measures supported on low feasible masks (empty allowed). Then"
+      },
+      {
+        "line": 42,
+        "text": "## 4. Reduced global cone and exact ratio optimization"
+      },
+      {
+        "line": 57,
+        "text": "## 5. A global exact gluing class"
+      },
+      {
+        "line": 59,
+        "text": "**Theorem 3.** Suppose P is covered by ordered blocks P_1,...,P_k, each of whose induced complexes admits an exact certificate for the restricted prices and the same core s. Suppose every high feasible face is contained in at least one block, and"
+      },
+      {
+        "line": 73,
+        "text": "## 6. Obstruction: all unrooted binary comparisons do not imply (M)"
+      },
+      {
+        "line": 86,
+        "text": "## 7. Obstruction: arbitrary fixed moment order is insufficient"
+      },
+      {
+        "line": 100,
+        "text": "## 8. Obstruction: diagonal target and maximal-load ratio"
+      },
+      {
+        "line": 110,
+        "text": "## 9. Canonical robust transfer and fixed gap"
+      },
+      {
+        "line": 112,
+        "text": "Theorem 1 implies that a proof of (M) would automatically give high-only coefficients with base 3. Alternatively a proof of (1) >= mu L-o(mass(mu)) for the canonical measures with a fixed coefficient base would suffice by the earlier signed transfer. In particular the reciprocal coefficient norm is bounded by exp(C K0) using the prior bounded active reciprocal mass K0. On each unsaturated core h choose a single high-only polynomial. It vanishes identically on every low-load mask, including all target masks at load <=1. On excluded canonical rows use the same exponential-rank-tail bound as in the prior transfer, not a claim that the polynomial is nonnegative on infeasible rows. Saturated cores use their previously separate payment."
+      },
+      {
+        "line": 120,
+        "text": "## 10. Verification and status"
+      }
+    ],
+    "coverage": [
+      {
+        "id": "erdos708-global-high-moment-cone-1",
+        "location": "§2 Theorem 1",
+        "status": "PARTIALLY VERIFIED",
+        "proofs": [
+          "Erdos708.low_face_vanishing",
+          "Erdos708.low_moment_completion",
+          "Erdos708.high_only_moment_comparison"
+        ]
+      },
+      {
+        "id": "erdos708-global-high-moment-cone-2",
+        "location": "§§3–4",
+        "status": "PARTIALLY VERIFIED",
+        "proofs": [
+          "Erdos708.low_moment_completion",
+          "Erdos708.high_only_moment_comparison"
+        ]
+      },
+      {
+        "id": "erdos708-global-high-moment-cone-3",
+        "location": "§5 Theorem 3",
+        "status": "FORMALLY VERIFIED",
+        "proofs": [
+          "Erdos708.global_certificate_gluing"
+        ]
+      },
+      {
+        "id": "erdos708-global-high-moment-cone-4",
+        "location": "§§6–8",
+        "status": "PARTIALLY VERIFIED",
+        "proofs": [
+          "Erdos708.unrooted_binary_obstruction",
+          "Erdos708.diagonal_target_obstruction",
+          "Erdos708.diagonal_general_penalty",
+          "Erdos708.diagonal_general_masses",
+          "Erdos708.diagonal_general_moment_balance"
+        ]
+      }
+    ],
+    "registry_entries": [
+      {
+        "id": "Erdos708.low_face_vanishing",
+        "location": "§2, Theorem 1, low coefficient elimination",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.global_certificate_gluing",
+        "location": "§5, Theorem 3",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.unrooted_binary_obstruction",
+        "location": "§6, all binary comparisons fail to imply fractional comparison",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.diagonal_target_obstruction",
+        "location": "§8, complete feasible-moment matching and strict diagonal obstruction at m=5,v=1/4",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.low_moment_completion",
+        "location": "§2, descending low-face completion with nonnegative added measures and preserved high moments",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.high_only_moment_comparison",
+        "location": "§2 Theorem 1 (a) iff (b), finite nonnegative measures with zero low-face objective",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.diagonal_general_penalty",
+        "location": "§8 equation (5), exact general diagonal penalty calculation",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.diagonal_general_masses",
+        "location": "§8, nonnegative singleton and empty correction masses",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.diagonal_general_moment_balance",
+        "location": "§8, pair and singleton moment equality for arbitrary m",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.exact_moment_certificate",
+        "location": "§2 Theorem 1, exact unboxed moment/certificate alternative",
+        "status": "UNVERIFIED"
+      },
+      {
+        "id": "Erdos708.high_only_certificate_equivalence",
+        "location": "§2 Theorem 1, combine high-only low-face correction with exact finite LP converse",
+        "status": "UNVERIFIED"
+      }
+    ]
+  },
+  {
+    "source": "reports/04-certificates/erdos708-interaction-repair-and-canonical-obstruction.md",
+    "blob": "079bb28627c28ffcdc773c713bdcfa585faa86be",
+    "format": "Markdown",
+    "line_count": 220,
+    "headings": [
+      {
+        "line": 1,
+        "text": "# Interaction-graph repair and exact pair compensation: a low-load audit"
+      },
+      {
+        "line": 5,
+        "text": "## 1. Setup and inputs"
+      },
+      {
+        "line": 19,
+        "text": "## 2. A simultaneous isolation repair"
+      },
+      {
+        "line": 27,
+        "text": "**Lemma 1 (isolation repair).** Suppose G is any feasible polynomial with zero constant, G<=U on every target subset, and every nonzero higher monomial involving i also involves a neighbor of i in a graph E of feasible pairs. Let g_i=G({i})<=0. For each vertex i let N(i) be its graph neighbors, R_i=1-x_i. Use the ordered upper union sieve A_i on N(i) at budget R_i, and put"
+      },
+      {
+        "line": 60,
+        "text": "## 3. Exact pair correction without a singleton loss"
+      },
+      {
+        "line": 72,
+        "text": "**Theorem 2.** G_2<=U on every target subset. On each feasible mask of size at most two it is nonnegative, so G_2>=L there. All its monomials are feasible, the constant and singleton coefficients vanish, and every coefficient has magnitude <=1. For all feasible B,"
+      },
+      {
+        "line": 102,
+        "text": "## 4. Core and arithmetic transfer"
+      },
+      {
+        "line": 139,
+        "text": "## 5. A canonical obstruction to raw XOR/linear reserve compensation"
+      },
+      {
+        "line": 164,
+        "text": "## 6. Failure of sequential maximal-face repair"
+      },
+      {
+        "line": 170,
+        "text": "## 7. Check of the density dependencies for the capped dual"
+      },
+      {
+        "line": 199,
+        "text": "## 8. Verification and status"
+      }
+    ],
+    "coverage": [
+      {
+        "id": "erdos708-interaction-repair-and-canonical-obstruction-1",
+        "location": "§§2–6",
+        "status": "PARTIALLY VERIFIED",
+        "proofs": [
+          "Erdos708.exact_pair_jensen",
+          "Erdos708.normalized_pair_variance",
+          "Erdos708.pair_correction_target",
+          "Erdos708.isolated_mask_decomposition",
+          "Erdos708.isolation_repair_target",
+          "Erdos708.pair_correction_not_exact"
+        ]
+      }
+    ],
+    "registry_entries": [
+      {
+        "id": "Erdos708.pair_correction_not_exact",
+        "location": "§3, failure of exactness of the pair correction on five half-price labels",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.exact_pair_jensen",
+        "location": "§3, exact pair correction and marginal variance bounds",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.normalized_pair_variance",
+        "location": "§4, core-normalized variance contraction",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.pair_correction_target",
+        "location": "§3 Theorem 2, target bound in (4) from the ordered union-sieve bounds",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.isolated_mask_decomposition",
+        "location": "§2 Lemma 1, decomposition of a polynomial at isolated present vertices",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.isolation_repair_target",
+        "location": "§2 Lemma 1, simultaneous pointwise isolation repair with one target budget",
+        "status": "FORMALLY VERIFIED"
+      }
+    ]
+  },
+  {
+    "source": "reports/04-certificates/erdos708-moment-projection-and-fractional-variance.md",
+    "blob": "9f1cd3554ec12ea663deb0760a9a68450ab57114",
+    "format": "Markdown",
+    "line_count": 296,
+    "headings": [
+      {
+        "line": 1,
+        "text": "# Moment projection, uniform links, and fractional-variance compensation"
+      },
+      {
+        "line": 7,
+        "text": "## 1. Setup"
+      },
+      {
+        "line": 13,
+        "text": "## 2. A signed moment projection lemma for arbitrary monotone slack pairs"
+      },
+      {
+        "line": 39,
+        "text": "**Theorem 1 (uniform projection certificate).** Let K be the uniform complex of all subsets of size <=r, r>=0, on an arbitrary finite set P. Let l,u be real functions on all subsets with"
+      },
+      {
+        "line": 68,
+        "text": "## 3. Exact extension by a free block and by marginal lifting"
+      },
+      {
+        "line": 98,
+        "text": "**Theorem 2 (marginal lift and residual).** The polynomial"
+      },
+      {
+        "line": 140,
+        "text": "## 4. Limits of the marginal method and of sign choices"
+      },
+      {
+        "line": 171,
+        "text": "## 5. A second general robust bound: fractional variance"
+      },
+      {
+        "line": 219,
+        "text": "**Theorem 3 (variance-robust inequality).** For arbitrary mu supported on K and arbitrary nu>=0,"
+      },
+      {
+        "line": 229,
+        "text": "## 6. Transfer of both new bounds to canonical arithmetic measures"
+      },
+      {
+        "line": 274,
+        "text": "## 7. Verification and remaining status"
+      }
+    ],
+    "coverage": [
+      {
+        "id": "erdos708-moment-projection-and-fractional-variance-1",
+        "location": "§§2–3",
+        "status": "PARTIALLY VERIFIED",
+        "proofs": [
+          "Erdos708.certificate_inversion"
+        ]
+      },
+      {
+        "id": "erdos708-moment-projection-and-fractional-variance-2",
+        "location": "§3 (13)",
+        "status": "CONDITIONALLY VERIFIED",
+        "proofs": [
+          "Erdos708.robust_certificate_transfer"
+        ]
+      },
+      {
+        "id": "erdos708-moment-projection-and-fractional-variance-3",
+        "location": "§4",
+        "status": "FORMALLY VERIFIED",
+        "proofs": [
+          "Erdos708.binary_link_obstruction"
+        ]
+      },
+      {
+        "id": "erdos708-moment-projection-and-fractional-variance-4",
+        "location": "§4",
+        "status": "FORMALLY VERIFIED",
+        "proofs": [
+          "Erdos708.five_label_order_obstruction",
+          "Erdos708.rank_eight_top_only_obstruction"
+        ]
+      },
+      {
+        "id": "erdos708-moment-projection-and-fractional-variance-5",
+        "location": "§5 (14)",
+        "status": "FORMALLY VERIFIED",
+        "proofs": [
+          "Erdos708.fractional_variance_bound"
+        ]
+      },
+      {
+        "id": "erdos708-moment-projection-and-fractional-variance-6",
+        "location": "§5 Theorem 3 (17)",
+        "status": "CONDITIONALLY VERIFIED",
+        "proofs": [
+          "Erdos708.variance_robust_of_certificate"
+        ]
+      },
+      {
+        "id": "erdos708-moment-projection-and-fractional-variance-7",
+        "location": "§6",
+        "status": "PARTIALLY VERIFIED",
+        "proofs": [
+          "Erdos708.canonical_fractional_variance_bound",
+          "Erdos708.fractional_variance_inverse"
+        ]
+      }
+    ],
+    "registry_entries": [
+      {
+        "id": "Erdos708.fractional_variance_bound",
+        "location": "§5, inequality (14), product form",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.robust_certificate_transfer",
+        "location": "§3, (13), insertion of a boxed certificate",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.variance_robust_of_certificate",
+        "location": "§5, (17) from (15)–(16)",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.binary_link_obstruction",
+        "location": "§4, six-label slack-pair obstruction",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.five_label_order_obstruction",
+        "location": "§4, five-label order obstruction",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.rank_eight_top_only_obstruction",
+        "location": "§4, rank-eight top-only obstruction (scaled by five)",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.canonical_fractional_variance_bound",
+        "location": "§6 (18), exact finite bound on the canonical variance residual by reciprocal prime mass",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.fractional_variance_inverse",
+        "location": "§6 inverse bound (19), finite deduction with exactly half the fixed gap absorbed by transfer errors",
+        "status": "FORMALLY VERIFIED"
+      }
+    ]
+  }
+]

@@ -402,3 +402,7 @@ Eight candidates implement the original report's normalizer and explicit Möbius
 ## Stage 2: 469-declaration full build restored
 
 [Lean CI #346](https://github.com/redlydi/Erdos708-Research/actions/runs/49106453845) and [#348](https://github.com/redlydi/Erdos708-Research/actions/runs/49106592005) completed the full build, axiom and transitive dependency audit, and coverage check. The corrected AnalyticFiniteInputs module has five new confirmed declarations and unchanged blob. The original 469-declaration checkpoint is now fully verified. 12 subsequent candidates await evidence. No report group promoted; the three analytic targets remain partial.
+
+## Stage 2 dependency-directed queue and source inventory
+
+The actual full 469-declaration artifact contains 2,087 local dependency nodes and 54 incomplete-group closures. `formal/stage2-queue.json` records all of these groups with audited dependency counts, additional public dependencies and remaining source obligations. Categories are provisional priorities, not coverage promotions. The source inventory reads all 46 original report blobs, extracts 756 Markdown headings/named results and associates coverage and register locations; it does not assert that all proofs have been semantically re-audited. The PDF visual review was done previously. A full proof-by-proof omission audit remains.
