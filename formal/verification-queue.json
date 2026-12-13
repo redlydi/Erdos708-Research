@@ -307,19 +307,19 @@
         "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
         "location": "§2 Lemma 1 (2), identity 1/lcm(d,e) = sum_{k|gcd(d,e)} φ(k)/(de).",
         "declaration": "selberg_pair_diagonal",
-        "state": "pending kernel evidence"
+        "state": "kernel evidence confirmed"
       },
       {
         "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
         "location": "§2 Lemma 1 (2), diagonalization of the finite Selberg quadratic form.",
         "declaration": "selberg_quadratic_diagonal",
-        "state": "pending kernel evidence"
+        "state": "kernel evidence confirmed"
       },
       {
         "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
         "location": "§2 Lemma 1 (2), evaluation of diagonalized weights once Möbius inversion identifies y_k.",
         "declaration": "selberg_normalized_diagonal_value",
-        "state": "pending kernel evidence"
+        "state": "kernel evidence confirmed"
       },
       {
         "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
@@ -515,7 +515,7 @@
         "id": "erdos708-anchor-family-transfer-4",
         "result": "Theorem 4 for exact profiles",
         "status": "PARTIALLY VERIFIED",
-        "remaining": "Exact arithmetic profile quotient and pair-bank lcm identity, uniform floor error and finite Selberg square upper estimate with R^4 remainder verified. Need explicit Selberg weight inversion/normalization and analytic lower bound for its normalizer, then upper sieve (2) and application to Theorem 4."
+        "remaining": "Exact arithmetic profile quotient, pair-bank lcm identity, uniform floor error, finite Selberg square upper bound and full quadratic diagonalization with normalized value verified. Explicit Möbius inversion of the weights and logarithmic lower bound for the normalizer remain, then upper sieve (2) and Theorem 4."
       },
       {
         "id": "erdos708-anchor-family-transfer-5",
@@ -976,9 +976,9 @@
     }
   ],
   "confirmed_checkpoint": {
-    "commit": "856acc9e34590afba36f9e2bd325bbfa6a29bb6b",
-    "ci": "https://github.com/redlydi/Erdos708-Research/actions/runs/49104854386",
-    "verified": 461,
+    "commit": "bb737241b8232cee500f4886d0e659455522a98f",
+    "ci": "https://github.com/redlydi/Erdos708-Research/actions/runs/49105421967",
+    "verified": 464,
     "registered": 469,
     "coverage_counts": {
       "FORMALLY VERIFIED": 29,
@@ -986,6 +986,6 @@
       "CONDITIONALLY VERIFIED": 4,
       "OPEN": 2
     },
-    "scope": "435 full + 26 scoped; aggregate current build pending"
+    "scope": "full build 464; five subsequent declarations pending"
   }
 }

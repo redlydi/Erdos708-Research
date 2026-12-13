@@ -267,9 +267,12 @@
         "Erdos708.anchor_pair_bank_identity",
         "Erdos708.selberg_window_floor_error",
         "Erdos708.selberg_square_upper",
-        "Erdos708.anchor_exact_profile_quotient"
+        "Erdos708.anchor_exact_profile_quotient",
+        "Erdos708.selberg_pair_diagonal",
+        "Erdos708.selberg_quadratic_diagonal",
+        "Erdos708.selberg_normalized_diagonal_value"
       ],
-      "remaining": "Exact arithmetic profile quotient and pair-bank lcm identity, uniform floor error and finite Selberg square upper estimate with R^4 remainder verified. Need explicit Selberg weight inversion/normalization and analytic lower bound for its normalizer, then upper sieve (2) and application to Theorem 4.",
+      "remaining": "Exact arithmetic profile quotient, pair-bank lcm identity, uniform floor error, finite Selberg square upper bound and full quadratic diagonalization with normalized value verified. Explicit Möbius inversion of the weights and logarithmic lower bound for the normalizer remain, then upper sieve (2) and Theorem 4.",
       "blocker_families": [
         "short_uniform_sieve",
         "arithmetic_transport"
@@ -1079,9 +1082,12 @@
         "Erdos708.anchor_pair_bank_identity",
         "Erdos708.selberg_window_floor_error",
         "Erdos708.selberg_square_upper",
-        "Erdos708.anchor_exact_profile_quotient"
+        "Erdos708.anchor_exact_profile_quotient",
+        "Erdos708.selberg_pair_diagonal",
+        "Erdos708.selberg_quadratic_diagonal",
+        "Erdos708.selberg_normalized_diagonal_value"
       ],
-      "next_goal": "Exact singleton quotient and pair-bank lcm identity and finite Selberg square upper estimate are verified. Complete explicit Selberg weight inversion and normalizer lower bound, then upper sieve (2) and apply to Theorem 4."
+      "next_goal": "Exact arithmetic profile quotient, pair-bank lcm identity, uniform floor error, finite Selberg square upper bound and full quadratic diagonalization with normalized value verified. Explicit Möbius inversion of the weights and logarithmic lower bound for the normalizer remain, then upper sieve (2) and Theorem 4."
     },
     {
       "id": "slow-density",

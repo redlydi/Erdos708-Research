@@ -111,3 +111,7 @@ The independent-module scoped kernel/axiom audit in [Lean CI #292](https://githu
 ## Finite inputs for joint thresholds and slow density (pending)
 
 Five candidates transcribe the marked independent Laplace product, exponential-moment bound and hinge tail estimate of Joint Threshold §3, and the common-root short-intersection coprimality and relative forbidden-bank estimate of Slow Density §§6,8. The latter bank estimate is explicitly conditional on the arithmetic sieve counts. These do not construct a Poisson process or establish the missing marked measure convergence, and do not complete either asymptotic target.
+
+## Stage 2: successful 464-declaration aggregate checkpoint
+
+[Lean CI #340](https://github.com/redlydi/Erdos708-Research/actions/runs/49105421967) at `bb73724` completed the entire build, axiom and dependency audit and 85-row coverage check. The three Selberg diagonal declarations have standard axiom lists and an unchanged proof blob. Subsequent CI #344 failed only in AnalyticFiniteInputs, because a complement-product binder did not enclose its integrand. Corrected both statements to match the original Bernoulli formula. Five candidates remain pending. No complete group promoted.
