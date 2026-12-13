@@ -125,9 +125,12 @@
     "result": "Rank-three certificate and transfer",
     "status": "PARTIALLY VERIFIED",
     "declarations": [
-      "Erdos708.product_lp_duality"
+      "Erdos708.product_lp_duality",
+      "Erdos708.rank_three_target_indicator",
+      "Erdos708.rank_three_canonical_indicator",
+      "Erdos708.rank_three_four_label_obstruction"
     ],
-    "limitations": "The LP foundation does not verify the three-label certificate or its mean transfer."
+    "limitations": "LP foundation, the pointwise target and canonical threshold inequalities under the stated predecessor geometry, and the exact four-label obstruction arithmetic are verified. The arithmetic predecessor geometry, integration and uniform mean transfer remain."
   },
   {
     "id": "four-prime-lll-1",
@@ -451,11 +454,13 @@
   {
     "id": "erdos708-gap-removal-1",
     "source": "reports/03-transfer/erdos708-gap-removal.md",
-    "location": "§§3–10",
+    "location": "§§2–10",
     "result": "Gap removal",
-    "status": "UNVERIFIED",
-    "declarations": [],
-    "limitations": "One-sided sieve comparison, smooth reserve, fixed-rank comparison and the negative example remain."
+    "status": "PARTIALLY VERIFIED",
+    "declarations": [
+      "Erdos708.gap_removal_euler_loss"
+    ],
+    "limitations": "The elementary Euler product inequality underlying (6) is checked. One-sided sieve comparison, smooth reserve, fixed-rank comparison and the negative example remain."
   },
   {
     "id": "erdos708-joint-load-transfer-1",
@@ -566,9 +571,13 @@
     "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
     "location": "§§9–11",
     "result": "Fixed-gap price floor and inverse theorem",
-    "status": "UNVERIFIED",
-    "declarations": [],
-    "limitations": "The diffuse-price reduction and second-largest-prime inverse estimate remain."
+    "status": "PARTIALLY VERIFIED",
+    "declarations": [
+      "Erdos708.fixed_gap_constant_offset",
+      "Erdos708.fixed_gap_saturated_offset",
+      "Erdos708.fixed_gap_second_maximum_split"
+    ],
+    "limitations": "The exact constant-offset objective identity, exclusion of saturated offsets under level domination, and the scalar split (13) are checked. The diffuse-price approximation, recapping application, arithmetic bank estimates and full inverse theorem remain."
   },
   {
     "id": "erdos708-stopping-prefix-transfer-1",
@@ -1012,8 +1021,9 @@
       "Erdos708.signed_band_moment_reserve_unconditional",
       "Erdos708.stage4_lower_prime_polynomial",
       "Erdos708.stage4_canonical_width",
-      "Erdos708.stage4_arithmetic_band_transfer"
+      "Erdos708.stage4_arithmetic_band_transfer",
+      "Erdos708.stage4_aggregate_hinge_reserve"
     ],
-    "limitations": "The finite polynomial sandwich and coefficient estimates, exact source-selection slack, signed unit-count transfer, finite band comparison, hinge gap, moment-reserve inequality (with weighted Cauchy–Schwarz proved), explicit strict margins and the arithmetic selected-prime polynomial transfer (Theorem 1 (2), unnormalized) are checked. The remaining moment bounds in (3), asymptotic band theorem and general projection obstruction are not fully verified."
+    "limitations": "The finite polynomial sandwich and coefficient estimates, exact source-selection slack, signed unit-count transfer, finite band comparison, hinge gap, moment-reserve inequality (with weighted Cauchy–Schwarz proved), explicit strict margins and the arithmetic selected-prime polynomial transfer (Theorem 1 (2), unnormalized) are checked. The aggregate hinge reserve from the weighted moment bound is also checked. The remaining arithmetic moment bounds in (3), asymptotic band theorem and general projection obstruction are not fully verified."
   }
 ]

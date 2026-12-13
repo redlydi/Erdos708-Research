@@ -318,3 +318,7 @@ Added five candidate declarations for the finite hypergraph capacity and actual 
 ## Fractional hyperforest criterion (pending)
 
 Two candidate declarations formalize the full binary-to-fractional hinge implication and its converse (Decomposition Rigidity, Theorem 3). The proof uses the positive-coefficient subset of the active block linear form, rather than assuming an unproved convex-polytope vertex theorem. Certificate norm and signed arithmetic applications still require separate evidence.
+
+## Full 411-declaration checkpoint
+
+[Lean CI #282](https://github.com/redlydi/Erdos708-Research/actions/runs/49101516268) succeeded at `c77bd74`, with a full build, complete registry and axiom audit, and 85 rows across 46 reports checked. The eight former pending CoverageCompletion declarations all use only the three standard axioms. Their proof file is unchanged at this update. The registry now has 411 verified declarations and 19 pending. Two groups advance from unverified to partial; there is no new complete group. The latest head includes independent pending modules and is not yet certified by this earlier full build.

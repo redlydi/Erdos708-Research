@@ -6990,11 +6990,15 @@
     "source": "reports/01-coverings/erdos708-rank-three-2026-11-27.md",
     "location": "§3, pointwise majorant for arbitrary target predecessors",
     "statement": "theorem rank_three_target_indicator (P : Finset ℕ) (q M : ℕ)\n    (w : ℕ → ℝ) (u : ℝ) (wp : ∀ p ∈ P, 0 ≤ w p) :\n    (if P.sum w < u then (1:ℝ) else 0) ≤ rankThreeCut P q M w u",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [],
-    "commit": null,
-    "ci_run": null,
-    "axioms": []
+    "commit": "c77bd74522ef583396a1b1b57d269429272bc8d6",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49101516268",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   {
     "id": "Erdos708.rank_three_canonical_indicator",
@@ -7002,11 +7006,15 @@
     "source": "reports/01-coverings/erdos708-rank-three-2026-11-27.md",
     "location": "§3, pointwise canonical minorant away from equality endpoints",
     "statement": "theorem rank_three_canonical_indicator (P : Finset ℕ) (q M : ℕ)\n    (w : ℕ → ℝ) (u : ℝ) (rank : P.card ≤ 2)\n    (wp : ∀ p ∈ P, w p ≤ 1)\n    (before : ∀ p ∈ P, p < q)\n    (budget : ∀ p ∈ P, ∀ r ∈ P, p < r → p*r*q ≤ M) :\n    rankThreeCut P q M w u ≤ (if P.sum w ≤ u+1 then (1:ℝ) else 0)",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [],
-    "commit": null,
-    "ci_run": null,
-    "axioms": []
+    "commit": "c77bd74522ef583396a1b1b57d269429272bc8d6",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49101516268",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   {
     "id": "Erdos708.rank_three_four_label_obstruction",
@@ -7014,11 +7022,15 @@
     "source": "reports/01-coverings/erdos708-rank-three-2026-11-27.md",
     "location": "§5, exact four-label counterexample arithmetic and half-interval kernel values",
     "statement": "theorem rank_three_four_label_obstruction :\n    (11*13*17*19:ℕ) = 46189 ∧\n    (17:ℕ)^2*19 ≤ 46189 ∧\n    rankThreeKernel 0 = 1 ∧ rankThreeKernel 3 = 1 ∧\n    (3:ℝ)/2+rankThreeKernel 0/2+rankThreeKernel 3/2 >\n      min ((1:ℝ)/2+1/2+1/2+1) 2",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [],
-    "commit": null,
-    "ci_run": null,
-    "axioms": []
+    "commit": "c77bd74522ef583396a1b1b57d269429272bc8d6",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49101516268",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   {
     "id": "Erdos708.gap_removal_euler_loss",
@@ -7026,11 +7038,15 @@
     "source": "reports/03-transfer/erdos708-gap-removal.md",
     "location": "§2 equation (6), elementary product loss and upper bound for the added forbidden bases",
     "statement": "theorem gap_removal_euler_loss {ι : Type*} [DecidableEq ι]\n    (S : Finset ι) (a : ι → ℝ)\n    (h : ∀ i ∈ S, 0 ≤ a i ∧ a i ≤ 1) :\n    1-S.sum a ≤ ∏ i ∈ S, (1-a i) ∧ (∏ i ∈ S, (1-a i)) ≤ 1",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [],
-    "commit": null,
-    "ci_run": null,
-    "axioms": []
+    "commit": "c77bd74522ef583396a1b1b57d269429272bc8d6",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49101516268",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   {
     "id": "Erdos708.fixed_gap_constant_offset",
@@ -7038,11 +7054,15 @@
     "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
     "location": "§9, exact constant-offset identity before recapping",
     "statement": "theorem fixed_gap_constant_offset (A I : Finset ℕ) (H : ℕ → ℝ)\n    (C : ℝ) (hc : C < 1) :\n    objective A I (fun b => C+H b) =\n      C*(A.card:ℝ)+(1-C)*objective A I (fun b => H b/(1-C))",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [],
-    "commit": null,
-    "ci_run": null,
-    "axioms": []
+    "commit": "c77bd74522ef583396a1b1b57d269429272bc8d6",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49101516268",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   {
     "id": "Erdos708.fixed_gap_saturated_offset",
@@ -7050,11 +7070,15 @@
     "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
     "location": "§9, saturated constant eliminates the fixed-gap witness",
     "statement": "theorem fixed_gap_saturated_offset (A I : Finset ℕ) (H : ℕ → ℝ)\n    (C : ℝ) (hc : 1 ≤ C) (size : A.card ≤ I.card)\n    (pos : ∀ b ∈ I, 0 ≤ H b) (dom : A.sum H ≤ I.sum H) :\n    objective A I (fun b => C+H b) ≤ (A.card:ℝ)",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [],
-    "commit": null,
-    "ci_run": null,
-    "axioms": []
+    "commit": "c77bd74522ef583396a1b1b57d269429272bc8d6",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49101516268",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   {
     "id": "Erdos708.fixed_gap_second_maximum_split",
@@ -7062,11 +7086,15 @@
     "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
     "location": "§10 equation (13), pointwise split of the second-largest-prime charge",
     "statement": "theorem fixed_gap_second_maximum_split (s W z : ℝ) :\n    max (s+W-2) 0 ≤ max (s+z-1) 0+max (W-z-1) 0",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [],
-    "commit": null,
-    "ci_run": null,
-    "axioms": []
+    "commit": "c77bd74522ef583396a1b1b57d269429272bc8d6",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49101516268",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   {
     "id": "Erdos708.stage4_aggregate_hinge_reserve",
@@ -7074,14 +7102,18 @@
     "source": "reports/05-global/erdos708-stage4-signed-transfer.md",
     "location": "§2 Theorem 1 (3), aggregate exact weighted moment reserve for the source hinge comparison",
     "statement": "theorem stage4_aggregate_hinge_reserve (J : Finset ℕ)\n    (Y V D : ℕ → ℝ) (r : ℝ) (rp : 0 ≤ r) (ru : r ≤ 1)\n    (vp : ∀ b ∈ J, 0 ≤ V b) (dp : ∀ b ∈ J, 0 ≤ D b)\n    (heavy : ∀ b ∈ J, 0 < D b → r ≤ max (Y b-1) 0) :\n    (∑ b ∈ J, (max (Y b+V b-2) 0-max (Y b-1) 0)) ≤\n      (∑ b ∈ J, max (V b-1) 0) -\n        r*(max (J.sum D-∑ b ∈ J, D b*V b) 0)^2/(∑ b ∈ J, (D b)^2)",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.signed_band_hinge_gap",
       "Erdos708.signed_band_moment_reserve_unconditional"
     ],
-    "commit": null,
-    "ci_run": null,
-    "axioms": []
+    "commit": "c77bd74522ef583396a1b1b57d269429272bc8d6",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49101516268",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   {
     "id": "Erdos708.signed_five_factor_binomial",

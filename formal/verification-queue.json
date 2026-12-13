@@ -123,13 +123,13 @@
         "id": "erdos708-rank-three-2026-11-27-1",
         "result": "Rank-three certificate and transfer",
         "status": "PARTIALLY VERIFIED",
-        "remaining": "The LP foundation does not verify the three-label certificate or its mean transfer."
+        "remaining": "LP foundation, the pointwise target and canonical threshold inequalities under the stated predecessor geometry, and the exact four-label obstruction arithmetic are verified. The arithmetic predecessor geometry, integration and uniform mean transfer remain."
       },
       {
         "id": "erdos708-gap-removal-1",
         "result": "Gap removal",
-        "status": "UNVERIFIED",
-        "remaining": "One-sided sieve comparison, smooth reserve, fixed-rank comparison and the negative example remain."
+        "status": "PARTIALLY VERIFIED",
+        "remaining": "The elementary Euler product inequality underlying (6) is checked. One-sided sieve comparison, smooth reserve, fixed-rank comparison and the negative example remain."
       },
       {
         "id": "erdos708-logarithmic-template-transfer-1",
@@ -146,8 +146,8 @@
       {
         "id": "erdos708-slow-density-and-fixed-gap-3",
         "result": "Fixed-gap price floor and inverse theorem",
-        "status": "UNVERIFIED",
-        "remaining": "The diffuse-price reduction and second-largest-prime inverse estimate remain."
+        "status": "PARTIALLY VERIFIED",
+        "remaining": "The exact constant-offset objective identity, exclusion of saturated offsets under level domination, and the scalar split (13) are checked. The diffuse-price approximation, recapping application, arithmetic bank estimates and full inverse theorem remain."
       },
       {
         "id": "erdos708-dense-signed-four-factor-2",
@@ -189,7 +189,7 @@
         "id": "erdos708-stage4-signed-transfer-1",
         "result": "Signed band transfer",
         "status": "PARTIALLY VERIFIED",
-        "remaining": "The finite polynomial sandwich and coefficient estimates, exact source-selection slack, signed unit-count transfer, finite band comparison, hinge gap, moment-reserve inequality (with weighted Cauchy–Schwarz proved), explicit strict margins and the arithmetic selected-prime polynomial transfer (Theorem 1 (2), unnormalized) are checked. The remaining moment bounds in (3), asymptotic band theorem and general projection obstruction are not fully verified."
+        "remaining": "The finite polynomial sandwich and coefficient estimates, exact source-selection slack, signed unit-count transfer, finite band comparison, hinge gap, moment-reserve inequality (with weighted Cauchy–Schwarz proved), explicit strict margins and the arithmetic selected-prime polynomial transfer (Theorem 1 (2), unnormalized) are checked. The aggregate hinge reserve from the weighted moment bound is also checked. The remaining arithmetic moment bounds in (3), asymptotic band theorem and general projection obstruction are not fully verified."
       }
     ],
     "C": [
@@ -545,5 +545,18 @@
       "location": "§4 Theorem 3, equivalence of the hyperforest criterion and fractional hinge bounds on all masks",
       "declaration": "fractional_hyperforest_iff"
     }
-  ]
+  ],
+  "confirmed_checkpoint": {
+    "commit": "c77bd74522ef583396a1b1b57d269429272bc8d6",
+    "ci": "https://github.com/redlydi/Erdos708-Research/actions/runs/49101516268",
+    "verified": 411,
+    "registered": 430,
+    "coverage_counts": {
+      "FORMALLY VERIFIED": 29,
+      "PARTIALLY VERIFIED": 41,
+      "UNVERIFIED": 9,
+      "CONDITIONALLY VERIFIED": 4,
+      "OPEN": 2
+    }
+  }
 }
