@@ -717,16 +717,20 @@
     "source": "reports/04-certificates/erdos708-global-high-moment-cone.md",
     "location": "§2 Theorem 1",
     "result": "High-only equivalence",
-    "status": "PARTIALLY VERIFIED",
+    "status": "FORMALLY VERIFIED",
     "declarations": [
       "Erdos708.low_face_vanishing",
       "Erdos708.low_moment_completion",
       "Erdos708.high_only_moment_comparison",
       "Erdos708.boolean_signed_low_completion",
       "Erdos708.boolean_low_moment_completion",
-      "Erdos708.boolean_high_only_comparison"
+      "Erdos708.boolean_high_only_comparison",
+      "Erdos708.exact_moment_certificate",
+      "Erdos708.high_only_certificate_equivalence",
+      "Erdos708.boolean_high_only_three_way",
+      "Erdos708.automatic_certificate_norm"
     ],
-    "limitations": "Low coefficients vanish; simultaneous low-moment correction and high-only comparison are checked also on the actual finite Boolean masks. Exact unboxed converse and final three-way assembly still need checked evidence."
+    "limitations": ""
   },
   {
     "id": "erdos708-global-high-moment-cone-2",
@@ -801,11 +805,12 @@
     "source": "reports/04-certificates/erdos708-moment-projection-and-fractional-variance.md",
     "location": "§3 (13)",
     "result": "Robust comparison from a boxed certificate",
-    "status": "CONDITIONALLY VERIFIED",
+    "status": "FORMALLY VERIFIED",
     "declarations": [
-      "Erdos708.robust_certificate_transfer"
+      "Erdos708.robust_certificate_transfer",
+      "Erdos708.marginal_lift_robust"
     ],
-    "limitations": "Requires the pointwise target bound and source bound with residual (10), and the coefficient bound."
+    "limitations": ""
   },
   {
     "id": "erdos708-moment-projection-and-fractional-variance-3",

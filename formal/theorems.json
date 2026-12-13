@@ -8118,13 +8118,17 @@
     "source": "reports/04-certificates/erdos708-global-high-moment-cone.md",
     "location": "§2 Theorem 1, exact unboxed moment/certificate alternative",
     "statement": "theorem exact_moment_certificate {ι ρ : Type*} (R S : Finset ρ) (J : Finset ι)\n    (M : ρ → ι → ℝ) (L U : ρ → ℝ) (sub : S ⊆ R) :\n    (∃ x : ι → ℝ, (∀ r ∈ R, (∑ i ∈ J, M r i*x i) ≤ U r) ∧\n      ∀ r ∈ S, L r ≤ ∑ i ∈ J, M r i*x i) ↔\n    ∀ μ ν : ρ → ℝ, (∀ r ∈ S, 0 ≤ μ r) → (∀ r ∈ R, 0 ≤ ν r) →\n      (∀ i ∈ J, (∑ r ∈ S, μ r*M r i) = ∑ r ∈ R, ν r*M r i) →\n      (∑ r ∈ S, μ r*L r) ≤ ∑ r ∈ R, ν r*U r",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.indexed_unboxed_farkas"
     ],
-    "commit": null,
-    "ci_run": null,
-    "axioms": []
+    "commit": "e453b4a735f8e3e74fcffc72b152509425bee79b",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49110059909",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   {
     "id": "Erdos708.high_only_certificate_equivalence",
@@ -8132,14 +8136,18 @@
     "source": "reports/04-certificates/erdos708-global-high-moment-cone.md",
     "location": "§2 Theorem 1, combine high-only low-face correction with exact finite LP converse",
     "statement": "theorem high_only_certificate_equivalence (R S J H : Finset ℕ) (I : ℕ → ℕ → ℝ)\n    (L U : ℕ → ℝ) (js : J ⊆ S) (sr : S ⊆ R)\n    (diag : ∀ i, I i i=1) (tri : ∀ i j, j < i → I i j=0)\n    (high : ∀ i ∈ H, ∀ j ∈ J, I i j=0)\n    (zero : ∀ j ∈ J, L j=0 ∧ U j=0) :\n    (∃ x : ℕ → ℝ, (∀ r ∈ R, (∑ i ∈ J ∪ H, I i r*x i) ≤ U r) ∧\n      ∀ r ∈ S, L r ≤ ∑ i ∈ J ∪ H, I i r*x i) ↔\n    (∃ x : ℕ → ℝ, (∀ r ∈ R, (∑ i ∈ H, I i r*x i) ≤ U r) ∧\n      ∀ r ∈ S, L r ≤ ∑ i ∈ H, I i r*x i)",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.exact_moment_certificate",
       "Erdos708.high_only_moment_comparison"
     ],
-    "commit": null,
-    "ci_run": null,
-    "axioms": []
+    "commit": "e453b4a735f8e3e74fcffc72b152509425bee79b",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49110059909",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   {
     "id": "Erdos708.selberg_mobius_divisor_sum",
@@ -8345,14 +8353,18 @@
     "source": "reports/04-certificates/erdos708-global-high-moment-cone.md",
     "location": "§2 Theorem 1, full three-way equivalence on actual finite Boolean masks with nonnegative prices",
     "statement": "theorem boolean_high_only_three_way (P : Finset ℕ) (K : Finset (Finset ℕ))\n    (w : ℕ → ℝ) (d : ℝ) (dp : 0 ≤ d)\n    (wp : ∀ i ∈ P, 0 ≤ w i) (sub : K ⊆ P.powerset) :\n    let H := K.filter (fun D => D.Nonempty ∧ d < D.sum w)\n    let U := fun B : Finset ℕ => max (B.sum w-d) 0\n    let L := fun B : Finset ℕ => max (B.sum w-1-d) 0\n    let cert := fun F : Finset (Finset ℕ) => ∃ a : Finset ℕ → ℝ,\n      (∀ B ∈ P.powerset, (∑ D ∈ F, maskInc D B*a D) ≤ U B) ∧\n      (∀ B ∈ K, L B ≤ ∑ D ∈ F, maskInc D B*a D)\n    let cmp := fun F : Finset (Finset ℕ) =>\n      ∀ μ ν : Finset ℕ → ℝ, (∀ B ∈ K, 0 ≤ μ B) →\n        (∀ B ∈ P.powerset, 0 ≤ ν B) →\n        (∀ D ∈ F, (∑ B ∈ K, μ B*maskInc D B)=\n          ∑ B ∈ P.powerset, ν B*maskInc D B) →\n        (∑ B ∈ K, μ B*L B) ≤ ∑ B ∈ P.powerset, ν B*U B\n    (cmp (K.filter Finset.Nonempty) ↔ cmp H) ∧\n      (cmp H ↔ cert H) ∧ (cmp (K.filter Finset.Nonempty) ↔ cert (K.filter Finset.Nonempty))",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.exact_moment_certificate",
       "Erdos708.boolean_high_only_comparison"
     ],
-    "commit": null,
-    "ci_run": null,
-    "axioms": []
+    "commit": "e453b4a735f8e3e74fcffc72b152509425bee79b",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49110059909",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   {
     "id": "Erdos708.boolean_robust_augmentation",
@@ -8382,10 +8394,14 @@
       "Erdos708.certificate_inversion",
       "Erdos708.cheap_mask_bound"
     ],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "e453b4a735f8e3e74fcffc72b152509425bee79b",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49110059909"
   },
   {
     "id": "Erdos708.boolean_high_cone_inversion",

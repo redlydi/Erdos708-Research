@@ -108,11 +108,12 @@
       "id": "erdos708-moment-projection-and-fractional-variance-2",
       "source": "reports/04-certificates/erdos708-moment-projection-and-fractional-variance.md",
       "location": "§3 (13)",
-      "status": "CONDITIONALLY VERIFIED",
+      "status": "FORMALLY VERIFIED",
       "category": "B",
       "category_confidence": "provisional triage; never promotes a result",
       "checked_roots": [
-        "Erdos708.robust_certificate_transfer"
+        "Erdos708.robust_certificate_transfer",
+        "Erdos708.marginal_lift_robust"
       ],
       "verified_cross_module_dependencies": [
         "Erdos708.mask_moment_pairing"
@@ -127,19 +128,18 @@
         "Erdos708.canonical_fractional_variance_bound",
         "Erdos708.fractional_variance_inverse"
       ],
-      "remaining": "Requires the pointwise target bound and source bound with residual (10), and the coefficient bound.",
-      "remaining_obligation_count_rough": 3,
+      "remaining": "",
+      "remaining_obligation_count_rough": 0,
       "candidate_declarations": [],
-      "shared_blockers": [
-        "finite_polynomial_certificate"
-      ],
-      "without_new_research": "Original proof or existing finite reduction to be formalized; semantic audit not yet complete."
+      "shared_blockers": [],
+      "without_new_research": "Closed by source statement audit and full Lean kernel check. The original local certificate hypotheses are definitions of good roots, not added assumptions.",
+      "scoped_evidence": "https://github.com/redlydi/Erdos708-Research/actions/runs/49110059909"
     },
     {
       "id": "erdos708-global-high-moment-cone-1",
       "source": "reports/04-certificates/erdos708-global-high-moment-cone.md",
       "location": "§2 Theorem 1",
-      "status": "PARTIALLY VERIFIED",
+      "status": "FORMALLY VERIFIED",
       "category": "B",
       "category_confidence": "provisional triage; never promotes a result",
       "checked_roots": [
@@ -148,7 +148,11 @@
         "Erdos708.high_only_moment_comparison",
         "Erdos708.boolean_signed_low_completion",
         "Erdos708.boolean_low_moment_completion",
-        "Erdos708.boolean_high_only_comparison"
+        "Erdos708.boolean_high_only_comparison",
+        "Erdos708.exact_moment_certificate",
+        "Erdos708.high_only_certificate_equivalence",
+        "Erdos708.boolean_high_only_three_way",
+        "Erdos708.automatic_certificate_norm"
       ],
       "verified_cross_module_dependencies": [
         "Erdos708.certificate_inversion",
@@ -163,18 +167,12 @@
         "Erdos708.diagonal_general_masses",
         "Erdos708.diagonal_general_moment_balance"
       ],
-      "remaining": "Low coefficients vanish; simultaneous low-moment correction and high-only comparison are checked also on the actual finite Boolean masks. Exact unboxed converse and final three-way assembly still need checked evidence.",
-      "remaining_obligation_count_rough": 4,
-      "candidate_declarations": [
-        "Erdos708.exact_moment_certificate",
-        "Erdos708.high_only_certificate_equivalence",
-        "Erdos708.boolean_high_only_three_way"
-      ],
-      "shared_blockers": [
-        "finite_combinatorial_assembly"
-      ],
-      "without_new_research": "Original proof or existing finite reduction to be formalized; semantic audit not yet complete.",
-      "scoped_evidence": "https://github.com/redlydi/Erdos708-Research/actions/runs/49107748026"
+      "remaining": "",
+      "remaining_obligation_count_rough": 0,
+      "candidate_declarations": [],
+      "shared_blockers": [],
+      "without_new_research": "Closed by source statement audit and full Lean kernel check. The original local certificate hypotheses are definitions of good roots, not added assumptions.",
+      "scoped_evidence": "https://github.com/redlydi/Erdos708-Research/actions/runs/49110059909"
     },
     {
       "id": "REPORT-2",

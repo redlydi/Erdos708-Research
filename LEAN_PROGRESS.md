@@ -430,3 +430,10 @@ The actual Boolean-mask three-way equivalence of the high-moment report, Theorem
 - CI #383 checked `boolean_high_cone_inversion` and `boolean_reduced_high_cone` in addition to the two Farkas declarations. 485 verified. Added actual normalized ratio LP optimization using the existing box sparsification theorem after a strictly positive equality-adjusted objective and compact sublevel scaling. This last candidate is not yet verified.
 
 - Implemented the original fourth-order strict Taylor margin and exact heavy/light logarithmic separation in `joint_arithmetic_obstruction_margins`. Pending kernel evidence; canonical prime-band limits and actual matched heavy/light measure are still required for §§4.1–4.2.
+
+## Full build restored; two original groups closed
+
+- [Lean CI #385](https://github.com/redlydi/Erdos708-Research/actions/runs/49110059909), commit `e453b4a735f8e3e74fcffc72b152509425bee79b`: successful complete build and axiom/dependency/report coverage audit for all 489 declarations. Evidence artifact 16673824541.
+- Newly kernel-confirmed: `exact_moment_certificate`, `high_only_certificate_equivalence`, `boolean_high_only_three_way`, `marginal_lift_robust`. Their only axioms are propext, Classical.choice, Quot.sound.
+- High Moment Cone §2 Theorem 1 now fully covered by the three-way equivalence on actual Boolean masks, checked low coefficient vanishing and automatic norm. Moment projection §3 (13) now fully covered by construction of the rooted polynomial with its actual support, both hinge bounds, coefficient bound and discrepancy transfer. The local certificate hypotheses are exactly the source definition of good roots. These are the two targeted category-B closures, not new research results.
+- Current registry: 489 confirmed, 491 registered (two pending). Coverage: 31 fully, 49 partially, 3 conditionally, zero unverified, 2 open. The later ratio and arithmetic margin candidates are NOT included in the full build evidence at e453b4a.
