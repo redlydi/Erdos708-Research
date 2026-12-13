@@ -109,3 +109,4 @@ import Erdos708.HyperforestCertificate
 import Erdos708.FourLabelCompletion
 import Erdos708.RemainingFiniteTransfer
 import Erdos708.ShortSieveCompletion
+import Erdos708.DensePdfCompletion

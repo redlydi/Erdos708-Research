@@ -358,3 +358,7 @@ The coverage obligation graph enumerates every non-complete non-open row and the
 ## Short upper sieve and exact quotient transport (pending)
 
 Four candidates formalize the uniform floor error, the finite Selberg square majorant including its R^4 floor error, and exact quotient transport for anchor and full-atom banks. The diagonal Selberg weight calculation and the logarithmic lower bound for the normalizer remain separate analytic obligations. No full sieve theorem is claimed.
+
+## Dense-band PDF visual review and exact finite constants (pending)
+
+The unchanged 11-page original PDF was recovered from the #314 diagnostic artifact (16672016394), rendered and visually inspected on all pages. Its exact formulas (3)–(5), (8)–(11), the three polynomial interval endpoints and the §5.2 Hall deficit are transcribed in the new module. Ten candidates address the source Cauchy bound, concentration, cubic and square mass bounds, general density elimination, all three numeric envelopes, refined v window, and Hall deficit. The original analytic floor-to-moment transfer, price localization, probability and 4/3 asymptotic assembly are not claimed verified. Wolfram independently evaluated the exact rational endpoints, but only Lean evidence will promote candidates.

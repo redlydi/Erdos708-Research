@@ -7723,5 +7723,128 @@
     "commit": null,
     "ci_run": null,
     "axioms": []
+  },
+  {
+    "id": "Erdos708.dense_pdf_cauchy_linear",
+    "lean_file": "Erdos708/DensePdfCompletion.lean",
+    "source": "reports/02-density/Erdos708-report-2026-11-26.pdf",
+    "location": "p.3 §2.1, source Cauchy upper bound used after the first moment",
+    "statement": "theorem dense_pdf_cauchy_linear (v : ℝ) (vp : 0 ≤ v) :\n    Real.sqrt ((v+v^2)/2) ≤ (3*v+1)/4",
+    "status": "UNVERIFIED",
+    "dependencies": [],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
+  },
+  {
+    "id": "Erdos708.dense_pdf_concentration_interval",
+    "lean_file": "Erdos708/DensePdfCompletion.lean",
+    "source": "reports/02-density/Erdos708-report-2026-11-26.pdf",
+    "location": "p.3 §2.1 (4), exact concentration interval from a candidate value and explicit floor error",
+    "statement": "theorem dense_pdf_concentration_interval (v F e : ℝ)\n    (fe : (1951/2000:ℝ) ≤ F) (fv : F ≤ v) (ee : e ≤ 1/4000)\n    (upper : F ≤ (3*v+1)/4-max (v-1) 0+e) :\n    (975/1000:ℝ) ≤ v ∧ v ≤ 1099/1000",
+    "status": "UNVERIFIED",
+    "dependencies": [],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
+  },
+  {
+    "id": "Erdos708.dense_pdf_cubic_mass",
+    "lean_file": "Erdos708/DensePdfCompletion.lean",
+    "source": "reports/02-density/Erdos708-report-2026-11-26.pdf",
+    "location": "p.4 §2.3, cubic Bonferroni mass term with the original constant c = .384",
+    "statement": "theorem dense_pdf_cubic_mass (r a : ℝ)\n    (ap : 0 ≤ a) (ar : a ≤ r) (au : a ≤ 693/1000) (ru : r ≤ 1099/1000) :\n    (384/1000:ℝ)*a^2 ≤ r^2/2-r^3/6",
+    "status": "UNVERIFIED",
+    "dependencies": [],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
+  },
+  {
+    "id": "Erdos708.dense_pdf_mass_square",
+    "lean_file": "Erdos708/DensePdfCompletion.lean",
+    "source": "reports/02-density/Erdos708-report-2026-11-26.pdf",
+    "location": "p.4 §2.3, complete-square lower bound with c=.384 and k=.217",
+    "statement": "theorem dense_pdf_mass_square (a l : ℝ) (ap : 0 ≤ a) (lp : 0 ≤ l) :\n    (384/1000:ℝ)*(max (a-l) 0)^2+l^2/2 ≥ (217/1000:ℝ)*a^2",
+    "status": "UNVERIFIED",
+    "dependencies": [],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
+  },
+  {
+    "id": "Erdos708.dense_pdf_joint_density_bound",
+    "lean_file": "Erdos708/DensePdfCompletion.lean",
+    "source": "reports/02-density/Erdos708-report-2026-11-26.pdf",
+    "location": "p.4 equations (8) and (10), full finite elimination of source S_A in the report's general density inequality",
+    "statement": "theorem dense_pdf_joint_density_bound (v r l D Ds T SA P F α lam e : ℝ)\n    (vl : 406/1000 ≤ v) (vu : v ≤ 1099/1000)\n    (lp : 0 ≤ l) (ru : r ≤ 1099/1000)\n    (mass : v-406/1000-l ≤ r) (rp : 0 ≤ r)\n    (lam1 : 1 ≤ lam) (eq : F = SA-P)\n    (moment : T+D ≤ v+v^2-2*lam*SA+lam^2*α)\n    (diag : Ds+l^2 ≤ D)\n    (penalty : r^2/2-r^3/6-(Ds+T)/2-e ≤ P)\n    (first : F ≤ SA-max (v-1) 0+e) :\n    lam*F ≤ (v+v^2+lam^2*α)/2-(217/1000:ℝ)*(v-406/1000)^2-\n      (lam-1)*max (v-1) 0+lam*e",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.dense_pdf_cubic_mass",
+      "Erdos708.dense_pdf_mass_square"
+    ],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
+  },
+  {
+    "id": "Erdos708.dense_pdf_half_density_envelope",
+    "lean_file": "Erdos708/DensePdfCompletion.lean",
+    "source": "reports/02-density/Erdos708-report-2026-11-26.pdf",
+    "location": "p.4 equation (9), exact endpoint maximum over the whole half-density interval",
+    "statement": "theorem dense_pdf_half_density_envelope (v : ℝ)\n    (lo : 975/1000 ≤ v) (hi : v ≤ 1099/1000) :\n    densePdfEnvelope v ≤ (1950186467/2000000000:ℝ)",
+    "status": "UNVERIFIED",
+    "dependencies": [],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
+  },
+  {
+    "id": "Erdos708.dense_pdf_actual_density_envelope",
+    "lean_file": "Erdos708/DensePdfCompletion.lean",
+    "source": "reports/02-density/Erdos708-report-2026-11-26.pdf",
+    "location": "p.5 Corollary 1, uniform polynomial maximum on [.949,1.093], exact margin for the 40/19 band",
+    "statement": "theorem dense_pdf_actual_density_envelope (v : ℝ)\n    (lo : 949/1000 ≤ v) (hi : v ≤ 1093/1000) :\n    densePdfEnvelope v-1/2 ≤ (948407227/2000000000:ℝ)",
+    "status": "UNVERIFIED",
+    "dependencies": [],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
+  },
+  {
+    "id": "Erdos708.dense_pdf_third_density_envelope",
+    "lean_file": "Erdos708/DensePdfCompletion.lean",
+    "source": "reports/02-density/Erdos708-report-2026-11-26.pdf",
+    "location": "p.5 Corollary 2, exact maximum for λ=49/20 and α≤1/3, attained at v=1",
+    "statement": "theorem dense_pdf_third_density_envelope (v : ℝ)\n    (lo : 786/1000 ≤ v) (hi : v ≤ 108/100) :\n    densePdfThirdEnvelope v ≤ (1442888441/1837500000:ℝ)",
+    "status": "UNVERIFIED",
+    "dependencies": [],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
+  },
+  {
+    "id": "Erdos708.dense_pdf_density_window",
+    "lean_file": "Erdos708/DensePdfCompletion.lean",
+    "source": "reports/02-density/Erdos708-report-2026-11-26.pdf",
+    "location": "p.5 Corollary 1, exact bound for v−1 under the refined Cauchy inequality (11)",
+    "statement": "theorem dense_pdf_density_window (d v F e : ℝ)\n    (dp : 0 ≤ d) (du : d ≤ 1) (dl : 19/20 ≤ d^2)\n    (lower : d^2-1/4000 ≤ F)\n    (upper : F ≤ d-(1-3*d/4)*(v-1)+e)\n    (err : e ≤ 1/100000) :\n    v ≤ 1093/1000",
+    "status": "UNVERIFIED",
+    "dependencies": [],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
+  },
+  {
+    "id": "Erdos708.dense_pdf_hall_deficit",
+    "lean_file": "Erdos708/DensePdfCompletion.lean",
+    "source": "reports/02-density/Erdos708-report-2026-11-26.pdf",
+    "location": "p.9 §5.2, Hall deficit bound after forbidding K points (for all real t≥0 and ρ≥1)",
+    "statement": "theorem dense_pdf_hall_deficit (t K ρ : ℝ) (tp : 0 ≤ t) (kp : 0 ≤ K) (r : 1 ≤ ρ) :\n    min t (max (K-(ρ-1)*t) 0) ≤ K/ρ",
+    "status": "UNVERIFIED",
+    "dependencies": [],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
   }
 ]
