@@ -1,5 +1,5 @@
 {
-  "basis": "7128f7b1a82d07638919b0cb7a798700a65e0a98",
+  "basis": "856acc9e34590afba36f9e2bd325bbfa6a29bb6b",
   "description": "Coverage obligation graph. Edges from rows to checked declarations are register evidence; blocker-family edges are explicit triage of written limitations, not asserted logical implications. Exact transitive Lean dependency graph is generated independently from kernel evidence in CI.",
   "nodes": [
     {
@@ -264,9 +264,12 @@
       "verified_declarations": [
         "Erdos708.anchor_single_bank",
         "Erdos708.anchor_family_transfer_of_bank_bounds",
-        "Erdos708.anchor_pair_bank_identity"
+        "Erdos708.anchor_pair_bank_identity",
+        "Erdos708.selberg_window_floor_error",
+        "Erdos708.selberg_square_upper",
+        "Erdos708.anchor_exact_profile_quotient"
       ],
-      "remaining": "Exact intersection of two banks with the same profile is the bank with their lcm modulus. Still need upper sieve (2) at H ≥ U, quotient identification for exact arithmetic profiles, and application to Theorem 4; singleton estimate uses residual witness.",
+      "remaining": "Exact arithmetic profile quotient and pair-bank lcm identity, uniform floor error and finite Selberg square upper estimate with R^4 remainder verified. Need explicit Selberg weight inversion/normalization and analytic lower bound for its normalizer, then upper sieve (2) and application to Theorem 4.",
       "blocker_families": [
         "short_uniform_sieve",
         "arithmetic_transport"
@@ -298,9 +301,10 @@
       "status": "PARTIALLY VERIFIED",
       "verified_declarations": [
         "Erdos708.atom_exact_exclusion_cost",
-        "Erdos708.full_atom_common_root_lcm"
+        "Erdos708.full_atom_common_root_lcm",
+        "Erdos708.atom_exact_quotient_bank"
       ],
-      "remaining": "Exact finite exclusion cost and common-root lcm bound are checked. The exact atom-profile quotient, uniform atom sieve, complete root-family comparison, rare exclusions and hinge assembly remain.",
+      "remaining": "Exact finite exclusion cost, common-root lcm and full atom-profile quotient checked. Uniform atom sieve, complete root-family comparison, rare exclusions and hinge assembly remain.",
       "blocker_families": [
         "short_uniform_sieve",
         "finite_combinatorial_assembly",

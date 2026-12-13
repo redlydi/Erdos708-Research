@@ -7721,13 +7721,17 @@
     "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
     "location": "§2 Lemma 1 (2), uniform real floor error used in the Selberg square expansion",
     "statement": "theorem selberg_window_floor_error (s H d : ℕ) (dp : 0 < d) :\n    |(countLevel (window s H) d:ℝ)-(H:ℝ)/d| ≤ 1",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.countLevel_window_error"
     ],
-    "commit": null,
-    "ci_run": null,
-    "axioms": []
+    "commit": "52d1baaa31951ad063c794fa4613e2fab9c5357a",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49104854386",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   {
     "id": "Erdos708.selberg_square_upper",
@@ -7735,13 +7739,17 @@
     "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
     "location": "§2 Lemma 1 (2), Selberg square majorant with the complete finite floor-error estimate",
     "statement": "theorem selberg_square_upper (s H R : ℕ) (P : Finset ℕ) (w : ℕ → ℝ)\n    (one : 1 ≤ R) (wone : w 1 = 1)\n    (support : ∀ d ∈ Icc 2 R, ∃ p ∈ P, p ∣ d)\n    (cap : ∀ d ∈ Icc 1 R, |w d| ≤ (d:ℝ)) :\n    ((siftRows (window s H) P).card:ℝ) ≤\n      (H:ℝ)*(∑ d ∈ Icc 1 R, ∑ e ∈ Icc 1 R, w d*w e/((d.lcm e:ℕ):ℝ))+\n        (R:ℝ)^4",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.selberg_window_floor_error"
     ],
-    "commit": null,
-    "ci_run": null,
-    "axioms": []
+    "commit": "52d1baaa31951ad063c794fa4613e2fab9c5357a",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49104854386",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   {
     "id": "Erdos708.anchor_exact_profile_quotient",
@@ -7749,11 +7757,15 @@
     "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
     "location": "§3, exact h-profile quotient identity for one bank (all forbidden primes coprime to the extra label)",
     "statement": "theorem anchor_exact_profile_quotient (s M h d : ℕ) (P : Finset ℕ)\n    (hp : 0 < h) (dp : 0 < d)\n    (prime : ∀ p ∈ P, p.Prime) (free : ∀ p ∈ P, ¬p ∣ d) :\n    ((window s M).filter (fun b => h*d ∣ b ∧ ∀ p ∈ P, ¬ p ∣ b/h)).card =\n      (siftRows (Ioc (s/(h*d)) ((s+M)/(h*d))) P).card",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [],
-    "commit": null,
-    "ci_run": null,
-    "axioms": []
+    "commit": "52d1baaa31951ad063c794fa4613e2fab9c5357a",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49104854386",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   {
     "id": "Erdos708.atom_exact_quotient_bank",
@@ -7761,13 +7773,17 @@
     "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
     "location": "§4, exact valuation bank quotient with additional forbidden bases (finite cardinal identity)",
     "statement": "theorem atom_exact_quotient_bank (s M k : ℕ) (P : Finset ℕ) (kp : 0 < k) :\n    ((window s M).filter (fun b => k ∣ b ∧ k.Coprime (b/k) ∧\n      ∀ p ∈ P, ¬ p ∣ b/k)).card =\n      (siftRows (Ioc (s/k) ((s+M)/k)) (k.primeFactors ∪ P)).card",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.unitary_profile_iff"
     ],
-    "commit": null,
-    "ci_run": null,
-    "axioms": []
+    "commit": "52d1baaa31951ad063c794fa4613e2fab9c5357a",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49104854386",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   {
     "id": "Erdos708.dense_pdf_cauchy_linear",

@@ -407,9 +407,12 @@
     "declarations": [
       "Erdos708.anchor_single_bank",
       "Erdos708.anchor_family_transfer_of_bank_bounds",
-      "Erdos708.anchor_pair_bank_identity"
+      "Erdos708.anchor_pair_bank_identity",
+      "Erdos708.selberg_window_floor_error",
+      "Erdos708.selberg_square_upper",
+      "Erdos708.anchor_exact_profile_quotient"
     ],
-    "limitations": "Exact intersection of two banks with the same profile is the bank with their lcm modulus. Still need upper sieve (2) at H ≥ U, quotient identification for exact arithmetic profiles, and application to Theorem 4; singleton estimate uses residual witness."
+    "limitations": "Exact arithmetic profile quotient and pair-bank lcm identity, uniform floor error and finite Selberg square upper estimate with R^4 remainder verified. Need explicit Selberg weight inversion/normalization and analytic lower bound for its normalizer, then upper sieve (2) and application to Theorem 4."
   },
   {
     "id": "erdos708-anchor-family-transfer-5",
@@ -444,9 +447,10 @@
     "status": "PARTIALLY VERIFIED",
     "declarations": [
       "Erdos708.atom_exact_exclusion_cost",
-      "Erdos708.full_atom_common_root_lcm"
+      "Erdos708.full_atom_common_root_lcm",
+      "Erdos708.atom_exact_quotient_bank"
     ],
-    "limitations": "Exact finite exclusion cost and common-root lcm bound are checked. The exact atom-profile quotient, uniform atom sieve, complete root-family comparison, rare exclusions and hinge assembly remain."
+    "limitations": "Exact finite exclusion cost, common-root lcm and full atom-profile quotient checked. Uniform atom sieve, complete root-family comparison, rare exclusions and hinge assembly remain."
   },
   {
     "id": "erdos708-density-adaptive-square-root-1",

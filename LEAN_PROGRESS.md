@@ -374,3 +374,7 @@ Three independent candidates express the gcd–totient identity, the full finite
 ## Dense PDF scoped audit
 
 [Lean CI #326](https://github.com/redlydi/Erdos708-Research/actions/runs/49104713834) built and independently audited all ten DensePdfCompletion declarations, with unchanged proof blob from `9a25b6d`. All six formerly unverified report groups now have checked components. No whole group or priority analytic target is promoted. 457 of 464 registered declarations have kernel evidence. The aggregate failed in older revisions of the separate sieve modules; the last fully successful checkpoint remains 435 declarations.
+
+## Short sieve scoped audit
+
+[Lean CI #330](https://github.com/redlydi/Erdos708-Research/actions/runs/49104854386) independently built and audited all four ShortSieveCompletion declarations at `52d1baa`, including exact anchor and full-atom quotient identification and the finite Selberg square upper bound. The aggregate failed in the separate Selberg diagonalization module. 461 of 464 declarations have evidence; no full report group or priority analytic target promoted.

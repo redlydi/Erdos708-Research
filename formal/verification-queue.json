@@ -223,85 +223,85 @@
         "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
         "location": "§2 Lemma 1 (2), uniform real floor error used in the Selberg square expansion",
         "declaration": "selberg_window_floor_error",
-        "state": "candidate written; kernel evidence pending"
+        "state": "kernel evidence confirmed"
       },
       {
         "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
         "location": "§2 Lemma 1 (2), Selberg square majorant with the complete finite floor-error estimate",
         "declaration": "selberg_square_upper",
-        "state": "candidate written; kernel evidence pending"
+        "state": "kernel evidence confirmed"
       },
       {
         "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
         "location": "§3, exact h-profile quotient identity for one bank (all forbidden primes coprime to the extra label)",
         "declaration": "anchor_exact_profile_quotient",
-        "state": "candidate written; kernel evidence pending"
+        "state": "kernel evidence confirmed"
       },
       {
         "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
         "location": "§4, exact valuation bank quotient with additional forbidden bases (finite cardinal identity)",
         "declaration": "atom_exact_quotient_bank",
-        "state": "candidate written; kernel evidence pending"
+        "state": "kernel evidence confirmed"
       },
       {
         "source": "reports/02-density/Erdos708-report-2026-11-26.pdf",
         "location": "p.3 §2.1, source Cauchy upper bound used after the first moment",
         "declaration": "dense_pdf_cauchy_linear",
-        "state": "candidate written; kernel evidence pending"
+        "state": "kernel evidence confirmed"
       },
       {
         "source": "reports/02-density/Erdos708-report-2026-11-26.pdf",
         "location": "p.3 §2.1 (4), exact concentration interval from a candidate value and explicit floor error",
         "declaration": "dense_pdf_concentration_interval",
-        "state": "candidate written; kernel evidence pending"
+        "state": "kernel evidence confirmed"
       },
       {
         "source": "reports/02-density/Erdos708-report-2026-11-26.pdf",
         "location": "p.4 §2.3, cubic Bonferroni mass term with the original constant c = .384",
         "declaration": "dense_pdf_cubic_mass",
-        "state": "candidate written; kernel evidence pending"
+        "state": "kernel evidence confirmed"
       },
       {
         "source": "reports/02-density/Erdos708-report-2026-11-26.pdf",
         "location": "p.4 §2.3, complete-square lower bound with c=.384 and k=.217",
         "declaration": "dense_pdf_mass_square",
-        "state": "candidate written; kernel evidence pending"
+        "state": "kernel evidence confirmed"
       },
       {
         "source": "reports/02-density/Erdos708-report-2026-11-26.pdf",
         "location": "p.4 equations (8) and (10), full finite elimination of source S_A in the report's general density inequality",
         "declaration": "dense_pdf_joint_density_bound",
-        "state": "candidate written; kernel evidence pending"
+        "state": "kernel evidence confirmed"
       },
       {
         "source": "reports/02-density/Erdos708-report-2026-11-26.pdf",
         "location": "p.4 equation (9), exact endpoint maximum over the whole half-density interval",
         "declaration": "dense_pdf_half_density_envelope",
-        "state": "candidate written; kernel evidence pending"
+        "state": "kernel evidence confirmed"
       },
       {
         "source": "reports/02-density/Erdos708-report-2026-11-26.pdf",
         "location": "p.5 Corollary 1, uniform polynomial maximum on [.949,1.093], exact margin for the 40/19 band",
         "declaration": "dense_pdf_actual_density_envelope",
-        "state": "candidate written; kernel evidence pending"
+        "state": "kernel evidence confirmed"
       },
       {
         "source": "reports/02-density/Erdos708-report-2026-11-26.pdf",
         "location": "p.5 Corollary 2, exact maximum for λ=49/20 and α≤1/3, attained at v=1",
         "declaration": "dense_pdf_third_density_envelope",
-        "state": "candidate written; kernel evidence pending"
+        "state": "kernel evidence confirmed"
       },
       {
         "source": "reports/02-density/Erdos708-report-2026-11-26.pdf",
         "location": "p.5 Corollary 1, exact bound for v−1 under the refined Cauchy inequality (11)",
         "declaration": "dense_pdf_density_window",
-        "state": "candidate written; kernel evidence pending"
+        "state": "kernel evidence confirmed"
       },
       {
         "source": "reports/02-density/Erdos708-report-2026-11-26.pdf",
         "location": "p.9 §5.2, Hall deficit bound after forbidding K points (for all real t≥0 and ρ≥1)",
         "declaration": "dense_pdf_hall_deficit",
-        "state": "candidate written; kernel evidence pending"
+        "state": "kernel evidence confirmed"
       },
       {
         "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
@@ -485,7 +485,7 @@
         "id": "erdos708-anchor-family-transfer-4",
         "result": "Theorem 4 for exact profiles",
         "status": "PARTIALLY VERIFIED",
-        "remaining": "Exact intersection of two banks with the same profile is the bank with their lcm modulus. Still need upper sieve (2) at H ≥ U, quotient identification for exact arithmetic profiles, and application to Theorem 4; singleton estimate uses residual witness."
+        "remaining": "Exact arithmetic profile quotient and pair-bank lcm identity, uniform floor error and finite Selberg square upper estimate with R^4 remainder verified. Need explicit Selberg weight inversion/normalization and analytic lower bound for its normalizer, then upper sieve (2) and application to Theorem 4."
       },
       {
         "id": "erdos708-anchor-family-transfer-5",
@@ -497,7 +497,7 @@
         "id": "erdos708-capped-prime-power-atoms-2",
         "result": "Full-atom transfer",
         "status": "PARTIALLY VERIFIED",
-        "remaining": "Exact finite exclusion cost and common-root lcm bound are checked. The exact atom-profile quotient, uniform atom sieve, complete root-family comparison, rare exclusions and hinge assembly remain."
+        "remaining": "Exact finite exclusion cost, common-root lcm and full atom-profile quotient checked. Uniform atom sieve, complete root-family comparison, rare exclusions and hinge assembly remain."
       },
       {
         "id": "erdos708-density-adaptive-square-root-1",
@@ -921,9 +921,9 @@
     }
   ],
   "confirmed_checkpoint": {
-    "commit": "7128f7b1a82d07638919b0cb7a798700a65e0a98",
-    "ci": "https://github.com/redlydi/Erdos708-Research/actions/runs/49104713834",
-    "verified": 457,
+    "commit": "856acc9e34590afba36f9e2bd325bbfa6a29bb6b",
+    "ci": "https://github.com/redlydi/Erdos708-Research/actions/runs/49104854386",
+    "verified": 461,
     "registered": 464,
     "coverage_counts": {
       "FORMALLY VERIFIED": 29,
@@ -931,6 +931,6 @@
       "CONDITIONALLY VERIFIED": 4,
       "OPEN": 2
     },
-    "scope": "435 full + 12 and 10 scoped; aggregate current build pending"
+    "scope": "435 full + 26 scoped; aggregate current build pending"
   }
 }

@@ -235,9 +235,12 @@
       "Erdos708.real_window_sieve",
       "Erdos708.anchor_sieve_asymptotic",
       "Erdos708.anchor_single_bank",
-      "Erdos708.anchor_pair_bank_identity"
+      "Erdos708.anchor_pair_bank_identity",
+      "Erdos708.selberg_window_floor_error",
+      "Erdos708.selberg_square_upper",
+      "Erdos708.anchor_exact_profile_quotient"
     ],
-    "next_goal": "Prove upper sieve (2) for quotient length H ≥ U and exact arithmetic profile quotient by hqd. The pair-bank lcm identity is verified. Apply the singleton lower bound and pair estimate to Theorem 4.",
+    "next_goal": "Exact singleton quotient and pair-bank lcm identity and finite Selberg square upper estimate are verified. Complete explicit Selberg weight inversion and normalizer lower bound, then upper sieve (2) and apply to Theorem 4.",
     "required_inputs": [],
     "commit": "8e12b4dc0b87739913aa15a761010861c0563633",
     "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49086456599"
