@@ -48,4 +48,6 @@ theorem signed_band_moment_reserve_unconditional (S : Finset ι) (p V D : ι →
   rw [first,second,third] at cs
   exact signed_band_moment_reserve S p V D pos dp vp cs
 
+end
+
 end Erdos708
