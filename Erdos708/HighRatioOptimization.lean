@@ -219,9 +219,9 @@ theorem normalized_high_ratio_optimum (H R : Finset (Finset ℕ))
     rw [cost y yr,cost _ r] at e
     simpa [ν,pack] using e
   · have count {α : Type} (s : Finset α) (p : α → Prop) [DecidablePred p] :
-        (s.filter p).card = ∑ i ∈ s, if p i then 1 else 0 := by
+        (s.filter p).card = ∑ i ∈ s, if p i then (1 : ℕ) else 0 := by
         rw [← sum_filter]
-        simp only [sum_const,nsmul_eq_mul,mul_one]
+        simp
     rw [count] at sparse
     simp only [Fintype.sum_sum_type,Fintype.card_option,Fintype.card_coe] at sparse
     change (∑ i : H, if 0 < μ i then 1 else 0) +

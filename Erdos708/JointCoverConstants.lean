@@ -150,9 +150,9 @@ theorem joint_arithmetic_obstruction_margins (x : ℝ) (xp : 0 < x) :
   have ex (t : ℝ) : HasDerivAt (fun z : ℝ => Real.exp (-z)) (-Real.exp (-t)) t := by
     convert (Real.hasDerivAt_exp (-t)).comp t ((hasDerivAt_id t).neg) using 1 <;> ring
   have p2 (a t : ℝ) : HasDerivAt (fun z : ℝ => a*z^2) (2*a*t) t := by
-    convert ((hasDerivAt_id t).pow 2).const_mul a using 1 <;> ring
+    convert ((hasDerivAt_id t).mul (hasDerivAt_id t)).const_mul a using 1 <;> ring
   have p3 (a t : ℝ) : HasDerivAt (fun z : ℝ => a*z^3) (3*a*t^2) t := by
-    convert ((hasDerivAt_id t).pow 3).const_mul a using 1 <;> ring
+    convert (((hasDerivAt_id t).mul (hasDerivAt_id t)).mul (hasDerivAt_id t)).const_mul a using 1 <;> ring
   have d₀ (t : ℝ) : HasDerivAt g₀ (g₁ t) t := by
     convert ((((lin (4/5) (-1) t).add ((ex t).mul (lin (1/5) 1 t))).sub
       (p2 (3/10) t)).add (p3 (1/15) t)) using 1 <;> simp [g₀,g₁] <;> ring
@@ -171,7 +171,7 @@ theorem joint_arithmetic_obstruction_margins (x : ℝ) (xp : 0 < x) :
         rw [interior_Ici] at hy
         rw [(df y).deriv]
         exact hp y hy)
-    have h := mono (show (0:ℝ) ∈ Set.Ici 0 from le_rfl) (show t ∈ Set.Ici 0 from tp.le) tp
+    have h := mono (show (0:ℝ) ∈ Set.Ici 0 from Set.mem_Ici.mpr (le_refl (0:ℝ))) (show t ∈ Set.Ici 0 from tp.le) tp
     rwa [z] at h
   have a₄ (t : ℝ) (tp : 0<t) : 0<g₄ t := by dsimp [g₄]; positivity
   have a₃ := step g₃ g₄ d₃ (by norm_num [g₃]) a₄
