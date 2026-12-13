@@ -78,3 +78,8 @@ The [mixed-anchor finite reductions](../Erdos708/MixedAnchorReduction.lean) also
 [Joint-cover numerical margins](../Erdos708/JointCoverConstants.lean), [finite signed transfer and variance](../Erdos708/FiniteSignedTransfer.lean), and [stopping-prefix structure](../Erdos708/StoppingPrefix.lean) passed the [scoped kernel and dependency audit](https://github.com/redlydi/Erdos708-Research/actions/runs/49097484715). The full branch build at that commit failed in AnchoredOverlap. Integral and asymptotic applications are not certified by these finite components.
 
 [Anchored overlap finite gluing and layer payment](../Erdos708/AnchoredOverlap.lean) passed the [scoped kernel and dependency audit](https://github.com/redlydi/Erdos708-Research/actions/runs/49097708995). Arithmetic certificate construction and transfer remain separate.
+
+
+### December 13: finite Stage 4 and rank components
+
+The [full 400-declaration build](https://github.com/redlydi/Erdos708-Research/actions/runs/49098011933) verifies the finite sandwich, exact joint-cover constants, signed transfer identities and weighted reserve, anchored overlap gluing, stopping prefixes and significant-rank finite configuration. These certify finite components, not the full asymptotic report groups. See [coverage](report-coverage.md) for remaining inputs.

@@ -290,3 +290,11 @@ At `00a4761`, the [scoped audit](https://github.com/redlydi/Erdos708-Research/ac
 ## Anchored overlap checkpoint
 
 Seven further declarations in AnchoredOverlap passed the [scoped audit](https://github.com/redlydi/Erdos708-Research/actions/runs/49097708995) at `7a5302e`. The module blob is unchanged. The overall build at that commit failed in SignedReserveCompletion, with a section-closing error; it has since been corrected and awaits aggregate CI. There are 397 verified of 400 registered declarations. No full report-group or research-target status is upgraded on the basis of this finite overlap package alone.
+
+## Full 400-declaration checkpoint
+
+The [complete build and audit](https://github.com/redlydi/Erdos708-Research/actions/runs/49098011933) at `152583a` passed all 400 declarations, including the unconditional weighted moment reserve and the two significant-rank finite results. The three newer Stage4Arithmetic declarations remain pending until their own full CI. The register now distinguishes 400 verified and three pending. Six groups have advanced from unverified to partial in this cycle; no complete group or selected research target is promoted.
+
+### Source inventory scope
+
+All 46 reports were inspected for coverage inventory (45 Markdown files and the extracted text of the 11-page PDF). The 85 indexed groups remain tracked. This was a structural and targeted mathematical review, not a full proof-by-proof source audit; some PDF equation glyphs could not be checked visually. The explicit dense-band numerical bounds and 4/3 audit in that PDF remain unverified. The remaining unverified groups and missing dependencies are listed in the coverage register. The original open problems are unchanged.

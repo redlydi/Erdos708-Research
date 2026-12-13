@@ -532,9 +532,12 @@
     "source": "reports/03-transfer/erdos708-significant-rank-separation.md",
     "location": "§§2–8,10",
     "result": "Significant-rank separation",
-    "status": "UNVERIFIED",
-    "declarations": [],
-    "limitations": "The significant and total rank bounds, rare separation, fixed-power compression and price tail remain."
+    "status": "PARTIALLY VERIFIED",
+    "declarations": [
+      "Erdos708.significant_rank_abstract_configuration",
+      "Erdos708.significant_rank_pruning_margin"
+    ],
+    "limitations": "The exact regular-type configuration (all natural multiplicities) and uniform real pruning inequality are checked. Arithmetic significant and total rank bounds, rare separation, growing/fixed rank compression and price-tail tightness remain."
   },
   {
     "id": "erdos708-slow-density-and-fixed-gap-1",
@@ -1005,8 +1008,9 @@
       "Erdos708.signed_one_sided_count_transfer",
       "Erdos708.signed_band_transfer_finite",
       "Erdos708.signed_band_hinge_gap",
-      "Erdos708.signed_band_moment_reserve"
+      "Erdos708.signed_band_moment_reserve",
+      "Erdos708.signed_band_moment_reserve_unconditional"
     ],
-    "limitations": "The finite polynomial sandwich and coefficient estimates, exact source-selection slack, signed unit-count transfer, finite band comparison, hinge gap, moment-reserve implication and explicit strict margins are checked. The arithmetic identification of the polynomial transfer, asymptotic band theorem and general projection obstruction remain; the Cauchy premise of the moment reserve is being discharged separately."
+    "limitations": "The finite polynomial sandwich and coefficient estimates, exact source-selection slack, signed unit-count transfer, finite band comparison, hinge gap, moment-reserve inequality (with weighted Cauchy–Schwarz proved) and explicit strict margins are checked. The arithmetic identification of the polynomial transfer, asymptotic band theorem and general projection obstruction remain."
   }
 ]
