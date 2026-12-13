@@ -95,7 +95,9 @@
       ],
       "remaining": "The finite deletion-obstruction calculation is checked; signed fourth-order and arithmetic heavy/light examples remain.",
       "remaining_obligation_count_rough": 1,
-      "candidate_declarations": [],
+      "candidate_declarations": [
+        "Erdos708.joint_arithmetic_obstruction_margins"
+      ],
       "shared_blockers": [
         "arithmetic_transport",
         "source_obstruction"

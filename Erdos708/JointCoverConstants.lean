@@ -1,5 +1,7 @@
 import Erdos708.WeightedExponential
 import Mathlib.Data.Nat.Factorial.Basic
+import Mathlib.Analysis.Calculus.Deriv.MeanValue
+import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 
 namespace Erdos708
 open Finset
@@ -131,6 +133,64 @@ theorem stage4_projection_obstruction_margin :
     nlinarith only [mul_nonneg (show 0 ≤ Real.log (37/36)-1/37 by linarith)
       (show 0 ≤ Real.log (37/36)+1/37 by linarith)]
   nlinarith only [b]
+
+/-- §4.1–4.2, the strict analytic margins in the two original arithmetic
+obstructions. The first is the fourth-order Taylor remainder, not a
+numerical approximation. The second is the exact heavy/light separation. -/
+theorem joint_arithmetic_obstruction_margins (x : ℝ) (xp : 0 < x) :
+    (3:ℝ)*x^2/10-x^3/15 < 4*x/5-1+Real.exp (-x)*(1+x/5) ∧
+    (26:ℝ)/100*(Real.log (37/36))^2/2 > 1/400000 := by
+  let g₀ := fun t : ℝ => 4/5*t+(-1)+Real.exp (-t)*(1/5*t+1)-3/10*t^2+1/15*t^3
+  let g₁ := fun t : ℝ => 4/5-Real.exp (-t)*(1/5*t+4/5)-3/5*t+1/5*t^2
+  let g₂ := fun t : ℝ => Real.exp (-t)*(1/5*t+3/5)-3/5+2/5*t
+  let g₃ := fun t : ℝ => -(Real.exp (-t)*(1/5*t+2/5))+2/5
+  let g₄ := fun t : ℝ => Real.exp (-t)*(1/5*t+1/5)
+  have lin (a b t : ℝ) : HasDerivAt (fun z : ℝ => a*z+b) a t := by
+    simpa using ((hasDerivAt_id t).const_mul a).add_const b
+  have ex (t : ℝ) : HasDerivAt (fun z : ℝ => Real.exp (-z)) (-Real.exp (-t)) t := by
+    convert (Real.hasDerivAt_exp (-t)).comp t ((hasDerivAt_id t).neg) using 1 <;> ring
+  have p2 (a t : ℝ) : HasDerivAt (fun z : ℝ => a*z^2) (2*a*t) t := by
+    convert ((hasDerivAt_id t).pow 2).const_mul a using 1 <;> ring
+  have p3 (a t : ℝ) : HasDerivAt (fun z : ℝ => a*z^3) (3*a*t^2) t := by
+    convert ((hasDerivAt_id t).pow 3).const_mul a using 1 <;> ring
+  have d₀ (t : ℝ) : HasDerivAt g₀ (g₁ t) t := by
+    convert ((((lin (4/5) (-1) t).add ((ex t).mul (lin (1/5) 1 t))).sub
+      (p2 (3/10) t)).add (p3 (1/15) t)) using 1 <;> simp [g₀,g₁] <;> ring
+  have d₁ (t : ℝ) : HasDerivAt g₁ (g₂ t) t := by
+    convert ((((hasDerivAt_const t (4/5:ℝ)).sub ((ex t).mul (lin (1/5) (4/5) t))).sub
+      ((hasDerivAt_id t).const_mul (3/5))).add (p2 (1/5) t)) using 1 <;> simp [g₁,g₂] <;> ring
+  have d₂ (t : ℝ) : HasDerivAt g₂ (g₃ t) t := by
+    convert ((((ex t).mul (lin (1/5) (3/5) t)).sub_const (3/5)).add
+      ((hasDerivAt_id t).const_mul (2/5))) using 1 <;> simp [g₂,g₃] <;> ring
+  have d₃ (t : ℝ) : HasDerivAt g₃ (g₄ t) t := by
+    convert (((ex t).mul (lin (1/5) (2/5) t)).neg.add_const (2/5)) using 1 <;> simp [g₃,g₄] <;> ring
+  have step (f f' : ℝ → ℝ) (df : ∀ t, HasDerivAt f (f' t) t)
+      (z : f 0=0) (hp : ∀ t, 0<t → 0<f' t) (t : ℝ) (tp : 0<t) : 0<f t := by
+    have mono := strictMonoOn_of_deriv_pos (convex_Ici (0:ℝ))
+      (fun y _ => (df y).continuousAt.continuousWithinAt) (fun y hy => by
+        rw [interior_Ici] at hy
+        rw [(df y).deriv]
+        exact hp y hy)
+    have h := mono (show (0:ℝ) ∈ Set.Ici 0 from le_rfl) (show t ∈ Set.Ici 0 from tp.le) tp
+    rwa [z] at h
+  have a₄ (t : ℝ) (tp : 0<t) : 0<g₄ t := by dsimp [g₄]; positivity
+  have a₃ := step g₃ g₄ d₃ (by norm_num [g₃]) a₄
+  have a₂ := step g₂ g₃ d₂ (by norm_num [g₂]) a₃
+  have a₁ := step g₁ g₂ d₁ (by norm_num [g₁]) a₂
+  have a₀ := step g₀ g₁ d₀ (by norm_num [g₀]) a₁ x xp
+  constructor
+  · dsimp [g₀] at a₀
+    linarith only [a₀]
+  · have a := Real.log_le_sub_one_of_pos (by norm_num : (0:ℝ) < 36/37)
+    have e : Real.log (36/37) = -Real.log (37/36) := by
+      rw [← Real.log_inv]
+      congr 1
+      norm_num
+    rw [e] at a
+    have b : (1/37:ℝ)^2 ≤ (Real.log (37/36))^2 := by
+      nlinarith only [mul_nonneg (show 0 ≤ Real.log (37/36)-1/37 by linarith)
+        (show 0 ≤ Real.log (37/36)+1/37 by linarith)]
+    nlinarith only [b]
 
 end
 

@@ -8436,5 +8436,17 @@
     "axioms": [],
     "commit": null,
     "ci_run": null
+  },
+  {
+    "id": "Erdos708.joint_arithmetic_obstruction_margins",
+    "lean_file": "Erdos708/JointCoverConstants.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§§4.1–4.2 strict analytic Taylor and heavy/light margins",
+    "statement": "theorem joint_arithmetic_obstruction_margins (x : ℝ) (xp : 0 < x) :\n    (3:ℝ)*x^2/10-x^3/15 < 4*x/5-1+Real.exp (-x)*(1+x/5) ∧\n    (26:ℝ)/100*(Real.log (37/36))^2/2 > 1/400000",
+    "dependencies": [],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
   }
 ]

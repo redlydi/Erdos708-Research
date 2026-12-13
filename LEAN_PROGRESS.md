@@ -428,3 +428,5 @@ The actual Boolean-mask three-way equivalence of the high-moment report, Theorem
 - CI #382 independently built `ExactFarkas` and kernel/dependency-audited both finite and indexed Farkas alternatives. 483 verified declarations; full build remained blocked by `HighMomentIntegration` and `RobustComparison`. Their Boolean simplifications, parser and telescope proof repairs follow in this commit.
 
 - CI #383 checked `boolean_high_cone_inversion` and `boolean_reduced_high_cone` in addition to the two Farkas declarations. 485 verified. Added actual normalized ratio LP optimization using the existing box sparsification theorem after a strictly positive equality-adjusted objective and compact sublevel scaling. This last candidate is not yet verified.
+
+- Implemented the original fourth-order strict Taylor margin and exact heavy/light logarithmic separation in `joint_arithmetic_obstruction_margins`. Pending kernel evidence; canonical prime-band limits and actual matched heavy/light measure are still required for §§4.1–4.2.
