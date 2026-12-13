@@ -21,7 +21,9 @@ theorem anchor_weighted_hypergraph_capacity {ι : Type*}
       obtain ⟨p,hp⟩ := nonempty e he
       have b := single_le_sum (s := P)
         (f := fun p => if p ∈ D e then l e else 0)
-        (fun j _ => by split_ifs <;> first | exact lp e he | exact le_rfl) (sub e he hp)
+        (fun j _ => by
+          change 0 ≤ if j ∈ D e then l e else 0
+          by_cases t : j ∈ D e <;> simp [t,lp e he]) (sub e he hp)
       simpa only [if_pos hp] using b
     _ = ∑ p ∈ P, ∑ e ∈ F, if p ∈ D e then l e else 0 := sum_comm
     _ ≤ P.sum w := sum_le_sum cap
@@ -75,10 +77,10 @@ theorem anchor_weighted_hypergraph_penalty {ι β : Type*} [DecidableEq β]
   rw [sum_congr rfl eq] at total
   exact total
 
-theorem anchor_convex_payment (Δ S W λ ε : ℝ)
-    (lp : 0 ≤ λ) (lu : λ ≤ 1)
-    (base : S-ε ≤ Δ) (extra : W ≤ λ*Δ) :
-    S+W-((1-λ)*ε+λ*S) ≤ Δ := by
+theorem anchor_convex_payment (Δ S W lam ε : ℝ)
+    (lp : 0 ≤ lam) (lu : lam ≤ 1)
+    (base : S-ε ≤ Δ) (extra : W ≤ lam*Δ) :
+    S+W-((1-lam)*ε+lam*S) ≤ Δ := by
   have h := mul_le_mul_of_nonneg_left base (sub_nonneg.mpr lu)
   nlinarith only [h,extra]
 

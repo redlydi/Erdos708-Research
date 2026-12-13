@@ -7290,7 +7290,7 @@
     "lean_file": "Erdos708/AnchorPaymentCompletion.lean",
     "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
     "location": "§5.1 equation (13), convex splitting of one penalty without double counting",
-    "statement": "theorem anchor_convex_payment (Δ S W λ ε : ℝ)\n    (lp : 0 ≤ λ) (lu : λ ≤ 1)\n    (base : S-ε ≤ Δ) (extra : W ≤ λ*Δ) :\n    S+W-((1-λ)*ε+λ*S) ≤ Δ",
+    "statement": "theorem anchor_convex_payment (Δ S W lam ε : ℝ)\n    (lp : 0 ≤ lam) (lu : lam ≤ 1)\n    (base : S-ε ≤ Δ) (extra : W ≤ lam*Δ) :\n    S+W-((1-lam)*ε+lam*S) ≤ Δ",
     "status": "UNVERIFIED",
     "dependencies": [],
     "commit": null,
