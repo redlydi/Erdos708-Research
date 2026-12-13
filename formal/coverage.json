@@ -479,9 +479,15 @@
     "source": "reports/03-transfer/erdos708-mixed-anchor-compensation.md",
     "location": "§§1–9",
     "result": "Mixed anchors and compensation",
-    "status": "UNVERIFIED",
-    "declarations": [],
-    "limitations": "The counterexample, mixed conditional tail, two-block lemma and rank elimination remain."
+    "status": "PARTIALLY VERIFIED",
+    "declarations": [
+      "Erdos708.mixed_anchor_selection",
+      "Erdos708.mixed_rank_removal_margin",
+      "Erdos708.mixed_rank_from_price_cap",
+      "Erdos708.mixed_compensation_bad_rows",
+      "Erdos708.mixed_positive_synthesis"
+    ],
+    "limitations": "The saturated two-block anchor selection, deletion margin, residual rank bound, bad-row decomposition and finite positive synthesis are checked; the original arithmetic counterexample, conditional tail estimates and asymptotic rank elimination remain."
   },
   {
     "id": "erdos708-relative-prefix-compression-1",

@@ -266,3 +266,7 @@ Added uniqueness of the first critical even suffix, the finite averaging identit
 ## Independently audited checkpoint (13 December 2026)
 
 At `6e25d06`, the [scoped audit](https://github.com/redlydi/Erdos708-Research/actions/runs/49094538354) accepted 38 new declarations in five independently built modules, checking registered statements and transitive dependencies. The aggregate build failed in CentralSeparation and MixedAnchorReduction; no global CI success is claimed. The source blobs of the five audited modules are unchanged at the registry update. The register records 356 verified of 366 declarations, with ten pending. Ten report groups move to partial verification; the 15 selected target statuses and both open problems remain unchanged. A scoped audit step was added to preserve evidence from successful modules without suppressing aggregate build failures.
+
+### Mixed-anchor checkpoint
+
+Five further declarations passed the scoped audit at `b5aad0b` ([CI](https://github.com/redlydi/Erdos708-Research/actions/runs/49094594442)), with unchanged module blob. Confirmed: 361 of 366 declarations; five remain pending. The mixed-anchor report moves to partial verification. Aggregate CI at this checkpoint still failed in CentralSeparation.

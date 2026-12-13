@@ -62,3 +62,5 @@ The scoped kernel and transitive dependency audit at `6e25d06` accepted 38 new d
 - [XOR obstructions](../Erdos708/XorObstructions.lean), [XOR and trigger bounds](../Erdos708/XorAndTriggerBounds.lean), [XOR certificate core](../Erdos708/XorCertificateCore.lean): exact rational witnesses, critical suffix and finite inequalities with their explicit inputs.
 - [Grouped and bank bounds](../Erdos708/GroupAndBankBounds.lean): finite Hall estimates, prime-bank minimum, numerical local-lemma criteria.
 - [Dense and rare payments](../Erdos708/DenseAndRarePayments.lean): mixed triple, rare payment identities and triangle LP gap.
+
+The [mixed-anchor finite reductions](../Erdos708/MixedAnchorReduction.lean) also passed the scoped audit at `b5aad0b` ([CI](https://github.com/redlydi/Erdos708-Research/actions/runs/49094594442)). Their asymptotic applications remain incomplete.

@@ -4,7 +4,7 @@ Each row covers the named result or group only. Shared lemmas appear under more 
 
 A proof link on a partial row covers only a component. A conditional row links a checked implication and lists the inputs still required for the application. An unverified row makes no judgment about the written proof.
 
-4 conditionally verified · 29 formally verified · 2 open · 32 partially verified · 18 unverified
+4 conditionally verified · 29 formally verified · 2 open · 33 partially verified · 17 unverified
 
 ## 01-coverings
 
@@ -60,7 +60,7 @@ A proof link on a partial row covers only a component. A conditional row links a
 | [gap removal](../reports/03-transfer/erdos708-gap-removal.md) §§3–10 | Gap removal | UNVERIFIED | One-sided sieve comparison, smooth reserve, fixed-rank comparison and the negative example remain. |
 | [joint load transfer](../reports/03-transfer/erdos708-joint-load-transfer.md) §§2–6 | Joint load transfer A–D and obstruction | PARTIALLY VERIFIED | [FiniteCompensation](../Erdos708/FiniteCompensation.lean) The pointwise forest estimate and cycle obstruction are checked; the arithmetic transfers and remaining joint estimates require separate proofs. |
 | [logarithmic template transfer](../reports/03-transfer/erdos708-logarithmic-template-transfer.md) §§2–9,11 | Logarithmic templates | UNVERIFIED | The split, rare-prefix sieve, template comparison and support refinement remain. |
-| [mixed anchor compensation](../reports/03-transfer/erdos708-mixed-anchor-compensation.md) §§1–9 | Mixed anchors and compensation | UNVERIFIED | The counterexample, mixed conditional tail, two-block lemma and rank elimination remain. |
+| [mixed anchor compensation](../reports/03-transfer/erdos708-mixed-anchor-compensation.md) §§1–9 | Mixed anchors and compensation | PARTIALLY VERIFIED | [MixedAnchorReduction](../Erdos708/MixedAnchorReduction.lean) The saturated two-block anchor selection, deletion margin, residual rank bound, bad-row decomposition and finite positive synthesis are checked; the original arithmetic counterexample, conditional tail estimates and asymptotic rank elimination remain. |
 | [relative prefix compression](../reports/03-transfer/erdos708-relative-prefix-compression.md) §§2–7 | Relative prefix compression | UNVERIFIED | Multiplicative compression, mixed-rank bound, extended range and counterexamples remain. |
 | [rooted short bank transfer](../reports/03-transfer/erdos708-rooted-short-bank-transfer.md) §§1–4 | Rooted short banks | UNVERIFIED | Adaptive sieve, actual penalty, logarithmic consequence and comparison obstruction remain. |
 | [second maximum payment](../reports/03-transfer/erdos708-second-maximum-payment.md) §§2–8 | Second-maximum payment | PARTIALLY VERIFIED | [DenseAndRarePayments](../Erdos708/DenseAndRarePayments.lean) The three-resource identity and pointwise rare-hinge increment/payment are checked; arithmetic relative counts and simultaneous global payments remain. |
