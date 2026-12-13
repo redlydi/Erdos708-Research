@@ -71,17 +71,22 @@ theorem fractional_hyperforest_hinge (J B : Finset ℕ) (P : ℕ → Finset ℕ)
           have be : B = ∅ := by
             by_contra ne
             exact e (nonempty_iff_ne_empty.mpr ne)
-          simp [be] at mass
+          norm_num [be] at mass
         let T := B.image (fun p => c p-1)
         have tn : T.Nonempty := bn.image _
         let m := T.max' tn
         have hm : m ∈ T := max'_mem _ _
         obtain ⟨p,hp,ep⟩ := mem_image.mp hm
+        change c p-1 = m at ep
         have non : m ≤ 0 := by
-          by_contra! t
-          exact sn ⟨p,mem_filter.mpr ⟨hp,by linarith only [ep,t]⟩⟩
-        have all (r : ℕ) (hr : r ∈ B) : c r-1 ≤ m :=
-          le_max' _ _ (mem_image_of_mem _ hr)
+          apply le_of_not_gt
+          intro mt
+          apply sn
+          refine ⟨p,mem_filter.mpr ⟨hp,?_⟩⟩
+          linarith only [ep,mt]
+        have all (r : ℕ) (hr : r ∈ B) : c r-1 ≤ m := by
+          have rt : c r-1 ∈ T := mem_image_of_mem (fun p => c p-1) hr
+          exact le_max' T (c r-1) rt
         have first : (∑ p ∈ B, u p*(c p-1)) ≤ (B.sum u)*m := by
           rw [sum_mul]
           exact sum_le_sum fun r hr => mul_le_mul_of_nonneg_left (all r hr) (up r hr).1
