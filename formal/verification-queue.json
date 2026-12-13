@@ -121,31 +121,31 @@
         "source": "reports/05-global/erdos708-decomposition-rigidity.md",
         "location": "§4 Theorem 3, global weighted certificate",
         "declaration": "fractional_hyperforest_certificate",
-        "state": "candidate written; kernel evidence pending"
+        "state": "kernel evidence confirmed"
       },
       {
         "source": "reports/04-certificates/erdos708-dense-signed-four-factor.md",
         "location": "§3, exact two-predecessor unpaid weight and its bounds",
         "declaration": "normalized_two_unpaid_bounds",
-        "state": "candidate written; kernel evidence pending"
+        "state": "kernel evidence confirmed"
       },
       {
         "source": "reports/04-certificates/erdos708-dense-signed-four-factor.md",
         "location": "§3, exact three-predecessor unpaid weight and its bounds for the fourth label",
         "declaration": "normalized_three_unpaid_bounds",
-        "state": "candidate written; kernel evidence pending"
+        "state": "kernel evidence confirmed"
       },
       {
         "source": "reports/04-certificates/erdos708-dense-signed-four-factor.md",
         "location": "§3 Lemma 2, full four-label normalized source inequality for the exact eligible-predecessor patterns",
         "declaration": "normalized_four_label_source",
-        "state": "candidate written; kernel evidence pending"
+        "state": "kernel evidence confirmed"
       },
       {
         "source": "reports/04-certificates/erdos708-dense-signed-four-factor.md",
         "location": "§3 Lemma 2, ordered four-label feasibility implies all mandatory eligible predecessors",
         "declaration": "four_label_eligible_costs",
-        "state": "candidate written; kernel evidence pending"
+        "state": "kernel evidence confirmed"
       }
     ],
     "B": [
@@ -183,7 +183,7 @@
         "id": "erdos708-dense-signed-four-factor-2",
         "result": "Four-factor source comparison and inverse localization",
         "status": "PARTIALLY VERIFIED",
-        "remaining": "The signed target minorant, exact two-predecessor unpaid bound, final four-label scalar inequality, core lift, rank-five binomial bound (8), and six-label negative-value obstruction are checked. The full four-label source polynomial inequality, uniform arithmetic transfer and remaining extension obstructions still need proofs."
+        "remaining": "The target minorant, exact normalized two/three-predecessor unpaid weights, normalized four-label source inequality, mandatory cost geometry, core lift, rank-five bound and six-label obstruction are checked. Full arithmetic mask assembly, uniform transfer and other extension obstructions remain."
       },
       {
         "id": "erdos708-global-high-moment-cone-1",
@@ -207,7 +207,7 @@
         "id": "erdos708-decomposition-rigidity-1",
         "result": "Decomposition rigidity and cycle compensation",
         "status": "PARTIALLY VERIFIED",
-        "remaining": "The explicit finite reserve margin, pair capacity and the full binary-to-fractional hyperforest hinge criterion with converse are checked. The weighted certificate assembly, triple obstruction, giant-block bounds, cycle payments and arithmetic application remain."
+        "remaining": "The finite reserve margin, pair capacity, binary-to-fractional hinge criterion and weighted certificate support, upper hinge, feasible nonnegativity and coefficient norm are checked. Triple obstruction, giant-block bounds, cycle payments and arithmetic application remain."
       },
       {
         "id": "erdos708-laminar-dual-conditional-lifting-1",
@@ -602,9 +602,9 @@
     }
   ],
   "confirmed_checkpoint": {
-    "commit": "6ddc128c849e79621bf24467eaf07b4f5e1282a1",
-    "ci": "https://github.com/redlydi/Erdos708-Research/actions/runs/49102381379",
-    "verified": 430,
+    "commit": "e3f913c3e3dca6f03a3c800a761923cb1829f6a2",
+    "ci": "https://github.com/redlydi/Erdos708-Research/actions/runs/49102776564",
+    "verified": 435,
     "registered": 435,
     "coverage_counts": {
       "FORMALLY VERIFIED": 29,
@@ -613,6 +613,6 @@
       "CONDITIONALLY VERIFIED": 4,
       "OPEN": 2
     },
-    "scope": "scoped HyperforestCompletion; last full build #282 with 411 declarations"
+    "scope": "full build"
   }
 }

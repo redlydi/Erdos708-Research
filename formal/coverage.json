@@ -627,9 +627,13 @@
       "Erdos708.signed_four_label_unpaid_total",
       "Erdos708.signed_two_predecessor_unpaid",
       "Erdos708.signed_four_core_lift",
-      "Erdos708.signed_six_label_negative"
+      "Erdos708.signed_six_label_negative",
+      "Erdos708.normalized_two_unpaid_bounds",
+      "Erdos708.normalized_three_unpaid_bounds",
+      "Erdos708.normalized_four_label_source",
+      "Erdos708.four_label_eligible_costs"
     ],
-    "limitations": "The signed target minorant, exact two-predecessor unpaid bound, final four-label scalar inequality, core lift, rank-five binomial bound (8), and six-label negative-value obstruction are checked. The full four-label source polynomial inequality, uniform arithmetic transfer and remaining extension obstructions still need proofs."
+    "limitations": "The target minorant, exact normalized two/three-predecessor unpaid weights, normalized four-label source inequality, mandatory cost geometry, core lift, rank-five bound and six-label obstruction are checked. Full arithmetic mask assembly, uniform transfer and other extension obstructions remain."
   },
   {
     "id": "erdos708-dense-signed-four-factor-3",
@@ -866,9 +870,10 @@
       "Erdos708.mixed_band_reserve_margin",
       "Erdos708.hyperforest_pair_capacity",
       "Erdos708.fractional_hyperforest_hinge",
-      "Erdos708.fractional_hyperforest_iff"
+      "Erdos708.fractional_hyperforest_iff",
+      "Erdos708.fractional_hyperforest_certificate"
     ],
-    "limitations": "The explicit finite reserve margin, pair capacity and the full binary-to-fractional hyperforest hinge criterion with converse are checked. The weighted certificate assembly, triple obstruction, giant-block bounds, cycle payments and arithmetic application remain."
+    "limitations": "The finite reserve margin, pair capacity, binary-to-fractional hinge criterion and weighted certificate support, upper hinge, feasible nonnegativity and coefficient norm are checked. Triple obstruction, giant-block bounds, cycle payments and arithmetic application remain."
   },
   {
     "id": "erdos708-exact-budget-signed-envelope-1",

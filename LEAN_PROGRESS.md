@@ -342,3 +342,7 @@ Four candidates cover the exact two- and three-predecessor unpaid weights includ
 ## Scoped 430-declaration checkpoint
 
 [Lean CI #298](https://github.com/redlydi/Erdos708-Research/actions/runs/49102381379) at `6ddc128` independently audited both HyperforestCompletion declarations with only the standard three axioms. Their proof blob is unchanged. The aggregate build at that revision failed in HyperforestCertificate, whose two diagnostics have been repaired in `e3f913c`. The register has 430 confirmed declarations of 435 registered; 5 pending (weighted certificate assembly and four-label source package). The last successful full build remains CI #282 (411). Coverage: 29 complete, 4 conditional, 44 partial, 6 unverified, 2 open across 46 reports. No selected target is promoted.
+
+## Full 435-declaration checkpoint
+
+[CI #306](https://github.com/redlydi/Erdos708-Research/actions/runs/49102776564) at `e3f913c` passed the full build, axiom and dependency audit and all 85 coverage rows. The five pending proof declarations are confirmed with only the standard three axioms, and the relevant proof blobs are unchanged. All 435 entries have evidence. No target or whole report group is promoted.

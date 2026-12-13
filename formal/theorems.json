@@ -7425,16 +7425,20 @@
     "source": "reports/05-global/erdos708-decomposition-rigidity.md",
     "location": "§4 Theorem 3, global weighted target minorant, feasible source nonnegativity and multiplicity-independent coefficient base",
     "statement": "theorem fractional_hyperforest_certificate (J : Finset ℕ) (P : ℕ → Finset ℕ)\n    (K : Finset (Finset ℕ)) (u alpha : ℕ → ℝ)\n    (up : ∀ p, 0 ≤ u p ∧ u p ≤ 1) (ap : ∀ j ∈ J, 0 ≤ alpha j)\n    (down : ∀ B ∈ K, ∀ D ⊆ B, D ∈ K)\n    (F : ∀ S : Finset ℕ, S.Nonempty →\n      (∑ j ∈ J, alpha j*max (((S ∩ P j).card:ℝ)-1) 0) ≤ (S.card:ℝ)-1)\n    (a : ℕ → Finset ℕ → ℝ)\n    (supp : ∀ j ∈ J, ∀ D, a j D ≠ 0 → D.Nonempty ∧ D ∈ K ∧ D ⊆ P j)\n    (upper : ∀ j ∈ J, ∀ B ⊆ P j, booleanValue (a j) B ≤ max (B.sum u-1) 0)\n    (lower : ∀ j ∈ J, ∀ B ∈ K, B ⊆ P j →\n      max (B.sum u-2) 0 ≤ booleanValue (a j) B) :\n    let g := fun D => ∑ j ∈ J, alpha j*a j D\n    (∀ D, g D ≠ 0 → D.Nonempty ∧ D ∈ K) ∧\n    (∀ B, booleanValue g B ≤ max (B.sum u-1) 0) ∧\n    (∀ B ∈ K, 0 ≤ booleanValue g B) ∧\n    (∀ D, |g D| ≤ (3:ℝ)^D.card)",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.fractional_hyperforest_hinge",
       "Erdos708.hyperforest_pair_capacity",
       "Erdos708.automatic_certificate_norm",
       "Erdos708.low_face_vanishing"
     ],
-    "commit": null,
-    "ci_run": null,
-    "axioms": []
+    "commit": "e3f913c3e3dca6f03a3c800a761923cb1829f6a2",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49102776564",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   {
     "id": "Erdos708.normalized_two_unpaid_bounds",
@@ -7442,13 +7446,17 @@
     "source": "reports/04-certificates/erdos708-dense-signed-four-factor.md",
     "location": "§3, exact two-predecessor unpaid weight and its bounds",
     "statement": "theorem normalized_two_unpaid_bounds (z a b : ℝ)\n    (zp : 0 ≤ z) (ap : 0 ≤ a) (au : a ≤ 1)\n    (bp : 0 ≤ b) (bu : b ≤ 1) :\n    0 ≤ normalizedUnpaidTwo z a b ∧\n    normalizedUnpaidTwo z a b ≤ z ∧\n    normalizedUnpaidTwo z a b ≤ min (1-a) (1-b)",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.signed_two_predecessor_unpaid"
     ],
-    "commit": null,
-    "ci_run": null,
-    "axioms": []
+    "commit": "e3f913c3e3dca6f03a3c800a761923cb1829f6a2",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49102776564",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   {
     "id": "Erdos708.normalized_three_unpaid_bounds",
@@ -7456,13 +7464,17 @@
     "source": "reports/04-certificates/erdos708-dense-signed-four-factor.md",
     "location": "§3, exact three-predecessor unpaid weight and its bounds for the fourth label",
     "statement": "theorem normalized_three_unpaid_bounds (z a b c : ℝ)\n    (zp : 0 ≤ z) (zu : z ≤ 1) (ap : 0 ≤ a) (au : a ≤ 1)\n    (bp : 0 ≤ b) (bu : b ≤ 1) (cp : 0 ≤ c) (cu : c ≤ 1) :\n    0 ≤ normalizedUnpaidThree z a b c ∧\n    normalizedUnpaidThree z a b c ≤ z ∧\n    normalizedUnpaidThree z a b c ≤ max (max (1-a) (1-b)) (a*b)",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.signed_two_predecessor_unpaid"
     ],
-    "commit": null,
-    "ci_run": null,
-    "axioms": []
+    "commit": "e3f913c3e3dca6f03a3c800a761923cb1829f6a2",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49102776564",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   {
     "id": "Erdos708.normalized_four_label_source",
@@ -7470,15 +7482,19 @@
     "source": "reports/04-certificates/erdos708-dense-signed-four-factor.md",
     "location": "§3 Lemma 2, full four-label normalized source inequality for the exact eligible-predecessor patterns",
     "statement": "theorem normalized_four_label_source (a b c z : ℝ) (third : Bool)\n    (ap : 0 ≤ a) (au : a ≤ 1) (bp : 0 ≤ b) (bu : b ≤ 1)\n    (cp : 0 ≤ c) (cu : c ≤ 1) (zp : 0 ≤ z) (zu : z ≤ 1) :\n    let U3 := normalizedUnpaidTwo c a b\n    let U4 := if third then normalizedUnpaidThree z a b c else normalizedUnpaidTwo z a b\n    let G := normalizedPair b a+(c-U3)+(z-U4)\n    0 ≤ G ∧ max (a+b+c+z-2) 0 ≤ G",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.normalized_two_unpaid_bounds",
       "Erdos708.normalized_three_unpaid_bounds",
       "Erdos708.signed_four_label_unpaid_total"
     ],
-    "commit": null,
-    "ci_run": null,
-    "axioms": []
+    "commit": "e3f913c3e3dca6f03a3c800a761923cb1829f6a2",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49102776564",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   {
     "id": "Erdos708.four_label_eligible_costs",
@@ -7486,10 +7502,14 @@
     "source": "reports/04-certificates/erdos708-dense-signed-four-factor.md",
     "location": "§3 Lemma 2, ordered four-label feasibility implies all mandatory eligible predecessors",
     "statement": "theorem four_label_eligible_costs (x1 x2 x3 x4 : ℝ)\n    (p1 : 0 ≤ x1) (o12 : x1 ≤ x2) (o23 : x2 ≤ x3) (o34 : x3 ≤ x4)\n    (budget : x1+x2+x3+x4 ≤ 1) :\n    x2+2*x1 ≤ 1 ∧ x3+2*x1 ≤ 1 ∧ x3+2*x2 ≤ 1 ∧\n    x4+2*x1 ≤ 1 ∧ x4+2*x2 ≤ 1",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [],
-    "commit": null,
-    "ci_run": null,
-    "axioms": []
+    "commit": "e3f913c3e3dca6f03a3c800a761923cb1829f6a2",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49102776564",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   }
 ]
