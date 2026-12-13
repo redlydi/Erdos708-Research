@@ -8355,10 +8355,14 @@
     "dependencies": [
       "Erdos708.boolean_low_moment_completion"
     ],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "e8a56533476714f4e9dee66722e3a7a6d3d7ae90",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49109244936"
   },
   {
     "id": "Erdos708.marginal_lift_robust",
@@ -8369,6 +8373,34 @@
     "dependencies": [
       "Erdos708.certificate_inversion",
       "Erdos708.cheap_mask_bound"
+    ],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
+  },
+  {
+    "id": "Erdos708.boolean_high_cone_inversion",
+    "lean_file": "Erdos708/BooleanLowAugmentation.lean",
+    "source": "reports/04-certificates/erdos708-global-high-moment-cone.md",
+    "location": "§4 equation (3), exact forced source mass by Boolean Möbius inversion",
+    "statement": "theorem boolean_high_cone_inversion (K H R : Finset (Finset ℕ))\n    (hk : H ⊆ K) (down : ∀ B ∈ K, ∀ E ⊆ B, E ∈ K)\n    (up : ∀ D ∈ H, ∀ E ∈ K, D ⊆ E → E ∈ H)\n    (μ ν : Finset ℕ → ℝ) :\n    (∀ D ∈ H, (∑ B ∈ H, maskInc D B*μ B)=∑ T ∈ R, maskInc D T*ν T) ↔\n    (∀ D ∈ H, μ D=∑ T ∈ R, highConeKernel K D T*ν T)",
+    "dependencies": [
+      "Erdos708.boolean_signed_low_completion"
+    ],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
+  },
+  {
+    "id": "Erdos708.boolean_reduced_high_cone",
+    "lean_file": "Erdos708/BooleanLowAugmentation.lean",
+    "source": "reports/04-certificates/erdos708-global-high-moment-cone.md",
+    "location": "§4, equivalent nonnegative reduced target cone including every forced source mass",
+    "statement": "theorem boolean_reduced_high_cone (K H R : Finset (Finset ℕ))\n    (hk : H ⊆ K) (down : ∀ B ∈ K, ∀ E ⊆ B, E ∈ K)\n    (up : ∀ D ∈ H, ∀ E ∈ K, D ⊆ E → E ∈ H)\n    (L U : Finset ℕ → ℝ) :\n    (∀ μ ν : Finset ℕ → ℝ, (∀ B ∈ H, 0 ≤ μ B) → (∀ T ∈ R, 0 ≤ ν T) →\n      (∀ D ∈ H, (∑ B ∈ H, maskInc D B*μ B)=∑ T ∈ R, maskInc D T*ν T) →\n      (∑ B ∈ H, μ B*L B) ≤ ∑ T ∈ R, ν T*U T) ↔\n    (∀ ν : Finset ℕ → ℝ, (∀ T ∈ R, 0 ≤ ν T) →\n      (∀ D ∈ H, 0 ≤ ∑ T ∈ R, highConeKernel K D T*ν T) →\n      0 ≤ ∑ T ∈ R, ν T*(U T-∑ D ∈ H, highConeKernel K D T*L D))",
+    "dependencies": [
+      "Erdos708.boolean_high_cone_inversion"
     ],
     "status": "UNVERIFIED",
     "axioms": [],

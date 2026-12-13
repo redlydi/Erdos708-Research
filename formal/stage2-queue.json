@@ -25,7 +25,8 @@
       "category_confidence": "provisional triage; never promotes a result",
       "checked_roots": [
         "Erdos708.low_moment_completion",
-        "Erdos708.high_only_moment_comparison"
+        "Erdos708.high_only_moment_comparison",
+        "Erdos708.boolean_robust_augmentation"
       ],
       "verified_cross_module_dependencies": [],
       "kernel_transitive_node_count": 3,
@@ -38,14 +39,17 @@
         "Erdos708.diagonal_general_masses",
         "Erdos708.diagonal_general_moment_balance"
       ],
-      "remaining": "The finite augmentation preserving high moments is checked; the full global cone and exact source inversion/ratio optimum remain.",
+      "remaining": "Exact low-face augmentation of the dual lower bounds (§3) is checked. The explicit source inversion and reduced cone (§4) are candidates; the attained ratio optimum and support bound remain.",
       "remaining_obligation_count_rough": 1,
       "candidate_declarations": [
         "Erdos708.exact_moment_certificate",
-        "Erdos708.high_only_certificate_equivalence"
+        "Erdos708.high_only_certificate_equivalence",
+        "Erdos708.boolean_high_cone_inversion",
+        "Erdos708.boolean_reduced_high_cone"
       ],
       "shared_blockers": [],
-      "without_new_research": "Original proof or existing finite reduction to be formalized; semantic audit not yet complete."
+      "without_new_research": "Original proof or existing finite reduction to be formalized; semantic audit not yet complete.",
+      "scoped_evidence": "https://github.com/redlydi/Erdos708-Research/actions/runs/49109244936"
     },
     {
       "id": "erdos708-stage4-joint-threshold-duality-3",

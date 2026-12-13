@@ -228,5 +228,203 @@ theorem boolean_robust_augmentation (R J H : Finset (Finset ℕ))
     linarith only [z,lc]
 
 
+/-- The source's explicit signed interval kernel, §4 equation (3). -/
+def highConeKernel (K : Finset (Finset ℕ)) (D T : Finset ℕ) : ℝ :=
+  ∑ E ∈ K, if D ⊆ E ∧ E ⊆ T then (-1:ℝ)^(E.card-D.card) else 0
+
+private theorem high_sign_sum (T : Finset ℕ) :
+    (∑ A ∈ T.powerset, (-1:ℝ)^A.card) = if T=∅ then 1 else 0 := by
+  classical
+  induction T using Finset.induction_on with
+  | empty => simp
+  | @insert p T hp ih =>
+    rw [sum_powerset_insert hp,if_neg (by simp)]
+    have e : (∑ A ∈ T.powerset, (-1:ℝ)^(insert p A).card) =
+        -(∑ A ∈ T.powerset, (-1:ℝ)^A.card) := by
+      rw [← sum_neg_distrib]
+      apply sum_congr rfl
+      intro A hA
+      rw [card_insert_of_not_mem (fun h => hp (mem_powerset.mp hA h)),pow_succ]
+      ring
+    rw [e,add_neg_cancel]
+
+private theorem high_interval_cancel (K H : Finset (Finset ℕ))
+    (hk : H ⊆ K) (down : ∀ B ∈ K, ∀ E ⊆ B, E ∈ K)
+    (up : ∀ D ∈ H, ∀ E ∈ K, D ⊆ E → E ∈ H)
+    (D B : Finset ℕ) (hd : D ∈ H) (hb : B ∈ H) :
+    highConeKernel H D B = if D=B then 1 else 0 := by
+  classical
+  unfold highConeKernel
+  by_cases db : D ⊆ B
+  · rw [← sum_filter]
+    have eq : (∑ E ∈ H.filter (fun E => D ⊆ E ∧ E ⊆ B), (-1:ℝ)^(E.card-D.card)) =
+        ∑ A ∈ (B \ D).powerset, (-1:ℝ)^A.card := by
+      symm
+      apply sum_bij (fun A _ => D ∪ A)
+      · intro A ha
+        have ab := mem_powerset.mp ha
+        have eb : D ∪ A ⊆ B := union_subset db (ab.trans sdiff_subset)
+        exact mem_filter.mpr ⟨up D hd _ (down B (hk hb) _ eb) subset_union_left,
+          subset_union_left,eb⟩
+      · intro A ha A' ha' eq
+        ext i
+        constructor
+        · intro hi
+          have nd := (mem_sdiff.mp (mem_powerset.mp ha hi)).2
+          have h : i ∈ D ∪ A' := by rw [← eq]; exact mem_union_right _ hi
+          exact (mem_union.mp h).resolve_left nd
+        · intro hi
+          have nd := (mem_sdiff.mp (mem_powerset.mp ha' hi)).2
+          have h : i ∈ D ∪ A := by rw [eq]; exact mem_union_right _ hi
+          exact (mem_union.mp h).resolve_left nd
+      · intro E he
+        obtain ⟨eh,de,eb⟩ := mem_filter.mp he
+        refine ⟨E \ D,mem_powerset.mpr (fun i hi =>
+          mem_sdiff.mpr ⟨eb (mem_sdiff.mp hi).1,(mem_sdiff.mp hi).2⟩),?_⟩
+        ext i
+        constructor
+        · intro hi
+          rcases mem_union.mp hi with h|h
+          · exact de h
+          · exact (mem_sdiff.mp h).1
+        · intro hi
+          by_cases h : i ∈ D
+          · exact mem_union_left _ h
+          · exact mem_union_right _ (mem_sdiff.mpr ⟨hi,h⟩)
+      · intro A ha
+        have dis : Disjoint D A := disjoint_left.mpr (fun i di ai =>
+          (mem_sdiff.mp (mem_powerset.mp ha ai)).2 di)
+        rw [card_union_of_disjoint dis]
+        congr 1
+        omega
+    rw [eq,high_sign_sum]
+    by_cases e : D=B
+    · simp [e]
+    · have ne : B \ D ≠ ∅ := by
+        intro h
+        apply e
+        apply Finset.Subset.antisymm db
+        intro i hi
+        by_contra ni
+        have z : i ∈ B \ D := mem_sdiff.mpr ⟨hi,ni⟩
+        simp [h] at z
+      rw [if_neg ne,if_neg e]
+  · rw [if_neg (fun e => db (by rw [e]))]
+    exact sum_eq_zero fun E _ => if_neg (fun h => db (h.1.trans h.2))
+
+/-- High-moment report §4: the matching target law forces precisely the
+stated Boolean Möbius formula, with no sign assumption on the inverse. -/
+theorem boolean_high_cone_inversion (K H R : Finset (Finset ℕ))
+    (hk : H ⊆ K) (down : ∀ B ∈ K, ∀ E ⊆ B, E ∈ K)
+    (up : ∀ D ∈ H, ∀ E ∈ K, D ⊆ E → E ∈ H)
+    (μ ν : Finset ℕ → ℝ) :
+    (∀ D ∈ H, (∑ B ∈ H, maskInc D B*μ B)=∑ T ∈ R, maskInc D T*ν T) ↔
+    (∀ D ∈ H, μ D=∑ T ∈ R, highConeKernel K D T*ν T) := by
+  classical
+  let inv := fun (D E : Finset ℕ) => if D ⊆ E then (-1:ℝ)^(E.card-D.card) else 0
+  have cut (D T : Finset ℕ) (hd : D ∈ H) :
+      highConeKernel H D T=highConeKernel K D T := by
+    unfold highConeKernel
+    apply sum_subset hk
+    intro E he nh
+    exact if_neg (fun h => nh (up D hd E he h.1))
+  have kernel (D T : Finset ℕ) (hd : D ∈ H) :
+      highConeKernel K D T = ∑ E ∈ H, inv D E*maskInc E T := by
+    rw [← cut D T hd]
+    unfold highConeKernel
+    apply sum_congr rfl
+    intro E _
+    by_cases de : D ⊆ E <;> by_cases et : E ⊆ T <;> simp [inv,maskInc,de,et]
+  have interchange (D : Finset ℕ) (hd : D ∈ H)
+      (Q : Finset (Finset ℕ)) (m : Finset ℕ → ℝ) :
+      (∑ E ∈ H, inv D E*(∑ B ∈ Q, maskInc E B*m B)) =
+        ∑ B ∈ Q, highConeKernel K D B*m B := by
+    simp only [mul_sum]
+    rw [sum_comm]
+    apply sum_congr rfl
+    intro B _
+    rw [kernel D B hd,sum_mul]
+    exact sum_congr rfl fun E _ => by ring
+  have forward (m n : Finset ℕ → ℝ)
+      (eq : ∀ D ∈ H, (∑ B ∈ H, maskInc D B*m B)=∑ T ∈ R, maskInc D T*n T)
+      (D : Finset ℕ) (hd : D ∈ H) :
+      m D=∑ T ∈ R, highConeKernel K D T*n T := by
+    have diag : (∑ B ∈ H, highConeKernel K D B*m B)=m D := by
+      have z : (∑ B ∈ H, highConeKernel K D B*m B)=
+          ∑ B ∈ H, if D=B then m B else 0 := by
+        apply sum_congr rfl
+        intro B hb
+        rw [← cut D B hd,high_interval_cancel K H hk down up D B hd hb]
+        by_cases e : D=B <;> simp [e]
+      rw [z]
+      simp [eq_comm,hd]
+    calc
+      _ = ∑ B ∈ H, highConeKernel K D B*m B := diag.symm
+      _ = ∑ E ∈ H, inv D E*(∑ B ∈ H, maskInc E B*m B) :=
+        (interchange D hd H m).symm
+      _ = ∑ E ∈ H, inv D E*(∑ T ∈ R, maskInc E T*n T) :=
+        sum_congr rfl fun E he => by rw [eq E he]
+      _ = _ := interchange D hd R n
+  constructor
+  · exact forward μ ν
+  · intro h D hd
+    obtain ⟨m,hm⟩ := boolean_signed_low_completion H (fun E => ∑ T ∈ R, maskInc E T*ν T)
+    have f := forward m ν hm
+    calc
+      _ = ∑ B ∈ H, maskInc D B*m B := by
+        exact sum_congr rfl fun B hb => by rw [h B hb,f B hb]
+      _ = _ := hm D hd
+
+/-- High-moment report §4: the complete reduced-cone condition, including
+the nonnegativity of every forced source mass. -/
+theorem boolean_reduced_high_cone (K H R : Finset (Finset ℕ))
+    (hk : H ⊆ K) (down : ∀ B ∈ K, ∀ E ⊆ B, E ∈ K)
+    (up : ∀ D ∈ H, ∀ E ∈ K, D ⊆ E → E ∈ H)
+    (L U : Finset ℕ → ℝ) :
+    (∀ μ ν : Finset ℕ → ℝ, (∀ B ∈ H, 0 ≤ μ B) → (∀ T ∈ R, 0 ≤ ν T) →
+      (∀ D ∈ H, (∑ B ∈ H, maskInc D B*μ B)=∑ T ∈ R, maskInc D T*ν T) →
+      (∑ B ∈ H, μ B*L B) ≤ ∑ T ∈ R, ν T*U T) ↔
+    (∀ ν : Finset ℕ → ℝ, (∀ T ∈ R, 0 ≤ ν T) →
+      (∀ D ∈ H, 0 ≤ ∑ T ∈ R, highConeKernel K D T*ν T) →
+      0 ≤ ∑ T ∈ R, ν T*(U T-∑ D ∈ H, highConeKernel K D T*L D)) := by
+  classical
+  have obj (μ ν : Finset ℕ → ℝ)
+      (f : ∀ D ∈ H, μ D=∑ T ∈ R, highConeKernel K D T*ν T) :
+      (∑ T ∈ R, ν T*U T) - (∑ D ∈ H, μ D*L D) =
+        ∑ T ∈ R, ν T*(U T-∑ D ∈ H, highConeKernel K D T*L D) := by
+    have src : (∑ D ∈ H, μ D*L D)=
+        ∑ T ∈ R, ν T*(∑ D ∈ H, highConeKernel K D T*L D) := by
+      calc
+        _ = ∑ D ∈ H, (∑ T ∈ R, highConeKernel K D T*ν T)*L D :=
+          sum_congr rfl fun D hd => by rw [f D hd]
+        _ = ∑ D ∈ H, ∑ T ∈ R, (highConeKernel K D T*ν T)*L D :=
+          sum_congr rfl fun D _ => by rw [sum_mul]
+        _ = ∑ T ∈ R, ∑ D ∈ H, (highConeKernel K D T*ν T)*L D := sum_comm
+        _ = _ := by
+          apply sum_congr rfl
+          intro T _
+          rw [mul_sum]
+          exact sum_congr rfl fun D _ => by ring
+    rw [src,← sum_sub_distrib]
+    exact sum_congr rfl fun T _ => by ring
+  constructor
+  · intro cmp ν np nn
+    let μ := fun D => ∑ T ∈ R, highConeKernel K D T*ν T
+    have f : ∀ D ∈ H, μ D=∑ T ∈ R, highConeKernel K D T*ν T := fun _ _ => rfl
+    have eq := (boolean_high_cone_inversion K H R hk down up μ ν).mpr f
+    have v := cmp μ ν nn np eq
+    rw [← obj μ ν f]
+    exact sub_nonneg.mpr v
+  · intro cone μ ν mp np eq
+    have f := (boolean_high_cone_inversion K H R hk down up μ ν).mp eq
+    have nn : ∀ D ∈ H, 0 ≤ ∑ T ∈ R, highConeKernel K D T*ν T := by
+      intro D hd
+      rw [← f D hd]
+      exact mp D hd
+    have v := cone ν np nn
+    rw [← obj μ ν f] at v
+    exact sub_nonneg.mp v
+
+
 end
 end Erdos708
