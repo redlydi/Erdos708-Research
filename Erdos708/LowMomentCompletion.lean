@@ -36,23 +36,24 @@ private theorem triangular_signed_completion (J : Finset ℕ) (I : ℕ → ℕ �
         rw [tri j k (hj k hk),zero_mul]
       rw [z,add_zero]
     · rw [hc i e]
-      simp [a]
+      simp only [a,if_pos rfl]
+      ring
 
 theorem low_moment_completion (J : Finset ℕ) (I : ℕ → ℕ → ℝ)
     (diag : ∀ i, I i i = 1) (tri : ∀ i j, j < i → I i j = 0)
     (δ : ℕ → ℝ) :
-    ∃ λ κ : ℕ → ℝ, (∀ i, 0 ≤ λ i ∧ 0 ≤ κ i) ∧
-      (∀ i ∉ J, λ i = 0 ∧ κ i = 0) ∧
-      (∀ i ∈ J, (∑ j ∈ J, I i j*(λ j-κ j)) = δ i) ∧
+    ∃ lam κ : ℕ → ℝ, (∀ i, 0 ≤ lam i ∧ 0 ≤ κ i) ∧
+      (∀ i ∉ J, lam i = 0 ∧ κ i = 0) ∧
+      (∀ i ∈ J, (∑ j ∈ J, I i j*(lam j-κ j)) = δ i) ∧
       (∀ i, (∀ j ∈ J, I i j = 0) →
-        (∑ j ∈ J, I i j*λ j) = 0 ∧ (∑ j ∈ J, I i j*κ j) = 0) := by
+        (∑ j ∈ J, I i j*lam j) = 0 ∧ (∑ j ∈ J, I i j*κ j) = 0) := by
   obtain ⟨c,hc⟩ := triangular_signed_completion J I diag tri δ
   let l := fun i => if i ∈ J then max (c i) 0 else 0
   let k := fun i => if i ∈ J then max (-c i) 0 else 0
   refine ⟨l,k,?_,?_,?_,?_⟩
   · intro i
     dsimp [l,k]
-    split_ifs <;> exact ⟨le_max_right _ _ ,le_max_right _ _⟩ <|> exact ⟨le_rfl,le_rfl⟩
+    by_cases hi : i ∈ J <;> simp [hi,le_max_right]
   · intro i hi
     simp [l,k,hi]
   · intro i hi
@@ -122,7 +123,7 @@ theorem group_common_level_loss (S L C : Finset ℕ) (hasLevel : ℕ → ℕ →
         apply sum_congr rfl
         intro q hq
         rw [filter_true_of_mem (common q hq),max_eq_left (by linarith)]
-      _ = _ := by simp [nsmul_eq_mul]
+      _ = _ := by simp [nsmul_eq_mul] <;> ring
   rw [← e]
   exact sum_le_sum_of_subset_of_nonneg sub (fun _ _ _ => le_max_right _ _)
 

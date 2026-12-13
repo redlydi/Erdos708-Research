@@ -5284,7 +5284,7 @@
     "lean_file": "Erdos708/LowMomentCompletion.lean",
     "source": "reports/04-certificates/erdos708-global-high-moment-cone.md",
     "location": "§2, descending low-face completion with nonnegative added measures and preserved high moments",
-    "statement": "theorem low_moment_completion (J : Finset ℕ) (I : ℕ → ℕ → ℝ)\n    (diag : ∀ i, I i i = 1) (tri : ∀ i j, j < i → I i j = 0)\n    (δ : ℕ → ℝ) :\n    ∃ λ κ : ℕ → ℝ, (∀ i, 0 ≤ λ i ∧ 0 ≤ κ i) ∧\n      (∀ i ∉ J, λ i = 0 ∧ κ i = 0) ∧\n      (∀ i ∈ J, (∑ j ∈ J, I i j*(λ j-κ j)) = δ i) ∧\n      (∀ i, (∀ j ∈ J, I i j = 0) →\n        (∑ j ∈ J, I i j*λ j) = 0 ∧ (∑ j ∈ J, I i j*κ j) = 0)",
+    "statement": "theorem low_moment_completion (J : Finset ℕ) (I : ℕ → ℕ → ℝ)\n    (diag : ∀ i, I i i = 1) (tri : ∀ i j, j < i → I i j = 0)\n    (δ : ℕ → ℝ) :\n    ∃ lam κ : ℕ → ℝ, (∀ i, 0 ≤ lam i ∧ 0 ≤ κ i) ∧\n      (∀ i ∉ J, lam i = 0 ∧ κ i = 0) ∧\n      (∀ i ∈ J, (∑ j ∈ J, I i j*(lam j-κ j)) = δ i) ∧\n      (∀ i, (∀ j ∈ J, I i j = 0) →\n        (∑ j ∈ J, I i j*lam j) = 0 ∧ (∑ j ∈ J, I i j*κ j) = 0)",
     "status": "UNVERIFIED",
     "dependencies": [],
     "commit": null,
