@@ -322,3 +322,7 @@ Two candidate declarations formalize the full binary-to-fractional hinge implica
 ## Full 411-declaration checkpoint
 
 [Lean CI #282](https://github.com/redlydi/Erdos708-Research/actions/runs/49101516268) succeeded at `c77bd74`, with a full build, complete registry and axiom audit, and 85 rows across 46 reports checked. The eight former pending CoverageCompletion declarations all use only the three standard axioms. Their proof file is unchanged at this update. The registry now has 411 verified declarations and 19 pending. Two groups advance from unverified to partial; there is no new complete group. The latest head includes independent pending modules and is not yet certified by this earlier full build.
+
+## Full finite hyperforest certificate (pending)
+
+A candidate for the complete finite weighted certificate conclusion of Decomposition Rigidity Theorem 3 is now present: support, target minorant, feasible-mask nonnegativity and coefficient base 3 without vertex multiplicity. It depends on the pending hinge and pair-capacity lemmas and on the previously verified coefficient norm and low-face vanishing. The larger rigidity and arithmetic cycle-compensation group remains partial.

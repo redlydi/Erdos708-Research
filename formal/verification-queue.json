@@ -116,6 +116,12 @@
         "location": "§4 Theorem 3, equivalence of the hyperforest criterion and fractional hinge bounds on all masks",
         "declaration": "fractional_hyperforest_iff",
         "state": "candidate written; kernel evidence pending"
+      },
+      {
+        "source": "reports/05-global/erdos708-decomposition-rigidity.md",
+        "location": "§4 Theorem 3, global weighted certificate",
+        "declaration": "fractional_hyperforest_certificate",
+        "state": "candidate written; kernel evidence pending"
       }
     ],
     "B": [
@@ -544,6 +550,11 @@
       "source": "reports/05-global/erdos708-decomposition-rigidity.md",
       "location": "§4 Theorem 3, equivalence of the hyperforest criterion and fractional hinge bounds on all masks",
       "declaration": "fractional_hyperforest_iff"
+    },
+    {
+      "source": "reports/05-global/erdos708-decomposition-rigidity.md",
+      "location": "§4 Theorem 3, global weighted certificate",
+      "declaration": "fractional_hyperforest_certificate"
     }
   ],
   "confirmed_checkpoint": {

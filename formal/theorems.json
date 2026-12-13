@@ -7346,5 +7346,22 @@
     "commit": null,
     "ci_run": null,
     "axioms": []
+  },
+  {
+    "id": "Erdos708.fractional_hyperforest_certificate",
+    "lean_file": "Erdos708/HyperforestCertificate.lean",
+    "source": "reports/05-global/erdos708-decomposition-rigidity.md",
+    "location": "§4 Theorem 3, global weighted target minorant, feasible source nonnegativity and multiplicity-independent coefficient base",
+    "statement": "theorem fractional_hyperforest_certificate (J : Finset ℕ) (P : ℕ → Finset ℕ)\n    (K : Finset (Finset ℕ)) (u alpha : ℕ → ℝ)\n    (up : ∀ p, 0 ≤ u p ∧ u p ≤ 1) (ap : ∀ j ∈ J, 0 ≤ alpha j)\n    (down : ∀ B ∈ K, ∀ D ⊆ B, D ∈ K)\n    (F : ∀ S : Finset ℕ, S.Nonempty →\n      (∑ j ∈ J, alpha j*max (((S ∩ P j).card:ℝ)-1) 0) ≤ (S.card:ℝ)-1)\n    (a : ℕ → Finset ℕ → ℝ)\n    (supp : ∀ j ∈ J, ∀ D, a j D ≠ 0 → D.Nonempty ∧ D ∈ K ∧ D ⊆ P j)\n    (upper : ∀ j ∈ J, ∀ B ⊆ P j, booleanValue (a j) B ≤ max (B.sum u-1) 0)\n    (lower : ∀ j ∈ J, ∀ B ∈ K, B ⊆ P j →\n      max (B.sum u-2) 0 ≤ booleanValue (a j) B) :\n    let g := fun D => ∑ j ∈ J, alpha j*a j D\n    (∀ D, g D ≠ 0 → D.Nonempty ∧ D ∈ K) ∧\n    (∀ B, booleanValue g B ≤ max (B.sum u-1) 0) ∧\n    (∀ B ∈ K, 0 ≤ booleanValue g B) ∧\n    (∀ D, |g D| ≤ (3:ℝ)^D.card)",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.fractional_hyperforest_hinge",
+      "Erdos708.hyperforest_pair_capacity",
+      "Erdos708.automatic_certificate_norm",
+      "Erdos708.low_face_vanishing"
+    ],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
   }
 ]
