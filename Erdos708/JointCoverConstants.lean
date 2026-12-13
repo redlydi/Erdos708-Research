@@ -36,7 +36,7 @@ private theorem joint_grid_scaled_bound (d m : ℕ) (dp : 0 < d) :
   intro i hi
   apply sum_le_sum
   intro j hj
-  simpa only [Nat.cast_mul,Nat.cast_add,Nat.cast_ofNat,div_eq_mul_inv] using grid_cell_bound d i j dp
+  simpa only [Nat.cast_mul,Nat.cast_add,Nat.cast_ofNat,Nat.cast_one,div_eq_mul_inv] using grid_cell_bound d i j dp
 
 private theorem exp_grid_bound (x : ℝ) (xp : 0 ≤ x) :
     (1+x/128)^128 ≤ Real.exp x := by

@@ -14,6 +14,9 @@ def IsStoppingPrefix (P : Finset ℕ) (w : ℕ → ℝ) (s t : ℝ) : Option ℕ
   | some v => v ∈ P ∧ t < s+(P.filter (· ≤ v)).sum w ∧
       s+(P.filter (· < v)).sum w ≤ t
 
+local instance (P : Finset ℕ) (w : ℕ → ℝ) (s t : ℝ) (v : Option ℕ) :
+    Decidable (IsStoppingPrefix P w s t v) := Classical.propDecidable _
+
 theorem stopping_prefix_unique (P : Finset ℕ) (w : ℕ → ℝ) (s t : ℝ)
     (wp : ∀ i ∈ P, 0 ≤ w i) (v u : Option ℕ)
     (hv : IsStoppingPrefix P w s t v) (hu : IsStoppingPrefix P w s t u) : v = u := by
