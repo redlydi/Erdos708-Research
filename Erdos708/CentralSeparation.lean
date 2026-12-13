@@ -15,6 +15,7 @@ theorem central_prime_level_separation (A P : Finset ℕ) (s M c k : ℕ)
     (close : ∀ b ∈ window s M, ∀ p ∈ P, ∀ q ∈ P, p ≠ q →
       b-c < p*q ∧ c-b < p*q) :
     tau A (window s M)=1 ∧ H M A (window s M)=1+P.card*(k-1) := by
+  classical
   let I := window s M
   let V := fun p => I.filter (p ∣ ·)
   have pos (a : ℕ) (ha : a ∈ A) : 0 < a ∧ a ≤ M :=
@@ -25,7 +26,9 @@ theorem central_prime_level_separation (A P : Finset ℕ) (s M c k : ℕ)
   have en : ∀ p ∈ P, k ≤ (V p).card := by
     intro p hp
     have z := all p (pc p hp).1 1 (by decide) (by simpa using (pc p hp).2.1)
-    simpa [V,I,countLevel,profile p hp] using z
+    have z' : countLevel A p ≤ countLevel I p := by simpa only [pow_one] using z
+    rw [profile p hp] at z'
+    exact z'
   have dj : ∀ p ∈ P, ∀ q ∈ P, p ≠ q → Disjoint ((V p).erase c) ((V q).erase c) := by
     intro p hp q hq ne
     apply disjoint_left.mpr
@@ -62,14 +65,16 @@ theorem central_prime_level_separation (A P : Finset ℕ) (s M c k : ℕ)
     obtain ⟨B,sub,ad,card⟩ := Nat.sInf_mem ex
     change B.card = tau A I at card
     rw [← card]
-    by_contra! h
-    have empty : B = ∅ := card_eq_zero.mp (by omega)
-    obtain ⟨a,ha⟩ := an
-    have d : a ∣ A.prod id := Finset.dvd_prod_of_mem id ha
-    have one : a ∣ 1 := d.trans (by simpa [Admissible,empty] using ad)
-    have a1 := Nat.dvd_one.mp one
-    have h2 := (bounds a ha).1
-    omega
+    have bn : B.Nonempty := by
+      by_contra hn
+      have empty := Finset.not_nonempty_iff_eq_empty.mp hn
+      obtain ⟨a,ha⟩ := an
+      have d : a ∣ A.prod id := Finset.dvd_prod_of_mem id ha
+      have one : a ∣ 1 := d.trans (by simpa [Admissible,empty] using ad)
+      have a1 := Nat.dvd_one.mp one
+      have h2 := (bounds a ha).1
+      omega
+    exact card_pos.mpr bn
   · have seteq : sizes I (Covers M A) =
       {n : ℕ | ∃ B ⊆ I, (∀ p ∈ P, k ≤ (B ∩ V p).card) ∧ B.card=n} := by
       ext n
