@@ -482,9 +482,11 @@
     "source": "reports/03-transfer/erdos708-logarithmic-template-transfer.md",
     "location": "§§2–9,11",
     "result": "Logarithmic templates",
-    "status": "UNVERIFIED",
-    "declarations": [],
-    "limitations": "The split, rare-prefix sieve, template comparison and support refinement remain."
+    "status": "PARTIALLY VERIFIED",
+    "declarations": [
+      "Erdos708.logarithmic_exact_rank_indicator"
+    ],
+    "limitations": "The exact rank indicator bound in §2 Lemma 1 is checked. The factorial moment asymptotic, rare-prefix sieve, template comparison and support refinement remain."
   },
   {
     "id": "erdos708-mixed-anchor-compensation-1",
@@ -515,9 +517,12 @@
     "source": "reports/03-transfer/erdos708-rooted-short-bank-transfer.md",
     "location": "§§1–4",
     "result": "Rooted short banks",
-    "status": "UNVERIFIED",
-    "declarations": [],
-    "limitations": "Adaptive sieve, actual penalty, logarithmic consequence and comparison obstruction remain."
+    "status": "PARTIALLY VERIFIED",
+    "declarations": [
+      "Erdos708.rooted_deficit_integrand",
+      "Erdos708.rooted_hinge_endpoint_identity"
+    ],
+    "limitations": "The pointwise root-deficit inequality and algebraic target/source hinge endpoint evaluations are checked. The adaptive sieve, integrated actual-bank payment, logarithmic consequence and comparison obstruction remain."
   },
   {
     "id": "erdos708-second-maximum-payment-1",
@@ -611,9 +616,14 @@
     "result": "Four-factor source comparison and inverse localization",
     "status": "PARTIALLY VERIFIED",
     "declarations": [
-      "Erdos708.signed_marginal_minorant"
+      "Erdos708.signed_marginal_minorant",
+      "Erdos708.signed_five_factor_binomial",
+      "Erdos708.signed_four_label_unpaid_total",
+      "Erdos708.signed_two_predecessor_unpaid",
+      "Erdos708.signed_four_core_lift",
+      "Erdos708.signed_six_label_negative"
     ],
-    "limitations": "The source inequality, uniform arithmetic transfer, five-factor term and obstruction still need Lean proofs."
+    "limitations": "The signed target minorant, exact two-predecessor unpaid bound, final four-label scalar inequality, core lift, rank-five binomial bound (8), and six-label negative-value obstruction are checked. The full four-label source polynomial inequality, uniform arithmetic transfer and remaining extension obstructions still need proofs."
   },
   {
     "id": "erdos708-dense-signed-four-factor-3",
@@ -691,9 +701,12 @@
     "status": "PARTIALLY VERIFIED",
     "declarations": [
       "Erdos708.unrooted_binary_obstruction",
-      "Erdos708.diagonal_target_obstruction"
+      "Erdos708.diagonal_target_obstruction",
+      "Erdos708.diagonal_general_penalty",
+      "Erdos708.diagonal_general_masses",
+      "Erdos708.diagonal_general_moment_balance"
     ],
-    "limitations": "The finite binary and diagonal obstructions are checked; the fixed-order family and general diagonal parameter argument remain."
+    "limitations": "The finite binary and diagonal obstructions, general diagonal nonnegative masses, singleton and total mass identities and penalty formula (5) are checked. The full general mask-law construction and arbitrary fixed-order family remain."
   },
   {
     "id": "erdos708-interaction-repair-and-canonical-obstruction-1",
@@ -844,9 +857,10 @@
     "result": "Decomposition rigidity and cycle compensation",
     "status": "PARTIALLY VERIFIED",
     "declarations": [
-      "Erdos708.mixed_band_reserve_margin"
+      "Erdos708.mixed_band_reserve_margin",
+      "Erdos708.hyperforest_pair_capacity"
     ],
-    "limitations": "The explicit finite reserve margin is checked; triple obstruction, giant-block bounds, hyperforest criterion and cycle payments remain."
+    "limitations": "The explicit finite reserve margin and the pair capacity forced by (F) are checked. The full fractional hinge criterion and certificate, triple obstruction, giant-block bounds, cycle payments and arithmetic application remain."
   },
   {
     "id": "erdos708-exact-budget-signed-envelope-1",

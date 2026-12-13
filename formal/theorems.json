@@ -7121,11 +7121,15 @@
     "source": "reports/04-certificates/erdos708-dense-signed-four-factor.md",
     "location": "§5 equation (8), rank-five binomial domination",
     "statement": "theorem signed_five_factor_binomial (n : ℕ) (h : 5 ≤ n) :\n    n-1 + n.choose 3 ≤ 14*n.choose 5",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [],
-    "commit": null,
-    "ci_run": null,
-    "axioms": []
+    "commit": "c50308d8c1d13d5bd03bca1faefaa4a13d942cd9",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49102132026",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   {
     "id": "Erdos708.signed_four_label_unpaid_total",
@@ -7133,11 +7137,15 @@
     "source": "reports/04-certificates/erdos708-dense-signed-four-factor.md",
     "location": "§3, exact scalar last step in four-label unpaid weight bound",
     "statement": "theorem signed_four_label_unpaid_total (a b : ℝ)\n    (ap : 0 ≤ a) (au : a ≤ 1) (bp : 0 ≤ b) (bu : b ≤ 1) :\n    min (a+b) 1 + min (1-a) (1-b) +\n      max (max (1-a) (1-b)) (a*b) ≤ 2",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [],
-    "commit": null,
-    "ci_run": null,
-    "axioms": []
+    "commit": "c50308d8c1d13d5bd03bca1faefaa4a13d942cd9",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49102132026",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   {
     "id": "Erdos708.signed_two_predecessor_unpaid",
@@ -7145,11 +7153,15 @@
     "source": "reports/04-certificates/erdos708-dense-signed-four-factor.md",
     "location": "§3, bound on the unpaid third label for two eligible predecessors",
     "statement": "theorem signed_two_predecessor_unpaid (u v z : ℝ)\n    (up : 0 ≤ u) (vp : 0 ≤ v) (zp : 0 < z) :\n    z*min (u/z) 1*min (v/z) 1 ≤ min u v",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [],
-    "commit": null,
-    "ci_run": null,
-    "axioms": []
+    "commit": "c50308d8c1d13d5bd03bca1faefaa4a13d942cd9",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49102132026",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   {
     "id": "Erdos708.signed_four_core_lift",
@@ -7157,11 +7169,15 @@
     "source": "reports/04-certificates/erdos708-dense-signed-four-factor.md",
     "location": "§3, core normalization of the source excess",
     "statement": "theorem signed_four_core_lift (d b v G : ℝ)\n    (dp : 0 ≤ d) (du : d ≤ 1) (bp : 0 ≤ b)\n    (h : max (v-2) 0 ≤ G) :\n    max (b+d*v-1-d) 0 ≤ b+d*G",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [],
-    "commit": null,
-    "ci_run": null,
-    "axioms": []
+    "commit": "c50308d8c1d13d5bd03bca1faefaa4a13d942cd9",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49102132026",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   {
     "id": "Erdos708.signed_six_label_negative",
@@ -7169,10 +7185,10 @@
     "source": "reports/04-certificates/erdos708-dense-signed-four-factor.md",
     "location": "§6, six unit labels with all triples allowed",
     "statement": "theorem signed_six_label_negative :\n    (Nat.choose 6 2 : ℤ)-(Nat.choose 6 3 : ℤ) = -5 ∧\n    (Nat.choose 6 2 : ℤ)-(Nat.choose 6 3 : ℤ) < (6:ℤ)-2",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [],
-    "commit": null,
-    "ci_run": null,
+    "commit": "c50308d8c1d13d5bd03bca1faefaa4a13d942cd9",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49102132026",
     "axioms": []
   },
   {
@@ -7181,11 +7197,15 @@
     "source": "reports/04-certificates/erdos708-global-high-moment-cone.md",
     "location": "§8 equation (5), exact general diagonal penalty calculation",
     "statement": "theorem diagonal_general_penalty (m v : ℝ) (hm : 3 ≤ m) :\n    (2/(m*(m-1)))*(m-1+v)+(2-m*(2/(m*(m-1))))*v =\n      2*v+2*(1-v)/m",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [],
-    "commit": null,
-    "ci_run": null,
-    "axioms": []
+    "commit": "c50308d8c1d13d5bd03bca1faefaa4a13d942cd9",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49102132026",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   {
     "id": "Erdos708.diagonal_general_masses",
@@ -7193,11 +7213,15 @@
     "source": "reports/04-certificates/erdos708-global-high-moment-cone.md",
     "location": "§8, nonnegative singleton and empty correction masses",
     "statement": "theorem diagonal_general_masses (m : ℝ) (hm : 3 ≤ m) :\n    let a := 2/(m*(m-1))\n    let b := 2-m*a\n    0 ≤ a ∧ 0 ≤ b ∧ 0 ≤ a+b-1",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [],
-    "commit": null,
-    "ci_run": null,
-    "axioms": []
+    "commit": "c50308d8c1d13d5bd03bca1faefaa4a13d942cd9",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49102132026",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   {
     "id": "Erdos708.diagonal_general_moment_balance",
@@ -7205,11 +7229,15 @@
     "source": "reports/04-certificates/erdos708-global-high-moment-cone.md",
     "location": "§8, pair and singleton moment equality for arbitrary m",
     "statement": "theorem diagonal_general_moment_balance (m : ℝ) (hm : 3 ≤ m) :\n    let a := 2/(m*(m-1))\n    let b := 2-m*a\n    a+b/m = 2/m ∧ a+b = 1+(a+b-1)",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [],
-    "commit": null,
-    "ci_run": null,
-    "axioms": []
+    "commit": "c50308d8c1d13d5bd03bca1faefaa4a13d942cd9",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49102132026",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   {
     "id": "Erdos708.rooted_deficit_integrand",
@@ -7217,11 +7245,15 @@
     "source": "reports/03-transfer/erdos708-rooted-short-bank-transfer.md",
     "location": "§2, exact integrated source deficit scalar comparison",
     "statement": "theorem rooted_deficit_integrand (x b : ℝ) :\n    x-1 ≤ x-b+max (b-1) 0",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [],
-    "commit": null,
-    "ci_run": null,
-    "axioms": []
+    "commit": "c50308d8c1d13d5bd03bca1faefaa4a13d942cd9",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49102132026",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   {
     "id": "Erdos708.rooted_hinge_endpoint_identity",
@@ -7229,11 +7261,15 @@
     "source": "reports/03-transfer/erdos708-rooted-short-bank-transfer.md",
     "location": "§2, normalized target and source hinge endpoint evaluations",
     "statement": "theorem rooted_hinge_endpoint_identity (x : ℝ) (hx : 1 ≤ x) :\n    x*(1-1/x) = max (x-1) 0 ∧\n    (2 ≤ x → (x-1)*(1-1/(x-1)) = max (x-2) 0)",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [],
-    "commit": null,
-    "ci_run": null,
-    "axioms": []
+    "commit": "c50308d8c1d13d5bd03bca1faefaa4a13d942cd9",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49102132026",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   {
     "id": "Erdos708.logarithmic_exact_rank_indicator",
@@ -7241,11 +7277,15 @@
     "source": "reports/03-transfer/erdos708-logarithmic-template-transfer.md",
     "location": "§2 Lemma 1, pointwise exact-rank factorial indicator",
     "statement": "theorem logarithmic_exact_rank_indicator (N k : ℕ) :\n    (N.choose k : ℤ)-(k+1 : ℤ)*(N.choose (k+1):ℤ) ≤\n      (if N=k then 1 else 0)",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [],
-    "commit": null,
-    "ci_run": null,
-    "axioms": []
+    "commit": "c50308d8c1d13d5bd03bca1faefaa4a13d942cd9",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49102132026",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   {
     "id": "Erdos708.hyperforest_pair_capacity",
@@ -7253,11 +7293,15 @@
     "source": "reports/05-global/erdos708-decomposition-rigidity.md",
     "location": "§4 Theorem 3, pair capacity forced by (F)",
     "statement": "theorem hyperforest_pair_capacity (J : Finset ℕ) (P : ℕ → Finset ℕ)\n    (a : ℕ → ℝ) (p q : ℕ) (ne : p ≠ q)\n    (F : ∀ S : Finset ℕ, S.Nonempty →\n      (∑ j ∈ J, a j*max (((S ∩ P j).card:ℝ)-1) 0) ≤ (S.card:ℝ)-1) :\n    (∑ j ∈ J.filter (fun j => p ∈ P j ∧ q ∈ P j), a j) ≤ 1",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [],
-    "commit": null,
-    "ci_run": null,
-    "axioms": []
+    "commit": "c50308d8c1d13d5bd03bca1faefaa4a13d942cd9",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49102132026",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   {
     "id": "Erdos708.anchor_weighted_hypergraph_capacity",

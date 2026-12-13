@@ -7,73 +7,73 @@
         "source": "reports/04-certificates/erdos708-dense-signed-four-factor.md",
         "location": "§5 equation (8), rank-five binomial domination",
         "declaration": "signed_five_factor_binomial",
-        "state": "candidate written; kernel evidence pending"
+        "state": "kernel evidence confirmed"
       },
       {
         "source": "reports/04-certificates/erdos708-dense-signed-four-factor.md",
         "location": "§3, exact scalar last step in four-label unpaid weight bound",
         "declaration": "signed_four_label_unpaid_total",
-        "state": "candidate written; kernel evidence pending"
+        "state": "kernel evidence confirmed"
       },
       {
         "source": "reports/04-certificates/erdos708-dense-signed-four-factor.md",
         "location": "§3, bound on the unpaid third label for two eligible predecessors",
         "declaration": "signed_two_predecessor_unpaid",
-        "state": "candidate written; kernel evidence pending"
+        "state": "kernel evidence confirmed"
       },
       {
         "source": "reports/04-certificates/erdos708-dense-signed-four-factor.md",
         "location": "§3, core normalization of the source excess",
         "declaration": "signed_four_core_lift",
-        "state": "candidate written; kernel evidence pending"
+        "state": "kernel evidence confirmed"
       },
       {
         "source": "reports/04-certificates/erdos708-dense-signed-four-factor.md",
         "location": "§6, six unit labels with all triples allowed",
         "declaration": "signed_six_label_negative",
-        "state": "candidate written; kernel evidence pending"
+        "state": "kernel evidence confirmed"
       },
       {
         "source": "reports/04-certificates/erdos708-global-high-moment-cone.md",
         "location": "§8 equation (5), exact general diagonal penalty calculation",
         "declaration": "diagonal_general_penalty",
-        "state": "candidate written; kernel evidence pending"
+        "state": "kernel evidence confirmed"
       },
       {
         "source": "reports/04-certificates/erdos708-global-high-moment-cone.md",
         "location": "§8, nonnegative singleton and empty correction masses",
         "declaration": "diagonal_general_masses",
-        "state": "candidate written; kernel evidence pending"
+        "state": "kernel evidence confirmed"
       },
       {
         "source": "reports/04-certificates/erdos708-global-high-moment-cone.md",
         "location": "§8, pair and singleton moment equality for arbitrary m",
         "declaration": "diagonal_general_moment_balance",
-        "state": "candidate written; kernel evidence pending"
+        "state": "kernel evidence confirmed"
       },
       {
         "source": "reports/03-transfer/erdos708-rooted-short-bank-transfer.md",
         "location": "§2, exact integrated source deficit scalar comparison",
         "declaration": "rooted_deficit_integrand",
-        "state": "candidate written; kernel evidence pending"
+        "state": "kernel evidence confirmed"
       },
       {
         "source": "reports/03-transfer/erdos708-rooted-short-bank-transfer.md",
         "location": "§2, normalized target and source hinge endpoint evaluations",
         "declaration": "rooted_hinge_endpoint_identity",
-        "state": "candidate written; kernel evidence pending"
+        "state": "kernel evidence confirmed"
       },
       {
         "source": "reports/03-transfer/erdos708-logarithmic-template-transfer.md",
         "location": "§2 Lemma 1, pointwise exact-rank factorial indicator",
         "declaration": "logarithmic_exact_rank_indicator",
-        "state": "candidate written; kernel evidence pending"
+        "state": "kernel evidence confirmed"
       },
       {
         "source": "reports/05-global/erdos708-decomposition-rigidity.md",
         "location": "§4 Theorem 3, pair capacity forced by (F)",
         "declaration": "hyperforest_pair_capacity",
-        "state": "candidate written; kernel evidence pending"
+        "state": "kernel evidence confirmed"
       },
       {
         "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
@@ -140,14 +140,14 @@
       {
         "id": "erdos708-logarithmic-template-transfer-1",
         "result": "Logarithmic templates",
-        "status": "UNVERIFIED",
-        "remaining": "The split, rare-prefix sieve, template comparison and support refinement remain."
+        "status": "PARTIALLY VERIFIED",
+        "remaining": "The exact rank indicator bound in §2 Lemma 1 is checked. The factorial moment asymptotic, rare-prefix sieve, template comparison and support refinement remain."
       },
       {
         "id": "erdos708-rooted-short-bank-transfer-1",
         "result": "Rooted short banks",
-        "status": "UNVERIFIED",
-        "remaining": "Adaptive sieve, actual penalty, logarithmic consequence and comparison obstruction remain."
+        "status": "PARTIALLY VERIFIED",
+        "remaining": "The pointwise root-deficit inequality and algebraic target/source hinge endpoint evaluations are checked. The adaptive sieve, integrated actual-bank payment, logarithmic consequence and comparison obstruction remain."
       },
       {
         "id": "erdos708-slow-density-and-fixed-gap-3",
@@ -159,7 +159,7 @@
         "id": "erdos708-dense-signed-four-factor-2",
         "result": "Four-factor source comparison and inverse localization",
         "status": "PARTIALLY VERIFIED",
-        "remaining": "The source inequality, uniform arithmetic transfer, five-factor term and obstruction still need Lean proofs."
+        "remaining": "The signed target minorant, exact two-predecessor unpaid bound, final four-label scalar inequality, core lift, rank-five binomial bound (8), and six-label negative-value obstruction are checked. The full four-label source polynomial inequality, uniform arithmetic transfer and remaining extension obstructions still need proofs."
       },
       {
         "id": "erdos708-global-high-moment-cone-1",
@@ -177,13 +177,13 @@
         "id": "erdos708-global-high-moment-cone-4",
         "result": "Binary, fixed-order and diagonal obstructions",
         "status": "PARTIALLY VERIFIED",
-        "remaining": "The finite binary and diagonal obstructions are checked; the fixed-order family and general diagonal parameter argument remain."
+        "remaining": "The finite binary and diagonal obstructions, general diagonal nonnegative masses, singleton and total mass identities and penalty formula (5) are checked. The full general mask-law construction and arbitrary fixed-order family remain."
       },
       {
         "id": "erdos708-decomposition-rigidity-1",
         "result": "Decomposition rigidity and cycle compensation",
         "status": "PARTIALLY VERIFIED",
-        "remaining": "The explicit finite reserve margin is checked; triple obstruction, giant-block bounds, hyperforest criterion and cycle payments remain."
+        "remaining": "The explicit finite reserve margin and the pair capacity forced by (F) are checked. The full fractional hinge criterion and certificate, triple obstruction, giant-block bounds, cycle payments and arithmetic application remain."
       },
       {
         "id": "erdos708-laminar-dual-conditional-lifting-1",
@@ -558,16 +558,17 @@
     }
   ],
   "confirmed_checkpoint": {
-    "commit": "c77bd74522ef583396a1b1b57d269429272bc8d6",
-    "ci": "https://github.com/redlydi/Erdos708-Research/actions/runs/49101516268",
-    "verified": 411,
-    "registered": 430,
+    "commit": "c50308d8c1d13d5bd03bca1faefaa4a13d942cd9",
+    "ci": "https://github.com/redlydi/Erdos708-Research/actions/runs/49102132026",
+    "verified": 423,
+    "registered": 431,
     "coverage_counts": {
       "FORMALLY VERIFIED": 29,
-      "PARTIALLY VERIFIED": 41,
-      "UNVERIFIED": 9,
+      "PARTIALLY VERIFIED": 43,
+      "UNVERIFIED": 7,
       "CONDITIONALLY VERIFIED": 4,
       "OPEN": 2
-    }
+    },
+    "scope": "scoped IndependentCoverage; last full build #282 with 411 declarations"
   }
 }

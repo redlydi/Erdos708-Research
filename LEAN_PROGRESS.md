@@ -326,3 +326,7 @@ Two candidate declarations formalize the full binary-to-fractional hinge implica
 ## Full finite hyperforest certificate (pending)
 
 A candidate for the complete finite weighted certificate conclusion of Decomposition Rigidity Theorem 3 is now present: support, target minorant, feasible-mask nonnegativity and coefficient base 3 without vertex multiplicity. It depends on the pending hinge and pair-capacity lemmas and on the previously verified coefficient norm and low-face vanishing. The larger rigidity and arithmetic cycle-compensation group remains partial.
+
+## Scoped 423-declaration checkpoint
+
+The independently built IndependentCoverage module passed the scoped audit in [Lean CI #292](https://github.com/redlydi/Erdos708-Research/actions/runs/49102132026) at `c50308d`. All twelve new declarations have recorded kernel evidence; eleven use the standard three axioms and the exact six-label integer obstruction uses none. The aggregate workflow failed in AnchorPaymentCompletion and HyperforestCompletion at that revision; subsequent repairs are recorded in commits. The last successful full build remains CI #282 (411 declarations). The register now contains 423 verified and 8 pending. Two additional groups move from unverified to partial; no complete group or open target changes.
