@@ -262,3 +262,7 @@ Added the finite off-center bank minimum and prime-bank disjointness, second-mom
 ## Pending exact XOR core batch
 
 Added uniqueness of the first critical even suffix, the finite averaging identity, exponential correction bounds, the full algebraic target comparison given the ordered upper-sieve bound, and arbitrary-core normalization. The proof that the ordered sieve has the required global polynomial and the complete arithmetic covariance/no-gain argument are still distinct. The prior batch was repaired for sum normalization and notation.
+
+## Independently audited checkpoint (13 December 2026)
+
+At `6e25d06`, the [scoped audit](https://github.com/redlydi/Erdos708-Research/actions/runs/49094538354) accepted 38 new declarations in five independently built modules, checking registered statements and transitive dependencies. The aggregate build failed in CentralSeparation and MixedAnchorReduction; no global CI success is claimed. The source blobs of the five audited modules are unchanged at the registry update. The register records 356 verified of 366 declarations, with ten pending. Ten report groups move to partial verification; the 15 selected target statuses and both open problems remain unchanged. A scoped audit step was added to preserve evidence from successful modules without suppressing aggregate build failures.

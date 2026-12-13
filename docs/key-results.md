@@ -54,3 +54,11 @@ The five-label order and rank-eight top-only obstructions in moment projection Â
 The [full build and axiom audit at 11251ca](https://github.com/redlydi/Erdos708-Research/actions/runs/49092120537) verified 28 additional public declarations. The detailed per-report index retains all unverified applications and distinguishes finite obstructions from the original general families.
 
 [Discounted valuation duality and price truncation](../Erdos708/DiscountedLP.lean) are now kernel-checked ([CI](https://github.com/redlydi/Erdos708-Research/actions/runs/49092584520)); the residual arithmetic transfer remains unverified.
+
+## Additional independently audited components (13 December 2026)
+
+The scoped kernel and transitive dependency audit at `6e25d06` accepted 38 new declarations ([CI, scoped audit step](https://github.com/redlydi/Erdos708-Research/actions/runs/49094538354)). The aggregate build at that commit failed in independent modules; the scoped result does not certify the entire branch. These are component proofs, not upgrades of the original 15 research targets. See the [report index](report-coverage.md) for precise remaining obligations.
+
+- [XOR obstructions](../Erdos708/XorObstructions.lean), [XOR and trigger bounds](../Erdos708/XorAndTriggerBounds.lean), [XOR certificate core](../Erdos708/XorCertificateCore.lean): exact rational witnesses, critical suffix and finite inequalities with their explicit inputs.
+- [Grouped and bank bounds](../Erdos708/GroupAndBankBounds.lean): finite Hall estimates, prime-bank minimum, numerical local-lemma criteria.
+- [Dense and rare payments](../Erdos708/DenseAndRarePayments.lean): mixed triple, rare payment identities and triangle LP gap.
