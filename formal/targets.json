@@ -80,7 +80,7 @@
     ],
     "original": "1. Существует абсолютное c>0: при M≤(2+c)n для всех сдвигов H≤2n для всех достаточно больших n.",
     "source_ids": [],
-    "status": "PARTIALLY FORMALIZED",
+    "status": "FORMALLY VERIFIED",
     "verified_components": [
       "Erdos708.whole_window_covers",
       "Erdos708.H_le_window_length",
@@ -91,12 +91,38 @@
       "Erdos708.prime_power_level_count_le",
       "Erdos708.H_le_dense_of_reciprocal_gap",
       "Erdos708.canonical_saturation_second_moment",
-      "Erdos708.saturation_rigidity"
+      "Erdos708.saturation_rigidity",
+      "Erdos708.factorial_average_bounds",
+      "Erdos708.saturation_fourth_moment",
+      "Erdos708.saturation_third_control",
+      "Erdos708.saturated_mass_upper",
+      "Erdos708.saturation_tail_bounds",
+      "Erdos708.prime_count_sublinear",
+      "Erdos708.saturation_gap_of_middle_band",
+      "Erdos708.near_saturation_of_band",
+      "Erdos708.strict_dense_of_band",
+      "Erdos708.prime_middle_band",
+      "Erdos708.higher_power_log_bound",
+      "Erdos708.prime_power_middle_band",
+      "Erdos708.strict_dense_extension",
+      "Erdos708.prime_log_tail",
+      "Erdos708.prime_log_estimate"
     ],
-    "next_goal": "Force the reciprocal mass to one by Cauchy in the countersequence. Control third and fourth moments, the middle band and the final asymptotic rounding error.",
+    "next_goal": null,
     "required_inputs": [],
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49003377035",
-    "commit": "3437ea6a9acc76c03f1944e7b65b70ff16eda2f5"
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49007003215",
+    "commit": "c90f894ca174e1a933f61382caba81716605bcec",
+    "scope": "Uniform in all nonnegative shifts. The absolute extension constant is existential. A bounded-error weighted prime sum and eight strips replace the asymptotic Mertens input.",
+    "lean_theorems": [
+      "Erdos708.strict_dense_extension"
+    ],
+    "lean_files": [
+      "Erdos708/DenseFactorial.lean",
+      "Erdos708/DenseGap.lean",
+      "Erdos708/DenseMass.lean",
+      "Erdos708/PrimeBand.lean",
+      "Erdos708/PrimeLog.lean"
+    ]
   },
   {
     "id": "polynomial-shifts",
@@ -220,10 +246,16 @@
     ],
     "status": "PARTIALLY FORMALIZED",
     "verified_components": [
-      "Erdos708.objective_le_capped"
+      "Erdos708.objective_le_capped",
+      "Erdos708.capped_exponential_moment",
+      "Erdos708.capped_moments",
+      "Erdos708.capped_mean_and_entropy"
     ],
-    "next_goal": "Track sieve constants, the order of limits and all imported sparse results.",
-    "required_inputs": []
+    "next_goal": "Prove uniform profile counts and sieve errors in §§3–4, then the rank and boundary estimates in §§5–8.",
+    "required_inputs": [],
+    "commit": "c90f894ca174e1a933f61382caba81716605bcec",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49007003215",
+    "scope": "Section 2 mean, exponential moment and subset entropy estimates for any finite common layer cutoff at least M."
   },
   {
     "id": "arithmetic-moment-transfer",
@@ -296,14 +328,35 @@
     "source_ids": [
       "reports/05-global/erdos708-stage4-joint-threshold-duality.md@136"
     ],
-    "status": "PARTIALLY FORMALIZED",
+    "status": "FORMALLY VERIFIED",
     "verified_components": [
-      "Erdos708.finite_quota_duality"
+      "Erdos708.finite_quota_duality",
+      "Erdos708.affine_minimax",
+      "Erdos708.mask_moment_pairing",
+      "Erdos708.minorant_moment_duality",
+      "Erdos708.shared_hinge_minimax",
+      "Erdos708.global_minimax_criterion",
+      "Erdos708.minorant_minimum",
+      "Erdos708.extension_minimum",
+      "Erdos708.global_minimax_value",
+      "Erdos708.profile_global_minimax"
     ],
-    "next_goal": "Prove the profile minorant LP and minimax exchange. Use the attained one-quota formula after aggregating all profiles.",
+    "next_goal": null,
     "required_inputs": [],
-    "commit": "3437ea6a9acc76c03f1944e7b65b70ff16eda2f5",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49003377035"
+    "commit": "c90f894ca174e1a933f61382caba81716605bcec",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49007003215",
+    "scope": "Finite profiles with shared label prices, nonnegative coefficient bounds and nonnegative budget. A negative budget would make the price set empty. The unconstrained case uses zero weights and zero budget.",
+    "lean_theorems": [
+      "Erdos708.global_minimax_value",
+      "Erdos708.profile_global_minimax"
+    ],
+    "lean_files": [
+      "Erdos708/FiniteQuota.lean",
+      "Erdos708/GlobalCriterion.lean",
+      "Erdos708/Minimax.lean",
+      "Erdos708/MomentDuality.lean",
+      "Erdos708/ProfileCriterion.lean"
+    ]
   },
   {
     "id": "inequality-11",
@@ -349,12 +402,26 @@
       "Erdos708.weighted_objective_le_tau",
       "Erdos708.weightedOptimum_le_tau",
       "Erdos708.sparse_box_solution",
-      "Erdos708.round_nonnegative_box"
+      "Erdos708.round_nonnegative_box",
+      "Erdos708.affine_minimax",
+      "Erdos708.product_lp_duality",
+      "Erdos708.tau_le_valuation_repair",
+      "Erdos708.product_lp_sandwich"
     ],
-    "status": "PARTIALLY FORMALIZED",
-    "next_goal": "Establish price LP strong duality and round the valuation program with deficit repair to obtain the upper bound on tau.",
-    "commit": "3437ea6a9acc76c03f1944e7b65b70ff16eda2f5",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49003377035"
+    "status": "FORMALLY VERIFIED",
+    "next_goal": null,
+    "commit": "c90f894ca174e1a933f61382caba81716605bcec",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49007003215",
+    "scope": "Both optima are attained. Eliminate each slack by the positive part of the valuation deficit, sparsify and repair.",
+    "lean_theorems": [
+      "Erdos708.product_lp_duality",
+      "Erdos708.product_lp_sandwich"
+    ],
+    "lean_files": [
+      "Erdos708/Minimax.lean",
+      "Erdos708/ProductLP.lean",
+      "Erdos708/ProductRounding.lean"
+    ]
   },
   {
     "id": "overlap",
@@ -375,11 +442,23 @@
       "Erdos708.booleanBank_count_discrepancy",
       "Erdos708.H_le_booleanBank",
       "Erdos708.weightedOptimum_le_booleanBank",
-      "Erdos708.normalized_deletion_error_tendsto_zero"
+      "Erdos708.normalized_deletion_error_tendsto_zero",
+      "Erdos708.weightedOptimum_le_tau",
+      "Erdos708.prime_count_log_bound",
+      "Erdos708.overlap_bound",
+      "Erdos708.overlap_corollary"
     ],
-    "status": "PARTIALLY FORMALIZED",
-    "next_goal": "Combine product LP duality with the prime-count bound and the normalized Boolean-bank error.",
-    "commit": "3437ea6a9acc76c03f1944e7b65b70ff16eda2f5",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49003377035"
+    "status": "FORMALLY VERIFIED",
+    "next_goal": null,
+    "commit": "c90f894ca174e1a933f61382caba81716605bcec",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49007003215",
+    "scope": "Uniform in the shift for varying Boolean rules, sublinear omissions and 3^k=o(log M).",
+    "lean_theorems": [
+      "Erdos708.overlap_corollary"
+    ],
+    "lean_files": [
+      "Erdos708/BooleanDivisibility.lean",
+      "Erdos708/Overlap.lean"
+    ]
   }
 ]

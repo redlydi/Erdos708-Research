@@ -169,3 +169,7 @@ The [profile theorem](Erdos708/ProfileCriterion.lean) identifies the block-matri
 ## Slow-density inputs
 
 [CappedMoments](Erdos708/CappedMoments.lean) verifies the mean error, second moment, exponential estimate (2), mean bound 8 and the subset entropy inequality of §2. The common increment cutoff J can be any integer at least M. This includes the full finite increment support of min(j z_p,1) once J is chosen sufficiently large for all positive prices. The theorem allows general monotone capped weights and states its conclusion for each such truncation. The profile and sieve arguments in §§3–8 are separate.
+
+## Confirmed checkpoint at c90f894
+
+[Lean CI](https://github.com/redlydi/Erdos708-Research/actions/runs/49007003215) passed for all 256 public declarations. Local and remote axiom lists agree. The [priority table](docs/key-results.md) now counts the strict dense extension, product LP, overlap and global minimax as complete. Five of the eight priorities are verified. The three remaining priorities need the uniform sieves for anchor families and slow density, and the marked limit and spacing coupling for joint thresholds. Neither open target has changed.

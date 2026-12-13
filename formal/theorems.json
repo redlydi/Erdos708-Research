@@ -3898,8 +3898,15 @@
     "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
     "location": "§5, finite global criterion",
     "statement": "theorem affine_minimax {E F : Type*} [AddCommGroup E] [Module ℝ E]\n    [TopologicalSpace E] [AddCommGroup F] [Module ℝ F]\n    {X : Set E} {Y : Set F} (nx : X.Nonempty) (cx : Convex ℝ X)\n    (kx : IsCompact X) (cy : Convex ℝ Y) (f : E → F → ℝ)\n    (cont : ∀ y, Continuous (fun x => f x y))\n    (ax : ∀ x z y (a b : ℝ), a+b = 1 →\n      f (a • x + b • z) y = a*f x y+b*f z y)\n    (ay : ∀ x y z (a b : ℝ), a+b = 1 →\n      f x (a • y + b • z) = a*f x y+b*f x z)\n    (K : ℝ) (h : ∀ y ∈ Y, ∃ x ∈ X, f x y ≤ K) :\n    ∃ x ∈ X, ∀ y ∈ Y, f x y ≤ K",
-    "status": "UNVERIFIED",
-    "dependencies": []
+    "status": "FORMALLY VERIFIED",
+    "dependencies": [],
+    "commit": "c90f894ca174e1a933f61382caba81716605bcec",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49007003215",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   {
     "id": "Erdos708.product_lp_duality",
@@ -3907,9 +3914,16 @@
     "source": "reports/02-density/erdos708-density-and-shifts.md",
     "location": "§2, product LP duality and repair",
     "statement": "theorem product_lp_duality (A I P : Finset ℕ) :\n    (∃ w : ℕ → ℝ, (∀ p ∈ P, 0 ≤ w p ∧ w p ≤ 1) ∧\n      weightedOptimum A I P =\n        objective A I (load P (fun b p => (b.factorization p : ℝ)) w)) ∧\n    (∃ x : ℕ → ℝ, (∀ b ∈ I, 0 ≤ x b ∧ x b ≤ 1) ∧\n      productLPCost A I P x = weightedOptimum A I P) ∧\n    (∀ x : ℕ → ℝ, (∀ b ∈ I, 0 ≤ x b ∧ x b ≤ 1) →\n      weightedOptimum A I P ≤ productLPCost A I P x)",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.affine_minimax"
+    ],
+    "commit": "c90f894ca174e1a933f61382caba81716605bcec",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49007003215",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   {
@@ -3918,10 +3932,17 @@
     "source": "reports/02-density/erdos708-density-and-shifts.md",
     "location": "§2, product LP duality and repair",
     "statement": "theorem tau_le_valuation_repair (A : Finset ℕ) (M s : ℕ) (B : Finset ℕ)\n    (bounds : ∀ a ∈ A, 0 < a ∧ a ≤ M) (sub : B ⊆ window s M) :\n    tau A (window s M) ≤ B.card + ∑ p ∈ primesTo M,\n      ((∑ a ∈ A, a.factorization p) - ∑ b ∈ B, b.factorization p)",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.admissible_of_covers",
       "Erdos708.whole_window_covers"
+    ],
+    "commit": "c90f894ca174e1a933f61382caba81716605bcec",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49007003215",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   {
@@ -3930,12 +3951,19 @@
     "source": "reports/02-density/erdos708-density-and-shifts.md",
     "location": "§2, product LP duality and repair",
     "statement": "theorem product_lp_sandwich (A : Finset ℕ) (M s : ℕ)\n    (bounds : ∀ a ∈ A, 0 < a ∧ a ≤ M) :\n    weightedOptimum A (window s M) (primesTo M) ≤ (tau A (window s M) : ℝ) ∧\n    (tau A (window s M) : ℝ) ≤ weightedOptimum A (window s M) (primesTo M) +\n      (primesTo M).card",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.weightedOptimum_le_tau",
       "Erdos708.product_lp_duality",
       "Erdos708.round_nonnegative_box",
       "Erdos708.tau_le_valuation_repair"
+    ],
+    "commit": "c90f894ca174e1a933f61382caba81716605bcec",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49007003215",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   {
@@ -3944,9 +3972,16 @@
     "source": "reports/02-density/erdos708-residue-certificates.md",
     "location": "§2, overlap corollary",
     "statement": "theorem prime_count_log_bound (M : ℕ) (hm : 1 < M) :\n    (1+((primesTo M).card : ℝ))*Real.log M ≤ (6+2*Real.log 4)*M",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.large_prime_count_log_le"
+    ],
+    "commit": "c90f894ca174e1a933f61382caba81716605bcec",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49007003215",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   {
@@ -3955,11 +3990,18 @@
     "source": "reports/02-density/erdos708-residue-certificates.md",
     "location": "§2, overlap corollary",
     "statement": "theorem overlap_bound (A : Finset ℕ) (M s k : ℕ) (d : Fin k → ℕ)\n    (F : (Fin k → Bool) → Bool) (D : ℝ)\n    (bounds : ∀ a ∈ A, 0 < a ∧ a ≤ M) (hn : 0 < A.card)\n    (half : 2*A.card ≤ M) (linear : (M : ℝ)/A.card ≤ D) :\n    let B := booleanBank d F 0 M\n    (tau A (window s M) : ℝ)/A.card ≤ (B.card : ℝ)/A.card +\n      2*(6+2*Real.log 4)*D*((3:ℝ)^k/Real.log M) +\n      (64/Real.log (3/2))*(Real.sqrt (((A \\ B).card : ℝ)*M)/A.card)",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.product_lp_sandwich",
       "Erdos708.weightedOptimum_le_booleanBank",
       "Erdos708.prime_count_log_bound"
+    ],
+    "commit": "c90f894ca174e1a933f61382caba81716605bcec",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49007003215",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   {
@@ -3968,10 +4010,17 @@
     "source": "reports/02-density/erdos708-residue-certificates.md",
     "location": "§2, overlap corollary",
     "statement": "theorem overlap_corollary {ι : Type*} {l : Filter ι}\n    (A : ι → Finset ℕ) (M k : ι → ℕ) (d : ∀ i, Fin (k i) → ℕ)\n    (F : ∀ i, (Fin (k i) → Bool) → Bool) (D : ℝ)\n    (bounds : ∀ i, ∀ a ∈ A i, 0 < a ∧ a ≤ M i) (hn : ∀ i, 0 < (A i).card)\n    (half : ∀ i, 2*(A i).card ≤ M i) (linear : ∀ i, (M i : ℝ)/(A i).card ≤ D)\n    (tests : Tendsto (fun i => (3:ℝ)^(k i)/Real.log (M i)) l (nhds 0))\n    (omitted : Tendsto (fun i => (((A i) \\ booleanBank (d i) (F i) 0 (M i)).card : ℝ) /\n      (A i).card) l (nhds 0))\n    (size : ∀ δ : ℝ, 0 < δ → ∀ᶠ i in l,\n      ((booleanBank (d i) (F i) 0 (M i)).card : ℝ)/(A i).card ≤ 2+δ) :\n    ∀ ε : ℝ, 0 < ε → ∀ᶠ i in l, ∀ s : ℕ,\n      (tau (A i) (window s (M i)) : ℝ) ≤ (2+ε)*(A i).card",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.overlap_bound",
       "Erdos708.normalized_deletion_error_tendsto_zero"
+    ],
+    "commit": "c90f894ca174e1a933f61382caba81716605bcec",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49007003215",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   {
@@ -3980,8 +4029,15 @@
     "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
     "location": "§5, finite global criterion",
     "statement": "theorem mask_moment_pairing (M : R → D → ℝ) (x : D → ℝ) (ν : R → ℝ) :\n    ∑ r, ν r * maskEval M x r = ∑ j, x j * maskMoment M ν j",
-    "status": "UNVERIFIED",
-    "dependencies": []
+    "status": "FORMALLY VERIFIED",
+    "dependencies": [],
+    "commit": "c90f894ca174e1a933f61382caba81716605bcec",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49007003215",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   {
     "id": "Erdos708.minorant_moment_duality",
@@ -3989,10 +4045,17 @@
     "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
     "location": "§5, finite global criterion",
     "statement": "theorem minorant_moment_duality (M : R → D → ℝ) (c : D → ℝ) (hc : 0 ≤ c)\n    (μ U : R → ℝ) (K : ℝ) :\n    (∃ x ∈ Set.Icc (-c) c, maskEval M x ≤ U ∧ K ≤ ∑ r, μ r * maskEval M x r) ↔\n    ∀ ν : R → ℝ, 0 ≤ ν → K ≤ (∑ r, ν r * U r) + momentPenalty M c μ ν",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.mask_moment_pairing",
       "Erdos708.affine_minimax"
+    ],
+    "commit": "c90f894ca174e1a933f61382caba81716605bcec",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49007003215",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   {
@@ -4001,11 +4064,18 @@
     "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
     "location": "§5, finite global criterion",
     "statement": "theorem shared_hinge_minimax (B : R → L → ℝ) (t s ν : R → ℝ) (hn : 0 ≤ ν)\n    (b : L → ℝ) (hb : 0 ≤ b) (m : ℝ) (hm : 0 ≤ m) (K : ℝ) :\n    (∀ w ∈ quotaPrices b m,\n      sourcePrice B t s w - (∑ r, ν r * targetHinge B t w r) ≤ K) ↔\n    ∃ q ∈ Set.Icc 0 ν, ∃ l : ℝ, 0 ≤ l ∧ paidCost B t s b m q l ≤ K",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.mask_moment_pairing",
       "Erdos708.finite_quota_duality",
       "Erdos708.affine_minimax"
+    ],
+    "commit": "c90f894ca174e1a933f61382caba81716605bcec",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49007003215",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   {
@@ -4014,10 +4084,17 @@
     "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
     "location": "§5, finite global criterion",
     "statement": "theorem global_minimax_criterion (M : R → D → ℝ) (B : R → L → ℝ)\n    (c : D → ℝ) (hc : 0 ≤ c) (μ t s : R → ℝ)\n    (b : L → ℝ) (hb : 0 ≤ b) (m : ℝ) (hm : 0 ≤ m) (K : ℝ) :\n    (∀ w ∈ quotaPrices b m, ∃ x ∈ Set.Icc (-c) c, maskEval M x ≤ targetHinge B t w ∧\n      sourcePrice B t s w - (∑ r, μ r * maskEval M x r) ≤ K) ↔\n    ∀ ν : R → ℝ, 0 ≤ ν → ∃ q ∈ Set.Icc 0 ν, ∃ l : ℝ, 0 ≤ l ∧\n      paidCost B t s b m q l - momentPenalty M c μ ν ≤ K",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.minorant_moment_duality",
       "Erdos708.shared_hinge_minimax"
+    ],
+    "commit": "c90f894ca174e1a933f61382caba81716605bcec",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49007003215",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   {
@@ -4026,8 +4103,15 @@
     "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
     "location": "§5, finite global criterion",
     "statement": "theorem minorant_minimum (M : R → D → ℝ) (B : R → L → ℝ) (c : D → ℝ) (hc : 0 ≤ c)\n    (μ t s : R → ℝ) (w : L → ℝ) :\n    IsLeast (minorantCosts M B c μ t s w) (sInf (minorantCosts M B c μ t s w))",
-    "status": "UNVERIFIED",
-    "dependencies": []
+    "status": "FORMALLY VERIFIED",
+    "dependencies": [],
+    "commit": "c90f894ca174e1a933f61382caba81716605bcec",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49007003215",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   {
     "id": "Erdos708.extension_minimum",
@@ -4035,9 +4119,16 @@
     "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
     "location": "§5, finite global criterion",
     "statement": "theorem extension_minimum (M : R → D → ℝ) (B : R → L → ℝ) (c : D → ℝ)\n    (μ t s ν : R → ℝ) (hn : 0 ≤ ν) (b : L → ℝ) (hb : 0 ≤ b) (m : ℝ) (hm : 0 ≤ m) :\n    let S := extensionCosts M B c μ t s b m ν\n    IsLeast S (sInf S)",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.shared_hinge_minimax"
+    ],
+    "commit": "c90f894ca174e1a933f61382caba81716605bcec",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49007003215",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   {
@@ -4046,11 +4137,18 @@
     "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
     "location": "§5, finite global criterion",
     "statement": "theorem global_minimax_value (M : R → D → ℝ) (B : R → L → ℝ)\n    (c : D → ℝ) (hc : 0 ≤ c) (μ t s : R → ℝ)\n    (b : L → ℝ) (hb : 0 ≤ b) (m : ℝ) (hm : 0 ≤ m) :\n    sSup ((fun w => sInf (minorantCosts M B c μ t s w)) '' quotaPrices b m) =\n    sSup ((fun ν => sInf (extensionCosts M B c μ t s b m ν)) '' Set.Ici 0)",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.global_minimax_criterion",
       "Erdos708.minorant_minimum",
       "Erdos708.extension_minimum"
+    ],
+    "commit": "c90f894ca174e1a933f61382caba81716605bcec",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49007003215",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   {
@@ -4059,10 +4157,17 @@
     "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
     "location": "§5, finite global criterion",
     "statement": "theorem profile_global_minimax (M : A → R → D → ℝ) (B : A → R → L → ℝ)\n    (c : A → D → ℝ) (hc : ∀ a, 0 ≤ c a) (μ s : A → R → ℝ) (t : A → ℝ)\n    (b : L → ℝ) (hb : 0 ≤ b) (m : ℝ) (hm : 0 ≤ m) :\n    sSup ((fun w => (∑ a, sourcePrice (B a) (fun _ => t a) (s a) w) -\n      ∑ a, sSup (profileValues (M a) (B a) (c a) (μ a) (fun _ => t a) w)) '' quotaPrices b m) =\n    sSup ((fun ν => sInf (extensionCosts (profileMatrix M) (Function.uncurry B)\n      (Function.uncurry c) (Function.uncurry μ) (fun r => t r.1) (Function.uncurry s) b m ν))\n      '' Set.Ici 0)",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.minorant_minimum",
       "Erdos708.global_minimax_value"
+    ],
+    "commit": "c90f894ca174e1a933f61382caba81716605bcec",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49007003215",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   {
@@ -4071,9 +4176,16 @@
     "source": "reports/02-density/erdos708-density-and-shifts.md",
     "location": "§1, near saturation",
     "statement": "theorem factorial_average_bounds (M d : ℕ) (Q : Finset ℕ) (k : ℕ)\n    (mp : 0 < M) (dp : 0 < d) (pos : ∀ q ∈ Q, 0 < q)\n    (cop : ∀ q ∈ Q, ∀ p ∈ Q, q ≠ p → Nat.Coprime q p)\n    (cd : ∀ q ∈ Q, Nat.Coprime d q)\n    (r δ : ℝ) (rp : 0 ≤ r) (del : 0 ≤ δ) (atom : ∀ q ∈ Q, (1:ℝ)/q ≤ δ)\n    (room : r = 0 ∨ r+k*δ ≤ reciprocalMass Q) :\n    r^k/(d:ℝ) - (Q.card:ℝ)^k/M ≤ factorialAverage M d Q k ∧\n      factorialAverage M d Q k ≤ (reciprocalMass Q)^k/(d:ℝ)",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.canonical_multiple_density"
+    ],
+    "commit": "c90f894ca174e1a933f61382caba81716605bcec",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49007003215",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   {
@@ -4082,9 +4194,16 @@
     "source": "reports/02-density/erdos708-density-and-shifts.md",
     "location": "§1, near saturation",
     "statement": "theorem saturation_fourth_moment (M : ℕ) (Q : Finset ℕ) (mp : 0 < M)\n    (pos : ∀ q ∈ Q, 0 < q) (cop : ∀ q ∈ Q, ∀ p ∈ Q, q ≠ p → Nat.Coprime q p) :\n    let S := reciprocalMass Q\n    (∑ b ∈ window 0 M, (saturationLoad Q b)^4)/(M:ℝ) ≤ S^4+6*S^3+7*S^2+S",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.factorial_average_bounds"
+    ],
+    "commit": "c90f894ca174e1a933f61382caba81716605bcec",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49007003215",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   {
@@ -4093,9 +4212,16 @@
     "source": "reports/02-density/erdos708-density-and-shifts.md",
     "location": "§1, near saturation",
     "statement": "theorem saturation_third_control (M : ℕ) (Q A : Finset ℕ) (mp : 0 < M)\n    (pos : ∀ q ∈ Q, 0 < q) (cop : ∀ q ∈ Q, ∀ p ∈ Q, q ≠ p → Nat.Coprime q p) :\n    let S := reciprocalMass Q\n    (factorialAverage M 1 Q 3)^2 ≤ (S^4+6*S^3+7*S^2+S) *\n      ((∑ b ∈ window 0 M, (saturationLoad Q b - if b ∈ A then 2 else 0)^2)/(M:ℝ))",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.saturation_fourth_moment"
+    ],
+    "commit": "c90f894ca174e1a933f61382caba81716605bcec",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49007003215",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   {
@@ -4104,10 +4230,17 @@
     "source": "reports/02-density/erdos708-density-and-shifts.md",
     "location": "§1, near saturation",
     "statement": "theorem saturated_mass_upper (M : ℕ) (Q A : Finset ℕ) (mp : 0 < M)\n    (pos : ∀ q ∈ Q, 0 < q) (cop : ∀ q ∈ Q, ∀ p ∈ Q, q ≠ p → Nat.Coprime q p)\n    (bank : A ⊆ window 0 M) (half : 2*A.card ≤ M)\n    (t : ℝ) (ht : 0 ≤ t)\n    (sat : ∀ q ∈ Q, t*(countLevel (window 0 M) q : ℝ) ≤ countLevel A q) :\n    (4*t-3)*reciprocalMass Q ≤ 1+4*t*(Q.card/(M:ℝ))",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.canonical_multiple_density",
       "Erdos708.canonical_saturation_second_moment"
+    ],
+    "commit": "c90f894ca174e1a933f61382caba81716605bcec",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49007003215",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   {
@@ -4116,11 +4249,18 @@
     "source": "reports/02-density/erdos708-density-and-shifts.md",
     "location": "§1, near saturation",
     "statement": "theorem saturation_tail_bounds (M : ℕ) (Q T U A : Finset ℕ) (mp : 0 < M)\n    (sub : T ⊆ Q) (small : U ⊆ Q \\ T)\n    (pos : ∀ q ∈ Q, 0 < q) (cop : ∀ q ∈ Q, ∀ p ∈ Q, q ≠ p → Nat.Coprime q p)\n    (large : ∀ q ∈ T, ∀ r ∈ T, q ≠ r → M < q*r)\n    (bank : A ⊆ window 0 M) (half : 2*A.card ≤ M)\n    (t : ℝ) (ht : 0 ≤ t)\n    (sat : ∀ q ∈ Q, t*(countLevel (window 0 M) q : ℝ) ≤ countLevel A q) :\n    let S := reciprocalMass Q\n    let E := S+S^2-4*t*(S-Q.card/(M:ℝ))+2\n    reciprocalMass T ≤ Real.sqrt E ∧\n      (max (reciprocalMass U - 3*Real.sqrt E) 0)^3 ≤\n        Real.sqrt ((S^4+6*S^3+7*S^2+S)*E) + (U.card:ℝ)^3/M",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.saturation_rigidity",
       "Erdos708.saturation_third_control",
       "Erdos708.factorial_average_bounds"
+    ],
+    "commit": "c90f894ca174e1a933f61382caba81716605bcec",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49007003215",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   {
@@ -4129,9 +4269,16 @@
     "source": "reports/02-density/erdos708-density-and-shifts.md",
     "location": "§1, near saturation",
     "statement": "theorem prime_count_sublinear (d : ℝ) (hd : 0 < d) :\n    ∀ᶠ M : ℕ in atTop, ((primesTo M).card:ℝ)/M ≤ d",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.prime_count_log_bound"
+    ],
+    "commit": "c90f894ca174e1a933f61382caba81716605bcec",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49007003215",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   {
@@ -4140,11 +4287,18 @@
     "source": "reports/02-density/erdos708-density-and-shifts.md",
     "location": "§1, near saturation",
     "statement": "theorem saturation_gap_of_middle_band (c : ℝ) (hc : c < 1) :\n    ∃ t ρ : ℝ, 0 < t ∧ t < 1 ∧ 0 < ρ ∧\n    ∀ᶠ M : ℕ in atTop, ∀ (A Q : Finset ℕ),\n      A ⊆ window 0 M → 2*A.card ≤ M →\n      (∀ q ∈ Q, 1 < q ∧ q ≤ M) →\n      (∀ q ∈ Q, ∀ p ∈ Q, q ≠ p → Nat.Coprime q p) →\n      (∀ q ∈ Q, t*(countLevel (window 0 M) q : ℝ) ≤ countLevel A q) →\n      reciprocalMass (Q.filter (fun q => q^2 ≤ M ∧ M < q^5)) ≤ c →\n      reciprocalMass Q ≤ 1-ρ",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.prime_count_sublinear",
       "Erdos708.saturated_mass_upper",
       "Erdos708.saturation_tail_bounds"
+    ],
+    "commit": "c90f894ca174e1a933f61382caba81716605bcec",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49007003215",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   {
@@ -4153,9 +4307,17 @@
     "source": "reports/02-density/erdos708-density-and-shifts.md",
     "location": "§1, near saturation",
     "statement": "theorem near_saturation_of_band (band : PrimePowerMiddleBand) :\n    ∃ t ρ : ℝ, 0 < t ∧ t < 1 ∧ 0 < ρ ∧ ∀ᶠ M : ℕ in atTop, ∀ (A Q : Finset ℕ),\n      A ⊆ window 0 M → 2*A.card ≤ M →\n      (∀ q ∈ Q, (∃ p j : ℕ, p.Prime ∧ 0 < j ∧ q = p^j) ∧ q ≤ M) →\n      (∀ q ∈ Q, ∀ p ∈ Q, q ≠ p → Nat.Coprime q p) →\n      (∀ q ∈ Q, t*((M/q:ℕ):ℝ) < countLevel A q) →\n      reciprocalMass Q ≤ 1-ρ",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
-      "Erdos708.saturation_gap_of_middle_band"
+      "Erdos708.saturation_gap_of_middle_band",
+      "Erdos708.countLevel_window"
+    ],
+    "commit": "c90f894ca174e1a933f61382caba81716605bcec",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49007003215",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   {
@@ -4164,12 +4326,19 @@
     "source": "reports/02-density/erdos708-density-and-shifts.md",
     "location": "§1, near saturation",
     "statement": "theorem strict_dense_of_band (band : PrimePowerMiddleBand) :\n    ∃ c : ℝ, 0 < c ∧ ∃ N : ℕ, ∀ (A : Finset ℕ) (M s : ℕ),\n      N ≤ A.card → (∀ a ∈ A, 0 < a ∧ a ≤ M) →\n      (M:ℝ) ≤ (2+c)*A.card → H M A (window s M) ≤ 2*A.card",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.near_saturation_of_band",
       "Erdos708.H_le_dense_of_reciprocal_gap",
       "Erdos708.prime_count_sublinear",
       "Erdos708.H_le_window_length"
+    ],
+    "commit": "c90f894ca174e1a933f61382caba81716605bcec",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49007003215",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   {
@@ -4178,9 +4347,16 @@
     "source": "reports/02-density/erdos708-density-and-shifts.md",
     "location": "§1, near saturation",
     "statement": "theorem prime_middle_band :\n    ∀ᶠ M : ℕ in atTop, ∀ P : Finset ℕ,\n      (∀ p ∈ P, p.Prime ∧ p^2 ≤ M ∧ M < p^5) → reciprocalMass P ≤ 992/1000",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.prime_log_estimate"
+    ],
+    "commit": "c90f894ca174e1a933f61382caba81716605bcec",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49007003215",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   {
@@ -4189,9 +4365,16 @@
     "source": "reports/02-density/erdos708-density-and-shifts.md",
     "location": "§1, near saturation",
     "statement": "theorem higher_power_log_bound (M : ℕ) (hm : 1 ≤ M) (Q : Finset ℕ)\n    (powers : ∀ q ∈ Q, ∃ p j : ℕ, p.Prime ∧ 2 ≤ j ∧ q = p^j ∧ q ≤ M) :\n    (∑ q ∈ Q, log q / q) ≤ 12",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.prime_log_tail"
+    ],
+    "commit": "c90f894ca174e1a933f61382caba81716605bcec",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49007003215",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   {
@@ -4200,10 +4383,17 @@
     "source": "reports/02-density/erdos708-density-and-shifts.md",
     "location": "§1, near saturation",
     "statement": "theorem prime_power_middle_band : PrimePowerMiddleBand",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.prime_middle_band",
       "Erdos708.higher_power_log_bound"
+    ],
+    "commit": "c90f894ca174e1a933f61382caba81716605bcec",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49007003215",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   {
@@ -4212,10 +4402,17 @@
     "source": "reports/02-density/erdos708-density-and-shifts.md",
     "location": "§1, near saturation",
     "statement": "theorem strict_dense_extension :\n    ∃ c : ℝ, 0 < c ∧ ∃ N : ℕ, ∀ (A : Finset ℕ) (M s : ℕ),\n      N ≤ A.card → (∀ a ∈ A, 0 < a ∧ a ≤ M) →\n      (M:ℝ) ≤ (2+c)*A.card → H M A (window s M) ≤ 2*A.card",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.prime_power_middle_band",
       "Erdos708.strict_dense_of_band"
+    ],
+    "commit": "c90f894ca174e1a933f61382caba81716605bcec",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49007003215",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   {
@@ -4224,8 +4421,15 @@
     "source": "reports/02-density/erdos708-density-and-shifts.md",
     "location": "§1, near saturation",
     "statement": "theorem prime_log_tail (N : ℕ) :\n    (∑ p ∈ primesTo N, Real.log p / ((p:ℝ)*(p-1))) ≤ 2",
-    "status": "UNVERIFIED",
-    "dependencies": []
+    "status": "FORMALLY VERIFIED",
+    "dependencies": [],
+    "commit": "c90f894ca174e1a933f61382caba81716605bcec",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49007003215",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   {
     "id": "Erdos708.prime_log_estimate",
@@ -4233,12 +4437,19 @@
     "source": "reports/02-density/erdos708-density-and-shifts.md",
     "location": "§1, near saturation",
     "statement": "theorem prime_log_estimate (N : ℕ) (np : 0 < N) :\n    log N - 3 ≤ primeLogSum N ∧ primeLogSum N ≤ log N + log 4",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.prime_log_tail",
       "Erdos708.canonical_valuation_first_moment",
       "Erdos708.canonical_multiple_density",
       "Erdos708.reciprocal_layers_le"
+    ],
+    "commit": "c90f894ca174e1a933f61382caba81716605bcec",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49007003215",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   {
@@ -4247,9 +4458,16 @@
     "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
     "location": "§2, capped mean and entropy",
     "statement": "theorem capped_exponential_moment (M J : ℕ) (P : Finset ℕ) (w : ℕ → ℕ → ℝ)\n    (mp : 0 < M) (mj : M ≤ J) (primes : ∀ p ∈ P, p.Prime)\n    (zero : ∀ p ∈ P, w p 0 = 0) (mono : ∀ p ∈ P, Monotone (w p))\n    (cap : ∀ p ∈ P, ∀ j, w p j ≤ 1) :\n    (∑ b ∈ window 0 M, exp (cappedLoad P w b))/M ≤\n      exp (exp 1 * ∑ p ∈ P, priceMass w J p)",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.canonical_divisor_layer_product"
+    ],
+    "commit": "c90f894ca174e1a933f61382caba81716605bcec",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49007003215",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   {
@@ -4258,10 +4476,17 @@
     "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
     "location": "§2, capped mean and entropy",
     "statement": "theorem capped_moments (M J : ℕ) (P : Finset ℕ) (w : ℕ → ℕ → ℝ)\n    (mp : 0 < M) (mj : M ≤ J) (primes : ∀ p ∈ P, p.Prime)\n    (zero : ∀ p ∈ P, w p 0 = 0) (mono : ∀ p ∈ P, Monotone (w p))\n    (cap : ∀ p ∈ P, ∀ j, w p j ≤ 1) :\n    let μ := ∑ p ∈ P, priceMass w J p\n    let Z := cappedLoad P w\n    μ-(P.card:ℝ)/M ≤ (∑ b ∈ window 0 M, Z b)/M ∧\n      (∑ b ∈ window 0 M, (Z b)^2)/M ≤ μ^2+μ",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.canonical_multiple_density",
       "Erdos708.canonical_divisor_layer_product"
+    ],
+    "commit": "c90f894ca174e1a933f61382caba81716605bcec",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49007003215",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   {
@@ -4270,7 +4495,7 @@
     "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
     "location": "§2, capped mean and entropy",
     "statement": "theorem capped_mean_and_entropy (M J s : ℕ) (A P : Finset ℕ) (w : ℕ → ℕ → ℝ)\n    (mp : 0 < M) (mj : M ≤ J) (primes : ∀ p ∈ P, p.Prime)\n    (size : P.card ≤ M) (zero : ∀ p ∈ P, w p 0 = 0) (mono : ∀ p ∈ P, Monotone (w p))\n    (cap : ∀ p ∈ P, ∀ j, w p j ≤ 1) (bank : A ⊆ window 0 M)\n    (half : 2*A.card ≤ M) (good : 0 ≤ objective A (window s M) (cappedLoad P w)) :\n    (∑ p ∈ P, priceMass w J p) ≤ 8 ∧\n    ∀ C ⊆ window 0 M, C.Nonempty →\n      (∑ b ∈ C, cappedLoad P w b) ≤\n        C.card * log (exp (exp 1 * 8) * M / C.card)",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.monotone_valuation_transfer",
       "Erdos708.whole_window_covers",
@@ -4278,6 +4503,13 @@
       "Erdos708.capped_moments",
       "Erdos708.capped_exponential_moment",
       "Erdos708.deleted_load_le_log_moment"
+    ],
+    "commit": "c90f894ca174e1a933f61382caba81716605bcec",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49007003215",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   }
 ]
