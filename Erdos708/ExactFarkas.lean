@@ -28,7 +28,7 @@ theorem finite_unboxed_farkas {ι : Type*} (J : Finset ι)
     refine ⟨0,?_⟩
     intro r hr
     have z := h (fun t => if t=r then 1 else 0)
-      (fun t _ => by split <;> norm_num) (by simp)
+      (fun t _ => by dsimp; split <;> norm_num) (by simp)
     simpa [ite_mul,hr] using z
   | @insert k J nk ih =>
     intro dual
@@ -46,6 +46,7 @@ theorem finite_unboxed_farkas {ι : Type*} (J : Finset ι)
       · obtain ⟨hr,hk⟩ := mem_filter.mp hz
         refine ⟨fun r => if r=t then 1 else 0,?_,?_,?_,hk⟩
         · intro r _
+          dsimp
           split <;> norm_num
         · intro i
           simp [ite_mul,hr]
@@ -93,7 +94,7 @@ theorem finite_unboxed_farkas {ι : Type*} (J : Finset ι)
       · subst i
         exact sum_eq_zero fun t ht => by rw [(spec t ht).2.2.2,mul_zero]
       · exact cz i e
-    obtain ⟨x,hx⟩ := (ih T).mpr dualT
+    obtain ⟨x,hx⟩ := ih T dualT
     let a := fun r : (ι → ℝ) × ℝ => (r.2-∑ i ∈ J, r.1 i*x i)/r.1 k
     have bounds (p : (ι → ℝ) × ℝ) (hp : p ∈ P) (n : (ι → ℝ) × ℝ) (hn : n ∈ N) :
         a n ≤ a p := by
@@ -129,13 +130,13 @@ theorem finite_unboxed_farkas {ι : Type*} (J : Finset ι)
     rcases lt_trichotomy (r.1 k) 0 with h|h|h
     · have e := (div_le_iff_of_neg h).mp (zl r (mem_filter.mpr ⟨hr,h⟩))
       dsimp [a] at e
-      linarith
+      nlinarith only [e]
     · have e := hx r (mem_union_left _ (mem_filter.mpr ⟨hr,h⟩))
       rw [h,zero_mul,zero_add]
       exact e
     · have e := (le_div_iff₀ h).mp (zu r (mem_filter.mpr ⟨hr,h⟩))
       dsimp [a] at e
-      linarith
+      nlinarith only [e]
 
 theorem indexed_unboxed_farkas {ι ρ : Type*} (J : Finset ι) (R : Finset ρ)
     (A : ρ → ι → ℝ) (b : ρ → ℝ) :
@@ -186,14 +187,16 @@ theorem indexed_unboxed_farkas {ι ρ : Type*} (J : Finset ι) (R : Finset ρ)
             symm
             apply sum_subset sub
             intro r _ h
-            simp [d,h]
+            dsimp only [d]
+            rw [if_neg h,zero_mul]
           _ = ∑ t ∈ T, d (g t)*v (f (g t)) := by rw [sum_image inj]
           _ = _ := by
             apply sum_congr rfl
             intro t ht
-            simp [d,mem_image.mpr ⟨t,ht,rfl⟩,(spec t ht).2]
+            have h : g t ∈ T.image g := mem_image.mpr ⟨t,ht,rfl⟩
+            simp only [d,if_pos h,(spec t ht).2]
       have h := dual d dp (fun i hi => by simpa [f] using (eq (fun t => t.1 i)).trans (cz i hi))
-      simpa [f,eq (fun t => t.2)] using h
+      exact (eq (fun t => t.2)) ▸ h
     obtain ⟨x,hx⟩ := (finite_unboxed_farkas J T).mpr dualT
     exact ⟨x,fun r h => hx (f r) (mem_image.mpr ⟨r,h,rfl⟩)⟩
   · exact ⟨0,fun r h => False.elim (hr ⟨r,h⟩)⟩
