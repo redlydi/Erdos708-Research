@@ -93,37 +93,37 @@ theorem anchored_fractional_coefficient_bound (Δ : ℝ) (k : ℕ)
     _ = (6*Δ)^k := by rw [← mul_pow]; congr 1; ring
 
 theorem anchored_quadratic_overlap_bound {ι : Type*} (T : Finset ι)
-    (θ λ : ι → ℝ) (δ K Δ : ℝ)
-    (tp : ∀ t ∈ T, 0 ≤ θ t) (lp : ∀ t ∈ T, 0 ≤ λ t)
-    (cap : ∀ t ∈ T, λ t ≤ δ) (dp : 0 ≤ δ)
-    (mass : (∑ t ∈ T, θ t*λ t) ≤ Δ*K) :
-    (∑ t ∈ T, θ t*(λ t)^2) ≤ δ*Δ*K := by
+    (θ massOf : ι → ℝ) (δ K Δ : ℝ)
+    (tp : ∀ t ∈ T, 0 ≤ θ t) (lp : ∀ t ∈ T, 0 ≤ massOf t)
+    (cap : ∀ t ∈ T, massOf t ≤ δ) (dp : 0 ≤ δ)
+    (mass : (∑ t ∈ T, θ t*massOf t) ≤ Δ*K) :
+    (∑ t ∈ T, θ t*(massOf t)^2) ≤ δ*Δ*K := by
   calc
-    _ ≤ ∑ t ∈ T, δ*(θ t*λ t) := by
+    _ ≤ ∑ t ∈ T, δ*(θ t*massOf t) := by
       apply sum_le_sum
       intro t ht
       nlinarith only [mul_le_mul_of_nonneg_left (cap t ht) (mul_nonneg (tp t ht) (lp t ht))]
-    _ = δ*(∑ t ∈ T, θ t*λ t) := by rw [mul_sum]
+    _ = δ*(∑ t ∈ T, θ t*massOf t) := by rw [mul_sum]
     _ ≤ δ*(Δ*K) := mul_le_mul_of_nonneg_left mass dp
     _ = _ := by ring
 
 theorem anchored_tiny_block_obstruction {ι : Type*} (J : Finset ι)
-    (α λ L : ι → ℝ) (C a Δ K : ℝ)
+    (α massOf L : ι → ℝ) (C a Δ K : ℝ)
     (cp : 0 ≤ C) (ap : 0 ≤ a)
-    (pos : ∀ j ∈ J, 0 ≤ α j ∧ 0 ≤ λ j)
-    (small : ∀ j ∈ J, λ j ≤ a)
-    (local : ∀ j ∈ J, L j ≤ C*(λ j)^3/6)
-    (mass : (∑ j ∈ J, α j*λ j) ≤ Δ*K) :
+    (pos : ∀ j ∈ J, 0 ≤ α j ∧ 0 ≤ massOf j)
+    (small : ∀ j ∈ J, massOf j ≤ a)
+    (localBound : ∀ j ∈ J, L j ≤ C*(massOf j)^3/6)
+    (mass : (∑ j ∈ J, α j*massOf j) ≤ Δ*K) :
     (∑ j ∈ J, α j*L j) ≤ C*a^2*Δ*K/6 := by
-  have bound (j : ι) (hj : j ∈ J) : α j*L j ≤ (C*a^2/6)*(α j*λ j) := by
+  have bound (j : ι) (hj : j ∈ J) : α j*L j ≤ (C*a^2/6)*(α j*massOf j) := by
     obtain ⟨p,q⟩ := pos j hj
     have h := pow_le_pow_left₀ q (small j hj) 2
-    have h' := mul_le_mul_of_nonneg_left h (C*α j*λ j/6) (by positivity)
-    have h'' := mul_le_mul_of_nonneg_left (local j hj) p
+    have h' := mul_le_mul_of_nonneg_left h (C*α j*massOf j/6) (by positivity)
+    have h'' := mul_le_mul_of_nonneg_left (localBound j hj) p
     nlinarith only [h',h'']
   calc
-    _ ≤ ∑ j ∈ J, (C*a^2/6)*(α j*λ j) := sum_le_sum bound
-    _ = (C*a^2/6)*(∑ j ∈ J, α j*λ j) := by rw [mul_sum]
+    _ ≤ ∑ j ∈ J, (C*a^2/6)*(α j*massOf j) := sum_le_sum bound
+    _ = (C*a^2/6)*(∑ j ∈ J, α j*massOf j) := by rw [mul_sum]
     _ ≤ (C*a^2/6)*(Δ*K) := mul_le_mul_of_nonneg_left mass (by positivity)
     _ = _ := by ring
 
