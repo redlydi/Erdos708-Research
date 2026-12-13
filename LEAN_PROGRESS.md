@@ -354,3 +354,7 @@ Four candidates cover the exact two- and three-predecessor unpaid weights includ
 ## Dependency graph and source-PDF evidence
 
 The coverage obligation graph enumerates every non-complete non-open row and the explicit shared blocker families. Its classification is a triage aid, not a claim of logical dependence. The new CI post-audit script joins checked row roots to the actual transitive local dependency graph emitted by the Lean kernel audit. The existing checks remain unchanged; the CI artifact additionally carries that graph and the unchanged dense-band PDF to enable visual source inspection.
+
+## Short upper sieve and exact quotient transport (pending)
+
+Four candidates formalize the uniform floor error, the finite Selberg square majorant including its R^4 floor error, and exact quotient transport for anchor and full-atom banks. The diagonal Selberg weight calculation and the logarithmic lower bound for the normalizer remain separate analytic obligations. No full sieve theorem is claimed.

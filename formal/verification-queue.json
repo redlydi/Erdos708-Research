@@ -218,6 +218,30 @@
         "location": "§3 Theorem 4, exact pair-bank identity in a fixed profile, with lcm of both divisibility labels",
         "declaration": "anchor_pair_bank_identity",
         "state": "candidate written; kernel evidence pending"
+      },
+      {
+        "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
+        "location": "§2 Lemma 1 (2), uniform real floor error used in the Selberg square expansion",
+        "declaration": "selberg_window_floor_error",
+        "state": "candidate written; kernel evidence pending"
+      },
+      {
+        "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
+        "location": "§2 Lemma 1 (2), Selberg square majorant with the complete finite floor-error estimate",
+        "declaration": "selberg_square_upper",
+        "state": "candidate written; kernel evidence pending"
+      },
+      {
+        "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
+        "location": "§3, exact h-profile quotient identity for one bank (all forbidden primes coprime to the extra label)",
+        "declaration": "anchor_exact_profile_quotient",
+        "state": "candidate written; kernel evidence pending"
+      },
+      {
+        "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+        "location": "§4, exact valuation bank quotient with additional forbidden bases (finite cardinal identity)",
+        "declaration": "atom_exact_quotient_bank",
+        "state": "candidate written; kernel evidence pending"
       }
     ],
     "B": [
@@ -731,6 +755,26 @@
       "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
       "location": "§3 Theorem 4, exact pair-bank identity in a fixed profile, with lcm of both divisibility labels",
       "declaration": "anchor_pair_bank_identity"
+    },
+    {
+      "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
+      "location": "§2 Lemma 1 (2), uniform real floor error used in the Selberg square expansion",
+      "declaration": "selberg_window_floor_error"
+    },
+    {
+      "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
+      "location": "§2 Lemma 1 (2), Selberg square majorant with the complete finite floor-error estimate",
+      "declaration": "selberg_square_upper"
+    },
+    {
+      "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
+      "location": "§3, exact h-profile quotient identity for one bank (all forbidden primes coprime to the extra label)",
+      "declaration": "anchor_exact_profile_quotient"
+    },
+    {
+      "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+      "location": "§4, exact valuation bank quotient with additional forbidden bases (finite cardinal identity)",
+      "declaration": "atom_exact_quotient_bank"
     }
   ],
   "confirmed_checkpoint": {
