@@ -168,6 +168,6 @@ theorem covariance_reciprocal_no_gain (S : Finset ι) (P : Finset ℕ)
     have h := mul_le_mul_of_nonneg_left sBound (show 0 ≤ M/2 by positivity)
     calc
       _ ≤ M/2*(K/(4*U)) := h
-      _ = _ := by field_simp [up.ne'] <;> simp <;> ring
+      _ = _ := by rw [div_mul_div_comm]; congr 1 <;> ring
 
 end Erdos708
