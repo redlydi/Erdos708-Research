@@ -217,3 +217,7 @@ The third batch checks the six-label obstruction by matching inclusion moments a
 The [report index](docs/report-coverage.md) and [application register](formal/coverage.json) distinguish theorems checked as Lean statements from their application in the reports. The index groups overlapping results across all 46 reports. It does not certify that every unnamed argument was identified. The 614 intake records retain their original passage granularity. Status counts from these three layers must not be added.
 
 For an independent check, run `lake build`, `python3 formal/audit.py`, then `python3 formal/check_coverage.py`. Regenerate the table after changes to coverage.json with `python3 formal/check_coverage.py --write`. The four conditional rows specify the bank or certificate inputs needed to apply each implication. A successful CI run does not discharge these inputs.
+
+## Pending finite compensation batch
+
+The previous obstruction module had a parser failure in the scoped options, repaired in a5511b4. This batch adds exact finite obstruction certificates, the root-ordered forest hinge argument and algebraic dependencies for pair compensation and heavy prices. All new declarations remain unverified in the register until the kernel and audit complete. The forest arithmetic transfer, arbitrary fixed-order obstruction family, and asymptotic estimates are not claimed complete.

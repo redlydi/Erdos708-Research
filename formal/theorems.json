@@ -5062,5 +5062,177 @@
     "commit": null,
     "ci_run": null,
     "axioms": []
+  },
+  {
+    "id": "Erdos708.unrooted_binary_obstruction",
+    "lean_file": "Erdos708/FiniteObstructions.lean",
+    "source": "reports/04-certificates/erdos708-global-high-moment-cone.md",
+    "location": "§6, all binary comparisons fail to imply fractional comparison",
+    "statement": "theorem unrooted_binary_obstruction :\n    (∀ i : Fin 4,\n      (fourSource.filter (fun b => (b &&& 2^i.val) ≠ 0)).length =\n      (fourTarget.filter (fun b => (b &&& 2^i.val) ≠ 0)).length) ∧\n    (∀ s : Fin 16,\n      (fourTarget.map (fun b => min (fourRank (b &&& s.val)) 1)).sum ≤\n      (fourSource.map (fun b => min (fourRank (b &&& s.val)) 2)).sum) ∧\n    (fourSource.map (fun b => min (fourPrice b) 40)).sum = 66 ∧\n    (fourTarget.map (fun b => min (fourPrice b) 20)).sum = 67",
+    "status": "UNVERIFIED",
+    "dependencies": [],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
+  },
+  {
+    "id": "Erdos708.diagonal_target_obstruction",
+    "lean_file": "Erdos708/FiniteObstructions.lean",
+    "source": "reports/04-certificates/erdos708-global-high-moment-cone.md",
+    "location": "§8, complete feasible-moment matching and strict diagonal obstruction at m=5,v=1/4",
+    "statement": "theorem diagonal_target_obstruction :\n    (∀ b : Fin 64, 0 < diagonalSource b → diagonalCost b ≤ 17) ∧\n    (∀ d : Fin 64, diagonalCost d ≤ 17 →\n      (∑ b ∈ (range 64).filter (fun b => (d.val &&& b) = d.val), diagonalSource b) =\n      (∑ b ∈ (range 64).filter (fun b => (d.val &&& b) = d.val), diagonalTarget b)) ∧\n    (∑ b ∈ range 64, diagonalSource b * (diagonalPrice b - 8)) = 10 ∧\n    (∑ b ∈ range 64, diagonalTarget b * (diagonalPrice b - 4)) = 32 ∧\n    (∑ b ∈ range 64, diagonalSource b * (diagonalPrice b - 4)) = 50",
+    "status": "UNVERIFIED",
+    "dependencies": [],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
+  },
+  {
+    "id": "Erdos708.pair_correction_not_exact",
+    "lean_file": "Erdos708/FiniteObstructions.lean",
+    "source": "reports/04-certificates/erdos708-interaction-repair-and-canonical-obstruction.md",
+    "location": "§3, failure of exactness of the pair correction on five half-price labels",
+    "statement": "theorem pair_correction_not_exact :\n    (5:ℝ)/2 - 31/32 - 10*(1/4) = -31/32 ∧\n    (5:ℝ)/2 - 31/32 - 10*(1/4) < max ((5:ℝ)/2-2) 0",
+    "status": "UNVERIFIED",
+    "dependencies": [],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
+  },
+  {
+    "id": "Erdos708.deletion_target_obstruction",
+    "lean_file": "Erdos708/FiniteObstructions.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§4.2, equal-cost deletion polynomial can exceed the target hinge",
+    "statement": "theorem deletion_target_obstruction :\n    (3:ℝ)/25 * (Nat.choose 20 2 : ℝ) > max ((4:ℝ)/5*20-1) 0",
+    "status": "UNVERIFIED",
+    "dependencies": [],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
+  },
+  {
+    "id": "Erdos708.mixed_band_reserve_margin",
+    "lean_file": "Erdos708/FiniteObstructions.lean",
+    "source": "reports/05-global/erdos708-decomposition-rigidity.md",
+    "location": "§6, rational strict reserve margin",
+    "statement": "theorem mixed_band_reserve_margin :\n    (1/27:ℝ)^2*(1-1/26)/4-(1/12)^3/24 = 1483/4852224 ∧\n    0 < (1/27:ℝ)^2*(1-1/26)/4-(1/12)^3/24",
+    "status": "UNVERIFIED",
+    "dependencies": [],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
+  },
+  {
+    "id": "Erdos708.forest_hinge_increment",
+    "lean_file": "Erdos708/FiniteCompensation.lean",
+    "source": "reports/03-transfer/erdos708-joint-load-transfer.md",
+    "location": "§5, monotone hinge increments used in Theorem D",
+    "statement": "theorem forest_hinge_increment (a b h : ℝ) (ab : a ≤ b) (hp : 0 ≤ h) :\n    max (a+h-1) 0 - max (a-1) 0 ≤\n      max (b+h-1) 0 - max (b-1) 0",
+    "status": "UNVERIFIED",
+    "dependencies": [],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
+  },
+  {
+    "id": "Erdos708.forest_mixed_difference",
+    "lean_file": "Erdos708/FiniteCompensation.lean",
+    "source": "reports/03-transfer/erdos708-joint-load-transfer.md",
+    "location": "§5, nonnegative mixed finite differences in pair telescoping",
+    "statement": "theorem forest_mixed_difference (a h k : ℝ) (hp : 0 ≤ h) (kp : 0 ≤ k) :\n    0 ≤ max (a+h+k-1) 0 - max (a+h-1) 0 -\n      max (a+k-1) 0 + max (a-1) 0",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.forest_hinge_increment"
+    ],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
+  },
+  {
+    "id": "Erdos708.forest_pair_interaction",
+    "lean_file": "Erdos708/FiniteCompensation.lean",
+    "source": "reports/03-transfer/erdos708-joint-load-transfer.md",
+    "location": "§5, capped pair identity in equation (25)",
+    "statement": "theorem forest_pair_interaction (a b : ℝ) (ap : 0 ≤ a) (bp : 0 ≤ b) :\n    max (a+b-1) 0 - max (a-1) 0 - max (b-1) 0 =\n      max (min 1 a + min 1 b - 1) 0",
+    "status": "UNVERIFIED",
+    "dependencies": [],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
+  },
+  {
+    "id": "Erdos708.forest_pointwise",
+    "lean_file": "Erdos708/FiniteCompensation.lean",
+    "source": "reports/03-transfer/erdos708-joint-load-transfer.md",
+    "location": "§5, pointwise forest inequality with a root-to-leaf numbering",
+    "statement": "theorem forest_pointwise (J : Finset ℕ) (w : ℕ → ℝ)\n    (parent : ℕ → Option ℕ) (wp : ∀ i ∈ J, 0 ≤ w i)\n    (order : ∀ i ∈ J, ∀ p, parent i = some p → p ∈ J ∧ p < i) :\n    (∑ i ∈ J, (match parent i with\n      | none => max (w i-1) 0\n      | some p => max (w p+w i-1) 0 - max (w p-1) 0)) ≤\n      max (J.sum w-1) 0",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.forest_hinge_increment"
+    ],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
+  },
+  {
+    "id": "Erdos708.forest_cycle_obstruction",
+    "lean_file": "Erdos708/FiniteCompensation.lean",
+    "source": "reports/03-transfer/erdos708-joint-load-transfer.md",
+    "location": "§5, triangle obstruction to extending the forest inequality to cyclic graphs",
+    "statement": "theorem forest_cycle_obstruction :\n    max ((3:ℝ)-1) 0 <\n      3*max ((1:ℝ)-1) 0 + 3*(max ((1:ℝ)+1-1) 0-2*max ((1:ℝ)-1) 0)",
+    "status": "UNVERIFIED",
+    "dependencies": [],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
+  },
+  {
+    "id": "Erdos708.exact_pair_jensen",
+    "lean_file": "Erdos708/FiniteCompensation.lean",
+    "source": "reports/04-certificates/erdos708-interaction-repair-and-canonical-obstruction.md",
+    "location": "§3, exact pair correction and marginal variance bounds",
+    "statement": "theorem exact_pair_jensen (a b : ℝ) (ap : 0 ≤ a) (au : a ≤ 1)\n    (bp : 0 ≤ b) (bu : b ≤ 1) :\n    let j := min (a*b) ((1-a)*(1-b))\n    0 ≤ j ∧ j ≤ 1/4 ∧ j ≤ a*(1-a) ∧ j ≤ b*(1-b) ∧\n      a*b-j = max (a+b-1) 0",
+    "status": "UNVERIFIED",
+    "dependencies": [],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
+  },
+  {
+    "id": "Erdos708.normalized_pair_variance",
+    "lean_file": "Erdos708/FiniteCompensation.lean",
+    "source": "reports/04-certificates/erdos708-interaction-repair-and-canonical-obstruction.md",
+    "location": "§4, core-normalized variance contraction",
+    "statement": "theorem normalized_pair_variance (w d : ℝ) (wp : 0 ≤ w) (wu : w ≤ 1)\n    (dp : 0 < d) (du : d ≤ 1) :\n    let v := min (w/d) 1\n    d*v*(1-v) ≤ w*(1-w)",
+    "status": "UNVERIFIED",
+    "dependencies": [],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
+  },
+  {
+    "id": "Erdos708.two_group_source_hinge",
+    "lean_file": "Erdos708/FiniteCompensation.lean",
+    "source": "reports/05-global/erdos708-stage4-higher-order.md",
+    "location": "§2, equation (5), two-group source hinge bound",
+    "statement": "theorem two_group_source_hinge (a b d : ℝ) (du : d ≤ 1) :\n    max (a+b-d-1) 0 ≤\n      max (a-max d (1+d-b)) 0 + max (b-max d (1+d-a)) 0",
+    "status": "UNVERIFIED",
+    "dependencies": [],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
+  },
+  {
+    "id": "Erdos708.heavy_mass_numeric_threshold",
+    "lean_file": "Erdos708/FiniteCompensation.lean",
+    "source": "reports/02-density/erdos708_heavy_optima.md",
+    "location": "§3, strict Bonferroni threshold at reciprocal mass 3/2",
+    "statement": "theorem heavy_mass_numeric_threshold :\n    (3/2:ℝ)-(3/2)^2/2+(3/2)^3/6-(3/2)^4/24 = 93/128 ∧\n    (1:ℝ)/3+Real.sqrt (4/27) < 93/128",
+    "status": "UNVERIFIED",
+    "dependencies": [],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
   }
 ]

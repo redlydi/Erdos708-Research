@@ -79,3 +79,5 @@ import Erdos708.HeavyDemand
 import Erdos708.BudgetBoundary
 import Erdos708.RobustComparison
 import Erdos708.LinkObstruction
+import Erdos708.FiniteObstructions
+import Erdos708.FiniteCompensation
