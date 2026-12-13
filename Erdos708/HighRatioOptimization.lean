@@ -26,7 +26,7 @@ private theorem positive_lp_sparse_minimum {ι κ : Type*} [Fintype ι] [Fintype
   let enc := fun (x : ι → ℝ) i => c i*x i/B
   let dec := fun (z : ι → ℝ) i => B*z i/c i
   have esc (x : ι → ℝ) : (∑ i, enc x i)=cost x/B := by
-    dsimp [enc,cost]; rw [sum_div]
+    simp only [enc,cost,div_eq_mul_inv,sum_mul]
   have er (x : ι → ℝ) (j : κ) : (∑ i, enc x i*A i j)=∑ i, x i*a i j := by
     apply sum_congr rfl
     intro i _
@@ -70,7 +70,7 @@ private theorem positive_lp_sparse_minimum {ι κ : Type*} [Fintype ι] [Fintype
   obtain ⟨v,vbox,vr,vc,vf⟩ := sparse_box_solution A b z
     (fun i => ⟨hz.1.1 i,hz.1.2 i⟩) zr
   have vbd : (∑ i, v i)<1 := by
-    have e := vc.trans (opt x0)
+    have e : (∑ i, v i) ≤ ∑ i, enc x₀ i := vc.trans (opt x0)
     rw [esc] at e
     exact e.trans_lt ((div_lt_iff₀ bp).mpr (by dsimp [B]; linarith))
   have vlt (i : ι) : v i<1 :=
@@ -81,12 +81,12 @@ private theorem positive_lp_sparse_minimum {ι κ : Type*} [Fintype ι] [Fintype
     change cost (dec v) ≤ cost x
     have le0 : cost (dec v) ≤ cost x₀ := by
       rw [dc]
-      have e := vc.trans (opt x0)
+      have e : (∑ i, v i) ≤ ∑ i, enc x₀ i := vc.trans (opt x0)
       rw [esc] at e
       simpa [mul_comm] using (le_div_iff₀ bp).mp e
     by_cases h : cost x ≤ cost x₀
     · rw [dc]
-      have e := vc.trans (opt (inside x hp hr h))
+      have e : (∑ i, v i) ≤ ∑ i, enc x i := vc.trans (opt (inside x hp hr h))
       rw [esc] at e
       have k := (le_div_iff₀ bp).mp e
       simpa [mul_comm] using k
@@ -98,10 +98,11 @@ private theorem positive_lp_sparse_minimum {ι κ : Type*} [Fintype ι] [Fintype
       constructor
       · intro h
         have hv : 0 < v i := by
-          by_contra hn
-          have e : dec v i ≤ 0 := div_nonpos_of_nonpos_of_nonneg
-            (mul_nonpos_of_nonneg_of_nonpos bp.le (le_of_not_gt hn)) (cp i).le
-          exact (not_lt_of_ge e) h
+          rcases eq_or_lt_of_le (vbox i).1 with hz|hv
+          · have e : dec v i = 0 := by simp [dec,← hz]
+            rw [e] at h
+            exact (lt_irrefl _ h).elim
+          · exact hv
         exact ⟨hv,vlt i⟩
       · intro h
         exact div_pos (mul_pos bp h.1) (cp i)
@@ -173,13 +174,14 @@ theorem normalized_high_ratio_optimum (H R : Finset (Finset ℕ))
       refine ⟨?_,fun D => ?_⟩
       · simpa [pack,a,b,Fintype.sum_sum_type] using h none
       · have e := h (some D)
-        simp [pack,a,b,Fintype.sum_sum_type,mul_neg,sum_neg_distrib] at e
+        simp only [pack,a,b,Fintype.sum_sum_type,Sum.elim_inl,Sum.elim_inr,mul_neg,sum_neg_distrib] at e
         linarith only [e]
     · rintro ⟨norm,matchMom⟩ j
       cases j with
       | none => simpa [pack,a,b,Fintype.sum_sum_type] using norm
       | some D =>
-        simp [pack,a,b,Fintype.sum_sum_type,mul_neg,sum_neg_distrib,matchMom D]
+        simp only [pack,a,b,Fintype.sum_sum_type,Sum.elim_inl,Sum.elim_inr,mul_neg,sum_neg_distrib]
+        rw [matchMom D,add_neg_cancel]
   let μ₀ := fun B : H => if B=h₀ then 1/L B₀ else 0
   let ν₀ := fun T : R => if T=r₀ then 1/L B₀ else 0
   have nonneg₀ (i : H ⊕ R) : 0 ≤ pack μ₀ ν₀ i := by
@@ -216,13 +218,16 @@ theorem normalized_high_ratio_optimum (H R : Finset (Finset ℕ))
     have e := opt (pack m n) nn r
     rw [cost y yr,cost _ r] at e
     simpa [ν,pack] using e
-  · have count (s : Finset (H ⊕ R)) :
-        (s.filter (fun i => 0 < y i)).card =
-          ∑ i ∈ s, if 0 < y i then 1 else 0 := by
-        simp [card_eq_sum_ones,sum_filter]
+  · have count {α : Type} (s : Finset α) (p : α → Prop) [DecidablePred p] :
+        (s.filter p).card = ∑ i ∈ s, if p i then 1 else 0 := by
+        rw [← sum_filter]
+        simp only [sum_const,nsmul_eq_mul,mul_one]
     rw [count] at sparse
     simp only [Fintype.sum_sum_type,Fintype.card_option,Fintype.card_coe] at sparse
-    simpa [μ,ν,card_eq_sum_ones,sum_filter] using sparse
+    change (∑ i : H, if 0 < μ i then 1 else 0) +
+      (∑ i : R, if 0 < ν i then 1 else 0) ≤ H.card+1 at sparse
+    rw [← count univ (fun i : H => 0 < μ i),← count univ (fun i : R => 0 < ν i)] at sparse
+    exact sparse
 
 end
 end Erdos708
