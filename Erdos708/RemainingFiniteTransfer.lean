@@ -306,7 +306,7 @@ theorem prefix_mixed_rank_budget {ι : Type*} [DecidableEq ι]
     simp only [min_def]
     split_ifs <;> omega
   rw [← sum_add_distrib,sum_congr rfl eq]
-  omega
+  exact Nat.add_comm _ _
 
 theorem anchor_pair_bank_identity (I : Finset ℕ) (profile : ℕ → Prop)
     [DecidablePred profile] (d e : ℕ) :

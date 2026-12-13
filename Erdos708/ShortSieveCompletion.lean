@@ -69,7 +69,7 @@ theorem selberg_square_upper (s H R : ℕ) (P : Finset ℕ) (w : ℕ → ℝ)
     simp [countLevel,mul_comm]
   have point (d : ℕ) (hd : d ∈ D) (e : ℕ) (he : e ∈ D) :
       w d*w e*(countLevel I (d.lcm e):ℝ) ≤
-        (H:ℝ)*(w d*w e/((d.lcm e:ℕ):ℝ))+|w d|*|w e| := by
+        (H:ℝ)*(w d*w e/((d.lcm e:ℕ):ℝ))+|w d| * |w e| := by
     have dp : 0 < d := (mem_Icc.mp hd).1
     have ep : 0 < e := (mem_Icc.mp he).1
     have err := selberg_window_floor_error s H (d.lcm e)
@@ -86,10 +86,10 @@ theorem selberg_square_upper (s H R : ℕ) (P : Finset ℕ) (w : ℕ → ℝ)
     have h := sum_le_sum (fun d (hd : d ∈ D) =>
       (cap d hd).trans (by exact_mod_cast (mem_Icc.mp hd).2))
     simpa [D,Nat.card_Icc,pow_two] using h
-  have err2 : (∑ d ∈ D, ∑ e ∈ D, |w d|*|w e|) ≤ (R:ℝ)^4 := by
+  have err2 : (∑ d ∈ D, ∑ e ∈ D, |w d| * |w e|) ≤ (R:ℝ)^4 := by
     simp only [← mul_sum,← sum_mul]
     have t := pow_le_pow_left₀ (sum_nonneg fun d hd => abs_nonneg (w d)) err 2
-    rw [← pow_two] 
+    rw [← pow_two]
     exact t.trans_eq (by ring)
   rw [expand] at lower
   linarith only [lower,bound,err2]
