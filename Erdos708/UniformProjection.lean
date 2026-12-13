@@ -354,5 +354,32 @@ theorem structured_good_link_certificates (P : Finset ℕ) (K : Finset (Finset �
   choose a ha using all
   exact ⟨a,fun q h=>(ha q h).1,fun q h=>(ha q h).2.1,fun q h=>(ha q h).2.2⟩
 
+
+/-- The source marginal-lift inequality with all structured predecessor
+certificates constructed from their geometry, rather than assumed. -/
+theorem structured_marginal_lift_robust (P : Finset ℕ) (K : Finset (Finset ℕ))
+    (good : Finset ℕ) (C F : ℕ → Finset ℕ) (r : ℕ → ℕ)
+    (w : ℕ → ℝ) (d : ℝ) (dp : 0≤d)
+    (wp : ∀ i∈P,0≤w i ∧ w i≤1)
+    (kg : K⊆P.powerset) (down : ∀ B∈K,∀ D⊆B,D∈K)
+    (gp : good⊆P) (cp : ∀ q∈good,C q⊆P) (fp : ∀ q∈good,F q⊆C q)
+    (pred : ∀ q∈good,∀ i∈C q,i<q)
+    (link : ∀ B∈K,∀ q∈B,q∈good → B.filter (·<q)⊆C q)
+    (geom : ∀ q∈good,
+      (∀ D⊆C q,insert q D∈K ↔ (D\F q).card≤r q) ∨
+      (∀ D⊆C q,insert q D∈K → marginalInc (d+1) (D.sum w) (w q)=0))
+    (μ ν : Finset ℕ → ℝ) (mp : ∀ B∈K,0≤μ B)
+    (np : ∀ B∈P.powerset,0≤ν B) :
+    let J := K.filter Finset.Nonempty
+    let loss := fun B : Finset ℕ => ∑ q∈B\good,
+      marginalInc (d+1) ((B.filter (·<q)).sum w) (w q)
+    let moment := fun (R : Finset (Finset ℕ)) (m : Finset ℕ → ℝ) D =>
+      ∑ B∈R,m B*(if D⊆B then 1 else 0)
+    (∑ B∈K,μ B*max (B.sum w-d-1) 0) - ∑ B∈K,μ B*loss B ≤
+      (∑ B∈P.powerset,ν B*max (B.sum w-d) 0) +
+      ∑ D∈J,(3:ℝ)^D.card*|moment K μ D-moment P.powerset ν D| := by
+  obtain ⟨a,s,up,lo⟩ := structured_good_link_certificates P K good C F r w d wp gp cp fp geom
+  exact marginal_lift_robust P K good C w d dp wp kg down pred link a s up lo μ ν mp np
+
 end
 end Erdos708

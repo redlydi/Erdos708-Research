@@ -8723,5 +8723,20 @@
     "axioms": [],
     "commit": null,
     "ci_run": null
+  },
+  {
+    "id": "Erdos708.structured_marginal_lift_robust",
+    "lean_file": "Erdos708/UniformProjection.lean",
+    "source": "reports/04-certificates/erdos708-moment-projection-and-fractional-variance.md",
+    "location": "§3 Theorem 2 (10)–(13), geometric good-link certificates assembled into global comparison",
+    "statement": "theorem structured_marginal_lift_robust (P : Finset ℕ) (K : Finset (Finset ℕ))\n    (good : Finset ℕ) (C F : ℕ → Finset ℕ) (r : ℕ → ℕ)\n    (w : ℕ → ℝ) (d : ℝ) (dp : 0≤d)\n    (wp : ∀ i∈P,0≤w i ∧ w i≤1)\n    (kg : K⊆P.powerset) (down : ∀ B∈K,∀ D⊆B,D∈K)\n    (gp : good⊆P) (cp : ∀ q∈good,C q⊆P) (fp : ∀ q∈good,F q⊆C q)\n    (pred : ∀ q∈good,∀ i∈C q,i<q)\n    (link : ∀ B∈K,∀ q∈B,q∈good → B.filter (·<q)⊆C q)\n    (geom : ∀ q∈good,\n      (∀ D⊆C q,insert q D∈K ↔ (D\\F q).card≤r q) ∨\n      (∀ D⊆C q,insert q D∈K → marginalInc (d+1) (D.sum w) (w q)=0))\n    (μ ν : Finset ℕ → ℝ) (mp : ∀ B∈K,0≤μ B)\n    (np : ∀ B∈P.powerset,0≤ν B) :\n    let J := K.filter Finset.Nonempty\n    let loss := fun B : Finset ℕ => ∑ q∈B\\good,\n      marginalInc (d+1) ((B.filter (·<q)).sum w) (w q)\n    let moment := fun (R : Finset (Finset ℕ)) (m : Finset ℕ → ℝ) D =>\n      ∑ B∈R,m B*(if D⊆B then 1 else 0)\n    (∑ B∈K,μ B*max (B.sum w-d-1) 0) - ∑ B∈K,μ B*loss B ≤\n      (∑ B∈P.powerset,ν B*max (B.sum w-d) 0) +\n      ∑ D∈J,(3:ℝ)^D.card*|moment K μ D-moment P.powerset ν D|",
+    "dependencies": [
+      "Erdos708.structured_good_link_certificates",
+      "Erdos708.marginal_lift_robust"
+    ],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
   }
 ]

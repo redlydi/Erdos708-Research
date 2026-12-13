@@ -475,3 +475,5 @@ Independent source-group candidate for moment projection §§2–3: uniform pari
 ## Mertens input confirmed; source completion repairs
 
 Scoped CI [#424](https://github.com/redlydi/Erdos708-Research/actions/runs/49151485426) on `33cd586857b03a8a0d654c7ebd244a802ddb41b5` verified all three reciprocal-prime declarations, including the explicit Mertens product lower bound and uniform prime-band estimate. Each passed the transitive dependency audit with the three standard Lean axioms only. 496/507 declarations are confirmed, 32 groups complete, 48 partial, 3 conditional and 2 open. Repairs to free-block projection, actual-bank integration, the heavy/light dual and the strict derivative calculation are pending CI. The aggregate build remains uncertified.
+
+Added independent source-group CI for the four active modules, with identical allowed-axiom and transitive dependency audit; the existing mandatory full build is unchanged. The structured projection now has a direct integrated theorem (13), combining its constructed local polynomials with the existing checked global lift. Pending kernel evidence.
