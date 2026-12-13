@@ -143,5 +143,90 @@ theorem boolean_high_only_comparison (R S J H : Finset (Finset ℕ))
   · intro all μ ν valid' eq
     exact all μ ν valid' (fun i hi => eq i (mem_union_right _ hi))
 
+/-- High-moment report §3, exact dual lower-bound form of the global
+low-face augmentation identity. No attainment assumption is required. -/
+theorem boolean_robust_augmentation (R J H : Finset (Finset ℕ))
+    (U c μ : Finset ℕ → ℝ) (jr : J ⊆ R) (dis : Disjoint J H)
+    (cp : ∀ D ∈ J, 0 ≤ c D)
+    (high : ∀ D ∈ H, ∀ B ∈ J, maskInc D B = 0)
+    (zero : ∀ B ∈ J, U B = 0) (v : ℝ) :
+    let moment := fun (m : Finset ℕ → ℝ) D => ∑ B ∈ R, maskInc D B*m B
+    let cost := fun (F : Finset (Finset ℕ)) (m n : Finset ℕ → ℝ) =>
+      (∑ B ∈ R, n B*U B) + ∑ D ∈ F, c D*|moment m D-moment n D|
+    (∀ lam ν : Finset ℕ → ℝ, (∀ B, 0 ≤ lam B) →
+      (∀ B ∉ J, lam B=0) → (∀ B, 0 ≤ ν B) →
+      v ≤ cost (J ∪ H) (fun B => μ B+lam B) ν) ↔
+    (∀ ν : Finset ℕ → ℝ, (∀ B, 0 ≤ ν B) → v ≤ cost H μ ν) := by
+  classical
+  intro moment cost
+  have restrict (m : Finset ℕ → ℝ) (supp : ∀ B ∉ J, m B=0) (D : Finset ℕ) :
+      (∑ B ∈ R, maskInc D B*m B) = ∑ B ∈ J, maskInc D B*m B := by
+    symm
+    exact sum_subset jr (fun B _ hB => by rw [supp B hB,mul_zero])
+  have extend (m a : Finset ℕ → ℝ) (supp : ∀ B ∉ J, a B=0) (D : Finset ℕ) :
+      moment (fun B => m B+a B) D = moment m D + ∑ B ∈ J, maskInc D B*a B := by
+    dsimp [moment]
+    rw [← restrict a supp D,← sum_add_distrib]
+    exact sum_congr rfl fun B _ => by ring
+  have keep (a : Finset ℕ → ℝ) (D : Finset ℕ) (hd : D ∈ H) :
+      (∑ B ∈ J, maskInc D B*a B)=0 :=
+    sum_eq_zero fun B hb => by rw [high D hd B hb,zero_mul]
+  constructor
+  · intro all ν np
+    obtain ⟨lam,k,nn,supp,corr,_⟩ :=
+      boolean_low_moment_completion J (fun D => moment ν D-moment μ D)
+    let n := fun B => ν B+k B
+    have np' : ∀ B, 0 ≤ n B := fun B => add_nonneg (np B) (nn B).2
+    have lm (D : Finset ℕ) := extend μ lam (fun B hb => (supp B hb).1) D
+    have km (D : Finset ℕ) := extend ν k (fun B hb => (supp B hb).2) D
+    have low (D : Finset ℕ) (hd : D ∈ J) :
+        moment (fun B => μ B+lam B) D = moment n D := by
+      change _ = moment (fun B => ν B+k B) D
+      rw [lm,km]
+      have h := corr D hd
+      simp only [mul_sub,sum_sub_distrib] at h
+      linarith only [h]
+    have obj : (∑ B ∈ R, n B*U B) = ∑ B ∈ R, ν B*U B := by
+      dsimp [n]
+      simp only [add_mul,sum_add_distrib]
+      have e : (∑ B ∈ R, k B*U B)=0 := by
+        apply sum_eq_zero
+        intro B _
+        by_cases hb : B ∈ J
+        · rw [zero B hb,mul_zero]
+        · rw [(supp B hb).2,zero_mul]
+      rw [e,add_zero]
+    have lc : (∑ D ∈ J, c D*|moment (fun B => μ B+lam B) D-moment n D|)=0 := by
+      apply sum_eq_zero
+      intro D hd
+      rw [low D hd,sub_self,abs_zero,mul_zero]
+    have hc : (∑ D ∈ H, c D*|moment (fun B => μ B+lam B) D-moment n D|) =
+        ∑ D ∈ H, c D*|moment μ D-moment ν D| := by
+      apply sum_congr rfl
+      intro D hd
+      change c D*|moment (fun B => μ B+lam B) D-moment (fun B => ν B+k B) D| = _
+      rw [lm,km,keep lam D hd,keep k D hd,add_zero,add_zero]
+    have z := all lam n (fun B => (nn B).1) (fun B hb => (supp B hb).1) np'
+    change v ≤ (∑ B ∈ R, n B*U B) +
+      ∑ D ∈ J ∪ H, c D*|moment (fun B => μ B+lam B) D-moment n D| at z
+    rw [obj,sum_union dis,lc,zero_add,hc] at z
+    exact z
+  · intro all lam ν _ supp np
+    have hc : (∑ D ∈ H, c D*|moment (fun B => μ B+lam B) D-moment ν D|) =
+        ∑ D ∈ H, c D*|moment μ D-moment ν D| := by
+      apply sum_congr rfl
+      intro D hd
+      rw [extend μ lam supp D,keep lam D hd,add_zero]
+    have lc : 0 ≤ ∑ D ∈ J, c D*|moment (fun B => μ B+lam B) D-moment ν D| :=
+      sum_nonneg fun D hd => mul_nonneg (cp D hd) (abs_nonneg _)
+    have z := all ν np
+    change v ≤ (∑ B ∈ R, ν B*U B) +
+      ∑ D ∈ H, c D*|moment μ D-moment ν D| at z
+    change v ≤ (∑ B ∈ R, ν B*U B) +
+      ∑ D ∈ J ∪ H, c D*|moment (fun B => μ B+lam B) D-moment ν D|
+    rw [sum_union dis,hc]
+    linarith only [z,lc]
+
+
 end
 end Erdos708

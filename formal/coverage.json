@@ -413,9 +413,17 @@
       "Erdos708.anchor_exact_profile_quotient",
       "Erdos708.selberg_pair_diagonal",
       "Erdos708.selberg_quadratic_diagonal",
-      "Erdos708.selberg_normalized_diagonal_value"
+      "Erdos708.selberg_normalized_diagonal_value",
+      "Erdos708.selberg_mobius_divisor_sum",
+      "Erdos708.selberg_mobius_interval_sum",
+      "Erdos708.selbergG_pos",
+      "Erdos708.selbergWeight_one",
+      "Erdos708.selbergWeight_abs_le",
+      "Erdos708.selbergWeight_inversion",
+      "Erdos708.selberg_explicit_quadratic_value",
+      "Erdos708.selberg_explicit_upper"
     ],
-    "limitations": "Exact arithmetic profile quotient, pair-bank lcm identity, uniform floor error, finite Selberg square upper bound and full quadratic diagonalization with normalized value verified. Explicit Möbius inversion of the weights and logarithmic lower bound for the normalizer remain, then upper sieve (2) and Theorem 4."
+    "limitations": "The explicit Möbius weights, their normalization and inversion, the exact quadratic value and finite upper sieve H/G+R^4 are now checked. The logarithmic lower bound for G, uniform upper sieve (2) and Theorem 4 remain."
   },
   {
     "id": "erdos708-anchor-family-transfer-5",

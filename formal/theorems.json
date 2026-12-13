@@ -8139,11 +8139,15 @@
     "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
     "location": "§2 Lemma 1 (2), standard Möbius divisor cancellation",
     "statement": "theorem selberg_mobius_divisor_sum (n : ℕ) :\n    (∑ t ∈ n.divisors, (ArithmeticFunction.moebius t:ℝ)) =\n      if n=1 then 1 else 0",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [],
-    "commit": null,
-    "ci_run": null,
-    "axioms": []
+    "commit": "dcb86d7b83be7691f2370e946370fd3939375525",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49108314849",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   {
     "id": "Erdos708.selberg_mobius_interval_sum",
@@ -8151,13 +8155,17 @@
     "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
     "location": "§2 Lemma 1 (2), Möbius cancellation over a finite divisibility interval",
     "statement": "theorem selberg_mobius_interval_sum (R k l : ℕ) (kp : 0 < k)\n    (lp : 0 < l) (lr : l ≤ R) (kl : k ∣ l) :\n    (∑ d ∈ Icc 1 R, if k ∣ d ∧ d ∣ l then\n      (ArithmeticFunction.moebius (l/d):ℝ) else 0) = if k=l then 1 else 0",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.selberg_mobius_divisor_sum"
     ],
-    "commit": null,
-    "ci_run": null,
-    "axioms": []
+    "commit": "dcb86d7b83be7691f2370e946370fd3939375525",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49108314849",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   {
     "id": "Erdos708.selbergG_pos",
@@ -8165,11 +8173,15 @@
     "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
     "location": "§2 Lemma 1 (2), positivity of the explicit normalizer",
     "statement": "theorem selbergG_pos (R : ℕ) (h : 1 ≤ R) : 0 < selbergG R",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [],
-    "commit": null,
-    "ci_run": null,
-    "axioms": []
+    "commit": "dcb86d7b83be7691f2370e946370fd3939375525",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49108314849",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   {
     "id": "Erdos708.selbergWeight_one",
@@ -8177,13 +8189,17 @@
     "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
     "location": "§2 Lemma 1 (2), explicit Selberg weights normalized at one",
     "statement": "theorem selbergWeight_one (R : ℕ) (h : 1 ≤ R) :\n    selbergWeight R 1=1",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.selbergG_pos"
     ],
-    "commit": null,
-    "ci_run": null,
-    "axioms": []
+    "commit": "dcb86d7b83be7691f2370e946370fd3939375525",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49108314849",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   {
     "id": "Erdos708.selbergWeight_abs_le",
@@ -8191,13 +8207,17 @@
     "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
     "location": "§2 Lemma 1 (2), |λ_d|≤d for the actual weights",
     "statement": "theorem selbergWeight_abs_le (R d : ℕ) (h : 1 ≤ R) :\n    |selbergWeight R d| ≤ (d:ℝ)",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.selbergG_pos"
     ],
-    "commit": null,
-    "ci_run": null,
-    "axioms": []
+    "commit": "dcb86d7b83be7691f2370e946370fd3939375525",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49108314849",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   {
     "id": "Erdos708.selbergWeight_inversion",
@@ -8205,14 +8225,18 @@
     "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
     "location": "§2 Lemma 1 (2), exact Möbius inversion of the source's explicit Selberg weights",
     "statement": "theorem selbergWeight_inversion (R k : ℕ) (h : 1 ≤ R) (hk : k ∈ Icc 1 R) :\n    (∑ d ∈ Icc 1 R, if k ∣ d then selbergWeight R d/(d:ℝ) else 0) =\n      (ArithmeticFunction.moebius k:ℝ)/(selbergG R*(k.totient:ℝ))",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.selberg_mobius_interval_sum",
       "Erdos708.selbergG_pos"
     ],
-    "commit": null,
-    "ci_run": null,
-    "axioms": []
+    "commit": "dcb86d7b83be7691f2370e946370fd3939375525",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49108314849",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   {
     "id": "Erdos708.selberg_explicit_quadratic_value",
@@ -8220,15 +8244,19 @@
     "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
     "location": "§2 Lemma 1 (2), quadratic form for the exact weights equals 1/G",
     "statement": "theorem selberg_explicit_quadratic_value (R : ℕ) (h : 1 ≤ R) :\n    (∑ d ∈ Icc 1 R, ∑ e ∈ Icc 1 R,\n      selbergWeight R d*selbergWeight R e/((d.lcm e:ℕ):ℝ))=1/selbergG R",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.selbergWeight_inversion",
       "Erdos708.selberg_quadratic_diagonal",
       "Erdos708.selberg_normalized_diagonal_value"
     ],
-    "commit": null,
-    "ci_run": null,
-    "axioms": []
+    "commit": "dcb86d7b83be7691f2370e946370fd3939375525",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49108314849",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   {
     "id": "Erdos708.selberg_explicit_upper",
@@ -8236,16 +8264,20 @@
     "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
     "location": "§2 Lemma 1 (2), complete finite upper sieve H/G + R^4 with explicit weights",
     "statement": "theorem selberg_explicit_upper (s H R : ℕ) (P : Finset ℕ)\n    (h : 1 ≤ R) (support : ∀ d ∈ Icc 2 R, ∃ p ∈ P, p ∣ d) :\n    ((siftRows (window s H) P).card:ℝ) ≤ (H:ℝ)/selbergG R+(R:ℝ)^4",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.selberg_square_upper",
       "Erdos708.selberg_explicit_quadratic_value",
       "Erdos708.selbergWeight_abs_le",
       "Erdos708.selbergWeight_one"
     ],
-    "commit": null,
-    "ci_run": null,
-    "axioms": []
+    "commit": "dcb86d7b83be7691f2370e946370fd3939375525",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49108314849",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   {
     "id": "Erdos708.boolean_signed_low_completion",
@@ -8313,5 +8345,19 @@
     "commit": null,
     "ci_run": null,
     "axioms": []
+  },
+  {
+    "id": "Erdos708.boolean_robust_augmentation",
+    "lean_file": "Erdos708/BooleanLowAugmentation.lean",
+    "source": "reports/04-certificates/erdos708-global-high-moment-cone.md",
+    "location": "§3 Theorem 2, exact lower-bound equivalence of the full augmented and high-only dual objectives",
+    "statement": "theorem boolean_robust_augmentation (R J H : Finset (Finset ℕ))\n    (U c μ : Finset ℕ → ℝ) (jr : J ⊆ R) (dis : Disjoint J H)\n    (cp : ∀ D ∈ J, 0 ≤ c D)\n    (high : ∀ D ∈ H, ∀ B ∈ J, maskInc D B = 0)\n    (zero : ∀ B ∈ J, U B = 0) (v : ℝ) :\n    let moment := fun (m : Finset ℕ → ℝ) D => ∑ B ∈ R, maskInc D B*m B\n    let cost := fun (F : Finset (Finset ℕ)) (m n : Finset ℕ → ℝ) =>\n      (∑ B ∈ R, n B*U B) + ∑ D ∈ F, c D*|moment m D-moment n D|\n    (∀ lam ν : Finset ℕ → ℝ, (∀ B, 0 ≤ lam B) →\n      (∀ B ∉ J, lam B=0) → (∀ B, 0 ≤ ν B) →\n      v ≤ cost (J ∪ H) (fun B => μ B+lam B) ν) ↔\n    (∀ ν : Finset ℕ → ℝ, (∀ B, 0 ≤ ν B) → v ≤ cost H μ ν)",
+    "dependencies": [
+      "Erdos708.boolean_low_moment_completion"
+    ],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
   }
 ]
