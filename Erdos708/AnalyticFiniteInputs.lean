@@ -231,7 +231,9 @@ theorem joint_heavy_dual_probability (P : Finset ℕ) (r : ℕ → ℝ) (s : ℝ
       split
       · exact mul_nonneg (sub_nonneg.mpr su) (rp p hp).1
       · exact le_rfl
-    · split <;> assumption
+    · split
+      · exact rest
+      · exact le_rfl
   have moment (D : Finset ℕ) (hd : D ⊆ P) :
       (∑ B ∈ P.powerset, if D ⊆ B then ν B else 0) =
       s^2*(∏ p ∈ D,r p/s) +
@@ -269,8 +271,9 @@ theorem joint_heavy_dual_probability (P : Finset ℕ) (r : ℕ → ℝ) (s : ℝ
       · simpa [h] using hp
       · simpa [h] using hq
     have e := moment {p,q} sub
+    have pn : p ∉ ({q} : Finset ℕ) := by simpa using ne
     simp only [insert_subset_iff,singleton_subset_iff,mem_singleton,not_mem_empty,
-      false_and,if_false,prod_insert (by simpa using ne),prod_singleton,add_zero] at e
+      false_and,if_false,prod_insert pn,prod_singleton,add_zero] at e
     have z : (∑ a ∈ P, if p=a ∧ q=a then (1-s)*r a else 0)=0 := by
       apply sum_eq_zero
       intro a _
@@ -312,7 +315,7 @@ theorem joint_heavy_dual_probability (P : Finset ℕ) (r : ℕ → ℝ) (s : ℝ
     exact mul_le_mul_of_nonneg_left (max_le (by linarith) (Nat.cast_nonneg _)) (non B hb)
   have paid := joint_heavy_integral P r s (fun B => max ((B.card:ℝ)-1) 0)
   simp only [card_singleton,Nat.cast_one,sub_self,max_self,mul_zero,sum_const_zero,
-    card_empty,Nat.cast_zero,zero_sub,neg_one,show max (-1:ℝ) 0=0 by norm_num,add_zero] at paid
+    card_empty,Nat.cast_zero,zero_sub,show max (-1:ℝ) 0=0 by norm_num,add_zero] at paid
   change (∑ B ∈ P.powerset, ν B*max ((B.card:ℝ)-1) 0) =
     s^2*(∑ B ∈ P.powerset, ρ B*max ((B.card:ℝ)-1) 0) at paid
   refine ⟨nn,total,one,pair,?_⟩

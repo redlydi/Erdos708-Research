@@ -8547,5 +8547,49 @@
     "axioms": [],
     "commit": null,
     "ci_run": null
+  },
+  {
+    "id": "Erdos708.prime_reciprocal_loglog_upper",
+    "lean_file": "Erdos708/PrimeLog.lean",
+    "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
+    "location": "§2, Mertens reciprocal-prime upper bound",
+    "statement": "theorem prime_reciprocal_loglog_upper (N : ℕ) (hn : 2 ≤ N) :\n    (∑ p ∈ primesTo N, 1/(p:ℝ)) ≤ log (log N) +\n      (1+log 4/log 2-log (log 2))",
+    "dependencies": [
+      "Erdos708.prime_log_estimate"
+    ],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
+  },
+  {
+    "id": "Erdos708.prime_mertens_product_lower",
+    "lean_file": "Erdos708/PrimeLog.lean",
+    "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
+    "location": "§2, lower Mertens product comparison",
+    "statement": "theorem prime_mertens_product_lower (N : ℕ) (hn : 2 ≤ N) :\n    1/log (N:ℝ) ≤\n      exp (1+log 4/log 2-log (log 2)+2/log 2) *\n        ∏ p ∈ primesTo N, (1-1/(p:ℝ))",
+    "dependencies": [
+      "Erdos708.prime_reciprocal_loglog_upper",
+      "Erdos708.prime_log_tail"
+    ],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
+  },
+  {
+    "id": "Erdos708.selberg_short_window_mertens",
+    "lean_file": "Erdos708/SelbergWeights.lean",
+    "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
+    "location": "§2, original bound (2) for real windows",
+    "statement": "theorem selberg_short_window_mertens :\n    ∃ C : ℝ, 0 < C ∧ ∀ (z H U : ℝ), 0 ≤ z → 2 ≤ U → U ≤ H →\n      ((siftRows (Ioc ⌊z⌋₊ ⌊z+H⌋₊) (primesTo ⌊U⌋₊)).card:ℝ) ≤\n        C*H*(∏ p ∈ primesTo ⌊U⌋₊, (1-1/(p:ℝ)))",
+    "dependencies": [
+      "Erdos708.selberg_real_short_window",
+      "Erdos708.prime_mertens_product_lower"
+    ],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
   }
 ]

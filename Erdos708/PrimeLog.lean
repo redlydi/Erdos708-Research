@@ -163,5 +163,154 @@ theorem prime_log_estimate (N : ℕ) (np : 0 < N) :
   change (∑ p ∈ P, log p / ((p:ℝ)*(p-1))) ≤ 2 at tail
   constructor <;> linarith only [h.1,h.2,a,b,tail,theta]
 
+
+private theorem prime_sum_step (n : ℕ) (f : ℕ → ℝ) :
+    (∑ p ∈ primesTo (n+1), f p) =
+      (∑ p ∈ primesTo n, f p) + if (n+1).Prime then f (n+1) else 0 := by
+  classical
+  have absent : n+1 ∉ primesTo n := by simp [primesTo]
+  by_cases h : (n+1).Prime
+  · have e : primesTo (n+1) = insert (n+1) (primesTo n) := by
+      ext p
+      simp only [primesTo,mem_filter,mem_range,mem_insert]
+      constructor
+      · rintro ⟨b,hp⟩
+        by_cases q : p=n+1
+        · exact Or.inl q
+        · exact Or.inr ⟨by omega,hp⟩
+      · rintro (rfl|⟨b,hp⟩)
+        · exact ⟨by omega,h⟩
+        · exact ⟨by omega,hp⟩
+    rw [e,sum_insert absent,if_pos h,add_comm]
+  · have e : primesTo (n+1) = primesTo n := by
+      ext p
+      simp only [primesTo,mem_filter,mem_range]
+      constructor
+      · rintro ⟨b,hp⟩
+        refine ⟨?_,hp⟩
+        by_contra q
+        have eq : p=n+1 := by omega
+        exact h (eq ▸ hp)
+      · rintro ⟨b,hp⟩
+        exact ⟨by omega,hp⟩
+    rw [e,if_neg h,add_zero]
+
+private def primeRecipSum (N : ℕ) : ℝ := ∑ p ∈ primesTo N, 1/(p:ℝ)
+
+private theorem prime_reciprocal_potential (N : ℕ) (hn : 2 ≤ N) :
+    primeRecipSum N ≤ log (log N) +
+      (log 4/log 2-log (log 2)) + (primeLogSum N-log 4)/log N := by
+  induction N with
+  | zero => omega
+  | succ n ih =>
+    by_cases h : 2 ≤ n
+    · have ap : 0 < log (n:ℝ) := log_pos (by exact_mod_cast (show 1<n by omega))
+      have bp : 0 < log ((n+1:ℕ):ℝ) :=
+        log_pos (by exact_mod_cast (show 1<n+1 by omega))
+      have ab : log (n:ℝ) ≤ log ((n+1:ℕ):ℝ) :=
+        log_le_log (by positivity) (by exact_mod_cast Nat.le_succ n)
+      let a := log (n:ℝ)
+      let b := log ((n+1:ℕ):ℝ)
+      let X := primeLogSum n-log 4
+      have gap : 0 ≤ 1/a-1/b := sub_nonneg.mpr
+        (div_le_div_of_nonneg_left (by norm_num) ap ab)
+      have ax : X ≤ a := by
+        dsimp [X,a]
+        linarith only [(prime_log_estimate n (by omega)).2]
+      have m := mul_le_mul_of_nonneg_right ax gap
+      have e := log_le_sub_one_of_pos (div_pos ap bp)
+      rw [log_div ap.ne' bp.ne'] at e
+      change log a-log b ≤ a/b-1 at e
+      have eq : a*(1/a-1/b)=1-a/b := by
+        field_simp [show a ≠ 0 from ap.ne',show b ≠ 0 from bp.ne'] <;> ring
+      rw [eq] at m
+      have mm : X/a ≤ X/b+log b-log a := by
+        rw [mul_sub] at m
+        simp only [mul_one_div] at m
+        linarith only [m,e]
+      have inc : primeRecipSum (n+1)-primeRecipSum n =
+          (primeLogSum (n+1)-primeLogSum n)/b := by
+        unfold primeRecipSum primeLogSum
+        rw [prime_sum_step n (fun p => (1:ℝ)/p),
+          prime_sum_step n (fun p => log p/p)]
+        by_cases q : (n+1).Prime
+        · simp only [if_pos q,add_sub_cancel_left]
+          dsimp [b]
+          field_simp [bp.ne'] <;> ring
+        · simp [q]
+      have old := ih h
+      change primeRecipSum n ≤ log a+(log 4/log 2-log (log 2))+X/a at old
+      change primeRecipSum (n+1) ≤ log b+(log 4/log 2-log (log 2))+
+        (primeLogSum (n+1)-log 4)/b
+      rw [sub_div] at inc
+      dsimp [X] at mm old
+      rw [sub_div] at mm old ⊢
+      linarith only [inc,mm,old]
+    · have e : n=1 := by omega
+      subst n
+      have P : primesTo 2 = {2} := by decide
+      have l : log (2:ℝ) ≠ 0 := (log_pos (by norm_num : (1:ℝ)<2)).ne'
+      norm_num [primeRecipSum,primeLogSum,P]
+      field_simp [l] <;> ring
+
+/-- The bounded-error first Mertens estimate implies the required
+reciprocal-prime upper estimate by discrete partial summation. -/
+theorem prime_reciprocal_loglog_upper (N : ℕ) (hn : 2 ≤ N) :
+    (∑ p ∈ primesTo N, 1/(p:ℝ)) ≤ log (log N) +
+      (1+log 4/log 2-log (log 2)) := by
+  have lp : 0 < log (N:ℝ) := log_pos (by exact_mod_cast (show 1<N by omega))
+  have a := prime_reciprocal_potential N hn
+  have b : (primeLogSum N-log 4)/log N ≤ 1 :=
+    (div_le_one lp).mpr (by linarith only [(prime_log_estimate N (by omega)).2])
+  change primeRecipSum N ≤ _
+  linarith only [a,b]
+
+/-- The lower half of the Mertens product comparison needed by the
+uniform short-window sieve (2). The constant is absolute and explicit. -/
+theorem prime_mertens_product_lower (N : ℕ) (hn : 2 ≤ N) :
+    1/log (N:ℝ) ≤
+      exp (1+log 4/log 2-log (log 2)+2/log 2) *
+        ∏ p ∈ primesTo N, (1-1/(p:ℝ)) := by
+  let P := primesTo N
+  have l2 : 0 < log (2:ℝ) := log_pos (by norm_num)
+  have ln : 0 < log (N:ℝ) := log_pos (by exact_mod_cast (show 1<N by omega))
+  have pt (p : ℕ) (hp : p ∈ P) : (2:ℝ) ≤ p :=
+    by exact_mod_cast (mem_filter.mp hp).2.two_le
+  have fp (p : ℕ) (hp : p ∈ P) : 0 < 1-1/(p:ℝ) := by
+    have pr := pt p hp
+    have d : 1/(p:ℝ)<1 := (div_lt_one (by linarith)).mpr (by linarith)
+    linarith
+  have point (p : ℕ) (hp : p ∈ P) :
+      -log (1-1/(p:ℝ)) ≤ 1/(p:ℝ)+log p/((p:ℝ)*(p-1))/log 2 := by
+    have pr := pt p hp
+    have pp : 0 < (p:ℝ) := by linarith
+    have pm : 0 < (p:ℝ)-1 := by linarith
+    have z := log_le_sub_one_of_pos (inv_pos.mpr (fp p hp))
+    rw [log_inv] at z
+    have eq : (1-1/(p:ℝ))⁻¹-1=1/(p:ℝ)+1/((p:ℝ)*(p-1)) := by
+      have nz := (fp p hp).ne'
+      field_simp [pp.ne',pm.ne',nz] <;> ring
+    rw [eq] at z
+    have l := log_le_log (by norm_num : (0:ℝ)<2) pr
+    have e : 1/((p:ℝ)*(p-1)) ≤ log p/((p:ℝ)*(p-1))/log 2 := by
+      apply (le_div_iff₀ l2).mpr
+      rw [div_mul_eq_mul_div,one_mul]
+      exact div_le_div_of_nonneg_right l (mul_pos pp pm).le
+    linarith only [z,e]
+  have sum := sum_le_sum point
+  rw [sum_neg_distrib,sum_add_distrib,← sum_div] at sum
+  have tail := div_le_div_of_nonneg_right (prime_log_tail N) l2.le
+  have recip := prime_reciprocal_loglog_upper N hn
+  have logs := log_prod P (fun p => 1-1/(p:ℝ)) (fun p hp => (fp p hp).ne')
+  have prodp := prod_pos fp
+  change (∑ p ∈ P, 1/(p:ℝ)) ≤ _ at recip
+  change (∑ p ∈ P, log p/((p:ℝ)*(p-1)))/log 2 ≤ _ at tail
+  have bd : -log (log N) ≤ (1+log 4/log 2-log (log 2)+2/log 2) +
+      log (∏ p ∈ P, (1-1/(p:ℝ))) := by
+    linarith only [sum,tail,recip,logs]
+  have ex := exp_le_exp.mpr bd
+  rw [exp_neg,exp_log ln,exp_add,exp_log prodp] at ex
+  simpa only [one_div] using ex
+
 end
 end Erdos708

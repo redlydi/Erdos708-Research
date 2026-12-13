@@ -1,3 +1,4 @@
+import Erdos708.PrimeLog
 import Erdos708.SelbergDiagonal
 import Erdos708.ShortSieveCompletion
 import Mathlib.NumberTheory.ArithmeticFunction
@@ -447,11 +448,42 @@ theorem selberg_real_short_window (z H U : ℝ) (zp : 0 ≤ z)
   calc
     _ ≤ 24*(M:ℝ)/Real.log (u:ℝ) := bd
     _ ≤ 36*H/Real.log (u:ℝ) := by
-      apply (div_le_div_iff_of_pos_right lu).mpr
-      linarith
+      exact div_le_div_of_nonneg_right (by linarith) lu.le
     _ ≤ 72*H/Real.log U := by
       apply (div_le_div_iff₀ lu lU).mpr
       nlinarith only [mul_le_mul_of_nonneg_left ll (show 0 ≤ 36*H by linarith)]
+
+
+/-- The original uniform short-window bound (2), with the full
+small-prime product and an absolute constant, also for real cutoffs. -/
+theorem selberg_short_window_mertens :
+    ∃ C : ℝ, 0 < C ∧ ∀ (z H U : ℝ), 0 ≤ z → 2 ≤ U → U ≤ H →
+      ((siftRows (Ioc ⌊z⌋₊ ⌊z+H⌋₊) (primesTo ⌊U⌋₊)).card:ℝ) ≤
+        C*H*(∏ p ∈ primesTo ⌊U⌋₊, (1-1/(p:ℝ))) := by
+  let K := Real.exp (1+Real.log 4/Real.log 2-Real.log (Real.log 2)+2/Real.log 2)
+  refine ⟨72*K,by dsimp [K]; positivity,?_⟩
+  intro z H U zp hu hH
+  let u := ⌊U⌋₊
+  have u2 : 2 ≤ u := Nat.le_floor (by simpa using hu)
+  have up : (u:ℝ) ≤ U := Nat.floor_le (by linarith)
+  have lu : 0 < Real.log (u:ℝ) := Real.log_pos
+    (by exact_mod_cast (show 1<u by omega))
+  have lU : 0 < Real.log U := Real.log_pos (by linarith)
+  have ll := Real.log_le_log (show 0 < (u:ℝ) by positivity) up
+  have bd := selberg_real_short_window z H U zp hu hH (primesTo u)
+    (fun p hp hpu => mem_filter.mpr
+      ⟨mem_range.mpr (Nat.lt_succ_of_le (Nat.le_floor hpu)),hp⟩)
+  have m := prime_mertens_product_lower u u2
+  change 1/Real.log (u:ℝ) ≤ K*(∏ p ∈ primesTo u,(1-1/(p:ℝ))) at m
+  have e := div_le_div_of_nonneg_left (by norm_num : (0:ℝ)≤1) lu ll
+  have h := mul_le_mul_of_nonneg_left (e.trans m) (show 0 ≤ 72*H by linarith)
+  calc
+    _ ≤ 72*H/Real.log U := bd
+    _ ≤ _ := by
+      calc
+        _ = (72*H)*(1/Real.log U) := by ring
+        _ ≤ (72*H)*(K*(∏ p ∈ primesTo u,(1-1/(p:ℝ)))) := h
+        _ = _ := by ring
 
 end
 end Erdos708
