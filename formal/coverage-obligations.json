@@ -1,5 +1,5 @@
 {
-  "basis": "064a1fdc4da317f6e5bd0baaa4ad63c7c3dd9996",
+  "basis": "52d1baaa31951ad063c794fa4613e2fab9c5357a",
   "description": "Coverage obligation graph. Edges from rows to checked declarations are register evidence; blocker-family edges are explicit triage of written limitations, not asserted logical implications. Exact transitive Lean dependency graph is generated independently from kernel evidence in CI.",
   "nodes": [
     {
@@ -35,9 +35,13 @@
       "id": "erdos708-interval-transport-2",
       "source": "reports/01-coverings/erdos708-interval-transport.md",
       "location": "§§3–5",
-      "status": "UNVERIFIED",
-      "verified_declarations": [],
-      "remaining": "The simultaneous placement and exceptional-shift estimates remain.",
+      "status": "PARTIALLY VERIFIED",
+      "verified_declarations": [
+        "Erdos708.interval_simultaneous_progressions",
+        "Erdos708.interval_source_level_budget",
+        "Erdos708.interval_large_profile_witness"
+      ],
+      "remaining": "Simultaneous disjoint progression placement under the exact total length budget, source level floor-count budget, and at-most-one witness for a modulus larger than the window are checked. The full composite construction and almost-all-shift obstruction estimates remain.",
       "blocker_families": [
         "finite_combinatorial_assembly"
       ]
@@ -155,9 +159,12 @@
       "id": "erdos708-global-synthesis-1",
       "source": "reports/02-density/erdos708-global-synthesis.md",
       "location": "§§3–9",
-      "status": "UNVERIFIED",
-      "verified_declarations": [],
-      "remaining": "The relative comparison, rough-rank deletion and counterexamples need proofs in their stated regimes.",
+      "status": "PARTIALLY VERIFIED",
+      "verified_declarations": [
+        "Erdos708.synthesis_compensation_bound",
+        "Erdos708.synthesis_cheap_price_deletion"
+      ],
+      "remaining": "The finite compensation inequality with capacity and reserve terms and the exact cheap-price deletion bound are checked. Uniform relative sieve comparison, rough-rank deletion, full inverse theorem and examples remain.",
       "blocker_families": [
         "finite_combinatorial_assembly",
         "source_obstruction",
@@ -245,9 +252,10 @@
       "status": "PARTIALLY VERIFIED",
       "verified_declarations": [
         "Erdos708.anchor_single_bank",
-        "Erdos708.anchor_family_transfer_of_bank_bounds"
+        "Erdos708.anchor_family_transfer_of_bank_bounds",
+        "Erdos708.anchor_pair_bank_identity"
       ],
-      "remaining": "Need upper sieve (2) at H ≥ U and exact-profile quotient identities. The singleton estimate uses the residual witness.",
+      "remaining": "Exact intersection of two banks with the same profile is the bank with their lcm modulus. Still need upper sieve (2) at H ≥ U, quotient identification for exact arithmetic profiles, and application to Theorem 4; singleton estimate uses residual witness.",
       "blocker_families": [
         "short_uniform_sieve",
         "arithmetic_transport"
@@ -276,9 +284,12 @@
       "id": "erdos708-capped-prime-power-atoms-2",
       "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
       "location": "§§3–11",
-      "status": "UNVERIFIED",
-      "verified_declarations": [],
-      "remaining": "The exact atom sieve, root family, rare exclusions and hinge comparison remain.",
+      "status": "PARTIALLY VERIFIED",
+      "verified_declarations": [
+        "Erdos708.atom_exact_exclusion_cost",
+        "Erdos708.full_atom_common_root_lcm"
+      ],
+      "remaining": "Exact finite exclusion cost and common-root lcm bound are checked. The exact atom-profile quotient, uniform atom sieve, complete root-family comparison, rare exclusions and hinge assembly remain.",
       "blocker_families": [
         "short_uniform_sieve",
         "finite_combinatorial_assembly",
@@ -289,9 +300,12 @@
       "id": "erdos708-density-adaptive-square-root-1",
       "source": "reports/03-transfer/erdos708-density-adaptive-square-root.md",
       "location": "§§1–9",
-      "status": "UNVERIFIED",
-      "verified_declarations": [],
-      "remaining": "Need uniform profile counts, pool separation, second-maximum and family payments.",
+      "status": "PARTIALLY VERIFIED",
+      "verified_declarations": [
+        "Erdos708.adaptive_family_support_bound",
+        "Erdos708.adaptive_root_charge"
+      ],
+      "remaining": "The second-moment support lower bound for given single and pair counts and root-charge inequality against the actual target hinge are checked. Uniform profile counts, pool separation, second-maximum and arithmetic family application remain.",
       "blocker_families": [
         "short_uniform_sieve",
         "asymptotic_uniformity",
@@ -401,9 +415,12 @@
       "id": "erdos708-relative-prefix-compression-1",
       "source": "reports/03-transfer/erdos708-relative-prefix-compression.md",
       "location": "§§2–7",
-      "status": "UNVERIFIED",
-      "verified_declarations": [],
-      "remaining": "Multiplicative compression, mixed-rank bound, extended range and counterexamples remain.",
+      "status": "PARTIALLY VERIFIED",
+      "verified_declarations": [
+        "Erdos708.prefix_concentrated_prime_demand",
+        "Erdos708.prefix_mixed_rank_budget"
+      ],
+      "remaining": "The exact concentrated-prime demand upper bound used in the obstruction and mixed-rank budget identity are checked. Multiplicative compression, full mixed-rank comparison, extended range and complete counterexample construction remain.",
       "blocker_families": [
         "source_obstruction",
         "rank_and_rare_pool"

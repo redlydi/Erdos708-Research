@@ -366,3 +366,7 @@ The unchanged 11-page original PDF was recovered from the #314 diagnostic artifa
 ## Selberg diagonalization (pending)
 
 Three independent candidates express the gcd–totient identity, the full finite quadratic form diagonalization, and the normalized value from inverted weights. Möbius inversion of the explicit report weights and the lower bound on G are still required. No analytic target is promoted before kernel evidence.
+
+## Remaining finite transfer audit
+
+[Lean CI #322](https://github.com/redlydi/Erdos708-Research/actions/runs/49104462304) independently built and audited all 12 declarations in [RemainingFiniteTransfer](Erdos708/RemainingFiniteTransfer.lean) at `bc239ea`. The full build failed in separate dense-PDF and short-sieve modules; the exact audited proof blob is unchanged. 447 declarations now have kernel evidence of 464 registered. Five previously unverified report groups move to partial coverage; no complete report group or selected analytic target is promoted. The exact same-profile pair-bank identity advances the anchor target. The last successful full build is still the 435-declaration checkpoint.

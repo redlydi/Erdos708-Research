@@ -95,3 +95,7 @@ The independent-module scoped kernel/axiom audit in [Lean CI #292](https://githu
 [Lean CI #298](https://github.com/redlydi/Erdos708-Research/actions/runs/49102381379) at `6ddc128` independently checked [HyperforestCompletion](../Erdos708/HyperforestCompletion.lean), including the full fractional hinge implication and its converse (Decomposition Rigidity Theorem 3, equation (5)). The separate weighted certificate assembly still needs evidence; the overall workflow failed in that module at this revision.
 
 [Full Lean CI #306](https://github.com/redlydi/Erdos708-Research/actions/runs/49102776564) verified all 435 declarations including the finite weighted hyperforest certificate and normalized four-label source theorem. Both report groups remain partial because their wider arithmetic applications and other results are not covered.
+
+## Remaining finite transfer audit
+
+[Lean CI #322](https://github.com/redlydi/Erdos708-Research/actions/runs/49104462304) independently built and audited all 12 declarations in [RemainingFiniteTransfer](../Erdos708/RemainingFiniteTransfer.lean) at `bc239ea`. The full build failed in separate dense-PDF and short-sieve modules; the exact audited proof blob is unchanged. 447 declarations now have kernel evidence of 464 registered. Five previously unverified report groups move to partial coverage; no complete report group or selected analytic target is promoted. The exact same-profile pair-bank identity advances the anchor target. The last successful full build is still the 435-declaration checkpoint.

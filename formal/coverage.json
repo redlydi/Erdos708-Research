@@ -63,9 +63,13 @@
     "source": "reports/01-coverings/erdos708-interval-transport.md",
     "location": "§§3–5",
     "result": "Composite placement, obstruction and almost-all shifts",
-    "status": "UNVERIFIED",
-    "declarations": [],
-    "limitations": "The simultaneous placement and exceptional-shift estimates remain."
+    "status": "PARTIALLY VERIFIED",
+    "declarations": [
+      "Erdos708.interval_simultaneous_progressions",
+      "Erdos708.interval_source_level_budget",
+      "Erdos708.interval_large_profile_witness"
+    ],
+    "limitations": "Simultaneous disjoint progression placement under the exact total length budget, source level floor-count budget, and at-most-one witness for a modulus larger than the window are checked. The full composite construction and almost-all-shift obstruction estimates remain."
   },
   {
     "id": "erdos708-joint-cover-33-200-1",
@@ -230,9 +234,12 @@
     "source": "reports/02-density/erdos708-global-synthesis.md",
     "location": "§§3–9",
     "result": "Joint relative comparison, compensation regimes and quantitative inverse theorem",
-    "status": "UNVERIFIED",
-    "declarations": [],
-    "limitations": "The relative comparison, rough-rank deletion and counterexamples need proofs in their stated regimes."
+    "status": "PARTIALLY VERIFIED",
+    "declarations": [
+      "Erdos708.synthesis_compensation_bound",
+      "Erdos708.synthesis_cheap_price_deletion"
+    ],
+    "limitations": "The finite compensation inequality with capacity and reserve terms and the exact cheap-price deletion bound are checked. Uniform relative sieve comparison, rough-rank deletion, full inverse theorem and examples remain."
   },
   {
     "id": "erdos708-residue-certificates-1",
@@ -388,9 +395,10 @@
     "status": "PARTIALLY VERIFIED",
     "declarations": [
       "Erdos708.anchor_single_bank",
-      "Erdos708.anchor_family_transfer_of_bank_bounds"
+      "Erdos708.anchor_family_transfer_of_bank_bounds",
+      "Erdos708.anchor_pair_bank_identity"
     ],
-    "limitations": "Need upper sieve (2) at H ≥ U and exact-profile quotient identities. The singleton estimate uses the residual witness."
+    "limitations": "Exact intersection of two banks with the same profile is the bank with their lcm modulus. Still need upper sieve (2) at H ≥ U, quotient identification for exact arithmetic profiles, and application to Theorem 4; singleton estimate uses residual witness."
   },
   {
     "id": "erdos708-anchor-family-transfer-5",
@@ -422,18 +430,24 @@
     "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
     "location": "§§3–11",
     "result": "Full-atom transfer",
-    "status": "UNVERIFIED",
-    "declarations": [],
-    "limitations": "The exact atom sieve, root family, rare exclusions and hinge comparison remain."
+    "status": "PARTIALLY VERIFIED",
+    "declarations": [
+      "Erdos708.atom_exact_exclusion_cost",
+      "Erdos708.full_atom_common_root_lcm"
+    ],
+    "limitations": "Exact finite exclusion cost and common-root lcm bound are checked. The exact atom-profile quotient, uniform atom sieve, complete root-family comparison, rare exclusions and hinge assembly remain."
   },
   {
     "id": "erdos708-density-adaptive-square-root-1",
     "source": "reports/03-transfer/erdos708-density-adaptive-square-root.md",
     "location": "§§1–9",
     "result": "Density-adaptive square-root transfer",
-    "status": "UNVERIFIED",
-    "declarations": [],
-    "limitations": "Need uniform profile counts, pool separation, second-maximum and family payments."
+    "status": "PARTIALLY VERIFIED",
+    "declarations": [
+      "Erdos708.adaptive_family_support_bound",
+      "Erdos708.adaptive_root_charge"
+    ],
+    "limitations": "The second-moment support lower bound for given single and pair counts and root-charge inequality against the actual target hinge are checked. Uniform profile counts, pool separation, second-maximum and arithmetic family application remain."
   },
   {
     "id": "erdos708-exact-prefix-antichain-1",
@@ -514,9 +528,12 @@
     "source": "reports/03-transfer/erdos708-relative-prefix-compression.md",
     "location": "§§2–7",
     "result": "Relative prefix compression",
-    "status": "UNVERIFIED",
-    "declarations": [],
-    "limitations": "Multiplicative compression, mixed-rank bound, extended range and counterexamples remain."
+    "status": "PARTIALLY VERIFIED",
+    "declarations": [
+      "Erdos708.prefix_concentrated_prime_demand",
+      "Erdos708.prefix_mixed_rank_budget"
+    ],
+    "limitations": "The exact concentrated-prime demand upper bound used in the obstruction and mixed-rank budget identity are checked. Multiplicative compression, full mixed-rank comparison, extended range and complete counterexample construction remain."
   },
   {
     "id": "erdos708-rooted-short-bank-transfer-1",

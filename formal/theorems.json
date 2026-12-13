@@ -7518,13 +7518,17 @@
     "source": "reports/01-coverings/erdos708-interval-transport.md",
     "location": "§3 Theorem 3, simultaneous allocation of progression blocks (the complete placement step)",
     "statement": "theorem interval_simultaneous_progressions (J : Finset ℕ) (d N : ℕ → ℕ)\n    (dp : ∀ j ∈ J, 0 < d j) (s M : ℕ)\n    (budget : (∑ j ∈ J, d j*N j) ≤ M) :\n    ∃ F : ℕ → Finset ℕ,\n      (∀ j ∈ J, F j ⊆ window s M ∧ (F j).card = N j ∧\n        ∀ b ∈ F j, d j ∣ b) ∧\n      (∀ i ∈ J, ∀ j ∈ J, i ≠ j → Disjoint (F i) (F j))",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.interval_multiple_capacity"
     ],
-    "commit": null,
-    "ci_run": null,
-    "axioms": []
+    "commit": "bc239ea1d6a94b2c4ece8838b73dcb791d5e3d89",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49104462304",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   {
     "id": "Erdos708.interval_source_level_budget",
@@ -7532,13 +7536,17 @@
     "source": "reports/01-coverings/erdos708-interval-transport.md",
     "location": "§3 Theorem 3, sum of floor counts in the source quotient intervals",
     "statement": "theorem interval_source_level_budget (J : Finset ℕ) (s l : ℕ → ℕ) (q : ℕ)\n    (qp : 0 < q) :\n    (∑ j ∈ J, countLevel (window (s j) (l j)) q) ≤\n      (∑ j ∈ J, l j)/q + (J.filter (fun j => q ≤ s j+l j)).card",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.countLevel_window_error"
     ],
-    "commit": null,
-    "ci_run": null,
-    "axioms": []
+    "commit": "bc239ea1d6a94b2c4ece8838b73dcb791d5e3d89",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49104462304",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   {
     "id": "Erdos708.interval_large_profile_witness",
@@ -7546,13 +7554,17 @@
     "source": "reports/01-coverings/erdos708-interval-transport.md",
     "location": "§5 Theorem 5, a modulus larger than the window has at most one witness",
     "statement": "theorem interval_large_profile_witness (s M d : ℕ) (h : M < d) :\n    countLevel (window s M) d ≤ 1",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.countLevel_window_error"
     ],
-    "commit": null,
-    "ci_run": null,
-    "axioms": []
+    "commit": "bc239ea1d6a94b2c4ece8838b73dcb791d5e3d89",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49104462304",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   {
     "id": "Erdos708.synthesis_compensation_bound",
@@ -7560,11 +7572,15 @@
     "source": "reports/02-density/erdos708-global-synthesis.md",
     "location": "§5 Corollary 2.1 equation (18), exact finite compensation implication from (17) and capacity",
     "statement": "theorem synthesis_compensation_bound {ι : Type*} [DecidableEq ι]\n    (A J I : Finset ι) (X V : ι → ℝ) (c R E : ℝ)\n    (sub : A ⊆ J) (vp : ∀ b ∈ I, 0 ≤ V b)\n    (capacity : J.sum V ≤ I.sum V)\n    (reserve : (∑ b ∈ J, max (X b-2) 0)+c*R-E ≤\n      ∑ b ∈ I, max (X b-1) 0) :\n    (∑ a ∈ A, (X a+V a))-(∑ b ∈ I, max (X b+V b-1) 0) ≤\n      2*(A.card:ℝ)-\n        ((∑ a ∈ A, max (2-X a) 0)+(∑ a ∈ J \\ A, max (X a-2) 0))-c*R+\n      (∑ b ∈ I, min (V b) (max (1-X b) 0))-(J \\ A).sum V+E",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [],
-    "commit": null,
-    "ci_run": null,
-    "axioms": []
+    "commit": "bc239ea1d6a94b2c4ece8838b73dcb791d5e3d89",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49104462304",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   {
     "id": "Erdos708.synthesis_cheap_price_deletion",
@@ -7572,11 +7588,15 @@
     "source": "reports/02-density/erdos708-global-synthesis.md",
     "location": "§8 Corollary 4.1, finite simultaneous deletion bound for all cheap prices",
     "statement": "theorem synthesis_cheap_price_deletion {ι : Type*}\n    (A I : Finset ι) (X V r : ι → ℝ) (t : ℝ)\n    (vp : ∀ b ∈ I, 0 ≤ V b)\n    (small : ∀ a ∈ A, V a ≤ t*r a) :\n    (∑ a ∈ A, (X a+V a))-(∑ b ∈ I, max (X b+V b-1) 0) ≤\n    A.sum X-(∑ b ∈ I, max (X b-1) 0)+t*A.sum r",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [],
-    "commit": null,
-    "ci_run": null,
-    "axioms": []
+    "commit": "bc239ea1d6a94b2c4ece8838b73dcb791d5e3d89",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49104462304",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   {
     "id": "Erdos708.prefix_concentrated_prime_demand",
@@ -7584,15 +7604,19 @@
     "source": "reports/03-transfer/erdos708-relative-prefix-compression.md",
     "location": "§6.1 Proposition 1, full finite concentrated-prime lower bound used in the counterexample",
     "statement": "theorem prefix_concentrated_prime_demand (U : Finset ℕ) (q n : ℕ)\n    (qp : q.Prime) (sub : U ⊆ window 0 (q*n)) :\n    (∑ b ∈ U, (b.factorization q : ℝ)) ≤\n      U.card+(n:ℝ)/((q:ℝ)-1)",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.valuation_layer_sum",
       "Erdos708.reciprocal_layers_le",
       "Erdos708.countLevel_window"
     ],
-    "commit": null,
-    "ci_run": null,
-    "axioms": []
+    "commit": "bc239ea1d6a94b2c4ece8838b73dcb791d5e3d89",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49104462304",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   {
     "id": "Erdos708.atom_exact_exclusion_cost",
@@ -7600,13 +7624,17 @@
     "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
     "location": "§4 equation (7), finite bound on loss caused by exact atom base exclusions",
     "statement": "theorem atom_exact_exclusion_cost (s H : ℕ) (R Q : Finset ℕ)\n    (rp : R ⊆ window s H) (pos : ∀ q ∈ Q, 0 < q) :\n    ((R.card:ℝ)-((R.filter (fun b => ∀ q ∈ Q, ¬ q ∣ b)).card:ℝ)) ≤\n      (H:ℝ)*(∑ q ∈ Q, 1/(q:ℝ))+Q.card",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.countLevel_window_error"
     ],
-    "commit": null,
-    "ci_run": null,
-    "axioms": []
+    "commit": "bc239ea1d6a94b2c4ece8838b73dcb791d5e3d89",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49104462304",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   {
     "id": "Erdos708.full_atom_common_root_lcm",
@@ -7614,11 +7642,13 @@
     "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
     "location": "§6 equation (13), common-root overlap modulus bound, valid for arbitrary full atoms",
     "statement": "theorem full_atom_common_root_lcm (d e q N : ℕ) (qp : 0 < q)\n    (qd : q ∣ d) (qe : q ∣ e)\n    (hd : d^2 ≤ N*q) (he : e^2 ≤ N*q) :\n    d.lcm e ≤ N",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [],
-    "commit": null,
-    "ci_run": null,
-    "axioms": []
+    "commit": "bc239ea1d6a94b2c4ece8838b73dcb791d5e3d89",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49104462304",
+    "axioms": [
+      "propext"
+    ]
   },
   {
     "id": "Erdos708.adaptive_family_support_bound",
@@ -7626,13 +7656,17 @@
     "source": "reports/03-transfer/erdos708-density-adaptive-square-root.md",
     "location": "§5 equation (11), common-root family support lower bound after pair and single-bank estimates",
     "statement": "theorem adaptive_family_support_bound {ι β : Type*} [DecidableEq β]\n    (F : Finset ι) (C : ι → Finset β) (S c K : ℝ)\n    (sp : 0 < S) (cp : 0 ≤ c) (kp : 0 < K)\n    (single : c*S ≤ ∑ d ∈ F, ((C d).card:ℝ))\n    (pair : (∑ d ∈ F, ∑ e ∈ F, ((C d ∩ C e).card:ℝ)) ≤ K*S) :\n    c^2*S/K ≤ ((F.biUnion C).card:ℝ)",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.family_union_second_moment"
     ],
-    "commit": null,
-    "ci_run": null,
-    "axioms": []
+    "commit": "bc239ea1d6a94b2c4ece8838b73dcb791d5e3d89",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49104462304",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   {
     "id": "Erdos708.adaptive_root_charge",
@@ -7640,11 +7674,15 @@
     "source": "reports/03-transfer/erdos708-density-adaptive-square-root.md",
     "location": "§5 equation (11), actual weighted root charge to the single unsaturated hinge budget",
     "statement": "theorem adaptive_root_charge {ι β : Type*} [DecidableEq β]\n    (F : Finset ι) (I : Finset β) (C : ι → Finset β) (w : ι → ℝ)\n    (X : β → ℝ) (σ : ℝ) (sp : 0 < σ)\n    (inside : ∀ i ∈ F, C i ⊆ I)\n    (charge : ∀ b ∈ I, (∑ i ∈ F, if b ∈ C i then w i else 0) ≤ X b)\n    (heavy : ∀ i ∈ F, ∀ b ∈ C i, 1+σ ≤ X b) :\n    σ/(1+σ)*(∑ i ∈ F, w i*((C i).card:ℝ)) ≤ ∑ b ∈ I, max (X b-1) 0",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [],
-    "commit": null,
-    "ci_run": null,
-    "axioms": []
+    "commit": "bc239ea1d6a94b2c4ece8838b73dcb791d5e3d89",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49104462304",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   {
     "id": "Erdos708.prefix_mixed_rank_budget",
@@ -7652,11 +7690,15 @@
     "source": "reports/03-transfer/erdos708-relative-prefix-compression.md",
     "location": "§4 Theorem 3 equation (4.1), exact aggregation of mixed rank budgets",
     "statement": "theorem prefix_mixed_rank_budget {ι : Type*} [DecidableEq ι]\n    (A : Finset ι) (j l : ι → ℕ) :\n    2*(A.filter (fun a => 3 ≤ l a)).card+\n      (∑ a ∈ A.filter (fun a => l a < 3), l a)+A.sum j =\n      ∑ a ∈ A, (j a+min 2 (l a))",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [],
-    "commit": null,
-    "ci_run": null,
-    "axioms": []
+    "commit": "bc239ea1d6a94b2c4ece8838b73dcb791d5e3d89",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49104462304",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   {
     "id": "Erdos708.anchor_pair_bank_identity",
@@ -7664,11 +7706,14 @@
     "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
     "location": "§3 Theorem 4, exact pair-bank identity in a fixed profile, with lcm of both divisibility labels",
     "statement": "theorem anchor_pair_bank_identity (I : Finset ℕ) (profile : ℕ → Prop)\n    [DecidablePred profile] (d e : ℕ) :\n    (I.filter (fun b => profile b ∧ d ∣ b)) ∩\n      (I.filter (fun b => profile b ∧ e ∣ b)) =\n      I.filter (fun b => profile b ∧ d.lcm e ∣ b)",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [],
-    "commit": null,
-    "ci_run": null,
-    "axioms": []
+    "commit": "bc239ea1d6a94b2c4ece8838b73dcb791d5e3d89",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49104462304",
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ]
   },
   {
     "id": "Erdos708.selberg_window_floor_error",

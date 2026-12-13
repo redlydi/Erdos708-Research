@@ -234,9 +234,10 @@
       "Erdos708.long_window_sieve",
       "Erdos708.real_window_sieve",
       "Erdos708.anchor_sieve_asymptotic",
-      "Erdos708.anchor_single_bank"
+      "Erdos708.anchor_single_bank",
+      "Erdos708.anchor_pair_bank_identity"
     ],
-    "next_goal": "Prove the upper sieve (2) for quotient length H ≥ U. Identify the exact h-profile bank with the quotient by hqd, and the pair bank with the quotient by h q lcm(d,e). Apply the singleton lower bound and the pair estimate to Theorem 4.",
+    "next_goal": "Prove upper sieve (2) for quotient length H ≥ U and exact arithmetic profile quotient by hqd. The pair-bank lcm identity is verified. Apply the singleton lower bound and pair estimate to Theorem 4.",
     "required_inputs": [],
     "commit": "8e12b4dc0b87739913aa15a761010861c0563633",
     "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49086456599"
