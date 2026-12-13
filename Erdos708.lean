@@ -63,3 +63,4 @@ import Erdos708.PrimeBand
 import Erdos708.CappedMoments
 import Erdos708.AnchorRank
 import Erdos708.AnchorLoss
+import Erdos708.WindowSieve

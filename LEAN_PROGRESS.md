@@ -181,3 +181,5 @@ The [profile theorem](Erdos708/ProfileCriterion.lean) identifies the block-matri
 ## Anchor rank loss
 
 [AnchorLoss](Erdos708/AnchorLoss.lean) builds locally. For any fixed positive reciprocal mass bound C and lower comparison c, the total omitted load is at most εn eventually, uniformly in the set, prices subject to the report's row bound, and n with cM ≤ n log M. This uses the original ceiling and a sufficient L⁻³ tail. The two window estimates in §2 still need separate proofs.
+
+[WindowSieve](Erdos708/WindowSieve.lean) builds. The recursive sieve separates rounding and relative errors. Its two-block application covers integer shifts and coprime prefixes with explicit finite errors. It does not yet imply the short upper sieve at H ≥ U.
