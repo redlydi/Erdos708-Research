@@ -306,3 +306,7 @@ The [full build and axiom audit](https://github.com/redlydi/Erdos708-Research/ac
 ## Pending coverage-completion package
 
 `CoverageCompletion.lean` contains eight candidate declarations for the rank-three pointwise certificate and its explicit obstruction, the gap-removal Euler factor, the fixed-gap constant offset and second-maximum split, and the aggregate signed hinge reserve. All are pending kernel evidence. The coverage index is unchanged until CI confirms the declarations; no asymptotic group is marked complete on their account.
+
+## Independent finite coverage package (pending)
+
+Repaired both diagnostics from Lean CI #280 in CoverageCompletion. The independent module adds twelve candidate declarations from five source reports: rank-five domination, four-label algebra, diagonal moments, rooted deficit, exact-rank factorial inequality and hyperforest pair capacity. The queue records all unfinished non-open coverage rows with provisional priorities. No new declaration or coverage row is promoted before kernel evidence.

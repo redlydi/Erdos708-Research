@@ -1,0 +1,399 @@
+{
+  "basis": "c77bd74522ef583396a1b1b57d269429272bc8d6",
+  "scope": "All non-complete non-open coverage rows; priority is provisional, not a mathematical status. A = immediately available, B = finite components plus remaining dependencies, C = substantial formalization, D = source or external dependency not yet available.",
+  "categories": {
+    "A": [],
+    "B": [
+      {
+        "id": "erdos708-rank-three-2026-11-27-1",
+        "result": "Rank-three certificate and transfer",
+        "status": "PARTIALLY VERIFIED",
+        "remaining": "The LP foundation does not verify the three-label certificate or its mean transfer."
+      },
+      {
+        "id": "erdos708-gap-removal-1",
+        "result": "Gap removal",
+        "status": "UNVERIFIED",
+        "remaining": "One-sided sieve comparison, smooth reserve, fixed-rank comparison and the negative example remain."
+      },
+      {
+        "id": "erdos708-logarithmic-template-transfer-1",
+        "result": "Logarithmic templates",
+        "status": "UNVERIFIED",
+        "remaining": "The split, rare-prefix sieve, template comparison and support refinement remain."
+      },
+      {
+        "id": "erdos708-rooted-short-bank-transfer-1",
+        "result": "Rooted short banks",
+        "status": "UNVERIFIED",
+        "remaining": "Adaptive sieve, actual penalty, logarithmic consequence and comparison obstruction remain."
+      },
+      {
+        "id": "erdos708-slow-density-and-fixed-gap-3",
+        "result": "Fixed-gap price floor and inverse theorem",
+        "status": "UNVERIFIED",
+        "remaining": "The diffuse-price reduction and second-largest-prime inverse estimate remain."
+      },
+      {
+        "id": "erdos708-dense-signed-four-factor-2",
+        "result": "Four-factor source comparison and inverse localization",
+        "status": "PARTIALLY VERIFIED",
+        "remaining": "The source inequality, uniform arithmetic transfer, five-factor term and obstruction still need Lean proofs."
+      },
+      {
+        "id": "erdos708-global-high-moment-cone-1",
+        "result": "High-only equivalence",
+        "status": "PARTIALLY VERIFIED",
+        "remaining": "Low coefficients vanish and the simultaneous low-moment correction and high-only comparison equivalence are checked; the unboxed converse remains."
+      },
+      {
+        "id": "erdos708-global-high-moment-cone-2",
+        "result": "Low-face augmentation, global cone and ratio optimum",
+        "status": "PARTIALLY VERIFIED",
+        "remaining": "The finite augmentation preserving high moments is checked; the full global cone and exact source inversion/ratio optimum remain."
+      },
+      {
+        "id": "erdos708-global-high-moment-cone-4",
+        "result": "Binary, fixed-order and diagonal obstructions",
+        "status": "PARTIALLY VERIFIED",
+        "remaining": "The finite binary and diagonal obstructions are checked; the fixed-order family and general diagonal parameter argument remain."
+      },
+      {
+        "id": "erdos708-decomposition-rigidity-1",
+        "result": "Decomposition rigidity and cycle compensation",
+        "status": "PARTIALLY VERIFIED",
+        "remaining": "The explicit finite reserve margin is checked; triple obstruction, giant-block bounds, hyperforest criterion and cycle payments remain."
+      },
+      {
+        "id": "erdos708-laminar-dual-conditional-lifting-1",
+        "result": "Laminar dual and conditional lifting",
+        "status": "PARTIALLY VERIFIED",
+        "remaining": "The exact signed residual margin (4) is checked; uncrossing, pair bounds, truncated complex and global lift remain."
+      },
+      {
+        "id": "erdos708-stage4-signed-transfer-1",
+        "result": "Signed band transfer",
+        "status": "PARTIALLY VERIFIED",
+        "remaining": "The finite polynomial sandwich and coefficient estimates, exact source-selection slack, signed unit-count transfer, finite band comparison, hinge gap, moment-reserve inequality (with weighted Cauchy–Schwarz proved), explicit strict margins and the arithmetic selected-prime polynomial transfer (Theorem 1 (2), unnormalized) are checked. The remaining moment bounds in (3), asymptotic band theorem and general projection obstruction are not fully verified."
+      }
+    ],
+    "C": [
+      {
+        "id": "REPORT-2",
+        "result": "Bounded cofactor groups and joint placement. Cycle deletion and support-width bounds",
+        "status": "PARTIALLY VERIFIED",
+        "remaining": "The two numerical second-moment Hall slack branches and the explicit cyclic example are checked; incidence-to-bank transfer, acyclic placement and chain decomposition remain."
+      },
+      {
+        "id": "bounded-prime-factors-2",
+        "result": "Fixed prime-factor rank",
+        "status": "PARTIALLY VERIFIED",
+        "remaining": "Still need the uniform few-factor count, conflict sum and local lemma application."
+      },
+      {
+        "id": "erdos708-interval-transport-2",
+        "result": "Composite placement, obstruction and almost-all shifts",
+        "status": "UNVERIFIED",
+        "remaining": "The simultaneous placement and exceptional-shift estimates remain."
+      },
+      {
+        "id": "erdos708-joint-cover-33-200-1",
+        "result": "Joint covering at exponent 33/200",
+        "status": "PARTIALLY VERIFIED",
+        "remaining": "Exact outward-rounded rational grid bounds, logarithmic mass bounds, and both strict reserve comparisons (original and strengthened) are verified. The integral-to-grid comparison, target certificates, source balance and extension frequencies still need the combined arithmetic proof."
+      },
+      {
+        "id": "erdos708-power-level-cover-3",
+        "result": "Lower growth regimes and separation of level coverage from product divisibility",
+        "status": "PARTIALLY VERIFIED",
+        "remaining": "Exact prime-bank minimum, central H/tau separation under the stated prime-level profile and window conditions, and signed local collision identity are checked; the asymptotic prime-pair construction and lower-growth-regime separation remain."
+      },
+      {
+        "id": "four-prime-lll-1",
+        "result": "Four-prime local lemma",
+        "status": "PARTIALLY VERIFIED",
+        "remaining": "The numerical local-lemma margin and finite product criterion are checked; actual kernel intersections, neighbor risks and the probabilistic four-prime application remain."
+      },
+      {
+        "id": "group-deficit-and-repair-2",
+        "result": "Group loss, independent-assignment counterexample and composite repair",
+        "status": "PARTIALLY VERIFIED",
+        "remaining": "The exact level-deficit formula and common-level lower bound are checked; the arithmetic assignment counterexample and composite repair remain."
+      },
+      {
+        "id": "growing-prime-factors-1",
+        "result": "Growing ranks and exceptional high-rank rows",
+        "status": "PARTIALLY VERIFIED",
+        "remaining": "The uniform arithmetic count and conflict estimates with variable rank remain."
+      },
+      {
+        "id": "erdos708-global-synthesis-1",
+        "result": "Joint relative comparison, compensation regimes and quantitative inverse theorem",
+        "status": "UNVERIFIED",
+        "remaining": "The relative comparison, rough-rank deletion and counterexamples need proofs in their stated regimes."
+      },
+      {
+        "id": "erdos708_dense_reserve-1",
+        "result": "Dense reserve, integer matching and mixed triples",
+        "status": "PARTIALLY VERIFIED",
+        "remaining": "The signed mixed-triple inequality and the exact overloaded two-band profile/payment are checked; per-row savings, matching and asymptotic dense reserve remain."
+      },
+      {
+        "id": "erdos708_heavy_optima-2",
+        "result": "Heavy reciprocal mass, sharpness examples and quantile estimate",
+        "status": "PARTIALLY VERIFIED",
+        "remaining": "Canonical cap and equality characterization and the numeric threshold are checked; the higher moment bounds and extremal examples remain."
+      },
+      {
+        "id": "erdos708_profile_compensation-2",
+        "result": "Residual dual decomposition, compensation and its limitation",
+        "status": "PARTIALLY VERIFIED",
+        "remaining": "Residual objective decomposition and attained discounted LP duality are checked; profile transfer and the counterexample remain."
+      },
+      {
+        "id": "erdos708_terminal_synthesis-1",
+        "result": "Terminal cofactor compression, gluing and mixed residual",
+        "status": "PARTIALLY VERIFIED",
+        "remaining": "The exact integer/fractional triangle component and aggregate gap are checked; cofactor compression and arithmetic gluing remain."
+      },
+      {
+        "id": "erdos708-anchor-family-transfer-3",
+        "result": "Finite transfer from single and pair counts",
+        "status": "CONDITIONALLY VERIFIED",
+        "remaining": "Assumes the single-bank lower bound and long-pair upper bound for the actual banks."
+      },
+      {
+        "id": "erdos708-anchor-family-transfer-4",
+        "result": "Theorem 4 for exact profiles",
+        "status": "PARTIALLY VERIFIED",
+        "remaining": "Need upper sieve (2) at H ≥ U and exact-profile quotient identities. The singleton estimate uses the residual witness."
+      },
+      {
+        "id": "erdos708-anchor-family-transfer-5",
+        "result": "Residual tail, rooted compensation, weighted hypergraph and localization",
+        "status": "UNVERIFIED",
+        "remaining": "The conditional tail (5) requires (2). The penalty, hypergraph and two-prime obstruction remain separate."
+      },
+      {
+        "id": "erdos708-capped-prime-power-atoms-2",
+        "result": "Full-atom transfer",
+        "status": "UNVERIFIED",
+        "remaining": "The exact atom sieve, root family, rare exclusions and hinge comparison remain."
+      },
+      {
+        "id": "erdos708-density-adaptive-square-root-1",
+        "result": "Density-adaptive square-root transfer",
+        "status": "UNVERIFIED",
+        "remaining": "Need uniform profile counts, pool separation, second-maximum and family payments."
+      },
+      {
+        "id": "erdos708-exact-prefix-antichain-1",
+        "result": "Finite layer comparison for exact prefixes",
+        "status": "CONDITIONALLY VERIFIED",
+        "remaining": "Requires source coverage, pairwise disjoint target banks, target threshold membership and a common relative count factor at every level."
+      },
+      {
+        "id": "erdos708-exact-prefix-antichain-2",
+        "result": "Exact-prefix asymptotic transfer and residual",
+        "status": "PARTIALLY VERIFIED",
+        "remaining": "Need the relative bank sieve, shortest-prefix construction, negligible error and saturated contribution."
+      },
+      {
+        "id": "erdos708-joint-load-transfer-1",
+        "result": "Joint load transfer A–D and obstruction",
+        "status": "PARTIALLY VERIFIED",
+        "remaining": "The pointwise forest estimate and cycle obstruction are checked; the arithmetic transfers and remaining joint estimates require separate proofs."
+      },
+      {
+        "id": "erdos708-mixed-anchor-compensation-1",
+        "result": "Mixed anchors and compensation",
+        "status": "PARTIALLY VERIFIED",
+        "remaining": "The saturated two-block anchor selection, deletion margin, residual rank bound, bad-row decomposition and finite positive synthesis are checked; the original arithmetic counterexample, conditional tail estimates and asymptotic rank elimination remain."
+      },
+      {
+        "id": "erdos708-relative-prefix-compression-1",
+        "result": "Relative prefix compression",
+        "status": "UNVERIFIED",
+        "remaining": "Multiplicative compression, mixed-rank bound, extended range and counterexamples remain."
+      },
+      {
+        "id": "erdos708-second-maximum-payment-1",
+        "result": "Second-maximum payment",
+        "status": "PARTIALLY VERIFIED",
+        "remaining": "The three-resource identity and pointwise rare-hinge increment/payment are checked; arithmetic relative counts and simultaneous global payments remain."
+      },
+      {
+        "id": "erdos708-significant-rank-separation-1",
+        "result": "Significant-rank separation",
+        "status": "PARTIALLY VERIFIED",
+        "remaining": "The exact regular-type configuration (all natural multiplicities) and uniform real pruning inequality are checked. Arithmetic significant and total rank bounds, rare separation, growing/fixed rank compression and price-tail tightness remain."
+      },
+      {
+        "id": "erdos708-slow-density-and-fixed-gap-2",
+        "result": "Slowly vanishing density",
+        "status": "PARTIALLY VERIFIED",
+        "remaining": "Need the distinct sieve scale with relative error O(B⁻⁹⁰), saturated profiles, rare pools, rank pruning and ordered boundary terms."
+      },
+      {
+        "id": "erdos708-stopping-prefix-transfer-1",
+        "result": "Stopping-prefix comparison",
+        "status": "PARTIALLY VERIFIED",
+        "remaining": "Existence and uniqueness of the first strict crossing, disjoint first-crossing banks at fixed core and threshold, and the retained-prefix inclusion are verified. Threshold-dependent exclusion estimates, arithmetic bank transfer and the integral comparison remain."
+      },
+      {
+        "id": "erdos708-feasible-monomial-moment-duality-2",
+        "result": "Exact unboxed duality, ordered union sieves, binary and mixed certificates",
+        "status": "PARTIALLY VERIFIED",
+        "remaining": "The finite seven-label threshold and fourth-difference obstructions are checked; the unboxed converse, ordered stopping parity and mixed certificates remain."
+      },
+      {
+        "id": "erdos708-interaction-repair-and-canonical-obstruction-1",
+        "result": "Isolation, pair repair and canonical obstructions",
+        "status": "PARTIALLY VERIFIED",
+        "remaining": "Pointwise isolation and pair corrections and the finite nonexactness calculation are checked; the full ordered-sieve application, arithmetic comparison and remaining obstruction proofs remain."
+      },
+      {
+        "id": "erdos708-moment-projection-and-fractional-variance-1",
+        "result": "Uniform projection, free blocks and marginal lift",
+        "status": "PARTIALLY VERIFIED",
+        "remaining": "Inversion alone does not supply alternating projection signs or the good-link construction."
+      },
+      {
+        "id": "erdos708-moment-projection-and-fractional-variance-2",
+        "result": "Robust comparison from a boxed certificate",
+        "status": "CONDITIONALLY VERIFIED",
+        "remaining": "Requires the pointwise target bound and source bound with residual (10), and the coefficient bound."
+      },
+      {
+        "id": "erdos708-moment-projection-and-fractional-variance-6",
+        "result": "Variance-robust moment inequality",
+        "status": "CONDITIONALLY VERIFIED",
+        "remaining": "Requires the boxed pointwise certificate (15)–(16) for the incidence matrices. The binary construction and rounding-to-polynomial step remain."
+      },
+      {
+        "id": "erdos708-moment-projection-and-fractional-variance-7",
+        "result": "Arithmetic projection and variance consequences",
+        "status": "PARTIALLY VERIFIED",
+        "remaining": "The canonical finite variance sum bound and inverse inequality with explicit transfer error are verified. The uniform arithmetic error estimate for the full projection certificate and its general asymptotic application remain."
+      },
+      {
+        "id": "erdos708-overlap-compensation-1",
+        "result": "Anchored interpolation and overlap compensation",
+        "status": "PARTIALLY VERIFIED",
+        "remaining": "Finite hinge supermodularity, ordered multi-block gluing with exact incremental intersections, finite fractional layer payment, coefficient base and weighted quadratic/cubic overlap bounds are verified. The uniform anchored polynomial construction, derivation of the tax certificates from the arithmetic interfaces and full arithmetic comparison remain."
+      },
+      {
+        "id": "erdos708-xor-compensation-and-low-load-1",
+        "result": "XOR compensation",
+        "status": "PARTIALLY VERIFIED",
+        "remaining": "Critical suffix, finite-law variance, source/target bounds from sieve inputs, normalization, both exact seven-label obstructions, and the finite direct reciprocal covariance obstruction (12) are checked. The global ordered polynomial construction and full arithmetic transfer remain."
+      },
+      {
+        "id": "erdos708-exact-budget-signed-envelope-2",
+        "result": "Signed envelope, inverse bound and convex-order obstruction",
+        "status": "PARTIALLY VERIFIED",
+        "remaining": "The finite convex-order obstruction is checked; boundary frequency, decorrelation and the arithmetic application require separate proofs."
+      },
+      {
+        "id": "erdos708-rooted-half-quadratic-triggers-2",
+        "result": "Quadratic triggers, source majorants and low-load consequences",
+        "status": "PARTIALLY VERIFIED",
+        "remaining": "Scalar quadratic indicator, optimum, half-budget pair intersections, outside rank inequality and exact scalar margins are checked; polynomial sandwich, triple constraint and arithmetic applications remain."
+      },
+      {
+        "id": "erdos708-stage4-higher-order-1",
+        "result": "Higher-order certificates",
+        "status": "PARTIALLY VERIFIED",
+        "remaining": "The two-group source hinge inequality is checked; source/target polynomial assembly, shared optimization and conditional residuals remain."
+      },
+      {
+        "id": "erdos708-stage4-joint-threshold-duality-3",
+        "result": "Independent and deletion comparison obstructions",
+        "status": "PARTIALLY VERIFIED",
+        "remaining": "The finite deletion-obstruction calculation is checked; signed fourth-order and arithmetic heavy/light examples remain."
+      },
+      {
+        "id": "erdos708-stage4-mixed-certificates-1",
+        "result": "Mixed signed certificates",
+        "status": "PARTIALLY VERIFIED",
+        "remaining": "The unit-source and reciprocal signed-reserve inequalities are checked; complete unit and near-unit minorants and transfer remain."
+      }
+    ],
+    "D": [
+      {
+        "id": "Erdos708-report-2026-11-26-1",
+        "result": "Explicit dense band, price localization and 4/3 audit",
+        "status": "UNVERIFIED",
+        "remaining": "The asymptotic dense extension does not certify the numerical constants in this PDF."
+      },
+      {
+        "id": "erdos708-stage4-joint-threshold-duality-2",
+        "result": "Joint thresholds",
+        "status": "PARTIALLY VERIFIED",
+        "remaining": "Missing marked factorial limit, ABT spacing law on the positive axis, shared marking and uniform integrability."
+      }
+    ]
+  },
+  "active_packages": [
+    {
+      "source": "reports/04-certificates/erdos708-dense-signed-four-factor.md",
+      "location": "§5 equation (8), rank-five binomial domination",
+      "declaration": "signed_five_factor_binomial"
+    },
+    {
+      "source": "reports/04-certificates/erdos708-dense-signed-four-factor.md",
+      "location": "§3, exact scalar last step in four-label unpaid weight bound",
+      "declaration": "signed_four_label_unpaid_total"
+    },
+    {
+      "source": "reports/04-certificates/erdos708-dense-signed-four-factor.md",
+      "location": "§3, bound on the unpaid third label for two eligible predecessors",
+      "declaration": "signed_two_predecessor_unpaid"
+    },
+    {
+      "source": "reports/04-certificates/erdos708-dense-signed-four-factor.md",
+      "location": "§3, core normalization of the source excess",
+      "declaration": "signed_four_core_lift"
+    },
+    {
+      "source": "reports/04-certificates/erdos708-dense-signed-four-factor.md",
+      "location": "§6, six unit labels with all triples allowed",
+      "declaration": "signed_six_label_negative"
+    },
+    {
+      "source": "reports/04-certificates/erdos708-global-high-moment-cone.md",
+      "location": "§8 equation (5), exact general diagonal penalty calculation",
+      "declaration": "diagonal_general_penalty"
+    },
+    {
+      "source": "reports/04-certificates/erdos708-global-high-moment-cone.md",
+      "location": "§8, nonnegative singleton and empty correction masses",
+      "declaration": "diagonal_general_masses"
+    },
+    {
+      "source": "reports/04-certificates/erdos708-global-high-moment-cone.md",
+      "location": "§8, pair and singleton moment equality for arbitrary m",
+      "declaration": "diagonal_general_moment_balance"
+    },
+    {
+      "source": "reports/03-transfer/erdos708-rooted-short-bank-transfer.md",
+      "location": "§2, exact integrated source deficit scalar comparison",
+      "declaration": "rooted_deficit_integrand"
+    },
+    {
+      "source": "reports/03-transfer/erdos708-rooted-short-bank-transfer.md",
+      "location": "§2, normalized target and source hinge endpoint evaluations",
+      "declaration": "rooted_hinge_endpoint_identity"
+    },
+    {
+      "source": "reports/03-transfer/erdos708-logarithmic-template-transfer.md",
+      "location": "§2 Lemma 1, pointwise exact-rank factorial indicator",
+      "declaration": "logarithmic_exact_rank_indicator"
+    },
+    {
+      "source": "reports/05-global/erdos708-decomposition-rigidity.md",
+      "location": "§4 Theorem 3, pair capacity forced by (F)",
+      "declaration": "hyperforest_pair_capacity"
+    }
+  ]
+}
