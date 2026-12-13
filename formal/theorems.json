@@ -5077,11 +5077,13 @@
     "source": "reports/04-certificates/erdos708-global-high-moment-cone.md",
     "location": "§6, all binary comparisons fail to imply fractional comparison",
     "statement": "theorem unrooted_binary_obstruction :\n    (∀ i : Fin 4,\n      (fourSource.filter (fun b => (b &&& 2^i.val) ≠ 0)).length =\n      (fourTarget.filter (fun b => (b &&& 2^i.val) ≠ 0)).length) ∧\n    (∀ s : Fin 16,\n      (fourTarget.map (fun b => min (fourRank (b &&& s.val)) 1)).sum ≤\n      (fourSource.map (fun b => min (fourRank (b &&& s.val)) 2)).sum) ∧\n    (fourSource.map (fun b => min (fourPrice b) 40)).sum = 66 ∧\n    (fourTarget.map (fun b => min (fourPrice b) 20)).sum = 67",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [],
-    "commit": null,
-    "ci_run": null,
-    "axioms": []
+    "commit": "11251ca610b01ecf5ec3c1abc5f10da165332a8e",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49092120537",
+    "axioms": [
+      "propext"
+    ]
   },
   {
     "id": "Erdos708.diagonal_target_obstruction",
@@ -5089,11 +5091,15 @@
     "source": "reports/04-certificates/erdos708-global-high-moment-cone.md",
     "location": "§8, complete feasible-moment matching and strict diagonal obstruction at m=5,v=1/4",
     "statement": "theorem diagonal_target_obstruction :\n    (∀ b : Fin 64, 0 < diagonalSource b → diagonalCost b ≤ 17) ∧\n    (∀ d : Fin 64, diagonalCost d ≤ 17 →\n      (∑ b ∈ (range 64).filter (fun b => (d.val &&& b) = d.val), diagonalSource b) =\n      (∑ b ∈ (range 64).filter (fun b => (d.val &&& b) = d.val), diagonalTarget b)) ∧\n    (∑ b ∈ range 64, diagonalSource b * (diagonalPrice b - 8)) = 10 ∧\n    (∑ b ∈ range 64, diagonalTarget b * (diagonalPrice b - 4)) = 32 ∧\n    (∑ b ∈ range 64, diagonalSource b * (diagonalPrice b - 4)) = 50",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [],
-    "commit": null,
-    "ci_run": null,
-    "axioms": []
+    "commit": "11251ca610b01ecf5ec3c1abc5f10da165332a8e",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49092120537",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   {
     "id": "Erdos708.pair_correction_not_exact",
@@ -5101,11 +5107,15 @@
     "source": "reports/04-certificates/erdos708-interaction-repair-and-canonical-obstruction.md",
     "location": "§3, failure of exactness of the pair correction on five half-price labels",
     "statement": "theorem pair_correction_not_exact :\n    (5:ℝ)/2 - 31/32 - 10*(1/4) = -31/32 ∧\n    (5:ℝ)/2 - 31/32 - 10*(1/4) < max ((5:ℝ)/2-2) 0",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [],
-    "commit": null,
-    "ci_run": null,
-    "axioms": []
+    "commit": "11251ca610b01ecf5ec3c1abc5f10da165332a8e",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49092120537",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   {
     "id": "Erdos708.deletion_target_obstruction",
@@ -5113,11 +5123,15 @@
     "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
     "location": "§4.2, equal-cost deletion polynomial can exceed the target hinge",
     "statement": "theorem deletion_target_obstruction :\n    (3:ℝ)/25 * (Nat.choose 20 2 : ℝ) > max ((4:ℝ)/5*20-1) 0",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [],
-    "commit": null,
-    "ci_run": null,
-    "axioms": []
+    "commit": "11251ca610b01ecf5ec3c1abc5f10da165332a8e",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49092120537",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   {
     "id": "Erdos708.mixed_band_reserve_margin",
@@ -5125,11 +5139,15 @@
     "source": "reports/05-global/erdos708-decomposition-rigidity.md",
     "location": "§6, rational strict reserve margin",
     "statement": "theorem mixed_band_reserve_margin :\n    (1/27:ℝ)^2*(1-1/26)/4-(1/12)^3/24 = 1483/4852224 ∧\n    0 < (1/27:ℝ)^2*(1-1/26)/4-(1/12)^3/24",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [],
-    "commit": null,
-    "ci_run": null,
-    "axioms": []
+    "commit": "11251ca610b01ecf5ec3c1abc5f10da165332a8e",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49092120537",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   {
     "id": "Erdos708.forest_hinge_increment",
@@ -5137,11 +5155,15 @@
     "source": "reports/03-transfer/erdos708-joint-load-transfer.md",
     "location": "§5, monotone hinge increments used in Theorem D",
     "statement": "theorem forest_hinge_increment (a b h : ℝ) (ab : a ≤ b) (hp : 0 ≤ h) :\n    max (a+h-1) 0 - max (a-1) 0 ≤\n      max (b+h-1) 0 - max (b-1) 0",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [],
-    "commit": null,
-    "ci_run": null,
-    "axioms": []
+    "commit": "11251ca610b01ecf5ec3c1abc5f10da165332a8e",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49092120537",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   {
     "id": "Erdos708.forest_mixed_difference",
@@ -5149,13 +5171,17 @@
     "source": "reports/03-transfer/erdos708-joint-load-transfer.md",
     "location": "§5, nonnegative mixed finite differences in pair telescoping",
     "statement": "theorem forest_mixed_difference (a h k : ℝ) (hp : 0 ≤ h) (kp : 0 ≤ k) :\n    0 ≤ max (a+h+k-1) 0 - max (a+h-1) 0 -\n      max (a+k-1) 0 + max (a-1) 0",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.forest_hinge_increment"
     ],
-    "commit": null,
-    "ci_run": null,
-    "axioms": []
+    "commit": "11251ca610b01ecf5ec3c1abc5f10da165332a8e",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49092120537",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   {
     "id": "Erdos708.forest_pair_interaction",
@@ -5163,11 +5189,15 @@
     "source": "reports/03-transfer/erdos708-joint-load-transfer.md",
     "location": "§5, capped pair identity in equation (25)",
     "statement": "theorem forest_pair_interaction (a b : ℝ) (ap : 0 ≤ a) (bp : 0 ≤ b) :\n    max (a+b-1) 0 - max (a-1) 0 - max (b-1) 0 =\n      max (min 1 a + min 1 b - 1) 0",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [],
-    "commit": null,
-    "ci_run": null,
-    "axioms": []
+    "commit": "11251ca610b01ecf5ec3c1abc5f10da165332a8e",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49092120537",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   {
     "id": "Erdos708.forest_pointwise",
@@ -5175,13 +5205,17 @@
     "source": "reports/03-transfer/erdos708-joint-load-transfer.md",
     "location": "§5, pointwise forest inequality with a root-to-leaf numbering",
     "statement": "theorem forest_pointwise (J : Finset ℕ) (w : ℕ → ℝ)\n    (parent : ℕ → Option ℕ) (wp : ∀ i ∈ J, 0 ≤ w i)\n    (order : ∀ i ∈ J, ∀ p, parent i = some p → p ∈ J ∧ p < i) :\n    (∑ i ∈ J, (match parent i with\n      | none => max (w i-1) 0\n      | some p => max (w p+w i-1) 0 - max (w p-1) 0)) ≤\n      max (J.sum w-1) 0",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.forest_hinge_increment"
     ],
-    "commit": null,
-    "ci_run": null,
-    "axioms": []
+    "commit": "11251ca610b01ecf5ec3c1abc5f10da165332a8e",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49092120537",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   {
     "id": "Erdos708.forest_cycle_obstruction",
@@ -5189,11 +5223,15 @@
     "source": "reports/03-transfer/erdos708-joint-load-transfer.md",
     "location": "§5, triangle obstruction to extending the forest inequality to cyclic graphs",
     "statement": "theorem forest_cycle_obstruction :\n    max ((3:ℝ)-1) 0 <\n      3*max ((1:ℝ)-1) 0 + 3*(max ((1:ℝ)+1-1) 0-2*max ((1:ℝ)-1) 0)",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [],
-    "commit": null,
-    "ci_run": null,
-    "axioms": []
+    "commit": "11251ca610b01ecf5ec3c1abc5f10da165332a8e",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49092120537",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   {
     "id": "Erdos708.exact_pair_jensen",
@@ -5201,11 +5239,15 @@
     "source": "reports/04-certificates/erdos708-interaction-repair-and-canonical-obstruction.md",
     "location": "§3, exact pair correction and marginal variance bounds",
     "statement": "theorem exact_pair_jensen (a b : ℝ) (ap : 0 ≤ a) (au : a ≤ 1)\n    (bp : 0 ≤ b) (bu : b ≤ 1) :\n    let j := min (a*b) ((1-a)*(1-b))\n    0 ≤ j ∧ j ≤ 1/4 ∧ j ≤ a*(1-a) ∧ j ≤ b*(1-b) ∧\n      a*b-j = max (a+b-1) 0",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [],
-    "commit": null,
-    "ci_run": null,
-    "axioms": []
+    "commit": "11251ca610b01ecf5ec3c1abc5f10da165332a8e",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49092120537",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   {
     "id": "Erdos708.normalized_pair_variance",
@@ -5213,11 +5255,15 @@
     "source": "reports/04-certificates/erdos708-interaction-repair-and-canonical-obstruction.md",
     "location": "§4, core-normalized variance contraction",
     "statement": "theorem normalized_pair_variance (w d : ℝ) (wp : 0 ≤ w) (wu : w ≤ 1)\n    (dp : 0 < d) (du : d ≤ 1) :\n    let v := min (w/d) 1\n    d*v*(1-v) ≤ w*(1-w)",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [],
-    "commit": null,
-    "ci_run": null,
-    "axioms": []
+    "commit": "11251ca610b01ecf5ec3c1abc5f10da165332a8e",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49092120537",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   {
     "id": "Erdos708.two_group_source_hinge",
@@ -5225,11 +5271,15 @@
     "source": "reports/05-global/erdos708-stage4-higher-order.md",
     "location": "§2, equation (5), two-group source hinge bound",
     "statement": "theorem two_group_source_hinge (a b d : ℝ) (du : d ≤ 1) :\n    max (a+b-d-1) 0 ≤\n      max (a-max d (1+d-b)) 0 + max (b-max d (1+d-a)) 0",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [],
-    "commit": null,
-    "ci_run": null,
-    "axioms": []
+    "commit": "11251ca610b01ecf5ec3c1abc5f10da165332a8e",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49092120537",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   {
     "id": "Erdos708.heavy_mass_numeric_threshold",
@@ -5237,11 +5287,15 @@
     "source": "reports/02-density/erdos708_heavy_optima.md",
     "location": "§3, strict Bonferroni threshold at reciprocal mass 3/2",
     "statement": "theorem heavy_mass_numeric_threshold :\n    (3/2:ℝ)-(3/2)^2/2+(3/2)^3/6-(3/2)^4/24 = 93/128 ∧\n    (1:ℝ)/3+Real.sqrt (4/27) < 93/128",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [],
-    "commit": null,
-    "ci_run": null,
-    "axioms": []
+    "commit": "11251ca610b01ecf5ec3c1abc5f10da165332a8e",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49092120537",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   {
     "id": "Erdos708.seven_label_threshold_obstruction",
@@ -5249,11 +5303,15 @@
     "source": "reports/04-certificates/erdos708-feasible-monomial-moment-duality.md",
     "location": "§5, complete seven-label marginal-threshold counterexample",
     "statement": "theorem seven_label_threshold_obstruction :\n    (∀ b ∈ sevenSource, b.1 < 128 ∧ sevenCost b.1 ≤ 19) ∧\n    (∀ b ∈ sevenTarget, b.1 < 128) ∧\n    ((range 128).filter (fun d => sevenCost d ≤ 19)).card = 47 ∧\n    sevenSource.sum Prod.snd = 30 ∧ sevenTarget.sum Prod.snd = 30 ∧\n    (∀ d : Fin 128, sevenCost d ≤ 19 → sevenMoment sevenSource d = sevenMoment sevenTarget d) ∧\n    (sevenSource.filter (fun b => 14 < sevenPrice b.1)).sum Prod.snd = 30 ∧\n    (sevenTarget.filter (fun b => 4 < sevenPrice b.1)).sum Prod.snd = 27 ∧\n    (∑ b ∈ sevenSource, b.2*(sevenPrice b.1-20)) = 68 ∧\n    (∑ b ∈ sevenTarget, b.2*(sevenPrice b.1-10)) = 355",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [],
-    "commit": null,
-    "ci_run": null,
-    "axioms": []
+    "commit": "11251ca610b01ecf5ec3c1abc5f10da165332a8e",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49092120537",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   {
     "id": "Erdos708.cap_fourth_difference_obstruction",
@@ -5261,11 +5319,15 @@
     "source": "reports/04-certificates/erdos708-feasible-monomial-moment-duality.md",
     "location": "§5, fourth finite difference of cap-one at two offsets (scaled by two)",
     "statement": "theorem cap_fourth_difference_obstruction :\n    (∑ j ∈ range 5, (-1:ℤ)^(4-j) * (Nat.choose 4 j : ℤ) * (min j 2 : ℤ)) = 2 ∧\n    (∑ j ∈ range 5, (-1:ℤ)^(4-j) * (Nat.choose 4 j : ℤ) * (min (j+1) 2 : ℤ)) = -1",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [],
-    "commit": null,
-    "ci_run": null,
-    "axioms": []
+    "commit": "11251ca610b01ecf5ec3c1abc5f10da165332a8e",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49092120537",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   {
     "id": "Erdos708.independent_convex_order_obstruction",
@@ -5273,11 +5335,15 @@
     "source": "reports/05-global/erdos708-exact-budget-signed-envelope.md",
     "location": "§7, finite obstruction to independent convex order",
     "statement": "theorem independent_convex_order_obstruction :\n    (∀ b : Fin 16, 0 < convexSource b → convexRank b ≤ 3) ∧\n    (∑ b ∈ range 16, convexSource b) = 10000 ∧\n    (∑ b ∈ range 16, convexIndependent b) = 10000 ∧\n    (∀ d : Fin 16, convexRank d ≤ 3 →\n      (∑ b ∈ (range 16).filter (fun b => (b &&& d.val) = d.val), convexSource b) =\n      (∑ b ∈ (range 16).filter (fun b => (b &&& d.val) = d.val), convexIndependent b)) ∧\n    (∑ b ∈ range 16, convexSource b * (4*convexRank b-10)) = 80 ∧\n    (∑ b ∈ range 16, convexIndependent b * (4*convexRank b-10)) = 78",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [],
-    "commit": null,
-    "ci_run": null,
-    "axioms": []
+    "commit": "11251ca610b01ecf5ec3c1abc5f10da165332a8e",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49092120537",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   {
     "id": "Erdos708.low_moment_completion",
@@ -5285,11 +5351,15 @@
     "source": "reports/04-certificates/erdos708-global-high-moment-cone.md",
     "location": "§2, descending low-face completion with nonnegative added measures and preserved high moments",
     "statement": "theorem low_moment_completion (J : Finset ℕ) (I : ℕ → ℕ → ℝ)\n    (diag : ∀ i, I i i = 1) (tri : ∀ i j, j < i → I i j = 0)\n    (δ : ℕ → ℝ) :\n    ∃ lam κ : ℕ → ℝ, (∀ i, 0 ≤ lam i ∧ 0 ≤ κ i) ∧\n      (∀ i ∉ J, lam i = 0 ∧ κ i = 0) ∧\n      (∀ i ∈ J, (∑ j ∈ J, I i j*(lam j-κ j)) = δ i) ∧\n      (∀ i, (∀ j ∈ J, I i j = 0) →\n        (∑ j ∈ J, I i j*lam j) = 0 ∧ (∑ j ∈ J, I i j*κ j) = 0)",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [],
-    "commit": null,
-    "ci_run": null,
-    "axioms": []
+    "commit": "11251ca610b01ecf5ec3c1abc5f10da165332a8e",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49092120537",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   {
     "id": "Erdos708.residual_hinge_split",
@@ -5297,11 +5367,15 @@
     "source": "reports/02-density/erdos708_profile_compensation.md",
     "location": "§1, exact residual hinge splitting underlying partial price optimization",
     "statement": "theorem residual_hinge_split (x v : ℝ) (xp : 0 ≤ x) (vp : 0 ≤ v) :\n    max (x+v-1) 0 = max (v-1) 0 + max (x-max (1-v) 0) 0",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [],
-    "commit": null,
-    "ci_run": null,
-    "axioms": []
+    "commit": "11251ca610b01ecf5ec3c1abc5f10da165332a8e",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49092120537",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   {
     "id": "Erdos708.canonical_objective_cap",
@@ -5309,11 +5383,15 @@
     "source": "reports/02-density/erdos708_heavy_optima.md",
     "location": "§4, canonical objective identity",
     "statement": "theorem canonical_objective_cap (A J : Finset ℕ) (X : ℕ → ℝ) (sub : A ⊆ J) :\n    objective A J X =\n      (∑ a ∈ A, min (X a) 1) - ∑ b ∈ J \\ A, max (X b-1) 0",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [],
-    "commit": null,
-    "ci_run": null,
-    "axioms": []
+    "commit": "11251ca610b01ecf5ec3c1abc5f10da165332a8e",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49092120537",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   {
     "id": "Erdos708.group_level_deficit",
@@ -5321,11 +5399,15 @@
     "source": "reports/01-coverings/group-deficit-and-repair.md",
     "location": "§2 Lemma 2.1 and (2.3), level-incidence deficit relative to the LCM",
     "statement": "theorem group_level_deficit (S L : Finset ℕ) (hasLevel : ℕ → ℕ → Bool) :\n    let m := fun q => ((S.filter (fun i => hasLevel i q = true)).card : ℝ)\n    let R := L.filter (fun q => 0 < m q)\n    (∑ q ∈ L, max (m q-1) 0) = (∑ q ∈ L, m q) - R.card",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [],
-    "commit": null,
-    "ci_run": null,
-    "axioms": []
+    "commit": "11251ca610b01ecf5ec3c1abc5f10da165332a8e",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49092120537",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   {
     "id": "Erdos708.group_common_level_loss",
@@ -5333,11 +5415,15 @@
     "source": "reports/01-coverings/group-deficit-and-repair.md",
     "location": "§2, common-level lower bound for group loss",
     "statement": "theorem group_common_level_loss (S L C : Finset ℕ) (hasLevel : ℕ → ℕ → Bool)\n    (sub : C ⊆ L) (nonempty : S.Nonempty)\n    (common : ∀ q ∈ C, ∀ i ∈ S, hasLevel i q = true) :\n    (C.card:ℝ)*((S.card:ℝ)-1) ≤\n      ∑ q ∈ L, max (((S.filter (fun i => hasLevel i q = true)).card : ℝ)-1) 0",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [],
-    "commit": null,
-    "ci_run": null,
-    "axioms": []
+    "commit": "11251ca610b01ecf5ec3c1abc5f10da165332a8e",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49092120537",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   {
     "id": "Erdos708.pair_correction_target",
@@ -5345,11 +5431,15 @@
     "source": "reports/04-certificates/erdos708-interaction-repair-and-canonical-obstruction.md",
     "location": "§3 Theorem 2, target bound in (4) from the ordered union-sieve bounds",
     "statement": "theorem pair_correction_target (B : Finset ℕ) (E : Finset (ℕ × ℕ))\n    (w : ℕ → ℝ) (G₀ : ℝ)\n    (price : ∀ i ∈ B, 0 ≤ w i ∧ w i ≤ 1)\n    (edges : ∀ e ∈ E, e.1 ∈ B ∧ e.2 ∈ B ∧ e.1 ≠ e.2)\n    (unionBound : G₀ ≤ ∑ e ∈ E, w e.1*w e.2)\n    (errorBound : G₀ - max (B.sum w-1) 0 ≤\n      min (B.sum w) 1-1 + ∏ i ∈ B, (1-w i)) :\n    G₀ - ∑ e ∈ E, pairTax w e ≤ max (B.sum w-1) 0",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [],
-    "commit": null,
-    "ci_run": null,
-    "axioms": []
+    "commit": "11251ca610b01ecf5ec3c1abc5f10da165332a8e",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49092120537",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   {
     "id": "Erdos708.isolated_mask_decomposition",
@@ -5357,11 +5447,15 @@
     "source": "reports/04-certificates/erdos708-interaction-repair-and-canonical-obstruction.md",
     "location": "§2 Lemma 1, decomposition of a polynomial at isolated present vertices",
     "statement": "theorem isolated_mask_decomposition (B S : Finset ℕ) (a : Finset ℕ → ℝ)\n    (sub : S ⊆ B)\n    (noCross : ∀ D ⊆ B, 2 ≤ D.card → a D ≠ 0 → D ⊆ B \\ S) :\n    booleanValue a B = booleanValue a (B \\ S) + ∑ i ∈ S, a {i}",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [],
-    "commit": null,
-    "ci_run": null,
-    "axioms": []
+    "commit": "11251ca610b01ecf5ec3c1abc5f10da165332a8e",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49092120537",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   {
     "id": "Erdos708.isolation_repair_target",
@@ -5369,13 +5463,17 @@
     "source": "reports/04-certificates/erdos708-interaction-repair-and-canonical-obstruction.md",
     "location": "§2 Lemma 1, simultaneous pointwise isolation repair with one target budget",
     "statement": "theorem isolation_repair_target (B S : Finset ℕ) (a : Finset ℕ → ℝ)\n    (N : ℕ → Finset ℕ) (A : ℕ → Finset ℕ → ℝ) (γ : ℕ → ℝ)\n    (U : Finset ℕ → ℝ)\n    (sub : S ⊆ B) (iso : ∀ i ∈ B, i ∈ S ↔ B ∩ N i = ∅)\n    (noCross : ∀ D ⊆ B, 2 ≤ D.card → a D ≠ 0 → D ⊆ B \\ S)\n    (upper : ∀ D ⊆ B, booleanValue a D ≤ U D)\n    (mono : ∀ D ⊆ B, U D ≤ U B)\n    (zero : ∀ i ∈ B, A i ∅ = 0)\n    (sieve : ∀ i ∈ B, (B ∩ N i).Nonempty → 1 ≤ A i (B ∩ N i))\n    (gain : ∀ i ∈ B, 0 ≤ γ i ∧ γ i ≤ -a {i}) :\n    booleanValue a B + (∑ i ∈ B, γ i*(1-A i (B ∩ N i))) ≤ U B",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.isolated_mask_decomposition"
     ],
-    "commit": null,
-    "ci_run": null,
-    "axioms": []
+    "commit": "11251ca610b01ecf5ec3c1abc5f10da165332a8e",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49092120537",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   {
     "id": "Erdos708.canonical_cap_equality",
@@ -5383,13 +5481,17 @@
     "source": "reports/02-density/erdos708_heavy_optima.md",
     "location": "§4, exact characterization of equality at the canonical optimum",
     "statement": "theorem canonical_cap_equality (A J : Finset ℕ) (X : ℕ → ℝ) (sub : A ⊆ J) :\n    objective A J X = A.card ↔\n      (∀ a ∈ A, 1 ≤ X a) ∧ (∀ b ∈ J \\ A, X b ≤ 1)",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.canonical_objective_cap"
     ],
-    "commit": null,
-    "ci_run": null,
-    "axioms": []
+    "commit": "11251ca610b01ecf5ec3c1abc5f10da165332a8e",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49092120537",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   {
     "id": "Erdos708.high_only_moment_comparison",
@@ -5397,13 +5499,17 @@
     "source": "reports/04-certificates/erdos708-global-high-moment-cone.md",
     "location": "§2 Theorem 1 (a) iff (b), finite nonnegative measures with zero low-face objective",
     "statement": "theorem high_only_moment_comparison (R S J H : Finset ℕ) (I : ℕ → ℕ → ℝ)\n    (L U : ℕ → ℝ) (js : J ⊆ S) (sr : S ⊆ R)\n    (diag : ∀ i, I i i = 1) (tri : ∀ i j, j < i → I i j = 0)\n    (high : ∀ i ∈ H, ∀ j ∈ J, I i j = 0)\n    (zero : ∀ j ∈ J, L j = 0 ∧ U j = 0) :\n    let valid := fun (μ ν : ℕ → ℝ) =>\n      (∀ j, 0 ≤ μ j ∧ 0 ≤ ν j) ∧ (∀ j ∉ S, μ j = 0)\n    let moment := fun (μ : ℕ → ℝ) i => ∑ j ∈ R, I i j*μ j\n    let comparison := fun (μ ν : ℕ → ℝ) =>\n      (∑ j ∈ R, μ j*L j) ≤ ∑ j ∈ R, ν j*U j\n    (∀ μ ν, valid μ ν → (∀ i ∈ J ∪ H, moment μ i = moment ν i) → comparison μ ν) ↔\n    (∀ μ ν, valid μ ν → (∀ i ∈ H, moment μ i = moment ν i) → comparison μ ν)",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.low_moment_completion"
     ],
-    "commit": null,
-    "ci_run": null,
-    "axioms": []
+    "commit": "11251ca610b01ecf5ec3c1abc5f10da165332a8e",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49092120537",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   {
     "id": "Erdos708.residual_objective_split",
@@ -5411,13 +5517,17 @@
     "source": "reports/02-density/erdos708_profile_compensation.md",
     "location": "§1, exact decomposition of the full residual-price objective before LP optimization",
     "statement": "theorem residual_objective_split (A I : Finset ℕ) (X V : ℕ → ℝ)\n    (xp : ∀ b ∈ I, 0 ≤ X b) (vp : ∀ b ∈ I, 0 ≤ V b) :\n    objective A I (fun b => X b+V b) = objective A I V +\n      ((∑ a ∈ A, X a) - ∑ b ∈ I, max (X b-max (1-V b) 0) 0)",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.residual_hinge_split"
     ],
-    "commit": null,
-    "ci_run": null,
-    "axioms": []
+    "commit": "11251ca610b01ecf5ec3c1abc5f10da165332a8e",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49092120537",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   {
     "id": "Erdos708.discounted_price_cap",

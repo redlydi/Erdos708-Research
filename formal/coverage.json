@@ -142,9 +142,12 @@
     "source": "reports/01-coverings/group-deficit-and-repair.md",
     "location": "§§2–5",
     "result": "Group loss, independent-assignment counterexample and composite repair",
-    "status": "UNVERIFIED",
-    "declarations": [],
-    "limitations": "A deficit formula alone does not give the group loss bound or its counterexample."
+    "status": "PARTIALLY VERIFIED",
+    "declarations": [
+      "Erdos708.group_level_deficit",
+      "Erdos708.group_common_level_loss"
+    ],
+    "limitations": "The exact level-deficit formula and common-level lower bound are checked; the arithmetic assignment counterexample and composite repair remain."
   },
   {
     "id": "growing-prime-factors-1",
@@ -273,9 +276,12 @@
     "status": "PARTIALLY VERIFIED",
     "declarations": [
       "Erdos708.lowering_prices",
-      "Erdos708.heavy_demand"
+      "Erdos708.heavy_demand",
+      "Erdos708.canonical_objective_cap",
+      "Erdos708.canonical_cap_equality",
+      "Erdos708.heavy_mass_numeric_threshold"
     ],
-    "limitations": "The higher moment bounds and extremal examples remain."
+    "limitations": "Canonical cap and equality characterization and the numeric threshold are checked; the higher moment bounds and extremal examples remain."
   },
   {
     "id": "erdos708_profile_compensation-1",
@@ -293,9 +299,12 @@
     "source": "reports/02-density/erdos708_profile_compensation.md",
     "location": "§§1–5,7",
     "result": "Residual dual decomposition, compensation and its limitation",
-    "status": "UNVERIFIED",
-    "declarations": [],
-    "limitations": "Discounted LP duality, profile transfer and the counterexample remain."
+    "status": "PARTIALLY VERIFIED",
+    "declarations": [
+      "Erdos708.residual_hinge_split",
+      "Erdos708.residual_objective_split"
+    ],
+    "limitations": "Residual hinge and objective decomposition are checked; discounted LP duality, profile transfer and the counterexample remain."
   },
   {
     "id": "erdos708_terminal_synthesis-1",
@@ -427,9 +436,15 @@
     "source": "reports/03-transfer/erdos708-joint-load-transfer.md",
     "location": "§§2–6",
     "result": "Joint load transfer A–D and obstruction",
-    "status": "UNVERIFIED",
-    "declarations": [],
-    "limitations": "The expanded core, incremental penalty, anchor and forest transfers need separate proofs."
+    "status": "PARTIALLY VERIFIED",
+    "declarations": [
+      "Erdos708.forest_hinge_increment",
+      "Erdos708.forest_mixed_difference",
+      "Erdos708.forest_pair_interaction",
+      "Erdos708.forest_pointwise",
+      "Erdos708.forest_cycle_obstruction"
+    ],
+    "limitations": "The pointwise forest estimate and cycle obstruction are checked; the arithmetic transfers and remaining joint estimates require separate proofs."
   },
   {
     "id": "erdos708-logarithmic-template-transfer-1",
@@ -572,9 +587,12 @@
     "source": "reports/04-certificates/erdos708-feasible-monomial-moment-duality.md",
     "location": "§§2–6",
     "result": "Exact unboxed duality, ordered union sieves, binary and mixed certificates",
-    "status": "UNVERIFIED",
-    "declarations": [],
-    "limitations": "The converse via Farkas, ordered stopping parity, mixed case and marginal obstruction remain."
+    "status": "PARTIALLY VERIFIED",
+    "declarations": [
+      "Erdos708.seven_label_threshold_obstruction",
+      "Erdos708.cap_fourth_difference_obstruction"
+    ],
+    "limitations": "The finite seven-label threshold and fourth-difference obstructions are checked; the unboxed converse, ordered stopping parity and mixed certificates remain."
   },
   {
     "id": "erdos708-global-high-moment-cone-1",
@@ -583,18 +601,23 @@
     "result": "High-only equivalence",
     "status": "PARTIALLY VERIFIED",
     "declarations": [
-      "Erdos708.low_face_vanishing"
+      "Erdos708.low_face_vanishing",
+      "Erdos708.low_moment_completion",
+      "Erdos708.high_only_moment_comparison"
     ],
-    "limitations": "The low coefficients vanish. Simultaneous correction of low moments and the unboxed converse remain."
+    "limitations": "Low coefficients vanish and the simultaneous low-moment correction and high-only comparison equivalence are checked; the unboxed converse remains."
   },
   {
     "id": "erdos708-global-high-moment-cone-2",
     "source": "reports/04-certificates/erdos708-global-high-moment-cone.md",
     "location": "§§3–4",
     "result": "Low-face augmentation, global cone and ratio optimum",
-    "status": "UNVERIFIED",
-    "declarations": [],
-    "limitations": "Need completion with unchanged high discrepancies and exact source inversion."
+    "status": "PARTIALLY VERIFIED",
+    "declarations": [
+      "Erdos708.low_moment_completion",
+      "Erdos708.high_only_moment_comparison"
+    ],
+    "limitations": "The finite augmentation preserving high moments is checked; the full global cone and exact source inversion/ratio optimum remain."
   },
   {
     "id": "erdos708-global-high-moment-cone-3",
@@ -612,18 +635,28 @@
     "source": "reports/04-certificates/erdos708-global-high-moment-cone.md",
     "location": "§§6–8",
     "result": "Binary, fixed-order and diagonal obstructions",
-    "status": "UNVERIFIED",
-    "declarations": [],
-    "limitations": "The separate extremal constructions have no Lean matches."
+    "status": "PARTIALLY VERIFIED",
+    "declarations": [
+      "Erdos708.unrooted_binary_obstruction",
+      "Erdos708.diagonal_target_obstruction"
+    ],
+    "limitations": "The finite binary and diagonal obstructions are checked; the fixed-order family and general diagonal parameter argument remain."
   },
   {
     "id": "erdos708-interaction-repair-and-canonical-obstruction-1",
     "source": "reports/04-certificates/erdos708-interaction-repair-and-canonical-obstruction.md",
     "location": "§§2–6",
     "result": "Isolation, pair repair and canonical obstructions",
-    "status": "UNVERIFIED",
-    "declarations": [],
-    "limitations": "The simultaneous repair, pair formula, arithmetic comparison and both failure examples remain."
+    "status": "PARTIALLY VERIFIED",
+    "declarations": [
+      "Erdos708.exact_pair_jensen",
+      "Erdos708.normalized_pair_variance",
+      "Erdos708.pair_correction_target",
+      "Erdos708.isolated_mask_decomposition",
+      "Erdos708.isolation_repair_target",
+      "Erdos708.pair_correction_not_exact"
+    ],
+    "limitations": "Pointwise isolation and pair corrections and the finite nonexactness calculation are checked; the full ordered-sieve application, arithmetic comparison and remaining obstruction proofs remain."
   },
   {
     "id": "erdos708-moment-projection-and-fractional-variance-1",
@@ -724,9 +757,11 @@
     "source": "reports/05-global/erdos708-decomposition-rigidity.md",
     "location": "§§2–6",
     "result": "Decomposition rigidity and cycle compensation",
-    "status": "UNVERIFIED",
-    "declarations": [],
-    "limitations": "The triple obstruction, giant-block bounds, hyperforest criterion and cycle payments remain."
+    "status": "PARTIALLY VERIFIED",
+    "declarations": [
+      "Erdos708.mixed_band_reserve_margin"
+    ],
+    "limitations": "The explicit finite reserve margin is checked; triple obstruction, giant-block bounds, hyperforest criterion and cycle payments remain."
   },
   {
     "id": "erdos708-exact-budget-signed-envelope-1",
@@ -746,9 +781,11 @@
     "source": "reports/05-global/erdos708-exact-budget-signed-envelope.md",
     "location": "§§3–7",
     "result": "Signed envelope, inverse bound and convex-order obstruction",
-    "status": "UNVERIFIED",
-    "declarations": [],
-    "limitations": "The boundary frequency, decorrelation and arithmetic example require separate proofs."
+    "status": "PARTIALLY VERIFIED",
+    "declarations": [
+      "Erdos708.independent_convex_order_obstruction"
+    ],
+    "limitations": "The finite convex-order obstruction is checked; boundary frequency, decorrelation and the arithmetic application require separate proofs."
   },
   {
     "id": "erdos708-laminar-dual-conditional-lifting-1",
@@ -784,9 +821,11 @@
     "source": "reports/05-global/erdos708-stage4-higher-order.md",
     "location": "§§2–7",
     "result": "Higher-order certificates",
-    "status": "UNVERIFIED",
-    "declarations": [],
-    "limitations": "Source and target polynomials, shared optimization and conditional residuals remain."
+    "status": "PARTIALLY VERIFIED",
+    "declarations": [
+      "Erdos708.two_group_source_hinge"
+    ],
+    "limitations": "The two-group source hinge inequality is checked; source/target polynomial assembly, shared optimization and conditional residuals remain."
   },
   {
     "id": "erdos708-stage4-joint-threshold-duality-1",
@@ -817,9 +856,11 @@
     "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
     "location": "§§4.1–4.2",
     "result": "Independent and deletion comparison obstructions",
-    "status": "UNVERIFIED",
-    "declarations": [],
-    "limitations": "Need the signed fourth-order and arithmetic heavy/light examples."
+    "status": "PARTIALLY VERIFIED",
+    "declarations": [
+      "Erdos708.deletion_target_obstruction"
+    ],
+    "limitations": "The finite deletion-obstruction calculation is checked; signed fourth-order and arithmetic heavy/light examples remain."
   },
   {
     "id": "erdos708-stage4-joint-threshold-duality-4",

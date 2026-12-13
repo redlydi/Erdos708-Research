@@ -241,3 +241,8 @@ Added the full finite equivalence between matching all moments and matching high
 ## Pending discounted covering program
 
 The final two declarations of this batch adapt the existing minimax infrastructure to the discounted hard-constraint valuation LP of profile compensation §1. They retain integer nonnegative valuations, capacity domination, the unit price box, primal feasibility and attained equality. The discounted optimum is compared with all nonnegative dual prices. These are pending verification, not an improvement of the original bounds.
+
+
+### 28 additional declarations verified (2026-12-13)
+
+Full build, axiom audit and report coverage check passed at `11251ca`: [CI 49092120537](https://github.com/redlydi/Erdos708-Research/actions/runs/49092120537). The register now records 316 verified public declarations. The 13 affected report rows distinguish verified components from remaining applications. The two discounted LP declarations are still unverified pending their own CI. No target status or open hypothesis has changed.

@@ -117,7 +117,8 @@ theorem isolation_repair_target (B S : Finset ℕ) (a : Finset ℕ → ℝ)
       intro i hi
       by_cases hs : i ∈ S
       · rw [if_pos hs,(iso i hi).mp hs,zero i hi]
-        simp
+        ring_nf
+        exact le_rfl
       · rw [if_neg hs]
         have ne : (B ∩ N i).Nonempty := by
           by_contra hn
