@@ -8084,11 +8084,15 @@
     "source": "reports/04-certificates/erdos708-feasible-monomial-moment-duality.md",
     "location": "§2, finite Farkas alternative for free coefficients",
     "statement": "theorem finite_unboxed_farkas {ι : Type*} (J : Finset ι)\n    (R : Finset ((ι → ℝ) × ℝ)) :\n    (∃ x : ι → ℝ, ∀ r ∈ R, (∑ i ∈ J, r.1 i*x i) ≤ r.2) ↔\n      ∀ c : ((ι → ℝ) × ℝ) → ℝ, (∀ r ∈ R, 0 ≤ c r) →\n        (∀ i ∈ J, (∑ r ∈ R, c r*r.1 i) = 0) →\n        0 ≤ ∑ r ∈ R, c r*r.2",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [],
-    "commit": null,
-    "ci_run": null,
-    "axioms": []
+    "commit": "e1d55e88dc48e44936ce7dcf2faadc4dbe2d5ffe",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49109599832",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   {
     "id": "Erdos708.indexed_unboxed_farkas",
@@ -8096,13 +8100,17 @@
     "source": "reports/04-certificates/erdos708-feasible-monomial-moment-duality.md",
     "location": "§2, indexed finite Farkas alternative for the upper and lower rows",
     "statement": "theorem indexed_unboxed_farkas {ι ρ : Type*} (J : Finset ι) (R : Finset ρ)\n    (A : ρ → ι → ℝ) (b : ρ → ℝ) :\n    (∃ x : ι → ℝ, ∀ r ∈ R, (∑ i ∈ J, A r i*x i) ≤ b r) ↔\n      ∀ c : ρ → ℝ, (∀ r ∈ R, 0 ≤ c r) →\n        (∀ i ∈ J, (∑ r ∈ R, c r*A r i)=0) → 0 ≤ ∑ r ∈ R, c r*b r",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.finite_unboxed_farkas"
     ],
-    "commit": null,
-    "ci_run": null,
-    "axioms": []
+    "commit": "e1d55e88dc48e44936ce7dcf2faadc4dbe2d5ffe",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49109599832",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   {
     "id": "Erdos708.exact_moment_certificate",
@@ -8123,7 +8131,7 @@
     "lean_file": "Erdos708/HighMomentIntegration.lean",
     "source": "reports/04-certificates/erdos708-global-high-moment-cone.md",
     "location": "§2 Theorem 1, combine high-only low-face correction with exact finite LP converse",
-    "statement": "theorem high_only_certificate_equivalence (R S J H : Finset ℕ) (I : ℕ → ℕ → ℝ)\n    (L U : ℕ → ℝ) (js : J ⊆ S) (sr : S ⊆ R)\n    (diag : ∀ i, I i i=1) (tri : ∀ i j, j<i → I i j=0)\n    (high : ∀ i ∈ H, ∀ j ∈ J, I i j=0)\n    (zero : ∀ j ∈ J, L j=0 ∧ U j=0) :\n    (∃ x : ℕ → ℝ, (∀ r ∈ R, (∑ i ∈ J ∪ H, I i r*x i) ≤ U r) ∧\n      ∀ r ∈ S, L r ≤ ∑ i ∈ J ∪ H, I i r*x i) ↔\n    (∃ x : ℕ → ℝ, (∀ r ∈ R, (∑ i ∈ H, I i r*x i) ≤ U r) ∧\n      ∀ r ∈ S, L r ≤ ∑ i ∈ H, I i r*x i)",
+    "statement": "theorem high_only_certificate_equivalence (R S J H : Finset ℕ) (I : ℕ → ℕ → ℝ)\n    (L U : ℕ → ℝ) (js : J ⊆ S) (sr : S ⊆ R)\n    (diag : ∀ i, I i i=1) (tri : ∀ i j, j < i → I i j=0)\n    (high : ∀ i ∈ H, ∀ j ∈ J, I i j=0)\n    (zero : ∀ j ∈ J, L j=0 ∧ U j=0) :\n    (∃ x : ℕ → ℝ, (∀ r ∈ R, (∑ i ∈ J ∪ H, I i r*x i) ≤ U r) ∧\n      ∀ r ∈ S, L r ≤ ∑ i ∈ J ∪ H, I i r*x i) ↔\n    (∃ x : ℕ → ℝ, (∀ r ∈ R, (∑ i ∈ H, I i r*x i) ≤ U r) ∧\n      ∀ r ∈ S, L r ≤ ∑ i ∈ H, I i r*x i)",
     "status": "UNVERIFIED",
     "dependencies": [
       "Erdos708.exact_moment_certificate",

@@ -66,11 +66,11 @@ theorem exact_moment_certificate {ι ρ : Type*} (R S : Finset ρ) (J : Finset �
         simpa [c,e] using mp r.1 hr
     have zero (i : ι) (hi : i ∈ J) : (∑ r ∈ T, c r*C r i)=0 := by
       rw [split]
-      simp only [c,C,if_true,if_false,mul_neg,sum_neg_distrib]
+      simp [c,C,mul_neg,sum_neg_distrib]
       linarith only [eq i hi]
     have v := dual c cp zero
     rw [split] at v
-    simp only [c,b,if_true,if_false,mul_neg,sum_neg_distrib] at v
+    simp [c,b,mul_neg,sum_neg_distrib] at v
     linarith
   · intro comp c cp cz
     let μ := fun r => c (r,false)
@@ -82,18 +82,18 @@ theorem exact_moment_certificate {ι ρ : Type*} (R S : Finset ρ) (J : Finset �
     have eq (i : ι) (hi : i ∈ J) : (∑ r ∈ S, μ r*M r i)=∑ r ∈ R, ν r*M r i := by
       have h := cz i hi
       rw [split] at h
-      simp only [C,if_true,if_false,mul_neg,sum_neg_distrib] at h
+      simp [C,mul_neg,sum_neg_distrib] at h
       dsimp [μ,ν]
       linarith
     rw [split]
-    simp only [b,if_true,if_false,mul_neg,sum_neg_distrib]
+    simp [b,mul_neg,sum_neg_distrib]
     have h := comp μ ν mp np eq
     dsimp [μ,ν] at h
     linarith only [h]
 
 theorem high_only_certificate_equivalence (R S J H : Finset ℕ) (I : ℕ → ℕ → ℝ)
     (L U : ℕ → ℝ) (js : J ⊆ S) (sr : S ⊆ R)
-    (diag : ∀ i, I i i=1) (tri : ∀ i j, j<i → I i j=0)
+    (diag : ∀ i, I i i=1) (tri : ∀ i j, j < i → I i j=0)
     (high : ∀ i ∈ H, ∀ j ∈ J, I i j=0)
     (zero : ∀ j ∈ J, L j=0 ∧ U j=0) :
     (∃ x : ℕ → ℝ, (∀ r ∈ R, (∑ i ∈ J ∪ H, I i r*x i) ≤ U r) ∧
@@ -184,7 +184,7 @@ theorem boolean_high_only_three_way (P : Finset ℕ) (K : Finset (Finset ℕ))
     simp [maskInc,ns]
   have low (B : Finset ℕ) (hb : B ∈ J) : L B=0 ∧ U B=0 := by
     have h := (mem_filter.mp hb).2.2
-    exact ⟨max_eq_right (by dsimp [L]; linarith),max_eq_right (by dsimp [U]; linarith)⟩
+    exact ⟨max_eq_right (by linarith),max_eq_right (by linarith)⟩
   have bridge (F : Finset (Finset ℕ)) :
       cmp F ↔
       (∀ μ ν : Finset ℕ → ℝ,
@@ -210,7 +210,9 @@ theorem boolean_high_only_three_way (P : Finset ℕ) (K : Finset (Finset ℕ))
         · intro B
           constructor
           · by_cases e : B ∈ K <;> simp [m,e,mp]
-          · by_cases e : B ∈ P.powerset <;> simp [n,e,np]
+          · by_cases e : B ∈ P.powerset
+            · rw [show n B = ν B from if_pos e]; exact np B e
+            · rw [show n B = 0 from if_neg e]
         · intro B e
           simp only [m,if_neg e]
       have cut (f : Finset ℕ → ℝ) : (∑ B ∈ P.powerset, m B*f B)=∑ B ∈ K, μ B*f B := by

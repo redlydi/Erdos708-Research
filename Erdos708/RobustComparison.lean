@@ -78,14 +78,14 @@ private theorem marginal_ordered_hinge (B : Finset ℕ) (w : ℕ → ℝ) (d : �
     have e := sum_congr (s₁ := B) (s₂ := B) rfl
       (f := fun i => marginalInc d (((insert q B).filter (· < i)).sum w) (w i))
       (g := fun i => marginalInc d ((B.filter (· < i)).sum w) (w i))
-      (fun i hi => by rw [eq i hi])
+      (fun i hi => by dsimp only; rw [eq i hi])
     rw [e,ih]
     unfold marginalInc
     rw [add_comm (w q) (B.sum w)]
     ring
 
 /-- Moment projection §3 (10)–(13). Each good root supplies the actual
-local link certificate. Compatibility is precisely the original condition
+loc link certificate. Compatibility is precisely the original condition
 that every predecessor in a feasible row is in the root's link universe.
 The global polynomial, its support and its coefficient box are constructed,
 not assumed. No claim that every root admits a certificate is made. -/
@@ -190,7 +190,7 @@ theorem marginal_lift_robust (P : Finset ℕ) (K : Finset (Finset ℕ))
       0 ≤ booleanValue b B ∧ max (B.sum w-d-1) 0-loss B ≤ booleanValue b B := by
     rw [eval]
     have subB := mem_powerset.mp (kg hb)
-    have local (q : ℕ) (hq : q ∈ B ∩ good) :
+    have loc (q : ℕ) (hq : q ∈ B ∩ good) :
         marginalInc (d+1) ((B.filter (· < q)).sum w) (w q) ≤ booleanValue (a q) (B ∩ C q) := by
       obtain ⟨qb,qg⟩ := mem_inter.mp hq
       have eq : B.filter (· < q) = B ∩ C q := by
@@ -208,15 +208,17 @@ theorem marginal_lift_robust (P : Finset ℕ) (K : Finset (Finset ℕ))
         · exact (mem_inter.mp hi).1))
     constructor
     · exact sum_nonneg fun q hq => (marginal_inc_nonneg _ _ _
-        (wp q (subB (mem_inter.mp hq).1)).1).trans (local q hq)
-    · have bd := sum_le_sum local
+        (wp q (subB (mem_inter.mp hq).1)).1).trans (loc q hq)
+    · have bd := sum_le_sum loc
       have eq : B \ (B ∩ good) = B \ good := by
         ext q
         simp only [mem_sdiff,mem_inter]
         exact ⟨fun h => ⟨h.1,fun hg => h.2 ⟨h.1,hg⟩⟩,
           fun h => ⟨h.1,fun hg => h.2 hg.2⟩⟩
-      have all := sum_sdiff (s₁ := B ∩ good) (s₂ := B) inter_subset_left
-        (f := fun q => marginalInc (d+1) ((B.filter (· < q)).sum w) (w q))
+      have all : (∑ q ∈ B \ (B ∩ good), marginalInc (d+1) ((B.filter (· < q)).sum w) (w q)) +
+          (∑ q ∈ B ∩ good, marginalInc (d+1) ((B.filter (· < q)).sum w) (w q)) =
+          ∑ q ∈ B, marginalInc (d+1) ((B.filter (· < q)).sum w) (w q) :=
+        sum_sdiff inter_subset_left
       rw [eq,marginal_ordered_hinge B w (d+1) (by linarith)] at all
       have e : B.sum w-(d+1)=B.sum w-d-1 := by ring
       rw [e] at all
