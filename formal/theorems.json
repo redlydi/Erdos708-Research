@@ -6096,5 +6096,35 @@
     "commit": null,
     "ci_run": null,
     "axioms": []
+  },
+  {
+    "id": "Erdos708.central_prime_level_separation",
+    "lean_file": "Erdos708/CentralSeparation.lean",
+    "source": "reports/01-coverings/erdos708-power-level-cover.md",
+    "location": "§8 level/product separation from the exact prime level profile and central interval geometry; existence and enumeration of the prime-pair family are separate inputs",
+    "statement": "theorem central_prime_level_separation (A P : Finset ℕ) (s M c k : ℕ)\n    (an : A.Nonempty) (pn : P.Nonempty) (kp : 0 < k)\n    (bounds : ∀ a ∈ A, 2 ≤ a ∧ a ≤ M) (hc : c ∈ window s M)\n    (prodCenter : (A.prod id) ∣ c)\n    (pc : ∀ p ∈ P, p.Prime ∧ p ≤ M ∧ p ∣ c)\n    (profile : ∀ p ∈ P, countLevel A p = k)\n    (other : ∀ p : ℕ, p.Prime → ∀ j : ℕ, 0 < j → p^j ≤ M →\n      ¬ (p ∈ P ∧ j=1) → countLevel A (p^j) = 0)\n    (close : ∀ b ∈ window s M, ∀ p ∈ P, ∀ q ∈ P, p ≠ q →\n      b-c < p*q ∧ c-b < p*q) :\n    tau A (window s M)=1 ∧ H M A (window s M)=1+P.card*(k-1)",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.central_bank_minimum",
+      "Erdos708.central_prime_bank_disjoint",
+      "Erdos708.whole_window_covers"
+    ],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
+  },
+  {
+    "id": "Erdos708.local_collision_correction",
+    "lean_file": "Erdos708/CentralSeparation.lean",
+    "source": "reports/01-coverings/erdos708-power-level-cover.md",
+    "location": "§7 exact signed local collision correction: incidence edge count minus vertices plus one, and zero correction for a single shared prime with all other incidences disjoint",
+    "statement": "theorem local_collision_correction (S P : Finset ℕ) (hasPrime : ℕ → ℕ → Bool) :\n    let m := fun p => ((S.filter (fun i => hasPrime i p = true)).card : ℝ)\n    let R := P.filter (fun p => 0 < m p)\n    (∑ p ∈ P, max (m p-1) 0)-((S.card:ℝ)-1) =\n      (∑ p ∈ P, m p)-((S.card:ℝ)+R.card)+1 ∧\n      (S.Nonempty → ∀ p ∈ P, (∀ i ∈ S, hasPrime i p = true) →\n        (∀ q ∈ P, q ≠ p → m q ≤ 1) →\n        (∑ q ∈ P, max (m q-1) 0)-((S.card:ℝ)-1)=0)",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.group_level_deficit"
+    ],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
   }
 ]
