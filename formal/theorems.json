@@ -6126,5 +6126,44 @@
     "commit": null,
     "ci_run": null,
     "axioms": []
+  },
+  {
+    "id": "Erdos708.finite_centered_quadratic",
+    "lean_file": "Erdos708/CovariancePayment.lean",
+    "source": "reports/04-certificates/erdos708-xor-compensation-and-low-load.md",
+    "location": "§5 (12), positivity of the full weighted covariance quadratic form for a finite mask law",
+    "statement": "theorem finite_centered_quadratic (S : Finset ι) (P : Finset ℕ)\n    (μ : ι → ℝ) (X : ι → ℕ → ℝ) (w a : ℕ → ℝ)\n    (pos : ∀ ω ∈ S, 0 ≤ μ ω) :\n    0 ≤ ∑ i ∈ P, ∑ j ∈ P, a i*a j*\n      (∑ ω ∈ S, μ ω*(X ω i-w i)*(X ω j-w j))",
+    "status": "UNVERIFIED",
+    "dependencies": [],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
+  },
+  {
+    "id": "Erdos708.covariance_pair_budget",
+    "lean_file": "Erdos708/CovariancePayment.lean",
+    "source": "reports/04-certificates/erdos708-xor-compensation-and-low-load.md",
+    "location": "§5 (12), exact separation of a symmetric covariance sum into diagonal and twice the unordered pairs",
+    "statement": "theorem covariance_pair_budget (P : Finset ℕ) (F : ℕ → ℕ → ℝ)\n    (sym : ∀ i ∈ P, ∀ j ∈ P, F i j = F j i)\n    (quad : 0 ≤ ∑ i ∈ P, ∑ j ∈ P, F i j) :\n    (∑ i ∈ P, ∑ j ∈ P, if i<j then -F i j else 0) ≤\n      (∑ i ∈ P, F i i)/2",
+    "status": "UNVERIFIED",
+    "dependencies": [],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
+  },
+  {
+    "id": "Erdos708.covariance_reciprocal_no_gain",
+    "lean_file": "Erdos708/CovariancePayment.lean",
+    "source": "reports/04-certificates/erdos708-xor-compensation-and-low-load.md",
+    "location": "§5 (12), full direct reciprocal covariance obstruction for a finite Bernoulli mask distribution, with the original constants",
+    "statement": "theorem covariance_reciprocal_no_gain (S : Finset ι) (P : Finset ℕ)\n    (μ : ι → ℝ) (X : ι → ℕ → ℝ) (U K M : ℝ)\n    (pos : ∀ ω ∈ S, 0 ≤ μ ω) (mass : S.sum μ=1)\n    (binary : ∀ ω ∈ S, ∀ i ∈ P, X ω i=0 ∨ X ω i=1)\n    (up : 0 < U) (cut : ∀ i ∈ P, U ≤ (i:ℝ))\n    (recip : (∑ i ∈ P, 1/(i:ℝ)) ≤ K) (mp : 0 ≤ M) :\n    let w := fun i => ∑ ω ∈ S, μ ω*X ω i\n    let v := fun i => w i*(1-w i)\n    let γ := fun i j => ∑ ω ∈ S, μ ω*(X ω i-w i)*(X ω j-w j)\n    M*(∑ i ∈ P, ∑ j ∈ P, if i<j then -γ i j/((i:ℝ)*(j:ℝ)) else 0) ≤\n      M/2*(∑ i ∈ P, v i/(i:ℝ)^2) ∧\n    M/2*(∑ i ∈ P, v i/(i:ℝ)^2) ≤ M*K/(8*U)",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.finite_centered_quadratic",
+      "Erdos708.covariance_pair_budget"
+    ],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
   }
 ]
