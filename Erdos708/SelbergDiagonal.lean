@@ -51,22 +51,26 @@ theorem selberg_quadratic_diagonal (R : ℕ) (w : ℕ → ℝ) :
     calc
       _ = w d*w e*(1/((d.lcm e:ℕ):ℝ)) := by ring
       _ = _ := by
-        rw [h,div_eq_mul_inv,← mul_assoc,mul_comm (w d*w e),mul_assoc,mul_sum]
+        rw [h]
+        simp only [div_eq_mul_inv]
+        rw [← mul_assoc, mul_sum]
         simp only [sum_mul]
         apply sum_congr rfl
         intro k _
         by_cases kd : k ∣ d <;> by_cases ke : k ∣ e <;>
-          simp [f,kd,ke,div_eq_mul_inv,mul_inv_rev] <;> ring
+          simp [f,kd,ke,div_eq_mul_inv] <;> ring
   change (∑ d ∈ D, ∑ e ∈ D, _) = ∑ k ∈ D, (k.totient:ℝ)*(∑ d ∈ D, f k d)^2
   calc
     _ = ∑ d ∈ D, ∑ e ∈ D, ∑ k ∈ D, (k.totient:ℝ)*(f k d*f k e) := by
       exact sum_congr rfl fun d hd => sum_congr rfl fun e he => p d hd e he
     _ = _ := by
       simp only [pow_two,sum_mul_sum,mul_sum]
-      rw [sum_comm]
-      apply sum_congr rfl
-      intro d _
-      exact sum_comm
+      calc
+        _ = ∑ d ∈ D, ∑ k ∈ D, ∑ e ∈ D, (k.totient:ℝ)*(f k d*f k e) := by
+          apply sum_congr rfl
+          intro d _
+          exact sum_comm
+        _ = _ := sum_comm
 
 theorem selberg_normalized_diagonal_value (D : Finset ℕ) (m y : ℕ → ℝ) (G : ℝ)
     (gp : 0 < G) (tp : ∀ k ∈ D, 0 < (k.totient:ℝ))

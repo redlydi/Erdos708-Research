@@ -302,6 +302,24 @@
         "location": "p.9 §5.2, Hall deficit bound after forbidding K points (for all real t≥0 and ρ≥1)",
         "declaration": "dense_pdf_hall_deficit",
         "state": "candidate written; kernel evidence pending"
+      },
+      {
+        "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
+        "location": "§2 Lemma 1 (2), identity 1/lcm(d,e) = sum_{k|gcd(d,e)} φ(k)/(de).",
+        "declaration": "selberg_pair_diagonal",
+        "state": "pending kernel evidence"
+      },
+      {
+        "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
+        "location": "§2 Lemma 1 (2), diagonalization of the finite Selberg quadratic form.",
+        "declaration": "selberg_quadratic_diagonal",
+        "state": "pending kernel evidence"
+      },
+      {
+        "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
+        "location": "§2 Lemma 1 (2), evaluation of diagonalized weights once Möbius inversion identifies y_k.",
+        "declaration": "selberg_normalized_diagonal_value",
+        "state": "pending kernel evidence"
       }
     ],
     "B": [
@@ -887,13 +905,19 @@
       "declaration": "dense_pdf_hall_deficit"
     },
     {
-      "name": "Selberg diagonal",
-      "declarations": [
-        "Erdos708.selberg_pair_diagonal",
-        "Erdos708.selberg_quadratic_diagonal",
-        "Erdos708.selberg_normalized_diagonal_value"
-      ],
-      "status": "UNVERIFIED"
+      "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
+      "location": "§2 Lemma 1 (2), identity 1/lcm(d,e) = sum_{k|gcd(d,e)} φ(k)/(de).",
+      "declaration": "selberg_pair_diagonal"
+    },
+    {
+      "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
+      "location": "§2 Lemma 1 (2), diagonalization of the finite Selberg quadratic form.",
+      "declaration": "selberg_quadratic_diagonal"
+    },
+    {
+      "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
+      "location": "§2 Lemma 1 (2), evaluation of diagonalized weights once Möbius inversion identifies y_k.",
+      "declaration": "selberg_normalized_diagonal_value"
     }
   ],
   "confirmed_checkpoint": {
