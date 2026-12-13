@@ -302,9 +302,11 @@
     "status": "PARTIALLY VERIFIED",
     "declarations": [
       "Erdos708.residual_hinge_split",
-      "Erdos708.residual_objective_split"
+      "Erdos708.residual_objective_split",
+      "Erdos708.discounted_price_cap",
+      "Erdos708.discounted_valuation_duality"
     ],
-    "limitations": "Residual hinge and objective decomposition are checked; discounted LP duality, profile transfer and the counterexample remain."
+    "limitations": "Residual objective decomposition and attained discounted LP duality are checked; profile transfer and the counterexample remain."
   },
   {
     "id": "erdos708_terminal_synthesis-1",

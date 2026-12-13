@@ -246,3 +246,7 @@ The final two declarations of this batch adapt the existing minimax infrastructu
 ### 28 additional declarations verified (2026-12-13)
 
 Full build, axiom audit and report coverage check passed at `11251ca`: [CI 49092120537](https://github.com/redlydi/Erdos708-Research/actions/runs/49092120537). The register now records 316 verified public declarations. The 13 affected report rows distinguish verified components from remaining applications. The two discounted LP declarations are still unverified pending their own CI. No target status or open hypothesis has changed.
+
+### Discounted LP checkpoint
+
+Both discounted valuation LP declarations passed the full build and axiom audit at 229e1e1 ([CI](https://github.com/redlydi/Erdos708-Research/actions/runs/49092584520)). All 318 registered declarations have confirmed evidence. Profile transfer remains partial.

@@ -5535,11 +5535,15 @@
     "source": "reports/02-density/erdos708_profile_compensation.md",
     "location": "§1, simultaneous truncation of all nonnegative discounted dual prices to the unit box",
     "statement": "theorem discounted_price_cap (A I P : Finset ℕ) (v : ℕ → ℕ → ℕ) (c w : ℕ → ℝ)\n    (cap : ∀ b ∈ I, c b ≤ 1) (wp : ∀ p ∈ P, 0 ≤ w p)\n    (dom : ∀ p ∈ P, (∑ a ∈ A, (v a p : ℝ)) ≤ ∑ b ∈ I, (v b p : ℝ)) :\n    discountedDual A I P v c w ≤ discountedDual A I P v c (fun p => min (w p) 1)",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [],
-    "commit": null,
-    "ci_run": null,
-    "axioms": []
+    "commit": "229e1e17600993f4a0a9038ef07580b340315a17",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49092584520",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   {
     "id": "Erdos708.discounted_valuation_duality",
@@ -5547,13 +5551,17 @@
     "source": "reports/02-density/erdos708_profile_compensation.md",
     "location": "§1, attained discounted LP strong duality for the base covering program",
     "statement": "theorem discounted_valuation_duality (A I P : Finset ℕ) (v : ℕ → ℕ → ℕ) (c : ℕ → ℝ)\n    (cp : ∀ b ∈ I, 0 ≤ c b ∧ c b ≤ 1)\n    (dom : ∀ p ∈ P, (∑ a ∈ A, (v a p : ℝ)) ≤ ∑ b ∈ I, (v b p : ℝ)) :\n    ∃ w x : ℕ → ℝ,\n      (∀ p, 0 ≤ w p ∧ w p ≤ 1) ∧ (∀ b, 0 ≤ x b ∧ x b ≤ 1) ∧\n      (∀ p ∈ P, (∑ a ∈ A, (v a p : ℝ)) ≤ ∑ b ∈ I, x b*(v b p : ℝ)) ∧\n      discountedDual A I P v c w = discountedCost I c x ∧\n      (∀ u : ℕ → ℝ, (∀ p, 0 ≤ u p) →\n        discountedDual A I P v c u ≤ discountedDual A I P v c w) ∧\n      (∀ y : ℕ → ℝ, (∀ b, 0 ≤ y b ∧ y b ≤ 1) →\n        (∀ p ∈ P, (∑ a ∈ A, (v a p : ℝ)) ≤ ∑ b ∈ I, y b*(v b p : ℝ)) →\n        discountedCost I c x ≤ discountedCost I c y)",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.discounted_price_cap",
       "Erdos708.affine_minimax"
     ],
-    "commit": null,
-    "ci_run": null,
-    "axioms": []
+    "commit": "229e1e17600993f4a0a9038ef07580b340315a17",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49092584520",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   }
 ]

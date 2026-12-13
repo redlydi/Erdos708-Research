@@ -52,3 +52,5 @@ This is a result-level guide across the five report directories. Rows can group 
 The five-label order and rank-eight top-only obstructions in moment projection §4 are now [kernel-checked](../Erdos708/LinkObstruction.lean) at [a5511b4](https://github.com/redlydi/Erdos708-Research/actions/runs/49091455859). The uniform projection theorem and full arithmetic transfer remain separate.
 
 The [full build and axiom audit at 11251ca](https://github.com/redlydi/Erdos708-Research/actions/runs/49092120537) verified 28 additional public declarations. The detailed per-report index retains all unverified applications and distinguishes finite obstructions from the original general families.
+
+[Discounted valuation duality and price truncation](../Erdos708/DiscountedLP.lean) are now kernel-checked ([CI](https://github.com/redlydi/Erdos708-Research/actions/runs/49092584520)); the residual arithmetic transfer remains unverified.
