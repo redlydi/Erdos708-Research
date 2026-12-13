@@ -4733,8 +4733,15 @@
     "source": "reports/04-certificates/erdos708-dense-signed-four-factor.md",
     "location": "§2, Lemma 1, equation (4)",
     "statement": "theorem signed_marginal_minorant (B : Finset ℕ) (C : ℕ → Finset ℕ)\n    (w : ℕ → ℝ) (d : ℝ) (dp : 0 ≤ d) (p : ∀ i ∈ B, 0 ≤ w i)\n    (pred : ∀ q ∈ B, ∀ i ∈ C q, i < q) :\n    (∑ q ∈ B, signedBracket (B ∩ C q) w d q) ≤ max (B.sum w-d) 0",
-    "status": "UNVERIFIED",
-    "dependencies": []
+    "status": "FORMALLY VERIFIED",
+    "dependencies": [],
+    "commit": "83e4515d7e3ef8ced304b27294077a58c263ad03",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49088899326",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   {
     "id": "Erdos708.fractional_variance_bound",
@@ -4742,8 +4749,15 @@
     "source": "reports/04-certificates/erdos708-moment-projection-and-fractional-variance.md",
     "location": "§5, inequality (14), product form",
     "statement": "theorem fractional_variance_bound (B : Finset ι) (w : ι → ℝ)\n    (p : ∀ i ∈ B, 0 ≤ w i ∧ w i ≤ 1) :\n    min (B.sum w) 1 - 1 + ∏ i ∈ B, (1-w i) ≤\n      1/2 * ∑ i ∈ B, w i*(1-w i)",
-    "status": "UNVERIFIED",
-    "dependencies": []
+    "status": "FORMALLY VERIFIED",
+    "dependencies": [],
+    "commit": "83e4515d7e3ef8ced304b27294077a58c263ad03",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49088899326",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   {
     "id": "Erdos708.prefix_bank_transfer",
@@ -4751,8 +4765,15 @@
     "source": "reports/03-transfer/erdos708-exact-prefix-antichain.md",
     "location": "§3, finite layer-cake step in (A)",
     "statement": "theorem prefix_bank_transfer {ι : Type*} (G I : Finset ℕ) (X : ℕ → ℝ)\n    (η c : ℝ) (ep : 0 ≤ η) (cp : 0 ≤ c)\n    (banks : ∀ t : ℝ, 0 ≤ t → ∃ (F : Finset ι) (J K : ι → Finset ℕ),\n      G.filter (fun a => t < X a - 2 - η) ⊆ F.biUnion J ∧\n      (F : Set ι).PairwiseDisjoint K ∧\n      F.biUnion K ⊆ I.filter (fun b => t < X b - 1) ∧\n      ∀ j ∈ F, ((J j).card:ℝ) ≤ c * (K j).card) :\n    ∑ a ∈ G, max (X a-2) 0 ≤ c * (∑ b ∈ I, max (X b-1) 0) + G.card*η",
-    "status": "UNVERIFIED",
-    "dependencies": []
+    "status": "FORMALLY VERIFIED",
+    "dependencies": [],
+    "commit": "83e4515d7e3ef8ced304b27294077a58c263ad03",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49088899326",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   {
     "id": "Erdos708.certificate_inversion",
@@ -4760,9 +4781,16 @@
     "source": "reports/04-certificates/erdos708-feasible-monomial-moment-duality.md",
     "location": "§1, Boolean inversion",
     "statement": "theorem certificate_inversion (a : Finset ℕ → ℝ) (D : Finset ℕ) :\n    maskDelta (booleanValue a) D = a D",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.mask_interpolation"
+    ],
+    "commit": "83e4515d7e3ef8ced304b27294077a58c263ad03",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49088899326",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   {
@@ -4771,9 +4799,16 @@
     "source": "reports/04-certificates/erdos708-feasible-monomial-moment-duality.md",
     "location": "§1, Proposition 1",
     "statement": "theorem automatic_certificate_norm (a : Finset ℕ → ℝ) (D : Finset ℕ)\n    (w : ℕ → ℝ) (s : ℝ) (core : s < 1) (price : ∀ i ∈ D, w i ≤ 1)\n    (sandwich : ∀ E ⊆ D, max (s + E.sum w - 2) 0 ≤ booleanValue a E ∧\n      booleanValue a E ≤ max (s + E.sum w - 1) 0) :\n    |a D| ≤ 3^D.card",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.certificate_inversion"
+    ],
+    "commit": "83e4515d7e3ef8ced304b27294077a58c263ad03",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49088899326",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   {
@@ -4782,9 +4817,16 @@
     "source": "reports/04-certificates/erdos708-global-high-moment-cone.md",
     "location": "§2, Theorem 1, low coefficient elimination",
     "statement": "theorem low_face_vanishing (a : Finset ℕ → ℝ) (D : Finset ℕ) (w : ℕ → ℝ) (s : ℝ)\n    (positive : ∀ i ∈ D, 0 ≤ w i) (low : s + D.sum w ≤ 1)\n    (sandwich : ∀ E ⊆ D, 0 ≤ booleanValue a E ∧\n      booleanValue a E ≤ max (s + E.sum w - 1) 0) : a D = 0",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.certificate_inversion"
+    ],
+    "commit": "83e4515d7e3ef8ced304b27294077a58c263ad03",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49088899326",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   {
@@ -4793,8 +4835,15 @@
     "source": "reports/04-certificates/erdos708-global-high-moment-cone.md",
     "location": "§5, Theorem 3",
     "statement": "theorem global_certificate_gluing (J : Finset ℕ) (P : ℕ → Finset ℕ)\n    (K : Finset (Finset ℕ)) (w : ℕ → ℝ) (d : ℝ) (dp : 0 ≤ d) (p : ∀ i, 0 ≤ w i)\n    (down : ∀ B ∈ K, ∀ D ⊆ B, D ∈ K)\n    (ov : ∀ j ∈ J, (P j ∩ (J.filter (· < j)).biUnion P).sum w ≤ d)\n    (cover : ∀ B ∈ K, d < B.sum w → ∃ j ∈ J, B ⊆ P j)\n    (a : ℕ → Finset ℕ → ℝ)\n    (supp : ∀ j ∈ J, ∀ D, a j D ≠ 0 → D.Nonempty ∧ D ∈ K ∧ D ⊆ P j)\n    (upper : ∀ j ∈ J, ∀ B ⊆ P j, booleanValue (a j) B ≤ max (B.sum w-d) 0)\n    (lower : ∀ j ∈ J, ∀ B ∈ K, B ⊆ P j →\n      max (B.sum w-1-d) 0 ≤ booleanValue (a j) B) :\n    let g := fun D => ∑ j ∈ J, a j D\n    (∀ D, g D ≠ 0 → D.Nonempty ∧ D ∈ K) ∧\n    (∀ B, booleanValue g B ≤ max (B.sum w-d) 0) ∧\n    ∀ B ∈ K, max (B.sum w-1-d) 0 ≤ booleanValue g B",
-    "status": "UNVERIFIED",
-    "dependencies": []
+    "status": "FORMALLY VERIFIED",
+    "dependencies": [],
+    "commit": "83e4515d7e3ef8ced304b27294077a58c263ad03",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49088899326",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   {
     "id": "Erdos708.slice_boundary",
@@ -4802,10 +4851,17 @@
     "source": "reports/05-global/erdos708-exact-budget-signed-envelope.md",
     "location": "§2, fixed external mask",
     "statement": "theorem slice_boundary (A : Finset ℕ) (x : ℕ → ℝ) (R b c : ℝ) (g : Finset ℕ → ℝ)\n    (pc : 0 ≤ c) (cost : ∀ i ∈ A, 0 ≤ x i ∧ x i ≤ b)\n    (bound : ∀ D ⊆ A, |g D| ≤ ((D.card:ℝ)+1)*c)\n    (zero : R < A.sum x → g A = 0) :\n    let F := ∑ D ∈ cheapFaces A x R, maskDelta g D\n    (A.sum x ≤ R → F = g A) ∧\n    |F - g A| ≤ ∑ T ∈ (cheapFaces A x R).filter (fun T => R-b < T.sum x), 4^T.card*c",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.mask_interpolation",
       "Erdos708.cheap_mask_bound"
+    ],
+    "commit": "83e4515d7e3ef8ced304b27294077a58c263ad03",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49088899326",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   {
@@ -4814,9 +4870,16 @@
     "source": "reports/05-global/erdos708-exact-budget-signed-envelope.md",
     "location": "§2, Theorem 1 (2)",
     "statement": "theorem exact_budget_boundary (A Q : Finset ℕ) (x : ℕ → ℝ) (b C : ℝ)\n    (h : Finset ℕ → Finset ℕ → ℝ) (cp : 1 ≤ C)\n    (cheap : ∀ i ∈ A, 0 ≤ x i ∧ x i ≤ b) (pos : ∀ i ∈ Q, 0 ≤ x i)\n    (bound : ∀ D ⊆ A, ∀ E ⊆ Q, |h D E| ≤ if E = ∅ then (1:ℝ)+D.card else C^E.card)\n    (zero : ∀ E ⊆ Q, 1 < A.sum x + E.sum x → h A E = 0) :\n    let S := fun E : Finset ℕ => cheapFaces A x (1-E.sum x)\n    let F := ∑ E ∈ Q.powerset, ∑ D ∈ S E, maskDelta (fun T => h T E) D\n    let H := ∑ E ∈ Q.powerset, h A E\n    (A.sum x + Q.sum x ≤ 1 → F = H) ∧\n    |F-H| ≤ ∑ E ∈ Q.powerset, ∑ D ∈ (S E).filter (fun D => 1-E.sum x-b < D.sum x),\n      4^D.card*C^E.card",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.slice_boundary"
+    ],
+    "commit": "83e4515d7e3ef8ced304b27294077a58c263ad03",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49088899326",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   {
@@ -4825,9 +4888,16 @@
     "source": "reports/05-global/erdos708-exact-budget-signed-envelope.md",
     "location": "§2, Theorem 1 (3)",
     "statement": "theorem budget_coefficient (D E : Finset ℕ) (x : ℕ → ℝ) (b C : ℝ)\n    (h : Finset ℕ → ℝ) (cp : 1 ≤ C) (bp : b < 1)\n    (bound : ∀ A ⊆ D, |h A| ≤ if E = ∅ then (1:ℝ)+A.card else C^E.card) :\n    |if D.sum x + E.sum x ≤ 1 then\n        maskDelta h D - (if 1-b < D.sum x + E.sum x then 4^D.card*C^E.card else 0)\n      else 0| ≤ (max 7 (2*C))^(D.card+E.card)",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.cheap_mask_bound"
+    ],
+    "commit": "83e4515d7e3ef8ced304b27294077a58c263ad03",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49088899326",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   {
@@ -4836,9 +4906,16 @@
     "source": "reports/05-global/erdos708-exact-budget-signed-envelope.md",
     "location": "§2, Theorem 1, target inequality",
     "statement": "theorem exact_budget_minorant (A Q : Finset ℕ) (x : ℕ → ℝ) (b C U : ℝ)\n    (h : Finset ℕ → Finset ℕ → ℝ) (cp : 1 ≤ C)\n    (cheap : ∀ i ∈ A, 0 ≤ x i ∧ x i ≤ b) (pos : ∀ i ∈ Q, 0 ≤ x i)\n    (bound : ∀ D ⊆ A, ∀ E ⊆ Q, |h D E| ≤ if E = ∅ then (1:ℝ)+D.card else C^E.card)\n    (zero : ∀ E ⊆ Q, 1 < A.sum x + E.sum x → h A E = 0)\n    (target : ∑ E ∈ Q.powerset, h A E ≤ U) :\n    let S := fun E : Finset ℕ => cheapFaces A x (1-E.sum x)\n    (∑ E ∈ Q.powerset, ∑ D ∈ S E, maskDelta (fun T => h T E) D) -\n      (∑ E ∈ Q.powerset, ∑ D ∈ (S E).filter (fun D => 1-E.sum x-b < D.sum x),\n        4^D.card*C^E.card) ≤ U",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.exact_budget_boundary"
+    ],
+    "commit": "83e4515d7e3ef8ced304b27294077a58c263ad03",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49088899326",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   {
@@ -4847,9 +4924,16 @@
     "source": "reports/02-density/erdos708_heavy_optima.md",
     "location": "§2, demand for a heavy prime",
     "statement": "theorem heavy_demand (P A I : Finset ℕ) (v : ℕ → ℕ → ℝ) (w : ℕ → ℝ)\n    (pos : ∀ b ∈ I, ∀ i ∈ P, 0 ≤ v b i) (wp : ∀ i ∈ P, 0 ≤ w i)\n    (opt : ∀ u : ℕ → ℝ, (∀ i ∈ P, 0 ≤ u i ∧ u i ≤ w i) →\n      objective A I (load P v u) ≤ objective A I (load P v w))\n    (p : ℕ) (hp : p ∈ P) (heavy : 1/2 < w p)\n    (T : Finset ℕ) (sub : T ⊆ I)\n    (two : ∀ b ∈ T, 1 ≤ v b p ∧ ∃ q ∈ P, q ≠ p ∧ 1/2 < w q ∧ 1 ≤ v b q) :\n    (T.card:ℝ) ≤ ∑ a ∈ A, v a p",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.lowering_prices"
+    ],
+    "commit": "83e4515d7e3ef8ced304b27294077a58c263ad03",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49088899326",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   {
@@ -4858,8 +4942,15 @@
     "source": "reports/02-density/erdos708_profile_compensation.md",
     "location": "§1, identity (2)",
     "statement": "theorem residual_budget_saving (I : Finset ℕ) (C : Set (ℕ → ℝ)) (m : ℕ → ℝ)\n    (K L : ℝ) (attained : ∃ x ∈ C, (∑ b ∈ I, (1-m b)*x b) = L)\n    (minimum : ∀ x ∈ C, L ≤ ∑ b ∈ I, (1-m b)*x b) :\n    IsGreatest ((fun x : ℕ → ℝ => (∑ b ∈ I, m b*x b) - (I.sum x-K)) '' C) (K-L)",
-    "status": "UNVERIFIED",
-    "dependencies": []
+    "status": "FORMALLY VERIFIED",
+    "dependencies": [],
+    "commit": "83e4515d7e3ef8ced304b27294077a58c263ad03",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49088899326",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   {
     "id": "Erdos708.cheap_mask_bound",
@@ -4867,8 +4958,15 @@
     "source": "reports/05-global/erdos708-exact-budget-signed-envelope.md",
     "location": "§2, pre-correction coefficient bound",
     "statement": "theorem cheap_mask_bound (g : Finset ℕ → ℝ) (D : Finset ℕ) (c : ℝ) (pc : 0 ≤ c)\n    (bound : ∀ A ⊆ D, |g A| ≤ ((A.card:ℝ)+1)*c) :\n    |maskDelta g D| ≤ 3^D.card*c",
-    "status": "UNVERIFIED",
-    "dependencies": []
+    "status": "FORMALLY VERIFIED",
+    "dependencies": [],
+    "commit": "83e4515d7e3ef8ced304b27294077a58c263ad03",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49088899326",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   {
     "id": "Erdos708.grouped_hall_assignment",
@@ -4876,8 +4974,15 @@
     "source": "reports/01-coverings/REPORT.md",
     "location": "§1, grouped Hall criterion",
     "statement": "theorem grouped_hall_assignment {ι α β : Type*} [Finite ι] [DecidableEq α] [DecidableEq β]\n    (J : Finset β) (group : ι → β) (V : ι → Finset α) (r : β → ℝ)\n    (inside : ∀ i, group i ∈ J) (pos : ∀ j ∈ J, 0 ≤ r j) (budget : J.sum r ≤ 1)\n    (localBound : ∀ j ∈ J, ∀ T : Finset ι, (∀ i ∈ T, group i = j) →\n      (T.card:ℝ) ≤ r j * (T.biUnion V).card) :\n    ∃ f : ι → α, Function.Injective f ∧ ∀ i, f i ∈ V i",
-    "status": "UNVERIFIED",
-    "dependencies": []
+    "status": "FORMALLY VERIFIED",
+    "dependencies": [],
+    "commit": "83e4515d7e3ef8ced304b27294077a58c263ad03",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49088899326",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   {
     "id": "Erdos708.robust_certificate_transfer",
@@ -4885,9 +4990,16 @@
     "source": "reports/04-certificates/erdos708-moment-projection-and-fractional-variance.md",
     "location": "§3, (13), insertion of a boxed certificate",
     "statement": "theorem robust_certificate_transfer (M : R → D → ℝ) (a c : D → ℝ)\n    (μ ν L U loss : R → ℝ) (mp : 0 ≤ μ) (np : 0 ≤ ν)\n    (box : ∀ d, |a d| ≤ c d)\n    (src : ∀ r, 0 < μ r → L r - loss r ≤ maskEval M a r)\n    (dst : ∀ r, maskEval M a r ≤ U r) :\n    (∑ r, μ r * L r) - ∑ r, μ r * loss r ≤\n      (∑ r, ν r * U r) + momentPenalty M c μ ν",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.mask_moment_pairing"
+    ],
+    "commit": "83e4515d7e3ef8ced304b27294077a58c263ad03",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49088899326",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   {
@@ -4896,10 +5008,17 @@
     "source": "reports/04-certificates/erdos708-moment-projection-and-fractional-variance.md",
     "location": "§5, (17) from (15)–(16)",
     "statement": "theorem variance_robust_of_certificate (M : R → D → ℝ) (I : R → J → ℝ)\n    (a : D → ℝ) (w : J → ℝ) (μ ν L U : R → ℝ) (mp : 0 ≤ μ) (np : 0 ≤ ν)\n    (box : ∀ d, |a d| ≤ 1)\n    (src : ∀ r, 0 < μ r → L r - 1/2 * (∑ j, w j*(1-w j)*I r j) ≤ maskEval M a r)\n    (dst : ∀ r, maskEval M a r ≤ U r) :\n    (∑ r, μ r * L r) ≤ (∑ r, ν r * U r) +\n      (∑ d, |maskMoment M μ d - maskMoment M ν d|) +\n      1/2 * ∑ j, w j*(1-w j)*maskMoment I μ j",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.mask_moment_pairing",
       "Erdos708.robust_certificate_transfer"
+    ],
+    "commit": "83e4515d7e3ef8ced304b27294077a58c263ad03",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49088899326",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   {
@@ -4908,7 +5027,14 @@
     "source": "reports/04-certificates/erdos708-moment-projection-and-fractional-variance.md",
     "location": "§4, six-label slack-pair obstruction",
     "statement": "theorem binary_link_obstruction :\n    ¬ ∃ a : ℕ → ℝ,\n      let H := fun b : ℕ => ∑ d ∈ (range 64).filter (fun d => linkCost d ≤ 26),\n        if (d &&& b) = d then a d else 0\n      (∀ b : ℕ, b < 64 → linkCost b ≤ 26 → 2 ≤ linkRank b → 1 ≤ H b) ∧\n      (∀ b : ℕ, b < 64 → H b ≤ if b = 0 then 0 else 1)",
-    "status": "UNVERIFIED",
-    "dependencies": []
+    "status": "FORMALLY VERIFIED",
+    "dependencies": [],
+    "commit": "83e4515d7e3ef8ced304b27294077a58c263ad03",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49088899326",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   }
 ]

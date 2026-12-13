@@ -1,0 +1,871 @@
+[
+  {
+    "id": "REPORT-1",
+    "source": "reports/01-coverings/REPORT.md",
+    "location": "§1",
+    "result": "Grouped Hall criterion after reservation",
+    "status": "FORMALLY VERIFIED",
+    "declarations": [
+      "Erdos708.grouped_hall_assignment"
+    ],
+    "limitations": ""
+  },
+  {
+    "id": "REPORT-2",
+    "source": "reports/01-coverings/REPORT.md",
+    "location": "§§1–4",
+    "result": "Bounded cofactor groups and joint placement. Cycle deletion and support-width bounds",
+    "status": "UNVERIFIED",
+    "declarations": [],
+    "limitations": "Uniform Hall slack for semiprime families, the acyclic placement argument and chain decomposition remain."
+  },
+  {
+    "id": "bounded-prime-factors-1",
+    "source": "reports/01-coverings/bounded-prime-factors.md",
+    "location": "§2",
+    "result": "Greedy factor splitting, shared-prime LCM and composite size",
+    "status": "FORMALLY VERIFIED",
+    "declarations": [
+      "Erdos708.prime_factor_split",
+      "Erdos708.conflicting_lcm_le",
+      "Erdos708.composite_label_cube"
+    ],
+    "limitations": ""
+  },
+  {
+    "id": "bounded-prime-factors-2",
+    "source": "reports/01-coverings/bounded-prime-factors.md",
+    "location": "§§3–6",
+    "result": "Fixed prime-factor rank",
+    "status": "PARTIALLY VERIFIED",
+    "declarations": [
+      "Erdos708.divisible_label_count"
+    ],
+    "limitations": "Still need the uniform few-factor count, conflict sum and local lemma application."
+  },
+  {
+    "id": "erdos708-interval-transport-1",
+    "source": "reports/01-coverings/erdos708-interval-transport.md",
+    "location": "§2",
+    "result": "Completion via deficits",
+    "status": "FORMALLY VERIFIED",
+    "declarations": [
+      "Erdos708.tau_le_deficit_cost"
+    ],
+    "limitations": ""
+  },
+  {
+    "id": "erdos708-interval-transport-2",
+    "source": "reports/01-coverings/erdos708-interval-transport.md",
+    "location": "§§3–5",
+    "result": "Composite placement, obstruction and almost-all shifts",
+    "status": "UNVERIFIED",
+    "declarations": [],
+    "limitations": "The simultaneous placement and exceptional-shift estimates remain."
+  },
+  {
+    "id": "erdos708-joint-cover-33-200-1",
+    "source": "reports/01-coverings/erdos708-joint-cover-33-200.md",
+    "location": "§§3–7,10",
+    "result": "Joint covering at exponent 33/200",
+    "status": "UNVERIFIED",
+    "declarations": [],
+    "limitations": "The two target certificates, source balance and extension frequencies have no combined Lean proof."
+  },
+  {
+    "id": "erdos708-power-level-cover-1",
+    "source": "reports/01-coverings/erdos708-power-level-cover.md",
+    "location": "§1",
+    "result": "Prime-power deficit formula",
+    "status": "FORMALLY VERIFIED",
+    "declarations": [
+      "Erdos708.H_deficit_formula"
+    ],
+    "limitations": ""
+  },
+  {
+    "id": "erdos708-power-level-cover-2",
+    "source": "reports/01-coverings/erdos708-power-level-cover.md",
+    "location": "§§1–6",
+    "result": "Large-M cover and cubic case",
+    "status": "FORMALLY VERIFIED",
+    "declarations": [
+      "Erdos708.signedH_largeM_asymptotic",
+      "Erdos708.signedH_le_two_sub_one_of_cube"
+    ],
+    "limitations": ""
+  },
+  {
+    "id": "erdos708-power-level-cover-3",
+    "source": "reports/01-coverings/erdos708-power-level-cover.md",
+    "location": "§§7–8",
+    "result": "Lower growth regimes and separation of level coverage from product divisibility",
+    "status": "UNVERIFIED",
+    "declarations": [],
+    "limitations": "The obstruction and separation examples need independent source matches."
+  },
+  {
+    "id": "erdos708-rank-three-2026-11-27-1",
+    "source": "reports/01-coverings/erdos708-rank-three-2026-11-27.md",
+    "location": "§§2–5",
+    "result": "Rank-three certificate and transfer",
+    "status": "PARTIALLY VERIFIED",
+    "declarations": [
+      "Erdos708.product_lp_duality"
+    ],
+    "limitations": "The LP foundation does not verify the three-label certificate or its mean transfer."
+  },
+  {
+    "id": "four-prime-lll-1",
+    "source": "reports/01-coverings/four-prime-lll.md",
+    "location": "§§1–3",
+    "result": "Four-prime local lemma",
+    "status": "UNVERIFIED",
+    "declarations": [],
+    "limitations": "The kernel graph, actual intersection criterion and four-prime application remain."
+  },
+  {
+    "id": "group-deficit-and-repair-1",
+    "source": "reports/01-coverings/group-deficit-and-repair.md",
+    "location": "§1",
+    "result": "Two-block estimates shared with the bounded-rank report",
+    "status": "FORMALLY VERIFIED",
+    "declarations": [
+      "Erdos708.prime_factor_split",
+      "Erdos708.conflicting_lcm_le",
+      "Erdos708.composite_label_cube"
+    ],
+    "limitations": ""
+  },
+  {
+    "id": "group-deficit-and-repair-2",
+    "source": "reports/01-coverings/group-deficit-and-repair.md",
+    "location": "§§2–5",
+    "result": "Group loss, independent-assignment counterexample and composite repair",
+    "status": "UNVERIFIED",
+    "declarations": [],
+    "limitations": "A deficit formula alone does not give the group loss bound or its counterexample."
+  },
+  {
+    "id": "growing-prime-factors-1",
+    "source": "reports/01-coverings/growing-prime-factors.md",
+    "location": "§§2–6",
+    "result": "Growing ranks and exceptional high-rank rows",
+    "status": "PARTIALLY VERIFIED",
+    "declarations": [
+      "Erdos708.prime_factor_split"
+    ],
+    "limitations": "The uniform arithmetic count and conflict estimates with variable rank remain."
+  },
+  {
+    "id": "Erdos708-report-2026-11-26-1",
+    "source": "reports/02-density/Erdos708-report-2026-11-26.pdf",
+    "location": "PDF pp. 1–11",
+    "result": "Explicit dense band, price localization and 4/3 audit",
+    "status": "UNVERIFIED",
+    "declarations": [],
+    "limitations": "The asymptotic dense extension does not certify the numerical constants in this PDF."
+  },
+  {
+    "id": "erdos708-density-and-shifts-1",
+    "source": "reports/02-density/erdos708-density-and-shifts.md",
+    "location": "§§1–2",
+    "result": "Strict dense extension",
+    "status": "FORMALLY VERIFIED",
+    "declarations": [
+      "Erdos708.strict_dense_extension"
+    ],
+    "limitations": ""
+  },
+  {
+    "id": "erdos708-density-and-shifts-2",
+    "source": "reports/02-density/erdos708-density-and-shifts.md",
+    "location": "§3",
+    "result": "Polynomial endpoint and period shifts",
+    "status": "FORMALLY VERIFIED",
+    "declarations": [
+      "Erdos708.H_polynomial_shift_asymptotic",
+      "Erdos708.H_polynomial_shift_periodic"
+    ],
+    "limitations": ""
+  },
+  {
+    "id": "erdos708-density-and-shifts-3",
+    "source": "reports/02-density/erdos708-density-and-shifts.md",
+    "location": "LP",
+    "result": "Product LP duality and rounding",
+    "status": "FORMALLY VERIFIED",
+    "declarations": [
+      "Erdos708.product_lp_duality",
+      "Erdos708.product_lp_sandwich"
+    ],
+    "limitations": ""
+  },
+  {
+    "id": "erdos708-global-synthesis-1",
+    "source": "reports/02-density/erdos708-global-synthesis.md",
+    "location": "§§3–9",
+    "result": "Joint relative comparison, compensation regimes and quantitative inverse theorem",
+    "status": "UNVERIFIED",
+    "declarations": [],
+    "limitations": "The relative comparison, rough-rank deletion and counterexamples need proofs in their stated regimes."
+  },
+  {
+    "id": "erdos708-residue-certificates-1",
+    "source": "reports/02-density/erdos708-residue-certificates.md",
+    "location": "§1",
+    "result": "Arithmetic shift certificates",
+    "status": "FORMALLY VERIFIED",
+    "declarations": [
+      "Erdos708.tau_residue_certificate_asymptotic"
+    ],
+    "limitations": ""
+  },
+  {
+    "id": "erdos708-residue-certificates-2",
+    "source": "reports/02-density/erdos708-residue-certificates.md",
+    "location": "§2",
+    "result": "Stability and square-root consequence",
+    "status": "FORMALLY VERIFIED",
+    "declarations": [
+      "Erdos708.weighted_stability",
+      "Erdos708.weighted_stability_sqrt"
+    ],
+    "limitations": ""
+  },
+  {
+    "id": "erdos708-residue-certificates-3",
+    "source": "reports/02-density/erdos708-residue-certificates.md",
+    "location": "§2",
+    "result": "Overlapping tests",
+    "status": "FORMALLY VERIFIED",
+    "declarations": [
+      "Erdos708.overlap_corollary"
+    ],
+    "limitations": ""
+  },
+  {
+    "id": "erdos708_dense_reserve-1",
+    "source": "reports/02-density/erdos708_dense_reserve.md",
+    "location": "§§3–7,9",
+    "result": "Dense reserve, integer matching and mixed triples",
+    "status": "UNVERIFIED",
+    "declarations": [],
+    "limitations": "The per-row savings, almost-permutation matching and explicit exponent remain."
+  },
+  {
+    "id": "erdos708_heavy_optima-1",
+    "source": "reports/02-density/erdos708_heavy_optima.md",
+    "location": "§2",
+    "result": "Price reduction and demand for a heavy prime",
+    "status": "FORMALLY VERIFIED",
+    "declarations": [
+      "Erdos708.lowering_prices",
+      "Erdos708.heavy_demand"
+    ],
+    "limitations": ""
+  },
+  {
+    "id": "erdos708_heavy_optima-2",
+    "source": "reports/02-density/erdos708_heavy_optima.md",
+    "location": "§§1,3–5",
+    "result": "Heavy reciprocal mass, sharpness examples and quantile estimate",
+    "status": "PARTIALLY VERIFIED",
+    "declarations": [
+      "Erdos708.lowering_prices",
+      "Erdos708.heavy_demand"
+    ],
+    "limitations": "The higher moment bounds and extremal examples remain."
+  },
+  {
+    "id": "erdos708_profile_compensation-1",
+    "source": "reports/02-density/erdos708_profile_compensation.md",
+    "location": "§1 (2)",
+    "result": "Budget saving at an attained discounted minimum",
+    "status": "FORMALLY VERIFIED",
+    "declarations": [
+      "Erdos708.residual_budget_saving"
+    ],
+    "limitations": ""
+  },
+  {
+    "id": "erdos708_profile_compensation-2",
+    "source": "reports/02-density/erdos708_profile_compensation.md",
+    "location": "§§1–5,7",
+    "result": "Residual dual decomposition, compensation and its limitation",
+    "status": "UNVERIFIED",
+    "declarations": [],
+    "limitations": "Discounted LP duality, profile transfer and the counterexample remain."
+  },
+  {
+    "id": "erdos708_terminal_synthesis-1",
+    "source": "reports/02-density/erdos708_terminal_synthesis.md",
+    "location": "§§2–7",
+    "result": "Terminal cofactor compression, gluing and mixed residual",
+    "status": "UNVERIFIED",
+    "declarations": [],
+    "limitations": "Cofactor compression and its limits do not follow from prime-power rounding."
+  },
+  {
+    "id": "erdos708-anchor-family-transfer-1",
+    "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
+    "location": "§2 (3)",
+    "result": "Uniform asymptotic sieve at the long threshold",
+    "status": "FORMALLY VERIFIED",
+    "declarations": [
+      "Erdos708.anchor_sieve_asymptotic",
+      "Erdos708.real_window_sieve"
+    ],
+    "limitations": ""
+  },
+  {
+    "id": "erdos708-anchor-family-transfer-2",
+    "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
+    "location": "§3 Lemma 3",
+    "result": "Rank pruning and negligible omitted load",
+    "status": "FORMALLY VERIFIED",
+    "declarations": [
+      "Erdos708.anchor_rank_tail",
+      "Erdos708.anchor_omitted_load"
+    ],
+    "limitations": ""
+  },
+  {
+    "id": "erdos708-anchor-family-transfer-3",
+    "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
+    "location": "§4 (8)",
+    "result": "Finite transfer from single and pair counts",
+    "status": "CONDITIONALLY VERIFIED",
+    "declarations": [
+      "Erdos708.anchor_family_transfer_of_bank_bounds"
+    ],
+    "limitations": "Assumes the single-bank lower bound and long-pair upper bound for the actual banks."
+  },
+  {
+    "id": "erdos708-anchor-family-transfer-4",
+    "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
+    "location": "§§2–4",
+    "result": "Theorem 4 for exact profiles",
+    "status": "PARTIALLY VERIFIED",
+    "declarations": [
+      "Erdos708.anchor_single_bank",
+      "Erdos708.anchor_family_transfer_of_bank_bounds"
+    ],
+    "limitations": "Need upper sieve (2) at H ≥ U and exact-profile quotient identities. The singleton estimate uses the residual witness."
+  },
+  {
+    "id": "erdos708-anchor-family-transfer-5",
+    "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
+    "location": "§§3,5–9",
+    "result": "Residual tail, rooted compensation, weighted hypergraph and localization",
+    "status": "UNVERIFIED",
+    "declarations": [],
+    "limitations": "The conditional tail (5) requires (2). The penalty, hypergraph and two-prime obstruction remain separate."
+  },
+  {
+    "id": "erdos708-capped-prime-power-atoms-1",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§2",
+    "result": "Capping by prime",
+    "status": "FORMALLY VERIFIED",
+    "declarations": [
+      "Erdos708.objective_le_capped"
+    ],
+    "limitations": ""
+  },
+  {
+    "id": "erdos708-capped-prime-power-atoms-2",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§§3–11",
+    "result": "Full-atom transfer",
+    "status": "UNVERIFIED",
+    "declarations": [],
+    "limitations": "The exact atom sieve, root family, rare exclusions and hinge comparison remain."
+  },
+  {
+    "id": "erdos708-density-adaptive-square-root-1",
+    "source": "reports/03-transfer/erdos708-density-adaptive-square-root.md",
+    "location": "§§1–9",
+    "result": "Density-adaptive square-root transfer",
+    "status": "UNVERIFIED",
+    "declarations": [],
+    "limitations": "Need uniform profile counts, pool separation, second-maximum and family payments."
+  },
+  {
+    "id": "erdos708-exact-prefix-antichain-1",
+    "source": "reports/03-transfer/erdos708-exact-prefix-antichain.md",
+    "location": "§3",
+    "result": "Finite layer comparison for exact prefixes",
+    "status": "CONDITIONALLY VERIFIED",
+    "declarations": [
+      "Erdos708.prefix_bank_transfer"
+    ],
+    "limitations": "Requires source coverage, pairwise disjoint target banks, target threshold membership and a common relative count factor at every level."
+  },
+  {
+    "id": "erdos708-exact-prefix-antichain-2",
+    "source": "reports/03-transfer/erdos708-exact-prefix-antichain.md",
+    "location": "§§2–4",
+    "result": "Exact-prefix asymptotic transfer and residual",
+    "status": "PARTIALLY VERIFIED",
+    "declarations": [
+      "Erdos708.prefix_bank_transfer"
+    ],
+    "limitations": "Need the relative bank sieve, shortest-prefix construction, negligible error and saturated contribution."
+  },
+  {
+    "id": "erdos708-gap-removal-1",
+    "source": "reports/03-transfer/erdos708-gap-removal.md",
+    "location": "§§3–10",
+    "result": "Gap removal",
+    "status": "UNVERIFIED",
+    "declarations": [],
+    "limitations": "One-sided sieve comparison, smooth reserve, fixed-rank comparison and the negative example remain."
+  },
+  {
+    "id": "erdos708-joint-load-transfer-1",
+    "source": "reports/03-transfer/erdos708-joint-load-transfer.md",
+    "location": "§§2–6",
+    "result": "Joint load transfer A–D and obstruction",
+    "status": "UNVERIFIED",
+    "declarations": [],
+    "limitations": "The expanded core, incremental penalty, anchor and forest transfers need separate proofs."
+  },
+  {
+    "id": "erdos708-logarithmic-template-transfer-1",
+    "source": "reports/03-transfer/erdos708-logarithmic-template-transfer.md",
+    "location": "§§2–9,11",
+    "result": "Logarithmic templates",
+    "status": "UNVERIFIED",
+    "declarations": [],
+    "limitations": "The split, rare-prefix sieve, template comparison and support refinement remain."
+  },
+  {
+    "id": "erdos708-mixed-anchor-compensation-1",
+    "source": "reports/03-transfer/erdos708-mixed-anchor-compensation.md",
+    "location": "§§1–9",
+    "result": "Mixed anchors and compensation",
+    "status": "UNVERIFIED",
+    "declarations": [],
+    "limitations": "The counterexample, mixed conditional tail, two-block lemma and rank elimination remain."
+  },
+  {
+    "id": "erdos708-relative-prefix-compression-1",
+    "source": "reports/03-transfer/erdos708-relative-prefix-compression.md",
+    "location": "§§2–7",
+    "result": "Relative prefix compression",
+    "status": "UNVERIFIED",
+    "declarations": [],
+    "limitations": "Multiplicative compression, mixed-rank bound, extended range and counterexamples remain."
+  },
+  {
+    "id": "erdos708-rooted-short-bank-transfer-1",
+    "source": "reports/03-transfer/erdos708-rooted-short-bank-transfer.md",
+    "location": "§§1–4",
+    "result": "Rooted short banks",
+    "status": "UNVERIFIED",
+    "declarations": [],
+    "limitations": "Adaptive sieve, actual penalty, logarithmic consequence and comparison obstruction remain."
+  },
+  {
+    "id": "erdos708-second-maximum-payment-1",
+    "source": "reports/03-transfer/erdos708-second-maximum-payment.md",
+    "location": "§§2–8",
+    "result": "Second-maximum payment",
+    "status": "UNVERIFIED",
+    "declarations": [],
+    "limitations": "Need relative counts and simultaneous payments from the three budgets."
+  },
+  {
+    "id": "erdos708-significant-rank-separation-1",
+    "source": "reports/03-transfer/erdos708-significant-rank-separation.md",
+    "location": "§§2–8,10",
+    "result": "Significant-rank separation",
+    "status": "UNVERIFIED",
+    "declarations": [],
+    "limitations": "The significant and total rank bounds, rare separation, fixed-power compression and price tail remain."
+  },
+  {
+    "id": "erdos708-slow-density-and-fixed-gap-1",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§2",
+    "result": "Capped mean and subset entropy for finite cutoffs",
+    "status": "FORMALLY VERIFIED",
+    "declarations": [
+      "Erdos708.capped_mean_and_entropy"
+    ],
+    "limitations": ""
+  },
+  {
+    "id": "erdos708-slow-density-and-fixed-gap-2",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§§3–8,11",
+    "result": "Slowly vanishing density",
+    "status": "PARTIALLY VERIFIED",
+    "declarations": [
+      "Erdos708.capped_mean_and_entropy"
+    ],
+    "limitations": "Need the distinct sieve scale with relative error O(B⁻⁹⁰), saturated profiles, rare pools, rank pruning and ordered boundary terms."
+  },
+  {
+    "id": "erdos708-slow-density-and-fixed-gap-3",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§§9–11",
+    "result": "Fixed-gap price floor and inverse theorem",
+    "status": "UNVERIFIED",
+    "declarations": [],
+    "limitations": "The diffuse-price reduction and second-largest-prime inverse estimate remain."
+  },
+  {
+    "id": "erdos708-stopping-prefix-transfer-1",
+    "source": "reports/03-transfer/erdos708-stopping-prefix-transfer.md",
+    "location": "§§2–5",
+    "result": "Stopping-prefix comparison",
+    "status": "UNVERIFIED",
+    "declarations": [],
+    "limitations": "Threshold-dependent exclusions require their own integral estimate. The fixed-family calculation is insufficient."
+  },
+  {
+    "id": "erdos708-dense-signed-four-factor-1",
+    "source": "reports/04-certificates/erdos708-dense-signed-four-factor.md",
+    "location": "§2 Lemma 1",
+    "result": "Signed marginal target inequality, arbitrary target rank",
+    "status": "FORMALLY VERIFIED",
+    "declarations": [
+      "Erdos708.signed_marginal_minorant"
+    ],
+    "limitations": ""
+  },
+  {
+    "id": "erdos708-dense-signed-four-factor-2",
+    "source": "reports/04-certificates/erdos708-dense-signed-four-factor.md",
+    "location": "§§3–6",
+    "result": "Four-factor source comparison and inverse localization",
+    "status": "PARTIALLY VERIFIED",
+    "declarations": [
+      "Erdos708.signed_marginal_minorant"
+    ],
+    "limitations": "The source inequality, uniform arithmetic transfer, five-factor term and obstruction still need Lean proofs."
+  },
+  {
+    "id": "erdos708-dense-signed-four-factor-3",
+    "source": "reports/04-certificates/erdos708-dense-signed-four-factor.md",
+    "location": "§7",
+    "result": "General feasible-monomial existence conjecture",
+    "status": "OPEN",
+    "declarations": [],
+    "limitations": "Open in the report."
+  },
+  {
+    "id": "erdos708-feasible-monomial-moment-duality-1",
+    "source": "reports/04-certificates/erdos708-feasible-monomial-moment-duality.md",
+    "location": "§1 Proposition 1",
+    "result": "Automatic norm bound for feasible certificates",
+    "status": "FORMALLY VERIFIED",
+    "declarations": [
+      "Erdos708.automatic_certificate_norm"
+    ],
+    "limitations": ""
+  },
+  {
+    "id": "erdos708-feasible-monomial-moment-duality-2",
+    "source": "reports/04-certificates/erdos708-feasible-monomial-moment-duality.md",
+    "location": "§§2–6",
+    "result": "Exact unboxed duality, ordered union sieves, binary and mixed certificates",
+    "status": "UNVERIFIED",
+    "declarations": [],
+    "limitations": "The converse via Farkas, ordered stopping parity, mixed case and marginal obstruction remain."
+  },
+  {
+    "id": "erdos708-global-high-moment-cone-1",
+    "source": "reports/04-certificates/erdos708-global-high-moment-cone.md",
+    "location": "§2 Theorem 1",
+    "result": "High-only equivalence",
+    "status": "PARTIALLY VERIFIED",
+    "declarations": [
+      "Erdos708.low_face_vanishing"
+    ],
+    "limitations": "The low coefficients vanish. Simultaneous correction of low moments and the unboxed converse remain."
+  },
+  {
+    "id": "erdos708-global-high-moment-cone-2",
+    "source": "reports/04-certificates/erdos708-global-high-moment-cone.md",
+    "location": "§§3–4",
+    "result": "Low-face augmentation, global cone and ratio optimum",
+    "status": "UNVERIFIED",
+    "declarations": [],
+    "limitations": "Need completion with unchanged high discrepancies and exact source inversion."
+  },
+  {
+    "id": "erdos708-global-high-moment-cone-3",
+    "source": "reports/04-certificates/erdos708-global-high-moment-cone.md",
+    "location": "§5 Theorem 3",
+    "result": "Global gluing with bounded interface weight",
+    "status": "FORMALLY VERIFIED",
+    "declarations": [
+      "Erdos708.global_certificate_gluing"
+    ],
+    "limitations": ""
+  },
+  {
+    "id": "erdos708-global-high-moment-cone-4",
+    "source": "reports/04-certificates/erdos708-global-high-moment-cone.md",
+    "location": "§§6–8",
+    "result": "Binary, fixed-order and diagonal obstructions",
+    "status": "UNVERIFIED",
+    "declarations": [],
+    "limitations": "The separate extremal constructions have no Lean matches."
+  },
+  {
+    "id": "erdos708-interaction-repair-and-canonical-obstruction-1",
+    "source": "reports/04-certificates/erdos708-interaction-repair-and-canonical-obstruction.md",
+    "location": "§§2–6",
+    "result": "Isolation, pair repair and canonical obstructions",
+    "status": "UNVERIFIED",
+    "declarations": [],
+    "limitations": "The simultaneous repair, pair formula, arithmetic comparison and both failure examples remain."
+  },
+  {
+    "id": "erdos708-moment-projection-and-fractional-variance-1",
+    "source": "reports/04-certificates/erdos708-moment-projection-and-fractional-variance.md",
+    "location": "§§2–3",
+    "result": "Uniform projection, free blocks and marginal lift",
+    "status": "PARTIALLY VERIFIED",
+    "declarations": [
+      "Erdos708.certificate_inversion"
+    ],
+    "limitations": "Inversion alone does not supply alternating projection signs or the good-link construction."
+  },
+  {
+    "id": "erdos708-moment-projection-and-fractional-variance-2",
+    "source": "reports/04-certificates/erdos708-moment-projection-and-fractional-variance.md",
+    "location": "§3 (13)",
+    "result": "Robust comparison from a boxed certificate",
+    "status": "CONDITIONALLY VERIFIED",
+    "declarations": [
+      "Erdos708.robust_certificate_transfer"
+    ],
+    "limitations": "Requires the pointwise target bound and source bound with residual (10), and the coefficient bound."
+  },
+  {
+    "id": "erdos708-moment-projection-and-fractional-variance-3",
+    "source": "reports/04-certificates/erdos708-moment-projection-and-fractional-variance.md",
+    "location": "§4",
+    "result": "Six-label binary slack-pair obstruction",
+    "status": "FORMALLY VERIFIED",
+    "declarations": [
+      "Erdos708.binary_link_obstruction"
+    ],
+    "limitations": ""
+  },
+  {
+    "id": "erdos708-moment-projection-and-fractional-variance-4",
+    "source": "reports/04-certificates/erdos708-moment-projection-and-fractional-variance.md",
+    "location": "§4",
+    "result": "Five-label order and rank-eight top-only obstructions",
+    "status": "UNVERIFIED",
+    "declarations": [],
+    "limitations": "These are different examples from the six-label moment witness."
+  },
+  {
+    "id": "erdos708-moment-projection-and-fractional-variance-5",
+    "source": "reports/04-certificates/erdos708-moment-projection-and-fractional-variance.md",
+    "location": "§5 (14)",
+    "result": "Fractional variance inequality in product form",
+    "status": "FORMALLY VERIFIED",
+    "declarations": [
+      "Erdos708.fractional_variance_bound"
+    ],
+    "limitations": ""
+  },
+  {
+    "id": "erdos708-moment-projection-and-fractional-variance-6",
+    "source": "reports/04-certificates/erdos708-moment-projection-and-fractional-variance.md",
+    "location": "§5 Theorem 3 (17)",
+    "result": "Variance-robust moment inequality",
+    "status": "CONDITIONALLY VERIFIED",
+    "declarations": [
+      "Erdos708.variance_robust_of_certificate"
+    ],
+    "limitations": "Requires the boxed pointwise certificate (15)–(16) for the incidence matrices. The binary construction and rounding-to-polynomial step remain."
+  },
+  {
+    "id": "erdos708-moment-projection-and-fractional-variance-7",
+    "source": "reports/04-certificates/erdos708-moment-projection-and-fractional-variance.md",
+    "location": "§6",
+    "result": "Arithmetic projection and variance consequences",
+    "status": "UNVERIFIED",
+    "declarations": [],
+    "limitations": "The uniform arithmetic error and inverse implication remain."
+  },
+  {
+    "id": "erdos708-overlap-compensation-1",
+    "source": "reports/04-certificates/erdos708-overlap-compensation.md",
+    "location": "§§2–7",
+    "result": "Anchored interpolation and overlap compensation",
+    "status": "UNVERIFIED",
+    "declarations": [],
+    "limitations": "The anchored uniform theorem, high-interface gluing, quadratic tax and fractional payment remain."
+  },
+  {
+    "id": "erdos708-xor-compensation-and-low-load-1",
+    "source": "reports/04-certificates/erdos708-xor-compensation-and-low-load.md",
+    "location": "§§2–7",
+    "result": "XOR compensation",
+    "status": "UNVERIFIED",
+    "declarations": [],
+    "limitations": "The critical suffix proof, XOR residual, no-gain theorem, extremal examples and arithmetic transfer remain."
+  },
+  {
+    "id": "erdos708-decomposition-rigidity-1",
+    "source": "reports/05-global/erdos708-decomposition-rigidity.md",
+    "location": "§§2–6",
+    "result": "Decomposition rigidity and cycle compensation",
+    "status": "UNVERIFIED",
+    "declarations": [],
+    "limitations": "The triple obstruction, giant-block bounds, hyperforest criterion and cycle payments remain."
+  },
+  {
+    "id": "erdos708-exact-budget-signed-envelope-1",
+    "source": "reports/05-global/erdos708-exact-budget-signed-envelope.md",
+    "location": "§2 Theorem 1",
+    "result": "Exact-budget lift, feasible equality, target inequality and coefficient bound",
+    "status": "FORMALLY VERIFIED",
+    "declarations": [
+      "Erdos708.exact_budget_boundary",
+      "Erdos708.exact_budget_minorant",
+      "Erdos708.budget_coefficient"
+    ],
+    "limitations": ""
+  },
+  {
+    "id": "erdos708-exact-budget-signed-envelope-2",
+    "source": "reports/05-global/erdos708-exact-budget-signed-envelope.md",
+    "location": "§§3–7",
+    "result": "Signed envelope, inverse bound and convex-order obstruction",
+    "status": "UNVERIFIED",
+    "declarations": [],
+    "limitations": "The boundary frequency, decorrelation and arithmetic example require separate proofs."
+  },
+  {
+    "id": "erdos708-laminar-dual-conditional-lifting-1",
+    "source": "reports/05-global/erdos708-laminar-dual-conditional-lifting.md",
+    "location": "§§2–7",
+    "result": "Laminar dual and conditional lifting",
+    "status": "UNVERIFIED",
+    "declarations": [],
+    "limitations": "The uncrossing, pair bound, signed obstruction, truncated complex and global lift remain."
+  },
+  {
+    "id": "erdos708-rooted-half-quadratic-triggers-1",
+    "source": "reports/05-global/erdos708-rooted-half-quadratic-triggers.md",
+    "location": "§1 Lemma 1",
+    "result": "Two-bin cost partition",
+    "status": "FORMALLY VERIFIED",
+    "declarations": [
+      "Erdos708.rooted_half_partition"
+    ],
+    "limitations": ""
+  },
+  {
+    "id": "erdos708-rooted-half-quadratic-triggers-2",
+    "source": "reports/05-global/erdos708-rooted-half-quadratic-triggers.md",
+    "location": "§§2–7",
+    "result": "Quadratic triggers, source majorants and low-load consequences",
+    "status": "UNVERIFIED",
+    "declarations": [],
+    "limitations": "The polynomial sandwich, outside rank estimates, triple constraint and scalar obstruction remain."
+  },
+  {
+    "id": "erdos708-stage4-higher-order-1",
+    "source": "reports/05-global/erdos708-stage4-higher-order.md",
+    "location": "§§2–7",
+    "result": "Higher-order certificates",
+    "status": "UNVERIFIED",
+    "declarations": [],
+    "limitations": "Source and target polynomials, shared optimization and conditional residuals remain."
+  },
+  {
+    "id": "erdos708-stage4-joint-threshold-duality-1",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§2 Lemma 1",
+    "result": "Arithmetic moments and uniform lower hinge",
+    "status": "FORMALLY VERIFIED",
+    "declarations": [
+      "Erdos708.arithmetic_moment_transfer",
+      "Erdos708.lower_hinge_transfer_uniform"
+    ],
+    "limitations": ""
+  },
+  {
+    "id": "erdos708-stage4-joint-threshold-duality-2",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3 Theorem 1",
+    "result": "Joint thresholds",
+    "status": "PARTIALLY VERIFIED",
+    "declarations": [
+      "Erdos708.threshold_reserve",
+      "Erdos708.lower_hinge_transfer_uniform"
+    ],
+    "limitations": "Missing marked factorial limit, ABT spacing law on the positive axis, shared marking and uniform integrability."
+  },
+  {
+    "id": "erdos708-stage4-joint-threshold-duality-3",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§§4.1–4.2",
+    "result": "Independent and deletion comparison obstructions",
+    "status": "UNVERIFIED",
+    "declarations": [],
+    "limitations": "Need the signed fourth-order and arithmetic heavy/light examples."
+  },
+  {
+    "id": "erdos708-stage4-joint-threshold-duality-4",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§4.3",
+    "result": "Abstract threshold gap and absence of positive feasible representation",
+    "status": "FORMALLY VERIFIED",
+    "declarations": [
+      "Erdos708.abstract_threshold_obstruction",
+      "Erdos708.abstract_no_positive_extension"
+    ],
+    "limitations": ""
+  },
+  {
+    "id": "erdos708-stage4-joint-threshold-duality-5",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§5 Theorem 2",
+    "result": "Global minimax for feasible quotas",
+    "status": "FORMALLY VERIFIED",
+    "declarations": [
+      "Erdos708.profile_global_minimax"
+    ],
+    "limitations": ""
+  },
+  {
+    "id": "erdos708-stage4-joint-threshold-duality-6",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§6 (11)",
+    "result": "Universal budget inequality",
+    "status": "OPEN",
+    "declarations": [],
+    "limitations": "Open in the source."
+  },
+  {
+    "id": "erdos708-stage4-mixed-certificates-1",
+    "source": "reports/05-global/erdos708-stage4-mixed-certificates.md",
+    "location": "§§2–7",
+    "result": "Mixed signed certificates",
+    "status": "UNVERIFIED",
+    "declarations": [],
+    "limitations": "Unit and near-unit price minorants, signed residual estimates and transfer remain."
+  },
+  {
+    "id": "erdos708-stage4-signed-transfer-1",
+    "source": "reports/05-global/erdos708-stage4-signed-transfer.md",
+    "location": "§§2–5",
+    "result": "Signed band transfer",
+    "status": "UNVERIFIED",
+    "declarations": [],
+    "limitations": "Selected-prime certificate, augmented band and the projection obstruction remain."
+  }
+]

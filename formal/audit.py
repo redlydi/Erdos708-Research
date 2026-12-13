@@ -32,6 +32,10 @@ for row in rows:
     axioms = matched[1].split(", ") if matched[1] else []
     if set(axioms) - allowed:
         raise SystemExit(f"Unexpected axioms for {row['id']}: {axioms}")
+    if row["status"] == "FORMALLY VERIFIED" and set(row["axioms"]) != set(axioms):
+        raise SystemExit(f"Registered axiom list differs for {row['id']}")
+    # The kernel checks the implication as stated. Application status is
+    # assessed separately in coverage.json, including any missing inputs.
     row.update(status="FORMALLY VERIFIED", axioms=axioms)
 # Record the local declaration graph, including private proof steps.
 graph_log = subprocess.check_output(

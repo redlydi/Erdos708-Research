@@ -209,3 +209,11 @@ The first batch covers the signed marginal target inequality, Boolean inversion 
 The second batch builds the grouped Hall criterion, heavy demand test, residual budget identity and exact-budget lift. The latter uses the original cost cutoff and the maximal-submask argument for the single correction. The coefficient theorem treats infeasible, empty and nonempty masks separately. The finite lift does not estimate the arithmetic frequency of boundary masks.
 
 The third batch checks the six-label obstruction by matching inclusion moments and deriving a contradiction for arbitrary real coefficients. The transfer implications (13) and (17) keep their pointwise certificate assumptions explicit. The mask-level matrix in these implications has one column per nonempty feasible monomial.
+
+## Strict audit for 83e4515
+
+[Lean CI](https://github.com/redlydi/Erdos708-Research/actions/runs/49088899326) agreed with local axiom reports on 286 declarations, including the 18 added in this audit. No new mathematical gap was established. The 13 non-open target milestones remain at ten complete and three partial.
+
+The [report index](docs/report-coverage.md) and [application register](formal/coverage.json) distinguish theorems checked as Lean statements from their application in the reports. The index groups overlapping results across all 46 reports. It does not certify that every unnamed argument was identified. The 614 intake records retain their original passage granularity. Status counts from these three layers must not be added.
+
+For an independent check, run `lake build`, `python3 formal/audit.py`, then `python3 formal/check_coverage.py`. Regenerate the table after changes to coverage.json with `python3 formal/check_coverage.py --write`. The four conditional rows specify the bank or certificate inputs needed to apply each implication. A successful CI run does not discharge these inputs.
