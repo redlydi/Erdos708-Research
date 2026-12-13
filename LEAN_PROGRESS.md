@@ -235,3 +235,5 @@ Added the original seven-label marginal threshold witness, finite convex-order e
 The finite compensation runner reported two tactic failures in the forest induction, repaired at c76c435 by explicitly adding the two hinge inequalities. The next module records the pointwise pair-correction proof, the exact isolated-mask decomposition and its simultaneous pointwise repair, and the canonical equality test for heavy prices. The ordered union-sieve bounds and support of the repair polynomials remain separate application inputs. Await kernel confirmation before assigning any new verified status.
 
 The low-moment batch CI exposed a reserved lambda binder and a missing ring normalization in the group common-level sum. Both are repaired without changing the mathematical assertions.
+
+Added the full finite equivalence between matching all moments and matching high moments, in the cardinality-ordered incidence-matrix form, and the residual objective identity. The high-only certificate existence via unboxed duality and the arithmetic lower bounds are still not asserted as complete.

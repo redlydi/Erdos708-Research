@@ -5390,5 +5390,33 @@
     "commit": null,
     "ci_run": null,
     "axioms": []
+  },
+  {
+    "id": "Erdos708.high_only_moment_comparison",
+    "lean_file": "Erdos708/LowMomentCompletion.lean",
+    "source": "reports/04-certificates/erdos708-global-high-moment-cone.md",
+    "location": "§2 Theorem 1 (a) iff (b), finite nonnegative measures with zero low-face objective",
+    "statement": "theorem high_only_moment_comparison (R S J H : Finset ℕ) (I : ℕ → ℕ → ℝ)\n    (L U : ℕ → ℝ) (js : J ⊆ S) (sr : S ⊆ R)\n    (diag : ∀ i, I i i = 1) (tri : ∀ i j, j < i → I i j = 0)\n    (high : ∀ i ∈ H, ∀ j ∈ J, I i j = 0)\n    (zero : ∀ j ∈ J, L j = 0 ∧ U j = 0) :\n    let valid := fun (μ ν : ℕ → ℝ) =>\n      (∀ j, 0 ≤ μ j ∧ 0 ≤ ν j) ∧ (∀ j ∉ S, μ j = 0)\n    let moment := fun (μ : ℕ → ℝ) i => ∑ j ∈ R, I i j*μ j\n    let comparison := fun (μ ν : ℕ → ℝ) =>\n      (∑ j ∈ R, μ j*L j) ≤ ∑ j ∈ R, ν j*U j\n    (∀ μ ν, valid μ ν → (∀ i ∈ J ∪ H, moment μ i = moment ν i) → comparison μ ν) ↔\n    (∀ μ ν, valid μ ν → (∀ i ∈ H, moment μ i = moment ν i) → comparison μ ν)",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.low_moment_completion"
+    ],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
+  },
+  {
+    "id": "Erdos708.residual_objective_split",
+    "lean_file": "Erdos708/LowMomentCompletion.lean",
+    "source": "reports/02-density/erdos708_profile_compensation.md",
+    "location": "§1, exact decomposition of the full residual-price objective before LP optimization",
+    "statement": "theorem residual_objective_split (A I : Finset ℕ) (X V : ℕ → ℝ)\n    (xp : ∀ b ∈ I, 0 ≤ X b) (vp : ∀ b ∈ I, 0 ≤ V b) :\n    objective A I (fun b => X b+V b) = objective A I V +\n      ((∑ a ∈ A, X a) - ∑ b ∈ I, max (X b-max (1-V b) 0) 0)",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.residual_hinge_split"
+    ],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
   }
 ]
