@@ -79,12 +79,13 @@ theorem selberg_square_upper (s H R : ℕ) (P : Finset ℕ) (w : ℕ → ℝ)
     have u := h.trans (mul_le_mul_of_nonneg_left err (mul_nonneg (abs_nonneg _) (abs_nonneg _)))
     rw [mul_one] at u
     dsimp [I] at u ⊢
+    simp only [div_eq_mul_inv] at u ⊢
     nlinarith only [u]
   have bound := sum_le_sum (fun d hd => sum_le_sum (point d hd))
   simp only [sum_add_distrib,← mul_sum] at bound
   have err : (∑ d ∈ D, |w d|) ≤ (R:ℝ)^2 := by
     have h := sum_le_sum (fun d (hd : d ∈ D) =>
-      (cap d hd).trans (by exact_mod_cast (mem_Icc.mp hd).2))
+      (cap d hd).trans (show (d:ℝ) ≤ (R:ℝ) by exact_mod_cast (mem_Icc.mp hd).2))
     simpa [D,Nat.card_Icc,pow_two] using h
   have err2 : (∑ d ∈ D, ∑ e ∈ D, |w d| * |w e|) ≤ (R:ℝ)^4 := by
     simp only [← mul_sum,← sum_mul]
@@ -92,6 +93,8 @@ theorem selberg_square_upper (s H R : ℕ) (P : Finset ℕ) (w : ℕ → ℝ)
     rw [← pow_two]
     exact t.trans_eq (by ring)
   rw [expand] at lower
+  simp only [← mul_sum] at err2
+  dsimp [I,D] at lower bound err2 ⊢
   linarith only [lower,bound,err2]
 
 theorem anchor_exact_profile_quotient (s M h d : ℕ) (P : Finset ℕ)
