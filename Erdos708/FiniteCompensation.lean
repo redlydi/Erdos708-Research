@@ -51,9 +51,10 @@ theorem forest_pointwise (J : Finset ℕ) (w : ℕ → ℝ)
     | none =>
       simp only [e]
       have h := forest_hinge_increment 0 (J.sum w) (w j) nn wj
-      norm_num at h
+      have h' : max (w j-1) 0 ≤ max (J.sum w+w j-1) 0 - max (J.sum w-1) 0 := by
+        simpa only [zero_add,show max ((0:ℝ)-1) 0 = 0 by norm_num,sub_zero] using h
       rw [add_comm (w j)]
-      linarith
+      simpa only [sub_add_cancel] using add_le_add h' prev
     | some p =>
       simp only [e]
       obtain ⟨pm,lt⟩ := order j (mem_insert_self _ _) p e
@@ -61,7 +62,7 @@ theorem forest_pointwise (J : Finset ℕ) (w : ℕ → ℝ)
       have h := forest_hinge_increment (w p) (J.sum w) (w j)
         (single_le_sum pos hp) wj
       rw [add_comm (w j)]
-      linarith
+      simpa only [sub_add_cancel] using add_le_add h prev
 
 theorem forest_cycle_obstruction :
     max ((3:ℝ)-1) 0 <
