@@ -8669,5 +8669,47 @@
     "axioms": [],
     "commit": null,
     "ci_run": null
+  },
+  {
+    "id": "Erdos708.uniform_projection_certificate",
+    "lean_file": "Erdos708/UniformProjection.lean",
+    "source": "reports/04-certificates/erdos708-moment-projection-and-fractional-variance.md",
+    "location": "§2 Theorem 1, uniform projection",
+    "statement": "theorem uniform_projection_certificate (P : Finset ℕ) (r : ℕ)\n    (l u : Finset ℕ → ℝ)\n    (bounds : ∀ B⊆P,0≤l B ∧ l B≤u B)\n    (mono : ∀ A⊆P,∀ B⊆P,A⊆B → u A≤u B)\n    (del : ∀ B⊆P,∀ i∈P,i∉B → l (insert i B)≤u B) :\n    ∃ a : Finset ℕ → ℝ,\n      (∀ D,¬(D⊆P ∧ D.card≤r) → a D=0) ∧\n      (∀ B⊆P,booleanValue a B≤u B) ∧\n      (∀ B⊆P,B.card≤r → l B≤booleanValue a B)",
+    "dependencies": [
+      "Erdos708.mask_interpolation"
+    ],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
+  },
+  {
+    "id": "Erdos708.free_block_projection_certificate",
+    "lean_file": "Erdos708/UniformProjection.lean",
+    "source": "reports/04-certificates/erdos708-moment-projection-and-fractional-variance.md",
+    "location": "§3 (8), free-block extension",
+    "statement": "theorem free_block_projection_certificate (C P : Finset ℕ) (r : ℕ)\n    (cp : C⊆P) (l u : Finset ℕ → ℝ)\n    (bounds : ∀ B⊆P,0≤l B ∧ l B≤u B)\n    (mono : ∀ A⊆P,∀ B⊆P,A⊆B → u A≤u B)\n    (del : ∀ B⊆P,∀ i∈P,i∉B → l (insert i B)≤u B) :\n    ∃ a : Finset ℕ → ℝ,\n      (∀ D,¬(D⊆P ∧ (D\\C).card≤r) → a D=0) ∧\n      (∀ B⊆P,booleanValue a B≤u B) ∧\n      (∀ B⊆P,(B\\C).card≤r → l B≤booleanValue a B)",
+    "dependencies": [
+      "Erdos708.uniform_projection_certificate"
+    ],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
+  },
+  {
+    "id": "Erdos708.structured_good_link_certificates",
+    "lean_file": "Erdos708/UniformProjection.lean",
+    "source": "reports/04-certificates/erdos708-moment-projection-and-fractional-variance.md",
+    "location": "§3 (9)–(10), actual hinge-increment certificates for good predecessor links",
+    "statement": "theorem structured_good_link_certificates (P : Finset ℕ) (K : Finset (Finset ℕ))\n    (good : Finset ℕ) (C F : ℕ → Finset ℕ) (r : ℕ → ℕ)\n    (w : ℕ → ℝ) (d : ℝ) (wp : ∀ i∈P,0≤w i ∧ w i≤1)\n    (gp : good⊆P) (cp : ∀ q∈good,C q⊆P) (fp : ∀ q∈good,F q⊆C q)\n    (geom : ∀ q∈good,\n      (∀ D⊆C q,insert q D∈K ↔ (D\\F q).card≤r q) ∨\n      (∀ D⊆C q,insert q D∈K → marginalInc (d+1) (D.sum w) (w q)=0)) :\n    ∃ a : ℕ → Finset ℕ → ℝ,\n      (∀ q∈good,∀ D,¬(D⊆C q ∧ insert q D∈K) → a q D=0) ∧\n      (∀ q∈good,∀ B⊆C q,booleanValue (a q) B≤marginalInc d (B.sum w) (w q)) ∧\n      (∀ q∈good,∀ B⊆C q,insert q B∈K →\n        marginalInc (d+1) (B.sum w) (w q)≤booleanValue (a q) B)",
+    "dependencies": [
+      "Erdos708.free_block_projection_certificate"
+    ],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
   }
 ]
