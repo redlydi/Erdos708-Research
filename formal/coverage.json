@@ -663,9 +663,12 @@
     "source": "reports/04-certificates/erdos708-moment-projection-and-fractional-variance.md",
     "location": "§4",
     "result": "Five-label order and rank-eight top-only obstructions",
-    "status": "UNVERIFIED",
-    "declarations": [],
-    "limitations": "These are different examples from the six-label moment witness."
+    "status": "FORMALLY VERIFIED",
+    "declarations": [
+      "Erdos708.five_label_order_obstruction",
+      "Erdos708.rank_eight_top_only_obstruction"
+    ],
+    "limitations": ""
   },
   {
     "id": "erdos708-moment-projection-and-fractional-variance-5",

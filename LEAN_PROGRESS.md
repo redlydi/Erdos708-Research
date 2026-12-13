@@ -225,3 +225,7 @@ The previous obstruction module had a parser failure in the scoped options, repa
 ## Pending low-moment and group-deficit batch
 
 Added the original seven-label marginal threshold witness, finite convex-order example, signed triangular low-moment completion, residual hinge and canonical objective identities, and group-level loss bounds. These are pending kernel checks; the asymptotic arithmetic applications and the unboxed duality have not been marked verified. No change to open targets.
+
+## Confirmed obstruction checkpoint at a5511b4
+
+[Lean push CI](https://github.com/redlydi/Erdos708-Research/actions/runs/49091455859) completed the full build, transitive dependency and axiom audit, and report-index check. Both five-label and rank-eight statements were accepted with exactly propext, Classical.choice and Quot.sound. The first group of obstructions is fully verified; 288 declarations have confirmed evidence. The later two batches remain pending.

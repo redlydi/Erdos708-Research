@@ -4,7 +4,7 @@ Each row covers the named result or group only. Shared lemmas appear under more 
 
 A proof link on a partial row covers only a component. A conditional row links a checked implication and lists the inputs still required for the application. An unverified row makes no judgment about the written proof.
 
-4 conditionally verified · 28 formally verified · 2 open · 11 partially verified · 40 unverified
+4 conditionally verified · 29 formally verified · 2 open · 11 partially verified · 39 unverified
 
 ## 01-coverings
 
@@ -86,7 +86,7 @@ A proof link on a partial row covers only a component. A conditional row links a
 | [moment projection and fractional variance](../reports/04-certificates/erdos708-moment-projection-and-fractional-variance.md) §§2–3 | Uniform projection, free blocks and marginal lift | PARTIALLY VERIFIED | [CertificateBounds](../Erdos708/CertificateBounds.lean) Inversion alone does not supply alternating projection signs or the good-link construction. |
 | [moment projection and fractional variance](../reports/04-certificates/erdos708-moment-projection-and-fractional-variance.md) §3 (13) | Robust comparison from a boxed certificate | CONDITIONALLY VERIFIED | [RobustComparison](../Erdos708/RobustComparison.lean) Requires the pointwise target bound and source bound with residual (10), and the coefficient bound. |
 | [moment projection and fractional variance](../reports/04-certificates/erdos708-moment-projection-and-fractional-variance.md) §4 | Six-label binary slack-pair obstruction | FORMALLY VERIFIED | [LinkObstruction](../Erdos708/LinkObstruction.lean) |
-| [moment projection and fractional variance](../reports/04-certificates/erdos708-moment-projection-and-fractional-variance.md) §4 | Five-label order and rank-eight top-only obstructions | UNVERIFIED | These are different examples from the six-label moment witness. |
+| [moment projection and fractional variance](../reports/04-certificates/erdos708-moment-projection-and-fractional-variance.md) §4 | Five-label order and rank-eight top-only obstructions | FORMALLY VERIFIED | [LinkObstruction](../Erdos708/LinkObstruction.lean) |
 | [moment projection and fractional variance](../reports/04-certificates/erdos708-moment-projection-and-fractional-variance.md) §5 (14) | Fractional variance inequality in product form | FORMALLY VERIFIED | [FractionalVariance](../Erdos708/FractionalVariance.lean) |
 | [moment projection and fractional variance](../reports/04-certificates/erdos708-moment-projection-and-fractional-variance.md) §5 Theorem 3 (17) | Variance-robust moment inequality | CONDITIONALLY VERIFIED | [RobustComparison](../Erdos708/RobustComparison.lean) Requires the boxed pointwise certificate (15)–(16) for the incidence matrices. The binary construction and rounding-to-polynomial step remain. |
 | [moment projection and fractional variance](../reports/04-certificates/erdos708-moment-projection-and-fractional-variance.md) §6 | Arithmetic projection and variance consequences | UNVERIFIED | The uniform arithmetic error and inverse implication remain. |

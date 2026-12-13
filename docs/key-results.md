@@ -48,3 +48,5 @@ The [per-report index](report-coverage.md) lists the results and limitations acr
 | [Inequality (11)](../reports/05-global/erdos708-stage4-joint-threshold-duality.md#L163) and [universal coefficient two](../README.md) | OPEN | No universal proof is claimed. |
 
 This is a result-level guide across the five report directories. Rows can group multiple theorems and overlap with milestones. They cannot be summed to count distinct mathematical assertions. Historical endpoint checks and computational experiments are excluded from the proof totals for research targets.
+
+The five-label order and rank-eight top-only obstructions in moment projection §4 are now [kernel-checked](../Erdos708/LinkObstruction.lean) at [a5511b4](https://github.com/redlydi/Erdos708-Research/actions/runs/49091455859). The uniform projection theorem and full arithmetic transfer remain separate.
