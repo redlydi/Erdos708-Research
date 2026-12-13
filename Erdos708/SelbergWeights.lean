@@ -21,6 +21,8 @@ theorem selberg_mobius_divisor_sum (n : ℕ) :
       if n=1 then 1 else 0 := by
   have h := congrArg (fun f : ArithmeticFunction ℤ => f n)
     ArithmeticFunction.moebius_mul_coe_zeta
+  change (ArithmeticFunction.moebius * (ArithmeticFunction.zeta : ArithmeticFunction ℤ)) n =
+    (1 : ArithmeticFunction ℤ) n at h
   rw [ArithmeticFunction.coe_mul_zeta_apply,ArithmeticFunction.one_apply] at h
   exact_mod_cast h
 
@@ -77,7 +79,9 @@ theorem selberg_mobius_interval_sum (R k l : ℕ) (kp : 0 < k)
       simpa using e.symm
     · intro e
       simp [e]
-  rw [iff]
+  by_cases hn : n=1
+  · rw [if_pos hn,if_pos (iff.mpr hn)]
+  · rw [if_neg hn,if_neg (fun e => hn (iff.mp e))]
 
 theorem selbergG_pos (R : ℕ) (h : 1 ≤ R) : 0 < selbergG R := by
   unfold selbergG
@@ -111,7 +115,7 @@ theorem selbergWeight_abs_le (R d : ℕ) (h : 1 ≤ R) :
     apply sum_le_sum
     intro k hk
     by_cases dk : d ∣ k
-    · rw [if_pos dk,abs_div,abs_mul,abs_of_nonneg (Nat.cast_nonneg _)]
+    · rw [if_pos dk,abs_div,abs_of_nonneg (show 0 ≤ (k.totient:ℝ) from Nat.cast_nonneg _),abs_mul]
       apply div_le_div_of_nonneg_right _ (Nat.cast_nonneg _)
       rcases ArithmeticFunction.moebius_eq_or k with z|o|m
       · simp [z]
@@ -144,7 +148,7 @@ theorem selbergWeight_inversion (R k : ℕ) (h : 1 ≤ R) (hk : k ∈ Icc 1 R) :
           (ArithmeticFunction.moebius (l/d):ℝ)*(ArithmeticFunction.moebius l:ℝ)/(l.totient:ℝ) else 0))/(d:ℝ) =
           (1/selbergG R)*(∑ l ∈ D, if d ∣ l then
           (ArithmeticFunction.moebius (l/d):ℝ)*(ArithmeticFunction.moebius l:ℝ)/(l.totient:ℝ) else 0) := by
-        field_simp [dp.ne',gp.ne']
+        field_simp [dp.ne',gp.ne'] <;> ring
       change _ = _
       rw [show Icc 1 R=D from rfl,norm,mul_sum]
       apply sum_congr rfl
@@ -176,7 +180,8 @@ theorem selbergWeight_inversion (R k : ℕ) (h : 1 ≤ R) (hk : k ∈ Icc 1 R) :
         apply sum_eq_zero
         intro d _
         exact if_neg (fun h => kl (h.1.trans h.2))
-      rw [z,zero_mul,if_neg (fun e => kl (e ▸ dvd_rfl))]
+      have ne : k ≠ l := fun e => kl (by rw [e])
+      rw [z,zero_mul,if_neg ne]
   rw [sum_congr rfl point]
   simp [D,hk,eq_comm]
 
