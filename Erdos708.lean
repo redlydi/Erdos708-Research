@@ -62,3 +62,4 @@ import Erdos708.PrimeLog
 import Erdos708.PrimeBand
 import Erdos708.CappedMoments
 import Erdos708.AnchorRank
+import Erdos708.AnchorLoss

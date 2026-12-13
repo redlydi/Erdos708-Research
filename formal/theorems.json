@@ -4529,5 +4529,16 @@
       "Classical.choice",
       "Quot.sound"
     ]
+  },
+  {
+    "id": "Erdos708.anchor_omitted_load",
+    "lean_file": "Erdos708/AnchorLoss.lean",
+    "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
+    "location": "§3, Lemma 3, omitted load",
+    "statement": "theorem anchor_omitted_load (C c ε : ℝ) (cp : 0 < C) (cn : 0 < c) (ep : 0 < ε) :\n    ∀ᶠ M : ℕ in atTop, ∀ (n : ℕ) (P A : Finset ℕ) (X : ℕ → ℝ),\n      c * M ≤ n * log M →\n      (∀ p ∈ P, p.Prime) → reciprocalMass P ≤ C →\n      A ⊆ window 0 M → (∀ a ∈ A, X a ≤ log M / log 2) →\n      ∑ a ∈ A.filter (fun a => ⌈5 * log (log M) / log (log (log M))⌉₊ <\n        (P.filter (· ∣ a)).card), X a ≤ ε * n",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.anchor_rank_tail"
+    ]
   }
 ]

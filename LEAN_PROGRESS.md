@@ -177,3 +177,7 @@ The [profile theorem](Erdos708/ProfileCriterion.lean) identifies the block-matri
 [AnchorRank](Erdos708/AnchorRank.lean) proves the finite counting estimate from Lemma 3 for every rank k, including zero, with an optional coprime prefix d. This does not include the asymptotic conversion to omitted load or the short sieve.
 
 [Lean CI for 0af8aa2](https://github.com/redlydi/Erdos708-Research/actions/runs/49083735387) confirms all 257 public declarations. The next shared input for anchor and sparse transfer is the uniform short-window sieve in §2 of the anchor report.
+
+## Anchor rank loss
+
+[AnchorLoss](Erdos708/AnchorLoss.lean) builds locally. For any fixed positive reciprocal mass bound C and lower comparison c, the total omitted load is at most εn eventually, uniformly in the set, prices subject to the report's row bound, and n with cM ≤ n log M. This uses the original ceiling and a sufficient L⁻³ tail. The two window estimates in §2 still need separate proofs.
