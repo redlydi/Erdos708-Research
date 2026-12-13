@@ -6362,13 +6362,17 @@
     "source": "reports/05-global/erdos708-stage4-signed-transfer.md",
     "location": "§2 Lemma 1: full finite lower and upper polynomial sandwich, including exact width, for every mask",
     "statement": "theorem stage4_polynomial_sandwich (f : Finset ℕ → ℝ) (k : ℕ) (B : Finset ℕ)\n    (kp : 0 < k) (pos : 0 ≤ f B) (bounded : f B ≤ B.card) :\n    stage4Lower f k B ≤ f B ∧ f B ≤ stage4Upper f k B ∧\n    stage4Upper f k B - stage4Lower f k B =\n      ∑ D ∈ B.powersetCard k, (stage4Down f k D+stage4Up f k D)",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.mask_interpolation"
     ],
-    "commit": null,
-    "ci_run": null,
-    "axioms": []
+    "commit": "a6089498964e56a5de0375bd9fd23a4abe108fb3",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49096595131",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   {
     "id": "Erdos708.stage4_delta_card_bound",
@@ -6376,11 +6380,15 @@
     "source": "reports/05-global/erdos708-stage4-signed-transfer.md",
     "location": "§2 Lemma 1: exact j*2^(j-1) bound on Möbius coefficients",
     "statement": "theorem stage4_delta_card_bound (f : Finset ℕ → ℝ) (B : Finset ℕ)\n    (bounds : ∀ S ⊆ B, 0 ≤ f S ∧ f S ≤ S.card) :\n    |maskDelta f B| ≤ (B.card:ℝ)*2^(B.card-1)",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [],
-    "commit": null,
-    "ci_run": null,
-    "axioms": []
+    "commit": "a6089498964e56a5de0375bd9fd23a4abe108fb3",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49096595131",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   {
     "id": "Erdos708.stage4_top_coefficient_bound",
@@ -6388,13 +6396,17 @@
     "source": "reports/05-global/erdos708-stage4-signed-transfer.md",
     "location": "§2 Lemma 1: combined top-order correction coefficient k+k*3^(k-1)",
     "statement": "theorem stage4_top_coefficient_bound (f : Finset ℕ → ℝ) (B : Finset ℕ)\n    (bounds : ∀ S ⊆ B, 0 ≤ f S ∧ f S ≤ S.card) :\n    stage4Down f B.card B + stage4Up f B.card B ≤\n      (B.card:ℝ)+(B.card:ℝ)*3^(B.card-1)",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.stage4_delta_card_bound"
     ],
-    "commit": null,
-    "ci_run": null,
-    "axioms": []
+    "commit": "a6089498964e56a5de0375bd9fd23a4abe108fb3",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49096595131",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   {
     "id": "Erdos708.stage4_coefficient_base",
@@ -6402,11 +6414,15 @@
     "source": "reports/05-global/erdos708-stage4-signed-transfer.md",
     "location": "§2 Lemma 1: bound C_k<=4^k for all natural k (not a finite check)",
     "statement": "theorem stage4_coefficient_base (k : ℕ) :\n    (k:ℝ)+(k:ℝ)*3^(k-1) ≤ (4:ℝ)^k",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [],
-    "commit": null,
-    "ci_run": null,
-    "axioms": []
+    "commit": "a6089498964e56a5de0375bd9fd23a4abe108fb3",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49096595131",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   {
     "id": "Erdos708.stage4_hinge_sandwich",
@@ -6414,16 +6430,20 @@
     "source": "reports/05-global/erdos708-stage4-signed-transfer.md",
     "location": "§2 Lemma 1: actual coefficient base for the truncated hinge and both degree-k corrections",
     "statement": "theorem stage4_hinge_sandwich (B : Finset ℕ) (w : ℕ → ℝ) (k : ℕ)\n    (kp : 0 < k) (prices : ∀ i ∈ B, 0 ≤ w i ∧ w i ≤ 1) :\n    let f := fun S : Finset ℕ => max (S.sum w-1) 0\n    stage4Lower f k B ≤ f B ∧ f B ≤ stage4Upper f k B ∧\n    (∀ S ⊆ B, S.card < k → |maskDelta f S| ≤ (4:ℝ)^S.card) ∧\n    (∀ D ∈ B.powersetCard k,\n      stage4Down f k D + stage4Up f k D ≤ (4:ℝ)^k)",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.stage4_polynomial_sandwich",
       "Erdos708.stage4_delta_card_bound",
       "Erdos708.stage4_top_coefficient_bound",
       "Erdos708.stage4_coefficient_base"
     ],
-    "commit": null,
-    "ci_run": null,
-    "axioms": []
+    "commit": "a6089498964e56a5de0375bd9fd23a4abe108fb3",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49096595131",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   {
     "id": "Erdos708.joint_cover_grid_bounds",

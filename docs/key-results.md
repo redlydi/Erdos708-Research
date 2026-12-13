@@ -68,3 +68,7 @@ The [mixed-anchor finite reductions](../Erdos708/MixedAnchorReduction.lean) also
 ### Full build restored
 
 [Central separation](../Erdos708/CentralSeparation.lean) and [reciprocal covariance payment](../Erdos708/CovariancePayment.lean) passed the complete build, axiom and dependency audit with all 366 public declarations at `9683481` ([CI](https://github.com/redlydi/Erdos708-Research/actions/runs/49095631100)). The arithmetic/asymptotic applications remain separate obligations.
+
+## New finite signed-transfer components
+
+[Stage4Sandwich](../Erdos708/Stage4Sandwich.lean) establishes the finite lower/upper polynomial sandwich and the exact width and coefficient estimates of Lemma 1, §2 of the signed-transfer report. Five declarations passed an independent kernel and dependency audit ([CI](https://github.com/redlydi/Erdos708-Research/actions/runs/49096595131)); the full build of that commit failed in other modules. The remaining arithmetic band application and projection obstruction are not discharged.

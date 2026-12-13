@@ -278,3 +278,7 @@ The full Lean build at `9683481` passed ([CI](https://github.com/redlydi/Erdos70
 ## Pending Stage 4 selected-prime certificate
 
 Encoded the entire finite polynomial sandwich in Lemma 1 of the signed transfer report, with exact degree-independent coefficient control. The arithmetic averaging, moment residual and asymptotic band applications are distinct. The new declarations await a fresh kernel audit.
+
+## Signed-transfer and overlap acceleration (in progress)
+
+The last complete green build covered all 366 declarations at `9683481` (PR CI [49095631100](https://github.com/redlydi/Erdos708-Research/actions/runs/49095631100)); the registry-only checkpoint `6f24227` also passed. Five new finite sandwich results in [Stage4Sandwich](Erdos708/Stage4Sandwich.lean) subsequently passed the independent kernel and dependency audit at `a608949` ([49096595131](https://github.com/redlydi/Erdos708-Research/actions/runs/49096595131)). This is partial audit evidence only: that full build failed in other new modules. The registry currently distinguishes 371 verified from 26 pending declarations. The selected-prime polynomial sandwich and coefficient norm are proved for arbitrary finite rank, but the asymptotic transfer is not yet complete.

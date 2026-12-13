@@ -4,7 +4,7 @@ Each row covers the named result or group only. Shared lemmas appear under more 
 
 A proof link on a partial row covers only a component. A conditional row links a checked implication and lists the inputs still required for the application. An unverified row makes no judgment about the written proof.
 
-4 conditionally verified · 29 formally verified · 2 open · 33 partially verified · 17 unverified
+4 conditionally verified · 29 formally verified · 2 open · 34 partially verified · 16 unverified
 
 ## 01-coverings
 
@@ -110,4 +110,4 @@ A proof link on a partial row covers only a component. A conditional row links a
 | [stage4 joint threshold duality](../reports/05-global/erdos708-stage4-joint-threshold-duality.md) §5 Theorem 2 | Global minimax for feasible quotas | FORMALLY VERIFIED | [ProfileCriterion](../Erdos708/ProfileCriterion.lean) |
 | [stage4 joint threshold duality](../reports/05-global/erdos708-stage4-joint-threshold-duality.md) §6 (11) | Universal budget inequality | OPEN | Open in the source. |
 | [stage4 mixed certificates](../reports/05-global/erdos708-stage4-mixed-certificates.md) §§2–7 | Mixed signed certificates | PARTIALLY VERIFIED | [XorAndTriggerBounds](../Erdos708/XorAndTriggerBounds.lean) The unit-source and reciprocal signed-reserve inequalities are checked; complete unit and near-unit minorants and transfer remain. |
-| [stage4 signed transfer](../reports/05-global/erdos708-stage4-signed-transfer.md) §§2–5 | Signed band transfer | UNVERIFIED | Selected-prime certificate, augmented band and the projection obstruction remain. |
+| [stage4 signed transfer](../reports/05-global/erdos708-stage4-signed-transfer.md) §§2–5 | Signed band transfer | PARTIALLY VERIFIED | [Stage4Sandwich](../Erdos708/Stage4Sandwich.lean) The full finite selected-prime polynomial sandwich and its degree-k coefficient bounds are checked. The asymptotic band, arithmetic transfer residual and full projection obstruction remain. |

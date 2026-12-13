@@ -969,8 +969,14 @@
     "source": "reports/05-global/erdos708-stage4-signed-transfer.md",
     "location": "§§2–5",
     "result": "Signed band transfer",
-    "status": "UNVERIFIED",
-    "declarations": [],
-    "limitations": "Selected-prime certificate, augmented band and the projection obstruction remain."
+    "status": "PARTIALLY VERIFIED",
+    "declarations": [
+      "Erdos708.stage4_polynomial_sandwich",
+      "Erdos708.stage4_delta_card_bound",
+      "Erdos708.stage4_top_coefficient_bound",
+      "Erdos708.stage4_coefficient_base",
+      "Erdos708.stage4_hinge_sandwich"
+    ],
+    "limitations": "The full finite selected-prime polynomial sandwich and its degree-k coefficient bounds are checked. The asymptotic band, arithmetic transfer residual and full projection obstruction remain."
   }
 ]
