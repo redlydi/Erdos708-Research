@@ -173,3 +173,5 @@ The [profile theorem](Erdos708/ProfileCriterion.lean) identifies the block-matri
 ## Confirmed checkpoint at c90f894
 
 [Lean CI](https://github.com/redlydi/Erdos708-Research/actions/runs/49007003215) passed for all 256 public declarations. Local and remote axiom lists agree. The [priority table](docs/key-results.md) now counts the strict dense extension, product LP, overlap and global minimax as complete. Five of the eight priorities are verified. The three remaining priorities need the uniform sieves for anchor families and slow density, and the marked limit and spacing coupling for joint thresholds. Neither open target has changed.
+
+[AnchorRank](Erdos708/AnchorRank.lean) proves the finite counting estimate from Lemma 3 for every rank k, including zero, with an optional coprime prefix d. This does not include the asymptotic conversion to omitted load or the short sieve.
