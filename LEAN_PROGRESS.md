@@ -237,3 +237,7 @@ The finite compensation runner reported two tactic failures in the forest induct
 The low-moment batch CI exposed a reserved lambda binder and a missing ring normalization in the group common-level sum. Both are repaired without changing the mathematical assertions.
 
 Added the full finite equivalence between matching all moments and matching high moments, in the cardinality-ordered incidence-matrix form, and the residual objective identity. The high-only certificate existence via unboxed duality and the arithmetic lower bounds are still not asserted as complete.
+
+## Pending discounted covering program
+
+The final two declarations of this batch adapt the existing minimax infrastructure to the discounted hard-constraint valuation LP of profile compensation §1. They retain integer nonnegative valuations, capacity domination, the unit price box, primal feasibility and attained equality. The discounted optimum is compared with all nonnegative dual prices. These are pending verification, not an improvement of the original bounds.

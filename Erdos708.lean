@@ -84,3 +84,4 @@ import Erdos708.FiniteCompensation
 import Erdos708.ThresholdObstructions
 import Erdos708.LowMomentCompletion
 import Erdos708.PairAndIsolation
+import Erdos708.DiscountedLP
