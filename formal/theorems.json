@@ -8286,5 +8286,20 @@
     "commit": null,
     "ci_run": null,
     "axioms": []
+  },
+  {
+    "id": "Erdos708.boolean_high_only_three_way",
+    "lean_file": "Erdos708/HighMomentIntegration.lean",
+    "source": "reports/04-certificates/erdos708-global-high-moment-cone.md",
+    "location": "§2 Theorem 1, full three-way equivalence on actual finite Boolean masks with nonnegative prices",
+    "statement": "theorem boolean_high_only_three_way (P : Finset ℕ) (K : Finset (Finset ℕ))\n    (w : ℕ → ℝ) (d : ℝ) (dp : 0 ≤ d)\n    (wp : ∀ i ∈ P, 0 ≤ w i) (sub : K ⊆ P.powerset) :\n    let H := K.filter (fun D => D.Nonempty ∧ d < D.sum w)\n    let U := fun B : Finset ℕ => max (B.sum w-d) 0\n    let L := fun B : Finset ℕ => max (B.sum w-1-d) 0\n    let cert := fun F : Finset (Finset ℕ) => ∃ a : Finset ℕ → ℝ,\n      (∀ B ∈ P.powerset, (∑ D ∈ F, maskInc D B*a D) ≤ U B) ∧\n      (∀ B ∈ K, L B ≤ ∑ D ∈ F, maskInc D B*a D)\n    let cmp := fun F : Finset (Finset ℕ) =>\n      ∀ μ ν : Finset ℕ → ℝ, (∀ B ∈ K, 0 ≤ μ B) →\n        (∀ B ∈ P.powerset, 0 ≤ ν B) →\n        (∀ D ∈ F, (∑ B ∈ K, μ B*maskInc D B)=\n          ∑ B ∈ P.powerset, ν B*maskInc D B) →\n        (∑ B ∈ K, μ B*L B) ≤ ∑ B ∈ P.powerset, ν B*U B\n    (cmp (K.filter Finset.Nonempty) ↔ cmp H) ∧\n      (cmp H ↔ cert H) ∧ (cmp (K.filter Finset.Nonempty) ↔ cert (K.filter Finset.Nonempty))",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.exact_moment_certificate",
+      "Erdos708.boolean_high_only_comparison"
+    ],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
   }
 ]

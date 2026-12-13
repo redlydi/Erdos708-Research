@@ -410,3 +410,5 @@ The actual full 469-declaration artifact contains 2,087 local dependency nodes a
 ## Stage 2: Boolean incidence integration (pending)
 
 Three candidates replace the abstract numerical order of low faces with the actual finite Boolean face family. Descending cardinality and exact nonnegative correction prove the all-moment to high-moment comparison on actual masks. The final certificate equivalence still requires the unboxed LP alternative. These are not counted until CI evidence.
+
+The actual Boolean-mask three-way equivalence of the high-moment report, Theorem 1, has been registered. This combines the full moment comparison, the high-only comparison, and exact feasible polynomial existence without a numerical ordering assumption. It awaits both the Farkas and Boolean augmentation audits.

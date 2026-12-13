@@ -440,6 +440,12 @@
         "location": "§2 Theorem 1, exact all-versus-high comparison on Boolean incidence without numerical encoding",
         "declaration": "boolean_high_only_comparison",
         "state": "candidate written; kernel evidence pending"
+      },
+      {
+        "source": "reports/04-certificates/erdos708-global-high-moment-cone.md",
+        "location": "§2 Theorem 1, full three-way equivalence on actual finite Boolean masks with nonnegative prices",
+        "declaration": "boolean_high_only_three_way",
+        "state": "candidate written; kernel evidence pending"
       }
     ],
     "B": [
