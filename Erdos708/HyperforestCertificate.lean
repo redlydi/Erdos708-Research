@@ -111,10 +111,11 @@ theorem fractional_hyperforest_certificate (J : Finset ℕ) (P : ℕ → Finset 
           exact mul_le_mul_of_nonneg_left (localnorm j hj D) (ap j hj)
         · rw [if_neg sub]
           have z : a j D = 0 := by
-            by_contra nz
-            exact sub (supp j hj D nz).2.2
+            by_cases hz : a j D = 0
+            · exact hz
+            · exact False.elim (sub (supp j hj D hz).2.2)
           simp [z]
-      _ = T.sum alpha*(3:ℝ)^D.card := sum_mul.symm
+      _ = T.sum alpha*(3:ℝ)^D.card := (sum_mul T alpha _).symm
       _ ≤ (3:ℝ)^D.card := by simpa using mul_le_mul_of_nonneg_right tc (by positivity : 0 ≤ (3:ℝ)^D.card)
 
 end
