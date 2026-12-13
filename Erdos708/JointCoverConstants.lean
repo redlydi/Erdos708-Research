@@ -10,7 +10,7 @@ def jointGrid (d m : ℕ) : ℝ :=
   ∑ i ∈ range m, ∑ j ∈ range (m-i), 1/((2*(d+i)*(d+j):ℕ):ℝ)
 
 private def jointGridUnits (d m : ℕ) : ℕ :=
-  ∑ i ∈ range m, ∑ j ∈ range (m-i), 1000000000/(2*(d+i)*(d+j))+1
+  (range m).sum fun i => (range (m-i)).sum fun j => (1000000000/(2*(d+i)*(d+j))+1 : ℕ)
 
 private theorem grid_cell_bound (d i j : ℕ) (dp : 0 < d) :
     (1:ℝ)/((2*(d+i)*(d+j):ℕ):ℝ) ≤
@@ -30,7 +30,7 @@ private theorem grid_cell_bound (d i j : ℕ) (dp : 0 < d) :
 private theorem joint_grid_scaled_bound (d m : ℕ) (dp : 0 < d) :
     jointGrid d m ≤ (jointGridUnits d m:ℝ)/1000000000 := by
   unfold jointGrid jointGridUnits
-  simp only [Nat.cast_sum]
+  push_cast
   rw [sum_div]
   apply sum_le_sum
   intro i hi
@@ -39,7 +39,7 @@ private theorem joint_grid_scaled_bound (d m : ℕ) (dp : 0 < d) :
 
 private theorem exp_grid_bound (x : ℝ) (xp : 0 ≤ x) :
     (1+x/128)^128 ≤ Real.exp x := by
-  have a := Real.add_one_le_exp (x/128)
+  have a : 1+x/128 ≤ Real.exp (x/128) := by simpa [add_comm] using Real.add_one_le_exp (x/128)
   have b := pow_le_pow_left₀ (by positivity : 0 ≤ 1+x/128) a 128
   rw [← Real.exp_nat_mul] at b
   norm_num at b
