@@ -226,12 +226,13 @@
     "verified_components": [
       "Erdos708.family_union_second_moment",
       "Erdos708.anchor_reciprocal_lcm_sum",
-      "Erdos708.anchor_family_transfer_of_bank_bounds"
+      "Erdos708.anchor_family_transfer_of_bank_bounds",
+      "Erdos708.anchor_rank_tail"
     ],
-    "next_goal": "Instantiate the valuation banks and prove uniform one-bank and long-pair sieve bounds.",
+    "next_goal": "Convert the rank count to a load loss. Prove the two uniform sieve estimates of Lemma 1 and instantiate the bank hypotheses of Theorem 4.",
     "required_inputs": [],
-    "commit": "3437ea6a9acc76c03f1944e7b65b70ff16eda2f5",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49003377035"
+    "commit": "0af8aa2ea6f4df5968941efa163276dfbec4fc13",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49083735387"
   },
   {
     "id": "slow-density",

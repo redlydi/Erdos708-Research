@@ -4518,9 +4518,16 @@
     "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
     "location": "§3, Lemma 3, finite rank estimate",
     "statement": "theorem anchor_rank_tail (M d k : ℕ) (P : Finset ℕ) (mp : 0 < M) (dp : 0 < d)\n    (primes : ∀ p ∈ P, p.Prime) (free : ∀ p ∈ P, Nat.Coprime d p) :\n    (((window 0 M).filter (fun b => d ∣ b ∧ k ≤ (P.filter (· ∣ b)).card)).card : ℝ) ≤\n      (M:ℝ) * (reciprocalMass P)^k / ((d:ℝ)*k.factorial)",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.factorial_average_bounds"
+    ],
+    "commit": "0af8aa2ea6f4df5968941efa163276dfbec4fc13",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49083735387",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   }
 ]
