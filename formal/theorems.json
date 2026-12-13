@@ -4536,9 +4536,16 @@
     "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
     "location": "§3, Lemma 3, omitted load",
     "statement": "theorem anchor_omitted_load (C c ε : ℝ) (cp : 0 < C) (cn : 0 < c) (ep : 0 < ε) :\n    ∀ᶠ M : ℕ in atTop, ∀ (n : ℕ) (P A : Finset ℕ) (X : ℕ → ℝ),\n      c * M ≤ n * log M →\n      (∀ p ∈ P, p.Prime) → reciprocalMass P ≤ C →\n      A ⊆ window 0 M → (∀ a ∈ A, X a ≤ log M / log 2) →\n      ∑ a ∈ A.filter (fun a => ⌈5 * log (log M) / log (log (log M))⌉₊ <\n        (P.filter (· ∣ a)).card), X a ≤ ε * n",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.anchor_rank_tail"
+    ],
+    "commit": "f6230690de6ae76337caa7ff8e214648973cd203",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49085826287",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   {
@@ -4547,8 +4554,15 @@
     "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
     "location": "§2, Lemma 1 (3), two-block truncation",
     "statement": "theorem sieve_pass (S Q P : Finset ℕ) (d k : ℕ) (H E F t : ℝ)\n    (hp : 0 ≤ H) (ep : 0 ≤ E) (fp : 0 ≤ F) (tp : 0 < t)\n    (base : ∀ r : ℕ, 0 < r → (∀ q ∈ Q, Nat.Coprime r q) →\n      |(countLevel S r : ℝ) - H/r| ≤ E + F/r)\n    (pr : ∀ p ∈ P, p.Prime) (sep : ∀ p ∈ P, ∀ q ∈ Q, Nat.Coprime p q)\n    (dp : 0 < d) (dq : ∀ q ∈ Q, Nat.Coprime d q) (cd : ∀ p ∈ P, Nat.Coprime d p) :\n    |(countLevel (siftRows S P) d : ℝ) - H*sieveProd P (-1)/d| ≤\n      E*((P.card:ℝ)+1)^k + (F*sieveProd P 1 + H/t^k*sieveProd P t)/d",
-    "status": "UNVERIFIED",
-    "dependencies": []
+    "status": "FORMALLY VERIFIED",
+    "dependencies": [],
+    "commit": "f6230690de6ae76337caa7ff8e214648973cd203",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49085826287",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   {
     "id": "Erdos708.two_block_sieve",
@@ -4556,10 +4570,17 @@
     "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
     "location": "§2, Lemma 1 (3), two-block truncation",
     "statement": "theorem two_block_sieve (s M d j k : ℕ) (Q P : Finset ℕ) (t u : ℝ)\n    (tp : 0 < t) (up : 0 < u) (dp : 0 < d)\n    (pq : ∀ q ∈ Q, q.Prime) (pp : ∀ p ∈ P, p.Prime) (dis : Disjoint P Q)\n    (dq : ∀ q ∈ Q, Nat.Coprime d q) (cd : ∀ p ∈ P, Nat.Coprime d p) :\n    |(countLevel (siftRows (siftRows (window s M) Q) P) d : ℝ) -\n      M*sieveProd Q (-1)*sieveProd P (-1)/d| ≤\n      ((Q.card:ℝ)+1)^j*((P.card:ℝ)+1)^k +\n      (M/t^j*sieveProd Q t*sieveProd P 1 +\n       M*sieveProd Q (-1)/u^k*sieveProd P u)/d",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.sieve_pass",
       "Erdos708.countLevel_window_error"
+    ],
+    "commit": "f6230690de6ae76337caa7ff8e214648973cd203",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49085826287",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   {
@@ -4568,9 +4589,16 @@
     "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
     "location": "§2, reciprocal mass of second block",
     "statement": "theorem sieve_band_mass (P : Finset ℕ) (a T : ℝ) (ha : 10000 ≤ a) (ht : 1 ≤ T)\n    (band : ∀ p ∈ P, p.Prime ∧ a < log p ∧ log p ≤ a*exp (2*T)) :\n    reciprocalMass P ≤ 3*T",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.prime_log_estimate"
+    ],
+    "commit": "f6230690de6ae76337caa7ff8e214648973cd203",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49085826287",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   {
@@ -4579,9 +4607,16 @@
     "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
     "location": "§2, combined relative error",
     "statement": "theorem relative_window_sieve (s M d j k : ℕ) (Q P : Finset ℕ) (D T : ℝ)\n    (dp : 0 < d) (pq : ∀ q ∈ Q, q.Prime) (pp : ∀ p ∈ P, p.Prime)\n    (dis : Disjoint P Q) (dq : ∀ q ∈ Q, Nat.Coprime d q) (cd : ∀ p ∈ P, Nat.Coprime d p)\n    (tp : 0 ≤ T) (td : T ≤ D) (mq : reciprocalMass Q ≤ 3*D) (mp : reciprocalMass P ≤ 3*T)\n    (dj : 100*D ≤ j) (tk : 100*T ≤ k)\n    (budget : ((Q.card:ℝ)+1)^j*((P.card:ℝ)+1)^k ≤ (M:ℝ)/d * exp (-40*D)) :\n    |(countLevel (siftRows (siftRows (window s M) Q) P) d : ℝ) -\n      M*sieveProd Q (-1)*sieveProd P (-1)/d| ≤\n      3*exp (-26*T)*(M*sieveProd Q (-1)*sieveProd P (-1)/d)",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.two_block_sieve"
+    ],
+    "commit": "f6230690de6ae76337caa7ff8e214648973cd203",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49085826287",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   {
@@ -4590,10 +4625,17 @@
     "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
     "location": "§2, (3), explicit uniform window estimate",
     "statement": "theorem long_window_sieve (s M d : ℕ) (Q P : Finset ℕ) (D A B : ℝ)\n    (dp : 0 < d) (large : exp 10000 ≤ D) (lo : 10000 ≤ A)\n    (scale : B = A*D^2) (upper : B ≤ exp D)\n    (small : ∀ q ∈ Q, q.Prime ∧ log q ≤ A)\n    (band : ∀ p ∈ P, p.Prime ∧ A < log p ∧ log p ≤ B)\n    (dq : ∀ q ∈ Q, Nat.Coprime d q) (cd : ∀ p ∈ P, Nat.Coprime d p)\n    (length : exp (199*log D*B) ≤ (M:ℝ)/d) :\n    |(countLevel (siftRows (siftRows (window s M) Q) P) d : ℝ) -\n      M*sieveProd Q (-1)*sieveProd P (-1)/d| ≤\n      3*exp (-26*log D)*(M*sieveProd Q (-1)*sieveProd P (-1)/d)",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.relative_window_sieve",
       "Erdos708.sieve_band_mass"
+    ],
+    "commit": "f6230690de6ae76337caa7ff8e214648973cd203",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49085826287",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   {
@@ -4602,9 +4644,16 @@
     "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
     "location": "§2, (3), explicit uniform window estimate",
     "statement": "theorem real_window_sieve (z H D A B : ℝ) (Q P : Finset ℕ)\n    (zp : 0 ≤ z) (large : exp 10000 ≤ D) (lo : 10000 ≤ A)\n    (scale : B = A*D^2) (upper : B ≤ exp D)\n    (small : ∀ q ∈ Q, q.Prime ∧ log q ≤ A)\n    (band : ∀ p ∈ P, p.Prime ∧ A < log p ∧ log p ≤ B)\n    (length : exp (200*log D*B) ≤ H) :\n    let V := sieveProd Q (-1)*sieveProd P (-1)\n    let K := Ioc ⌊z⌋₊ ⌊z+H⌋₊\n    |((siftRows (siftRows K Q) P).card:ℝ) - H*V| ≤ 7*exp (-26*log D)*(H*V)",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.long_window_sieve"
+    ],
+    "commit": "f6230690de6ae76337caa7ff8e214648973cd203",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49085826287",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   {
@@ -4613,9 +4662,37 @@
     "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
     "location": "§2, Lemma 1 (3), uniform asymptotic",
     "statement": "theorem anchor_sieve_asymptotic (ε : ℝ) (ep : 0 < ε) :\n    ∀ᶠ D : ℝ in atTop, let B := exp D / (D^2 * log D)\n                       ∀ (z H : ℝ) (Q P : Finset ℕ),\n                        0 ≤ z →\n                        (∀ q ∈ Q, q.Prime ∧ log q ≤ B/D^2) →\n                        (∀ p ∈ P, p.Prime ∧ B/D^2 < log p ∧ log p ≤ B) →\n                        exp (200*log D*B) ≤ H →\n                        let V := sieveProd Q (-1)*sieveProd P (-1)\n                        let K := Ioc ⌊z⌋₊ ⌊z+H⌋₊\n                        |((siftRows (siftRows K Q) P).card:ℝ) - H*V| ≤ ε*(H*V)",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.real_window_sieve"
+    ],
+    "commit": "f6230690de6ae76337caa7ff8e214648973cd203",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49085826287",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "id": "Erdos708.abstract_threshold_obstruction",
+    "lean_file": "Erdos708/AbstractObstruction.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§4.3, abstract product-moment counterexample",
+    "statement": "theorem abstract_threshold_obstruction (P : Finset ℕ) (n : P.card = 10000000) :\n    let r := (90:ℝ)/10000000\n    (10:ℝ)^13 < (∑ D ∈ P.powerset.filter (fun D => D.card ≤ 201),\n      maskDelta (fun B => max ((B.card:ℝ)/100-2) 0) D * r^D.card) ∧\n    ∀ a : Finset ℕ → ℝ, (∀ B ⊆ P, ∑ D ∈ B.powerset, a D ≤ max ((B.card:ℝ)/100-1) 0) →\n      ∑ D ∈ P.powerset, a D * r^D.card ≤ 9/10",
+    "status": "UNVERIFIED",
+    "dependencies": []
+  },
+  {
+    "id": "Erdos708.abstract_no_positive_extension",
+    "lean_file": "Erdos708/AbstractObstruction.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§4.3, abstract product-moment counterexample",
+    "statement": "theorem abstract_no_positive_extension (P : Finset ℕ) (n : P.card = 10000000) :\n    let S := P.powerset.filter (fun D => D.card ≤ 201)\n    ¬ ∃ μ : Finset ℕ → ℝ, (∀ B ∈ S, 0 ≤ μ B) ∧ (∑ B ∈ S, μ B) = 1 ∧\n      ∀ D ∈ S, (∑ B ∈ S, if D ⊆ B then μ B else 0) = ((90:ℝ)/10000000)^D.card",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.abstract_threshold_obstruction",
+      "Erdos708.mask_interpolation"
     ]
   }
 ]
