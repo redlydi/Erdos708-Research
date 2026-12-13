@@ -50,10 +50,10 @@ theorem covariance_pair_budget (P : Finset ℕ) (F : ℕ → ℕ → ℝ)
   have row (i : ℕ) (hi : i ∈ P) :
       (∑ j ∈ P, F i j) = F i i +
         (∑ j ∈ P, if i<j then F i j else 0) +
-        ∑ j ∈ P, if j<i then F i j else 0 := by
+        ∑ j ∈ P, if j < i then F i j else 0 := by
     have e : (∑ j ∈ P, F i j) =
         ∑ j ∈ P, ((if j=i then F i j else 0) +
-          (if i<j then F i j else 0) + (if j<i then F i j else 0)) := by
+          (if i<j then F i j else 0) + (if j < i then F i j else 0)) := by
       apply sum_congr rfl
       intro j hj
       rcases lt_trichotomy i j with h|h|h
@@ -65,10 +65,10 @@ theorem covariance_pair_budget (P : Finset ℕ) (F : ℕ → ℕ → ℝ)
     simp [hi]
   have e : (∑ i ∈ P, ∑ j ∈ P, F i j) =
       (∑ i ∈ P, F i i)+(∑ i ∈ P, ∑ j ∈ P, if i<j then F i j else 0)+
-      ∑ i ∈ P, ∑ j ∈ P, if j<i then F i j else 0 := by
+      ∑ i ∈ P, ∑ j ∈ P, if j < i then F i j else 0 := by
     rw [← sum_add_distrib,← sum_add_distrib]
     exact sum_congr rfl row
-  have symmetry : (∑ i ∈ P, ∑ j ∈ P, if j<i then F i j else 0) =
+  have symmetry : (∑ i ∈ P, ∑ j ∈ P, if j < i then F i j else 0) =
       ∑ i ∈ P, ∑ j ∈ P, if i<j then F i j else 0 := by
     rw [sum_comm]
     apply sum_congr rfl
@@ -129,7 +129,8 @@ theorem covariance_reciprocal_no_gain (S : Finset ι) (P : Finset ℕ)
     intro i hi
     dsimp [F,a]
     rw [diag i hi]
-    field_simp [(ip i hi).ne']
+    rw [pow_two]
+    field_simp [(ip i hi).ne'] <;> ring
   have psum : (∑ i ∈ P, ∑ j ∈ P, if i<j then -F i j else 0) =
       ∑ i ∈ P, ∑ j ∈ P, if i<j then -γ i j/((i:ℝ)*(j:ℝ)) else 0 := by
     apply sum_congr rfl
@@ -167,6 +168,6 @@ theorem covariance_reciprocal_no_gain (S : Finset ι) (P : Finset ℕ)
     have h := mul_le_mul_of_nonneg_left sBound (show 0 ≤ M/2 by positivity)
     calc
       _ ≤ M/2*(K/(4*U)) := h
-      _ = _ := by field_simp [up.ne']; ring
+      _ = _ := by field_simp [up.ne'] <;> simp <;> ring
 
 end Erdos708
