@@ -8545,10 +8545,14 @@
     "location": "§4.2, all inclusion moments of the independent law",
     "statement": "theorem joint_bernoulli_inclusion (P D : Finset ℕ) (r : ℕ → ℝ) (sub : D ⊆ P) :\n    (∑ B ∈ P.powerset, if D ⊆ B then jointBernoulliMass P r B else 0) =\n      ∏ p ∈ D, r p",
     "dependencies": [],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "815c55f2935299a3b6946050b49d71ef0b09d381",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49153076695"
   },
   {
     "id": "Erdos708.joint_heavy_dual_probability",
@@ -8559,10 +8563,14 @@
     "dependencies": [
       "Erdos708.joint_bernoulli_inclusion"
     ],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "815c55f2935299a3b6946050b49d71ef0b09d381",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49153076695"
   },
   {
     "id": "Erdos708.prime_reciprocal_loglog_upper",
@@ -8644,10 +8652,14 @@
       "Erdos708.joint_heavy_dual_probability",
       "Erdos708.joint_bernoulli_inclusion"
     ],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "815c55f2935299a3b6946050b49d71ef0b09d381",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49153076695"
   },
   {
     "id": "Erdos708.anchor_conditional_sifted_tail",
@@ -8691,10 +8703,14 @@
     "dependencies": [
       "Erdos708.mask_interpolation"
     ],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "815c55f2935299a3b6946050b49d71ef0b09d381",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49153076695"
   },
   {
     "id": "Erdos708.free_block_projection_certificate",
@@ -8705,10 +8721,14 @@
     "dependencies": [
       "Erdos708.uniform_projection_certificate"
     ],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "815c55f2935299a3b6946050b49d71ef0b09d381",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49153076695"
   },
   {
     "id": "Erdos708.structured_good_link_certificates",
@@ -8719,10 +8739,14 @@
     "dependencies": [
       "Erdos708.free_block_projection_certificate"
     ],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "815c55f2935299a3b6946050b49d71ef0b09d381",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49153076695"
   },
   {
     "id": "Erdos708.structured_marginal_lift_robust",
@@ -8734,10 +8758,14 @@
       "Erdos708.structured_good_link_certificates",
       "Erdos708.marginal_lift_robust"
     ],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "815c55f2935299a3b6946050b49d71ef0b09d381",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49153076695"
   },
   {
     "id": "Erdos708.prime_power_band_mass_error",

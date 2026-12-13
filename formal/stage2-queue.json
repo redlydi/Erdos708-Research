@@ -60,7 +60,10 @@
       "category": "B",
       "category_confidence": "provisional triage; never promotes a result",
       "checked_roots": [
-        "Erdos708.deletion_target_obstruction"
+        "Erdos708.deletion_target_obstruction",
+        "Erdos708.joint_bernoulli_inclusion",
+        "Erdos708.joint_heavy_dual_probability",
+        "Erdos708.joint_heavy_light_dual"
       ],
       "verified_cross_module_dependencies": [],
       "kernel_transitive_node_count": 1,
@@ -93,16 +96,19 @@
         "Erdos708.joint_independent_exponential_moment",
         "Erdos708.joint_hinge_exponential_tail"
       ],
-      "remaining": "The finite deletion-obstruction calculation is checked; signed fourth-order and arithmetic heavy/light examples remain.",
+      "remaining": "The finite deletion obstruction and actual heavy/light dual law, including all admissible mixed moments and hinge bound, are kernel-checked. The signed fourth-order margin, canonical arithmetic moment limits and final strict separation remain.",
       "remaining_obligation_count_rough": 1,
       "candidate_declarations": [
-        "Erdos708.joint_arithmetic_obstruction_margins"
+        "Erdos708.joint_arithmetic_obstruction_margins",
+        "Erdos708.prime_power_band_mass_error",
+        "Erdos708.prime_power_band_mass_limit"
       ],
       "shared_blockers": [
         "arithmetic_transport",
         "source_obstruction"
       ],
-      "without_new_research": "Original proof or existing finite reduction to be formalized; semantic audit not yet complete."
+      "without_new_research": "Original proof or existing finite reduction to be formalized; semantic audit not yet complete.",
+      "scoped_evidence": "https://github.com/redlydi/Erdos708-Research/actions/runs/49153076695"
     },
     {
       "id": "erdos708-moment-projection-and-fractional-variance-2",
@@ -601,11 +607,16 @@
       "id": "erdos708-moment-projection-and-fractional-variance-1",
       "source": "reports/04-certificates/erdos708-moment-projection-and-fractional-variance.md",
       "location": "§§2–3",
-      "status": "PARTIALLY VERIFIED",
+      "status": "FORMALLY VERIFIED",
       "category": "C",
       "category_confidence": "provisional triage; never promotes a result",
       "checked_roots": [
-        "Erdos708.certificate_inversion"
+        "Erdos708.certificate_inversion",
+        "Erdos708.uniform_projection_certificate",
+        "Erdos708.free_block_projection_certificate",
+        "Erdos708.structured_good_link_certificates",
+        "Erdos708.structured_marginal_lift_robust",
+        "Erdos708.marginal_lift_robust"
       ],
       "verified_cross_module_dependencies": [
         "Erdos708.mask_interpolation"
@@ -621,13 +632,12 @@
         "Erdos708.canonical_fractional_variance_bound",
         "Erdos708.fractional_variance_inverse"
       ],
-      "remaining": "Inversion alone does not supply alternating projection signs or the good-link construction.",
-      "remaining_obligation_count_rough": 1,
+      "remaining": "",
+      "remaining_obligation_count_rough": 0,
       "candidate_declarations": [],
-      "shared_blockers": [
-        "finite_polynomial_certificate"
-      ],
-      "without_new_research": "Original proof or existing finite reduction to be formalized; semantic audit not yet complete."
+      "shared_blockers": [],
+      "without_new_research": "Closed by the parity assignment and finite-difference sign induction for the same uniform certificate, the free-block selector construction, actual hinge-increment certificates and global marginal lifting; scoped kernel/dependency evidence.",
+      "scoped_evidence": "https://github.com/redlydi/Erdos708-Research/actions/runs/49153076695"
     },
     {
       "id": "erdos708-moment-projection-and-fractional-variance-6",

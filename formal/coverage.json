@@ -803,11 +803,16 @@
     "source": "reports/04-certificates/erdos708-moment-projection-and-fractional-variance.md",
     "location": "§§2–3",
     "result": "Uniform projection, free blocks and marginal lift",
-    "status": "PARTIALLY VERIFIED",
+    "status": "FORMALLY VERIFIED",
     "declarations": [
-      "Erdos708.certificate_inversion"
+      "Erdos708.certificate_inversion",
+      "Erdos708.uniform_projection_certificate",
+      "Erdos708.free_block_projection_certificate",
+      "Erdos708.structured_good_link_certificates",
+      "Erdos708.structured_marginal_lift_robust",
+      "Erdos708.marginal_lift_robust"
     ],
-    "limitations": "Inversion alone does not supply alternating projection signs or the good-link construction."
+    "limitations": ""
   },
   {
     "id": "erdos708-moment-projection-and-fractional-variance-2",
@@ -1046,9 +1051,12 @@
     "result": "Independent and deletion comparison obstructions",
     "status": "PARTIALLY VERIFIED",
     "declarations": [
-      "Erdos708.deletion_target_obstruction"
+      "Erdos708.deletion_target_obstruction",
+      "Erdos708.joint_bernoulli_inclusion",
+      "Erdos708.joint_heavy_dual_probability",
+      "Erdos708.joint_heavy_light_dual"
     ],
-    "limitations": "The finite deletion-obstruction calculation is checked; signed fourth-order and arithmetic heavy/light examples remain."
+    "limitations": "The finite deletion obstruction and actual heavy/light dual law, including all admissible mixed moments and hinge bound, are kernel-checked. The signed fourth-order margin, canonical arithmetic moment limits and final strict separation remain."
   },
   {
     "id": "erdos708-stage4-joint-threshold-duality-4",
