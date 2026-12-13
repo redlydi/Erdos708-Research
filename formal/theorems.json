@@ -6034,5 +6034,67 @@
     "commit": null,
     "ci_run": null,
     "axioms": []
+  },
+  {
+    "id": "Erdos708.mixed_anchor_selection",
+    "lean_file": "Erdos708/MixedAnchorReduction.lean",
+    "source": "reports/03-transfer/erdos708-mixed-anchor-compensation.md",
+    "location": "§5 Lemma 3 and its saturation consequence, selecting one block with its own root; the previously checked atom partition supplies the stronger square bound",
+    "statement": "theorem mixed_anchor_selection (S : Finset ℕ) (w : ℕ → ℝ) (s σ : ℝ)\n    (primes : ∀ p ∈ S, p.Prime) (pos : ∀ p ∈ S, 0 ≤ w p) (sp : 0 ≤ s)\n    (over : 2+2*σ < s+S.sum w) :\n    ∃ D ⊆ S, (S.Nonempty → D.Nonempty) ∧\n      (D.prod id)^2 ≤ S.prod id * max 1 (D.sup id) ∧ 1+σ < s+D.sum w",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.atom_partition"
+    ],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
+  },
+  {
+    "id": "Erdos708.mixed_rank_removal_margin",
+    "lean_file": "Erdos708/MixedAnchorReduction.lean",
+    "source": "reports/03-transfer/erdos708-mixed-anchor-compensation.md",
+    "location": "§6 Theorem 4, precise overload margin after deleting cheapest and tiny-price factors",
+    "statement": "theorem mixed_rank_removal_margin (δ X Y : ℝ) (dp : 0 < δ) (du : δ ≤ 1)\n    (over : 2+δ < X) (remain : (1-δ/32)*X-δ/32 ≤ Y) :\n    2+δ/2 < Y",
+    "status": "UNVERIFIED",
+    "dependencies": [],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
+  },
+  {
+    "id": "Erdos708.mixed_rank_from_price_cap",
+    "lean_file": "Erdos708/MixedAnchorReduction.lean",
+    "source": "reports/03-transfer/erdos708-mixed-anchor-compensation.md",
+    "location": "§6 and §7, squarefree residual weight versus external rank",
+    "statement": "theorem mixed_rank_from_price_cap (S : Finset ι) (w : ι → ℝ) (t δ : ℝ)\n    (tp : 0 < t) (cap : ∀ i ∈ S, w i ≤ t) (over : δ < S.sum w) :\n    δ/t < (S.card:ℝ)",
+    "status": "UNVERIFIED",
+    "dependencies": [],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
+  },
+  {
+    "id": "Erdos708.mixed_compensation_bad_rows",
+    "lean_file": "Erdos708/MixedAnchorReduction.lean",
+    "source": "reports/03-transfer/erdos708-mixed-anchor-compensation.md",
+    "location": "§7 Theorem 5, finite decomposition of the total residual into the ordinary rows and the high-load high-residual rows",
+    "statement": "theorem mixed_compensation_bad_rows (A : Finset ι) (B T : ι → ℝ) (δ : ℝ)\n    (dp : 0 ≤ δ) (bp : ∀ i ∈ A, 0 ≤ B i) :\n    (∑ i ∈ A, (T i-max (2-B i) 0)) ≤ δ*A.card +\n      ∑ i ∈ A.filter (fun i => 2+δ < B i+T i ∧ δ < T i), (B i+T i)",
+    "status": "UNVERIFIED",
+    "dependencies": [],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
+  },
+  {
+    "id": "Erdos708.mixed_positive_synthesis",
+    "lean_file": "Erdos708/MixedAnchorReduction.lean",
+    "source": "reports/03-transfer/erdos708-mixed-anchor-compensation.md",
+    "location": "§7.1 equations (7.2)–(7.3), exact finite synthesis with explicit error budgets and the nonnegative witness condition",
+    "statement": "theorem mixed_positive_synthesis (n D R Δ ε₁ ε₂ c base residual full : ℝ)\n    (np : 0 ≤ n) (rp : 0 ≤ R) (cp : 0 ≤ c) (dp : 0 ≤ Δ)\n    (e1 : 0 ≤ ε₁) (e2 : 0 ≤ ε₂)\n    (base_bound : base ≤ 2*n-D-c*R+ε₁)\n    (split : full=base+residual-Δ) (comp : 0 ≤ full → residual ≤ D+ε₂) :\n    full ≤ 2*n+ε₁+ε₂ ∧ (0 ≤ full → full ≤ 2*n-c*R-Δ+ε₁+ε₂)",
+    "status": "UNVERIFIED",
+    "dependencies": [],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
   }
 ]

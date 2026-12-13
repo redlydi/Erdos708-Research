@@ -90,3 +90,4 @@ import Erdos708.XorAndTriggerBounds
 import Erdos708.GroupAndBankBounds
 import Erdos708.DenseAndRarePayments
 import Erdos708.XorCertificateCore
+import Erdos708.MixedAnchorReduction
