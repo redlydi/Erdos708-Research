@@ -23,9 +23,21 @@ def stage4Upper (f : Finset ℕ → ℝ) (k : ℕ) (B : Finset ℕ) : ℝ :=
 private theorem kface_extension (B S : Finset ℕ) (k : ℕ)
     (sub : S ⊆ B) (lo : S.card ≤ k) (hi : k ≤ B.card) :
     ∃ D ∈ B.powersetCard k, S ⊆ D := by
-  have h : k-S.card ≤ (B \ S).card := by
-    rw [card_sdiff_of_subset sub]
-    omega
+  have dis0 : Disjoint S (B \ S) := disjoint_sdiff
+  have u0 : S ∪ (B \ S) = B := by
+    ext i
+    simp only [mem_union,mem_sdiff]
+    constructor
+    · rintro (hi|hi)
+      · exact sub hi
+      · exact hi.1
+    · intro hi
+      by_cases h : i ∈ S
+      · exact Or.inl h
+      · exact Or.inr ⟨hi,h⟩
+  have ec := card_union_of_disjoint dis0
+  rw [u0] at ec
+  have h : k-S.card ≤ (B \ S).card := by omega
   obtain ⟨T,ts,tc⟩ := exists_subset_card_eq h
   have dis : Disjoint S T := disjoint_left.mpr fun i hi ht => (mem_sdiff.mp (ts ht)).2 hi
   refine ⟨S ∪ T,mem_powersetCard.mpr ⟨union_subset sub (ts.trans sdiff_subset),?_⟩,subset_union_left⟩
@@ -55,7 +67,7 @@ private theorem low_faces_paid (B : Finset ℕ) (k : ℕ) (a : Finset ℕ → �
   have h := mem_filter.mp hs
   obtain ⟨D,hd,sd⟩ := kface_extension B S k (mem_powerset.mp h.1) h.2.le kn
   have l := single_le_sum (f := fun D => if S ⊆ D then a S else 0)
-    (fun D _ => by split_ifs <;> simp [pos]) hd
+    (fun D _ => by change 0 ≤ if S ⊆ D then a S else 0; by_cases h : S ⊆ D <;> simp [h,pos]) hd
   simpa only [if_pos sd] using l
 
 private theorem all_vertices_paid (B : Finset ℕ) (k : ℕ)
@@ -234,11 +246,14 @@ theorem stage4_coefficient_base (k : ℕ) :
     induction m with
     | zero => norm_num
     | succ m ih =>
-      push_cast
-      rw [show m+1+2=m+2+1 by omega,pow_succ,show m+1+3=m+3+1 by omega,pow_succ]
+      have e3 : (3:ℝ)^(m.succ+2) = 3^(m+2)*3 := by
+        rw [show m.succ+2=m+2+1 by omega,pow_succ]
+      have e4 : (4:ℝ)^(m.succ+3) = 4^(m+3)*4 := by
+        rw [show m.succ+3=m+3+1 by omega,pow_succ]
+      rw [e3,e4,Nat.cast_succ]
       have h1 : 0 ≤ (m:ℝ)*3^(m+2) := by positivity
       have h2 : 0 ≤ (m:ℝ) := by positivity
-      linarith only [ih,h1,h2]
+      nlinarith only [ih,h1,h2]
   by_cases h : 3 ≤ k
   · obtain ⟨m,hm⟩ := Nat.exists_eq_add_of_le h
     subst k
