@@ -4878,5 +4878,37 @@
     "statement": "theorem grouped_hall_assignment {ι α β : Type*} [Finite ι] [DecidableEq α] [DecidableEq β]\n    (J : Finset β) (group : ι → β) (V : ι → Finset α) (r : β → ℝ)\n    (inside : ∀ i, group i ∈ J) (pos : ∀ j ∈ J, 0 ≤ r j) (budget : J.sum r ≤ 1)\n    (localBound : ∀ j ∈ J, ∀ T : Finset ι, (∀ i ∈ T, group i = j) →\n      (T.card:ℝ) ≤ r j * (T.biUnion V).card) :\n    ∃ f : ι → α, Function.Injective f ∧ ∀ i, f i ∈ V i",
     "status": "UNVERIFIED",
     "dependencies": []
+  },
+  {
+    "id": "Erdos708.robust_certificate_transfer",
+    "lean_file": "Erdos708/RobustComparison.lean",
+    "source": "reports/04-certificates/erdos708-moment-projection-and-fractional-variance.md",
+    "location": "§3, (13), insertion of a boxed certificate",
+    "statement": "theorem robust_certificate_transfer (M : R → D → ℝ) (a c : D → ℝ)\n    (μ ν L U loss : R → ℝ) (mp : 0 ≤ μ) (np : 0 ≤ ν)\n    (box : ∀ d, |a d| ≤ c d)\n    (src : ∀ r, 0 < μ r → L r - loss r ≤ maskEval M a r)\n    (dst : ∀ r, maskEval M a r ≤ U r) :\n    (∑ r, μ r * L r) - ∑ r, μ r * loss r ≤\n      (∑ r, ν r * U r) + momentPenalty M c μ ν",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.mask_moment_pairing"
+    ]
+  },
+  {
+    "id": "Erdos708.variance_robust_of_certificate",
+    "lean_file": "Erdos708/RobustComparison.lean",
+    "source": "reports/04-certificates/erdos708-moment-projection-and-fractional-variance.md",
+    "location": "§5, (17) from (15)–(16)",
+    "statement": "theorem variance_robust_of_certificate (M : R → D → ℝ) (I : R → J → ℝ)\n    (a : D → ℝ) (w : J → ℝ) (μ ν L U : R → ℝ) (mp : 0 ≤ μ) (np : 0 ≤ ν)\n    (box : ∀ d, |a d| ≤ 1)\n    (src : ∀ r, 0 < μ r → L r - 1/2 * (∑ j, w j*(1-w j)*I r j) ≤ maskEval M a r)\n    (dst : ∀ r, maskEval M a r ≤ U r) :\n    (∑ r, μ r * L r) ≤ (∑ r, ν r * U r) +\n      (∑ d, |maskMoment M μ d - maskMoment M ν d|) +\n      1/2 * ∑ j, w j*(1-w j)*maskMoment I μ j",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.mask_moment_pairing",
+      "Erdos708.robust_certificate_transfer"
+    ]
+  },
+  {
+    "id": "Erdos708.binary_link_obstruction",
+    "lean_file": "Erdos708/LinkObstruction.lean",
+    "source": "reports/04-certificates/erdos708-moment-projection-and-fractional-variance.md",
+    "location": "§4, six-label slack-pair obstruction",
+    "statement": "theorem binary_link_obstruction :\n    ¬ ∃ a : ℕ → ℝ,\n      let H := fun b : ℕ => ∑ d ∈ (range 64).filter (fun d => linkCost d ≤ 26),\n        if (d &&& b) = d then a d else 0\n      (∀ b : ℕ, b < 64 → linkCost b ≤ 26 → 2 ≤ linkRank b → 1 ≤ H b) ∧\n      (∀ b : ℕ, b < 64 → H b ≤ if b = 0 then 0 else 1)",
+    "status": "UNVERIFIED",
+    "dependencies": []
   }
 ]
