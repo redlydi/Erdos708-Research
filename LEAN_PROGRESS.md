@@ -282,3 +282,7 @@ Encoded the entire finite polynomial sandwich in Lemma 1 of the signed transfer 
 ## Signed-transfer and overlap acceleration (in progress)
 
 The last complete green build covered all 366 declarations at `9683481` (PR CI [49095631100](https://github.com/redlydi/Erdos708-Research/actions/runs/49095631100)); the registry-only checkpoint `6f24227` also passed. Five new finite sandwich results in [Stage4Sandwich](Erdos708/Stage4Sandwich.lean) subsequently passed the independent kernel and dependency audit at `a608949` ([49096595131](https://github.com/redlydi/Erdos708-Research/actions/runs/49096595131)). This is partial audit evidence only: that full build failed in other new modules. The registry currently distinguishes 371 verified from 26 pending declarations. The selected-prime polynomial sandwich and coefficient norm are proved for arbitrary finite rank, but the asymptotic transfer is not yet complete.
+
+## Further scoped verification
+
+At `00a4761`, the [scoped audit](https://github.com/redlydi/Erdos708-Research/actions/runs/49097484715) passed for 19 additional declarations in JointCoverConstants, FiniteSignedTransfer and StoppingPrefix. The source blobs of those modules are unchanged at this registry update. The aggregate build at that commit failed in AnchoredOverlap, so this does not certify the full branch. The registry records 390 of 398 verified declarations. Four more report groups move from unverified to partial; target statuses and open problems are unchanged. The remaining arithmetic dependencies are recorded per report.

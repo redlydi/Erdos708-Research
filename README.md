@@ -52,3 +52,5 @@ Use Elan with the version in [lean-toolchain](lean-toolchain). Run `lake build`,
 - Run `python code/python/verify_708_rooted_trigger.py` for the exact rational trigger checks. The exploratory linear programs additionally use NumPy and SciPy. [Python programs](code/python)
 - Run Wolfram Language scripts with `wolframscript -file <path>` in an installation with a kernel. Compare with the [recorded outputs](results). Finite checks address the identities and instances specified in each report. [Wolfram scripts](code/wolfram)
 - The [archive](archive/README.md) preserves earlier research snapshots, including their original Lean sources, and the previous chronological overview.
+
+The scoped audit at `00a4761` confirms 390 of 398 registered declarations; aggregate CI at that checkpoint failed in AnchoredOverlap. [Evidence](https://github.com/redlydi/Erdos708-Research/actions/runs/49097484715).

@@ -72,9 +72,14 @@
     "source": "reports/01-coverings/erdos708-joint-cover-33-200.md",
     "location": "§§3–7,10",
     "result": "Joint covering at exponent 33/200",
-    "status": "UNVERIFIED",
-    "declarations": [],
-    "limitations": "The two target certificates, source balance and extension frequencies have no combined Lean proof."
+    "status": "PARTIALLY VERIFIED",
+    "declarations": [
+      "Erdos708.joint_cover_grid_bounds",
+      "Erdos708.joint_cover_log_constants",
+      "Erdos708.joint_cover_original_reserves",
+      "Erdos708.joint_cover_strengthened_reserves"
+    ],
+    "limitations": "Exact outward-rounded rational grid bounds, logarithmic mass bounds, and both strict reserve comparisons (original and strengthened) are verified. The integral-to-grid comparison, target certificates, source balance and extension frequencies still need the combined arithmetic proof."
   },
   {
     "id": "erdos708-power-level-cover-1",
@@ -567,9 +572,14 @@
     "source": "reports/03-transfer/erdos708-stopping-prefix-transfer.md",
     "location": "§§2–5",
     "result": "Stopping-prefix comparison",
-    "status": "UNVERIFIED",
-    "declarations": [],
-    "limitations": "Threshold-dependent exclusions require their own integral estimate. The fixed-family calculation is insufficient."
+    "status": "PARTIALLY VERIFIED",
+    "declarations": [
+      "Erdos708.stopping_prefix_unique",
+      "Erdos708.stopping_prefix_exists",
+      "Erdos708.stopping_prefix_bank_disjoint",
+      "Erdos708.stopping_prefix_inside_retained"
+    ],
+    "limitations": "Existence and uniqueness of the first strict crossing, disjoint first-crossing banks at fixed core and threshold, and the retained-prefix inclusion are verified. Threshold-dependent exclusion estimates, arithmetic bank transfer and the integral comparison remain."
   },
   {
     "id": "erdos708-dense-signed-four-factor-1",
@@ -761,18 +771,24 @@
     "source": "reports/04-certificates/erdos708-moment-projection-and-fractional-variance.md",
     "location": "§6",
     "result": "Arithmetic projection and variance consequences",
-    "status": "UNVERIFIED",
-    "declarations": [],
-    "limitations": "The uniform arithmetic error and inverse implication remain."
+    "status": "PARTIALLY VERIFIED",
+    "declarations": [
+      "Erdos708.canonical_fractional_variance_bound",
+      "Erdos708.fractional_variance_inverse"
+    ],
+    "limitations": "The canonical finite variance sum bound and inverse inequality with explicit transfer error are verified. The uniform arithmetic error estimate for the full projection certificate and its general asymptotic application remain."
   },
   {
     "id": "erdos708-overlap-compensation-1",
     "source": "reports/04-certificates/erdos708-overlap-compensation.md",
     "location": "§§2–7",
     "result": "Anchored interpolation and overlap compensation",
-    "status": "UNVERIFIED",
-    "declarations": [],
-    "limitations": "The anchored uniform theorem, high-interface gluing, quadratic tax and fractional payment remain."
+    "status": "PARTIALLY VERIFIED",
+    "declarations": [
+      "Erdos708.overlap_hinge_union",
+      "Erdos708.overlap_tax_from_union"
+    ],
+    "limitations": "The two-block hinge supermodularity and finite tax implication from the union and discarded-suffix estimates are verified. The full anchored certificate, multi-block gluing, fractional layer construction and arithmetic application remain."
   },
   {
     "id": "erdos708-xor-compensation-and-low-load-1",
@@ -975,8 +991,15 @@
       "Erdos708.stage4_delta_card_bound",
       "Erdos708.stage4_top_coefficient_bound",
       "Erdos708.stage4_coefficient_base",
-      "Erdos708.stage4_hinge_sandwich"
+      "Erdos708.stage4_hinge_sandwich",
+      "Erdos708.stage4_band_constant_margin",
+      "Erdos708.stage4_projection_obstruction_margin",
+      "Erdos708.signed_source_selection_identity",
+      "Erdos708.signed_one_sided_count_transfer",
+      "Erdos708.signed_band_transfer_finite",
+      "Erdos708.signed_band_hinge_gap",
+      "Erdos708.signed_band_moment_reserve"
     ],
-    "limitations": "The full finite selected-prime polynomial sandwich and its degree-k coefficient bounds are checked. The asymptotic band, arithmetic transfer residual and full projection obstruction remain."
+    "limitations": "The finite polynomial sandwich and coefficient estimates, exact source-selection slack, signed unit-count transfer, finite band comparison, hinge gap, moment-reserve implication and explicit strict margins are checked. The arithmetic identification of the polynomial transfer, asymptotic band theorem and general projection obstruction remain; the Cauchy premise of the moment reserve is being discharged separately."
   }
 ]
