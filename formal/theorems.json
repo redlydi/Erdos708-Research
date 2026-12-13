@@ -8246,5 +8246,45 @@
     "commit": null,
     "ci_run": null,
     "axioms": []
+  },
+  {
+    "id": "Erdos708.boolean_signed_low_completion",
+    "lean_file": "Erdos708/BooleanLowAugmentation.lean",
+    "source": "reports/04-certificates/erdos708-global-high-moment-cone.md",
+    "location": "§2 Theorem 1, descending-cardinality completion on actual Boolean faces",
+    "statement": "theorem boolean_signed_low_completion (J : Finset (Finset ℕ))\n    (δ : Finset ℕ → ℝ) :\n    ∃ c : Finset ℕ → ℝ, ∀ D ∈ J, (∑ B ∈ J, maskInc D B*c B)=δ D",
+    "status": "UNVERIFIED",
+    "dependencies": [],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
+  },
+  {
+    "id": "Erdos708.boolean_low_moment_completion",
+    "lean_file": "Erdos708/BooleanLowAugmentation.lean",
+    "source": "reports/04-certificates/erdos708-global-high-moment-cone.md",
+    "location": "§2 Theorem 1, nonnegative low-face augmentations with exact moment correction",
+    "statement": "theorem boolean_low_moment_completion (J : Finset (Finset ℕ)) (δ : Finset ℕ → ℝ) :\n    ∃ lam κ : Finset ℕ → ℝ, (∀ B, 0 ≤ lam B ∧ 0 ≤ κ B) ∧\n      (∀ B ∉ J, lam B=0 ∧ κ B=0) ∧\n      (∀ D ∈ J, (∑ B ∈ J, maskInc D B*(lam B-κ B))=δ D) ∧\n      (∀ D, (∀ B ∈ J, maskInc D B=0) →\n        (∑ B ∈ J, maskInc D B*lam B)=0 ∧ (∑ B ∈ J, maskInc D B*κ B)=0)",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.boolean_signed_low_completion"
+    ],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
+  },
+  {
+    "id": "Erdos708.boolean_high_only_comparison",
+    "lean_file": "Erdos708/BooleanLowAugmentation.lean",
+    "source": "reports/04-certificates/erdos708-global-high-moment-cone.md",
+    "location": "§2 Theorem 1, exact all-versus-high comparison on Boolean incidence without numerical encoding",
+    "statement": "theorem boolean_high_only_comparison (R S J H : Finset (Finset ℕ))\n    (L U : Finset ℕ → ℝ) (js : J ⊆ S) (sr : S ⊆ R)\n    (high : ∀ i ∈ H, ∀ j ∈ J, maskInc i j = 0)\n    (zero : ∀ j ∈ J, L j = 0 ∧ U j = 0) :\n    let valid := fun (μ ν : Finset ℕ → ℝ) =>\n      (∀ j, 0 ≤ μ j ∧ 0 ≤ ν j) ∧ (∀ j ∉ S, μ j = 0)\n    let moment := fun (μ : Finset ℕ → ℝ) i => ∑ j ∈ R, maskInc i j*μ j\n    let comparison := fun (μ ν : Finset ℕ → ℝ) =>\n      (∑ j ∈ R, μ j*L j) ≤ ∑ j ∈ R, ν j*U j\n    (∀ μ ν, valid μ ν → (∀ i ∈ J ∪ H, moment μ i = moment ν i) → comparison μ ν) ↔\n    (∀ μ ν, valid μ ν → (∀ i ∈ H, moment μ i = moment ν i) → comparison μ ν)",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.boolean_low_moment_completion"
+    ],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
   }
 ]

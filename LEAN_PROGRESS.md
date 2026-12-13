@@ -406,3 +406,7 @@ Eight candidates implement the original report's normalizer and explicit Möbius
 ## Stage 2 dependency-directed queue and source inventory
 
 The actual full 469-declaration artifact contains 2,087 local dependency nodes and 54 incomplete-group closures. `formal/stage2-queue.json` records all of these groups with audited dependency counts, additional public dependencies and remaining source obligations. Categories are provisional priorities, not coverage promotions. The source inventory reads all 46 original report blobs, extracts 756 Markdown headings/named results and associates coverage and register locations; it does not assert that all proofs have been semantically re-audited. The PDF visual review was done previously. A full proof-by-proof omission audit remains.
+
+## Stage 2: Boolean incidence integration (pending)
+
+Three candidates replace the abstract numerical order of low faces with the actual finite Boolean face family. Descending cardinality and exact nonnegative correction prove the all-moment to high-moment comparison on actual masks. The final certificate equivalence still requires the unboxed LP alternative. These are not counted until CI evidence.
