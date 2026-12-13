@@ -1,3 +1,5 @@
+import Erdos708.AnchorBank
+import Erdos708.AnchorFamilies
 import Erdos708.PrimeLog
 import Erdos708.SelbergDiagonal
 import Erdos708.ShortSieveCompletion
@@ -689,6 +691,163 @@ theorem anchor_conditional_sifted_tail :
   have hp : (0:ℝ)<k.factorial := by exact_mod_cast Nat.factorial_pos k
   simp only [anchorSiftedMoment,one_dvd,if_true,Nat.cast_one,div_one] at bd
   exact (le_div_iff₀ hp).mpr (e.trans bd)
+
+private theorem anchor_lcm_products (A E : Finset ℕ) (primes : ∀ p∈A∪E,p.Prime) :
+    (A.prod id).lcm (E.prod id)=(A∪E).prod id := by
+  apply Nat.dvd_antisymm
+  · exact Nat.lcm_dvd (prod_dvd_prod_of_subset A (A∪E) id subset_union_left)
+      (prod_dvd_prod_of_subset E (A∪E) id subset_union_right)
+  · apply prod_primes_dvd _ (fun p hp=>(primes p hp).prime)
+    intro p hp
+    rcases mem_union.mp hp with ha|he
+    · exact (dvd_prod_of_mem id ha).trans (Nat.dvd_lcm_left _ _)
+    · exact (dvd_prod_of_mem id he).trans (Nat.dvd_lcm_right _ _)
+
+
+/-- Exact finite bank assembly for the original family-transfer theorem.
+The residual witnesses are the source rows of Lemma 2 after division by
+hqd. The target bank is the actual exact-profile divisibility filter,
+not an abstract family supplied with assumed bank estimates. The short
+error is the actual intersection sum, explicitly allowed in (8). -/
+theorem anchor_exact_family_transfer (ε δ : ℝ) (ep : 0<ε) (dp : 0<δ) (du : δ<1) :
+    ∃ C : ℝ, 0<C ∧ ∀ᶠ D : ℝ in Filter.atTop,
+      let B := Real.exp D/(D^2*Real.log D)
+      let U := Real.exp B
+      ∀ (s M h q R : ℕ) (P Q₀ Q₁ : Finset ℕ) (F : Finset (Finset ℕ))
+        (T : Finset ℕ → Finset ℕ) (b : Finset ℕ → ℕ) (t : ℕ → ℝ),
+        0<h → 0<q → 2≤U →
+        Q₀∪Q₁=primesTo ⌊U⌋₊ →
+        (∀ p∈Q₀, p.Prime ∧ Real.log p≤B/D^2) →
+        (∀ p∈Q₁, p.Prime ∧ B/D^2<Real.log p ∧ Real.log p≤B) →
+        (∀ p∈primesTo ⌊U⌋₊, ¬p∣q) →
+        (∀ p∈P,p.Prime ∧ U<(p:ℝ)) →
+        (∀ A∈F,A⊆P ∧ A.card≤R) →
+        (∀ A∈F, 0<b A ∧ (b A:ℝ)≤(M:ℝ)/(h*q*(A.prod id):ℕ) ∧
+          (∀ p∈T A,p.Prime ∧ B<Real.log p ∧ (p≠q → p∣b A)) ∧
+          ε≤∑ p∈T A,t p ∧ (∀ p∈T A,t p≤2*Real.log D/D)) →
+        let V := ∏ p∈primesTo ⌊U⌋₊,(1-1/(p:ℝ))
+        let H := (M:ℝ)/(h*q:ℕ)
+        let banks := fun A : Finset ℕ => (window s M).filter
+          (fun z => h*q*(A.prod id)∣z ∧ ∀ p∈primesTo ⌊U⌋₊,¬p∣z/h)
+        let long := fun A E : Finset ℕ => U*((A.prod id).lcm (E.prod id):ℕ)≤H
+        let S := H*V*∑ A∈F,1/((A.prod id:ℕ):ℝ)
+        let err := ∑ A∈F,∑ E∈F.filter (fun E=>¬long A E),((banks A∩banks E).card:ℝ)
+        ((1-δ)*S)^2≤((F.biUnion banks).card:ℝ)*
+          (C*(2:ℝ)^R*Real.exp (∑ p∈P,1/(p:ℝ))*S+err) := by
+  classical
+  obtain ⟨C,cp,short⟩ := selberg_short_window_mertens
+  refine ⟨C,cp,?_⟩
+  filter_upwards [anchor_single_bank ε δ ep dp] with D one
+  intro B U s M h q R P Q₀ Q₁ F T b t hp qp u2 partition small band qfree outer fam witness V H banks long S err
+  let Q := primesTo ⌊U⌋₊
+  have prime (p : ℕ) (hp : p∈Q) : p.Prime := (mem_filter.mp hp).2
+  have ple (p : ℕ) (hp : p∈Q) : (p:ℝ)≤U :=
+    (Nat.cast_le.mpr (Nat.le_of_lt_succ (mem_range.mp (mem_filter.mp hp).1))).trans
+      (Nat.floor_le (by linarith))
+  have vn : 0≤V := by
+    change 0≤∏ p∈Q,(1-1/(p:ℝ))
+    apply prod_nonneg
+    intro p hp
+    have pp : (2:ℝ)≤p := by exact_mod_cast (prime p hp).two_le
+    exact sub_nonneg.mpr ((div_le_one (by linarith)).mpr (by linarith))
+  have pos (A : Finset ℕ) (ha : A⊆P) : 0<A.prod id :=
+    prod_pos (fun p hp=> (outer p (ha hp)).1.pos)
+  have free (A : Finset ℕ) (ha : A⊆P) (p : ℕ) (hp : p∈Q) :
+      ¬p∣q*A.prod id := by
+    intro d
+    rcases (prime p hp).dvd_mul.mp d with l|r
+    · exact qfree p hp l
+    · have no (j : ℕ) (hj : j∈A) : ¬p∣j := by
+        intro dv
+        have eq : p=j := ((prime p hp).eq_of_dvd_of_prime dv (outer j (ha hj)).1)
+        have bad := (outer j (ha hj)).2
+        rw [← eq] at bad
+        exact (not_lt_of_ge (ple p hp)) bad
+      have notprod (S : Finset ℕ) (ss : S⊆A) : ¬p∣S.prod id := by
+        induction S using Finset.induction_on with
+        | empty => simpa using (prime p hp).not_dvd_one
+        | @insert j S hj ih =>
+          rw [prod_insert hj]
+          intro dv
+          rcases (prime p hp).dvd_mul.mp dv with d|d
+          · exact no j (ss (mem_insert_self _ _)) d
+          · exact ih (fun x hx=>ss (mem_insert_of_mem hx)) d
+      exact notprod A (fun _ h=>h) r
+  have split : Disjoint Q₀ Q₁ :=
+    disjoint_left.mpr fun p hp hq=> (not_lt_of_ge (small p hp).2) (band p hq).2.1
+  have ve : sieveProd Q₀ (-1)*sieveProd Q₁ (-1)=V := by
+    unfold sieveProd
+    rw [← prod_union split,partition]
+    change (∏ p∈Q,1+(-1:ℝ)/p)=∏ p∈Q,1-1/(p:ℝ)
+    apply prod_congr rfl
+    intro p _
+    rw [neg_div,sub_eq_add_neg]
+  have sie (I : Finset ℕ) : siftRows (siftRows I Q₀) Q₁=siftRows I Q := by
+    ext x
+    simp only [siftRows,mem_filter]
+    rw [← partition]
+    simp only [mem_union]
+    constructor
+    · rintro ⟨⟨hx,hs⟩,ht⟩
+      exact ⟨hx,fun p h=>h.elim (hs p) (ht p)⟩
+    · rintro ⟨hx,hs⟩
+      exact ⟨⟨hx,fun p h=>hs p (Or.inl h)⟩,fun p h=>hs p (Or.inr h)⟩
+  have quotient (A : Finset ℕ) (ha : A⊆P) :
+      (banks A).card =
+        (siftRows (Ioc ⌊(s:ℝ)/(h*q*(A.prod id):ℕ)⌋₊
+          ⌊(s:ℝ)/(h*q*(A.prod id):ℕ)+(M:ℝ)/(h*q*(A.prod id):ℕ)⌋₊) Q).card := by
+    have dd := Nat.mul_pos qp (pos A ha)
+    have k := anchor_exact_profile_quotient s M h (q*A.prod id) Q hp dd prime (free A ha)
+    rw [← Nat.mul_assoc] at k
+    rw [← add_div,Nat.floor_div_eq_div,Nat.floor_div_natCast,Nat.floor_natCast,Nat.cast_add]
+    exact k
+  have Hn : 0≤H := by dsimp [H]; positivity
+  have oneBank (A : Finset ℕ) (ha : A∈F) :
+      (1-δ)*(H*V/(A.prod id:ℕ))≤(banks A).card := by
+    have aw := witness A ha
+    have e := one ((s:ℝ)/(h*q*(A.prod id):ℕ)) ((M:ℝ)/(h*q*(A.prod id):ℕ))
+      Q₀ Q₁ (T A) q (b A) t (by positivity) aw.1 aw.2.1 aw.2.2.1
+      aw.2.2.2.1 aw.2.2.2.2 small band
+    dsimp only at e
+    rw [ve,sie,← quotient A (fam A ha).1] at e
+    convert e using 1
+    dsimp [H]
+    push_cast
+    ring
+  have inter (A E : Finset ℕ) (ha : A∈F) (he : E∈F) :
+      banks A∩banks E=banks (A∪E) := by
+    have x := anchor_lcm_products A E (fun p hp=> (outer p
+      ((union_subset (fam A ha).1 (fam E he).1) hp)).1)
+    ext z
+    simp only [banks,mem_inter,mem_filter]
+    rw [← x,← Nat.lcm_mul_left,Nat.lcm_dvd_iff]
+    tauto
+  have longPair (A : Finset ℕ) (ha : A∈F) (E : Finset ℕ) (he : E∈F) (le : long A E) :
+      ((banks A∩banks E).card:ℝ)≤C*(H*V)/((A.prod id).lcm (E.prod id):ℕ) := by
+    let J := A∪E
+    have js : J⊆P := union_subset (fam A ha).1 (fam E he).1
+    have e := anchor_lcm_products A E (fun p hp=> (outer p (js hp)).1)
+    have jp := pos J js
+    have room : U≤(M:ℝ)/(h*q*(J.prod id):ℕ) := by
+      have ll : U*((J.prod id:ℕ):ℝ)≤H := by simpa only [e,J] using le
+      have l := (le_div_iff₀ (show 0<((J.prod id:ℕ):ℝ) by exact_mod_cast jp)).mpr ll
+      convert l using 1
+      dsimp [H]
+      push_cast
+      ring
+    have bd := short ((s:ℝ)/(h*q*(J.prod id):ℕ)) ((M:ℝ)/(h*q*(J.prod id):ℕ))
+      U (by positivity) u2 room
+    rw [inter A E ha he,quotient J js]
+    convert bd using 1
+    · rfl
+    · dsimp [H,V,Q]
+      rw [e]
+      push_cast
+      ring
+  have bd := anchor_family_transfer_of_bank_bounds P F banks long
+    (fun p hp=>(outer p hp).1) (fun A ha=>(fam A ha).1) R (fun A ha=>(fam A ha).2)
+    (H*V) C (1-δ) (mul_nonneg Hn vn) cp.le (by linarith) oneBank longPair
+  exact bd
 
 end
 end Erdos708

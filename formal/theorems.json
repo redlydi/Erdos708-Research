@@ -8652,5 +8652,22 @@
     "axioms": [],
     "commit": null,
     "ci_run": null
+  },
+  {
+    "id": "Erdos708.anchor_exact_family_transfer",
+    "lean_file": "Erdos708/SelbergWeights.lean",
+    "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
+    "location": "§4 Theorem 4, actual exact-profile family bank bound (8)",
+    "statement": "theorem anchor_exact_family_transfer (ε δ : ℝ) (ep : 0<ε) (dp : 0<δ) (du : δ<1) :\n    ∃ C : ℝ, 0<C ∧ ∀ᶠ D : ℝ in Filter.atTop,\n      let B := Real.exp D/(D^2*Real.log D)\n      let U := Real.exp B\n      ∀ (s M h q R : ℕ) (P Q₀ Q₁ : Finset ℕ) (F : Finset (Finset ℕ))\n        (T : Finset ℕ → Finset ℕ) (b : Finset ℕ → ℕ) (t : ℕ → ℝ),\n        0<h → 0<q → 2≤U →\n        Q₀∪Q₁=primesTo ⌊U⌋₊ →\n        (∀ p∈Q₀, p.Prime ∧ Real.log p≤B/D^2) →\n        (∀ p∈Q₁, p.Prime ∧ B/D^2<Real.log p ∧ Real.log p≤B) →\n        (∀ p∈primesTo ⌊U⌋₊, ¬p∣q) →\n        (∀ p∈P,p.Prime ∧ U<(p:ℝ)) →\n        (∀ A∈F,A⊆P ∧ A.card≤R) →\n        (∀ A∈F, 0<b A ∧ (b A:ℝ)≤(M:ℝ)/(h*q*(A.prod id):ℕ) ∧\n          (∀ p∈T A,p.Prime ∧ B<Real.log p ∧ (p≠q → p∣b A)) ∧\n          ε≤∑ p∈T A,t p ∧ (∀ p∈T A,t p≤2*Real.log D/D)) →\n        let V := ∏ p∈primesTo ⌊U⌋₊,(1-1/(p:ℝ))\n        let H := (M:ℝ)/(h*q:ℕ)\n        let banks := fun A : Finset ℕ => (window s M).filter\n          (fun z => h*q*(A.prod id)∣z ∧ ∀ p∈primesTo ⌊U⌋₊,¬p∣z/h)\n        let long := fun A E : Finset ℕ => U*((A.prod id).lcm (E.prod id):ℕ)≤H\n        let S := H*V*∑ A∈F,1/((A.prod id:ℕ):ℝ)\n        let err := ∑ A∈F,∑ E∈F.filter (fun E=>¬long A E),((banks A∩banks E).card:ℝ)\n        ((1-δ)*S)^2≤((F.biUnion banks).card:ℝ)*\n          (C*(2:ℝ)^R*Real.exp (∑ p∈P,1/(p:ℝ))*S+err)",
+    "dependencies": [
+      "Erdos708.anchor_single_bank",
+      "Erdos708.anchor_exact_profile_quotient",
+      "Erdos708.selberg_short_window_mertens",
+      "Erdos708.anchor_family_transfer_of_bank_bounds"
+    ],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
   }
 ]
