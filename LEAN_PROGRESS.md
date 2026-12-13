@@ -386,3 +386,7 @@ Five candidates transcribe the marked independent Laplace product, exponential-m
 ## Stage 2: successful 464-declaration aggregate checkpoint
 
 [Lean CI #340](https://github.com/redlydi/Erdos708-Research/actions/runs/49105421967) at `bb73724` completed the entire build, axiom and dependency audit and 85-row coverage check. The three Selberg diagonal declarations have standard axiom lists and an unchanged proof blob. Subsequent CI #344 failed only in AnalyticFiniteInputs, because a complement-product binder did not enclose its integrand. Corrected both statements to match the original Bernoulli formula. Five candidates remain pending. No complete group promoted.
+
+## Stage 2: exact unboxed LP dependency (pending)
+
+Two candidates formalize the standard finite Farkas alternative with free coefficients via elimination of one coefficient at a time. The indexed version preserves arbitrary upper/lower rows, including duplicates. This is the external finite LP dependency explicitly invoked by the feasible-monomial and high-moment reports, not a proof of their open comparison. All candidates await kernel evidence.

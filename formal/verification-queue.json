@@ -350,6 +350,18 @@
         "location": "§8, relative bank estimate after deleting earlier forbidden primes, conditional on source sieve counts",
         "declaration": "slow_relative_forbidden_bank",
         "state": "candidate written; kernel evidence pending"
+      },
+      {
+        "source": "reports/04-certificates/erdos708-feasible-monomial-moment-duality.md",
+        "location": "§2, finite Farkas alternative for free coefficients",
+        "declaration": "finite_unboxed_farkas",
+        "state": "candidate written; kernel evidence pending"
+      },
+      {
+        "source": "reports/04-certificates/erdos708-feasible-monomial-moment-duality.md",
+        "location": "§2, indexed finite Farkas alternative for the upper and lower rows",
+        "declaration": "indexed_unboxed_farkas",
+        "state": "candidate written; kernel evidence pending"
       }
     ],
     "B": [

@@ -112,3 +112,4 @@ import Erdos708.ShortSieveCompletion
 import Erdos708.DensePdfCompletion
 import Erdos708.SelbergDiagonal
 import Erdos708.AnalyticFiniteInputs
+import Erdos708.ExactFarkas

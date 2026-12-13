@@ -8057,5 +8057,31 @@
     "commit": null,
     "ci_run": null,
     "axioms": []
+  },
+  {
+    "id": "Erdos708.finite_unboxed_farkas",
+    "lean_file": "Erdos708/ExactFarkas.lean",
+    "source": "reports/04-certificates/erdos708-feasible-monomial-moment-duality.md",
+    "location": "§2, finite Farkas alternative for free coefficients",
+    "statement": "theorem finite_unboxed_farkas {ι : Type*} (J : Finset ι)\n    (R : Finset ((ι → ℝ) × ℝ)) :\n    (∃ x : ι → ℝ, ∀ r ∈ R, (∑ i ∈ J, r.1 i*x i) ≤ r.2) ↔\n      ∀ c : ((ι → ℝ) × ℝ) → ℝ, (∀ r ∈ R, 0 ≤ c r) →\n        (∀ i ∈ J, (∑ r ∈ R, c r*r.1 i) = 0) →\n        0 ≤ ∑ r ∈ R, c r*r.2",
+    "status": "UNVERIFIED",
+    "dependencies": [],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
+  },
+  {
+    "id": "Erdos708.indexed_unboxed_farkas",
+    "lean_file": "Erdos708/ExactFarkas.lean",
+    "source": "reports/04-certificates/erdos708-feasible-monomial-moment-duality.md",
+    "location": "§2, indexed finite Farkas alternative for the upper and lower rows",
+    "statement": "theorem indexed_unboxed_farkas {ι ρ : Type*} (J : Finset ι) (R : Finset ρ)\n    (A : ρ → ι → ℝ) (b : ρ → ℝ) :\n    (∃ x : ι → ℝ, ∀ r ∈ R, (∑ i ∈ J, A r i*x i) ≤ b r) ↔\n      ∀ c : ρ → ℝ, (∀ r ∈ R, 0 ≤ c r) →\n        (∀ i ∈ J, (∑ r ∈ R, c r*A r i)=0) → 0 ≤ ∑ r ∈ R, c r*b r",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.finite_unboxed_farkas"
+    ],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
   }
 ]
