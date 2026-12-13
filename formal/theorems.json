@@ -7288,5 +7288,31 @@
     "commit": null,
     "ci_run": null,
     "axioms": []
+  },
+  {
+    "id": "Erdos708.fractional_hyperforest_hinge",
+    "lean_file": "Erdos708/HyperforestCompletion.lean",
+    "source": "reports/05-global/erdos708-decomposition-rigidity.md",
+    "location": "§4 Theorem 3 equation (5), full fractional-price hinge inequality from the binary hyperforest criterion",
+    "statement": "theorem fractional_hyperforest_hinge (J B : Finset ℕ) (P : ℕ → Finset ℕ)\n    (a u : ℕ → ℝ) (ap : ∀ j ∈ J, 0 ≤ a j)\n    (up : ∀ p ∈ B, 0 ≤ u p ∧ u p ≤ 1)\n    (F : ∀ S ⊆ B, S.Nonempty →\n      (∑ j ∈ J, a j*max (((S ∩ P j).card:ℝ)-1) 0) ≤ (S.card:ℝ)-1) :\n    (∑ j ∈ J, a j*max ((B ∩ P j).sum u-1) 0) ≤ max (B.sum u-1) 0",
+    "status": "UNVERIFIED",
+    "dependencies": [],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
+  },
+  {
+    "id": "Erdos708.fractional_hyperforest_iff",
+    "lean_file": "Erdos708/HyperforestCompletion.lean",
+    "source": "reports/05-global/erdos708-decomposition-rigidity.md",
+    "location": "§4 Theorem 3, equivalence of the hyperforest criterion and fractional hinge bounds on all masks",
+    "statement": "theorem fractional_hyperforest_iff (J B : Finset ℕ) (P : ℕ → Finset ℕ)\n    (a : ℕ → ℝ) (ap : ∀ j ∈ J, 0 ≤ a j) :\n    (∀ S ⊆ B, S.Nonempty →\n      (∑ j ∈ J, a j*max (((S ∩ P j).card:ℝ)-1) 0) ≤ (S.card:ℝ)-1) ↔\n    (∀ T ⊆ B, ∀ u : ℕ → ℝ, (∀ p ∈ T, 0 ≤ u p ∧ u p ≤ 1) →\n      (∑ j ∈ J, a j*max ((T ∩ P j).sum u-1) 0) ≤ max (T.sum u-1) 0)",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.fractional_hyperforest_hinge"
+    ],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
   }
 ]

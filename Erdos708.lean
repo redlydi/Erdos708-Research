@@ -104,3 +104,4 @@ import Erdos708.Stage4Arithmetic
 import Erdos708.CoverageCompletion
 import Erdos708.IndependentCoverage
 import Erdos708.AnchorPaymentCompletion
+import Erdos708.HyperforestCompletion

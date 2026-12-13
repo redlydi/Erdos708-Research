@@ -314,3 +314,7 @@ Repaired both diagnostics from Lean CI #280 in CoverageCompletion. The independe
 ## Anchor weighted payments and rank-three arithmetic (pending)
 
 Added five candidate declarations for the finite hypergraph capacity and actual bank-sum inequality of Anchor Family Transfer §7, the single-penalty convex split and residual inequality in §5.1, and the canonical rank-three arithmetic restriction. The sieve inputs are not claimed verified. All declarations remain pending kernel evidence.
+
+## Fractional hyperforest criterion (pending)
+
+Two candidate declarations formalize the full binary-to-fractional hinge implication and its converse (Decomposition Rigidity, Theorem 3). The proof uses the positive-coefficient subset of the active block linear form, rather than assuming an unproved convex-polytope vertex theorem. Certificate norm and signed arithmetic applications still require separate evidence.
