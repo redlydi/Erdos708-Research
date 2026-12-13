@@ -125,8 +125,10 @@ theorem finite_unboxed_farkas {ι : Type*} (J : Finset ι)
         ∑ i ∈ J, r.1 i*x i := by
       apply sum_congr rfl
       intro i hi
-      rw [if_neg (fun h => nk (h ▸ hi))]
-    rw [eq,if_pos rfl]
+      have ne : i ≠ k := fun h => nk (by simpa [h] using hi)
+      simp only [if_neg ne]
+    rw [eq]
+    simp only [if_pos rfl]
     rcases lt_trichotomy (r.1 k) 0 with h|h|h
     · have e := (div_le_iff_of_neg h).mp (zl r (mem_filter.mpr ⟨hr,h⟩))
       dsimp [a] at e
