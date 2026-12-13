@@ -328,5 +328,117 @@ theorem joint_heavy_dual_probability (P : Finset ℕ) (r : ℕ → ℝ) (s : ℝ
       intro p _
       field_simp [sp.ne'] <;> ring
 
+
+/-- The independent product of the heavy dual law and the light
+Bernoulli law matches every mixed moment having at most two heavy
+labels, and gives the full hinge upper bound of §4.2. -/
+theorem joint_heavy_light_dual (P Q : Finset ℕ) (r : ℕ → ℝ) (s : ℝ)
+    (sp : 0<s) (su : s≤1) (rp : ∀ p∈P, 0≤r p ∧ r p≤s)
+    (mass : (∑ p∈P,r p)≤1) (rq : ∀ q∈Q, 0≤r q ∧ r q≤1) :
+    let ν := jointHeavyDualMass P r s
+    let π := jointBernoulliMass Q r
+    (∀ B∈P.powerset, ∀ C∈Q.powerset, 0≤ν B*π C) ∧
+    (∑ B∈P.powerset, ∑ C∈Q.powerset, ν B*π C)=1 ∧
+    (∀ D⊆P, D.card≤2 → ∀ E⊆Q,
+      (∑ B∈P.powerset, ∑ C∈Q.powerset,
+        if D⊆B ∧ E⊆C then ν B*π C else 0) =
+        (∏ p∈D,r p)*(∏ q∈E,r q)) ∧
+    (∑ B∈P.powerset, ∑ C∈Q.powerset,
+      ν B*π C*max ((B.card:ℝ)+(C.card:ℝ)/4-1) 0) ≤
+        s*(∑ p∈P,r p)+(∑ q∈Q,r q)/4 := by
+  classical
+  intro ν π
+  have law := joint_heavy_dual_probability P r s sp su rp mass
+  dsimp only at law
+  obtain ⟨nn,nt,ns,np,nh⟩ := law
+  have pn (C : Finset ℕ) (hc : C∈Q.powerset) : 0≤π C := by
+    change 0≤(∏ p∈C,r p)*(∏ p∈Q\C,1-r p)
+    apply mul_nonneg <;> apply prod_nonneg
+    · intro p hp
+      exact (rq p (mem_powerset.mp hc hp)).1
+    · intro p hp
+      exact sub_nonneg.mpr (rq p (mem_sdiff.mp hp).1).2
+  have pt : (∑ C∈Q.powerset,π C)=1 := by
+    simpa only [empty_subset,if_true,prod_empty] using
+      joint_bernoulli_inclusion Q ∅ r (empty_subset Q)
+  have moment (D : Finset ℕ) (hd : D⊆P) (hc : D.card≤2) :
+      (∑ B∈P.powerset,if D⊆B then ν B else 0)=∏ p∈D,r p := by
+    rcases (show D.card=0 ∨ D.card=1 ∨ D.card=2 by omega) with h|h|h
+    · have e := card_eq_zero.mp h
+      subst D
+      simpa only [empty_subset,if_true,prod_empty] using nt
+    · obtain ⟨p,e⟩ := card_eq_one.mp h
+      subst D
+      simpa only [singleton_subset_iff,prod_singleton] using ns p (hd (mem_singleton_self p))
+    · obtain ⟨p,q,pq,e⟩ := card_eq_two.mp h
+      subst D
+      have pn' : p∉({q}:Finset ℕ) := by simpa using pq
+      simpa only [insert_subset_iff,singleton_subset_iff,prod_insert pn',prod_singleton] using
+        np p (hd (by simp)) q (hd (by simp)) pq
+  have factor (f g : Finset ℕ → ℝ) :
+      (∑ B∈P.powerset,∑ C∈Q.powerset, f B*g C)=
+        (∑ B∈P.powerset,f B)*(∑ C∈Q.powerset,g C) := by
+    simp only [← mul_sum,← sum_mul]
+  have total : (∑ B∈P.powerset,∑ C∈Q.powerset,ν B*π C)=1 := by
+    rw [factor,nt,pt,mul_one]
+  have mix (D : Finset ℕ) (hd : D⊆P) (hc : D.card≤2) (E : Finset ℕ) (he : E⊆Q) :
+      (∑ B∈P.powerset,∑ C∈Q.powerset,
+        if D⊆B ∧ E⊆C then ν B*π C else 0)=
+        (∏ p∈D,r p)*(∏ q∈E,r q) := by
+    have eq (B C : Finset ℕ) : (if D⊆B ∧ E⊆C then ν B*π C else 0)=
+        (if D⊆B then ν B else 0)*(if E⊆C then π C else 0) := by
+      by_cases h : D⊆B <;> by_cases k : E⊆C <;> simp [h,k]
+    simp_rw [eq]
+    rw [factor,moment D hd hc]
+    rw [show (∑ C∈Q.powerset,if E⊆C then π C else 0)=∏ q∈E,r q from
+      joint_bernoulli_inclusion Q E r he]
+  have cnt (C : Finset ℕ) (hc : C∈Q.powerset) :
+      (C.card:ℝ)=∑ q∈Q,if q∈C then 1 else 0 := by
+    rw [← sum_filter]
+    have e : Q.filter (fun p=>p∈C)=C := by
+      ext p
+      simp only [mem_filter]
+      exact ⟨fun h=>h.2,fun h=>⟨mem_powerset.mp hc h,h⟩⟩
+    simp [e]
+  have mean : (∑ C∈Q.powerset,π C*(C.card:ℝ))=∑ q∈Q,r q := by
+    calc
+      _ = ∑ C∈Q.powerset,∑ q∈Q,if q∈C then π C else 0 := by
+        apply sum_congr rfl
+        intro C hc
+        rw [cnt C hc,mul_sum]
+        apply sum_congr rfl
+        intro q _
+        by_cases h : q∈C <;> simp [h]
+      _ = _ := by
+        rw [sum_comm]
+        apply sum_congr rfl
+        intro q hq
+        simpa only [singleton_subset_iff,prod_singleton] using
+          joint_bernoulli_inclusion Q {q} r (singleton_subset_iff.mpr hq)
+  have hinge (B C : Finset ℕ) :
+      max ((B.card:ℝ)+(C.card:ℝ)/4-1) 0 ≤
+        max ((B.card:ℝ)-1) 0+(C.card:ℝ)/4 := by
+    apply max_le
+    · linarith [le_max_left ((B.card:ℝ)-1) 0]
+    · exact add_nonneg (le_max_right _ _) (by positivity)
+  refine ⟨fun B hb C hc=>mul_nonneg (nn B hb) (pn C hc),total,mix,?_⟩
+  calc
+    _ ≤ ∑ B∈P.powerset,∑ C∈Q.powerset,
+          ν B*π C*(max ((B.card:ℝ)-1) 0+(C.card:ℝ)/4) := by
+      apply sum_le_sum
+      intro B hb
+      apply sum_le_sum
+      intro C hc
+      exact mul_le_mul_of_nonneg_left (hinge B C) (mul_nonneg (nn B hb) (pn C hc))
+    _ = (∑ B∈P.powerset,ν B*max ((B.card:ℝ)-1) 0)+
+          (∑ q∈Q,r q)/4 := by
+      have e (B C : Finset ℕ) :
+          ν B*π C*(max ((B.card:ℝ)-1) 0+(C.card:ℝ)/4) =
+          (ν B*max ((B.card:ℝ)-1) 0)*π C+ν B*(π C*(C.card:ℝ)/4) := by ring
+      simp_rw [e]
+      simp only [sum_add_distrib]
+      rw [factor,factor,nt,pt,mul_one,one_mul,← sum_div,mean]
+    _ ≤ _ := add_le_add_right nh _
+
 end
 end Erdos708

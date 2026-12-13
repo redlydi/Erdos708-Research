@@ -8591,5 +8591,34 @@
     "axioms": [],
     "commit": null,
     "ci_run": null
+  },
+  {
+    "id": "Erdos708.prime_reciprocal_band_estimate",
+    "lean_file": "Erdos708/PrimeLog.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§§4.1–4.2, quantitative Mertens band input",
+    "statement": "theorem prime_reciprocal_band_estimate (L M : ℕ) (hl : 2≤L) (hm : L≤M) :\n    |(∑ p ∈ primesTo M, 1/(p:ℝ))-(∑ p ∈ primesTo L, 1/(p:ℝ)) -\n      (log (log M)-log (log L))| ≤ 10/log (L:ℝ)",
+    "dependencies": [
+      "Erdos708.prime_log_estimate"
+    ],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
+  },
+  {
+    "id": "Erdos708.joint_heavy_light_dual",
+    "lean_file": "Erdos708/AnalyticFiniteInputs.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§4.2, full finite mixed law and all admissible inclusion moments",
+    "statement": "theorem joint_heavy_light_dual (P Q : Finset ℕ) (r : ℕ → ℝ) (s : ℝ)\n    (sp : 0<s) (su : s≤1) (rp : ∀ p∈P, 0≤r p ∧ r p≤s)\n    (mass : (∑ p∈P,r p)≤1) (rq : ∀ q∈Q, 0≤r q ∧ r q≤1) :\n    let ν := jointHeavyDualMass P r s\n    let π := jointBernoulliMass Q r\n    (∀ B∈P.powerset, ∀ C∈Q.powerset, 0≤ν B*π C) ∧\n    (∑ B∈P.powerset, ∑ C∈Q.powerset, ν B*π C)=1 ∧\n    (∀ D⊆P, D.card≤2 → ∀ E⊆Q,\n      (∑ B∈P.powerset, ∑ C∈Q.powerset,\n        if D⊆B ∧ E⊆C then ν B*π C else 0) =\n        (∏ p∈D,r p)*(∏ q∈E,r q)) ∧\n    (∑ B∈P.powerset, ∑ C∈Q.powerset,\n      ν B*π C*max ((B.card:ℝ)+(C.card:ℝ)/4-1) 0) ≤\n        s*(∑ p∈P,r p)+(∑ q∈Q,r q)/4",
+    "dependencies": [
+      "Erdos708.joint_heavy_dual_probability",
+      "Erdos708.joint_bernoulli_inclusion"
+    ],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
   }
 ]

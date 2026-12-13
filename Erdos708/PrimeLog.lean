@@ -250,8 +250,9 @@ private theorem prime_reciprocal_potential (N : ℕ) (hn : 2 ≤ N) :
       subst n
       have P : primesTo 2 = {2} := by decide
       have l : log (2:ℝ) ≠ 0 := (log_pos (by norm_num : (1:ℝ)<2)).ne'
-      norm_num [primeRecipSum,primeLogSum,P]
-      field_simp [l] <;> ring
+      have eq : log 4/log 2+(log 2/2-log 4)/log 2=(1:ℝ)/2 := by
+        field_simp [l] <;> ring
+      norm_num [primeRecipSum,primeLogSum,P] <;> linarith only [eq]
 
 /-- The bounded-error first Mertens estimate implies the required
 reciprocal-prime upper estimate by discrete partial summation. -/
@@ -311,6 +312,144 @@ theorem prime_mertens_product_lower (N : ℕ) (hn : 2 ≤ N) :
   have ex := exp_le_exp.mpr bd
   rw [exp_neg,exp_log ln,exp_add,exp_log prodp] at ex
   simpa only [one_div] using ex
+
+
+private def primeMertensError (n : ℕ) : ℝ :=
+  primeRecipSum n-primeLogSum n/log n-log (log n)
+
+private theorem prime_mertens_error_step (n : ℕ) (hn : 2 ≤ n) :
+    |primeMertensError (n+1)-primeMertensError n| ≤
+      4*(1/log (n:ℝ)-1/log ((n+1:ℕ):ℝ)) := by
+  let a := log (n:ℝ)
+  let b := log ((n+1:ℕ):ℝ)
+  let g := 1/a-1/b
+  let A := primeLogSum n
+  have np : (0:ℝ)<n := by exact_mod_cast (show 0<n by omega)
+  have np1 : (0:ℝ)<((n+1:ℕ):ℝ) := by positivity
+  have ap : 0<a := log_pos (by exact_mod_cast (show 1<n by omega))
+  have bp : 0<b := log_pos (by exact_mod_cast (show 1<n+1 by omega))
+  have ab : a≤b := log_le_log np (by exact_mod_cast Nat.le_succ n)
+  have gn : 0≤g := sub_nonneg.mpr (div_le_div_of_nonneg_left (by norm_num) ap ab)
+  have diff : b-a≤1 := by
+    have e := log_le_sub_one_of_pos (div_pos np1 np)
+    rw [log_div np1.ne' np.ne'] at e
+    change b-a≤((n+1:ℕ):ℝ)/n-1 at e
+    have q : ((n+1:ℕ):ℝ)/n-1=1/(n:ℝ) := by
+      push_cast
+      field_simp [np.ne'] <;> ring
+    rw [q] at e
+    exact e.trans ((div_le_one np).mpr (by exact_mod_cast (show 1≤n by omega)))
+  have lo : a*g≤log b-log a := by
+    have e := log_le_sub_one_of_pos (div_pos ap bp)
+    rw [log_div ap.ne' bp.ne'] at e
+    have q : a*g=1-a/b := by
+      dsimp [g]
+      field_simp [ap.ne',bp.ne'] <;> ring
+    rw [q]
+    linarith only [e]
+  have hi : log b-log a≤b*g := by
+    have e := log_le_sub_one_of_pos (div_pos bp ap)
+    rw [log_div bp.ne' ap.ne'] at e
+    have q : b*g=b/a-1 := by
+      dsimp [g]
+      field_simp [ap.ne',bp.ne'] <;> ring
+    rwa [q]
+  have al : a-3≤A := (prime_log_estimate n (by omega)).1
+  have au : A≤a+3 := by
+    have e := (prime_log_estimate n (by omega)).2
+    have q := log_le_sub_one_of_pos (by norm_num : (0:ℝ)<4)
+    dsimp [A,a]
+    linarith only [e,q]
+  have inc : primeRecipSum (n+1)-primeRecipSum n =
+      (primeLogSum (n+1)-primeLogSum n)/b := by
+    unfold primeRecipSum primeLogSum
+    rw [prime_sum_step n (fun p => (1:ℝ)/p),
+      prime_sum_step n (fun p => log p/p)]
+    by_cases q : (n+1).Prime
+    · simp only [if_pos q,add_sub_cancel_left]
+      dsimp [b]
+      field_simp [bp.ne'] <;> ring
+    · simp [q]
+  have step : primeMertensError (n+1)-primeMertensError n =
+      A*g-(log b-log a) := by
+    unfold primeMertensError
+    change primeRecipSum (n+1)-primeLogSum (n+1)/b-log b -
+      (primeRecipSum n-primeLogSum n/a-log a) = _
+    rw [sub_div] at inc
+    dsimp [A,g]
+    rw [mul_sub]
+    simp only [mul_one_div]
+    linarith only [inc]
+  change |primeMertensError (n+1)-primeMertensError n|≤4*g
+  rw [step]
+  apply abs_le.mpr
+  constructor
+  · nlinarith only [mul_le_mul_of_nonneg_right al gn,
+      mul_le_mul_of_nonneg_right diff gn,hi]
+  · nlinarith only [mul_le_mul_of_nonneg_right au gn,lo,gn]
+
+private theorem prime_mertens_error_interval (L M : ℕ) (hl : 2≤L) (hm : L≤M) :
+    |primeMertensError M-primeMertensError L| ≤
+      4*(1/log (L:ℝ)-1/log (M:ℝ)) := by
+  induction M with
+  | zero => omega
+  | succ n ih =>
+    by_cases h : L≤n
+    · have a := ih h
+      have b := prime_mertens_error_step n (by omega)
+      have e := abs_sub_le (primeMertensError (n+1)) (primeMertensError n) (primeMertensError L)
+      linarith only [a,b,e]
+    · have e : n+1=L := by omega
+      change |primeMertensError (n+1)-primeMertensError L|≤_
+      rw [e,sub_self,abs_zero,sub_self,mul_zero]
+
+/-- A quantitative reciprocal-prime band comparison. In particular,
+for fixed positive exponents the mass of a power band converges to
+the logarithm of the exponent ratio, as used in §4.1–4.2. -/
+theorem prime_reciprocal_band_estimate (L M : ℕ) (hl : 2≤L) (hm : L≤M) :
+    |(∑ p ∈ primesTo M, 1/(p:ℝ))-(∑ p ∈ primesTo L, 1/(p:ℝ)) -
+      (log (log M)-log (log L))| ≤ 10/log (L:ℝ) := by
+  let a := log (L:ℝ)
+  let b := log (M:ℝ)
+  have ap : 0<a := log_pos (by exact_mod_cast (show 1<L by omega))
+  have bp : 0<b := log_pos (by exact_mod_cast (show 1<M by omega))
+  have ab : a≤b := log_le_log (by positivity) (by exact_mod_cast hm)
+  have inv : 1/b≤1/a := div_le_div_of_nonneg_left (by norm_num) ap ab
+  have e := prime_mertens_error_interval L M hl hm
+  change |primeMertensError M-primeMertensError L|≤4*(1/a-1/b) at e
+  have est (n : ℕ) (hn : 2≤n) : |primeLogSum n/log n-1|≤3/log n := by
+    have lp : 0<log (n:ℝ) := log_pos (by exact_mod_cast (show 1<n by omega))
+    have h := prime_log_estimate n (by omega)
+    have q := log_le_sub_one_of_pos (by norm_num : (0:ℝ)<4)
+    apply abs_le.mpr
+    constructor
+    · have z : (log (n:ℝ)-3)/log n≤primeLogSum n/log n :=
+        div_le_div_of_nonneg_right h.1 lp.le
+      rw [sub_div,div_self lp.ne'] at z
+      linarith only [z]
+    · have z : primeLogSum n/log n≤(log (n:ℝ)+3)/log n :=
+        div_le_div_of_nonneg_right (by linarith only [h.2,q]) lp.le
+      rw [add_div,div_self lp.ne'] at z
+      linarith only [z]
+  have x := est M (by omega)
+  have y := est L hl
+  change |primeLogSum M/b-1|≤3/b at x
+  change |primeLogSum L/a-1|≤3/a at y
+  change |primeRecipSum M-primeRecipSum L-(log b-log a)|≤10/a
+  have eq : primeRecipSum M-primeRecipSum L-(log b-log a) =
+      (primeMertensError M-primeMertensError L) +
+        (primeLogSum M/b-1)-(primeLogSum L/a-1) := by
+    unfold primeMertensError
+    change _ = (primeRecipSum M-primeLogSum M/b-log b-
+      (primeRecipSum L-primeLogSum L/a-log a))+_ - _
+    ring
+  rw [eq]
+  have q := (abs_sub_le (primeMertensError M-primeMertensError L+
+    (primeLogSum M/b-1)) (primeLogSum L/a-1) 0)
+  simp only [sub_zero] at q
+  have t := abs_add_le (primeMertensError M-primeMertensError L) (primeLogSum M/b-1)
+  simp only [div_eq_mul_inv] at e x y inv ⊢
+  linarith only [q,t,e,x,y,inv,inv_nonneg.mpr bp.le]
 
 end
 end Erdos708
