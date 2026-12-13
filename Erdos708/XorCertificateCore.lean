@@ -83,7 +83,7 @@ theorem critical_suffix_average (S : Finset ι) (p A : ι → ℝ) (empty distin
     apply sum_congr rfl
     intro i hi
     rw [point i hi]
-    by_cases a : i=empty <;> by_cases b : i=distinguished <;> simp only [if_pos,if_neg,a,b] <;> ring
+    split_ifs <;> ring
   rw [e,sum_add_distrib,sum_sub_distrib,mass]
 
 theorem xor_no_selection_exp (B : Finset ι) (w : ι → ℝ)

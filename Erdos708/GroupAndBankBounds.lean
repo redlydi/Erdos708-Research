@@ -84,7 +84,7 @@ theorem central_bank_minimum (P : Finset ι) (I : Finset β) (c : β)
   have eqU : U.card = P.card*(k-1) := by
     rw [disjoint_bank_card P T (fun i hi j hj ne => (dis i hi j hj ne).mono (ts i) (ts j))]
     calc
-      _ = ∑ _i ∈ P, k-1 := by
+      _ = ∑ _i ∈ P, (k-1) := by
         apply sum_congr rfl
         intro i hi
         rw [tc i,if_pos hi]
@@ -126,7 +126,7 @@ theorem central_bank_minimum (P : Finset ι) (I : Finset β) (c : β)
         omega
       have h : P.card*(k-1) ≤ ∑ i ∈ P, (R i).card := by
         calc
-          _ = ∑ _i ∈ P, k-1 := by simp [Nat.nsmul_eq_mul]
+          _ = ∑ _i ∈ P, (k-1) := by simp [Nat.nsmul_eq_mul]
           _ ≤ _ := sum_le_sum each
       rw [card_erase_of_mem bc] at ct
       have l := h.trans ct

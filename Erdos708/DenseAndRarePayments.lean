@@ -34,7 +34,7 @@ theorem mixed_triple_pointwise (B : Finset ι) (T : Finset (Finset ι))
       (fun _ _ _ => le_max_right _ _)
     rw [sum_singleton] at h
     rw [bc]
-    norm_num
+    norm_num only [Nat.cast_ofNat,show (4:ℝ)-3=1 by norm_num,one_mul]
     exact h.trans (max_le_max (show B.sum w-1 ≤ X-1 by linarith only [load]) le_rfl)
 
 theorem dense_two_band_profile (i j : ℕ)
