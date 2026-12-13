@@ -5036,5 +5036,31 @@
       "Classical.choice",
       "Quot.sound"
     ]
+  },
+  {
+    "id": "Erdos708.five_label_order_obstruction",
+    "lean_file": "Erdos708/LinkObstruction.lean",
+    "source": "reports/04-certificates/erdos708-moment-projection-and-fractional-variance.md",
+    "location": "§4, five-label order obstruction",
+    "statement": "theorem five_label_order_obstruction :\n    ∀ q : Fin 5,\n      (fiveLinkFaces q).card = (if q.val < 3 then 13 else 12) ∧\n      fiveLinkFacets q = fiveLinkExpectedFacets q ∧\n      (∀ m : Fin 32, m.val ∈ fiveLinkFaces q → fiveLinkRank m ≤ 3) ∧\n      (∃ m : Fin 32, m.val ∈ fiveLinkFaces q ∧ fiveLinkRank m = 3) ∧\n      (∀ i : Fin 5, ∃ m : Fin 32, m.val ∈ fiveLinkFacets q ∧\n        (m.val &&& 2^i.val) = 0)",
+    "status": "UNVERIFIED",
+    "dependencies": [],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
+  },
+  {
+    "id": "Erdos708.rank_eight_top_only_obstruction",
+    "lean_file": "Erdos708/LinkObstruction.lean",
+    "source": "reports/04-certificates/erdos708-moment-projection-and-fractional-variance.md",
+    "location": "§4, rank-eight top-only obstruction (scaled by five)",
+    "statement": "theorem rank_eight_top_only_obstruction (a : Finset ℕ → ℝ)\n    (hzero : a (range 9) = 0)\n    (hface : ∀ D ⊆ range 9, D.card ≤ 8 →\n      booleanValue a D = (topOnlyScaled D : ℝ)) :\n    booleanValue a (range 9) = -3",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.certificate_inversion"
+    ],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
   }
 ]

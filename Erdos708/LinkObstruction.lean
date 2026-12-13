@@ -1,4 +1,4 @@
-import Erdos708.Interpolation
+import Erdos708.CertificateBounds
 
 namespace Erdos708
 open Finset
@@ -57,5 +57,86 @@ theorem binary_link_obstruction :
     simp [ite_not]
   rw [y,sum_const,a1,a2] at lt
   norm_num at lt
+
+
+-- Section 4: costs (8,9,8,19,13)/47, in least-significant-bit order.
+def fiveLinkCost (m : ℕ) : ℕ :=
+  8*(m%2) + 9*(m/2%2) + 8*(m/4%2) + 19*(m/8%2) + 13*(m/16%2)
+
+def fiveLinkRank (m : ℕ) : ℕ :=
+  m%2 + m/2%2 + m/4%2 + m/8%2 + m/16%2
+
+def fiveLinkFaces (q : Fin 5) : Finset ℕ :=
+  (range 32).filter fun m =>
+    (m &&& 2^q.val) = 0 ∧ fiveLinkCost m + fiveLinkCost (2^q.val) ≤ 47
+
+def fiveLinkFacets (q : Fin 5) : Finset ℕ :=
+  (fiveLinkFaces q).filter fun m =>
+    ∀ e : Fin 32, e.val ∈ fiveLinkFaces q → (m &&& e.val) = m → e.val = m
+
+def fiveLinkExpectedFacets (q : Fin 5) : Finset ℕ :=
+  if q.val = 0 then {24,14,22}
+  else if q.val = 1 then {24,13,21}
+  else if q.val = 2 then {24,11,19}
+  else if q.val = 3 then {17,18,20,7}
+  else {9,10,12,7}
+
+/-- Every possible last label has the listed facets, rank three, and no
+common facet vertex. The counts 13 or 12 exclude a uniform rank-three link. -/
+set_option maxRecDepth 16000 in
+set_option maxHeartbeats 8000000 in
+theorem five_label_order_obstruction :
+    ∀ q : Fin 5,
+      (fiveLinkFaces q).card = (if q.val < 3 then 13 else 12) ∧
+      fiveLinkFacets q = fiveLinkExpectedFacets q ∧
+      (∀ m : Fin 32, m.val ∈ fiveLinkFaces q → fiveLinkRank m ≤ 3) ∧
+      (∃ m : Fin 32, m.val ∈ fiveLinkFaces q ∧ fiveLinkRank m = 3) ∧
+      (∀ i : Fin 5, ∃ m : Fin 32, m.val ∈ fiveLinkFacets q ∧
+        (m.val &&& 2^i.val) = 0) := by
+  decide +kernel
+
+-- The report scales the prescribed values by five.
+def topOnlyScaled (D : Finset ℕ) : ℕ :=
+  min D.card (if D.card = 8 then 10 else 5)
+
+set_option maxRecDepth 20000 in
+set_option maxHeartbeats 8000000 in
+private theorem top_only_powerset_sum :
+    (∑ D ∈ (range 9).powerset.erase (range 9),
+      (-1 : ℤ)^(9-D.card) * (topOnlyScaled D : ℤ)) = 3 := by
+  decide +kernel
+
+/-- The rank-eight top-only prescription on nine labels has value -3/5
+on the full mask. This is the identical assertion after multiplying all
+values and coefficients by five. The forbidden full coefficient is zero. -/
+theorem rank_eight_top_only_obstruction (a : Finset ℕ → ℝ)
+    (hzero : a (range 9) = 0)
+    (hface : ∀ D ⊆ range 9, D.card ≤ 8 →
+      booleanValue a D = (topOnlyScaled D : ℝ)) :
+    booleanValue a (range 9) = -3 := by
+  have inv := certificate_inversion a (range 9)
+  unfold maskDelta at inv
+  rw [← add_sum_erase _ _ (mem_powerset_self (range 9)), hzero] at inv
+  simp only [card_range, Nat.sub_self, pow_zero, one_mul] at inv
+  have hsum :
+      (∑ D ∈ (range 9).powerset.erase (range 9),
+        (-1 : ℝ)^(9-D.card)*booleanValue a D) =
+      ∑ D ∈ (range 9).powerset.erase (range 9),
+        (-1 : ℝ)^(9-D.card)*(topOnlyScaled D : ℝ) := by
+    apply sum_congr rfl
+    intro D hD
+    have sub := mem_powerset.mp (mem_erase.mp hD).2
+    have lt := card_lt_card (Finset.ssubset_iff_subset_ne.mpr
+      ⟨sub,(mem_erase.mp hD).1⟩)
+    simp only [card_range] at lt
+    rw [hface D sub (by omega)]
+  have calcSum :
+      (∑ D ∈ (range 9).powerset.erase (range 9),
+        (-1 : ℝ)^(9-D.card)*(topOnlyScaled D : ℝ)) = 3 := by
+    have h := congrArg (fun z : ℤ => (z : ℝ)) top_only_powerset_sum
+    push_cast at h
+    exact h
+  rw [hsum,calcSum] at inv
+  linarith
 
 end Erdos708
