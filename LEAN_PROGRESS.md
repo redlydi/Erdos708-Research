@@ -254,3 +254,7 @@ Both discounted valuation LP declarations passed the full build and axiom audit 
 ## Pending XOR and rooted-trigger batch
 
 The original seven-label clipping and systematic-rounding counterexamples have been encoded with the ordered sieve and exact rational arithmetic; the general finite-law variance bound, source residual, scalar quadratic optimization, half-budget and outside-rank dependencies, and explicit signed margins are pending kernel audit. These do not constitute a proof of the full XOR certificate, the complete rooted polynomial construction or the arithmetic no-gain limit.
+
+## Pending grouped-cover and rare-payment batch
+
+Added the finite off-center bank minimum and prime-bank disjointness, second-moment Hall slack, local lemma numerical/product conditions, explicit cyclic-placement witness, signed mixed-triple pointwise theorem, rare hinge resource identities, and exact triangle LP component. The arithmetic prime-family existence, probabilistic local lemma applications and asymptotic sieve inputs are distinct remaining obligations.
