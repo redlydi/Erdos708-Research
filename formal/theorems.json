@@ -8573,10 +8573,14 @@
     "dependencies": [
       "Erdos708.prime_log_estimate"
     ],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "33cd586857b03a8a0d654c7ebd244a802ddb41b5",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49151485426"
   },
   {
     "id": "Erdos708.prime_mertens_product_lower",
@@ -8588,10 +8592,14 @@
       "Erdos708.prime_reciprocal_loglog_upper",
       "Erdos708.prime_log_tail"
     ],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "33cd586857b03a8a0d654c7ebd244a802ddb41b5",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49151485426"
   },
   {
     "id": "Erdos708.selberg_short_window_mertens",
@@ -8617,10 +8625,14 @@
     "dependencies": [
       "Erdos708.prime_log_estimate"
     ],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "33cd586857b03a8a0d654c7ebd244a802ddb41b5",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49151485426"
   },
   {
     "id": "Erdos708.joint_heavy_light_dual",

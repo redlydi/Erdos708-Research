@@ -1253,7 +1253,11 @@
         "Erdos708.selbergWeight_abs_le",
         "Erdos708.selbergWeight_inversion",
         "Erdos708.selberg_explicit_quadratic_value",
-        "Erdos708.selberg_explicit_upper"
+        "Erdos708.selberg_explicit_upper",
+        "Erdos708.selbergG_log_lower",
+        "Erdos708.selberg_uniform_short_window",
+        "Erdos708.prime_reciprocal_loglog_upper",
+        "Erdos708.prime_mertens_product_lower"
       ],
       "verified_cross_module_dependencies": [
         "Erdos708.anchor_reciprocal_lcm_sum",
@@ -1302,9 +1306,12 @@
         "Erdos708.selberg_explicit_quadratic_value",
         "Erdos708.selberg_explicit_upper"
       ],
-      "remaining": "The explicit Möbius weights, their normalization and inversion, the exact quadratic value and finite upper sieve H/G+R^4 are now checked. The logarithmic lower bound for G, uniform upper sieve (2) and Theorem 4 remain.",
-      "remaining_obligation_count_rough": 4,
-      "candidate_declarations": [],
+      "remaining": "The explicit weights, logarithmic normalizer lower bound, uniform H/log U sieve and Mertens product lower comparison are kernel-checked. Real-window product-form sieve and integration of the actual single and pair banks into Theorem 4 remain pending.",
+      "remaining_obligation_count_rough": 2,
+      "candidate_declarations": [
+        "Erdos708.selberg_short_window_mertens",
+        "Erdos708.anchor_exact_family_transfer"
+      ],
       "shared_blockers": [
         "short_uniform_sieve",
         "arithmetic_transport"

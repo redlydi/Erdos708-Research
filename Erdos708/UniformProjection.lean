@@ -236,7 +236,10 @@ theorem free_block_projection_certificate (C P : Finset ℕ) (r : ℕ)
         simp [a,pe,s₀ _ no]
     have eval₀ (B : Finset ℕ) (pn : p∉B) : booleanValue a B=booleanValue a₀ B := by
       unfold booleanValue
-      exact sum_congr rfl fun D hd=>by simp [a,fun h=>pn (mem_powerset.mp hd h)]
+      apply sum_congr rfl
+      intro D hd
+      have pd : p ∉ D := fun h => pn (mem_powerset.mp hd h)
+      exact if_neg pd
     have eval₁ (B : Finset ℕ) (pn : p∉B) : booleanValue a (insert p B)=booleanValue a₁ B := by
       unfold booleanValue
       rw [sum_powerset_insert pn]
@@ -299,7 +302,7 @@ theorem structured_good_link_certificates (P : Finset ℕ) (K : Finset (Finset �
       (∀ q∈good,∀ B⊆C q,insert q B∈K →
         marginalInc (d+1) (B.sum w) (w q)≤booleanValue (a q) B) := by
   classical
-  have local (q : ℕ) (hq : q∈good) :
+  have locCert (q : ℕ) (hq : q∈good) :
       ∃ a : Finset ℕ → ℝ,
         (∀ D,¬(D⊆C q ∧ insert q D∈K) → a D=0) ∧
         (∀ B⊆C q,booleanValue a B≤marginalInc d (B.sum w) (w q)) ∧
@@ -345,7 +348,7 @@ theorem structured_good_link_certificates (P : Finset ℕ) (K : Finset (Finset �
       (∀ B⊆C q,booleanValue a B≤marginalInc d (B.sum w) (w q)) ∧
       (∀ B⊆C q,insert q B∈K → marginalInc (d+1) (B.sum w) (w q)≤booleanValue a B) := by
     by_cases h : q∈good
-    · obtain ⟨a,ha⟩ := local q h
+    · obtain ⟨a,ha⟩ := locCert q h
       exact ⟨a,fun _=>ha⟩
     · exact ⟨fun _=>0,fun e=>(h e).elim⟩
   choose a ha using all

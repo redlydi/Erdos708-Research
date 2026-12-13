@@ -439,7 +439,7 @@ theorem joint_heavy_light_dual (P Q : Finset ℕ) (r : ℕ → ℝ) (s : ℝ)
       simp_rw [e]
       simp only [sum_add_distrib]
       rw [factor,factor,nt,pt,mul_one,one_mul]
-    simp only [div_eq_mul_inv,← sum_mul,mean]
+      simp only [div_eq_mul_inv,← sum_mul,mean]
     _ ≤ _ := add_le_add_right nh _
 
 end

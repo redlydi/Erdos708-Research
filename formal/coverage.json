@@ -423,9 +423,11 @@
       "Erdos708.selberg_explicit_quadratic_value",
       "Erdos708.selberg_explicit_upper",
       "Erdos708.selbergG_log_lower",
-      "Erdos708.selberg_uniform_short_window"
+      "Erdos708.selberg_uniform_short_window",
+      "Erdos708.prime_reciprocal_loglog_upper",
+      "Erdos708.prime_mertens_product_lower"
     ],
-    "limitations": "The explicit weights, logarithmic normalizer lower bound and uniform H/log U sieve are kernel-checked. Mertens product comparison and integration of the actual single and pair banks into Theorem 4 remain."
+    "limitations": "The explicit weights, logarithmic normalizer lower bound, uniform H/log U sieve and Mertens product lower comparison are kernel-checked. Real-window product-form sieve and integration of the actual single and pair banks into Theorem 4 remain pending."
   },
   {
     "id": "erdos708-anchor-family-transfer-5",

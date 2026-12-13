@@ -576,7 +576,9 @@ private theorem anchor_sifted_prefix_bound (H U d : ℕ) (E Q : Finset ℕ)
         ∀ p∈P,¬p∣b/1)).card at h
       simp only [one_mul,Nat.div_one] at h
       rw [ce] at h
-      exact_mod_cast (show S.card≤(siftRows (Ioc 0 (H/d)) P).card from h)
+      have hh : S.card≤(siftRows (window 0 (H/d)) P).card := by
+        simpa only [window,zero_add] using h
+      exact_mod_cast hh
     have bd := selberg_uniform_short_window 0 (H/d) U hu qlen P
       (fun p hp hpu=>mem_filter.mpr ⟨mem_range.mpr (Nat.lt_succ_of_le hpu),hp⟩)
     have m := prime_mertens_product_lower U hu
@@ -759,7 +761,7 @@ theorem anchor_exact_family_transfer (ε δ : ℝ) (ep : 0<ε) (dp : 0<δ) (du :
     · exact qfree p hp l
     · have no (j : ℕ) (hj : j∈A) : ¬p∣j := by
         intro dv
-        have eq : p=j := ((prime p hp).eq_of_dvd_of_prime dv (outer j (ha hj)).1)
+        have eq : p=j := (Nat.prime_dvd_prime_iff_eq (prime p hp) (outer j (ha hj)).1).mp dv
         have bad := (outer j (ha hj)).2
         rw [← eq] at bad
         exact (not_lt_of_ge (ple p hp)) bad
@@ -778,14 +780,15 @@ theorem anchor_exact_family_transfer (ε δ : ℝ) (ep : 0<ε) (dp : 0<δ) (du :
   have ve : sieveProd Q₀ (-1)*sieveProd Q₁ (-1)=V := by
     unfold sieveProd
     rw [← prod_union split,partition]
-    change (∏ p∈Q,1+(-1:ℝ)/p)=∏ p∈Q,1-1/(p:ℝ)
+    change (∏ p ∈ Q, (1+(-1:ℝ)/p)) = (∏ p ∈ Q, (1-1/(p:ℝ)))
     apply prod_congr rfl
     intro p _
     rw [neg_div,sub_eq_add_neg]
   have sie (I : Finset ℕ) : siftRows (siftRows I Q₀) Q₁=siftRows I Q := by
     ext x
     simp only [siftRows,mem_filter]
-    rw [← partition]
+    have eqQ : Q₀ ∪ Q₁ = Q := partition
+    rw [← eqQ]
     simp only [mem_union]
     constructor
     · rintro ⟨⟨hx,hs⟩,ht⟩
@@ -835,7 +838,7 @@ theorem anchor_exact_family_transfer (ε δ : ℝ) (ep : 0<ε) (dp : 0<δ) (du :
     have e := anchor_lcm_products A E (fun p hp=> (outer p (js hp)).1)
     have jp := pos J js
     have room : U≤(M:ℝ)/(h*q*(J.prod id):ℕ) := by
-      have ll : U*((J.prod id:ℕ):ℝ)≤H := by simpa only [e,J] using le
+      have ll : U*((J.prod id:ℕ):ℝ)≤H := by simpa only [long,e,J] using le
       have l := (le_div_iff₀ (show 0<((J.prod id:ℕ):ℝ) by exact_mod_cast jp)).mpr ll
       convert l using 1
       dsimp [H]

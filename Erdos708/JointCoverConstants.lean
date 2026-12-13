@@ -148,7 +148,7 @@ theorem joint_arithmetic_obstruction_margins (x : ℝ) (xp : 0 < x) :
   have lin (a b t : ℝ) : HasDerivAt (fun z : ℝ => a*z+b) a t := by
     simpa using ((hasDerivAt_id t).const_mul a).add_const b
   have ex (t : ℝ) : HasDerivAt (fun z : ℝ => Real.exp (-z)) (-Real.exp (-t)) t := by
-    convert (Real.hasDerivAt_exp (-t)).comp t ((hasDerivAt_id t).neg) using 1 <;> try simp only [id_eq] <;> ring
+    convert (Real.hasDerivAt_exp (-t)).comp t ((hasDerivAt_id t).neg) using 1 <;> (simp [id_eq,Function.comp_def,mul_neg] <;> ring)
   have p2 (a t : ℝ) : HasDerivAt (fun z : ℝ => a*z^2) (2*a*t) t := by
     convert ((hasDerivAt_id t).mul (hasDerivAt_id t)).const_mul a using 1 <;> simp only [id_eq] <;> ring
   have p3 (a t : ℝ) : HasDerivAt (fun z : ℝ => a*z^3) (3*a*t^2) t := by
