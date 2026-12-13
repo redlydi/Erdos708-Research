@@ -20,11 +20,12 @@ theorem mixed_anchor_selection (S : Finset ℕ) (w : ℕ → ℝ) (s σ : ℝ)
       (B.prod id)^2 ≤ S.prod id * max 1 (B.sup id) := by
     by_cases ne : B.Nonempty
     · obtain ⟨i,hi⟩ := ne
-      have le : i ≤ B.sup id := Finset.le_sup hi
+      have le : i ≤ B.sup id := Finset.le_sup (f := id) hi
       exact (h i hi).trans (Nat.mul_le_mul_left _ (le.trans (le_max_right _ _)))
     · have e := Finset.not_nonempty_iff_eq_empty.mp ne
       subst B
-      have pp : 0 < S.prod id := Finset.prod_pos fun i hi => (primes i hi).pos
+      have pp : 1 ≤ S.prod id := Nat.pos_of_ne_zero
+        (Finset.prod_ne_zero_iff.mpr fun i hi => (primes i hi).pos.ne')
       simpa using pp
   by_cases eG : G.Nonempty
   · by_cases eT : T.Nonempty
