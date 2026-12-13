@@ -7391,11 +7391,15 @@
     "source": "reports/05-global/erdos708-decomposition-rigidity.md",
     "location": "§4 Theorem 3 equation (5), full fractional-price hinge inequality from the binary hyperforest criterion",
     "statement": "theorem fractional_hyperforest_hinge (J B : Finset ℕ) (P : ℕ → Finset ℕ)\n    (a u : ℕ → ℝ) (ap : ∀ j ∈ J, 0 ≤ a j)\n    (up : ∀ p ∈ B, 0 ≤ u p ∧ u p ≤ 1)\n    (F : ∀ S ⊆ B, S.Nonempty →\n      (∑ j ∈ J, a j*max (((S ∩ P j).card:ℝ)-1) 0) ≤ (S.card:ℝ)-1) :\n    (∑ j ∈ J, a j*max ((B ∩ P j).sum u-1) 0) ≤ max (B.sum u-1) 0",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [],
-    "commit": null,
-    "ci_run": null,
-    "axioms": []
+    "commit": "6ddc128c849e79621bf24467eaf07b4f5e1282a1",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49102381379",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   {
     "id": "Erdos708.fractional_hyperforest_iff",
@@ -7403,13 +7407,17 @@
     "source": "reports/05-global/erdos708-decomposition-rigidity.md",
     "location": "§4 Theorem 3, equivalence of the hyperforest criterion and fractional hinge bounds on all masks",
     "statement": "theorem fractional_hyperforest_iff (J B : Finset ℕ) (P : ℕ → Finset ℕ)\n    (a : ℕ → ℝ) (ap : ∀ j ∈ J, 0 ≤ a j) :\n    (∀ S ⊆ B, S.Nonempty →\n      (∑ j ∈ J, a j*max (((S ∩ P j).card:ℝ)-1) 0) ≤ (S.card:ℝ)-1) ↔\n    (∀ T ⊆ B, ∀ u : ℕ → ℝ, (∀ p ∈ T, 0 ≤ u p ∧ u p ≤ 1) →\n      (∑ j ∈ J, a j*max ((T ∩ P j).sum u-1) 0) ≤ max (T.sum u-1) 0)",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.fractional_hyperforest_hinge"
     ],
-    "commit": null,
-    "ci_run": null,
-    "axioms": []
+    "commit": "6ddc128c849e79621bf24467eaf07b4f5e1282a1",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49102381379",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   {
     "id": "Erdos708.fractional_hyperforest_certificate",

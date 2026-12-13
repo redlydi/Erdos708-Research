@@ -109,13 +109,13 @@
         "source": "reports/05-global/erdos708-decomposition-rigidity.md",
         "location": "§4 Theorem 3 equation (5), full fractional-price hinge inequality from the binary hyperforest criterion",
         "declaration": "fractional_hyperforest_hinge",
-        "state": "candidate written; kernel evidence pending"
+        "state": "kernel evidence confirmed"
       },
       {
         "source": "reports/05-global/erdos708-decomposition-rigidity.md",
         "location": "§4 Theorem 3, equivalence of the hyperforest criterion and fractional hinge bounds on all masks",
         "declaration": "fractional_hyperforest_iff",
-        "state": "candidate written; kernel evidence pending"
+        "state": "kernel evidence confirmed"
       },
       {
         "source": "reports/05-global/erdos708-decomposition-rigidity.md",
@@ -207,7 +207,7 @@
         "id": "erdos708-decomposition-rigidity-1",
         "result": "Decomposition rigidity and cycle compensation",
         "status": "PARTIALLY VERIFIED",
-        "remaining": "The explicit finite reserve margin and the pair capacity forced by (F) are checked. The full fractional hinge criterion and certificate, triple obstruction, giant-block bounds, cycle payments and arithmetic application remain."
+        "remaining": "The explicit finite reserve margin, pair capacity and the full binary-to-fractional hyperforest hinge criterion with converse are checked. The weighted certificate assembly, triple obstruction, giant-block bounds, cycle payments and arithmetic application remain."
       },
       {
         "id": "erdos708-laminar-dual-conditional-lifting-1",
@@ -602,9 +602,9 @@
     }
   ],
   "confirmed_checkpoint": {
-    "commit": "13064f2144b087a9a77d18170371c913bd531d86",
-    "ci": "https://github.com/redlydi/Erdos708-Research/actions/runs/49102236198",
-    "verified": 428,
+    "commit": "6ddc128c849e79621bf24467eaf07b4f5e1282a1",
+    "ci": "https://github.com/redlydi/Erdos708-Research/actions/runs/49102381379",
+    "verified": 430,
     "registered": 435,
     "coverage_counts": {
       "FORMALLY VERIFIED": 29,
@@ -613,6 +613,6 @@
       "CONDITIONALLY VERIFIED": 4,
       "OPEN": 2
     },
-    "scope": "scoped AnchorPaymentCompletion; last full build #282 with 411 declarations"
+    "scope": "scoped HyperforestCompletion; last full build #282 with 411 declarations"
   }
 }

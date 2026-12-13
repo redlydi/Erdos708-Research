@@ -864,9 +864,11 @@
     "status": "PARTIALLY VERIFIED",
     "declarations": [
       "Erdos708.mixed_band_reserve_margin",
-      "Erdos708.hyperforest_pair_capacity"
+      "Erdos708.hyperforest_pair_capacity",
+      "Erdos708.fractional_hyperforest_hinge",
+      "Erdos708.fractional_hyperforest_iff"
     ],
-    "limitations": "The explicit finite reserve margin and the pair capacity forced by (F) are checked. The full fractional hinge criterion and certificate, triple obstruction, giant-block bounds, cycle payments and arithmetic application remain."
+    "limitations": "The explicit finite reserve margin, pair capacity and the full binary-to-fractional hyperforest hinge criterion with converse are checked. The weighted certificate assembly, triple obstruction, giant-block bounds, cycle payments and arithmetic application remain."
   },
   {
     "id": "erdos708-exact-budget-signed-envelope-1",
