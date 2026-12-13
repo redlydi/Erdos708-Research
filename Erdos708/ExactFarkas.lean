@@ -131,13 +131,11 @@ theorem finite_unboxed_farkas {ι : Type*} (J : Finset ι)
     simp only [if_pos rfl]
     rcases lt_trichotomy (r.1 k) 0 with h|h|h
     · have e := (div_le_iff_of_neg h).mp (zl r (mem_filter.mpr ⟨hr,h⟩))
-      dsimp [a] at e
       nlinarith only [e]
     · have e := hx r (mem_union_left _ (mem_filter.mpr ⟨hr,h⟩))
       rw [h,zero_mul,zero_add]
       exact e
     · have e := (le_div_iff₀ h).mp (zu r (mem_filter.mpr ⟨hr,h⟩))
-      dsimp [a] at e
       nlinarith only [e]
 
 theorem indexed_unboxed_farkas {ι ρ : Type*} (J : Finset ι) (R : Finset ρ)
