@@ -310,3 +310,7 @@ The [full build and axiom audit](https://github.com/redlydi/Erdos708-Research/ac
 ## Independent finite coverage package (pending)
 
 Repaired both diagnostics from Lean CI #280 in CoverageCompletion. The independent module adds twelve candidate declarations from five source reports: rank-five domination, four-label algebra, diagonal moments, rooted deficit, exact-rank factorial inequality and hyperforest pair capacity. The queue records all unfinished non-open coverage rows with provisional priorities. No new declaration or coverage row is promoted before kernel evidence.
+
+## Anchor weighted payments and rank-three arithmetic (pending)
+
+Added five candidate declarations for the finite hypergraph capacity and actual bank-sum inequality of Anchor Family Transfer §7, the single-penalty convex split and residual inequality in §5.1, and the canonical rank-three arithmetic restriction. The sieve inputs are not claimed verified. All declarations remain pending kernel evidence.

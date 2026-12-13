@@ -7226,5 +7226,67 @@
     "commit": null,
     "ci_run": null,
     "axioms": []
+  },
+  {
+    "id": "Erdos708.anchor_weighted_hypergraph_capacity",
+    "lean_file": "Erdos708/AnchorPaymentCompletion.lean",
+    "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
+    "location": "§7 Theorem 8, finite weighted hypergraph capacity inequality",
+    "statement": "theorem anchor_weighted_hypergraph_capacity {ι : Type*}\n    (F : Finset ι) (P : Finset ℕ) (D : ι → Finset ℕ)\n    (l : ι → ℝ) (w : ℕ → ℝ)\n    (lp : ∀ e ∈ F, 0 ≤ l e)\n    (nonempty : ∀ e ∈ F, (D e).Nonempty)\n    (sub : ∀ e ∈ F, D e ⊆ P)\n    (cap : ∀ p ∈ P, (∑ e ∈ F, if p ∈ D e then l e else 0) ≤ w p) :\n    F.sum l ≤ P.sum w",
+    "status": "UNVERIFIED",
+    "dependencies": [],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
+  },
+  {
+    "id": "Erdos708.anchor_weighted_hypergraph_penalty",
+    "lean_file": "Erdos708/AnchorPaymentCompletion.lean",
+    "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
+    "location": "§7 Theorem 8, finite bank-sum bound, before the explicit sieve estimates",
+    "statement": "theorem anchor_weighted_hypergraph_penalty {ι β : Type*} [DecidableEq β]\n    (F : Finset ι) (I : Finset β) (D : ι → Finset ℕ) (C : ι → Finset β)\n    (P : β → Finset ℕ) (l : ι → ℝ) (w : ℕ → ℝ) (X : β → ℝ) (σ : ℝ)\n    (sp : 0 < σ) (lp : ∀ e ∈ F, 0 ≤ l e)\n    (nonempty : ∀ e ∈ F, (D e).Nonempty)\n    (inside : ∀ e ∈ F, C e ⊆ I)\n    (sub : ∀ e ∈ F, ∀ b ∈ C e, D e ⊆ P b)\n    (load : ∀ b ∈ I, (P b).sum w ≤ X b)\n    (heavy : ∀ e ∈ F, ∀ b ∈ C e, 1+σ ≤ X b)\n    (cap : ∀ b ∈ I, ∀ p ∈ P b,\n      (∑ e ∈ F, if p ∈ D e then l e else 0) ≤ w p) :\n    (σ/(1+σ))*(∑ e ∈ F, l e*((C e).card:ℝ)) ≤\n      ∑ b ∈ I, max (X b-1) 0",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.anchor_weighted_hypergraph_capacity"
+    ],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
+  },
+  {
+    "id": "Erdos708.anchor_convex_payment",
+    "lean_file": "Erdos708/AnchorPaymentCompletion.lean",
+    "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
+    "location": "§5.1 equation (13), convex splitting of one penalty without double counting",
+    "statement": "theorem anchor_convex_payment (Δ S W λ ε : ℝ)\n    (lp : 0 ≤ λ) (lu : λ ≤ 1)\n    (base : S-ε ≤ Δ) (extra : W ≤ λ*Δ) :\n    S+W-((1-λ)*ε+λ*S) ≤ Δ",
+    "status": "UNVERIFIED",
+    "dependencies": [],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
+  },
+  {
+    "id": "Erdos708.anchor_residual_row_bound",
+    "lean_file": "Erdos708/AnchorPaymentCompletion.lean",
+    "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
+    "location": "§5.1, pointwise estimate for the remaining residual in (14)",
+    "statement": "theorem anchor_residual_row_bound (B T : ℝ) (tp : 0 ≤ T) :\n    T-max (2-B) 0 ≤ min T (max (B-1) 0)+max (T-1) 0",
+    "status": "UNVERIFIED",
+    "dependencies": [],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
+  },
+  {
+    "id": "Erdos708.rank_three_arithmetic_rank",
+    "lean_file": "Erdos708/AnchorPaymentCompletion.lean",
+    "source": "reports/01-coverings/erdos708-rank-three-2026-11-27.md",
+    "location": "§3, at most three distinct active large prime divisors on a canonical row",
+    "statement": "theorem rank_three_arithmetic_rank (P : Finset ℕ) (M b : ℕ)\n    (bp : 0 < b) (bM : b ≤ M)\n    (prime : ∀ p ∈ P, p.Prime) (div : ∀ p ∈ P, p ∣ b)\n    (large : ∀ p ∈ P, M < p^4) :\n    P.card ≤ 3",
+    "status": "UNVERIFIED",
+    "dependencies": [],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
   }
 ]

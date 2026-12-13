@@ -1,8 +1,111 @@
 {
   "basis": "c77bd74522ef583396a1b1b57d269429272bc8d6",
-  "scope": "All non-complete non-open coverage rows; priority is provisional, not a mathematical status. A = immediately available, B = finite components plus remaining dependencies, C = substantial formalization, D = source or external dependency not yet available.",
+  "scope": "All non-complete non-open coverage rows; priority is provisional, not a mathematical status. A = immediately available, B = finite components plus remaining dependencies, C = substantial formalization, D = source or external dependency not yet available. A also lists executable finite subproblems separately from the group-level B–D queue; entries there are not additional coverage groups.",
   "categories": {
-    "A": [],
+    "A": [
+      {
+        "source": "reports/04-certificates/erdos708-dense-signed-four-factor.md",
+        "location": "§5 equation (8), rank-five binomial domination",
+        "declaration": "signed_five_factor_binomial",
+        "state": "candidate written; kernel evidence pending"
+      },
+      {
+        "source": "reports/04-certificates/erdos708-dense-signed-four-factor.md",
+        "location": "§3, exact scalar last step in four-label unpaid weight bound",
+        "declaration": "signed_four_label_unpaid_total",
+        "state": "candidate written; kernel evidence pending"
+      },
+      {
+        "source": "reports/04-certificates/erdos708-dense-signed-four-factor.md",
+        "location": "§3, bound on the unpaid third label for two eligible predecessors",
+        "declaration": "signed_two_predecessor_unpaid",
+        "state": "candidate written; kernel evidence pending"
+      },
+      {
+        "source": "reports/04-certificates/erdos708-dense-signed-four-factor.md",
+        "location": "§3, core normalization of the source excess",
+        "declaration": "signed_four_core_lift",
+        "state": "candidate written; kernel evidence pending"
+      },
+      {
+        "source": "reports/04-certificates/erdos708-dense-signed-four-factor.md",
+        "location": "§6, six unit labels with all triples allowed",
+        "declaration": "signed_six_label_negative",
+        "state": "candidate written; kernel evidence pending"
+      },
+      {
+        "source": "reports/04-certificates/erdos708-global-high-moment-cone.md",
+        "location": "§8 equation (5), exact general diagonal penalty calculation",
+        "declaration": "diagonal_general_penalty",
+        "state": "candidate written; kernel evidence pending"
+      },
+      {
+        "source": "reports/04-certificates/erdos708-global-high-moment-cone.md",
+        "location": "§8, nonnegative singleton and empty correction masses",
+        "declaration": "diagonal_general_masses",
+        "state": "candidate written; kernel evidence pending"
+      },
+      {
+        "source": "reports/04-certificates/erdos708-global-high-moment-cone.md",
+        "location": "§8, pair and singleton moment equality for arbitrary m",
+        "declaration": "diagonal_general_moment_balance",
+        "state": "candidate written; kernel evidence pending"
+      },
+      {
+        "source": "reports/03-transfer/erdos708-rooted-short-bank-transfer.md",
+        "location": "§2, exact integrated source deficit scalar comparison",
+        "declaration": "rooted_deficit_integrand",
+        "state": "candidate written; kernel evidence pending"
+      },
+      {
+        "source": "reports/03-transfer/erdos708-rooted-short-bank-transfer.md",
+        "location": "§2, normalized target and source hinge endpoint evaluations",
+        "declaration": "rooted_hinge_endpoint_identity",
+        "state": "candidate written; kernel evidence pending"
+      },
+      {
+        "source": "reports/03-transfer/erdos708-logarithmic-template-transfer.md",
+        "location": "§2 Lemma 1, pointwise exact-rank factorial indicator",
+        "declaration": "logarithmic_exact_rank_indicator",
+        "state": "candidate written; kernel evidence pending"
+      },
+      {
+        "source": "reports/05-global/erdos708-decomposition-rigidity.md",
+        "location": "§4 Theorem 3, pair capacity forced by (F)",
+        "declaration": "hyperforest_pair_capacity",
+        "state": "candidate written; kernel evidence pending"
+      },
+      {
+        "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
+        "location": "§7 Theorem 8, finite weighted hypergraph capacity inequality",
+        "declaration": "anchor_weighted_hypergraph_capacity",
+        "state": "candidate written; kernel evidence pending"
+      },
+      {
+        "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
+        "location": "§7 Theorem 8, finite bank-sum bound, before the explicit sieve estimates",
+        "declaration": "anchor_weighted_hypergraph_penalty",
+        "state": "candidate written; kernel evidence pending"
+      },
+      {
+        "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
+        "location": "§5.1 equation (13), convex splitting of one penalty without double counting",
+        "declaration": "anchor_convex_payment",
+        "state": "candidate written; kernel evidence pending"
+      },
+      {
+        "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
+        "location": "§5.1, pointwise estimate for the remaining residual in (14)",
+        "declaration": "anchor_residual_row_bound",
+        "state": "candidate written; kernel evidence pending"
+      },
+      {
+        "source": "reports/01-coverings/erdos708-rank-three-2026-11-27.md",
+        "location": "§3, at most three distinct active large prime divisors on a canonical row",
+        "declaration": "rank_three_arithmetic_rank",
+        "state": "candidate written; kernel evidence pending"
+      }
+    ],
     "B": [
       {
         "id": "erdos708-rank-three-2026-11-27-1",
@@ -394,6 +497,31 @@
       "source": "reports/05-global/erdos708-decomposition-rigidity.md",
       "location": "§4 Theorem 3, pair capacity forced by (F)",
       "declaration": "hyperforest_pair_capacity"
+    },
+    {
+      "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
+      "location": "§7 Theorem 8, finite weighted hypergraph capacity inequality",
+      "declaration": "anchor_weighted_hypergraph_capacity"
+    },
+    {
+      "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
+      "location": "§7 Theorem 8, finite bank-sum bound, before the explicit sieve estimates",
+      "declaration": "anchor_weighted_hypergraph_penalty"
+    },
+    {
+      "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
+      "location": "§5.1 equation (13), convex splitting of one penalty without double counting",
+      "declaration": "anchor_convex_payment"
+    },
+    {
+      "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
+      "location": "§5.1, pointwise estimate for the remaining residual in (14)",
+      "declaration": "anchor_residual_row_bound"
+    },
+    {
+      "source": "reports/01-coverings/erdos708-rank-three-2026-11-27.md",
+      "location": "§3, at most three distinct active large prime divisors on a canonical row",
+      "declaration": "rank_three_arithmetic_rank"
     }
   ]
 }
