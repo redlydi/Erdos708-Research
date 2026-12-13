@@ -205,3 +205,5 @@ These are formalization requirements. No defect in the source proofs follows fro
 ## Strict verification of existing proofs
 
 The first batch covers the signed marginal target inequality, Boolean inversion and the automatic coefficient bound, low-face vanishing, global gluing, the product inequality in (14), and the finite prefix comparison. The last result requires bank coverage, disjoint target banks, threshold containment and relative counts. It does not prove the sieve input or the full asymptotic statement.
+
+The second batch builds the grouped Hall criterion, heavy demand test, residual budget identity and exact-budget lift. The latter uses the original cost cutoff and the maximal-submask argument for the single correction. The coefficient theorem treats infeasible, empty and nonempty masks separately. The finite lift does not estimate the arithmetic frequency of boundary masks.

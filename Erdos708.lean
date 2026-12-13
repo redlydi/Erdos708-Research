@@ -74,3 +74,6 @@ import Erdos708.FractionalVariance
 import Erdos708.SignedMarginal
 import Erdos708.GlobalGluing
 import Erdos708.PrefixTransfer
+import Erdos708.GroupedHall
+import Erdos708.HeavyDemand
+import Erdos708.BudgetBoundary

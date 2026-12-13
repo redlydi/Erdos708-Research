@@ -4795,5 +4795,88 @@
     "statement": "theorem global_certificate_gluing (J : Finset ℕ) (P : ℕ → Finset ℕ)\n    (K : Finset (Finset ℕ)) (w : ℕ → ℝ) (d : ℝ) (dp : 0 ≤ d) (p : ∀ i, 0 ≤ w i)\n    (down : ∀ B ∈ K, ∀ D ⊆ B, D ∈ K)\n    (ov : ∀ j ∈ J, (P j ∩ (J.filter (· < j)).biUnion P).sum w ≤ d)\n    (cover : ∀ B ∈ K, d < B.sum w → ∃ j ∈ J, B ⊆ P j)\n    (a : ℕ → Finset ℕ → ℝ)\n    (supp : ∀ j ∈ J, ∀ D, a j D ≠ 0 → D.Nonempty ∧ D ∈ K ∧ D ⊆ P j)\n    (upper : ∀ j ∈ J, ∀ B ⊆ P j, booleanValue (a j) B ≤ max (B.sum w-d) 0)\n    (lower : ∀ j ∈ J, ∀ B ∈ K, B ⊆ P j →\n      max (B.sum w-1-d) 0 ≤ booleanValue (a j) B) :\n    let g := fun D => ∑ j ∈ J, a j D\n    (∀ D, g D ≠ 0 → D.Nonempty ∧ D ∈ K) ∧\n    (∀ B, booleanValue g B ≤ max (B.sum w-d) 0) ∧\n    ∀ B ∈ K, max (B.sum w-1-d) 0 ≤ booleanValue g B",
     "status": "UNVERIFIED",
     "dependencies": []
+  },
+  {
+    "id": "Erdos708.slice_boundary",
+    "lean_file": "Erdos708/BudgetBoundary.lean",
+    "source": "reports/05-global/erdos708-exact-budget-signed-envelope.md",
+    "location": "§2, fixed external mask",
+    "statement": "theorem slice_boundary (A : Finset ℕ) (x : ℕ → ℝ) (R b c : ℝ) (g : Finset ℕ → ℝ)\n    (pc : 0 ≤ c) (cost : ∀ i ∈ A, 0 ≤ x i ∧ x i ≤ b)\n    (bound : ∀ D ⊆ A, |g D| ≤ ((D.card:ℝ)+1)*c)\n    (zero : R < A.sum x → g A = 0) :\n    let F := ∑ D ∈ cheapFaces A x R, maskDelta g D\n    (A.sum x ≤ R → F = g A) ∧\n    |F - g A| ≤ ∑ T ∈ (cheapFaces A x R).filter (fun T => R-b < T.sum x), 4^T.card*c",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.mask_interpolation",
+      "Erdos708.cheap_mask_bound"
+    ]
+  },
+  {
+    "id": "Erdos708.exact_budget_boundary",
+    "lean_file": "Erdos708/BudgetBoundary.lean",
+    "source": "reports/05-global/erdos708-exact-budget-signed-envelope.md",
+    "location": "§2, Theorem 1 (2)",
+    "statement": "theorem exact_budget_boundary (A Q : Finset ℕ) (x : ℕ → ℝ) (b C : ℝ)\n    (h : Finset ℕ → Finset ℕ → ℝ) (cp : 1 ≤ C)\n    (cheap : ∀ i ∈ A, 0 ≤ x i ∧ x i ≤ b) (pos : ∀ i ∈ Q, 0 ≤ x i)\n    (bound : ∀ D ⊆ A, ∀ E ⊆ Q, |h D E| ≤ if E = ∅ then (1:ℝ)+D.card else C^E.card)\n    (zero : ∀ E ⊆ Q, 1 < A.sum x + E.sum x → h A E = 0) :\n    let S := fun E : Finset ℕ => cheapFaces A x (1-E.sum x)\n    let F := ∑ E ∈ Q.powerset, ∑ D ∈ S E, maskDelta (fun T => h T E) D\n    let H := ∑ E ∈ Q.powerset, h A E\n    (A.sum x + Q.sum x ≤ 1 → F = H) ∧\n    |F-H| ≤ ∑ E ∈ Q.powerset, ∑ D ∈ (S E).filter (fun D => 1-E.sum x-b < D.sum x),\n      4^D.card*C^E.card",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.slice_boundary"
+    ]
+  },
+  {
+    "id": "Erdos708.budget_coefficient",
+    "lean_file": "Erdos708/BudgetBoundary.lean",
+    "source": "reports/05-global/erdos708-exact-budget-signed-envelope.md",
+    "location": "§2, Theorem 1 (3)",
+    "statement": "theorem budget_coefficient (D E : Finset ℕ) (x : ℕ → ℝ) (b C : ℝ)\n    (h : Finset ℕ → ℝ) (cp : 1 ≤ C) (bp : b < 1)\n    (bound : ∀ A ⊆ D, |h A| ≤ if E = ∅ then (1:ℝ)+A.card else C^E.card) :\n    |if D.sum x + E.sum x ≤ 1 then\n        maskDelta h D - (if 1-b < D.sum x + E.sum x then 4^D.card*C^E.card else 0)\n      else 0| ≤ (max 7 (2*C))^(D.card+E.card)",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.cheap_mask_bound"
+    ]
+  },
+  {
+    "id": "Erdos708.exact_budget_minorant",
+    "lean_file": "Erdos708/BudgetBoundary.lean",
+    "source": "reports/05-global/erdos708-exact-budget-signed-envelope.md",
+    "location": "§2, Theorem 1, target inequality",
+    "statement": "theorem exact_budget_minorant (A Q : Finset ℕ) (x : ℕ → ℝ) (b C U : ℝ)\n    (h : Finset ℕ → Finset ℕ → ℝ) (cp : 1 ≤ C)\n    (cheap : ∀ i ∈ A, 0 ≤ x i ∧ x i ≤ b) (pos : ∀ i ∈ Q, 0 ≤ x i)\n    (bound : ∀ D ⊆ A, ∀ E ⊆ Q, |h D E| ≤ if E = ∅ then (1:ℝ)+D.card else C^E.card)\n    (zero : ∀ E ⊆ Q, 1 < A.sum x + E.sum x → h A E = 0)\n    (target : ∑ E ∈ Q.powerset, h A E ≤ U) :\n    let S := fun E : Finset ℕ => cheapFaces A x (1-E.sum x)\n    (∑ E ∈ Q.powerset, ∑ D ∈ S E, maskDelta (fun T => h T E) D) -\n      (∑ E ∈ Q.powerset, ∑ D ∈ (S E).filter (fun D => 1-E.sum x-b < D.sum x),\n        4^D.card*C^E.card) ≤ U",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.exact_budget_boundary"
+    ]
+  },
+  {
+    "id": "Erdos708.heavy_demand",
+    "lean_file": "Erdos708/HeavyDemand.lean",
+    "source": "reports/02-density/erdos708_heavy_optima.md",
+    "location": "§2, demand for a heavy prime",
+    "statement": "theorem heavy_demand (P A I : Finset ℕ) (v : ℕ → ℕ → ℝ) (w : ℕ → ℝ)\n    (pos : ∀ b ∈ I, ∀ i ∈ P, 0 ≤ v b i) (wp : ∀ i ∈ P, 0 ≤ w i)\n    (opt : ∀ u : ℕ → ℝ, (∀ i ∈ P, 0 ≤ u i ∧ u i ≤ w i) →\n      objective A I (load P v u) ≤ objective A I (load P v w))\n    (p : ℕ) (hp : p ∈ P) (heavy : 1/2 < w p)\n    (T : Finset ℕ) (sub : T ⊆ I)\n    (two : ∀ b ∈ T, 1 ≤ v b p ∧ ∃ q ∈ P, q ≠ p ∧ 1/2 < w q ∧ 1 ≤ v b q) :\n    (T.card:ℝ) ≤ ∑ a ∈ A, v a p",
+    "status": "UNVERIFIED",
+    "dependencies": [
+      "Erdos708.lowering_prices"
+    ]
+  },
+  {
+    "id": "Erdos708.residual_budget_saving",
+    "lean_file": "Erdos708/HeavyDemand.lean",
+    "source": "reports/02-density/erdos708_profile_compensation.md",
+    "location": "§1, identity (2)",
+    "statement": "theorem residual_budget_saving (I : Finset ℕ) (C : Set (ℕ → ℝ)) (m : ℕ → ℝ)\n    (K L : ℝ) (attained : ∃ x ∈ C, (∑ b ∈ I, (1-m b)*x b) = L)\n    (minimum : ∀ x ∈ C, L ≤ ∑ b ∈ I, (1-m b)*x b) :\n    IsGreatest ((fun x : ℕ → ℝ => (∑ b ∈ I, m b*x b) - (I.sum x-K)) '' C) (K-L)",
+    "status": "UNVERIFIED",
+    "dependencies": []
+  },
+  {
+    "id": "Erdos708.cheap_mask_bound",
+    "lean_file": "Erdos708/CertificateBounds.lean",
+    "source": "reports/05-global/erdos708-exact-budget-signed-envelope.md",
+    "location": "§2, pre-correction coefficient bound",
+    "statement": "theorem cheap_mask_bound (g : Finset ℕ → ℝ) (D : Finset ℕ) (c : ℝ) (pc : 0 ≤ c)\n    (bound : ∀ A ⊆ D, |g A| ≤ ((A.card:ℝ)+1)*c) :\n    |maskDelta g D| ≤ 3^D.card*c",
+    "status": "UNVERIFIED",
+    "dependencies": []
+  },
+  {
+    "id": "Erdos708.grouped_hall_assignment",
+    "lean_file": "Erdos708/GroupedHall.lean",
+    "source": "reports/01-coverings/REPORT.md",
+    "location": "§1, grouped Hall criterion",
+    "statement": "theorem grouped_hall_assignment {ι α β : Type*} [Finite ι] [DecidableEq α] [DecidableEq β]\n    (J : Finset β) (group : ι → β) (V : ι → Finset α) (r : β → ℝ)\n    (inside : ∀ i, group i ∈ J) (pos : ∀ j ∈ J, 0 ≤ r j) (budget : J.sum r ≤ 1)\n    (localBound : ∀ j ∈ J, ∀ T : Finset ι, (∀ i ∈ T, group i = j) →\n      (T.card:ℝ) ≤ r j * (T.biUnion V).card) :\n    ∃ f : ι → α, Function.Injective f ∧ ∀ i, f i ∈ V i",
+    "status": "UNVERIFIED",
+    "dependencies": []
   }
 ]

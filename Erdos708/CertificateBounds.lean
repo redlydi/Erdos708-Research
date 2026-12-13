@@ -65,4 +65,18 @@ theorem low_face_vanishing (a : Finset ℕ → ℝ) (D : Finset ℕ) (w : ℕ �
   have z := le_antisymm (u.trans (max_le (by linarith) le_rfl)) l
   rw [z,mul_zero]
 
+
+/-- Exact-budget report §2, coefficient estimate before the boundary tax. -/
+theorem cheap_mask_bound (g : Finset ℕ → ℝ) (D : Finset ℕ) (c : ℝ) (pc : 0 ≤ c)
+    (bound : ∀ A ⊆ D, |g A| ≤ ((A.card:ℝ)+1)*c) :
+    |maskDelta g D| ≤ 3^D.card*c := by
+  unfold maskDelta
+  refine (abs_sum_le_sum_abs _ _).trans (le_trans ?_
+    (mul_le_mul_of_nonneg_right (subset_cost D) pc))
+  rw [sum_mul]
+  apply sum_le_sum
+  intro E h
+  rw [abs_mul,abs_pow,abs_neg,abs_one,one_pow,one_mul]
+  exact bound E (mem_powerset.mp h)
+
 end Erdos708
