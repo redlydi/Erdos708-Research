@@ -8359,5 +8359,20 @@
     "axioms": [],
     "commit": null,
     "ci_run": null
+  },
+  {
+    "id": "Erdos708.marginal_lift_robust",
+    "lean_file": "Erdos708/RobustComparison.lean",
+    "source": "reports/04-certificates/erdos708-moment-projection-and-fractional-variance.md",
+    "location": "§3 Theorem 2 (10)–(13), explicit rooted polynomial with coefficient box and robust residual comparison",
+    "statement": "theorem marginal_lift_robust (P : Finset ℕ) (K : Finset (Finset ℕ))\n    (good : Finset ℕ) (C : ℕ → Finset ℕ) (w : ℕ → ℝ) (d : ℝ)\n    (dp : 0 ≤ d) (wp : ∀ i ∈ P, 0 ≤ w i ∧ w i ≤ 1)\n    (kg : K ⊆ P.powerset) (down : ∀ B ∈ K, ∀ D ⊆ B, D ∈ K)\n    (pred : ∀ q ∈ good, ∀ i ∈ C q, i < q)\n    (link : ∀ B ∈ K, ∀ q ∈ B, q ∈ good → B.filter (· < q) ⊆ C q)\n    (a : ℕ → Finset ℕ → ℝ)\n    (support : ∀ q ∈ good, ∀ D, ¬(D ⊆ C q ∧ insert q D ∈ K) → a q D=0)\n    (upper : ∀ q ∈ good, ∀ T ⊆ C q,\n      booleanValue (a q) T ≤ marginalInc d (T.sum w) (w q))\n    (lower : ∀ q ∈ good, ∀ T ⊆ C q, insert q T ∈ K →\n      marginalInc (d+1) (T.sum w) (w q) ≤ booleanValue (a q) T)\n    (μ ν : Finset ℕ → ℝ) (mp : ∀ B ∈ K, 0 ≤ μ B)\n    (np : ∀ B ∈ P.powerset, 0 ≤ ν B) :\n    let F := K.filter Finset.Nonempty\n    let loss := fun B : Finset ℕ => ∑ q ∈ B \\ good,\n      marginalInc (d+1) ((B.filter (· < q)).sum w) (w q)\n    let moment := fun (R : Finset (Finset ℕ)) (m : Finset ℕ → ℝ) D =>\n      ∑ B ∈ R, m B*(if D ⊆ B then 1 else 0)\n    (∑ B ∈ K, μ B*max (B.sum w-d-1) 0) - ∑ B ∈ K, μ B*loss B ≤\n      (∑ B ∈ P.powerset, ν B*max (B.sum w-d) 0) +\n      ∑ D ∈ F, (3:ℝ)^D.card*|moment K μ D-moment P.powerset ν D|",
+    "dependencies": [
+      "Erdos708.certificate_inversion",
+      "Erdos708.cheap_mask_bound"
+    ],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
   }
 ]
