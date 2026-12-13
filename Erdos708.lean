@@ -85,3 +85,5 @@ import Erdos708.ThresholdObstructions
 import Erdos708.LowMomentCompletion
 import Erdos708.PairAndIsolation
 import Erdos708.DiscountedLP
+import Erdos708.XorObstructions
+import Erdos708.XorAndTriggerBounds

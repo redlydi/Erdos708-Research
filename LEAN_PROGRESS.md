@@ -250,3 +250,7 @@ Full build, axiom audit and report coverage check passed at `11251ca`: [CI 49092
 ### Discounted LP checkpoint
 
 Both discounted valuation LP declarations passed the full build and axiom audit at 229e1e1 ([CI](https://github.com/redlydi/Erdos708-Research/actions/runs/49092584520)). All 318 registered declarations have confirmed evidence. Profile transfer remains partial.
+
+## Pending XOR and rooted-trigger batch
+
+The original seven-label clipping and systematic-rounding counterexamples have been encoded with the ordered sieve and exact rational arithmetic; the general finite-law variance bound, source residual, scalar quadratic optimization, half-budget and outside-rank dependencies, and explicit signed margins are pending kernel audit. These do not constitute a proof of the full XOR certificate, the complete rooted polynomial construction or the arithmetic no-gain limit.
