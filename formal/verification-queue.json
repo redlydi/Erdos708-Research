@@ -362,6 +362,18 @@
         "location": "§2, indexed finite Farkas alternative for the upper and lower rows",
         "declaration": "indexed_unboxed_farkas",
         "state": "candidate written; kernel evidence pending"
+      },
+      {
+        "source": "reports/04-certificates/erdos708-global-high-moment-cone.md",
+        "location": "§2 Theorem 1, exact unboxed moment/certificate alternative",
+        "declaration": "exact_moment_certificate",
+        "state": "candidate written; kernel evidence pending"
+      },
+      {
+        "source": "reports/04-certificates/erdos708-global-high-moment-cone.md",
+        "location": "§2 Theorem 1, combine high-only low-face correction with exact finite LP converse",
+        "declaration": "high_only_certificate_equivalence",
+        "state": "candidate written; kernel evidence pending"
       }
     ],
     "B": [

@@ -390,3 +390,7 @@ Five candidates transcribe the marked independent Laplace product, exponential-m
 ## Stage 2: exact unboxed LP dependency (pending)
 
 Two candidates formalize the standard finite Farkas alternative with free coefficients via elimination of one coefficient at a time. The indexed version preserves arbitrary upper/lower rows, including duplicates. This is the external finite LP dependency explicitly invoked by the feasible-monomial and high-moment reports, not a proof of their open comparison. All candidates await kernel evidence.
+
+## Stage 2: high-moment integration (pending)
+
+The exact unboxed moment/certificate alternative and its composition with the existing high-only moment correction are registered as two integration candidates. They depend on the finite Farkas module and are not counted before successful kernel checks. The theorem asserts equivalence, not feasibility of the open comparison.
