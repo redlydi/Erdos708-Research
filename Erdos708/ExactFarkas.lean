@@ -128,17 +128,17 @@ theorem finite_unboxed_farkas {ι : Type*} (J : Finset ι)
       have ne : i ≠ k := fun h => nk (by simpa [h] using hi)
       simp only [if_neg ne]
     rw [eq]
-    simp only [if_pos rfl]
+    simp only [if_pos rfl,if_true]
     rcases lt_trichotomy (r.1 k) 0 with h|h|h
     · have e := (div_le_iff_of_neg h).mp (zl r (mem_filter.mpr ⟨hr,h⟩))
-      dsimp only [a] at e
-      linarith only [e]
+      rw [mul_comm (r.1 k) z]
+      exact le_sub_iff_add_le.mp e
     · have e := hx r (mem_union_left _ (mem_filter.mpr ⟨hr,h⟩))
       rw [h,zero_mul,zero_add]
       exact e
     · have e := (le_div_iff₀ h).mp (zu r (mem_filter.mpr ⟨hr,h⟩))
-      dsimp only [a] at e
-      linarith only [e]
+      rw [mul_comm (r.1 k) z]
+      exact le_sub_iff_add_le.mp e
 
 theorem indexed_unboxed_farkas {ι ρ : Type*} (J : Finset ι) (R : Finset ρ)
     (A : ρ → ι → ℝ) (b : ρ → ℝ) :
