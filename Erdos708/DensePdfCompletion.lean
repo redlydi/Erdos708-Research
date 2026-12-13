@@ -119,17 +119,18 @@ theorem dense_pdf_density_window (d v F e : ℝ)
     (upper : F ≤ d-(1-3*d/4)*(v-1)+e)
     (err : e ≤ 1/100000) :
     v ≤ 1093/1000 := by
-  have dd : (9747/10000:ℝ) ≤ d := by
+  have dd : (9746/10000:ℝ) ≤ d := by
     by_contra h
-    have p := mul_nonneg (show 0 ≤ (9747/10000:ℝ)-d by linarith)
-      (show 0 ≤ (9747/10000:ℝ)+d by linarith)
+    have p := mul_nonneg (show 0 ≤ (9746/10000:ℝ)-d by linarith)
+      (show 0 ≤ (9746/10000:ℝ)+d by linarith)
     nlinarith only [dl,p]
   have c : 0 < 1-3*d/4 := by linarith
-  have sq := sq_nonneg (d-9747/10000)
+  have sq := sq_nonneg (d-9746/10000)
   have t : d-d^2+1/4000+e ≤ (93/1000:ℝ)*(1-3*d/4) := by
     nlinarith only [sq,dd,err]
   have a : (1-3*d/4)*(v-1) ≤ d-d^2+1/4000+e := by linarith only [lower,upper]
-  have h := (mul_le_mul_left c).mp (a.trans t)
+  have h : v-1 ≤ (93/1000:ℝ) := (mul_le_mul_left c).mp
+    (a.trans (by simpa only [mul_comm (93/1000:ℝ)] using t))
   linarith only [h]
 
 theorem dense_pdf_hall_deficit (t K ρ : ℝ) (tp : 0 ≤ t) (kp : 0 ≤ K) (r : 1 ≤ ρ) :
