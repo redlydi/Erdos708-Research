@@ -362,3 +362,7 @@ Four candidates formalize the uniform floor error, the finite Selberg square maj
 ## Dense-band PDF visual review and exact finite constants (pending)
 
 The unchanged 11-page original PDF was recovered from the #314 diagnostic artifact (16672016394), rendered and visually inspected on all pages. Its exact formulas (3)–(5), (8)–(11), the three polynomial interval endpoints and the §5.2 Hall deficit are transcribed in the new module. Ten candidates address the source Cauchy bound, concentration, cubic and square mass bounds, general density elimination, all three numeric envelopes, refined v window, and Hall deficit. The original analytic floor-to-moment transfer, price localization, probability and 4/3 asymptotic assembly are not claimed verified. Wolfram independently evaluated the exact rational endpoints, but only Lean evidence will promote candidates.
+
+## Selberg diagonalization (pending)
+
+Three independent candidates express the gcd–totient identity, the full finite quadratic form diagonalization, and the normalized value from inverted weights. Möbius inversion of the explicit report weights and the lower bound on G are still required. No analytic target is promoted before kernel evidence.

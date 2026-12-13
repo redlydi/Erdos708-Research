@@ -7846,5 +7846,41 @@
     "commit": null,
     "ci_run": null,
     "axioms": []
+  },
+  {
+    "id": "Erdos708.selberg_pair_diagonal",
+    "lean_file": "Erdos708/SelbergDiagonal.lean",
+    "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
+    "location": "§2 Lemma 1 (2), identity 1/lcm(d,e) = sum_{k|gcd(d,e)} φ(k)/(de).",
+    "statement": "theorem selberg_pair_diagonal (d e R : ℕ) (dp : 0 < d) (ep : 0 < e)\n    (dr : d ≤ R) :\n    (1:ℝ)/(d.lcm e:ℕ) =\n      (∑ k ∈ Icc 1 R, if k ∣ d ∧ k ∣ e then (k.totient:ℝ) else 0)/\n        ((d:ℝ)*(e:ℝ))",
+    "status": "UNVERIFIED",
+    "dependencies": [],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
+  },
+  {
+    "id": "Erdos708.selberg_quadratic_diagonal",
+    "lean_file": "Erdos708/SelbergDiagonal.lean",
+    "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
+    "location": "§2 Lemma 1 (2), diagonalization of the finite Selberg quadratic form.",
+    "statement": "theorem selberg_quadratic_diagonal (R : ℕ) (w : ℕ → ℝ) :\n    (∑ d ∈ Icc 1 R, ∑ e ∈ Icc 1 R, w d*w e/((d.lcm e:ℕ):ℝ)) =\n      ∑ k ∈ Icc 1 R, (k.totient:ℝ)*\n        (∑ d ∈ Icc 1 R, if k ∣ d then w d/(d:ℝ) else 0)^2",
+    "status": "UNVERIFIED",
+    "dependencies": [],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
+  },
+  {
+    "id": "Erdos708.selberg_normalized_diagonal_value",
+    "lean_file": "Erdos708/SelbergDiagonal.lean",
+    "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
+    "location": "§2 Lemma 1 (2), evaluation of diagonalized weights once Möbius inversion identifies y_k.",
+    "statement": "theorem selberg_normalized_diagonal_value (D : Finset ℕ) (m y : ℕ → ℝ) (G : ℝ)\n    (gp : 0 < G) (tp : ∀ k ∈ D, 0 < (k.totient:ℝ))\n    (mass : G = ∑ k ∈ D, m k^2/(k.totient:ℝ))\n    (inv : ∀ k ∈ D, y k = m k/(G*(k.totient:ℝ))) :\n    (∑ k ∈ D, (k.totient:ℝ)*(y k)^2) = 1/G",
+    "status": "UNVERIFIED",
+    "dependencies": [],
+    "commit": null,
+    "ci_run": null,
+    "axioms": []
   }
 ]

@@ -885,6 +885,15 @@
       "source": "reports/02-density/Erdos708-report-2026-11-26.pdf",
       "location": "p.9 §5.2, Hall deficit bound after forbidding K points (for all real t≥0 and ρ≥1)",
       "declaration": "dense_pdf_hall_deficit"
+    },
+    {
+      "name": "Selberg diagonal",
+      "declarations": [
+        "Erdos708.selberg_pair_diagonal",
+        "Erdos708.selberg_quadratic_diagonal",
+        "Erdos708.selberg_normalized_diagonal_value"
+      ],
+      "status": "UNVERIFIED"
     }
   ],
   "confirmed_checkpoint": {
