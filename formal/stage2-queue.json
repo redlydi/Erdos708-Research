@@ -20,7 +20,7 @@
       "id": "erdos708-global-high-moment-cone-2",
       "source": "reports/04-certificates/erdos708-global-high-moment-cone.md",
       "location": "§§3–4",
-      "status": "PARTIALLY VERIFIED",
+      "status": "FORMALLY VERIFIED",
       "category": "B",
       "category_confidence": "provisional triage; never promotes a result",
       "checked_roots": [
@@ -28,7 +28,9 @@
         "Erdos708.high_only_moment_comparison",
         "Erdos708.boolean_robust_augmentation",
         "Erdos708.boolean_high_cone_inversion",
-        "Erdos708.boolean_reduced_high_cone"
+        "Erdos708.boolean_reduced_high_cone",
+        "Erdos708.normalized_high_ratio_optimum",
+        "Erdos708.normalized_high_ratio_characterization"
       ],
       "verified_cross_module_dependencies": [],
       "kernel_transitive_node_count": 3,
@@ -43,14 +45,12 @@
         "Erdos708.exact_moment_certificate",
         "Erdos708.high_only_certificate_equivalence"
       ],
-      "remaining": "Exact low-face augmentation of the dual lower bounds, source Möbius inversion and reduced cone are kernel-checked. Attained normalized ratio and support bound have an implementation awaiting Lean; original normalization equivalence still needs semantic closure.",
-      "remaining_obligation_count_rough": 1,
-      "candidate_declarations": [
-        "Erdos708.normalized_high_ratio_optimum"
-      ],
+      "remaining": "",
+      "remaining_obligation_count_rough": 0,
+      "candidate_declarations": [],
       "shared_blockers": [],
-      "without_new_research": "Original proof or existing finite reduction to be formalized; semantic audit not yet complete.",
-      "scoped_evidence": "https://github.com/redlydi/Erdos708-Research/actions/runs/49109856077"
+      "without_new_research": "Closed by source comparison of §§3–4 and scoped kernel and dependency audit; U is positive on each target containing a high face by nonnegative prices.",
+      "scoped_evidence": "https://github.com/redlydi/Erdos708-Research/actions/runs/49148817896"
     },
     {
       "id": "erdos708-stage4-joint-threshold-duality-3",

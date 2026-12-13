@@ -192,6 +192,7 @@ private theorem joint_heavy_integral (P : Finset ℕ) (r : ℕ → ℝ) (s : ℝ
   unfold jointHeavyDualMass
   simp only [add_mul,sum_add_distrib,mul_assoc,← mul_sum]
   rw [single,delta ∅ (empty_subset P)]
+  simp only [mul_assoc,← mul_sum]
 
 /-- Exact finite dual probability law used in §4.2. It matches mass,
 every singleton and every distinct pair, and its heavy hinge cost is
@@ -282,7 +283,7 @@ theorem joint_heavy_dual_probability (P : Finset ℕ) (r : ℕ → ℝ) (s : ℝ
       exact ne (a₁.trans a₂.symm)
     rw [z,add_zero] at e
     have h : s^2*(r p/s*(r q/s))=r p*r q := by
-      field_simp [sp.ne']
+      field_simp [sp.ne'] <;> ring
     simpa [h] using e
   have count (B : Finset ℕ) (hb : B ∈ P.powerset) :
       (B.card:ℝ) = ∑ p ∈ P, if p ∈ B then 1 else 0 := by
@@ -368,10 +369,10 @@ theorem joint_heavy_light_dual (P Q : Finset ℕ) (r : ℕ → ℝ) (s : ℝ)
       subst D
       simpa only [empty_subset,if_true,prod_empty] using nt
     · obtain ⟨p,e⟩ := card_eq_one.mp h
-      subst D
+      rw [e] at hd ⊢
       simpa only [singleton_subset_iff,prod_singleton] using ns p (hd (mem_singleton_self p))
     · obtain ⟨p,q,pq,e⟩ := card_eq_two.mp h
-      subst D
+      rw [e] at hd ⊢
       have pn' : p∉({q}:Finset ℕ) := by simpa using pq
       simpa only [insert_subset_iff,singleton_subset_iff,prod_insert pn',prod_singleton] using
         np p (hd (by simp)) q (hd (by simp)) pq
@@ -437,7 +438,8 @@ theorem joint_heavy_light_dual (P Q : Finset ℕ) (r : ℕ → ℝ) (s : ℝ)
           (ν B*max ((B.card:ℝ)-1) 0)*π C+ν B*(π C*(C.card:ℝ)/4) := by ring
       simp_rw [e]
       simp only [sum_add_distrib]
-      rw [factor,factor,nt,pt,mul_one,one_mul,← sum_div,mean]
+      rw [factor,factor,nt,pt,mul_one,one_mul]
+    simp only [div_eq_mul_inv,← sum_mul,mean]
     _ ≤ _ := add_le_add_right nh _
 
 end

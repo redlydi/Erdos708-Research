@@ -235,8 +235,9 @@ private theorem prime_reciprocal_potential (N : ℕ) (hn : 2 ≤ N) :
           prime_sum_step n (fun p => log p/p)]
         by_cases q : (n+1).Prime
         · simp only [if_pos q,add_sub_cancel_left]
-          dsimp [b]
-          field_simp [bp.ne'] <;> ring
+          change 1/((n+1:ℕ):ℝ) = (b/((n+1:ℕ):ℝ))/b
+          have bn : b ≠ 0 := bp.ne'
+          field_simp [bn] <;> ring
         · simp [q]
       have old := ih h
       change primeRecipSum n ≤ log a+(log 4/log 2-log (log 2))+X/a at old
@@ -244,7 +245,7 @@ private theorem prime_reciprocal_potential (N : ℕ) (hn : 2 ≤ N) :
         (primeLogSum (n+1)-log 4)/b
       rw [sub_div] at inc
       dsimp [X] at mm old
-      rw [sub_div] at mm old ⊢
+      simp only [sub_div] at mm old ⊢
       linarith only [inc,mm,old]
     · have e : n=1 := by omega
       subst n
@@ -299,7 +300,8 @@ theorem prime_mertens_product_lower (N : ℕ) (hn : 2 ≤ N) :
       exact div_le_div_of_nonneg_right l (mul_pos pp pm).le
     linarith only [z,e]
   have sum := sum_le_sum point
-  rw [sum_neg_distrib,sum_add_distrib,← sum_div] at sum
+  rw [sum_neg_distrib,sum_add_distrib] at sum
+  simp only [div_eq_mul_inv,← sum_mul] at sum
   have tail := div_le_div_of_nonneg_right (prime_log_tail N) l2.le
   have recip := prime_reciprocal_loglog_upper N hn
   have logs := log_prod P (fun p => 1-1/(p:ℝ)) (fun p hp => (fp p hp).ne')
@@ -308,6 +310,7 @@ theorem prime_mertens_product_lower (N : ℕ) (hn : 2 ≤ N) :
   change (∑ p ∈ P, log p/((p:ℝ)*(p-1)))/log 2 ≤ _ at tail
   have bd : -log (log N) ≤ (1+log 4/log 2-log (log 2)+2/log 2) +
       log (∏ p ∈ P, (1-1/(p:ℝ))) := by
+    simp only [div_eq_mul_inv] at tail recip ⊢
     linarith only [sum,tail,recip,logs]
   have ex := exp_le_exp.mpr bd
   rw [exp_neg,exp_log ln,exp_add,exp_log prodp] at ex
@@ -367,8 +370,9 @@ private theorem prime_mertens_error_step (n : ℕ) (hn : 2 ≤ n) :
       prime_sum_step n (fun p => log p/p)]
     by_cases q : (n+1).Prime
     · simp only [if_pos q,add_sub_cancel_left]
-      dsimp [b]
-      field_simp [bp.ne'] <;> ring
+      change 1/((n+1:ℕ):ℝ) = (b/((n+1:ℕ):ℝ))/b
+      have bn : b ≠ 0 := bp.ne'
+      field_simp [bn] <;> ring
     · simp [q]
   have step : primeMertensError (n+1)-primeMertensError n =
       A*g-(log b-log a) := by
@@ -444,9 +448,9 @@ theorem prime_reciprocal_band_estimate (L M : ℕ) (hl : 2≤L) (hm : L≤M) :
       (primeRecipSum L-primeLogSum L/a-log a))+_ - _
     ring
   rw [eq]
-  have q := (abs_sub_le (primeMertensError M-primeMertensError L+
-    (primeLogSum M/b-1)) (primeLogSum L/a-1) 0)
-  simp only [sub_zero] at q
+  have q := abs_add_le (primeMertensError M-primeMertensError L+
+    (primeLogSum M/b-1)) (-(primeLogSum L/a-1))
+  rw [abs_neg,← sub_eq_add_neg] at q
   have t := abs_add_le (primeMertensError M-primeMertensError L) (primeLogSum M/b-1)
   simp only [div_eq_mul_inv] at e x y inv q t ⊢
   linarith only [q,t,e,x,y,inv,inv_nonneg.mpr bp.le]

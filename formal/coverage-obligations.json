@@ -270,9 +270,19 @@
         "Erdos708.anchor_exact_profile_quotient",
         "Erdos708.selberg_pair_diagonal",
         "Erdos708.selberg_quadratic_diagonal",
-        "Erdos708.selberg_normalized_diagonal_value"
+        "Erdos708.selberg_normalized_diagonal_value",
+        "Erdos708.selberg_mobius_divisor_sum",
+        "Erdos708.selberg_mobius_interval_sum",
+        "Erdos708.selbergG_pos",
+        "Erdos708.selbergWeight_one",
+        "Erdos708.selbergWeight_abs_le",
+        "Erdos708.selbergWeight_inversion",
+        "Erdos708.selberg_explicit_quadratic_value",
+        "Erdos708.selberg_explicit_upper",
+        "Erdos708.selbergG_log_lower",
+        "Erdos708.selberg_uniform_short_window"
       ],
-      "remaining": "Exact arithmetic profile quotient, pair-bank lcm identity, uniform floor error, finite Selberg square upper bound and full quadratic diagonalization with normalized value verified. Explicit Möbius inversion of the weights and logarithmic lower bound for the normalizer remain, then upper sieve (2) and Theorem 4.",
+      "remaining": "The explicit weights, logarithmic normalizer lower bound and uniform H/log U sieve are kernel-checked. Mertens product comparison and integration of the actual single and pair banks into Theorem 4 remain.",
       "blocker_families": [
         "short_uniform_sieve",
         "arithmetic_transport"
@@ -606,12 +616,17 @@
       "id": "erdos708-global-high-moment-cone-2",
       "source": "reports/04-certificates/erdos708-global-high-moment-cone.md",
       "location": "§§3–4",
-      "status": "PARTIALLY VERIFIED",
+      "status": "FORMALLY VERIFIED",
       "verified_declarations": [
         "Erdos708.low_moment_completion",
-        "Erdos708.high_only_moment_comparison"
+        "Erdos708.high_only_moment_comparison",
+        "Erdos708.boolean_robust_augmentation",
+        "Erdos708.boolean_high_cone_inversion",
+        "Erdos708.boolean_reduced_high_cone",
+        "Erdos708.normalized_high_ratio_optimum",
+        "Erdos708.normalized_high_ratio_characterization"
       ],
-      "remaining": "The finite augmentation preserving high moments is checked; the full global cone and exact source inversion/ratio optimum remain.",
+      "remaining": "",
       "blocker_families": []
     },
     {

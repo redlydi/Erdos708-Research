@@ -421,9 +421,11 @@
       "Erdos708.selbergWeight_abs_le",
       "Erdos708.selbergWeight_inversion",
       "Erdos708.selberg_explicit_quadratic_value",
-      "Erdos708.selberg_explicit_upper"
+      "Erdos708.selberg_explicit_upper",
+      "Erdos708.selbergG_log_lower",
+      "Erdos708.selberg_uniform_short_window"
     ],
-    "limitations": "The explicit Möbius weights, their normalization and inversion, the exact quadratic value and finite upper sieve H/G+R^4 are now checked. The logarithmic lower bound for G, uniform upper sieve (2) and Theorem 4 remain."
+    "limitations": "The explicit weights, logarithmic normalizer lower bound and uniform H/log U sieve are kernel-checked. Mertens product comparison and integration of the actual single and pair banks into Theorem 4 remain."
   },
   {
     "id": "erdos708-anchor-family-transfer-5",
@@ -740,15 +742,17 @@
     "source": "reports/04-certificates/erdos708-global-high-moment-cone.md",
     "location": "§§3–4",
     "result": "Low-face augmentation, global cone and ratio optimum",
-    "status": "PARTIALLY VERIFIED",
+    "status": "FORMALLY VERIFIED",
     "declarations": [
       "Erdos708.low_moment_completion",
       "Erdos708.high_only_moment_comparison",
       "Erdos708.boolean_robust_augmentation",
       "Erdos708.boolean_high_cone_inversion",
-      "Erdos708.boolean_reduced_high_cone"
+      "Erdos708.boolean_reduced_high_cone",
+      "Erdos708.normalized_high_ratio_optimum",
+      "Erdos708.normalized_high_ratio_characterization"
     ],
-    "limitations": "Exact low-face augmentation of the dual lower bounds, source Möbius inversion and reduced cone are kernel-checked. Attained normalized ratio and support bound have an implementation awaiting Lean; original normalization equivalence still needs semantic closure."
+    "limitations": ""
   },
   {
     "id": "erdos708-global-high-moment-cone-3",

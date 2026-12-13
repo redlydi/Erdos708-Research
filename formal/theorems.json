@@ -8448,10 +8448,14 @@
     "dependencies": [
       "Erdos708.sparse_box_solution"
     ],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "87a78f66fff6d1b628b62418b222f6c0546b2979",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49148817896"
   },
   {
     "id": "Erdos708.joint_arithmetic_obstruction_margins",
@@ -8474,10 +8478,14 @@
     "dependencies": [
       "Erdos708.normalized_high_ratio_optimum"
     ],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "87a78f66fff6d1b628b62418b222f6c0546b2979",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49148817896"
   },
   {
     "id": "Erdos708.selbergG_log_lower",
@@ -8488,10 +8496,14 @@
     "dependencies": [
       "Erdos708.selbergG_pos"
     ],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "87a78f66fff6d1b628b62418b222f6c0546b2979",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49148817896"
   },
   {
     "id": "Erdos708.selberg_uniform_short_window",
@@ -8503,10 +8515,14 @@
       "Erdos708.selbergG_log_lower",
       "Erdos708.selberg_explicit_upper"
     ],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "87a78f66fff6d1b628b62418b222f6c0546b2979",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49148817896"
   },
   {
     "id": "Erdos708.selberg_real_short_window",
