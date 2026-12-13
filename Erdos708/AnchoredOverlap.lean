@@ -118,7 +118,7 @@ theorem anchored_tiny_block_obstruction {ι : Type*} (J : Finset ι)
   have bound (j : ι) (hj : j ∈ J) : α j*L j ≤ (C*a^2/6)*(α j*massOf j) := by
     obtain ⟨p,q⟩ := pos j hj
     have h := pow_le_pow_left₀ q (small j hj) 2
-    have h' := mul_le_mul_of_nonneg_left h (C*α j*massOf j/6) (by positivity)
+    have h' := mul_le_mul_of_nonneg_left h (show 0 ≤ C*α j*massOf j/6 by positivity)
     have h'' := mul_le_mul_of_nonneg_left (localBound j hj) p
     nlinarith only [h',h'']
   calc
