@@ -499,9 +499,11 @@
       "location": "§§3–8,11",
       "status": "PARTIALLY VERIFIED",
       "verified_declarations": [
-        "Erdos708.capped_mean_and_entropy"
+        "Erdos708.capped_mean_and_entropy",
+        "Erdos708.slow_short_pair_coprime",
+        "Erdos708.slow_relative_forbidden_bank"
       ],
-      "remaining": "Need the distinct sieve scale with relative error O(B⁻⁹⁰), saturated profiles, rare pools, rank pruning and ordered boundary terms.",
+      "remaining": "The short common-root intersection coprimality and relative bank deletion estimate conditional on sieve counts are checked. Need distinct uniform sieve error O(B^-90), saturated profiles, rare pools, rank pruning, ordered pair counts and boundary assembly.",
       "blocker_families": [
         "short_uniform_sieve",
         "asymptotic_uniformity",
@@ -847,9 +849,12 @@
       "status": "PARTIALLY VERIFIED",
       "verified_declarations": [
         "Erdos708.threshold_reserve",
-        "Erdos708.lower_hinge_transfer_uniform"
+        "Erdos708.lower_hinge_transfer_uniform",
+        "Erdos708.joint_independent_laplace_product",
+        "Erdos708.joint_independent_exponential_moment",
+        "Erdos708.joint_hinge_exponential_tail"
       ],
-      "remaining": "Missing marked factorial limit, ABT spacing law on the positive axis, shared marking and uniform integrability.",
+      "remaining": "The finite marked independent Laplace product, uniform exponential-moment bound and weighted hinge-tail inequality are verified. Still need convergence of marked factorial measures, Mertens input, the ABT Poisson spacing law, common marking and limit passage.",
       "blocker_families": [
         "marked_poisson_spacing",
         "asymptotic_uniformity"
@@ -1095,17 +1100,22 @@
         "Erdos708.objective_le_capped",
         "Erdos708.capped_exponential_moment",
         "Erdos708.capped_moments",
-        "Erdos708.capped_mean_and_entropy"
+        "Erdos708.capped_mean_and_entropy",
+        "Erdos708.slow_short_pair_coprime",
+        "Erdos708.slow_relative_forbidden_bank"
       ],
-      "next_goal": "Establish §3 (3) with U = M^(B^(-3)), H ≥ U^(200 log B), relative error O(B^(-90)), plus upper and fixed-level lower sieves. Then prove saturation (4), rare pools, rank pruning, ordered short intersections and the shifted boundary in §§4–8."
+      "next_goal": "The short common-root intersection coprimality and relative bank deletion estimate conditional on sieve counts are checked. Need distinct uniform sieve error O(B^-90), saturated profiles, rare pools, rank pruning, ordered pair counts and boundary assembly."
     },
     {
       "id": "joint-threshold",
       "verified_components": [
         "Erdos708.threshold_reserve",
-        "Erdos708.lower_hinge_transfer_uniform"
+        "Erdos708.lower_hinge_transfer_uniform",
+        "Erdos708.joint_independent_laplace_product",
+        "Erdos708.joint_independent_exponential_moment",
+        "Erdos708.joint_hinge_exponential_tail"
       ],
-      "next_goal": "Prove convergence of the marked factorial measures (4) and uniform integrability for fixed c. Construct the scale-invariant Poisson spacings of ABT Lemma 7.1 on the entire positive axis. Couple marks on common spacings and prove uniformity by subsequences. The abstract obstruction in §4.3 is separate."
+      "next_goal": "The finite marked independent Laplace product, uniform exponential-moment bound and weighted hinge-tail inequality are verified. Still need convergence of marked factorial measures, Mertens input, the ABT Poisson spacing law, common marking and limit passage."
     }
   ],
   "source_pdf": "reports/02-density/Erdos708-report-2026-11-26.pdf"

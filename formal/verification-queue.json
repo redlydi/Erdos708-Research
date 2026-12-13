@@ -325,31 +325,31 @@
         "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
         "location": "§3, product of marked independent Laplace transforms before passage to Poisson limit",
         "declaration": "joint_independent_laplace_product",
-        "state": "candidate written; kernel evidence pending"
+        "state": "kernel evidence confirmed"
       },
       {
         "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
         "location": "§3, uniform exponential moment of independent marked loads, finite Bernoulli product bound",
         "declaration": "joint_independent_exponential_moment",
-        "state": "candidate written; kernel evidence pending"
+        "state": "kernel evidence confirmed"
       },
       {
         "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
         "location": "§3, uniform integrability of hinge expectations from bounded exponential moments",
         "declaration": "joint_hinge_exponential_tail",
-        "state": "candidate written; kernel evidence pending"
+        "state": "kernel evidence confirmed"
       },
       {
         "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
         "location": "§6, short common-root intersections force coprime complementary factors",
         "declaration": "slow_short_pair_coprime",
-        "state": "candidate written; kernel evidence pending"
+        "state": "kernel evidence confirmed"
       },
       {
         "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
         "location": "§8, relative bank estimate after deleting earlier forbidden primes, conditional on source sieve counts",
         "declaration": "slow_relative_forbidden_bank",
-        "state": "candidate written; kernel evidence pending"
+        "state": "kernel evidence confirmed"
       },
       {
         "source": "reports/04-certificates/erdos708-feasible-monomial-moment-duality.md",
@@ -653,7 +653,7 @@
         "id": "erdos708-slow-density-and-fixed-gap-2",
         "result": "Slowly vanishing density",
         "status": "PARTIALLY VERIFIED",
-        "remaining": "Need the distinct sieve scale with relative error O(B⁻⁹⁰), saturated profiles, rare pools, rank pruning and ordered boundary terms."
+        "remaining": "The short common-root intersection coprimality and relative bank deletion estimate conditional on sieve counts are checked. Need distinct uniform sieve error O(B^-90), saturated profiles, rare pools, rank pruning, ordered pair counts and boundary assembly."
       },
       {
         "id": "erdos708-stopping-prefix-transfer-1",
@@ -751,7 +751,7 @@
         "id": "erdos708-stage4-joint-threshold-duality-2",
         "result": "Joint thresholds",
         "status": "PARTIALLY VERIFIED",
-        "remaining": "Missing marked factorial limit, ABT spacing law on the positive axis, shared marking and uniform integrability."
+        "remaining": "The finite marked independent Laplace product, uniform exponential-moment bound and weighted hinge-tail inequality are verified. Still need convergence of marked factorial measures, Mertens input, the ABT Poisson spacing law, common marking and limit passage."
       }
     ]
   },
@@ -1048,16 +1048,16 @@
     }
   ],
   "confirmed_checkpoint": {
-    "commit": "bb737241b8232cee500f4886d0e659455522a98f",
-    "ci": "https://github.com/redlydi/Erdos708-Research/actions/runs/49105421967",
-    "verified": 464,
-    "registered": 469,
+    "commit": "d1f58fc38eec16f41a0f895cb16aaebbd3486167",
+    "ci": "https://github.com/redlydi/Erdos708-Research/actions/runs/49106592005",
+    "verified": 469,
+    "registered": 481,
     "coverage_counts": {
       "FORMALLY VERIFIED": 29,
       "PARTIALLY VERIFIED": 50,
       "CONDITIONALLY VERIFIED": 4,
       "OPEN": 2
     },
-    "scope": "full build 464; five subsequent declarations pending"
+    "scope": "full build 469; later integration candidates pending"
   }
 }

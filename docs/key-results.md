@@ -115,3 +115,7 @@ Five candidates transcribe the marked independent Laplace product, exponential-m
 ## Stage 2: successful 464-declaration aggregate checkpoint
 
 [Lean CI #340](https://github.com/redlydi/Erdos708-Research/actions/runs/49105421967) at `bb73724` completed the entire build, axiom and dependency audit and 85-row coverage check. The three Selberg diagonal declarations have standard axiom lists and an unchanged proof blob. Subsequent CI #344 failed only in AnalyticFiniteInputs, because a complement-product binder did not enclose its integrand. Corrected both statements to match the original Bernoulli formula. Five candidates remain pending. No complete group promoted.
+
+## Stage 2: 469-declaration full build restored
+
+[Lean CI #346](https://github.com/redlydi/Erdos708-Research/actions/runs/49106453845) and [#348](https://github.com/redlydi/Erdos708-Research/actions/runs/49106592005) completed the full build, axiom and transitive dependency audit, and coverage check. The corrected AnalyticFiniteInputs module has five new confirmed declarations and unchanged blob. The original 469-declaration checkpoint is now fully verified. 12 subsequent candidates await evidence. No report group promoted; the three analytic targets remain partial.

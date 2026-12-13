@@ -398,3 +398,7 @@ The exact unboxed moment/certificate alternative and its composition with the ex
 ## Stage 2: explicit Selberg weights (pending)
 
 Eight candidates implement the original report's normalizer and explicit Möbius weights, the finite divisibility interval inversion, positivity, weight normalization and absolute bound, the quadratic form identity, and the finite upper bound H/G+R^4. The logarithmic lower estimate for G and the asymptotic uniform bound remain separate obligations. No group promoted before kernel evidence.
+
+## Stage 2: 469-declaration full build restored
+
+[Lean CI #346](https://github.com/redlydi/Erdos708-Research/actions/runs/49106453845) and [#348](https://github.com/redlydi/Erdos708-Research/actions/runs/49106592005) completed the full build, axiom and transitive dependency audit, and coverage check. The corrected AnalyticFiniteInputs module has five new confirmed declarations and unchanged blob. The original 469-declaration checkpoint is now fully verified. 12 subsequent candidates await evidence. No report group promoted; the three analytic targets remain partial.

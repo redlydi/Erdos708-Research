@@ -608,9 +608,11 @@
     "result": "Slowly vanishing density",
     "status": "PARTIALLY VERIFIED",
     "declarations": [
-      "Erdos708.capped_mean_and_entropy"
+      "Erdos708.capped_mean_and_entropy",
+      "Erdos708.slow_short_pair_coprime",
+      "Erdos708.slow_relative_forbidden_bank"
     ],
-    "limitations": "Need the distinct sieve scale with relative error O(B⁻⁹⁰), saturated profiles, rare pools, rank pruning and ordered boundary terms."
+    "limitations": "The short common-root intersection coprimality and relative bank deletion estimate conditional on sieve counts are checked. Need distinct uniform sieve error O(B^-90), saturated profiles, rare pools, rank pruning, ordered pair counts and boundary assembly."
   },
   {
     "id": "erdos708-slow-density-and-fixed-gap-3",
@@ -1002,9 +1004,12 @@
     "status": "PARTIALLY VERIFIED",
     "declarations": [
       "Erdos708.threshold_reserve",
-      "Erdos708.lower_hinge_transfer_uniform"
+      "Erdos708.lower_hinge_transfer_uniform",
+      "Erdos708.joint_independent_laplace_product",
+      "Erdos708.joint_independent_exponential_moment",
+      "Erdos708.joint_hinge_exponential_tail"
     ],
-    "limitations": "Missing marked factorial limit, ABT spacing law on the positive axis, shared marking and uniform integrability."
+    "limitations": "The finite marked independent Laplace product, uniform exponential-moment bound and weighted hinge-tail inequality are verified. Still need convergence of marked factorial measures, Mertens input, the ABT Poisson spacing law, common marking and limit passage."
   },
   {
     "id": "erdos708-stage4-joint-threshold-duality-3",
