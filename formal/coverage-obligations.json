@@ -260,7 +260,7 @@
       "id": "erdos708-anchor-family-transfer-4",
       "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
       "location": "§§2–4",
-      "status": "PARTIALLY VERIFIED",
+      "status": "FORMALLY VERIFIED",
       "verified_declarations": [
         "Erdos708.anchor_single_bank",
         "Erdos708.anchor_family_transfer_of_bank_bounds",
@@ -282,13 +282,14 @@
         "Erdos708.selbergG_log_lower",
         "Erdos708.selberg_uniform_short_window",
         "Erdos708.prime_reciprocal_loglog_upper",
-        "Erdos708.prime_mertens_product_lower"
+        "Erdos708.prime_mertens_product_lower",
+        "Erdos708.selberg_real_short_window",
+        "Erdos708.selberg_short_window_mertens",
+        "Erdos708.anchor_conditional_sifted_tail",
+        "Erdos708.anchor_exact_family_transfer"
       ],
-      "remaining": "The explicit weights, logarithmic normalizer lower bound, uniform H/log U sieve and Mertens product lower comparison are kernel-checked. Real-window product-form sieve and integration of the actual single and pair banks into Theorem 4 remain pending.",
-      "blocker_families": [
-        "short_uniform_sieve",
-        "arithmetic_transport"
-      ]
+      "remaining": "",
+      "blocker_families": []
     },
     {
       "id": "erdos708-anchor-family-transfer-5",
@@ -299,9 +300,13 @@
         "Erdos708.anchor_weighted_hypergraph_capacity",
         "Erdos708.anchor_weighted_hypergraph_penalty",
         "Erdos708.anchor_convex_payment",
-        "Erdos708.anchor_residual_row_bound"
+        "Erdos708.anchor_residual_row_bound",
+        "Erdos708.anchor_conditional_sifted_tail",
+        "Erdos708.anchor_exact_family_transfer",
+        "Erdos708.anchor_sieve_asymptotic",
+        "Erdos708.selberg_short_window_mertens"
       ],
-      "remaining": "The finite weighted hypergraph capacity and bank-sum payment of §7, the single-penalty convex split and the pointwise residual bound in §5.1 are checked. The conditional tail (5), sieve asymptotics, full rooted-bank application and two-prime obstruction remain.",
+      "remaining": "The exact conditional tail (5), short and long sieve estimates, actual family bank inequality, finite hypergraph capacity and bank-sum payment, convex split and pointwise residual bound are checked. The growing-parameter asymptotic tail, full rooted-bank application and two-prime obstruction remain.",
       "blocker_families": [
         "short_uniform_sieve",
         "arithmetic_transport",
@@ -892,9 +897,10 @@
         "Erdos708.deletion_target_obstruction",
         "Erdos708.joint_bernoulli_inclusion",
         "Erdos708.joint_heavy_dual_probability",
-        "Erdos708.joint_heavy_light_dual"
+        "Erdos708.joint_heavy_light_dual",
+        "Erdos708.joint_arithmetic_obstruction_margins"
       ],
-      "remaining": "The finite deletion obstruction and actual heavy/light dual law, including all admissible mixed moments and hinge bound, are kernel-checked. The signed fourth-order margin, canonical arithmetic moment limits and final strict separation remain.",
+      "remaining": "The finite deletion obstruction, signed analytic margin and explicit heavy/light dual law with all admissible mixed moments are checked. The canonical arithmetic factorial moment limits and final separation on actual prime bands remain.",
       "blocker_families": [
         "arithmetic_transport",
         "source_obstruction"
@@ -951,7 +957,6 @@
   "shared_blockers": {
     "source_pdf_visual": [],
     "short_uniform_sieve": [
-      "erdos708-anchor-family-transfer-4",
       "erdos708-anchor-family-transfer-5",
       "erdos708-capped-prime-power-atoms-2",
       "erdos708-density-adaptive-square-root-1",
@@ -976,7 +981,6 @@
       "growing-prime-factors-1",
       "erdos708_profile_compensation-2",
       "erdos708_terminal_synthesis-1",
-      "erdos708-anchor-family-transfer-4",
       "erdos708-anchor-family-transfer-5",
       "erdos708-joint-load-transfer-1",
       "erdos708-mixed-anchor-compensation-1",

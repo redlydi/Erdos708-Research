@@ -63,7 +63,8 @@
         "Erdos708.deletion_target_obstruction",
         "Erdos708.joint_bernoulli_inclusion",
         "Erdos708.joint_heavy_dual_probability",
-        "Erdos708.joint_heavy_light_dual"
+        "Erdos708.joint_heavy_light_dual",
+        "Erdos708.joint_arithmetic_obstruction_margins"
       ],
       "verified_cross_module_dependencies": [],
       "kernel_transitive_node_count": 1,
@@ -96,10 +97,9 @@
         "Erdos708.joint_independent_exponential_moment",
         "Erdos708.joint_hinge_exponential_tail"
       ],
-      "remaining": "The finite deletion obstruction and actual heavy/light dual law, including all admissible mixed moments and hinge bound, are kernel-checked. The signed fourth-order margin, canonical arithmetic moment limits and final strict separation remain.",
-      "remaining_obligation_count_rough": 1,
+      "remaining": "The finite deletion obstruction, signed analytic margin and explicit heavy/light dual law with all admissible mixed moments are checked. The canonical arithmetic factorial moment limits and final separation on actual prime bands remain.",
+      "remaining_obligation_count_rough": 2,
       "candidate_declarations": [
-        "Erdos708.joint_arithmetic_obstruction_margins",
         "Erdos708.prime_power_band_mass_error",
         "Erdos708.prime_power_band_mass_limit"
       ],
@@ -1243,7 +1243,7 @@
       "id": "erdos708-anchor-family-transfer-4",
       "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
       "location": "§§2–4",
-      "status": "PARTIALLY VERIFIED",
+      "status": "FORMALLY VERIFIED",
       "category": "C",
       "category_confidence": "provisional triage; never promotes a result",
       "checked_roots": [
@@ -1267,7 +1267,11 @@
         "Erdos708.selbergG_log_lower",
         "Erdos708.selberg_uniform_short_window",
         "Erdos708.prime_reciprocal_loglog_upper",
-        "Erdos708.prime_mertens_product_lower"
+        "Erdos708.prime_mertens_product_lower",
+        "Erdos708.selberg_real_short_window",
+        "Erdos708.selberg_short_window_mertens",
+        "Erdos708.anchor_conditional_sifted_tail",
+        "Erdos708.anchor_exact_family_transfer"
       ],
       "verified_cross_module_dependencies": [
         "Erdos708.anchor_reciprocal_lcm_sum",
@@ -1316,18 +1320,12 @@
         "Erdos708.selberg_explicit_quadratic_value",
         "Erdos708.selberg_explicit_upper"
       ],
-      "remaining": "The explicit weights, logarithmic normalizer lower bound, uniform H/log U sieve and Mertens product lower comparison are kernel-checked. Real-window product-form sieve and integration of the actual single and pair banks into Theorem 4 remain pending.",
-      "remaining_obligation_count_rough": 2,
-      "candidate_declarations": [
-        "Erdos708.selberg_short_window_mertens",
-        "Erdos708.anchor_exact_family_transfer"
-      ],
-      "shared_blockers": [
-        "short_uniform_sieve",
-        "arithmetic_transport"
-      ],
-      "without_new_research": "Original proof or existing finite reduction to be formalized; semantic audit not yet complete.",
-      "scoped_evidence": "https://github.com/redlydi/Erdos708-Research/actions/runs/49110059909"
+      "remaining": "",
+      "remaining_obligation_count_rough": 0,
+      "candidate_declarations": [],
+      "shared_blockers": [],
+      "without_new_research": "Closed by actual exact quotient banks, verified long-window singleton lower estimate and product-form short-window pair upper estimate, then the checked second-moment family theorem. The squared form is the undivided version of (7)–(8), with arbitrary relative error δ and actual short-pair error as permitted in the source.",
+      "scoped_evidence": "https://github.com/redlydi/Erdos708-Research/actions/runs/49153076695"
     },
     {
       "id": "erdos708-anchor-family-transfer-5",
@@ -1340,7 +1338,11 @@
         "Erdos708.anchor_weighted_hypergraph_capacity",
         "Erdos708.anchor_weighted_hypergraph_penalty",
         "Erdos708.anchor_convex_payment",
-        "Erdos708.anchor_residual_row_bound"
+        "Erdos708.anchor_residual_row_bound",
+        "Erdos708.anchor_conditional_sifted_tail",
+        "Erdos708.anchor_exact_family_transfer",
+        "Erdos708.anchor_sieve_asymptotic",
+        "Erdos708.selberg_short_window_mertens"
       ],
       "verified_cross_module_dependencies": [],
       "kernel_transitive_node_count": 4,
@@ -1374,8 +1376,8 @@
         "Erdos708.selberg_explicit_quadratic_value",
         "Erdos708.selberg_explicit_upper"
       ],
-      "remaining": "The finite weighted hypergraph capacity and bank-sum payment of §7, the single-penalty convex split and the pointwise residual bound in §5.1 are checked. The conditional tail (5), sieve asymptotics, full rooted-bank application and two-prime obstruction remain.",
-      "remaining_obligation_count_rough": 4,
+      "remaining": "The exact conditional tail (5), short and long sieve estimates, actual family bank inequality, finite hypergraph capacity and bank-sum payment, convex split and pointwise residual bound are checked. The growing-parameter asymptotic tail, full rooted-bank application and two-prime obstruction remain.",
+      "remaining_obligation_count_rough": 3,
       "candidate_declarations": [],
       "shared_blockers": [
         "short_uniform_sieve",
@@ -1383,7 +1385,8 @@
         "asymptotic_uniformity",
         "source_obstruction"
       ],
-      "without_new_research": "Original proof or existing finite reduction to be formalized; semantic audit not yet complete."
+      "without_new_research": "Original proof or existing finite reduction to be formalized; semantic audit not yet complete.",
+      "scoped_evidence": "https://github.com/redlydi/Erdos708-Research/actions/runs/49153076695"
     },
     {
       "id": "erdos708-capped-prime-power-atoms-2",

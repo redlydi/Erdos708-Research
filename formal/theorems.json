@@ -8464,10 +8464,14 @@
     "location": "§§4.1–4.2 strict analytic Taylor and heavy/light margins",
     "statement": "theorem joint_arithmetic_obstruction_margins (x : ℝ) (xp : 0 < x) :\n    (3:ℝ)*x^2/10-x^3/15 < 4*x/5-1+Real.exp (-x)*(1+x/5) ∧\n    (26:ℝ)/100*(Real.log (37/36))^2/2 > 1/400000",
     "dependencies": [],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "815c55f2935299a3b6946050b49d71ef0b09d381",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49153076695"
   },
   {
     "id": "Erdos708.normalized_high_ratio_characterization",
@@ -8533,10 +8537,14 @@
     "dependencies": [
       "Erdos708.selberg_uniform_short_window"
     ],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "815c55f2935299a3b6946050b49d71ef0b09d381",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49153076695"
   },
   {
     "id": "Erdos708.joint_bernoulli_inclusion",
@@ -8619,10 +8627,14 @@
       "Erdos708.selberg_real_short_window",
       "Erdos708.prime_mertens_product_lower"
     ],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "815c55f2935299a3b6946050b49d71ef0b09d381",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49153076695"
   },
   {
     "id": "Erdos708.prime_reciprocal_band_estimate",
@@ -8672,10 +8684,14 @@
       "Erdos708.selberg_uniform_short_window",
       "Erdos708.prime_mertens_product_lower"
     ],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "815c55f2935299a3b6946050b49d71ef0b09d381",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49153076695"
   },
   {
     "id": "Erdos708.anchor_exact_family_transfer",
@@ -8689,10 +8705,14 @@
       "Erdos708.selberg_short_window_mertens",
       "Erdos708.anchor_family_transfer_of_bank_bounds"
     ],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "815c55f2935299a3b6946050b49d71ef0b09d381",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49153076695"
   },
   {
     "id": "Erdos708.uniform_projection_certificate",
