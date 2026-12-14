@@ -10944,10 +10944,14 @@
     "location": "§5 Theorem 2, signed exact finite exceptional-row bound",
     "statement": "theorem signedTau_le_growing_rank_exceptions :\n    ∀ᶠ M : ℕ in atTop, ∀ (A G : Finset ℕ) (x : ℤ),\n      G⊆A → G.Nonempty →\n      (∀ a∈A,2≤a ∧ a≤M) →\n      (∀ a∈G,(a.primeFactorsList.length:ℝ)≤(12/25:ℝ)*log (log (M:ℝ))) →\n      3*A.card<M →\n      2*exceptionalRankD M (3*A.card)*(A\\G).card≤A.card →\n      signedTau A (signedWindow x M)≤\n        2*G.card-1+(2*exceptionalRankD M (3*A.card)-1)*(A\\G).card",
     "dependencies": [],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "2cbf3909e9059b4b300a3a0dedc416c04a50feac",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49317832518"
   },
   {
     "id": "Erdos708.growing_rank_exceptions_asymptotic",
@@ -10956,10 +10960,14 @@
     "location": "§5 Theorem 2, asymptotic rare-exception conclusion",
     "statement": "theorem growing_rank_exceptions_asymptotic\n    (A G : ℕ→Finset ℕ) (M : ℕ→ℕ) (x : ℕ→ℤ)\n    (nlarge : Tendsto (fun t=>(A t).card) atTop atTop)\n    (sub : ∀ t,G t⊆A t) (gne : ∀ t,(G t).Nonempty)\n    (bounds : ∀ t,∀ a∈A t,2≤a ∧ a≤M t)\n    (rank : ∀ t,∀ a∈G t,(a.primeFactorsList.length:ℝ)≤\n      (12/25:ℝ)*log (log (M t:ℝ)))\n    (large : ∀ t,3*(A t).card<M t)\n    (rare : Tendsto (fun t=>((2*exceptionalRankD (M t) (3*(A t).card)*\n      (A t\\G t).card:ℕ):ℝ)/(A t).card) atTop (𝓝 0)) :\n    ∀ ε : ℝ, 0<ε → ∀ᶠ t : ℕ in atTop,\n      signedTau (A t) (signedWindow (x t) (M t))≤\n        2*(G t).card-1+(2*exceptionalRankD (M t) (3*(A t).card)-1)*(A t\\G t).card ∧\n      (signedTau (A t) (signedWindow (x t) (M t)):ℝ)≤(2+ε)*(A t).card",
     "dependencies": [],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "2cbf3909e9059b4b300a3a0dedc416c04a50feac",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49317832518"
   },
   {
     "id": "Erdos708.exceptional_rank_ceiling_polynomial",
@@ -10968,10 +10976,14 @@
     "location": "§5 Theorem 2, polynomial-range logarithmic ceiling",
     "statement": "theorem exceptional_rank_ceiling_polynomial (ε : ℝ) (ep : 0<ε) :\n    ∀ᶠ n : ℕ in atTop, ∀ M : ℕ, (n:ℝ)^(1+ε)≤M →\n      exceptionalRankD M (3*n)≤Nat.ceil (2*(1+ε)/ε)",
     "dependencies": [],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "2cbf3909e9059b4b300a3a0dedc416c04a50feac",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49317832518"
   },
   {
     "id": "Erdos708.tau_le_forest_conflict_outcome",

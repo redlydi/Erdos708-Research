@@ -226,9 +226,12 @@
         "Erdos708.growing_rank_gcd_row_budget",
         "Erdos708.signedTau_le_growing_prime_factors",
         "Erdos708.growing_rank_constant_certificate",
-        "Erdos708.signedTau_le_growing_prime_factors_048"
+        "Erdos708.signedTau_le_growing_prime_factors_048",
+        "Erdos708.signedTau_le_growing_rank_exceptions",
+        "Erdos708.growing_rank_exceptions_asymptotic",
+        "Erdos708.exceptional_rank_ceiling_polynomial"
       ],
-      "remaining": "Theorem 1 (including the explicit 0.48 constant and strict parameter range) is kernel checked for signed intervals; uniform lower-tail estimate in the range used by the proof, exceptional block partition, ceiling and positive-window repair are checked. Remaining: signed Theorem 2, asymptotic and polynomial-range corollaries, and forest compensation (§6). Block partition uses minimal admissible blocks rather than the written greedy order.",
+      "remaining": "Theorem 1 (explicit 0.48 constant and strict parameter range) and Theorem 2 (signed exact exceptional-row bound and asymptotic conclusion) are kernel checked, together with the polynomial-range ceiling. Remaining: forest compensation (§6), the final polynomial-range corollary and lower-tail domain endpoint. Block partition uses minimal admissible blocks rather than the written greedy order.",
       "blocker_families": [
         "arithmetic_transport",
         "asymptotic_uniformity",
