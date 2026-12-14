@@ -1,5 +1,7 @@
 import Erdos708.LowMomentCompletion
-import Mathlib.Tactic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.FieldSimp
 
 namespace Erdos708
 open Finset
