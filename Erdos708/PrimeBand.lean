@@ -230,7 +230,7 @@ theorem slow_dyadic_log_band_mass (P : Finset ℕ) (a : ℝ)
     reciprocalMass P≤10 := by
   rcases band with small|strip
   · let N := ⌊exp a⌋₊
-    have n2 : 2≤N := Nat.le_floor (by linarith [add_one_le_exp a])
+    have n2 : 2≤N := Nat.le_floor (by norm_num <;> linarith [add_one_le_exp a])
     have ln : 0<log (N:ℝ) := log_pos (by exact_mod_cast (show 1<N by omega))
     have top : log (N:ℝ)≤a := (floor_exp_bounds a (by linarith)).2.2
     have sub : P⊆primesTo N := by
