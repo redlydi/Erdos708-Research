@@ -68,7 +68,7 @@ theorem canonical_power_band_factorial_limit (a b : ℝ) (k : ℕ)
     simpa [err] using h.const_mul ((2:ℝ)^k)
   have rt : Tendsto r atTop (𝓝 ell) := by
     have h := (st.sub (dt.const_mul (k:ℝ))).max (tendsto_const_nhds (x:=0))
-    simpa [r,max_eq_left ln] using h
+    simpa only [r,mul_zero,sub_zero,max_eq_left ln] using h
   have loT : Tendsto (fun M=>r M^k-err M) atTop (𝓝 (ell^k)) := by
     simpa using (rt.pow k).sub et
   have hiT : Tendsto (fun M=>S M^k) atTop (𝓝 (ell^k)) := st.pow k

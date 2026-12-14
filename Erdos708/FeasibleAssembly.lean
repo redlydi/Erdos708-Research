@@ -209,11 +209,11 @@ theorem feasible_probability_duality (P : Finset ℕ) (K : Finset (Finset ℕ))
     have mn (X : Finset ℕ) (hx : X∈K) : 0≤m X := by
       apply div_nonneg _ tp.le
       apply add_nonneg (mp X hx)
-      split <;> (dsimp [T] <;> linarith)
+      split <;> (try dsimp [T]; linarith)
     have nn (X : Finset ℕ) (hx : X∈P.powerset) : 0≤n X := by
       apply div_nonneg _ tp.le
       apply add_nonneg (np X hx)
-      split <;> (dsimp [T] <;> linarith)
+      split <;> (try dsimp [T]; linarith)
     obtain ⟨mt,mm,ml⟩ := pad K emp μ T tp
     obtain ⟨nt,nm,nu⟩ := pad P.powerset (mem_powerset.mpr (empty_subset P)) ν T tp
     have eq (D : Finset ℕ) (hd : D∈K) (dn : D.Nonempty) :
