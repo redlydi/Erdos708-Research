@@ -136,3 +136,4 @@ import Erdos708.RareRepeatBudget
 import Erdos708.IndependentListLLL
 import Erdos708.IndependentObstruction
 import Erdos708.RareRepeatPlacement
+import Erdos708.RareRepeatConsequences
