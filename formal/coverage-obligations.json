@@ -127,9 +127,13 @@
         "Erdos708.finite_local_lemma_sum",
         "Erdos708.rare_repeat_gcd_budget",
         "Erdos708.tau_le_coprime_assignment",
-        "Erdos708.independent_list_local_lemma"
+        "Erdos708.independent_list_local_lemma",
+        "Erdos708.obstruction_source_card",
+        "Erdos708.obstruction_source_lower",
+        "Erdos708.obstruction_row_split",
+        "Erdos708.independent_list_expected_loss"
       ],
-      "remaining": "Exact level deficit, common-level loss, LCM/GCD repair, finite independent occupancy loss, finite local lemma, harmonic gcd budget, actual independent-list local lemma and coprime assignment product-cover assembly are checked. Arithmetic obstruction, actual product-space occupancy expectation, rare-repeat placement and greedy split instantiation, and original asymptotic corollaries remain pending.",
+      "remaining": "Finite actual arithmetic obstruction rows, their exact cardinality and floor lower bound, and the actual uniform product-space occupancy expectation are checked, together with the previous group deficit, repair, and finite local lemma results. Expected common-level correction, actual rare-repeat split covering, power-saving and square corollaries are new proof candidates. The prime-band scaling and final asymptotic obstruction, plus source-level semantic audit, remain.",
       "blocker_families": [
         "arithmetic_transport",
         "source_obstruction",

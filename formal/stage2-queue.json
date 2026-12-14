@@ -370,29 +370,33 @@
         "Erdos708.finite_local_lemma_sum",
         "Erdos708.rare_repeat_gcd_budget",
         "Erdos708.tau_le_coprime_assignment",
-        "Erdos708.independent_list_local_lemma"
+        "Erdos708.independent_list_local_lemma",
+        "Erdos708.obstruction_source_card",
+        "Erdos708.obstruction_source_lower",
+        "Erdos708.obstruction_row_split",
+        "Erdos708.independent_list_expected_loss"
       ],
       "verified_cross_module_dependencies": [],
       "kernel_transitive_node_count": 2,
       "other_verified_same_report": [],
-      "remaining": "Exact level deficit, common-level loss, LCM/GCD repair, finite independent occupancy loss, finite local lemma, harmonic gcd budget, actual independent-list local lemma and coprime assignment product-cover assembly are checked. Arithmetic obstruction, actual product-space occupancy expectation, rare-repeat placement and greedy split instantiation, and original asymptotic corollaries remain pending.",
+      "remaining": "Finite actual arithmetic obstruction rows, their exact cardinality and floor lower bound, and the actual uniform product-space occupancy expectation are checked, together with the previous group deficit, repair, and finite local lemma results. Expected common-level correction, actual rare-repeat split covering, power-saving and square corollaries are new proof candidates. The prime-band scaling and final asymptotic obstruction, plus source-level semantic audit, remain.",
       "remaining_obligation_count_rough": 5,
       "candidate_declarations": [
-        "Erdos708.obstruction_source_card",
-        "Erdos708.obstruction_source_lower",
-        "Erdos708.obstruction_row_split",
         "Erdos708.reserved_multiple_list_lower",
         "Erdos708.reserved_multiple_collision",
         "Erdos708.rare_repeat_placement",
         "Erdos708.tau_le_rare_repeat_cover",
-        "Erdos708.independent_list_expected_loss"
+        "Erdos708.independent_group_correction_lower",
+        "Erdos708.tau_le_rare_repeat_split",
+        "Erdos708.tau_le_rare_repeat_power_saving",
+        "Erdos708.tau_le_rare_repeat_squares"
       ],
       "shared_blockers": [
         "arithmetic_transport",
         "source_obstruction"
       ],
       "without_new_research": "Original proof or existing finite reduction to be formalized; semantic audit not yet complete.",
-      "scoped_evidence": "https://github.com/redlydi/Erdos708-Research/actions/runs/49233888010/job/151464003561"
+      "scoped_evidence": "https://github.com/redlydi/Erdos708-Research/actions/runs/49234839072/job/151467116464"
     },
     {
       "id": "growing-prime-factors-1",

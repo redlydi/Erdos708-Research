@@ -9356,10 +9356,14 @@
     "location": "§3, distinct source modules and exact floor count",
     "statement": "theorem obstruction_source_card (P : Finset ℕ) (T d : ℕ)\n    (dp : 0<d) (prime : ∀ p∈P,p.Prime)\n    (large : ∀ p∈P,T<p^2) :\n    (obstructionSource P T d).card =\n      ∑ p∈P,(T/(p*d)-T/2/(p*d))",
     "dependencies": [],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "9b4d8060a3af70133d3fbaccdd46fec67f2b8159",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49234839072/job/151467116464"
   },
   {
     "id": "Erdos708.obstruction_source_lower",
@@ -9370,10 +9374,14 @@
     "dependencies": [
       "Erdos708.obstruction_source_card"
     ],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "9b4d8060a3af70133d3fbaccdd46fec67f2b8159",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49234839072/job/151467116464"
   },
   {
     "id": "Erdos708.obstruction_row_split",
@@ -9382,10 +9390,14 @@
     "location": "§3, actual common-cofactor construction",
     "statement": "theorem obstruction_row_split (P : Finset ℕ) (T d : ℕ)\n    (dp : 0<d) (prime : ∀ p∈P,p.Prime)\n    (large : ∀ p∈P,T<p^2)\n    (i : Σ _ : ℕ,ℕ) (hi : i∈obstructionRows P T d) :\n    Nat.Prime i.1 ∧ (d ∣ d * i.2) ∧ (d * i.2 < i.1) ∧\n      (i.1 * (d * i.2) ∈ obstructionSource P T d) ∧\n      (T / 2 < i.1 * (d * i.2)) ∧ (i.1 * (d * i.2) ≤ T)",
     "dependencies": [],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "9b4d8060a3af70133d3fbaccdd46fec67f2b8159",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49234839072/job/151467116464"
   },
   {
     "id": "Erdos708.reserved_multiple_list_lower",
@@ -9471,10 +9483,14 @@
     "dependencies": [
       "Erdos708.independent_occupancy_loss"
     ],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "9b4d8060a3af70133d3fbaccdd46fec67f2b8159",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49234839072/job/151467116464"
   },
   {
     "id": "Erdos708.independent_group_correction_lower",
