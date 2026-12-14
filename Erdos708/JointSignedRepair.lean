@@ -178,30 +178,185 @@ theorem H_le_signed_joint_correction {A : Finset ℕ} {M W : ℕ}
   linarith only [bound,sr]
 
 
-/-- The lower-growth residual estimate also applies to every integer
-window by using a positive translated representative, with the actual
-collision sum at that representative. -/
+
+/-- A signed exact list, expressed by the same divisibility exclusions
+as in the source: h divides the point, but hp does not for p dividing h. -/
+def signedExactList (x : ℤ) (M h : ℕ) : Finset ℤ :=
+  (signedWindow x M).filter (fun b => (h:ℤ) ∣ b ∧
+    ∀ p ∈ h.primeFactors, ¬ ((h*p:ℕ):ℤ) ∣ b)
+
+noncomputable def signedLongCollisionMass {A : Finset ℕ} {M W : ℕ}
+    (slots : ExtractedSlots A M W) (x : ℤ) (U : Finset Slot) : ℝ :=
+  ∑ ij ∈ (compatiblePairs U (slotLabel slots)).filter
+    (fun ij => M < (slotLabel slots ij.1).lcm (slotLabel slots ij.2)),
+    ((signedExactList x M (slotLabel slots ij.1) ∩
+      signedExactList x M (slotLabel slots ij.2)).card : ℝ) /
+      ((signedExactList x M (slotLabel slots ij.1)).card*
+        (signedExactList x M (slotLabel slots ij.2)).card)
+
+set_option maxHeartbeats 800000 in
+private theorem signed_exact_transport (A : Finset ℕ) (M : ℕ) (x : ℤ)
+    (bounds : ∀ a∈A,0<a ∧ a≤M) :
+    ∃ s : ℕ, signedH M A (signedWindow x M) ≤ H M A (window s M) ∧
+      (∀ h : ℕ, 0<h → h≤M →
+        (signedExactList x M h).card = (exactList s M h).card) ∧
+      (∀ h k : ℕ,0<h → h≤M → 0<k → k≤M →
+        (signedExactList x M h ∩ signedExactList x M k).card =
+          (exactList s M h ∩ exactList s M k).card) := by
+  classical
+  let L := shiftPeriod (M^2)
+  have lp : 0<L := by
+    apply Nat.pos_of_ne_zero
+    intro eq
+    obtain ⟨d,hd,d0⟩ := lcm_eq_zero_iff.mp eq
+    have h := (mem_Icc.mp hd).1
+    change d=0 at d0
+    omega
+  let shift := (x.natAbs+1)*L
+  have big : x.natAbs≤shift := (Nat.le_succ _).trans (Nat.le_mul_of_pos_right _ lp)
+  have nonneg : 0≤x+(shift:ℤ) := by
+    have h : -x≤((-x).natAbs:ℤ) := Int.le_natAbs
+    rw [Int.natAbs_neg] at h
+    omega
+  let s := (x+(shift:ℤ)).toNat
+  have sx : (s:ℤ)=x+(shift:ℤ) := Int.toNat_of_nonneg nonneg
+  let f := fun b : ℕ => (b:ℤ)-(shift:ℤ)
+  have inj : Function.Injective f := by
+    intro a b eq
+    dsimp [f] at eq
+    omega
+  have inside (b : ℕ) (hb : b∈window s M) : f b∈signedWindow x M := by
+    have bm := mem_Ioc.mp hb
+    apply mem_Ioc.mpr
+    dsimp [f]
+    omega
+  have onto (b : ℤ) (hb : b∈signedWindow x M) :
+      ∃ a∈window s M,f a=b := by
+    have bm := mem_Ioc.mp hb
+    have bn : 0≤b+(shift:ℤ) := by omega
+    let a := (b+(shift:ℤ)).toNat
+    have ae : (a:ℤ)=b+(shift:ℤ) := Int.toNat_of_nonneg bn
+    refine ⟨a,mem_Ioc.mpr ⟨?_,?_⟩,?_⟩
+    · omega
+    · omega
+    · dsimp [f]
+      omega
+  have mm : M≤M^2 := Nat.le_self_pow (by decide) _
+  have divIff (q b : ℕ) (qp : 0<q) (qm : q≤M^2) :
+      (q:ℤ)∣f b ↔ q∣b := by
+    have qL : q∣L := dvd_lcm (f:=id) (mem_Icc.mpr ⟨qp,qm⟩ : q∈Icc 1 (M^2))
+    have qs : (q:ℤ)∣(shift:ℤ) := by
+      exact_mod_cast qL.trans (dvd_mul_left L (x.natAbs+1))
+    constructor
+    · intro d
+      apply Int.natCast_dvd_natCast.mp
+      have e := dvd_add d qs
+      simpa [f] using e
+    · intro d
+      exact dvd_sub (Int.natCast_dvd_natCast.mpr d) qs
+  have prof (h b : ℕ) (hp : 0<h) (hm : h≤M) :
+      Unitary h b ↔ (h:ℤ)∣f b ∧ ∀ p∈h.primeFactors,¬ ((h*p:ℕ):ℤ)∣f b := by
+    have pair (p : ℕ) (pp : p∈h.primeFactors) : 0<h*p ∧ h*p≤M^2 := by
+      have ppos := (Nat.prime_of_mem_primeFactors pp).pos
+      have ph := Nat.le_of_dvd hp (Nat.mem_primeFactors.mp pp).2.1
+      exact ⟨Nat.mul_pos hp ppos,by simpa [pow_two] using Nat.mul_le_mul hm (ph.trans hm)⟩
+    constructor
+    · intro hd
+      refine ⟨(divIff h b hp (hm.trans mm)).mpr hd.1,?_⟩
+      intro p pp d
+      exact (unitary_profile_iff hp hd.1).mp hd.2 p pp
+        ((divIff (h*p) b (pair p pp).1 (pair p pp).2).mp d)
+    · intro hd
+      have d := (divIff h b hp (hm.trans mm)).mp hd.1
+      refine ⟨d,(unitary_profile_iff hp d).mpr ?_⟩
+      intro p pp e
+      exact hd.2 p pp ((divIff (h*p) b (pair p pp).1 (pair p pp).2).mpr e)
+  have exImage (h : ℕ) (hp : 0<h) (hm : h≤M) :
+      (exactList s M h).image f = signedExactList x M h := by
+    ext b
+    constructor
+    · intro hb
+      obtain ⟨a,ha,rfl⟩ := mem_image.mp hb
+      exact mem_filter.mpr ⟨inside a (mem_filter.mp ha).1,
+        (prof h a hp hm).mp (mem_filter.mp ha).2⟩
+    · intro hb
+      obtain ⟨bi,bd⟩ := mem_filter.mp hb
+      obtain ⟨a,ha,e⟩ := onto b bi
+      exact mem_image.mpr ⟨a,mem_filter.mpr ⟨ha,(prof h a hp hm).mpr (e ▸ bd)⟩,e⟩
+  refine ⟨s,?_,?_,?_⟩
+  · let I := window s M
+    have nonempty : (sizes I (Covers M A)).Nonempty :=
+      ⟨I.card,I,Finset.Subset.rfl,whole_window_covers s bounds,rfl⟩
+    obtain ⟨B,sub,cov,card⟩ := Nat.sInf_mem nonempty
+    apply Nat.sInf_le
+    refine ⟨B.image f,?_,?_,(card_image_of_injective B inj).trans card⟩
+    · intro b hb
+      obtain ⟨a,ha,rfl⟩ := mem_image.mp hb
+      exact inside a (sub ha)
+    · intro p hp j hj small
+      apply (cov p hp j hj small).trans
+      unfold countLevel
+      rw [filter_image,card_image_of_injective _ inj]
+      apply card_le_card
+      intro b hb
+      exact mem_filter.mpr ⟨(mem_filter.mp hb).1,
+        (divIff (p^j) b (pow_pos hp.pos _) (small.trans mm)).mpr (mem_filter.mp hb).2⟩
+  · intro h hp hm
+    rw [← exImage h hp hm,card_image_of_injective _ inj]
+  · intro h k hp hm kp km
+    rw [← exImage h hp hm,← exImage k kp km,← image_inter _ _ inj,
+      card_image_of_injective _ inj]
+
+/-- The residual criterion for the original signed interval itself:
+both exact list capacities and every collision ratio are preserved by
+translation by a multiple of all integers up to M squared. -/
 theorem signedH_lower_growth_asymptotic (ε : ℝ) (eps : 0 < ε) :
     ∃ c : ℝ, 0 < c ∧ ∃ N : ℕ, ∀ (A : Finset ℕ) (M : ℕ) (x : ℤ),
       N ≤ A.card →
       (∀ a ∈ A, 0 < a ∧ a ≤ M) →
       (A.card : ℝ)^(1+ε) ≤ M →
       ((signedH M A (signedWindow x M) : ℝ) ≤ 2*A.card) ∨
-      ∃ s W : ℕ, ∃ slots : ExtractedSlots A M W,
+      ∃ W : ℕ, ∃ slots : ExtractedSlots A M W,
         ∃ U ⊆ (A ×ˢ (univ : Finset Bool)).filter
           (fun i => 2≤(slotLabel slots i).primeFactors.card),
-          (∀ h, (U.filter (fun i=>slotLabel slots i=h)).card≤(exactList s M h).card) ∧
+          (∀ h, (U.filter (fun i=>slotLabel slots i=h)).card≤(signedExactList x M h).card) ∧
           (signedH M A (signedWindow x M) : ℝ) ≤
             2*A.card + 336*(A.card : ℝ)^(1-c) +
-              2*longCollisionMass slots s U * (Nat.log 2 M : ℝ) := by
+              2*signedLongCollisionMass slots x U * (Nat.log 2 M : ℝ) := by
+  classical
   obtain ⟨c,cp,N,h⟩ := H_lower_growth_asymptotic ε eps
   refine ⟨c,cp,N,?_⟩
   intro A M x size bounds large
-  obtain ⟨s,hs⟩ := signedH_le_positive_window A M x bounds
+  obtain ⟨s,hs,cap,inter⟩ := signed_exact_transport A M x bounds
   have hsr : (signedH M A (signedWindow x M):ℝ) ≤ H M A (window s M) := by
     exact_mod_cast hs
   rcases h A M s size bounds large with small | ⟨W,slots,U,us,fits,est⟩
   · exact Or.inl (hsr.trans small)
-  · exact Or.inr ⟨s,W,slots,U,us,fits,hsr.trans est⟩
+  · have range (i : Slot) (hi : i∈U) : 0<slotLabel slots i ∧ slotLabel slots i≤M := by
+      have row := (mem_product.mp (mem_filter.mp (us hi)).1).1
+      have pos := (bounds i.1 row).1
+      have d := (slotLabel_unitary slots i row pos).1
+      exact ⟨Nat.pos_of_dvd_of_pos d pos,(Nat.le_of_dvd pos d).trans (bounds i.1 row).2⟩
+    have capacity (z : ℕ) :
+        (U.filter (fun i=>slotLabel slots i=z)).card≤(signedExactList x M z).card := by
+      by_cases good : 0<z ∧ z≤M
+      · rw [cap z good.1 good.2]
+        exact fits z
+      · have empty : U.filter (fun i=>slotLabel slots i=z)=∅ := by
+          apply filter_eq_empty_iff.mpr
+          intro i hi e
+          exact good (e ▸ range i hi)
+        simp [empty]
+    have mass : signedLongCollisionMass slots x U = longCollisionMass slots s U := by
+      unfold signedLongCollisionMass longCollisionMass
+      apply sum_congr rfl
+      intro ij hij
+      obtain ⟨hi,hj⟩ := mem_product.mp (mem_filter.mp (mem_filter.mp hij).1).1
+      obtain ⟨ip,im⟩ := range _ hi
+      obtain ⟨jp,jm⟩ := range _ hj
+      rw [inter _ _ ip im jp jm,cap _ ip im,cap _ jp jm]
+    refine Or.inr ⟨W,slots,U,us,capacity,?_⟩
+    rw [mass]
+    exact hsr.trans est
 
 end Erdos708

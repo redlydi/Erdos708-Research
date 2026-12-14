@@ -9258,11 +9258,13 @@
     "id": "Erdos708.signedH_lower_growth_asymptotic",
     "lean_file": "Erdos708/JointSignedRepair.lean",
     "source": "reports/01-coverings/erdos708-power-level-cover.md",
-    "location": "§7, lower growth residual criterion for arbitrary integer shifts",
-    "statement": "theorem signedH_lower_growth_asymptotic (ε : ℝ) (eps : 0 < ε) :\n    ∃ c : ℝ, 0 < c ∧ ∃ N : ℕ, ∀ (A : Finset ℕ) (M : ℕ) (x : ℤ),\n      N ≤ A.card →\n      (∀ a ∈ A, 0 < a ∧ a ≤ M) →\n      (A.card : ℝ)^(1+ε) ≤ M →\n      ((signedH M A (signedWindow x M) : ℝ) ≤ 2*A.card) ∨\n      ∃ s W : ℕ, ∃ slots : ExtractedSlots A M W,\n        ∃ U ⊆ (A ×ˢ (univ : Finset Bool)).filter\n          (fun i => 2≤(slotLabel slots i).primeFactors.card),\n          (∀ h, (U.filter (fun i=>slotLabel slots i=h)).card≤(exactList s M h).card) ∧\n          (signedH M A (signedWindow x M) : ℝ) ≤\n            2*A.card + 336*(A.card : ℝ)^(1-c) +\n              2*longCollisionMass slots s U * (Nat.log 2 M : ℝ)",
+    "location": "§7, exact residual criterion on original signed windows, preserving list capacities and intersections",
+    "statement": "theorem signedH_lower_growth_asymptotic (ε : ℝ) (eps : 0 < ε) :\n    ∃ c : ℝ, 0 < c ∧ ∃ N : ℕ, ∀ (A : Finset ℕ) (M : ℕ) (x : ℤ),\n      N ≤ A.card →\n      (∀ a ∈ A, 0 < a ∧ a ≤ M) →\n      (A.card : ℝ)^(1+ε) ≤ M →\n      ((signedH M A (signedWindow x M) : ℝ) ≤ 2*A.card) ∨\n      ∃ W : ℕ, ∃ slots : ExtractedSlots A M W,\n        ∃ U ⊆ (A ×ˢ (univ : Finset Bool)).filter\n          (fun i => 2≤(slotLabel slots i).primeFactors.card),\n          (∀ h, (U.filter (fun i=>slotLabel slots i=h)).card≤(signedExactList x M h).card) ∧\n          (signedH M A (signedWindow x M) : ℝ) ≤\n            2*A.card + 336*(A.card : ℝ)^(1-c) +\n              2*signedLongCollisionMass slots x U * (Nat.log 2 M : ℝ)",
     "dependencies": [
       "Erdos708.H_lower_growth_asymptotic",
-      "Erdos708.signedH_le_positive_window"
+      "Erdos708.unitary_profile_iff",
+      "Erdos708.whole_window_covers",
+      "Erdos708.slotLabel_unitary"
     ],
     "status": "UNVERIFIED",
     "axioms": [],
