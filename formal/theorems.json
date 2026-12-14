@@ -11445,7 +11445,14 @@
     "dependencies": [
       "Erdos708.prime_reciprocal_loglog_upper"
     ],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "6d088ff68566cf486091a404b9b31c42d666a1de",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49349902222/job/151867975843"
   },
   {
     "id": "Erdos708.slow_sieve_integer_window",
