@@ -206,8 +206,11 @@ theorem independent_list_expected_loss {ι β : Type*} [Fintype ι] [DecidableEq
           · have h : ∀ i,a i≠b := fun i ie=>e (mem_image.mpr ⟨i,mem_univ _,ie⟩)
             simp [e,h]
         _ = _ := by simp
-    rw [← sum_filter] at h
-    simp only [sum_const,nsmul_eq_mul,mul_one] at h
+    have hc : (∑ a∈Ω,if ∀ i,a i≠b then (1:ℝ) else 0) =
+        ((Ω.filter (fun a=>∀ i,a i≠b)).card:ℝ) := by
+      rw [← sum_filter]
+      simp
+    rw [hc] at h
     linarith only [h]
   have exp :
       (∑ a∈Ω,(((univ : Finset ι).image a).card:ℝ))/Ω.card =
@@ -217,7 +220,8 @@ theorem independent_list_expected_loss {ι β : Type*} [Fintype ι] [DecidableEq
         rw [show (∑ a∈Ω,(((univ : Finset ι).image a).card:ℝ)) =
           ∑ a∈Ω,∑ b∈B,if b∈(univ : Finset ι).image a then (1:ℝ) else 0 from sum_congr rfl obs]
       _ = ∑ b∈B,(∑ a∈Ω,if b∈(univ : Finset ι).image a then (1:ℝ) else 0)/Ω.card := by
-        rw [sum_comm,sum_div]
+        rw [sum_comm]
+        simp only [div_eq_mul_inv,Finset.sum_mul]
       _ = _ := by
         apply sum_congr rfl
         intro b hb
