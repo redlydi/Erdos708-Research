@@ -9980,10 +9980,14 @@
       "Erdos708.countLevel_window_error",
       "Erdos708.countLevel_window"
     ],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "d33a0e0c14e3d7b72670a222f7c39448de8c1a8f",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49275033987"
   },
   {
     "id": "Erdos708.tau_le_profile_transport",
@@ -9993,6 +9997,38 @@
     "statement": "theorem tau_le_profile_transport (A S : Finset ℕ) (M s : ℕ)\n    (bounds : ∀ a ∈ A, 0 < a ∧ a ≤ M) :\n    tau A (window s M) ≤\n      (A.filter (fun a => (a.primeFactors ∩ S).Nonempty)).card +\n      (∑ a ∈ A, (a.primeFactors \\ S).card) + (S.card-1)*intervalProfileLoss S M s",
     "dependencies": [
       "Erdos708.tau_le_deficit_cost"
+    ],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
+  },
+  {
+    "id": "Erdos708.tau_le_band_progression",
+    "lean_file": "Erdos708/ProgressionCover.lean",
+    "source": "reports/01-coverings/erdos708-interval-transport.md",
+    "location": "§4 Finite progression saving for a prime band and a separate exceptional row",
+    "statement": "theorem tau_le_band_progression (P : Finset ℕ) (t l : ℕ → ℕ) (d s M : ℕ)\n    (dp : 0 < d) (prime : ∀ p ∈ P, Nat.Prime p)\n    (apart : ∀ p ∈ P, ∀ i ∈ P, t i + l i < p)\n    (capacity : d*(∑ i ∈ P, l i) ≤ M)\n    (bounds : 3 ≤ M ∧ ∀ i ∈ P, ∀ x ∈ window (t i) (l i), i*d*x ≤ M) :\n    let N := ∑ i ∈ P, l i\n    let A := insert 3 (P.biUnion (fun i => (window (t i) (l i)).image (fun x => i*d*x)))\n    tau A (window s M) ≤ N + (∑ i ∈ P, (primesTo (t i+l i)).card) +\n      (∑ p ∈ P, (l p-N/p)) + 1",
+    "dependencies": [
+      "Erdos708.tau_le_deficit_cost",
+      "Erdos708.countLevel_window_error",
+      "Erdos708.countLevel_window"
+    ],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
+  },
+  {
+    "id": "Erdos708.tau_le_obstruction_transport",
+    "lean_file": "Erdos708/ObstructionTransport.lean",
+    "source": "reports/01-coverings/erdos708-interval-transport.md",
+    "location": "§4 Finite progression estimate on the actual obstruction family at its own maximum",
+    "statement": "theorem tau_le_obstruction_transport (P : Finset ℕ) (T d s : ℕ)\n    (dp : 0 < d) (prime : ∀ p ∈ P, p.Prime) (large : ∀ p ∈ P, T < p^2) :\n    let A := insert 3 (obstructionSource P T d)\n    let N := (obstructionSource P T d).card\n    tau A (window s (A.sup id)) ≤ N + (∑ p ∈ P, (primesTo (T/(p*d))).card) +\n      (∑ p ∈ P, (T/(p*d) - T/2/(p*d) - N/p)) + 1",
+    "dependencies": [
+      "Erdos708.tau_le_band_progression",
+      "Erdos708.obstruction_source_card",
+      "Erdos708.countLevel_window"
     ],
     "status": "UNVERIFIED",
     "axioms": [],

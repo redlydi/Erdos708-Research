@@ -205,4 +205,181 @@ theorem tau_le_progression_cover (A J : Finset ℕ) (S : ℕ → Finset ℕ)
     obtain ⟨pm,le⟩ := mem_filter.mp hp
     exact mem_filter.mpr ⟨mem_range.mpr (Nat.lt_succ_of_le le),(mem_filter.mp pm).2⟩
 
+set_option maxHeartbeats 3000000 in
+/-- Interval transport §4, finite bound before taking prime-band limits.
+The shifted progression pays floor(N/p) of the p-rows in the band.
+The single exceptional row 3 is charged only at the prime 3. -/
+theorem tau_le_band_progression (P : Finset ℕ) (t l : ℕ → ℕ) (d s M : ℕ)
+    (dp : 0 < d) (prime : ∀ p ∈ P, Nat.Prime p)
+    (apart : ∀ p ∈ P, ∀ i ∈ P, t i + l i < p)
+    (capacity : d*(∑ i ∈ P, l i) ≤ M)
+    (bounds : 3 ≤ M ∧ ∀ i ∈ P, ∀ x ∈ window (t i) (l i), i*d*x ≤ M) :
+    let N := ∑ i ∈ P, l i
+    let A := insert 3 (P.biUnion (fun i => (window (t i) (l i)).image (fun x => i*d*x)))
+    tau A (window s M) ≤ N + (∑ i ∈ P, (primesTo (t i+l i)).card) +
+      (∑ p ∈ P, (l p-N/p)) + 1 := by
+  classical
+  intro N A
+  let J := fun i => window (t i) (l i)
+  let B := fun i => (J i).image (fun x => i*d*x)
+  let U := P.biUnion B
+  let W := window (s/d) N
+  let F := W.image (fun x => d*x)
+  have fc : F.card = N := by
+    have inj : Function.Injective (fun x => d*x) := fun _ _ e => Nat.eq_of_mul_eq_mul_left dp e
+    simp [F,card_image_of_injective _ inj,W,window]
+  have fi : F ⊆ window s M := by
+    intro b hb
+    obtain ⟨x,hx,rfl⟩ := mem_image.mp hb
+    obtain ⟨lo,hi⟩ := mem_Ioc.mp hx
+    apply mem_Ioc.mpr
+    constructor
+    · rw [mul_comm]
+      exact (Nat.div_lt_iff_lt_mul dp).mp lo
+    · refine (Nat.mul_le_mul_left d hi).trans ?_
+      rw [mul_add,mul_comm d (s/d)]
+      exact Nat.add_le_add (Nat.div_mul_le_self _ _) capacity
+  have ab (a : ℕ) (ha : a ∈ A) : 0 < a ∧ a ≤ M := by
+    rcases mem_insert.mp ha with e|h
+    · subst a
+      exact ⟨by decide,bounds.1⟩
+    obtain ⟨i,hi,h⟩ := mem_biUnion.mp h
+    obtain ⟨x,hx,rfl⟩ := mem_image.mp h
+    exact ⟨Nat.mul_pos (Nat.mul_pos (prime i hi).pos dp)
+      (Nat.zero_lt_of_lt (mem_Ioc.mp hx).1),bounds.2 i hi x hx⟩
+  let error := fun p => (P.filter (fun i => p ≤ t i+l i)).card
+  let rest := fun p => if p ∈ P then l p - N/p else 0
+  have main (p : ℕ) (pp : p.Prime) (j : ℕ) :
+      countLevel U (p^j) ≤ countLevel F (p^j) + error p + rest p := by
+    let m := p^j
+    let q := m/m.gcd d
+    have mp : 0 < m := pow_pos pp.pos _
+    have qp : 0 < q := Nat.div_pos (Nat.le_of_dvd mp (Nat.gcd_dvd_left _ _))
+      (Nat.gcd_pos_of_pos_left d mp)
+    have target : N/q ≤ countLevel F m := by
+      refine (countLevel_window_error (s/d) N q qp).1.trans ?_
+      apply card_le_card_of_injOn (fun x => d*x)
+      · intro x hx
+        obtain ⟨hw,hq⟩ := mem_filter.mp hx
+        exact mem_filter.mpr ⟨mem_image_of_mem _ hw,(cancel_core m d x mp).mpr hq⟩
+      · intro x _ y _ e
+        exact Nat.eq_of_mul_eq_mul_left dp e
+    let C := fun i => (J i).filter (fun x => q ∣ i*x)
+    have src : countLevel U m ≤ ∑ i ∈ P, (C i).card := by
+      have h : U.filter (m ∣ ·) ⊆ P.biUnion (fun i => (C i).image (fun x => i*d*x)) := by
+        intro a ha
+        obtain ⟨hu,dv⟩ := mem_filter.mp ha
+        obtain ⟨i,hi,hb⟩ := mem_biUnion.mp hu
+        obtain ⟨x,hx,rfl⟩ := mem_image.mp hb
+        rw [mul_comm i d,mul_assoc] at dv
+        exact mem_biUnion.mpr ⟨i,hi,mem_image.mpr
+          ⟨x,mem_filter.mpr ⟨hx,(cancel_core m d _ mp).mp dv⟩,rfl⟩⟩
+      exact (card_le_card h).trans (card_biUnion_le.trans (sum_le_sum (fun _ _ => card_image_le)))
+    change countLevel U m ≤ countLevel F m + error p + rest p
+    have total : (∑ i ∈ P, (C i).card) ≤ N := by
+      apply sum_le_sum
+      intro i _
+      exact (card_filter_le _ _).trans (by simp [J,window])
+    by_cases one : q = 1
+    · rw [one,Nat.div_one] at target
+      omega
+    have dv : q ∣ p^j := Nat.div_dvd_of_dvd (Nat.gcd_dvd_left m d)
+    obtain ⟨k,_,e⟩ := (Nat.dvd_prime_pow pp).mp dv
+    have kp : 0 < k := Nat.pos_of_ne_zero (fun z => one (by rw [e,z,pow_zero]))
+    have pq : p ∣ q := by rw [e]; exact dvd_pow_self p kp.ne'
+    by_cases hp : p ∈ P
+    · have row (i : ℕ) (hi : i ∈ P) (x : ℕ) (hx : x ∈ C i) : i = p ∧ q = p := by
+        obtain ⟨h,dv⟩ := mem_filter.mp hx
+        have xp := Nat.zero_lt_of_lt (mem_Ioc.mp h).1
+        have less := (mem_Ioc.mp h).2.trans_lt (apart p hp i hi)
+        have no : ¬p ∣ x := fun d' => (not_le_of_gt less) (Nat.le_of_dvd xp d')
+        have eq := (Nat.prime_dvd_prime_iff_eq pp (prime i hi)).mp
+          ((pp.dvd_mul.mp (pq.trans dv)).resolve_right no)
+        have qi : q ∣ i := by
+          rw [e] at dv ⊢
+          exact ((pp.coprime_iff_not_dvd.mpr no).pow_left k).dvd_of_dvd_mul_right dv
+        exact ⟨eq.symm,Nat.dvd_antisymm (eq.symm ▸ qi : q ∣ p) pq⟩
+      by_cases same : q = p
+      · rw [same] at target
+        have upper : (∑ i ∈ P, (C i).card) ≤ l p := by
+          rw [sum_eq_single_of_mem p hp]
+          · exact (card_filter_le _ _).trans (by simp [J,window])
+          · intro i hi ne
+            exact card_eq_zero.mpr (eq_empty_iff_forall_not_mem.mpr (fun x hx => ne (row i hi x hx).1))
+        simp only [rest,if_pos hp]
+        omega
+      · have zero : (∑ i ∈ P, (C i).card) = 0 := sum_eq_zero (fun i hi =>
+          card_eq_zero.mpr (eq_empty_iff_forall_not_mem.mpr (fun x hx => same (row i hi x hx).2)))
+        omega
+    have point (i : ℕ) (hi : i ∈ P) :
+        (C i).card ≤ l i/q + if p ≤ t i+l i then 1 else 0 := by
+      have no : ¬p ∣ i := fun h => hp (((Nat.prime_dvd_prime_iff_eq pp (prime i hi)).mp h).symm ▸ hi)
+      have sub : C i ⊆ (J i).filter (q ∣ ·) := by
+        intro x hx
+        obtain ⟨h,a⟩ := mem_filter.mp hx
+        rw [e] at a ⊢
+        exact mem_filter.mpr ⟨h,((pp.coprime_iff_not_dvd.mpr no).pow_left k).dvd_of_dvd_mul_left a⟩
+      refine (card_le_card sub).trans ?_
+      change countLevel (window (t i) (l i)) q ≤ _
+      by_cases le : p ≤ t i+l i
+      · rw [if_pos le]
+        exact (countLevel_window_error _ _ _ qp).2
+      · have top := (lt_of_not_ge le).trans_le (Nat.le_of_dvd qp pq)
+        rw [countLevel_window _ _ _ qp,Nat.div_eq_of_lt top]
+        simp
+    have floor : (∑ i ∈ P, l i/q) ≤ N/q := by
+      apply (Nat.le_div_iff_mul_le qp).mpr
+      rw [sum_mul]
+      exact sum_le_sum (fun i _ => Nat.div_mul_le_self _ _)
+    have h := sum_le_sum point
+    rw [sum_add_distrib,← sum_filter] at h
+    simp only [sum_const,smul_eq_mul,mul_one] at h
+    dsimp [error]
+    omega
+  let Q := primesTo M
+  have step (p : ℕ) (hp : p ∈ Q) :
+      (exponentsTo M p).sup (fun j => countLevel A (p^j) - countLevel F (p^j)) ≤
+        error p + rest p + (if p = 3 then 1 else 0) := by
+    have pp := (mem_filter.mp hp).2
+    apply Finset.sup_le
+    intro j hj
+    have extra : countLevel A (p^j) ≤ countLevel U (p^j) + (if p = 3 then 1 else 0) := by
+      change ((insert 3 U).filter (p^j ∣ ·)).card ≤ _
+      rw [filter_insert]
+      split
+      next h =>
+        have jp : 1 ≤ j := (mem_Icc.mp (mem_filter.mp hj).1).1
+        have e := (Nat.prime_dvd_prime_iff_eq pp (by decide : Nat.Prime 3)).mp
+          ((dvd_pow_self p (by omega : j ≠ 0)).trans h)
+        rw [if_pos e]
+        exact card_insert_le _ _
+      next => exact Nat.le_add_right _ _
+    have h := main p pp j
+    omega
+  have err : ∑ p ∈ Q, error p ≤ ∑ i ∈ P, (primesTo (t i+l i)).card := by
+    calc
+      _ = ∑ p ∈ Q, ∑ i ∈ P, if p ≤ t i+l i then 1 else 0 := by simp [error]
+      _ ≤ _ := by
+        rw [sum_comm]
+        apply sum_le_sum
+        intro i _
+        rw [← sum_filter]
+        simp only [sum_const,smul_eq_mul,mul_one]
+        apply card_le_card
+        intro p hp
+        obtain ⟨pm,le⟩ := mem_filter.mp hp
+        exact mem_filter.mpr ⟨mem_range.mpr (Nat.lt_succ_of_le le),(mem_filter.mp pm).2⟩
+  have rem : ∑ p ∈ Q, rest p ≤ ∑ p ∈ P, (l p-N/p) := by
+    unfold rest
+    rw [← sum_filter]
+    exact sum_le_sum_of_subset_of_nonneg (fun p hp => (mem_filter.mp hp).2) (fun _ _ _ => Nat.zero_le _)
+  have three : (∑ p ∈ Q, if p = 3 then 1 else 0) ≤ 1 := by
+    rw [sum_ite_eq']
+    split <;> omega
+  have total := sum_le_sum step
+  rw [sum_add_distrib,sum_add_distrib] at total
+  refine (tau_le_deficit_cost M s ab fi).trans ?_
+  change F.card + (∑ p ∈ Q, _) ≤ _
+  omega
+
 end Erdos708

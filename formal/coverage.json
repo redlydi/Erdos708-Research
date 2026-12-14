@@ -26,7 +26,8 @@
       "Erdos708.bounded_cofactor_placement",
       "Erdos708.tau_le_large_cofactor_groups",
       "Erdos708.tau_le_prime_completion",
-      "Erdos708.tau_le_bounded_cofactor_groups"
+      "Erdos708.tau_le_bounded_cofactor_groups",
+      "Erdos708.tau_le_small_group_square"
     ],
     "limitations": "Theorem 1 (including arbitrary bounded cofactor groups), the cyclic example, support width and the laminar consequence are checked. Theorem 2 still needs Hall with one deletion for all lengths, cycle accounting and the repeated-factor family. The coprime alphabet theorem in §4 remains."
   },
@@ -74,9 +75,10 @@
     "declarations": [
       "Erdos708.interval_simultaneous_progressions",
       "Erdos708.interval_source_level_budget",
-      "Erdos708.interval_large_profile_witness"
+      "Erdos708.interval_large_profile_witness",
+      "Erdos708.tau_le_progression_cover"
     ],
-    "limitations": "Simultaneous disjoint progression placement under the exact total length budget, source level floor-count budget, and at-most-one witness for a modulus larger than the window are checked. The full composite construction and almost-all-shift obstruction estimates remain."
+    "limitations": "Theorem 3 is checked by separate disjoint blocks per quotient interval. The obstruction asymptotic in §4 and uniform profile and almost-all-shift estimates in §5 remain."
   },
   {
     "id": "erdos708-joint-cover-33-200-1",
