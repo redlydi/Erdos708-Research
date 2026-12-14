@@ -10787,7 +10787,7 @@
   },
   {
     "id": "Erdos708.exceptional_rank_block_list",
-    "lean_file": "Erdos708/GroupCompositeRepair.lean",
+    "lean_file": "Erdos708/ExceptionalRankCover.lean",
     "source": "reports/01-coverings/growing-prime-factors.md",
     "location": "§5, exceptional-rank factor partition and repair",
     "statement": "theorem exceptional_rank_block_list (a M k D : ℕ) (ap : 0<a) (am : a≤M)\n    (dp : 0<D) (power : M*k^D≤M^D) :\n    ∃ R : List ℕ, R.prod=a ∧ R.length≤2*D-1 ∧\n      ∀ q∈R,0<q ∧ (q.Prime ∨ k*q≤M)",
@@ -10799,7 +10799,7 @@
   },
   {
     "id": "Erdos708.exceptional_rank_block_family",
-    "lean_file": "Erdos708/GroupCompositeRepair.lean",
+    "lean_file": "Erdos708/ExceptionalRankCover.lean",
     "source": "reports/01-coverings/growing-prime-factors.md",
     "location": "§5, exceptional-rank factor partition and repair",
     "statement": "theorem exceptional_rank_block_family (A : Finset ℕ) (M k D : ℕ)\n    (bounds : ∀ a∈A,0<a ∧ a≤M) (dp : 0<D) (power : M*k^D≤M^D) :\n    ∃ R : List ℕ, R.prod=A.prod id ∧ R.length≤(2*D-1)*A.card ∧\n      ∀ q∈R,0<q ∧ (q.Prime ∨ k*q≤M)",
@@ -10811,10 +10811,22 @@
   },
   {
     "id": "Erdos708.tau_le_exceptional_rank_repair",
-    "lean_file": "Erdos708/GroupCompositeRepair.lean",
+    "lean_file": "Erdos708/ExceptionalRankCover.lean",
     "source": "reports/01-coverings/growing-prime-factors.md",
     "location": "§5, exceptional-rank factor partition and repair",
     "statement": "theorem tau_le_exceptional_rank_repair (A G : Finset ℕ) (M s D : ℕ)\n    (sub : G⊆A) (bounds : ∀ a∈A,0<a ∧ a≤M)\n    (good : tau G (window s M)≤2*G.card-1)\n    (dp : 0<D) (power : M*(3*A.card)^D≤M^D)\n    (room : 2*G.card-1+(2*D-1)*(A\\G).card≤3*A.card) :\n    tau A (window s M)≤2*G.card-1+(2*D-1)*(A\\G).card",
+    "dependencies": [],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
+  },
+  {
+    "id": "Erdos708.group_repair_budget",
+    "lean_file": "Erdos708/GroupCompositeRepair.lean",
+    "source": "reports/01-coverings/growing-prime-factors.md",
+    "location": "§5, reusable exact block repair",
+    "statement": "theorem group_repair_budget (I : Finset ℕ) (D k : ℕ)\n    (pos : ∀ b ∈ I, b ≠ 0) (dpos : D ≠ 0) (whole : D ∣ I.prod id)\n    (R : List ℕ) (F : Finset ℕ) (sub : F ⊆ I)\n    (room : F.card + R.length ≤ k) (covering : D ∣ F.prod id * R.prod)\n    (eligible : ∀ r ∈ R, 0 < r ∧ (r = 1 ∨ r.Prime ∨ k ≤ countLevel I r)) :\n    ∃ B ⊆ I, F ⊆ B ∧ B.card ≤ k ∧ D ∣ B.prod id",
     "dependencies": [],
     "status": "UNVERIFIED",
     "axioms": [],

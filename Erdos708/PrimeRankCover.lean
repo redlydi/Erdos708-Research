@@ -281,18 +281,17 @@ theorem signedTau_le_of_positive_windows (A : Finset ℕ) (M : ℕ)
   by_cases hx : 0≤x
   · let s := x.toNat
     have sx : (s:ℤ)=x := Int.toNat_of_nonneg hx
-    apply lift s (fun b=> (b:ℤ)) (fun a b e=>by exact_mod_cast e)
+    apply lift s (fun b=> (b:ℤ)) (fun a b e=>by change (a:ℤ)=(b:ℤ) at e; omega)
       Int.natAbs_natCast
     intro b hb
     have h := mem_Ioc.mp hb
     apply mem_Ioc.mpr
     omega
-  · have he : x+(M:ℤ)<0 := by
-      by_contra! h
-      exact hz (mem_Ioc.mpr ⟨by omega,h⟩)
+  · have he : x+(M:ℤ)<0 :=
+      lt_of_not_ge (fun h=>hz (mem_Ioc.mpr ⟨lt_of_not_ge hx,h⟩))
     let s := (-x-(M:ℤ)-1).toNat
     have sx : (s:ℤ)=-x-(M:ℤ)-1 := Int.toNat_of_nonneg (by omega)
-    apply lift s (fun b=> -(b:ℤ)) (fun a b e=>by omega)
+    apply lift s (fun b=> -(b:ℤ)) (fun a b e=>by change -(a:ℤ)=-(b:ℤ) at e; omega)
       (fun b=>by simp)
     intro b hb
     have h := mem_Ioc.mp hb
@@ -323,7 +322,7 @@ theorem signedTau_le_bounded_prime_factors_large_card (k : ℕ) :
   have sub : A ⊆ Icc 2 M := fun a ha=>mem_Icc.mpr
     ⟨(bounds a ha).1,(bounds a ha).2.1⟩
   have hc := card_le_card sub
-  have cm : (Icc 2 M).card≤M := by simp; omega
+  have cm : (Icc 2 M).card≤M := by simp
   exact hN M (large.trans (hc.trans cm)) A x ne bounds
 
 

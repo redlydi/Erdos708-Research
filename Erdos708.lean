@@ -126,6 +126,7 @@ import Erdos708.FeasibleAssembly
 import Erdos708.JointArithmeticLimits
 import Erdos708.DiagonalMaskLaws
 import Erdos708.GroupCompositeRepair
+import Erdos708.ExceptionalRankCover
 import Erdos708.SupportWidth
 import Erdos708.PrimePairSeparation
 import Erdos708.LowerGrowthCriterion
