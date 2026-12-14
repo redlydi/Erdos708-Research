@@ -9318,5 +9318,19 @@
     "axioms": [],
     "commit": null,
     "ci_run": null
+  },
+  {
+    "id": "Erdos708.independent_list_local_lemma",
+    "lean_file": "Erdos708/IndependentListLLL.lean",
+    "source": "reports/01-coverings/group-deficit-and-repair.md",
+    "location": "§4, actual product sample space and disjoint-edge independence",
+    "statement": "theorem independent_list_local_lemma {ι β : Type*} [Fintype ι] [DecidableEq ι]\n    [DecidableEq β] (V : ι → Finset β) (J : Finset (ι×ι))\n    (ne : ∀ i,(V i).Nonempty)\n    (distinct : ∀ e∈J,e.1≠e.2)\n    (p : ι×ι → ℝ)\n    (risk : ∀ e∈J,0≤p e ∧ p e≤1/4)\n    (ratio : ∀ e∈J,((V e.1∩V e.2).card:ℝ) ≤\n      p e*((V e.1).card:ℝ)*(V e.2).card)\n    (local : ∀ e∈J,∑ f∈J.filter (edgeMeets e),p f≤1/4) :\n    ∃ a : ι→β,(∀ i,a i∈V i) ∧ ∀ e∈J,a e.1≠a e.2",
+    "dependencies": [
+      "Erdos708.finite_local_lemma_sum"
+    ],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
   }
 ]
