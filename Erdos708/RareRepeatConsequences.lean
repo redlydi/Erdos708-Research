@@ -97,8 +97,8 @@ theorem tau_le_rare_repeat_power_saving (δ : ℝ) (dp : 0<δ) :
     · have hd : u i.1∣u i.1*v i.1 := dvd_mul_right _ _
       rw [← split i.1 ha] at hd
       simpa [h,splitLabel,e] using hd
-  have ip : 0<i.1 := lt_of_lt_of_le (by decide : 0<2) (bounds i.1 ha).1
-  have hm := (Nat.le_of_dvd ip hd).trans (bounds i.1 ha).2
+  have iPos : 0 < i.1 := lt_of_lt_of_le (by decide : 0 < (2 : ℕ)) (bounds i.1 ha).1
+  have hm := (Nat.le_of_dvd iPos hd).trans (bounds i.1 ha).2
   have d := divisor h hp hm
   have h1 := mul_le_mul_of_nonneg_left d kn
   have h2 := mul_le_mul h1 logbig (by linarith only [lognonneg] : 0≤64*(1+Real.log M))
