@@ -133,8 +133,9 @@ private theorem support_charges (P : Finset (Finset ℕ)) (V : Finset ℕ → Fi
           exact dc T ht W hw inc neq
     · intro T ht
       rw [unionB]
-      rcases mem_insert.mp ht with rfl | ht
-      · have d : Disjoint N (B ∩ V S) := by
+      rcases mem_insert.mp ht with e | ht
+      · subst T
+        have d : Disjoint N (B ∩ V S) := by
           apply disjoint_left.mpr
           intro b hn hb
           exact (mem_sdiff.mp (ns hn)).2 (mem_inter.mp hb).1
