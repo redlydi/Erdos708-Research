@@ -35,7 +35,7 @@ theorem profile_euler_subpower (B σ δ : ℝ)
   have logt : Tendsto (fun M : ℕ=>log (M:ℝ)) atTop atTop :=
     Real.tendsto_log_atTop.comp tendsto_natCast_atTop_atTop
   have powt : Tendsto (fun M : ℕ=>(log (M:ℝ))^(1-a-ρ)) atTop atTop :=
-    (Real.tendsto_rpow_atTop gp).comp logt
+    (_root_.tendsto_rpow_atTop gp).comp logt
   filter_upwards [eventually_ge_atTop (2:ℕ),logt.eventually_ge_atTop 1,
     powt.eventually_ge_atTop (K/δ)] with M hm ht hk
   intro S prime size
@@ -136,7 +136,8 @@ theorem profile_euler_subpower (B σ δ : ℝ)
     rw [Real.log_rpow tp]
     exact (mul_le_mul_of_nonneg_left logtBound Bp.le).trans_eq (by ring)
   have factor : (log Y+log 4)/log 2+1≤K0*t^ρ := by
-    have h := add_le_add logYBound (mul_le_mul_of_nonneg_left tr1 l4)
+    have l4b : log 4 ≤ log 4*t^ρ := by simpa using mul_le_mul_of_nonneg_left tr1 l4
+    have h := add_le_add logYBound l4b
     have h' := div_le_div_of_nonneg_right h l2.le
     dsimp [K0]
     calc
@@ -177,7 +178,7 @@ theorem profile_divisor_subpower (ε : ℝ) (ep : 0<ε) :
     nlinarith only [h]
   let C : ℕ := (k^k)^(2^k)
   have t : Tendsto (fun M : ℕ=>(M:ℝ)^(ε*(k:ℝ)-1)) atTop atTop :=
-    (Real.tendsto_rpow_atTop gap).comp tendsto_natCast_atTop_atTop
+    (_root_.tendsto_rpow_atTop gap).comp tendsto_natCast_atTop_atTop
   filter_upwards [eventually_ge_atTop (1:ℕ),t.eventually_ge_atTop (C:ℝ)] with M hm hM
   intro d dp dm
   have Mp : (0:ℝ)<M := by exact_mod_cast (show 0<M by omega)
@@ -198,7 +199,7 @@ theorem profile_divisor_subpower (ε : ℝ) (ep : 0<ε) :
 power of M, as required for the cardinality and final correction. -/
 theorem profile_log_subpower (B ε : ℝ) (ep : 0<ε) :
     ∀ᶠ M : ℕ in atTop, (log (M:ℝ))^B≤(M:ℝ)^ε := by
-  have h := (Real.isLittleO_log_rpow_rpow_atTop B ep).bound (show (0:ℝ)<1 by norm_num)
+  have h := (isLittleO_log_rpow_rpow_atTop B ep).bound (show (0:ℝ)<1 by norm_num)
   have ht : Tendsto (fun M : ℕ=>(M:ℝ)) atTop atTop := tendsto_natCast_atTop_atTop
   filter_upwards [ht.eventually h,eventually_ge_atTop (1:ℕ)] with M hM hm
   have mp : (0:ℝ)≤M := Nat.cast_nonneg _

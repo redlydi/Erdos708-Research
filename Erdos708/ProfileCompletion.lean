@@ -33,7 +33,7 @@ theorem interval_profile_loss_uniform (B ε : ℝ) (B1 : 1≤B) (ep : 0<ε) :
     rw [eq]
     linarith only [mul_pos Bp dp]
   have grow : Tendsto (fun M : ℕ=>(M:ℝ)^δ) atTop atTop :=
-    (Real.tendsto_rpow_atTop dp).comp tendsto_natCast_atTop_atTop
+    (_root_.tendsto_rpow_atTop dp).comp tendsto_natCast_atTop_atTop
   filter_upwards [eventually_ge_atTop (2:ℕ),
     profile_euler_subpower B σ δ Bp s0 s1 gap dp,
     profile_divisor_subpower δ dp,profile_log_subpower B δ dp,
@@ -98,7 +98,7 @@ theorem interval_profile_correction_uniform (B α ε : ℝ) (B1 : 1≤B)
   let β := 1-1/B+2*δ
   have bp : 0<α-β := by dsimp [β,δ]; linarith only [gap]
   have grow : Tendsto (fun M : ℕ=>(M:ℝ)^(α-β)) atTop atTop :=
-    (Real.tendsto_rpow_atTop bp).comp tendsto_natCast_atTop_atTop
+    (_root_.tendsto_rpow_atTop bp).comp tendsto_natCast_atTop_atTop
   filter_upwards [eventually_ge_atTop (1:ℕ),
     interval_profile_loss_uniform B δ B1 dp,profile_log_subpower B δ dp,
     grow.eventually_ge_atTop (1/ε)] with M hm loss logsize big
