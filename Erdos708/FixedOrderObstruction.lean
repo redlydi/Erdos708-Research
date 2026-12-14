@@ -42,6 +42,7 @@ private theorem bernoulli_cap_one (P : Finset ℕ) (u : ℝ) :
     · have n : (1:ℝ)≤B.card := by
         exact_mod_cast (Nat.one_le_iff_ne_zero.mpr (fun z=>h (card_eq_zero.mp z)))
       simp [h,min_eq_right n]
+  change (∑ B∈P.powerset,f B*min (B.card:ℝ) 1)=_
   simp_rw [e]
   rw [← sum_filter,show P.powerset.filter (fun B=>B≠∅)=P.powerset.erase ∅ by ext B; simp]
   have h := add_sum_erase P.powerset f (mem_powerset.mpr (empty_subset P))
@@ -84,9 +85,9 @@ theorem arbitrary_order_moment_obstruction (k : ℕ) (kp : 1≤k) :
     apply sum_eq_zero
     intro i hi
     change |(L i).eval 0|=0
-    rw [← v0]
     have e := Lagrange.eval_basis_of_ne (v:=v) (s:=S) (mem_erase.mp hi).1 s0
-    simp [L,e]
+    have eq : (L i).eval 0=0 := by simpa only [v0,L] using e
+    rw [eq,abs_zero]
   have fn (t : ℝ) : 0≤f t := sum_nonneg fun _ _=>abs_nonneg _
   have fc : Continuous f := continuous_finset_sum _ fun i _=>(L i).continuous.abs
   obtain ⟨δ,dp,hδ⟩ := Metric.continuousAt_iff.mp (fc.continuousAt (x:=0))
@@ -105,7 +106,7 @@ theorem arbitrary_order_moment_obstruction (k : ℕ) (kp : 1≤k) :
     have deg : (X^j : ℝ[X]).degree < S.card := by
       rw [degree_X_pow,card_range]
       exact_mod_cast Nat.lt_succ_of_le hj
-    have e := Lagrange.eq_interpolate (f:=X^j : ℝ[X]) inj deg
+    have e := Lagrange.eq_interpolate (f:=((X:ℝ[X])^j)) inj deg
     have e' := congrArg (eval t) e
     simp only [Lagrange.interpolate_apply,eval_finset_sum,eval_mul,eval_C,eval_pow,eval_X] at e'
     simpa [a,L,mul_comm] using e'.symm
