@@ -1,5 +1,6 @@
 import Erdos708.FewFactorsDensity
 import Mathlib.NumberTheory.ArithmeticFunction
+import Mathlib.NumberTheory.VonMangoldt
 
 namespace Erdos708
 open Finset Real
@@ -202,6 +203,78 @@ theorem rank_weighted_harmonic_bound (z : ℝ) (zp : 0<z) (zl : z<1)
       exp (z*(1+log 4/log 2-log (log 2))+2/log 2) * (log (M:ℝ))^z := by
   exact (rank_weighted_harmonic_euler z zp zl M).trans
     (rank_weighted_euler_log_bound z zp zl M hm)
+
+/-- The weighted von Mangoldt sum is linear, with no restriction on the
+rank or on the lengths of prime power layers. -/
+theorem rank_weighted_mangoldt_bound (z : ℝ) (zp : 0<z) (zl : z<1) (M : ℕ) :
+    (∑ n∈window 0 M,rankWeight z n*Λ n)≤(M:ℝ)*log 4/(1-z) := by
+  classical
+  let P := primesTo M
+  let V := window 0 M
+  let Q := P ×ˢ Icc 1 M
+  let g := fun x : ℕ×ℕ=>x.1^x.2
+  let F := fun n : ℕ=>rankWeight z n*Λ n
+  have fpos (n : ℕ) : 0≤F n := by
+    apply mul_nonneg _ ArithmeticFunction.vonMangoldt_nonneg
+    unfold rankWeight
+    split <;> positivity
+  have sub : V.filter IsPrimePow⊆Q.image g := by
+    intro n hn
+    obtain ⟨nv,h⟩ := mem_filter.mp hn
+    have bd : 0<n ∧ n≤M := by simpa [V,window] using nv
+    obtain ⟨p,k,pp,kp,rfl⟩ := (isPrimePow_nat_iff _).mp h
+    have p_le : p≤p^k := Nat.le_of_dvd (pow_pos pp.pos _) (dvd_pow_self _ kp.ne')
+    have k_le : k≤p^k := by
+      exact (Nat.lt_two_pow_self : k<2^k).le.trans (Nat.pow_le_pow_left pp.two_le k)
+    refine mem_image.mpr ⟨(p,k),mem_product.mpr ⟨?_,mem_Icc.mpr ⟨kp,k_le.trans bd.2⟩⟩,rfl⟩
+    exact mem_filter.mpr ⟨mem_range.mpr (Nat.lt_succ_of_le (p_le.trans bd.2)),pp⟩
+  have eq : (∑ n∈V,F n)=∑ n∈V.filter IsPrimePow,F n := by
+    symm
+    apply sum_subset (filter_subset _ _)
+    intro n hn h
+    have nz : ¬IsPrimePow n := fun p=>h (mem_filter.mpr ⟨hn,p⟩)
+    simp [F,ArithmeticFunction.vonMangoldt_eq_zero_iff.mpr nz]
+  have theta : (∑ p∈P,log (p:ℝ))≤(M:ℝ)*log 4 := by
+    have upper : (∏ p∈P,(p:ℝ))≤(4:ℝ)^M := by
+      rw [← Nat.cast_prod]
+      exact_mod_cast primorial_le_4_pow M
+    have pos (p : ℕ) (hp : p∈P) : (0:ℝ)<p := by
+      exact_mod_cast (mem_filter.mp hp).2.pos
+    have h := log_le_log (prod_pos pos) upper
+    rwa [Real.log_prod _ _ (fun p hp=>(pos p hp).ne'),Real.log_pow] at h
+  have layer : (∑ j∈Icc 1 M,z^j)≤(1-z)⁻¹ := by
+    apply le_trans _ (geometric_bound z zp.le zl (M+1))
+    apply sum_le_sum_of_subset_of_nonneg _ (fun j _ _=>pow_nonneg zp.le _)
+    intro j hj
+    exact mem_range.mpr (Nat.lt_succ_of_le (mem_Icc.mp hj).2)
+  calc
+    _ = ∑ n∈V.filter IsPrimePow,F n := eq
+    _ ≤ ∑ n∈Q.image g,F n := sum_le_sum_of_subset_of_nonneg sub (fun n _ _=>fpos n)
+    _ ≤ ∑ x∈Q,F (g x) := sum_image_le_of_nonneg (fun n _=>fpos n)
+    _ = ∑ p∈P,∑ j∈Icc 1 M,z^j*log (p:ℝ) := by
+      rw [sum_product]
+      apply sum_congr rfl
+      intro p hp
+      apply sum_congr rfl
+      intro j hj
+      have pp := (mem_filter.mp hp).2
+      have jp : j≠0 := by have := (mem_Icc.mp hj).1; omega
+      change rankWeight z (p^j)*Λ (p^j)=_
+      rw [rankWeight_prime_pow z p j pp,ArithmeticFunction.vonMangoldt_apply_pow jp,
+        ArithmeticFunction.vonMangoldt_apply_prime pp]
+    _ = (∑ p∈P,log (p:ℝ))*(∑ j∈Icc 1 M,z^j) := by
+      rw [sum_mul]
+      apply sum_congr rfl
+      intro p hp
+      rw [mul_sum]
+      apply sum_congr rfl
+      intro j hj
+      ring
+    _ ≤ ((M:ℝ)*log 4)*(1-z)⁻¹ :=
+      mul_le_mul theta layer (sum_nonneg (fun j _=>pow_nonneg zp.le _))
+        (by positivity)
+    _ = _ := by ring
+
 
 end
 end Erdos708
