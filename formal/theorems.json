@@ -9294,5 +9294,17 @@
     "axioms": [],
     "commit": null,
     "ci_run": null
+  },
+  {
+    "id": "Erdos708.finite_local_lemma_sum",
+    "lean_file": "Erdos708/FiniteLocalLemma.lean",
+    "source": "reports/01-coverings/group-deficit-and-repair.md",
+    "location": "§4, finite asymmetric local lemma from summed neighbor risks",
+    "statement": "theorem finite_local_lemma_sum {E Ω : Type*} [DecidableEq E] [DecidableEq Ω]\n    (J : Finset E) (X : Finset Ω) (bad : E → Ω → Prop)\n    (neighbors : E → Finset E) (p : E → ℝ)\n    (xn : X.Nonempty)\n    (risk : ∀ i∈J,0≤p i ∧ p i≤1/4)\n    (local : ∀ i∈J,∑ j∈(neighbors i).filter (fun j=>j∈J),p j≤1/4)\n    (indep : ∀ i∈J,∀ U⊆J,i∉U → Disjoint U (neighbors i) →\n      ((badAmong X bad U i).card:ℝ)≤p i*(avoidEvents X bad U).card) :\n    ∃ w∈X,∀ i∈J,¬bad i w",
+    "dependencies": [],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
   }
 ]
