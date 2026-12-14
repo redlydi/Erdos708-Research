@@ -27,6 +27,18 @@ jobs:
           python3 formal/audit.py 2>&1 | tee lean-axioms.log
           python3 formal/check_coverage.py
           python3 formal/group_dependencies.py
+      - name: Annotate Lean source errors
+        if: failure() && steps.full_build.outcome == 'failure'
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          log = Path('lean-build.log').read_text()
+          for match in re.finditer(r'^error: (Erdos708/\S+\.lean):(\d+):(\d+): (.*?)(?=^(?:error:|warning:|[✖✔⚠])|\Z)', log, re.M | re.S):
+              path, line, col, body = match.groups()
+              message = body[:3500].replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
+              print(f'::error file={path},line={line},col={col}::{message}')
+          PY
       - name: Audit independently built modules after a failed full build
         if: failure() && steps.full_build.outcome == 'failure'
         shell: bash

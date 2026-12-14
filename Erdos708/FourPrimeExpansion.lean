@@ -103,7 +103,7 @@ theorem semiprime_window_expansion (T : Finset (ℕ×ℕ)) (s L K : ℕ)
         exact sum_le_sum_of_subset_of_nonneg (erase_subset _ _) (fun _ _ _=>by positivity)
       linarith
     calc
-      _ ≤ ∑ p∈S,((C p).card:ℝ)+∑ q∈S,2*(L:ℝ)/((p:ℝ)*q) := sum_le_sum point
+      _ ≤ ∑ p∈S, (((C p).card:ℝ)+∑ q∈S,2*(L:ℝ)/((p:ℝ)*q)) := sum_le_sum point
       _ = _ := by
         rw [sum_add_distrib]
         congr 1
@@ -162,7 +162,7 @@ theorem semiprime_window_expansion (T : Finset (ℕ×ℕ)) (s L K : ℕ)
     have t3 := mul_le_mul_of_nonneg_left yb Bp.le
     apply (le_div_iff₀ (mul_pos pr logp)).mpr
     have h : ((T.filter (fun i=>i.1=p)).card:ℝ)*Real.log L≤4*B*(L:ℝ)/p := by
-      dsimp [B] at *
+      dsimp [B] at t3 ⊢
       linarith only [t1,t2,t3,cnt,show 2*((6+2*Real.log 4)*(2*(L:ℝ)/p))=4*(6+2*Real.log 4)*(L:ℝ)/p by ring]
     have h' := mul_le_mul_of_nonneg_right h pr.le
     rw [div_mul_cancel₀ _ pr.ne'] at h'
@@ -171,7 +171,8 @@ theorem semiprime_window_expansion (T : Finset (ℕ×ℕ)) (s L K : ℕ)
     have eq : (T.card:ℝ)=∑ p∈S,((T.filter (fun i=>i.1=p)).card:ℝ) := by
       simp only [← sum_boole]
       rw [sum_comm]
-      simp [S]
+      have inside (i : ℕ×ℕ) (hi : i∈T) : i.1∈S := mem_image_of_mem Prod.fst hi
+      simp [inside]
     rw [eq]
     refine (sum_le_sum fibre).trans_eq ?_
     dsimp [x]
@@ -180,7 +181,7 @@ theorem semiprime_window_expansion (T : Finset (ℕ×ℕ)) (s L K : ℕ)
     intro p hp
     ring
   have Kn : 0≤(K:ℝ) := by positivity
-  have nn : 0≤N := by positivity
+  have nn : 0≤N := Nat.cast_nonneg _
   have bud : 48*B*(K:ℝ)*(1+x)≤Real.log L := budget
   have tc : (K:ℝ)*T.card≤N := by
     have h := mul_le_mul_of_nonneg_left count Kn
