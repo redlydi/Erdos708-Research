@@ -1,3 +1,5 @@
+import Erdos708.ProductRounding
+import Erdos708.Placement
 import Erdos708.Atoms
 import Erdos708.SelbergWeights
 import Erdos708.ArithmeticMoments
@@ -2543,6 +2545,240 @@ theorem slow_no_rare_boundary (N K U H r : ℝ)
   refine (mul_le_mul_of_nonneg_right rk up.le).trans ?_
   by_contra! h
   exact (not_lt_of_ge cube) (pow_lt_pow_left₀ h hp.le (by decide))
+
+theorem slow_forbidden_bank_transfer (s M h d U : ℕ) (ell : ℝ) (R : Finset ℕ)
+    (hp : 0 < h) (dp : 0 < d) (free : ∀ p ∈ primesTo U, ¬p ∣ d)
+    (hu : 2 ≤ U) (vl : 20 ≤ Real.log (U:ℝ)) (el : 21 ≤ ell)
+    (length : Real.exp (200*ell*Real.log (U:ℝ)) ≤ (M:ℝ)/↑(h*d))
+    (avoid : ∀ r ∈ R, r.Prime ∧ U < r ∧ ¬r ∣ h*d ∧ (r:ℝ) ≤ ((M:ℝ)/↑(h*d))/U) :
+    let S := fun t => (window t M).filter (fun b => h*d ∣ b ∧ ∀ p ∈ primesTo U, ¬p ∣ b/h)
+    let T := (S s).filter (fun b => ∀ r ∈ R, ¬r ∣ b)
+    let C := Real.exp (1+Real.log 4/Real.log 2-Real.log (Real.log 2)+2/Real.log 2)
+    let ε := 5*Real.exp (9/10)*Real.exp (-90*ell) + 72*C*reciprocalMass R
+    ε ≤ 1/2 → ((S 0).card:ℝ) ≤ (1+4*ε)*T.card := by
+  classical
+  intro S T C ε small
+  let V := ∏ p ∈ primesTo U, (1-1/(p:ℝ))
+  let H := (M:ℝ)/↑(h*d)
+  let D := fun r : ℕ => (window s M).filter
+    (fun b => h*(d*r) ∣ b ∧ ∀ p ∈ primesTo U, ¬p ∣ b/h)
+  have hn : 0 ≤ H := by unfold H; positivity
+  have up : (2:ℝ) ≤ U := by exact_mod_cast hu
+  have sub : S s ⊆ T ∪ R.biUnion D := by
+    intro b hb
+    by_cases ok : ∀ r ∈ R, ¬r ∣ b
+    · exact mem_union.mpr (Or.inl (mem_filter.mpr ⟨hb,ok⟩))
+    simp only [not_forall,not_not] at ok
+    obtain ⟨r,hr,rb⟩ := ok
+    obtain ⟨bw,bd,rough⟩ := mem_filter.mp hb
+    have cop := ((avoid r hr).1.coprime_iff_not_dvd.mpr (avoid r hr).2.2.1).symm
+    refine mem_union.mpr (Or.inr (mem_biUnion.mpr ⟨r,hr,mem_filter.mpr ⟨bw,?_,rough⟩⟩))
+    rw [← mul_assoc]
+    exact cop.mul_dvd_of_dvd_of_dvd bd rb
+  have each (r : ℕ) (hr : r ∈ R) :
+      ((D r).card:ℝ) ≤ 72*C*(H*V)*(1/(r:ℝ)) := by
+    obtain ⟨pr,ru,_,cut⟩ := avoid r hr
+    have rp : (0:ℝ) < r := by exact_mod_cast pr.pos
+    have nr (p : ℕ) (pq : p ∈ primesTo U) : ¬p ∣ d*r := by
+      obtain ⟨pl,pp⟩ := mem_filter.mp pq
+      intro pd
+      rcases (show Nat.Prime p from pp).dvd_mul.mp pd with l | l
+      · exact free p pq l
+      have e := (Nat.prime_dvd_prime_iff_eq pp pr).mp l
+      have b := mem_range.mp pl
+      omega
+    have kp := Nat.mul_pos hp (Nat.mul_pos dp pr.pos)
+    have kr : (0:ℝ) < ↑(h*(d*r)) := by exact_mod_cast kp
+    have fl (x : ℕ) : ⌊(x:ℝ)/↑(h*(d*r))⌋₊ = x/(h*(d*r)) := by
+      apply le_antisymm
+      · apply (Nat.le_div_iff_mul_le kp).mpr
+        have b := (le_div_iff₀ kr).mp (Nat.floor_le
+          (show 0 ≤ (x:ℝ)/↑(h*(d*r)) by positivity))
+        exact_mod_cast b
+      · apply Nat.le_floor
+        apply (le_div_iff₀ kr).mpr
+        exact_mod_cast Nat.div_mul_le_self x (h*(d*r))
+    have quot : (M:ℝ)/↑(h*(d*r)) = H/r := by
+      simp only [H,div_div,Nat.cast_mul,mul_assoc]
+    have len : (U:ℝ) ≤ (M:ℝ)/↑(h*(d*r)) := by
+      rw [quot,le_div_iff₀ rp,mul_comm]
+      exact (le_div_iff₀ (by linarith : (0:ℝ) < U)).mp cut
+    have a := selberg_real_short_window ((s:ℝ)/↑(h*(d*r))) ((M:ℝ)/↑(h*(d*r)))
+      U (by positivity) up len (primesTo U) (fun p pp pl =>
+        mem_filter.mpr ⟨mem_range.mpr (Nat.lt_succ_of_le (Nat.cast_le.mp pl)),pp⟩)
+    rw [← add_div,← Nat.cast_add,fl,fl,quot] at a
+    unfold D
+    rw [anchor_exact_profile_quotient s M h (d*r) (primesTo U) hp (Nat.mul_pos dp pr.pos)
+      (fun p pq => (mem_filter.mp pq).2) nr]
+    refine a.trans ?_
+    have mert : 1/Real.log (U:ℝ) ≤ C*V := prime_mertens_product_lower U hu
+    convert mul_le_mul_of_nonneg_left mert (show 0 ≤ 72*(H/r) by positivity) using 1 <;> ring
+  have loss : ((S s).card:ℝ) ≤ T.card + 72*C*(H*V)*reciprocalMass R := by
+    have c := (card_le_card sub).trans ((card_union_le _ _).trans
+      (add_le_add le_rfl card_biUnion_le))
+    apply le_trans (Nat.cast_le.mpr c)
+    rw [Nat.cast_add,Nat.cast_sum,reciprocalMass,mul_sum]
+    exact add_le_add le_rfl (sum_le_sum each)
+  have a := slow_profile_window 0 M h d U ell hp dp free hu vl el length
+  have b := slow_profile_window s M h d U ell hp dp free hu vl el length
+  have vp : 0 ≤ V := by
+    apply prod_nonneg
+    intro p hq
+    have pp : p.Prime := (mem_filter.mp hq).2
+    have po : (1:ℝ) ≤ p := by exact_mod_cast pp.pos
+    exact sub_nonneg.mpr ((div_le_one (by linarith)).mpr po)
+  have cp : 0 ≤ C := (Real.exp_pos _).le
+  have rn : 0 ≤ reciprocalMass R := sum_nonneg (fun _ _ => by positivity)
+  refine slow_relative_count_comparison _ _ (H*V) ε (by unfold ε; positivity)
+    small (mul_nonneg hn vp) ?_ ?_
+  · have extra := mul_nonneg (show 0 ≤ 72*C*reciprocalMass R by positivity) (mul_nonneg hn vp)
+    dsimp only [S,ε,H,V] at *
+    linarith only [(abs_le.mp a).2,extra]
+  · dsimp only [S,ε,H,V] at *
+    linarith only [(abs_le.mp b).1,loss]
+
+theorem slow_retained_rounding (A : Finset ℕ) (M s n : ℕ)
+    (bounds : ∀ a ∈ A, 0 < a ∧ a ≤ M)
+    (retained : ∀ a ∈ A, ∀ p : ℕ, p.Prime → p ∣ a → p ≤ 4*n) :
+    (tau A (window s M) : ℝ) ≤ weightedOptimum A (window s M) (primesTo (4*n)) +
+      (primesTo (4*n)).card := by
+  classical
+  let I := window s M
+  let P := primesTo (4*n)
+  obtain ⟨x,box,eq⟩ := (product_lp_duality A I P).2.1
+  let coeff := fun (b : I) (p : P) => (b.val.factorization p.val : ℝ)
+  obtain ⟨Y,rows,cost⟩ := round_nonnegative_box coeff
+    (fun p => ∑ b : I, x b.val*coeff b p) (fun b => x b.val)
+    (fun _ _ => Nat.cast_nonneg _) (fun b => box b.val b.property) (fun _ => le_rfl)
+  let B := Y.image (fun b : I => b.val)
+  have sub : B ⊆ I := by
+    intro b hb
+    obtain ⟨i,_,rfl⟩ := mem_image.mp hb
+    exact i.property
+  have cb : (B.card : ℝ) ≤ (∑ b ∈ I, x b) + P.card := by
+    rw [show B.card = Y.card from card_image_of_injective _ Subtype.val_injective]
+    simpa only [Fintype.card_coe,sum_coe_sort] using cost
+  let k := fun p => (∑ a ∈ A, a.factorization p) - ∑ b ∈ B, b.factorization p
+  have slack (p : ℕ) (hp : p ∈ P) : (k p : ℝ) ≤ max (valuationDeficit A I x p) 0 := by
+    have inc : (∑ b ∈ I, x b*(b.factorization p : ℝ)) ≤
+        ∑ b ∈ B, (b.factorization p : ℝ) := by
+      dsimp only [B]
+      rw [sum_image (fun _ _ _ _ e => Subtype.ext e)]
+      rw [← sum_coe_sort I (fun b => x b*(b.factorization p : ℝ))]
+      exact rows ⟨p,hp⟩
+    by_cases h : (∑ b ∈ B, b.factorization p) ≤ ∑ a ∈ A, a.factorization p
+    · refine le_trans ?_ (le_max_left _ _)
+      dsimp only [k,valuationDeficit]
+      rw [Nat.cast_sub h,Nat.cast_sum,Nat.cast_sum]
+      exact sub_le_sub_left inc _
+    · have zero : k p = 0 := Nat.sub_eq_zero_of_le (le_of_not_ge h)
+      rw [zero,Nat.cast_zero]
+      exact le_max_right _ _
+  have repair : (tau A I : ℝ) ≤ B.card + ∑ p ∈ P, (k p : ℝ) := by
+    have inc : ∑ p ∈ primesTo M, k p ≤ ∑ p ∈ P, k p := by
+      calc
+        _ = ∑ p ∈ (primesTo M ∩ P), k p := by
+          symm
+          refine sum_subset inter_subset_left ?_
+          intro p pm out
+          have pp : p.Prime := (mem_filter.mp pm).2
+          have zero : ∑ a ∈ A, a.factorization p = 0 := by
+            refine sum_eq_zero fun a ha => ?_
+            apply Nat.eq_zero_of_not_pos
+            intro hp
+            have pd : p ∣ a := by
+              simpa using (pp.pow_dvd_iff_le_factorization (bounds a ha).1.ne').mpr
+                (show 1 ≤ a.factorization p from hp)
+            exact out (mem_inter.mpr ⟨pm,mem_filter.mpr
+              ⟨mem_range.mpr (Nat.lt_succ_of_le (retained a ha p pp pd)),pp⟩⟩)
+          simp only [k,zero,Nat.zero_sub]
+        _ ≤ _ := sum_le_sum_of_subset inter_subset_right
+    have repairNat : tau A I ≤ B.card + ∑ p ∈ P, k p :=
+      (tau_le_valuation_repair A M s B bounds sub).trans (add_le_add le_rfl inc)
+    exact_mod_cast repairNat
+  change (tau A I : ℝ) ≤ weightedOptimum A I P + P.card
+  rw [← eq,productLPCost,add_right_comm]
+  exact repair.trans (add_le_add cb (sum_le_sum slack))
+
+theorem slow_restore_one (A : Finset ℕ) (M s a p : ℕ)
+    (bounds : ∀ b ∈ insert a A, 0 < b ∧ b ≤ M)
+    (fresh : a ∉ A) (pp : p.Prime) (pd : p ∣ a)
+    (room : tau A (window s M) < p) :
+    tau (insert a A) (window s M) ≤ tau A (window s M) + 2 := by
+  classical
+  let I := window s M
+  have ab := bounds a (mem_insert_self _ _)
+  have old : ∀ b ∈ A, 0 < b ∧ b ≤ M := fun b hb => bounds b (mem_insert_of_mem hb)
+  have ap : ∀ b ∈ A, b ≠ 0 := fun b hb => (old b hb).1.ne'
+  have ip (b : ℕ) (hb : b ∈ I) : b ≠ 0 := by
+    have := (mem_Ioc.mp hb).1
+    omega
+  have full := admissible_of_covers ap ip (fun b hb => (old b hb).2)
+    (whole_window_covers s old)
+  have ne : (sizes I (Admissible A)).Nonempty := ⟨I.card,I,Finset.Subset.rfl,full,rfl⟩
+  obtain ⟨B,sub,cov,eq⟩ := Nat.sInf_mem ne
+  change B.card = tau A I at eq
+  let h := a/p
+  have prod : p*h = a := Nat.mul_div_cancel' pd
+  have hp : 0 < h := Nat.div_pos (Nat.le_of_dvd ab.1 pd) pp.pos
+  have cap := interval_multiple_capacity s M h p hp (prod.le.trans ab.2)
+  have ex : ∃ b ∈ I, h ∣ b ∧ b ∉ B := by
+    by_contra! no
+    have inc : I.filter (h ∣ ·) ⊆ B := fun b hb =>
+      no b (mem_filter.mp hb).1 (mem_filter.mp hb).2
+    exact (not_le_of_gt room) ((cap.trans (card_le_card inc)).trans eq.le)
+  obtain ⟨b,bi,hb,bn⟩ := ex
+  have bp : ∀ x ∈ B, x ≠ 0 := fun x hx => ip x (sub hx)
+  have paid (q : ℕ) : (∑ x ∈ A, x.factorization q) ≤ ∑ x ∈ B, x.factorization q := by
+    have l := (Nat.factorization_le_iff_dvd (prod_ne_zero_iff.mpr ap)
+      (prod_ne_zero_iff.mpr bp)).mpr cov q
+    rw [Nat.factorization_prod ap,Nat.factorization_prod bp,
+      Finsupp.finset_sum_apply,Finsupp.finset_sum_apply] at l
+    exact l
+  have cost : (∑ q ∈ primesTo M, ((∑ x ∈ insert a A, x.factorization q) -
+      ∑ x ∈ insert b B, x.factorization q)) ≤ 1 := by
+    calc
+      _ ≤ ∑ q ∈ primesTo M, if p = q then 1 else 0 := by
+        refine sum_le_sum fun q _ => ?_
+        rw [sum_insert fresh,sum_insert bn]
+        have inc := (Nat.factorization_le_iff_dvd hp.ne' (ip b bi)).mpr hb q
+        have fac := Nat.factorization_mul pp.ne_zero hp.ne'
+        rw [prod] at fac
+        have f : a.factorization q = (if p = q then 1 else 0) + h.factorization q := by
+          rw [fac,Finsupp.add_apply,pp.factorization,Finsupp.single_apply]
+        rw [f]
+        have base := paid q
+        omega
+      _ ≤ 1 := by
+        rw [sum_ite_eq]
+        split <;> simp
+  have step := tau_le_valuation_repair (insert a A) M s (insert b B) bounds
+    (insert_subset bi sub)
+  rw [card_insert_of_not_mem bn,eq] at step
+  exact step.trans ((add_le_add le_rfl cost).trans (by omega))
+
+theorem slow_restore_rows (A D : Finset ℕ) (M s n : ℕ)
+    (bounds : ∀ a ∈ A ∪ D, 0 < a ∧ a ≤ M) (dis : Disjoint A D)
+    (large : ∀ a ∈ D, ∃ p : ℕ, p.Prime ∧ p ∣ a ∧ 4*n < p)
+    (room : tau A (window s M) + 2*D.card ≤ 4*n) :
+    tau (A ∪ D) (window s M) ≤ tau A (window s M) + 2*D.card := by
+  classical
+  induction D using Finset.induction_on with
+  | empty => simp
+  | @insert a D ha ih =>
+    rw [card_insert_of_not_mem ha] at room ⊢
+    have e : A ∪ insert a D = insert a (A ∪ D) := by ext x; simp; tauto
+    rw [e] at bounds ⊢
+    have ds : Disjoint A D := dis.mono_right (subset_insert _ _)
+    have prev := ih (fun x hx => bounds x (mem_insert_of_mem hx)) ds
+      (fun x hx => large x (mem_insert_of_mem hx)) (by omega)
+    obtain ⟨p,pp,pd,gt⟩ := large a (mem_insert_self _ _)
+    have fresh : a ∉ A ∪ D := by
+      intro h
+      rcases mem_union.mp h with l | l
+      · exact disjoint_left.mp dis l (mem_insert_self _ _)
+      · exact ha l
+    exact (slow_restore_one (A ∪ D) M s a p bounds fresh pp pd (by omega)).trans (by omega)
 
 end
 end Erdos708

@@ -12021,5 +12021,58 @@
     "statement": "theorem slow_no_rare_boundary (N K U H r : ℝ)\n    (up : 0 < U) (kp : 0 ≤ K) (hp : 0 < H)\n    (cut : K^3*U^2 ≤ N) (scale : U^2 ≤ N) (long : N ≤ H^2)\n    (rk : r ≤ K) : r ≤ H/U",
     "dependencies": [],
     "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_forbidden_bank_transfer",
+    "lean_file": "Erdos708/AnalyticFiniteInputs.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§8, compare actual profile banks after removing forbidden divisors",
+    "statement": "theorem slow_forbidden_bank_transfer (s M h d U : ℕ) (ell : ℝ) (R : Finset ℕ)\n    (hp : 0 < h) (dp : 0 < d) (free : ∀ p ∈ primesTo U, ¬p ∣ d)\n    (hu : 2 ≤ U) (vl : 20 ≤ Real.log (U:ℝ)) (el : 21 ≤ ell)\n    (length : Real.exp (200*ell*Real.log (U:ℝ)) ≤ (M:ℝ)/↑(h*d))\n    (avoid : ∀ r ∈ R, r.Prime ∧ U < r ∧ ¬r ∣ h*d ∧ (r:ℝ) ≤ ((M:ℝ)/↑(h*d))/U) :\n    let S := fun t => (window t M).filter (fun b => h*d ∣ b ∧ ∀ p ∈ primesTo U, ¬p ∣ b/h)\n    let T := (S s).filter (fun b => ∀ r ∈ R, ¬r ∣ b)\n    let C := Real.exp (1+Real.log 4/Real.log 2-Real.log (Real.log 2)+2/Real.log 2)\n    let ε := 5*Real.exp (9/10)*Real.exp (-90*ell) + 72*C*reciprocalMass R\n    ε ≤ 1/2 → ((S 0).card:ℝ) ≤ (1+4*ε)*T.card",
+    "dependencies": [
+      "Erdos708.anchor_exact_profile_quotient",
+      "Erdos708.selberg_real_short_window",
+      "Erdos708.prime_mertens_product_lower",
+      "Erdos708.slow_profile_window",
+      "Erdos708.slow_relative_count_comparison"
+    ],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_retained_rounding",
+    "lean_file": "Erdos708/AnalyticFiniteInputs.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§11, slack LP for retained rows rounded only at primes up to 4n",
+    "statement": "theorem slow_retained_rounding (A : Finset ℕ) (M s n : ℕ)\n    (bounds : ∀ a ∈ A, 0 < a ∧ a ≤ M)\n    (retained : ∀ a ∈ A, ∀ p : ℕ, p.Prime → p ∣ a → p ≤ 4*n) :\n    (tau A (window s M) : ℝ) ≤ weightedOptimum A (window s M) (primesTo (4*n)) +\n      (primesTo (4*n)).card",
+    "dependencies": [
+      "Erdos708.product_lp_duality",
+      "Erdos708.round_nonnegative_box",
+      "Erdos708.tau_le_valuation_repair"
+    ],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_restore_one",
+    "lean_file": "Erdos708/AnalyticFiniteInputs.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§11, one fresh cofactor multiple and one valuation repair",
+    "statement": "theorem slow_restore_one (A : Finset ℕ) (M s a p : ℕ)\n    (bounds : ∀ b ∈ insert a A, 0 < b ∧ b ≤ M)\n    (fresh : a ∉ A) (pp : p.Prime) (pd : p ∣ a)\n    (room : tau A (window s M) < p) :\n    tau (insert a A) (window s M) ≤ tau A (window s M) + 2",
+    "dependencies": [
+      "Erdos708.admissible_of_covers",
+      "Erdos708.whole_window_covers",
+      "Erdos708.interval_multiple_capacity",
+      "Erdos708.tau_le_valuation_repair"
+    ],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_restore_rows",
+    "lean_file": "Erdos708/AnalyticFiniteInputs.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§11, restore every peeled row at cost at most two",
+    "statement": "theorem slow_restore_rows (A D : Finset ℕ) (M s n : ℕ)\n    (bounds : ∀ a ∈ A ∪ D, 0 < a ∧ a ≤ M) (dis : Disjoint A D)\n    (large : ∀ a ∈ D, ∃ p : ℕ, p.Prime ∧ p ∣ a ∧ 4*n < p)\n    (room : tau A (window s M) + 2*D.card ≤ 4*n) :\n    tau (A ∪ D) (window s M) ≤ tau A (window s M) + 2*D.card",
+    "dependencies": [
+      "Erdos708.slow_restore_one"
+    ],
+    "status": "PENDING CI"
   }
 ]
