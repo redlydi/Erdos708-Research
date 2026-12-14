@@ -832,7 +832,10 @@
         "Erdos708.interval_simultaneous_progressions",
         "Erdos708.interval_source_level_budget",
         "Erdos708.interval_large_profile_witness",
-        "Erdos708.tau_le_progression_cover"
+        "Erdos708.tau_le_progression_cover",
+        "Erdos708.tau_le_profile_transport",
+        "Erdos708.tau_le_band_progression",
+        "Erdos708.tau_le_obstruction_transport"
       ],
       "verified_cross_module_dependencies": [
         "Erdos708.countLevel_window",
@@ -844,7 +847,7 @@
         "Erdos708.tau_le_deficit_cost",
         "Erdos708.one_reserved_bound"
       ],
-      "remaining": "Theorem 3 is checked by separate disjoint blocks per quotient interval. The obstruction asymptotic in §4 and uniform profile and almost-all-shift estimates in §5 remain.",
+      "remaining": "Theorems 3 and 6 and the finite progression estimate in §4 are checked. The uniform Mertens and rounding estimates for the obstruction asymptotic, truncated profile comparison, smooth-number bound and limit passage for Theorem 5 and Corollary 6.1 remain.",
       "remaining_obligation_count_rough": 2,
       "candidate_declarations": [],
       "shared_blockers": [
@@ -1890,9 +1893,9 @@
     }
   ],
   "latest_full_evidence": {
-    "run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49271350893",
-    "artifact_id": 16741753963,
-    "checked_commit": "7fc6fff5d69f4ce95363deaa2e6168471db31a5b",
-    "public_declarations": 566
+    "run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49276321363",
+    "artifact_id": 16745492992,
+    "checked_commit": "97b6d98ec099a64659f11c11f4f10f1af57b8189",
+    "public_declarations": 576
   }
 }

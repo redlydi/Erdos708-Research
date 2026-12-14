@@ -76,9 +76,12 @@
       "Erdos708.interval_simultaneous_progressions",
       "Erdos708.interval_source_level_budget",
       "Erdos708.interval_large_profile_witness",
-      "Erdos708.tau_le_progression_cover"
+      "Erdos708.tau_le_progression_cover",
+      "Erdos708.tau_le_profile_transport",
+      "Erdos708.tau_le_band_progression",
+      "Erdos708.tau_le_obstruction_transport"
     ],
-    "limitations": "Theorem 3 is checked by separate disjoint blocks per quotient interval. The obstruction asymptotic in §4 and uniform profile and almost-all-shift estimates in §5 remain."
+    "limitations": "Theorems 3 and 6 and the finite progression estimate in §4 are checked. The uniform Mertens and rounding estimates for the obstruction asymptotic, truncated profile comparison, smooth-number bound and limit passage for Theorem 5 and Corollary 6.1 remain."
   },
   {
     "id": "erdos708-joint-cover-33-200-1",

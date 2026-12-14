@@ -9998,10 +9998,14 @@
     "dependencies": [
       "Erdos708.tau_le_deficit_cost"
     ],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "97b6d98ec099a64659f11c11f4f10f1af57b8189",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49276321363"
   },
   {
     "id": "Erdos708.tau_le_band_progression",
@@ -10014,10 +10018,14 @@
       "Erdos708.countLevel_window_error",
       "Erdos708.countLevel_window"
     ],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "97b6d98ec099a64659f11c11f4f10f1af57b8189",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49276321363"
   },
   {
     "id": "Erdos708.tau_le_obstruction_transport",
@@ -10030,9 +10038,13 @@
       "Erdos708.obstruction_source_card",
       "Erdos708.countLevel_window"
     ],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "97b6d98ec099a64659f11c11f4f10f1af57b8189",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49276321363"
   }
 ]
