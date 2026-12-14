@@ -97,13 +97,13 @@ private theorem group_repair_skip_prime (I F : Finset ℕ) (D p t : ℕ)
   have q0 : (I \ F).prod id ≠ 0 := prod_ne_zero_iff.mpr
     (fun b hb => pos b (mem_sdiff.mp hb).1)
   have outside : ((I \ F).prod id).factorization p = 0 := by
-    rw [Nat.factorization_prod (fun b hb => pos b (mem_sdiff.mp hb).1),
-      Finsupp.finset_sum_apply]
+    have qpos : ∀ b ∈ I \ F, b ≠ 0 := fun b hb => pos b (mem_sdiff.mp hb).1
+    change (∏ b ∈ I \ F, b).factorization p = 0
+    rw [Nat.factorization_prod qpos, Finsupp.finset_sum_apply]
     apply sum_eq_zero
     intro b hb
-    by_contra h
-    exact none ⟨b, (mem_sdiff.mp hb).1, (mem_sdiff.mp hb).2,
-      Nat.dvd_of_factorization_pos h⟩
+    exact Classical.byContradiction (fun h => none ⟨b, (mem_sdiff.mp hb).1,
+      (mem_sdiff.mp hb).2, Nat.dvd_of_factorization_pos h⟩)
   have split : I.prod id = F.prod id * (I \ F).prod id := by
     calc
       I.prod id = (F ∪ (I \ F)).prod id :=
@@ -120,8 +120,7 @@ private theorem group_repair_skip_prime (I F : Finset ℕ) (D p t : ℕ)
   · have h := (Nat.factorization_le_iff_dvd dpos
         (mul_ne_zero f0 (mul_ne_zero hp.ne_zero tpos))).mpr given q
     have z : p.factorization q = 0 := by
-      by_contra nz
-      exact same (hp.eq_of_factorization_pos nz).symm
+      exact Classical.byContradiction (fun nz => same (hp.eq_of_factorization_pos nz).symm)
     rw [Nat.factorization_mul f0 (mul_ne_zero hp.ne_zero tpos),
       Nat.factorization_mul hp.ne_zero tpos, Finsupp.add_apply,
       Finsupp.add_apply, z, zero_add] at h
