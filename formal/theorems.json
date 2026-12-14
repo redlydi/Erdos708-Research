@@ -11465,5 +11465,27 @@
       "Erdos708.slow_dyadic_log_band_mass"
     ],
     "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_sieve_real_window",
+    "lean_file": "Erdos708/AnalyticFiniteInputs.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§3 (3), shift-uniform rounding for real half-open windows",
+    "statement": "theorem slow_sieve_real_window (U : ℕ) (z H ell : ℝ)\n    (hu : 2 ≤ U) (vl : 20 ≤ Real.log (U:ℝ)) (el : 21 ≤ ell)\n    (zp : 0 ≤ z) (length : Real.exp (200*ell*Real.log (U:ℝ)) ≤ H) :\n    let V := ∏ p∈primesTo U, (1-1/(p:ℝ))\n    |((siftRows (Ioc ⌊z⌋₊ ⌊z+H⌋₊) (primesTo U)).card:ℝ) - H*V| ≤\n      5*Real.exp (9/10)*Real.exp (-90*ell)*(H*V)",
+    "dependencies": [
+      "Erdos708.slow_sieve_integer_window"
+    ],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_sieve_uniform",
+    "lean_file": "Erdos708/AnalyticFiniteInputs.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§3 (3), uniform relative error at a real prime cutoff",
+    "statement": "theorem slow_sieve_uniform (W z H B : ℝ)\n    (wl : Real.exp 21 ≤ W) (bp : 0 < B) (bl : 21 ≤ Real.log B)\n    (zp : 0 ≤ z) (length : Real.exp (200*Real.log B*Real.log W) ≤ H) :\n    let V := ∏ p∈primesTo ⌊W⌋₊, (1-1/(p:ℝ))\n    |((siftRows (Ioc ⌊z⌋₊ ⌊z+H⌋₊) (primesTo ⌊W⌋₊)).card:ℝ) - H*V| ≤\n      5*Real.exp (9/10)*(B^90)⁻¹*(H*V)",
+    "dependencies": [
+      "Erdos708.slow_sieve_real_window"
+    ],
+    "status": "PENDING CI"
   }
 ]

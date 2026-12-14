@@ -1235,6 +1235,87 @@ theorem slow_sieve_integer_window (U s M : ℕ) (ell : ℝ)
   exact slow_sieve_actual_window_of_bands P k m U s M ell hu vl el
     pr dis cover mass depth upper size length
 
+/-- §3 (3). Reserve 1/100 in the depth parameter for rounding the window.
+The loss exp(9/10) is absolute and independent of the shift. -/
+theorem slow_sieve_real_window (U : ℕ) (z H ell : ℝ)
+    (hu : 2 ≤ U) (vl : 20 ≤ Real.log (U:ℝ)) (el : 21 ≤ ell)
+    (zp : 0 ≤ z) (length : Real.exp (200*ell*Real.log (U:ℝ)) ≤ H) :
+    let V := ∏ p∈primesTo U, (1-1/(p:ℝ))
+    |((siftRows (Ioc ⌊z⌋₊ ⌊z+H⌋₊) (primesTo U)).card:ℝ) - H*V| ≤
+      5*Real.exp (9/10)*Real.exp (-90*ell)*(H*V) := by
+  let d := ell - 1/100
+  have dl : 20 ≤ d := by dsimp [d]; linarith
+  have hp := (Real.exp_pos _).trans_le length
+  let M := ⌊z+H⌋₊ - ⌊z⌋₊
+  have le := Nat.floor_mono (show z ≤ z+H by linarith)
+  have eq : (M:ℝ) = (⌊z+H⌋₊:ℝ) - ⌊z⌋₊ := Nat.cast_sub le
+  have e : |(M:ℝ)-H| ≤ 1 := by
+    rw [eq]
+    have a := Nat.floor_le zp
+    have b := Nat.floor_le (show 0 ≤ z+H by linarith)
+    have c := Nat.lt_floor_add_one z
+    have f := Nat.lt_floor_add_one (z+H)
+    exact abs_le.mpr ⟨by linarith, by linarith⟩
+  have big : 1 ≤ Real.exp (200*d*Real.log (U:ℝ)) :=
+    Real.one_le_exp_iff.mpr (mul_nonneg (by linarith) (by linarith))
+  have m : Real.exp (200*d*Real.log (U:ℝ)) ≤ M := by
+    have a : 2 ≤ Real.exp (2*Real.log (U:ℝ)) := by
+      linarith [Real.add_one_le_exp (2*Real.log (U:ℝ))]
+    rw [show 200*ell*Real.log (U:ℝ) =
+      200*d*Real.log (U:ℝ)+2*Real.log (U:ℝ) by dsimp [d]; ring, Real.exp_add] at length
+    nlinarith [(abs_le.mp e).1]
+  have h := slow_sieve_integer_window U ⌊z⌋₊ M d hu vl dl m
+  have w : window ⌊z⌋₊ M = Ioc ⌊z⌋₊ ⌊z+H⌋₊ := by
+    unfold window M
+    rw [Nat.add_sub_of_le le]
+  rw [w] at h
+  let V := ∏ p∈primesTo U, (1-1/(p:ℝ))
+  have vp : 0 ≤ V := by
+    apply prod_nonneg
+    intro p hq
+    have pp : p.Prime := (mem_filter.mp hq).2
+    have po : (1:ℝ) ≤ p := by exact_mod_cast pp.pos
+    exact sub_nonneg.mpr ((div_le_one (by linarith)).mpr po)
+  have u : 1 ≤ Real.exp (-90*d)*H := by
+    refine le_trans ?_ (mul_le_mul_of_nonneg_left length (Real.exp_pos _).le)
+    rw [← Real.exp_add, Real.one_le_exp_iff]
+    dsimp [d]
+    nlinarith
+  have h1 : 1 ≤ H := (Real.one_le_exp_iff.mpr
+    (show 0 ≤ 200*ell*Real.log (U:ℝ) by nlinarith)).trans length
+  have v : (M:ℝ) ≤ 2*H := by linarith [(abs_le.mp e).2]
+  dsimp only
+  refine (abs_sub_le _ ((M:ℝ)*V) _).trans (le_trans (add_le_add h (le_refl _)) ?_)
+  rw [← sub_mul, abs_mul, abs_of_nonneg vp, mul_assoc (5:ℝ), ← Real.exp_add,
+    show 9/10 + -90*ell = -90*d by dsimp [d]; ring]
+  change 2*Real.exp (-90*d)*((M:ℝ)*V) + |(M:ℝ)-H|*V ≤ 5*Real.exp (-90*d)*(H*V)
+  linarith only [mul_le_mul_of_nonneg_right e vp, mul_le_mul_of_nonneg_right u vp,
+    mul_le_mul_of_nonneg_right v (mul_nonneg (Real.exp_pos (-90*d)).le vp)]
+
+/-- The relative estimate in (3) at the real cutoff W, with ell = log B. -/
+theorem slow_sieve_uniform (W z H B : ℝ)
+    (wl : Real.exp 21 ≤ W) (bp : 0 < B) (bl : 21 ≤ Real.log B)
+    (zp : 0 ≤ z) (length : Real.exp (200*Real.log B*Real.log W) ≤ H) :
+    let V := ∏ p∈primesTo ⌊W⌋₊, (1-1/(p:ℝ))
+    |((siftRows (Ioc ⌊z⌋₊ ⌊z+H⌋₊) (primesTo ⌊W⌋₊)).card:ℝ) - H*V| ≤
+      5*Real.exp (9/10)*(B^90)⁻¹*(H*V) := by
+  have wp := (Real.exp_pos _).trans_le wl
+  have f : Real.exp 20 ≤ (⌊W⌋₊:ℝ) := by
+    rw [show (21:ℝ) = 20+1 by norm_num, Real.exp_add] at wl
+    nlinarith [Real.add_one_le_exp 1, Real.add_one_le_exp 20, Nat.lt_floor_add_one W]
+  have hu : 2 ≤ ⌊W⌋₊ := by
+    have h : (2:ℝ) ≤ ⌊W⌋₊ := by linarith [Real.add_one_le_exp 20]
+    exact_mod_cast h
+  have fp := (Real.exp_pos _).trans_le f
+  have vl := (Real.le_log_iff_exp_le fp).mpr f
+  have len := (Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left
+    (Real.log_le_log fp (Nat.floor_le wp.le)) (show 0 ≤ 200*Real.log B by linarith))).trans length
+  have h := slow_sieve_real_window ⌊W⌋₊ z H (Real.log B) hu vl bl zp len
+  have e : Real.exp (-90*Real.log B) = (B^90)⁻¹ := by
+    rw [neg_mul, Real.exp_neg, show (90:ℝ) = ((90:ℕ):ℝ) by norm_num,
+      Real.exp_nat_mul, Real.exp_log bp]
+  rw [e] at h
+  exact h
 
 end
 end Erdos708
