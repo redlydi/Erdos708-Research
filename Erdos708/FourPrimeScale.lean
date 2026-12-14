@@ -134,6 +134,7 @@ theorem tau_le_four_prime_same_scale (C : ℕ) (cpos : 1≤C) :
       rcases (show h=u a ∨ h=v a by simpa using hh) with e|e
       · simpa [e] using (hs a ha).2.1
       · simpa [e] using (hs a ha).2.2
+    have hy := (pairBounds h ph).2
     obtain ⟨r,hr,t,ht,e⟩ := ph
     have px : X≤p := by
       rw [e] at hd
@@ -142,7 +143,6 @@ theorem tau_le_four_prime_same_scale (C : ℕ) (cpos : 1≤C) :
         exact (primes r hr).2.1
       · rw [(Nat.prime_dvd_prime_iff_eq hp (primes t ht).1).mp h]
         exact (primes t ht).2.1
-    have hy := (pairBounds h ph).2
     calc
       _ ≤ Y^4 := by simpa [← pow_mul] using Nat.pow_le_pow_left hy 2
       _ = C^4*X^4 := by simp [Y,mul_pow]

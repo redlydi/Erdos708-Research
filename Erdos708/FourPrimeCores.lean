@@ -1,4 +1,4 @@
-import Erdos708.FourPrimeLLL
+import Erdos708.GroupCompositeRepair
 import Mathlib.Data.Finset.Max
 
 namespace Erdos708
