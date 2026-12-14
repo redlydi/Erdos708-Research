@@ -238,7 +238,7 @@ theorem tau_le_forest_conflict_outcome {ι : Type*} [Fintype ι] [LinearOrder ι
   have eSum : (∑ e∈C,if e∈F then (1:ℝ) else 0)=E.card := by
     rw [←sum_filter,eFilter]
     simp
-  have eqCost : (∑ e∈C,(pairRank h e:ℝ)-(if e∈F then 1 else 0))=
+  have eqCost : (∑ e∈C,((pairRank h e:ℝ)-(if e∈F then 1 else 0)))=
       (∑ e∈C,(pairRank h e:ℝ))-E.card := by rw [sum_sub_distrib,eSum]
   have zero (e : ι×ι) (he : e∈C) (ng : ¬1<(h e.1).gcd (h e.2)) :
       (pairRank h e:ℝ)-(if e∈F then 1 else 0)=0 := by
@@ -247,8 +247,8 @@ theorem tau_le_forest_conflict_outcome {ι : Type*} [Fintype ι] [LinearOrder ι
     have notF : e∉F := fun hf=>ng (edges e hf)
     simp [pairRank,g1,notF]
   have restrict : (∑ e∈C.filter (fun e=>1<(h e.1).gcd (h e.2)),
-      (pairRank h e:ℝ)-(if e∈F then 1 else 0))=
-      ∑ e∈C,(pairRank h e:ℝ)-(if e∈F then 1 else 0) := by
+      ((pairRank h e:ℝ)-(if e∈F then 1 else 0)))=
+      ∑ e∈C,((pairRank h e:ℝ)-(if e∈F then 1 else 0)) := by
     rw [sum_filter]
     apply sum_congr rfl
     intro e he
