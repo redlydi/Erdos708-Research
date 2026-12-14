@@ -24,7 +24,7 @@ theorem interval_profile_loss_uniform (B ε : ℝ) (B1 : 1≤B) (ep : 0<ε) :
   have iB : 1/B≤1 := (div_le_one Bp).mpr B1
   have jB : 0<1/B := by positivity
   have s0 : 0<σ := by dsimp [σ]; linarith only [iB,dp]
-  have dsmall : δ≤(1/B)/4 := dB.trans_eq (by ring)
+  have dsmall : δ≤(1/B)/4 := dB.trans_eq (by field_simp [Bp.ne'] <;> ring)
   have s1 : σ<1 := by dsimp [σ]; linarith only [dsmall,jB]
   have gap : B*(1-σ)<1 := by
     have eq : B*(1-σ)=1-B*δ := by

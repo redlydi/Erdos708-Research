@@ -188,9 +188,10 @@ theorem profile_divisor_subpower (ε : ℝ) (ep : 0<ε) :
       _ ≤ (C:ℝ)*(d:ℝ) := hr
       _ ≤ (C:ℝ)*(M:ℝ) := mul_le_mul_of_nonneg_left (by exact_mod_cast dm) (Nat.cast_nonneg _)
       _ ≤ (M:ℝ)^(ε*(k:ℝ)-1)*(M:ℝ) := mul_le_mul_of_nonneg_right hM Mp.le
+      _ = (M:ℝ)^(ε*(k:ℝ)-1)*(M:ℝ)^(1:ℝ) := by rw [Real.rpow_one]
       _ = _ := by
-        rw [← Real.rpow_one (M:ℝ),← Real.rpow_add Mp,
-          show ε*(k:ℝ)-1+1=ε*(k:ℝ) by ring,Real.rpow_mul_natCast Mp.le]
+        rw [← Real.rpow_add Mp,show ε*(k:ℝ)-1+1=ε*(k:ℝ) by ring,
+          Real.rpow_mul_natCast Mp.le]
   exact (pow_le_pow_iff_left₀ (Nat.cast_nonneg _) (Real.rpow_nonneg Mp.le _) kpos.ne').mp bound
 
 /-- Powers of the logarithm are uniformly smaller than any positive
