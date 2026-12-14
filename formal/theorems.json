@@ -11032,8 +11032,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "97e9517a1e38c6fa98a86dbf4ba1c767a373d513",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49323427571"
+    "commit": "77d57affa9e6cae36f68984610c86557b0427c7b",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49323077583"
   },
   {
     "id": "Erdos708.growing_rank_exceptions_polynomial",
@@ -11051,8 +11051,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "97e9517a1e38c6fa98a86dbf4ba1c767a373d513",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49323427571"
+    "commit": "77d57affa9e6cae36f68984610c86557b0427c7b",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49323077583"
   },
   {
     "id": "Erdos708.signedTau_le_forest_conflict",
@@ -11063,9 +11063,13 @@
     "dependencies": [
       "Erdos708.tau_le_forest_conflict"
     ],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "30f0824e4dcd4b851002b24aa1ff389cd7d30173",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49324938061"
   }
 ]

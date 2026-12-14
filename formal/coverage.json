@@ -268,7 +268,7 @@
     "source": "reports/01-coverings/growing-prime-factors.md",
     "location": "§§2–6",
     "result": "Growing ranks and exceptional high-rank rows",
-    "status": "PARTIALLY VERIFIED",
+    "status": "FORMALLY VERIFIED",
     "declarations": [
       "Erdos708.prime_factor_split",
       "Erdos708.gcd_budget_placement",
@@ -298,9 +298,10 @@
       "Erdos708.tau_le_forest_conflict_outcome",
       "Erdos708.tau_le_forest_conflict",
       "Erdos708.rank_few_factors_uniform",
-      "Erdos708.growing_rank_exceptions_polynomial"
+      "Erdos708.growing_rank_exceptions_polynomial",
+      "Erdos708.signedTau_le_forest_conflict"
     ],
-    "limitations": "Theorems 1 and 2, the original uniform real lower-tail bound (3.1), polynomial-range consequence, and Lemma 5 (6.1) for positive windows are kernel checked. Remaining: signed forest transfer. Block partition uses minimal admissible blocks rather than the written greedy order."
+    "limitations": "Theorems 1 and 2, the uniform real lower-tail estimate (3.1), polynomial-range consequence, and forest correction (6.1) for signed windows are kernel checked. The exceptional block partition uses minimal admissible blocks rather than the written greedy order; the forest valuation deficit is expressed through the equivalent gcd/lcm product calculation."
   },
   {
     "id": "Erdos708-report-2026-11-26-1",

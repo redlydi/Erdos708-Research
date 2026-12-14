@@ -639,3 +639,5 @@ Full Lean CI #756 (https://github.com/redlydi/Erdos708-Research/actions/runs/493
 CI #772 (49322765805) passed the full build and both forest correction roots with only the allowed three axioms. The positive-window expectation (6.1) is verified; signed transfer and the two source endpoint/corollary obligations remain pending.
 
 CI #776 independent module audit confirms the original real lower-tail and polynomial-range consequences. Fix signed forest transfer errors in union coercions, explicit rank unfolding and integer cast injectivity. No statement changes.
+
+Growing Prime Factors §§2–6 is fully verified. CI #774 (49323077583) passed 635 roots; scoped forest CI (49324938061) passed the final signed-interval root with the permitted three axioms. 636/636 roots confirmed; 42 full, 38 partial, 3 conditional, 2 open groups. The two open research problems remain untouched. Full CI remains mandatory.
