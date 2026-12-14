@@ -11221,5 +11221,28 @@
     "statement": "theorem slow_small_rare_quotient (N e U H : ℝ)\n    (ep : 0 < e) (up : 0 < U) (hp : 0 < H)\n    (cut : e^3*U^2 ≤ N) (long : N/e ≤ H^2)\n    (r : ℝ) (re : r ≤ e) :\n    r ≤ H/U",
     "dependencies": [],
     "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_prime_interval_reciprocal",
+    "lean_file": "Erdos708/AnalyticFiniteInputs.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§6, reciprocal mass of the marked largest prime in a short interval",
+    "statement": "theorem slow_prime_interval_reciprocal (P : Finset ℕ) (L M : ℕ)\n    (hl : 2 ≤ L) (hm : L ≤ M)\n    (hp : ∀ p ∈ P, p.Prime ∧ L < p ∧ p ≤ M) :\n    (∑ p ∈ P, 1/(p:ℝ)) ≤\n      (10+Real.log (M:ℝ)-Real.log (L:ℝ))/Real.log (L:ℝ)",
+    "dependencies": [
+      "Erdos708.prime_reciprocal_band_estimate"
+    ],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_ordered_reciprocal_complements",
+    "lean_file": "Erdos708/AnalyticFiniteInputs.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§6, largest-prime marking and reciprocal summation over squarefree complementary products",
+    "statement": "theorem slow_ordered_reciprocal_complements (P : Finset ℕ)\n    (V : Finset (Finset ℕ)) (L M : Finset ℕ → ℕ) (K : ℝ)\n    (kp : 0 ≤ K) (pr : ∀ p ∈ P, p.Prime)\n    (sub : ∀ D ∈ V, D ⊆ P) (ne : ∀ D ∈ V, D.Nonempty)\n    (hl : ∀ E ∈ P.powerset, 2 ≤ L E)\n    (hm : ∀ E ∈ P.powerset, L E ≤ M E)\n    (markBound : ∀ D ∈ V, ∀ h : D.Nonempty,\n      L (D.erase (D.max' h)) < D.max' h ∧ D.max' h ≤ M (D.erase (D.max' h)))\n    (bound : ∀ E ∈ P.powerset,\n      (10+Real.log (M E:ℝ)-Real.log (L E:ℝ))/Real.log (L E:ℝ) ≤ K) :\n    (∑ D ∈ V, 1/((D.prod id : ℕ):ℝ)) ≤\n      K*Real.exp (∑ p ∈ P, 1/(p:ℝ))",
+    "dependencies": [
+      "Erdos708.slow_prime_interval_reciprocal",
+      "Erdos708.subproduct_reciprocal_weight_le"
+    ],
+    "status": "PENDING CI"
   }
 ]

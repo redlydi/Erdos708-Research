@@ -1,4 +1,5 @@
 import Erdos708.ArithmeticMoments
+import Erdos708.PrimeLog
 import Erdos708.RemainingFiniteTransfer
 
 namespace Erdos708
@@ -661,6 +662,95 @@ theorem slow_small_rare_quotient (N e U H : ℝ)
     have q := mul_pos (sub_pos.mpr hh) (show 0 < e*U+H by positivity)
     nlinarith only [a.trans long,q]
   exact (le_div_iff₀ up).mpr ((mul_le_mul_of_nonneg_right re up.le).trans b)
+
+
+/-- §6, reciprocal mass of the marked largest prime in a short interval. -/
+theorem slow_prime_interval_reciprocal (P : Finset ℕ) (L M : ℕ)
+    (hl : 2 ≤ L) (hm : L ≤ M)
+    (hp : ∀ p ∈ P, p.Prime ∧ L < p ∧ p ≤ M) :
+    (∑ p ∈ P, 1/(p:ℝ)) ≤
+      (10+Real.log (M:ℝ)-Real.log (L:ℝ))/Real.log (L:ℝ) := by
+  classical
+  have inc : primesTo L ⊆ primesTo M := by
+    intro p hp'
+    simp only [primesTo, mem_filter, mem_range] at hp' ⊢
+    exact ⟨by omega, hp'.2⟩
+  have sub : P ⊆ primesTo M \ primesTo L := by
+    intro p hp'
+    obtain ⟨pr,lo,hi⟩ := hp p hp'
+    simp only [mem_sdiff, primesTo, mem_filter, mem_range]
+    exact ⟨⟨by omega,pr⟩,fun h => by omega⟩
+  have a := sum_le_sum_of_subset_of_nonneg sub
+    (fun p _ _ => by positivity : ∀ p ∈ primesTo M \ primesTo L,
+      p ∉ P → 0 ≤ (1:ℝ)/p)
+  have b := sum_sdiff (s := primesTo M) (t := primesTo L)
+    (f := fun p : ℕ => 1/(p:ℝ)) inc
+  have c := (abs_le.mp (prime_reciprocal_band_estimate L M hl hm)).2
+  have lp : 0 < Real.log (L:ℝ) := Real.log_pos (by exact_mod_cast (show 1<L by omega))
+  have mp : 0 < Real.log (M:ℝ) := Real.log_pos (by exact_mod_cast (show 1<M by omega))
+  have d := Real.log_le_sub_one_of_pos (div_pos mp lp)
+  rw [Real.log_div mp.ne' lp.ne'] at d
+  have e : (∑ p ∈ P, 1/(p:ℝ)) ≤
+      10/Real.log (L:ℝ) + (Real.log (M:ℝ)/Real.log (L:ℝ)-1) := by
+    linarith only [a,b,c,d]
+  convert e using 1
+  field_simp [lp.ne'] <;> ring
+
+/-- §6, largest-prime marking and reciprocal summation over squarefree complementary products. -/
+theorem slow_ordered_reciprocal_complements (P : Finset ℕ)
+    (V : Finset (Finset ℕ)) (L M : Finset ℕ → ℕ) (K : ℝ)
+    (kp : 0 ≤ K) (pr : ∀ p ∈ P, p.Prime)
+    (sub : ∀ D ∈ V, D ⊆ P) (ne : ∀ D ∈ V, D.Nonempty)
+    (hl : ∀ E ∈ P.powerset, 2 ≤ L E)
+    (hm : ∀ E ∈ P.powerset, L E ≤ M E)
+    (markBound : ∀ D ∈ V, ∀ h : D.Nonempty,
+      L (D.erase (D.max' h)) < D.max' h ∧ D.max' h ≤ M (D.erase (D.max' h)))
+    (bound : ∀ E ∈ P.powerset,
+      (10+Real.log (M E:ℝ)-Real.log (L E:ℝ))/Real.log (L E:ℝ) ≤ K) :
+    (∑ D ∈ V, 1/((D.prod id : ℕ):ℝ)) ≤
+      K*Real.exp (∑ p ∈ P, 1/(p:ℝ)) := by
+  classical
+  let mark := fun D : Finset ℕ => if h : D.Nonempty then D.max' h else 0
+  let splitD := fun D : Finset ℕ => (⟨D.erase (mark D),mark D⟩ : Σ _ : Finset ℕ, ℕ)
+  let T := fun E : Finset ℕ => P.filter (fun p => L E < p ∧ p ≤ M E)
+  let W := P.powerset.sigma T
+  let wt := fun a : Σ _ : Finset ℕ, ℕ => (1/((a.1.prod id : ℕ):ℝ))*(1/(a.2:ℝ))
+  have chosen (D : Finset ℕ) (h : D ∈ V) : mark D ∈ D := by
+    simp only [mark,dif_pos (ne D h)]
+    exact max'_mem D (ne D h)
+  have into : V.image splitD ⊆ W := by
+    intro a ha
+    obtain ⟨D,hD,rfl⟩ := mem_image.mp ha
+    have e := (erase_subset (mark D) D).trans (sub D hD)
+    refine mem_sigma.mpr ⟨mem_powerset.mpr e,mem_filter.mpr ⟨sub D hD (chosen D hD),?_⟩⟩
+    simpa only [mark,dif_pos (ne D hD)] using markBound D hD (ne D hD)
+  have inj : Set.InjOn splitD (↑V : Set (Finset ℕ)) := by
+    intro D hD E hE eq
+    have same := congrArg (fun a : Σ _ : Finset ℕ, ℕ => insert a.2 a.1) eq
+    simpa only [splitD,insert_erase (chosen D hD),insert_erase (chosen E hE)] using same
+  have sumImage : (∑ D ∈ V, 1/((D.prod id : ℕ):ℝ)) = ∑ a ∈ V.image splitD, wt a := by
+    rw [sum_image (fun _ hu _ hv h => inj hu hv h)]
+    apply sum_congr rfl
+    intro D hD
+    change 1/((D.prod id : ℕ):ℝ) =
+      (1/(((D.erase (mark D)).prod id : ℕ):ℝ))*(1/(mark D:ℝ))
+    rw [div_mul_div_comm,one_mul,← Nat.cast_mul,prod_erase_mul D id (chosen D hD)]
+  rw [sumImage]
+  refine (sum_le_sum_of_subset_of_nonneg into (fun a _ _ => by unfold wt; positivity)).trans ?_
+  rw [sum_sigma]
+  calc
+    _ ≤ ∑ E ∈ P.powerset, (1/((E.prod id : ℕ):ℝ))*K := by
+      apply sum_le_sum
+      intro E hE
+      have c := slow_prime_interval_reciprocal (T E) (L E) (M E) (hl E hE) (hm E hE)
+        (fun p hp => ⟨pr p (mem_filter.mp hp).1,(mem_filter.mp hp).2⟩)
+      change (∑ p ∈ T E, (1/((E.prod id : ℕ):ℝ))*(1/(p:ℝ))) ≤ _
+      rw [← mul_sum]
+      exact mul_le_mul_of_nonneg_left (c.trans (bound E hE)) (by positivity)
+    _ ≤ _ := by
+      rw [← sum_mul,mul_comm K]
+      apply mul_le_mul_of_nonneg_right _ kp
+      simpa only [one_pow,one_mul] using subproduct_reciprocal_weight_le P 1 zero_le_one
 
 end
 end Erdos708
