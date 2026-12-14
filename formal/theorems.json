@@ -10046,5 +10046,34 @@
     ],
     "commit": "97b6d98ec099a64659f11c11f4f10f1af57b8189",
     "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49276321363"
+  },
+  {
+    "id": "Erdos708.obstruction_source_rounding",
+    "lean_file": "Erdos708/ObstructionTransport.lean",
+    "source": "reports/01-coverings/erdos708-interval-transport.md",
+    "location": "§4 Theorem 4, quantitative rounding component (not complete asymptotic theorem)",
+    "statement": "theorem obstruction_source_rounding (P : Finset ℕ) (T d : ℕ)\n    (dp : 0 < d) (prime : ∀ p ∈ P, p.Prime) (large : ∀ p ∈ P, T < p^2) :\n    |((obstructionSource P T d).card:ℝ) -\n      (T:ℝ)/(2*d)*(∑ p ∈ P, 1/(p:ℝ))| ≤ P.card",
+    "dependencies": [
+      "Erdos708.obstruction_source_card"
+    ],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
+  },
+  {
+    "id": "Erdos708.tau_le_obstruction_transport_rounding",
+    "lean_file": "Erdos708/ObstructionTransport.lean",
+    "source": "reports/01-coverings/erdos708-interval-transport.md",
+    "location": "§4 Theorem 4, quantitative rounding component (not complete asymptotic theorem)",
+    "statement": "theorem tau_le_obstruction_transport_rounding (P : Finset ℕ) (T d s : ℕ)\n    (dp : 0 < d) (prime : ∀ p ∈ P, p.Prime) (large : ∀ p ∈ P, T < p^2)\n    (gap : ∀ p ∈ P, (T:ℝ)/(2*d)*(∑ q ∈ P, 1/(q:ℝ)) + P.card + p ≤\n      (T:ℝ)/(2*d)) :\n    let A := insert 3 (obstructionSource P T d)\n    let N := (obstructionSource P T d).card\n    (tau A (window s (A.sup id)):ℝ) ≤\n      (2-(∑ p ∈ P, 1/(p:ℝ)))*(N:ℝ) +\n        (∑ p ∈ P, ((primesTo (T/(p*d))).card:ℝ)) + P.card + 1",
+    "dependencies": [
+      "Erdos708.tau_le_obstruction_transport",
+      "Erdos708.obstruction_source_rounding"
+    ],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
   }
 ]
