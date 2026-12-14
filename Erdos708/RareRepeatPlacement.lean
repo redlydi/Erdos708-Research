@@ -190,4 +190,35 @@ theorem rare_repeat_placement {ι : Type*} [Fintype ι] [LinearOrder ι]
   · exact free (i,j) (mem_filter.mpr ⟨by simp,h,gt⟩) eq
   · exact free (j,i) (mem_filter.mpr ⟨by simp,h,by rwa [Nat.gcd_comm]⟩) eq.symm
 
+/-- The finite form of Theorem 4.1 for the actual composite occurrences
+and postponed primes of a two-block split. The reserved full modulus is
+paid first; no conflict is charged twice and no new arithmetic hypothesis
+is imposed on the postponed primes. -/
+theorem tau_le_rare_repeat_cover {ι : Type*} [Fintype ι] [LinearOrder ι]
+    (A : Finset ℕ) (label : ι→ℕ) (s M b a₀ : ℕ) (K : ℝ) (P : List ℕ)
+    (mp : 0<M) (kn : 0≤K)
+    (sourceBounds : ∀ a∈A,0<a ∧ a≤M)
+    (reserve : b∈window s M) (rdvd : a₀∣b)
+    (source : A.prod id ∣ (a₀ * (∏ i, label i)) * P.prod)
+    (budget : 1 + Fintype.card ι + P.length ≤ 2*A.card-1)
+    (primeP : ∀ p∈P,p.Prime)
+    (bounds : ∀ i,0<label i ∧ 4*label i≤M)
+    (greedy : ∀ i p,p.Prime→p∣label i→(label i)^2≤M*p)
+    (mult : ∀ h : ℕ,(h:ℝ)*((univ : Finset ι).filter (fun i=>label i=h)).card≤K)
+    (small : ∀ i,K*((label i).divisors.card:ℝ)*(1+Real.log M)≤(M:ℝ)/64) :
+    tau A (window s M) ≤ 2*A.card-1 := by
+  obtain ⟨a,place,cp⟩ := rare_repeat_placement label s M b K mp kn bounds greedy mult small
+  apply tau_le_coprime_assignment A s M b a₀ univ label a P sourceBounds reserve rdvd
+  · intro i hi
+    have h := place i
+    unfold reservedMultipleList at h
+    obtain ⟨nw,hm⟩ := mem_erase.mp h
+    obtain ⟨w,d⟩ := mem_filter.mp hm
+    exact ⟨w,nw,d⟩
+  · intro i hi j hj ne eq
+    exact cp i j ne eq
+  · exact source
+  · simpa using budget
+  · exact primeP
+
 end Erdos708
