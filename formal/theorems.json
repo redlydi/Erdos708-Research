@@ -9740,5 +9740,37 @@
     "axioms": [],
     "commit": null,
     "ci_run": null
+  },
+  {
+    "id": "Erdos708.core_hall_placement",
+    "lean_file": "Erdos708/CoreHall.lean",
+    "source": "reports/01-coverings/four-prime-lll.md",
+    "location": "§1 Theorem A, Hall lists and conflict-free placement from closed core degree and within-core expansion",
+    "statement": "theorem core_hall_placement {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (d : ι → ℕ) (W : ι → Finset ℕ) (K : ℕ) (kp : 0 < K)\n    (dp : ∀ i, 0 < d i)\n    (degree : ∀ i, 8 * (((univ.image d).filter (fun e => 1 < (d i).gcd e)).card) ≤ K)\n    (expand : ∀ T : Finset ι, ∀ c : ℕ, (∀ i ∈ T, d i = c) →\n      K * T.card ≤ (T.biUnion W).card) :\n    ∃ a : ι → ℕ, (∀ i, a i ∈ W i) ∧\n      ∀ i j, i ≠ j → a i = a j → (d i).Coprime (d j)",
+    "dependencies": [
+      "Erdos708.actual_list_conflict_placement"
+    ],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
+  },
+  {
+    "id": "Erdos708.tau_le_four_prime_degree",
+    "lean_file": "Erdos708/FourPrimeDegree.lean",
+    "source": "reports/01-coverings/four-prime-lll.md",
+    "location": "§1 Theorem A, uniform shifted covering for bounded closed core degree",
+    "statement": "theorem tau_le_four_prime_degree :\n    ∃ c : ℝ, 0 < c ∧ ∃ N : ℕ, ∀ (A : Finset ℕ) (M s D : ℕ) (p q r t : ℕ → ℕ),\n      N ≤ M → M ∈ A → (∀ a ∈ A, a ≤ M) →\n      (∀ a ∈ A, a = (p a*(q a*r a))*t a) →\n      (∀ a ∈ A, (p a).Prime ∧ (q a).Prime ∧ (r a).Prime ∧ (t a).Prime) →\n      (∀ a ∈ A, p a < q a ∧ q a < r a ∧ r a < t a) →\n      (∀ a ∈ A, ((A.image (fun b => q b*r b)).filter\n        (fun d => 1 < (q a*r a).gcd d)).card ≤ D) →\n      (D:ℝ) ≤ c * Real.log M / Real.log (Real.log M) →\n      tau A (window s M) ≤ 2*A.card-1",
+    "dependencies": [
+      "Erdos708.core_hall_placement",
+      "Erdos708.semiprime_window_expansion",
+      "Erdos708.prime_reciprocal_loglog_upper",
+      "Erdos708.interval_multiple_capacity",
+      "Erdos708.tau_le_four_prime_core_assignment"
+    ],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
   }
 ]
