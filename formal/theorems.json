@@ -10096,10 +10096,14 @@
       "Erdos708.prime_power_band_mass_limit",
       "Erdos708.prime_count_log_bound"
     ],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "fff0e03a07ca9b2a844a7992489f06611777630f",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49288233348"
   },
   {
     "id": "Erdos708.tau_le_obstruction_transport_dyadic",
@@ -10110,10 +10114,14 @@
     "dependencies": [
       "Erdos708.tau_le_obstruction_transport_uniform"
     ],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "fff0e03a07ca9b2a844a7992489f06611777630f",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49288233348"
   },
   {
     "id": "Erdos708.profile_boundary_extension",

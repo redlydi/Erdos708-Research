@@ -286,8 +286,7 @@ theorem profile_smooth_rankin (S : Finset ℕ) (M : ℕ) (σ : ℝ)
       exact mem_range.mpr (by dsimp [k]; omega)
     exact mem_image.mpr ⟨k,km,by
       dsimp [F,k]
-      rw [prod_attach]
-      exact product n hn⟩
+      exact (prod_attach S (fun p => p^n.factorization p)).trans (product n hn)⟩
   have prodF (k : ∀ p∈S, ℕ) :
       ((F k:ℕ):ℝ)^(-σ)=∏ p∈S.attach, w p.val ^ k p.val p.property := by
     dsimp [F]
@@ -300,10 +299,9 @@ theorem profile_smooth_rankin (S : Finset ℕ) (M : ℕ) (σ : ℝ)
         rw [prod_insert hp,prod_insert hp,Nat.cast_mul,
           Real.mul_rpow (Nat.cast_nonneg _) (Nat.cast_nonneg _),ih]
         congr 1
-        rw [Nat.cast_pow,← Real.rpow_natCast,← Real.rpow_mul (Nat.cast_nonneg _),
-          ← Real.rpow_mul (Nat.cast_nonneg _)]
-        congr 1
-        ring
+        rw [Nat.cast_pow,← Real.rpow_natCast,← Real.rpow_mul (Nat.cast_nonneg _)]
+        change (p.val:ℝ)^((k p.val p.property:ℝ)*(-σ)) = ((p.val:ℝ)^(-σ))^k p.val p.property
+        rw [mul_comm (k p.val p.property:ℝ) (-σ),Real.rpow_mul (Nat.cast_nonneg _),Real.rpow_natCast]
     exact h S.attach
   have sumW : (∑ n∈D, (n:ℝ)^(-σ)) ≤
       ∏ p∈S, ∑ j∈range (M+1), w p^j := by

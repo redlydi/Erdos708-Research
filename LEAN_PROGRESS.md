@@ -592,3 +592,7 @@ The incoming full audit #664 was recorded at fb6c37f864545864a186a3f600d393c4da0
 ### Interval transport rounding audit
 
 Lean CI #670 (https://github.com/redlydi/Erdos708-Research/actions/runs/49286406772) succeeded, confirming both quantitative rounding declarations with the three allowed standard axioms; artifact 16750554458. Registry 578/582 verified. CI #672 reported four elaboration errors in the uniform asymptotic proof; this commit replaces the failing tactic steps by explicit monotonicity and multiplication inequalities. No coverage promotion.
+
+### Interval transport Theorem 4 — scoped verification
+
+CI #678 (https://github.com/redlydi/Erdos708-Research/actions/runs/49288233348) built ObstructionTransport and its scoped audit explicitly accepted tau_le_obstruction_transport_uniform and tau_le_obstruction_transport_dyadic with propext, Classical.choice and Quot.sound. Theorem 4's uniform asymptotic is verified (positive windows, as in the source proof). The full aggregate failed on missing ProfileMatching imports, corrected separately. CI #682 found two errors in the Rankin proof (dependent attachment rewrite and real exponent multiplication), now repaired explicitly. The finite profile truncation, actual prime-part encoding and Dirichlet inversion have candidate implementations. No promotion of the entire group; Theorem 5 and Corollary 6.1 remain. Registry 580/586 confirmed.

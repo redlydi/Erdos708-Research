@@ -81,9 +81,11 @@
       "Erdos708.tau_le_band_progression",
       "Erdos708.tau_le_obstruction_transport",
       "Erdos708.obstruction_source_rounding",
-      "Erdos708.tau_le_obstruction_transport_rounding"
+      "Erdos708.tau_le_obstruction_transport_rounding",
+      "Erdos708.tau_le_obstruction_transport_uniform",
+      "Erdos708.tau_le_obstruction_transport_dyadic"
     ],
-    "limitations": "Theorems 3 and 6, the finite progression estimate and quantitative rounding in §4 are checked. The uniform obstruction asymptotic, truncated profile comparison, smooth-number bound and limit passage for Theorem 5 and Corollary 6.1 remain."
+    "limitations": "Theorems 3, 4 (uniform real-endpoint and original dyadic obstruction estimates) and 6 are kernel checked. Theorem 5 still requires checked finite profile discrepancy, uniform smooth-number estimates and the final limit passage, with Corollary 6.1."
   },
   {
     "id": "erdos708-joint-cover-33-200-1",
