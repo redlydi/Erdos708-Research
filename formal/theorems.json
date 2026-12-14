@@ -9561,5 +9561,22 @@
     "axioms": [],
     "commit": null,
     "ci_run": null
+  },
+  {
+    "id": "Erdos708.obstruction_actual_expectation",
+    "lean_file": "Erdos708/ObstructionCompletion.lean",
+    "source": "reports/01-coverings/group-deficit-and-repair.md",
+    "location": "§3, actual source family maximum, complete reserved lists, common prime-power levels and expectation bound",
+    "statement": "theorem obstruction_actual_expectation (P : Finset ℕ) (T B H : ℕ)\n    (bt : 2≤B) (tt : 6≤T) (prime : ∀ p∈P,p.Prime)\n    (large : ∀ p∈P,T<p^2)\n    (rows : (obstructionRows P T (2^B)).Nonempty)\n    (cap : ∀ i∈obstructionRows P T (2^B), 2^B*i.2≤H)\n    (room : 8*H≤T) :\n    let A := obstructionFamily P T B\n    let M := obstructionMax P T B\n    let N := (obstructionRows P T (2^B)).card\n    T/2<M ∧ M≤T ∧ A.card=N+1 ∧\n      (∀ a∈A,2≤a ∧ a≤M) ∧\n      (N:ℝ)≤(M:ℝ)/(2^B:ℕ)+1 ∧\n      ((B:ℝ)-1)*((N:ℝ)^2/(2*((M:ℝ)/(2^B:ℕ)+1+N))-\n        ((2:ℝ)*H/M)*N/2) ≤ obstructionExpectation P T B",
+    "dependencies": [
+      "Erdos708.obstruction_source_card",
+      "Erdos708.obstruction_row_split",
+      "Erdos708.independent_group_correction_lower",
+      "Erdos708.reserved_multiple_list_lower"
+    ],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
   }
 ]
