@@ -1868,5 +1868,181 @@ theorem slow_large_smooth_price (M U r : ℕ) (A P : Finset ℕ) (w : ℕ → �
   rw [eq] at ent
   linarith only [ent,err,mul_le_mul_of_nonneg_right cb lp,cr]
 
+/-- §6, construct the prime intervals after fixing the complementary product.
+Here exp (2*w) is the common lower cutoff for the largest prime. -/
+theorem slow_ordered_prime_intervals (P : Finset ℕ) (V : Finset (Finset ℕ))
+    (u T w : ℝ) (up : 0 < u) (ut : u ≤ T) (wl : 3 ≤ w)
+    (pr : ∀ p ∈ P, p.Prime) (sub : ∀ D ∈ V, D ⊆ P)
+    (ne : ∀ D ∈ V, D.Nonempty)
+    (bounds : ∀ D ∈ V, u ≤ ((D.prod id:ℕ):ℝ) ∧ ((D.prod id:ℕ):ℝ) ≤ T)
+    (large : ∀ D ∈ V, ∀ h : D.Nonempty, Real.exp (2*w) ≤ (D.max' h:ℝ)) :
+    (∑ D ∈ V, 1/((D.prod id : ℕ):ℝ)) ≤
+      (14/w*(1+Real.log (T/u)))*Real.exp (∑ p ∈ P, 1/(p:ℝ)) := by
+  let f := fun E : Finset ℕ => ((E.prod id:ℕ):ℝ)
+  let X := fun E => max (Real.exp (2*w)) (u/f E)
+  let L := fun E => ⌊X E / 2⌋₊
+  let M := fun E => max (L E) ⌊T/f E⌋₊
+  have ew : 4 ≤ Real.exp w := by linarith [Real.add_one_le_exp w]
+  have low (E : Finset ℕ) : Real.exp w ≤ (L E:ℝ) ∧ X E ≤ 4*(L E:ℝ) := by
+    have a : Real.exp (2*w) ≤ X E := le_max_left _ _
+    rw [two_mul,Real.exp_add] at a
+    have b : X E/2 < (L E:ℝ)+1 := Nat.lt_floor_add_one _
+    constructor <;> nlinarith
+  have fp (E : Finset ℕ) (he : E ∈ P.powerset) : 0 < f E := by
+    have pos : 0 < E.prod id := prod_pos (fun p pq => (pr p (mem_powerset.mp he pq)).pos)
+    dsimp only [f]
+    exact_mod_cast pos
+  have wp : 0 < w := by linarith
+  have one : 1 ≤ T/u := (one_le_div up).mpr ut
+  have lr := Real.log_nonneg one
+  refine slow_ordered_reciprocal_complements P V L M _ (by positivity) pr sub ne ?_
+    (fun E _ => le_max_left _ _) ?_ ?_
+  · intro E _
+    have a : (2:ℝ) ≤ L E := by linarith [(low E).1]
+    exact_mod_cast a
+  · intro D hd h
+    let p := D.max' h
+    let E := D.erase p
+    have fe := fp E (mem_powerset.mpr ((erase_subset p D).trans (sub D hd)))
+    have eq : f E * (p:ℝ) = ((D.prod id:ℕ):ℝ) := by
+      have e : E.prod id * p = D.prod id := by
+        simpa only [id_eq] using prod_erase_mul D id (max'_mem D h)
+      dsimp only [f]
+      exact_mod_cast e
+    have lo : X E ≤ (p:ℝ) := by
+      apply max_le (large D hd h)
+      rw [div_le_iff₀ fe,mul_comm,eq]
+      exact (bounds D hd).1
+    have po : 0 < (p:ℝ) := (Real.exp_pos _).trans_le (large D hd h)
+    change L E < p ∧ p ≤ M E
+    constructor
+    · have a : (L E:ℝ) ≤ X E/2 := Nat.floor_le
+        (div_nonneg ((Real.exp_pos _).le.trans (le_max_left _ _)) (by norm_num))
+      have b : (L E:ℝ) < p := by linarith
+      exact_mod_cast b
+    · refine le_trans ?_ (show ⌊T/f E⌋₊ ≤ M E from le_max_right _ _)
+      apply Nat.le_floor
+      rw [le_div_iff₀ fe,mul_comm,eq]
+      exact (bounds D hd).2
+  · intro E he
+    have fe := fp E he
+    have lp := (Real.exp_pos _).trans_le (low E).1
+    have ll := (Real.le_log_iff_exp_le lp).mpr (low E).1
+    have ratio : (M E:ℝ) ≤ 4*(T/u)*(L E:ℝ) := by
+      have a : u/f E ≤ 4*(L E:ℝ) := le_trans (le_max_right _ _) (low E).2
+      have b := mul_le_mul_of_nonneg_left a (show 0 ≤ T/u by linarith)
+      have e : T/u*(u/f E) = T/f E := by field_simp <;> ring
+      rw [e] at b
+      dsimp only [M]
+      rw [Nat.cast_max]
+      apply max_le
+      · nlinarith
+      · exact le_trans (Nat.floor_le (div_nonneg (up.le.trans ut) fe.le)) (by linarith)
+    have mp : 0 < (M E:ℝ) := lp.trans_le (Nat.cast_le.mpr (le_max_left _ _))
+    have tl : 0 < T/u := by linarith
+    have a := Real.log_le_log mp ratio
+    rw [Real.log_mul (by positivity) lp.ne',Real.log_mul (by norm_num) tl.ne'] at a
+    have c := Real.log_le_sub_one_of_pos (show (0:ℝ) < 4 by norm_num)
+    apply (div_le_iff₀ (wp.trans_le ll)).mpr
+    have e : 14/w*(1+Real.log (T/u))*w = 14*(1+Real.log (T/u)) := by field_simp
+    have b := mul_le_mul_of_nonneg_left ll (show 0 ≤ 14/w*(1+Real.log (T/u)) by positivity)
+    linarith
+
+/-- §6, the largest prime cutoff forced by short pairs of rank at most r. -/
+theorem slow_ranked_reciprocal_interval (P : Finset ℕ) (V : Finset (Finset ℕ))
+    (u T L r : ℝ) (up : 0 < u) (ut : u ≤ T) (rp : 0 < r)
+    (room : 3 ≤ L/(26*r)) (pr : ∀ p ∈ P, p.Prime)
+    (sub : ∀ D ∈ V, D ⊆ P) (ne : ∀ D ∈ V, D.Nonempty)
+    (bounds : ∀ D ∈ V, u ≤ ((D.prod id:ℕ):ℝ) ∧ ((D.prod id:ℕ):ℝ) ≤ T)
+    (rank : ∀ D ∈ V, (D.card:ℝ) ≤ r)
+    (large : ∀ D ∈ V, Real.exp (L/13) ≤ ((D.prod id:ℕ):ℝ)) :
+    (∑ D ∈ V, 1/((D.prod id : ℕ):ℝ)) ≤
+      (14/(L/(26*r))*(1+Real.log (T/u)))*Real.exp (∑ p ∈ P, 1/(p:ℝ)) := by
+  refine slow_ordered_prime_intervals P V u T _ up ut room pr sub ne bounds ?_
+  intro D hd h
+  let p := D.max' h
+  have po : (1:ℝ) ≤ p := by exact_mod_cast (pr p (sub D hd (max'_mem D h))).pos
+  have pos : (0:ℝ) < p := by linarith
+  have le : ((D.prod id:ℕ):ℝ) ≤ (p:ℝ)^D.card := by
+    rw [Nat.cast_prod, ← prod_const]
+    apply prod_le_prod
+    · intro q _; exact Nat.cast_nonneg _
+    · intro q hq; exact Nat.cast_le.mpr (le_max' D q hq)
+  have a := (Real.le_log_iff_exp_le (pow_pos pos D.card)).mpr ((large D hd).trans le)
+  rw [Real.log_pow] at a
+  apply (Real.le_log_iff_exp_le pos).mp
+  rw [← mul_div_assoc,div_le_iff₀ (by positivity)]
+  linarith only [a,mul_le_mul_of_nonneg_right (rank D hd) (Real.log_nonneg po)]
+
+/-- §6, sum the short quotient windows over the ordered pairs u ≤ v.
+Each v has an actual squarefree representation by its significant factors. -/
+theorem slow_ordered_quotient_windows (P U : Finset ℕ) (V : ℕ → Finset ℕ)
+    (T W L r : ℝ) (z : ℕ → ℕ → ℝ)
+    (wp : 2 ≤ W) (rp : 0 < r) (room : 3 ≤ L/(26*r))
+    (pr : ∀ p ∈ P, p.Prime)
+    (us : ∀ u ∈ U, 0 < u ∧ (u:ℝ) ≤ T)
+    (ord : ∀ u ∈ U, ∀ v ∈ V u, u ≤ v ∧ (v:ℝ) ≤ T)
+    (large : ∀ u ∈ U, ∀ v ∈ V u, Real.exp (L/13) ≤ (v:ℝ))
+    (fac : ∀ u ∈ U, ∀ v ∈ V u,
+      ∃ D : Finset ℕ, D ⊆ P ∧ D.Nonempty ∧ (D.card:ℝ) ≤ r ∧ D.prod id = v)
+    (zp : ∀ u ∈ U, ∀ v ∈ V u, 0 ≤ z u v)
+    (short : ∀ u ∈ U, ∀ v ∈ V u, T^2/u/v ≤ W) :
+    let H := fun u v : ℕ => T^2/u/v
+    let K := 14/(L/(26*r))*Real.exp (∑ p ∈ P, 1/(p:ℝ))
+    (∑ u ∈ U, ∑ v ∈ V u,
+      ((siftRows (Ioc ⌊z u v⌋₊ ⌊z u v + H u v⌋₊) (primesTo ⌊W⌋₊)).card:ℝ)) ≤
+      (∑ u ∈ U, 144*(T^2/u)) * (K * (1 + 1/Real.log 2)) := by
+  intro H K
+  have lp : 0 < L/(26*r) := by linarith
+  have up (u : ℕ) (hu : u ∈ U) : (0:ℝ) < u := by exact_mod_cast (us u hu).1
+  have ratio (u : ℕ) (hu : u ∈ U) : 1 ≤ T/u :=
+    (one_le_div (up u hu)).mpr (us u hu).2
+  have len (u : ℕ) (hu : u ∈ U) (v : ℕ) (hv : v ∈ V u) : T/u ≤ H u v := by
+    have vp : (0:ℝ) < v := by exact_mod_cast (us u hu).1.trans_le (ord u hu v hv).1
+    have tp := (up u hu).trans_le (us u hu).2
+    dsimp only [H]
+    rw [le_div_iff₀ vp,div_mul_eq_mul_div,div_le_div_iff_of_pos_right (up u hu),sq]
+    exact mul_le_mul_of_nonneg_left (ord u hu v hv).2 tp.le
+  refine slow_ordered_short_intersections U V H
+    (fun u v => ((siftRows (Ioc ⌊z u v⌋₊ ⌊z u v + H u v⌋₊) (primesTo ⌊W⌋₊)).card:ℝ))
+    (fun u => 144*(T^2/u)) (fun u => T/u) K (by dsimp [K]; positivity)
+    (by intros; positivity) ratio len ?_ ?_
+  · intro u hu v hv
+    have a := slow_sieve_short_upper W (z u v) (H u v) wp (zp u hu v hv)
+      ((ratio u hu).trans (len u hu v hv))
+    rw [min_eq_right (show H u v ≤ W from short u hu v hv)] at a
+    refine a.trans (le_of_eq ?_)
+    dsimp only [H]
+    ring
+  · intro u hu
+    classical
+    let D := fun v : ℕ => if hv : v ∈ V u then (fac u hu v hv).choose else ∅
+    have spec (v : ℕ) (hv : v ∈ V u) :
+        D v ⊆ P ∧ (D v).Nonempty ∧ ((D v).card:ℝ) ≤ r ∧ (D v).prod id = v := by
+      simpa only [D,dif_pos hv] using (fac u hu v hv).choose_spec
+    have eq (v : ℕ) (hv : v ∈ V u) := (spec v hv).2.2.2
+    have inj : Set.InjOn D (↑(V u) : Set ℕ) := by
+      intro a ha b hb e
+      exact (eq a ha).symm.trans ((congrArg (fun E : Finset ℕ => E.prod id) e).trans (eq b hb))
+    have bd := slow_ranked_reciprocal_interval P ((V u).image D) u T L r
+      (up u hu) (us u hu).2 rp room pr
+      (by intro E he; obtain ⟨v,hv,rfl⟩ := mem_image.mp he; exact (spec v hv).1)
+      (by intro E he; obtain ⟨v,hv,rfl⟩ := mem_image.mp he; exact (spec v hv).2.1)
+      (by
+        intro E he
+        obtain ⟨v,hv,rfl⟩ := mem_image.mp he
+        rw [eq v hv]
+        exact ⟨Nat.cast_le.mpr (ord u hu v hv).1,(ord u hu v hv).2⟩)
+      (by intro E he; obtain ⟨v,hv,rfl⟩ := mem_image.mp he; exact (spec v hv).2.2.1)
+      (by
+        intro E he
+        obtain ⟨v,hv,rfl⟩ := mem_image.mp he
+        rw [eq v hv]
+        exact large u hu v hv)
+    rw [sum_image inj] at bd
+    refine le_trans (le_of_eq ?_) (bd.trans (le_of_eq ?_))
+    · exact sum_congr rfl (fun v hv => by rw [eq v hv])
+    · dsimp [K]; ring
+
 end
 end Erdos708

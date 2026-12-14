@@ -11754,5 +11754,40 @@
       "Erdos708.capped_mean_and_entropy"
     ],
     "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_ordered_prime_intervals",
+    "lean_file": "Erdos708/AnalyticFiniteInputs.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§6, complement-dependent rounded intervals for the largest prime",
+    "statement": "theorem slow_ordered_prime_intervals (P : Finset ℕ) (V : Finset (Finset ℕ))\n    (u T w : ℝ) (up : 0 < u) (ut : u ≤ T) (wl : 3 ≤ w)\n    (pr : ∀ p ∈ P, p.Prime) (sub : ∀ D ∈ V, D ⊆ P)\n    (ne : ∀ D ∈ V, D.Nonempty)\n    (bounds : ∀ D ∈ V, u ≤ ((D.prod id:ℕ):ℝ) ∧ ((D.prod id:ℕ):ℝ) ≤ T)\n    (large : ∀ D ∈ V, ∀ h : D.Nonempty, Real.exp (2*w) ≤ (D.max' h:ℝ)) :\n    (∑ D ∈ V, 1/((D.prod id : ℕ):ℝ)) ≤\n      (14/w*(1+Real.log (T/u)))*Real.exp (∑ p ∈ P, 1/(p:ℝ))",
+    "dependencies": [
+      "Erdos708.slow_ordered_reciprocal_complements"
+    ],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_ranked_reciprocal_interval",
+    "lean_file": "Erdos708/AnalyticFiniteInputs.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§6, ordered reciprocal sum from the product and rank bounds",
+    "statement": "theorem slow_ranked_reciprocal_interval (P : Finset ℕ) (V : Finset (Finset ℕ))\n    (u T L r : ℝ) (up : 0 < u) (ut : u ≤ T) (rp : 0 < r)\n    (room : 3 ≤ L/(26*r)) (pr : ∀ p ∈ P, p.Prime)\n    (sub : ∀ D ∈ V, D ⊆ P) (ne : ∀ D ∈ V, D.Nonempty)\n    (bounds : ∀ D ∈ V, u ≤ ((D.prod id:ℕ):ℝ) ∧ ((D.prod id:ℕ):ℝ) ≤ T)\n    (rank : ∀ D ∈ V, (D.card:ℝ) ≤ r)\n    (large : ∀ D ∈ V, Real.exp (L/13) ≤ ((D.prod id:ℕ):ℝ)) :\n    (∑ D ∈ V, 1/((D.prod id : ℕ):ℝ)) ≤\n      (14/(L/(26*r))*(1+Real.log (T/u)))*Real.exp (∑ p ∈ P, 1/(p:ℝ))",
+    "dependencies": [
+      "Erdos708.slow_ordered_prime_intervals"
+    ],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_ordered_quotient_windows",
+    "lean_file": "Erdos708/AnalyticFiniteInputs.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§6, arithmetic short-intersection sieve summed over ordered pairs",
+    "statement": "theorem slow_ordered_quotient_windows (P U : Finset ℕ) (V : ℕ → Finset ℕ)\n    (T W L r : ℝ) (z : ℕ → ℕ → ℝ)\n    (wp : 2 ≤ W) (rp : 0 < r) (room : 3 ≤ L/(26*r))\n    (pr : ∀ p ∈ P, p.Prime)\n    (us : ∀ u ∈ U, 0 < u ∧ (u:ℝ) ≤ T)\n    (ord : ∀ u ∈ U, ∀ v ∈ V u, u ≤ v ∧ (v:ℝ) ≤ T)\n    (large : ∀ u ∈ U, ∀ v ∈ V u, Real.exp (L/13) ≤ (v:ℝ))\n    (fac : ∀ u ∈ U, ∀ v ∈ V u,\n      ∃ D : Finset ℕ, D ⊆ P ∧ D.Nonempty ∧ (D.card:ℝ) ≤ r ∧ D.prod id = v)\n    (zp : ∀ u ∈ U, ∀ v ∈ V u, 0 ≤ z u v)\n    (short : ∀ u ∈ U, ∀ v ∈ V u, T^2/u/v ≤ W) :\n    let H := fun u v : ℕ => T^2/u/v\n    let K := 14/(L/(26*r))*Real.exp (∑ p ∈ P, 1/(p:ℝ))\n    (∑ u ∈ U, ∑ v ∈ V u,\n      ((siftRows (Ioc ⌊z u v⌋₊ ⌊z u v + H u v⌋₊) (primesTo ⌊W⌋₊)).card:ℝ)) ≤\n      (∑ u ∈ U, 144*(T^2/u)) * (K * (1 + 1/Real.log 2))",
+    "dependencies": [
+      "Erdos708.slow_ranked_reciprocal_interval",
+      "Erdos708.slow_ordered_short_intersections",
+      "Erdos708.slow_sieve_short_upper"
+    ],
+    "status": "PENDING CI"
   }
 ]
