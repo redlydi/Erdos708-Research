@@ -1289,7 +1289,7 @@ theorem slow_sieve_real_window (U : ℕ) (z H ell : ℝ)
   refine (abs_sub_le _ ((M:ℝ)*V) _).trans (le_trans (add_le_add h (le_refl _)) ?_)
   rw [← sub_mul, abs_mul, abs_of_nonneg vp, mul_assoc (5:ℝ), ← Real.exp_add,
     show 9/10 + -90*ell = -90*d by dsimp [d]; ring]
-  change 2*Real.exp (-90*d)*((M:ℝ)*V) + |(M:ℝ)-H|*V ≤ 5*Real.exp (-90*d)*(H*V)
+  change 2*Real.exp (-90*d)*((M:ℝ)*V) + |(M:ℝ)-H| * V ≤ 5*Real.exp (-90*d)*(H*V)
   linarith only [mul_le_mul_of_nonneg_right e vp, mul_le_mul_of_nonneg_right u vp,
     mul_le_mul_of_nonneg_right v (mul_nonneg (Real.exp_pos (-90*d)).le vp)]
 
