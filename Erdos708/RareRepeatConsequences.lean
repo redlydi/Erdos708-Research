@@ -105,4 +105,78 @@ theorem tau_le_rare_repeat_power_saving (δ : ℝ) (dp : 0<δ) :
       _ ≤ K*t*(t*t) := h2
       _ ≤ _ := prod]
 
+/-- The square-family example of §4: no restriction on the prime
+factor multiplicity of the square roots. Distinct source integers
+ensure at most two occurrences of any composite root. -/
+theorem tau_le_rare_repeat_squares :
+    ∃ N : ℕ, ∀ (A : Finset ℕ) (s M : ℕ),
+      N≤M → A.Nonempty → (∀ a∈A,2≤a ∧ a≤M) →
+      (∀ a∈A,∃ u : ℕ,a=u*u) → tau A (window s M) ≤ 2*A.card-1 := by
+  classical
+  obtain ⟨N₀,cover⟩ := tau_le_rare_repeat_power_saving (1/4) (by norm_num)
+  refine ⟨max N₀ 16,?_⟩
+  intro A s M nm ne bounds square
+  obtain ⟨a₀,ha₀⟩ := ne
+  have roots (a : ℕ) : ∃ u : ℕ,a∈A→a=u*u := by
+    by_cases ha : a∈A
+    · obtain ⟨u,hu⟩ := square a ha
+      exact ⟨u,fun _=>hu⟩
+    · exact ⟨1,fun h=>(ha h).elim⟩
+  choose u hu using roots
+  have m16 : (16:ℝ)≤M := by exact_mod_cast (le_max_right N₀ 16).trans nm
+  have mp : (0:ℝ)<M := by linarith
+  have two : (2:ℝ)≤(M:ℝ)^(1/4:ℝ) := by
+    have h := Real.rpow_le_rpow (by norm_num : (0:ℝ)≤16) m16
+      (by norm_num : (0:ℝ)≤1/4)
+    have eq : (16:ℝ)^(1/4:ℝ)=2 := by
+      rw [show (16:ℝ)=(2:ℝ)^ (4:ℕ) by norm_num,
+        ← Real.rpow_natCast,← Real.rpow_mul (by norm_num : (0:ℝ)≤2)]
+      norm_num
+    rwa [eq] at h
+  apply cover A s M a₀ u u ((le_max_left N₀ 16).trans nm) ha₀ bounds hu
+  · intro a ha h hh p hp hd
+    have eq : h=u a := by simpa using hh
+    rw [eq,pow_two,← hu a ha]
+    exact Nat.le_mul_of_pos_right _ hp.pos
+  · intro h
+    let C := (compositeOccurrences A a₀ u u).filter (fun i=>splitLabel u u i=h)
+    have source (i : ℕ×Bool) (hi : i∈C) : i.1∈A :=
+      mem_of_mem_erase (mem_product.mp (mem_filter.mp (mem_filter.mp hi).1).1).1
+    have root (i : ℕ×Bool) (hi : i∈C) : u i.1=h := by
+      simpa [splitLabel] using (mem_filter.mp hi).2
+    have count : C.card≤2 := by
+      calc
+        _ ≤ (univ : Finset Bool).card := by
+          apply card_le_card_of_injOn Prod.snd
+          · intro i hi
+            exact mem_univ _
+          · intro i hi j hj eq
+            apply Prod.ext _ eq
+            calc
+              i.1 = u i.1*u i.1 := hu _ (source i hi)
+              _ = u j.1*u j.1 := by rw [root i hi,root j hj]
+              _ = j.1 := (hu _ (source j hj)).symm
+        _ = 2 := by decide
+    by_cases empty : C.Nonempty
+    · obtain ⟨i,hi⟩ := empty
+      have hs : h^2≤M := by
+        rw [← root i hi,pow_two,← hu _ (source i hi)]
+        exact (bounds _ (source i hi)).2
+      have hr : (h:ℝ)≤(M:ℝ)^(1/2:ℝ) := by
+        have b := Real.rpow_le_rpow (by positivity : (0:ℝ)≤(h:ℝ)^2)
+          (by exact_mod_cast hs) (by norm_num : (0:ℝ)≤1/2)
+        rw [← Real.rpow_natCast (h:ℝ) 2,← Real.rpow_mul (Nat.cast_nonneg h)] at b
+        norm_num at b
+        exact b
+      change (h:ℝ)*C.card≤_
+      calc
+        _ ≤ (M:ℝ)^(1/2:ℝ)*2 := mul_le_mul hr (by exact_mod_cast count)
+          (Nat.cast_nonneg _) (Real.rpow_nonneg mp.le _)
+        _ ≤ (M:ℝ)^(1/2:ℝ)*(M:ℝ)^(1/4:ℝ) :=
+          mul_le_mul_of_nonneg_left two (Real.rpow_nonneg mp.le _)
+        _ = _ := by rw [← Real.rpow_add mp]; congr 1 <;> ring
+    · have e : C=∅ := not_nonempty_iff_eq_empty.mp empty
+      change (h:ℝ)*C.card≤_
+      simp [e,Real.rpow_nonneg mp.le]
+
 end Erdos708

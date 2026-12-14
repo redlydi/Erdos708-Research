@@ -9519,5 +9519,19 @@
     "axioms": [],
     "commit": null,
     "ci_run": null
+  },
+  {
+    "id": "Erdos708.tau_le_rare_repeat_squares",
+    "lean_file": "Erdos708/RareRepeatConsequences.lean",
+    "source": "reports/01-coverings/group-deficit-and-repair.md",
+    "location": "§4, square-family example following Corollary 4.2",
+    "statement": "theorem tau_le_rare_repeat_squares :\n    ∃ N : ℕ, ∀ (A : Finset ℕ) (s M : ℕ),\n      N≤M → A.Nonempty → (∀ a∈A,2≤a ∧ a≤M) →\n      (∀ a∈A,∃ u : ℕ,a=u*u) → tau A (window s M) ≤ 2*A.card-1",
+    "dependencies": [
+      "Erdos708.tau_le_rare_repeat_power_saving"
+    ],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
   }
 ]
