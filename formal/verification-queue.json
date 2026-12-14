@@ -563,7 +563,7 @@
         "id": "group-deficit-and-repair-2",
         "result": "Group loss, independent-assignment counterexample and composite repair",
         "status": "PARTIALLY VERIFIED",
-        "remaining": "Finite actual arithmetic obstruction rows, their exact cardinality and floor lower bound, and the actual uniform product-space occupancy expectation are checked, together with the previous group deficit, repair, and finite local lemma results. Expected common-level correction, actual rare-repeat split covering, power-saving and square corollaries are new proof candidates. The prime-band scaling and final asymptotic obstruction, plus source-level semantic audit, remain."
+        "remaining": "Finite actual arithmetic obstruction rows, their exact cardinality and floor lower bound, and the actual uniform product-space occupancy expectation are checked, together with the previous group deficit, repair, and finite local lemma results. Expected common-level correction, actual rare-repeat split covering, power-saving and square corollaries are new proof candidates. The prime-band scaling and final asymptotic obstruction, plus source-level semantic audit, remain. Large-prime isolation for every balanced split is implemented as a candidate; actual bank/prime-power level instantiation and asymptotic scaling remain."
       },
       {
         "id": "growing-prime-factors-1",
@@ -1072,10 +1072,10 @@
     }
   ],
   "confirmed_checkpoint": {
-    "commit": "fe201b653bf33862c06f90c0c6d2b027d9798a61",
+    "commit": "92fbe4a4334d389c0eb3470865ae31de89d29fa1",
     "ci": "https://github.com/redlydi/Erdos708-Research/actions/runs/49227287802",
     "verified": 544,
-    "registered": 552,
+    "registered": 553,
     "coverage_counts": {
       "FORMALLY VERIFIED": 37,
       "PARTIALLY VERIFIED": 43,

@@ -379,7 +379,7 @@
       "verified_cross_module_dependencies": [],
       "kernel_transitive_node_count": 2,
       "other_verified_same_report": [],
-      "remaining": "Finite actual arithmetic obstruction rows, their exact cardinality and floor lower bound, and the actual uniform product-space occupancy expectation are checked, together with the previous group deficit, repair, and finite local lemma results. Expected common-level correction, actual rare-repeat split covering, power-saving and square corollaries are new proof candidates. The prime-band scaling and final asymptotic obstruction, plus source-level semantic audit, remain.",
+      "remaining": "Finite actual arithmetic obstruction rows, their exact cardinality and floor lower bound, and the actual uniform product-space occupancy expectation are checked, together with the previous group deficit, repair, and finite local lemma results. Expected common-level correction, actual rare-repeat split covering, power-saving and square corollaries are new proof candidates. The prime-band scaling and final asymptotic obstruction, plus source-level semantic audit, remain. Large-prime isolation for every balanced split is implemented as a candidate; actual bank/prime-power level instantiation and asymptotic scaling remain.",
       "remaining_obligation_count_rough": 5,
       "candidate_declarations": [
         "Erdos708.reserved_multiple_list_lower",
@@ -389,7 +389,8 @@
         "Erdos708.independent_group_correction_lower",
         "Erdos708.tau_le_rare_repeat_split",
         "Erdos708.tau_le_rare_repeat_power_saving",
-        "Erdos708.tau_le_rare_repeat_squares"
+        "Erdos708.tau_le_rare_repeat_squares",
+        "Erdos708.obstruction_balanced_split"
       ],
       "shared_blockers": [
         "arithmetic_transport",
