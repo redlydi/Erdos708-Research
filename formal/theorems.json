@@ -9003,5 +9003,34 @@
     ],
     "commit": "3428df2fd57ecc07cc30cbddd97b88b23f9f7a19",
     "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49214229720/job/151400794782"
+  },
+  {
+    "id": "Erdos708.group_repair_identity",
+    "lean_file": "Erdos708/GroupCompositeRepair.lean",
+    "source": "reports/01-coverings/group-deficit-and-repair.md",
+    "location": "§5 Lemma 5.1, exact LCM/GCD identity",
+    "statement": "theorem group_repair_identity (L : ℕ) (hs : List ℕ) :\n    L * hs.prod = groupRepairLcm L hs * (groupRepairFactors L hs).prod",
+    "dependencies": [],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
+  },
+  {
+    "id": "Erdos708.tau_le_group_composite_repair",
+    "lean_file": "Erdos708/GroupCompositeRepair.lean",
+    "source": "reports/01-coverings/group-deficit-and-repair.md",
+    "location": "§5 Proposition 5.2, grouped composite correction and postponed prime repair",
+    "statement": "theorem tau_le_group_composite_repair (A F : Finset ℕ) (s M : ℕ)\n    (head : ℕ → ℕ) (tail : ℕ → List ℕ) (P : List ℕ)\n    (bounds : ∀ a ∈ A, 0 < a ∧ a ≤ M) (sub : F ⊆ window s M)\n    (hhead : ∀ b ∈ F, head b ∣ b)\n    (htail : ∀ b ∈ F, ∀ c ∈ tail b, c ∣ b)\n    (source : A.prod id ∣ (∏ b ∈ F, head b * (tail b).prod) * P.prod)\n    (budget : F.card + (∑ b ∈ F, (tail b).length) + P.length ≤ 2*A.card-1)\n    (primeP : ∀ p ∈ P, p.Prime)\n    (small : ∀ b ∈ F, ∀ c ∈ groupRepairFactors (head b) (tail b),\n      0 < c ∧ (c = 1 ∨ c.Prime ∨ (2*A.card-1)*c ≤ M)) :\n    tau A (window s M) ≤ 2*A.card-1",
+    "dependencies": [
+      "Erdos708.group_repair_identity",
+      "Erdos708.interval_multiple_capacity",
+      "Erdos708.whole_window_covers",
+      "Erdos708.admissible_of_covers"
+    ],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
   }
 ]
