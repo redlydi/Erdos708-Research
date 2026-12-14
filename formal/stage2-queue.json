@@ -444,7 +444,9 @@
         "Erdos708.tau_le_bounded_prime_factors",
         "Erdos708.rank_weight_mul",
         "Erdos708.rank_weighted_divisor_bound",
-        "Erdos708.rank_weighted_harmonic_euler"
+        "Erdos708.rank_weighted_harmonic_euler",
+        "Erdos708.rank_weighted_euler_log_bound",
+        "Erdos708.rank_weighted_harmonic_bound"
       ],
       "shared_blockers": [
         "arithmetic_transport",

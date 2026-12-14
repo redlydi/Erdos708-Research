@@ -131,5 +131,77 @@ theorem rank_weighted_harmonic_euler (z : ℝ) (zp : 0<z) (zl : z<1) (M : ℕ) :
           ((div_lt_one (by exact_mod_cast (pp p hp).pos)).mpr
             (zl.trans_le (by exact_mod_cast (pp p hp).one_le))) _
 
+/-- The rank-weighted Euler product has the sharp logarithmic exponent z.
+The absolute remainder is bounded by the checked prime-log tail. -/
+theorem rank_weighted_euler_log_bound (z : ℝ) (zp : 0<z) (zl : z<1)
+    (M : ℕ) (hm : 2≤M) :
+    (∏ p∈primesTo M,(1-z/(p:ℝ))⁻¹)≤
+      exp (z*(1+log 4/log 2-log (log 2))+2/log 2) * (log (M:ℝ))^z := by
+  let P := primesTo M
+  let C := 1+log 4/log 2-log (log 2)
+  have l2 : 0<log (2:ℝ) := log_pos (by norm_num)
+  have ln : 0<log (M:ℝ) := log_pos (by exact_mod_cast (show 1<M by omega))
+  have pt (p : ℕ) (hp : p∈P) : (2:ℝ)≤p :=
+    by exact_mod_cast (mem_filter.mp hp).2.two_le
+  have fp (p : ℕ) (hp : p∈P) : 0<1-z/(p:ℝ) := by
+    have pr := pt p hp
+    have d : z/(p:ℝ)<1 := (div_lt_one (by linarith)).mpr (by linarith)
+    linarith
+  have point (p : ℕ) (hp : p∈P) :
+      log ((1-z/(p:ℝ))⁻¹)≤z*(1/(p:ℝ))+log p/((p:ℝ)*(p-1))/log 2 := by
+    have pr := pt p hp
+    have pp : 0<(p:ℝ) := by linarith
+    have pm : 0<(p:ℝ)-1 := by linarith
+    let w := z/(p:ℝ)
+    let v := 1/(p:ℝ)
+    have wp : 0≤w := by dsimp [w]; positivity
+    have wv : w≤v := div_le_div_of_nonneg_right zl.le pp.le
+    have vl : v<1 := (div_lt_one pp).mpr (by linarith)
+    have vp : 0≤v := by dsimp [v]; positivity
+    have wl : w<1 := wv.trans_lt vl
+    have hs : w^2≤v^2 := pow_le_pow_left₀ wp wv 2
+    have ratio : w^2/(1-w)≤v^2/(1-v) := by
+      apply (div_le_div_iff₀ (sub_pos.mpr wl) (sub_pos.mpr vl)).mpr
+      exact mul_le_mul hs (by linarith) (by linarith) (sq_nonneg _)
+    have eq : (1-w)⁻¹-1=w+w^2/(1-w) := by
+      field_simp [(sub_pos.mpr wl).ne'] <;> ring
+    have veq : v^2/(1-v)=1/((p:ℝ)*(p-1)) := by
+      dsimp [v]
+      have vn : (1-1/(p:ℝ))≠0 := (sub_pos.mpr vl).ne'
+      field_simp [pp.ne',pm.ne',vn] <;> ring
+    have e := log_le_sub_one_of_pos (inv_pos.mpr (sub_pos.mpr wl))
+    rw [eq] at e
+    rw [veq] at ratio
+    have l := log_le_log (by norm_num : (0:ℝ)<2) pr
+    have rem : 1/((p:ℝ)*(p-1))≤log p/((p:ℝ)*(p-1))/log 2 := by
+      apply (le_div_iff₀ l2).mpr
+      rw [div_mul_eq_mul_div,one_mul]
+      exact div_le_div_of_nonneg_right l (mul_pos pp pm).le
+    change log ((1-w)⁻¹)≤z*(1/(p:ℝ))+_
+    have weq : w=z*(1/(p:ℝ)) := by dsimp [w]; ring
+    linarith only [e,ratio,rem,weq]
+  have sum := sum_le_sum point
+  rw [sum_add_distrib,← mul_sum] at sum
+  simp only [div_eq_mul_inv,← sum_mul] at sum
+  have tail := div_le_div_of_nonneg_right (prime_log_tail M) l2.le
+  have recip := mul_le_mul_of_nonneg_left (prime_reciprocal_loglog_upper M hm) zp.le
+  have logs := log_prod P (fun p=> (1-z/(p:ℝ))⁻¹)
+    (fun p hp=>(inv_pos.mpr (fp p hp)).ne')
+  have prodp := prod_pos (fun p hp=>inv_pos.mpr (fp p hp))
+  have bd : log (∏ p∈P,(1-z/(p:ℝ))⁻¹)≤z*C+2/log 2+z*log (log M) := by
+    dsimp [C]
+    simp only [div_eq_mul_inv,← sum_mul] at tail recip logs ⊢
+    linarith only [sum,tail,recip,logs]
+  have ex := exp_le_exp.mpr bd
+  rw [exp_log prodp,exp_add,mul_comm z (log (log M)),← rpow_def_of_pos ln] at ex
+  exact ex
+
+theorem rank_weighted_harmonic_bound (z : ℝ) (zp : 0<z) (zl : z<1)
+    (M : ℕ) (hm : 2≤M) :
+    (∑ n∈window 0 M,rankWeight z n/(n:ℝ))≤
+      exp (z*(1+log 4/log 2-log (log 2))+2/log 2) * (log (M:ℝ))^z := by
+  exact (rank_weighted_harmonic_euler z zp zl M).trans
+    (rank_weighted_euler_log_bound z zp zl M hm)
+
 end
 end Erdos708
