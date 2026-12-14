@@ -66,7 +66,10 @@
         "Erdos708.joint_heavy_light_dual",
         "Erdos708.joint_arithmetic_obstruction_margins",
         "Erdos708.prime_power_band_mass_error",
-        "Erdos708.prime_power_band_mass_limit"
+        "Erdos708.prime_power_band_mass_limit",
+        "Erdos708.canonical_power_band_factorial_limit",
+        "Erdos708.canonical_power_band_rank",
+        "Erdos708.joint_canonical_fourth_order_limit"
       ],
       "verified_cross_module_dependencies": [],
       "kernel_transitive_node_count": 1,
@@ -99,15 +102,15 @@
         "Erdos708.joint_independent_exponential_moment",
         "Erdos708.joint_hinge_exponential_tail"
       ],
-      "remaining": "The finite deletion obstruction, signed analytic margin, explicit heavy/light dual law and uniform reciprocal-prime power-band limit are kernel-checked. Canonical factorial and mixed moment limits, higher prime powers and final strict separation remain.",
+      "remaining": "The exact finite deletion and independent dual laws, strict analytic margins, reciprocal-prime power-band estimates, all fixed canonical factorial moments below the exponent boundary, the exact canonical rank bound and canonical fourth-order hinge limits are checked. The independent Poisson hinge limit, higher prime-power contribution, heavy/light mixed canonical moments and final strict separation on the arithmetic geometry remain.",
       "remaining_obligation_count_rough": 2,
       "candidate_declarations": [],
       "shared_blockers": [
         "arithmetic_transport",
         "source_obstruction"
       ],
-      "without_new_research": "Original proof or existing finite reduction to be formalized; semantic audit not yet complete.",
-      "scoped_evidence": "https://github.com/redlydi/Erdos708-Research/actions/runs/49210739559/job/151389616286"
+      "without_new_research": "Complete the remaining arithmetic and independent-limit assembly; the finite laws do not alone certify the original asymptotic obstruction.",
+      "scoped_evidence": "https://github.com/redlydi/Erdos708-Research/actions/runs/49213666871/job/151398994762"
     },
     {
       "id": "erdos708-moment-projection-and-fractional-variance-2",
@@ -545,7 +548,7 @@
       "id": "erdos708-feasible-monomial-moment-duality-2",
       "source": "reports/04-certificates/erdos708-feasible-monomial-moment-duality.md",
       "location": "§§2–6",
-      "status": "PARTIALLY VERIFIED",
+      "status": "FORMALLY VERIFIED",
       "category": "C",
       "category_confidence": "provisional triage; never promotes a result",
       "checked_roots": [
@@ -557,7 +560,10 @@
         "Erdos708.ordered_stopping_parity",
         "Erdos708.ordered_mixed_certificate",
         "Erdos708.ordered_fractional_mass_certificate",
-        "Erdos708.minorant_moment_duality"
+        "Erdos708.minorant_moment_duality",
+        "Erdos708.feasible_core_normalization",
+        "Erdos708.feasible_probability_duality",
+        "Erdos708.robust_certificate_transfer"
       ],
       "verified_cross_module_dependencies": [],
       "kernel_transitive_node_count": 9,
@@ -567,18 +573,12 @@
         "Erdos708.finite_unboxed_farkas",
         "Erdos708.indexed_unboxed_farkas"
       ],
-      "remaining": "Exact unboxed moment duality, arbitrary-rank ordered stopping parity, the mixed signed-deficit certificate and the fractional-mass certificate are kernel-checked, as is the general boxed minorant duality. Core normalization and probability-law assembly await evidence.",
-      "remaining_obligation_count_rough": 1,
-      "candidate_declarations": [
-        "Erdos708.feasible_core_normalization",
-        "Erdos708.feasible_probability_duality"
-      ],
-      "shared_blockers": [
-        "finite_polynomial_certificate",
-        "source_obstruction"
-      ],
-      "without_new_research": "Original proof or existing finite reduction to be formalized; semantic audit not yet complete.",
-      "scoped_evidence": "https://github.com/redlydi/Erdos708-Research/actions/runs/49211875103/job/151393221781"
+      "remaining": "",
+      "remaining_obligation_count_rough": 0,
+      "candidate_declarations": [],
+      "shared_blockers": [],
+      "without_new_research": "The named finite group is checked: unboxed probability-law duality by empty-mask padding, ordered upper/lower certificates and their parity table at arbitrary rank, binary and mixed fractional-mass certificates, core normalization, threshold obstruction, and boxed robust duality. The arithmetic application uses the earlier conditional transport hypotheses; unrestricted mixed-price feasibility is not asserted.",
+      "scoped_evidence": "https://github.com/redlydi/Erdos708-Research/actions/runs/49214229720/job/151400794813"
     },
     {
       "id": "erdos708-interaction-repair-and-canonical-obstruction-1",
@@ -861,7 +861,7 @@
       "id": "erdos708-global-high-moment-cone-4",
       "source": "reports/04-certificates/erdos708-global-high-moment-cone.md",
       "location": "§§6–8",
-      "status": "PARTIALLY VERIFIED",
+      "status": "FORMALLY VERIFIED",
       "category": "C",
       "category_confidence": "provisional triage; never promotes a result",
       "checked_roots": [
@@ -869,7 +869,9 @@
         "Erdos708.diagonal_target_obstruction",
         "Erdos708.diagonal_general_penalty",
         "Erdos708.diagonal_general_masses",
-        "Erdos708.diagonal_general_moment_balance"
+        "Erdos708.diagonal_general_moment_balance",
+        "Erdos708.arbitrary_order_moment_obstruction",
+        "Erdos708.diagonal_general_mask_laws"
       ],
       "verified_cross_module_dependencies": [],
       "kernel_transitive_node_count": 16,
@@ -881,13 +883,12 @@
         "Erdos708.exact_moment_certificate",
         "Erdos708.high_only_certificate_equivalence"
       ],
-      "remaining": "The finite binary and diagonal obstructions, general diagonal nonnegative masses, singleton and total mass identities and penalty formula (5) are checked. The full general mask-law construction and arbitrary fixed-order family remain.",
-      "remaining_obligation_count_rough": 2,
+      "remaining": "",
+      "remaining_obligation_count_rough": 0,
       "candidate_declarations": [],
-      "shared_blockers": [
-        "source_obstruction"
-      ],
-      "without_new_research": "Original proof or existing finite reduction to be formalized; semantic audit not yet complete."
+      "shared_blockers": [],
+      "without_new_research": "All three source obstructions are checked. The arbitrary-order family uses an equivalent exchangeable Bernoulli interpolation construction rather than the original count-law nodes. The general diagonal law checks every feasible inclusion moment, exact source and target objectives and source feasibility. The original universal moment problem is not refuted.",
+      "scoped_evidence": "https://github.com/redlydi/Erdos708-Research/actions/runs/49214229720/job/151400794782"
     },
     {
       "id": "erdos708-moment-projection-and-fractional-variance-7",

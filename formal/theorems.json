@@ -8884,10 +8884,14 @@
     "dependencies": [
       "Erdos708.joint_bernoulli_inclusion"
     ],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "80c51d8c5d5196bab4ee40c94b18d61a2f9d78e7",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49213186991/job/151397453018"
   },
   {
     "id": "Erdos708.feasible_core_normalization",
@@ -8899,10 +8903,14 @@
       "Erdos708.automatic_certificate_norm",
       "Erdos708.signed_four_core_lift"
     ],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "3428df2fd57ecc07cc30cbddd97b88b23f9f7a19",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49214229720/job/151400794813"
   },
   {
     "id": "Erdos708.feasible_probability_duality",
@@ -8913,10 +8921,14 @@
     "dependencies": [
       "Erdos708.exact_moment_certificate"
     ],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "3428df2fd57ecc07cc30cbddd97b88b23f9f7a19",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49214229720/job/151400794813"
   },
   {
     "id": "Erdos708.canonical_power_band_factorial_limit",
@@ -8928,10 +8940,14 @@
       "Erdos708.prime_power_band_mass_limit",
       "Erdos708.factorial_average_bounds"
     ],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "6a78dbbdebf141a27a56b44cefcb8a24ae909252",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49213666871/job/151398994762"
   },
   {
     "id": "Erdos708.canonical_power_band_rank",
@@ -8940,10 +8956,14 @@
     "location": "§4.1–4.2, canonical arithmetic moments and strict rank",
     "statement": "theorem canonical_power_band_rank (a b : ℝ) (M n j : ℕ)\n    (mp : 1<M) (np : 0<n) (nm : n≤M) (jp : 0<j)\n    (cost : 1≤a*j) :\n    ((exactPowerBand a b M).filter (·∣n)).card<j",
     "dependencies": [],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "6a78dbbdebf141a27a56b44cefcb8a24ae909252",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49213666871/job/151398994762"
   },
   {
     "id": "Erdos708.joint_canonical_fourth_order_limit",
@@ -8955,10 +8975,14 @@
       "Erdos708.canonical_power_band_factorial_limit",
       "Erdos708.canonical_power_band_rank"
     ],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "6a78dbbdebf141a27a56b44cefcb8a24ae909252",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49213666871/job/151398994762"
   },
   {
     "id": "Erdos708.diagonal_general_mask_laws",
@@ -8971,9 +8995,13 @@
       "Erdos708.diagonal_general_moment_balance",
       "Erdos708.diagonal_general_penalty"
     ],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "3428df2fd57ecc07cc30cbddd97b88b23f9f7a19",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49214229720/job/151400794782"
   }
 ]

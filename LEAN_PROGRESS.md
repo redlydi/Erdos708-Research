@@ -499,3 +499,13 @@ The only Lean error in full CI #434 was an extra tactic after successful field s
 ## Full CI #450 and mixed certificate evidence
 
 [Full CI #450](https://github.com/redlydi/Erdos708-Research/actions/runs/49211880026) succeeded at `0c9ceb7d81f7dd5a6094ddde9f6f2fd061a6515b`, with 513 declarations and the mandatory audits. [OrderedMixed scoped CI](https://github.com/redlydi/Erdos708-Research/actions/runs/49211875103/job/151393221781) confirmed both original mixed assertions. 513/519 registered declarations are confirmed. The newly added core/probability assembly, arbitrary-order obstruction and canonical arithmetic limits remain pending; no group is promoted on these unchecked candidates.
+
+### 2026-12-14 — closure of two original finite result groups
+
+Starting checkpoint: `f9e143890dc9ce0fe63e744607824b68073bd018`, 508/510 declarations confirmed, 34 complete / 46 partial / 3 conditional / 2 open. Full aggregate CI #450 verified 513 declarations and mandatory audits at `0c9ceb7d81f7dd5a6094ddde9f6f2fd061a6515b`. All 520 registered declarations now have confirmed full or scoped evidence, with no unverified entries. Latest proof commit: `3428df2fd57ecc07cc30cbddd97b88b23f9f7a19`; its aggregate run is distinct from the scoped results.
+
+- Global High Moment Cone §§6–8: closed. General fixed-order obstruction (https://github.com/redlydi/Erdos708-Research/actions/runs/49213186991/job/151397453018), general diagonal law (https://github.com/redlydi/Erdos708-Research/actions/runs/49214229720/job/151400794782), earlier binary obstruction. The fixed-order proof uses a different analytic construction with the same conclusion; the diagonal law matches every feasible moment, not only singleton and pair checks.
+- Feasible Monomial Moment Duality §§2–6, named finite group: closed. Ordered stopping parity, mixed signed deficit, fractional mass, probability duality and core normalization (https://github.com/redlydi/Erdos708-Research/actions/runs/49214229720/job/151400794813). The robust boxed duality and conditional transfer inequality are recorded. This does not claim the unconditional arithmetic transfer for arbitrary prices or prove the open conjecture.
+- Joint Threshold Duality §§4.1–4.2 remains partial. Three canonical arithmetic declarations passed (https://github.com/redlydi/Erdos708-Research/actions/runs/49213666871/job/151398994762). Independent Poisson hinge limit, higher powers, mixed moment limits and the final arithmetic separation remain.
+
+All newly checked declarations use only propext, Classical.choice, Quot.sound. Coverage: 36 complete / 44 partial / 3 conditional / 2 open. No original reports, open targets or mandatory proof checks were removed.

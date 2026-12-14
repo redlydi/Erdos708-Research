@@ -590,7 +590,7 @@
       "id": "erdos708-feasible-monomial-moment-duality-2",
       "source": "reports/04-certificates/erdos708-feasible-monomial-moment-duality.md",
       "location": "§§2–6",
-      "status": "PARTIALLY VERIFIED",
+      "status": "FORMALLY VERIFIED",
       "verified_declarations": [
         "Erdos708.seven_label_threshold_obstruction",
         "Erdos708.cap_fourth_difference_obstruction",
@@ -600,13 +600,13 @@
         "Erdos708.ordered_stopping_parity",
         "Erdos708.ordered_mixed_certificate",
         "Erdos708.ordered_fractional_mass_certificate",
-        "Erdos708.minorant_moment_duality"
+        "Erdos708.minorant_moment_duality",
+        "Erdos708.feasible_core_normalization",
+        "Erdos708.feasible_probability_duality",
+        "Erdos708.robust_certificate_transfer"
       ],
-      "remaining": "Exact unboxed moment duality, arbitrary-rank ordered stopping parity, the mixed signed-deficit certificate and the fractional-mass certificate are kernel-checked, as is the general boxed minorant duality. Core normalization and probability-law assembly await evidence.",
-      "blocker_families": [
-        "finite_polynomial_certificate",
-        "source_obstruction"
-      ]
+      "remaining": "",
+      "blocker_families": []
     },
     {
       "id": "erdos708-global-high-moment-cone-1",
@@ -647,18 +647,18 @@
       "id": "erdos708-global-high-moment-cone-4",
       "source": "reports/04-certificates/erdos708-global-high-moment-cone.md",
       "location": "§§6–8",
-      "status": "PARTIALLY VERIFIED",
+      "status": "FORMALLY VERIFIED",
       "verified_declarations": [
         "Erdos708.unrooted_binary_obstruction",
         "Erdos708.diagonal_target_obstruction",
         "Erdos708.diagonal_general_penalty",
         "Erdos708.diagonal_general_masses",
-        "Erdos708.diagonal_general_moment_balance"
+        "Erdos708.diagonal_general_moment_balance",
+        "Erdos708.arbitrary_order_moment_obstruction",
+        "Erdos708.diagonal_general_mask_laws"
       ],
-      "remaining": "The finite binary and diagonal obstructions, general diagonal nonnegative masses, singleton and total mass identities and penalty formula (5) are checked. The full general mask-law construction and arbitrary fixed-order family remain.",
-      "blocker_families": [
-        "source_obstruction"
-      ]
+      "remaining": "",
+      "blocker_families": []
     },
     {
       "id": "erdos708-interaction-repair-and-canonical-obstruction-1",
@@ -907,9 +907,12 @@
         "Erdos708.joint_heavy_light_dual",
         "Erdos708.joint_arithmetic_obstruction_margins",
         "Erdos708.prime_power_band_mass_error",
-        "Erdos708.prime_power_band_mass_limit"
+        "Erdos708.prime_power_band_mass_limit",
+        "Erdos708.canonical_power_band_factorial_limit",
+        "Erdos708.canonical_power_band_rank",
+        "Erdos708.joint_canonical_fourth_order_limit"
       ],
-      "remaining": "The finite deletion obstruction, signed analytic margin, explicit heavy/light dual law and uniform reciprocal-prime power-band limit are kernel-checked. Canonical factorial and mixed moment limits, higher prime powers and final strict separation remain.",
+      "remaining": "The exact finite deletion and independent dual laws, strict analytic margins, reciprocal-prime power-band estimates, all fixed canonical factorial moments below the exponent boundary, the exact canonical rank bound and canonical fourth-order hinge limits are checked. The independent Poisson hinge limit, higher prime-power contribution, heavy/light mixed canonical moments and final strict separation on the arithmetic geometry remain.",
       "blocker_families": [
         "arithmetic_transport",
         "source_obstruction"
@@ -1034,7 +1037,6 @@
     "finite_polynomial_certificate": [
       "erdos708-joint-cover-33-200-1",
       "erdos708-dense-signed-four-factor-2",
-      "erdos708-feasible-monomial-moment-duality-2",
       "erdos708-moment-projection-and-fractional-variance-2",
       "erdos708-moment-projection-and-fractional-variance-6",
       "erdos708-moment-projection-and-fractional-variance-7",
@@ -1081,8 +1083,6 @@
       "erdos708-relative-prefix-compression-1",
       "erdos708-rooted-short-bank-transfer-1",
       "erdos708-dense-signed-four-factor-2",
-      "erdos708-feasible-monomial-moment-duality-2",
-      "erdos708-global-high-moment-cone-4",
       "erdos708-interaction-repair-and-canonical-obstruction-1",
       "erdos708-xor-compensation-and-low-load-1",
       "erdos708-decomposition-rigidity-1",
