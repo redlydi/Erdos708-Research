@@ -1777,7 +1777,10 @@ theorem slow_external_square_count (U M : ℕ) (up : 0 < U) :
     dsimp only [f]
     rw [← Nat.add_assoc U i 1, Nat.cast_pow, Nat.cast_add (U+i) 1, Nat.cast_one]
     have g : (0:ℝ) < ↑(U+i)+1 := by linarith
-    field_simp <;> nlinarith [Nat.cast_nonneg (α:=ℝ) M]
+    rw [div_le_iff₀ (pow_pos g 2), sub_mul, sq,
+      ← mul_assoc ((M:ℝ)/(↑(U+i)+1)), div_mul_cancel₀ _ g.ne',
+      div_mul_eq_mul_div, le_sub_iff_add_le, le_div_iff₀ h]
+    linarith only [Nat.cast_nonneg (α:=ℝ) M]
   calc
     _ ≤ (((range M).biUnion D).card:ℝ) := Nat.cast_le.mpr (card_le_card sub)
     _ ≤ ∑ i ∈ range M, ((D i).card:ℝ) := by
@@ -1965,7 +1968,7 @@ theorem slow_ranked_reciprocal_interval (P : Finset ℕ) (V : Finset (Finset ℕ
   have pos : (0:ℝ) < p := by linarith
   have le : ((D.prod id:ℕ):ℝ) ≤ (p:ℝ)^D.card := by
     rw [Nat.cast_prod, ← prod_const]
-    apply prod_le_prod
+    apply Finset.prod_le_prod
     · intro q _; exact Nat.cast_nonneg _
     · intro q hq; exact Nat.cast_le.mpr (le_max' D q hq)
   have a := (Real.le_log_iff_exp_le (pow_pos pos D.card)).mpr ((large D hd).trans le)
