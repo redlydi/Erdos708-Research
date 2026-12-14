@@ -27,29 +27,39 @@ theorem independent_list_local_lemma {ι β : Type*} [Fintype ι] [DecidableEq �
   let X : Finset Ω := univ
   let bad : (ι×ι)→Ω→Prop := fun e a=>(a e.1).val=(a e.2).val
   let N := fun e=>J.filter (edgeMeets e)
+  have memBad (U : Finset (ι×ι)) (e : ι×ι) (w : Ω) :
+      w∈badAmong X bad U e ↔ w∈avoidEvents X bad U ∧ bad e w := by
+    simp only [badAmong, mem_filter]
+  have memAvoid (U : Finset (ι×ι)) (w : Ω) :
+      w∈avoidEvents X bad U ↔ w∈X ∧ ∀ g∈U, ¬bad g w := by
+    simp only [avoidEvents, mem_filter]
   have xn : X.Nonempty := by
     choose a ha using ne
     exact ⟨fun i=>⟨a i,ha i⟩,mem_univ _⟩
   have cap (e : ι×ι) (he : e∈J) :
       ((badAmong X bad ∅ e).card:ℝ)≤p e*X.card := by
     let D := badAmong X bad ∅ e
-    let C : Finset ({b // b∈V e.1} × {b // b∈V e.2}) := univ
+    let C : Finset ({b // b∈V e.1} × {b // b∈V e.2}) :=
+      (univ : Finset {b // b∈V e.1}) ×ˢ (univ : Finset {b // b∈V e.2})
     let f : Ω × ({b // b∈V e.1} × {b // b∈V e.2}) → Ω×β :=
       fun w=>(Function.update (Function.update w.1 e.1 w.2.1) e.2 w.2.2,
         (w.1 e.1).val)
     have hin : ∀ w∈D×ˢC,f w∈X×ˢ(V e.1∩V e.2) := by
       intro w hw
-      have h := (mem_filter.mp (mem_product.mp hw).1).2
+      have h := ((memBad ∅ e w.1).mp (mem_product.mp hw).1).2
       change (w.1 e.1).val=(w.1 e.2).val at h
+      have hm : (w.1 e.1).val∈V e.2 := by
+        rw [h]
+        exact (w.1 e.2).property
       exact mem_product.mpr ⟨mem_univ _,mem_inter.mpr
-        ⟨(w.1 e.1).property,h.symm ▸ (w.1 e.2).property⟩⟩
+        ⟨(w.1 e.1).property,hm⟩⟩
     have inj : Set.InjOn f (↑(D×ˢC) : Set _) := by
       intro w hw z hz eq
       have h1 := congrArg Prod.fst eq
       have h2 := congrArg Prod.snd eq
       change (w.1 e.1).val=(z.1 e.1).val at h2
-      have wb := (mem_filter.mp (mem_product.mp hw).1).2
-      have zb := (mem_filter.mp (mem_product.mp hz).1).2
+      have wb := ((memBad ∅ e w.1).mp (mem_product.mp hw).1).2
+      have zb := ((memBad ∅ e z.1).mp (mem_product.mp hz).1).2
       change (w.1 e.1).val=(w.1 e.2).val at wb
       change (z.1 e.1).val=(z.1 e.2).val at zb
       have same : w.1=z.1 := by
@@ -71,7 +81,7 @@ theorem independent_list_local_lemma {ι β : Type*} [Fintype ι] [DecidableEq �
     have le := card_le_card_of_injOn f hin inj
     rw [card_product,card_product] at le
     have cc : C.card=(V e.1).card*(V e.2).card := by
-      simp [C,Fintype.card_prod,Fintype.card_coe]
+      simp [C,card_product,Fintype.card_coe]
     rw [cc] at le
     have rr : (D.card:ℝ)*((V e.1).card*(V e.2).card)≤
         (X.card:ℝ)*(V e.1∩V e.2).card := by exact_mod_cast le
@@ -94,17 +104,17 @@ theorem independent_list_local_lemma {ι β : Type*} [Fintype ι] [DecidableEq �
     let swap : Ω×Ω→Ω×Ω := fun w=>(mix w.1 w.2,mix w.2 w.1)
     have hin : ∀ w∈D×ˢX,swap w∈E×ˢF := by
       intro w hw
-      have hD := mem_filter.mp (mem_product.mp hw).1
-      have avoid := (mem_filter.mp hD.1).2
+      have hD := (memBad U e w.1).mp (mem_product.mp hw).1
+      have avoid := ((memAvoid U w.1).mp hD.1).2
       have hb := hD.2
       change (w.1 e.1).val=(w.1 e.2).val at hb
       apply mem_product.mpr
       constructor
-      · apply mem_filter.mpr
-        refine ⟨mem_filter.mpr ⟨mem_univ _,by simp⟩,?_⟩
+      · apply (memBad ∅ e _).mpr
+        refine ⟨(memAvoid ∅ _).mpr ⟨mem_univ _,by simp⟩,?_⟩
         change (mix w.1 w.2 e.1).val=(mix w.1 w.2 e.2).val
         simpa [mix] using hb
-      · apply mem_filter.mpr
+      · apply (memAvoid U _).mpr
         refine ⟨mem_univ _,?_⟩
         intro g hg
         have no : ¬edgeMeets e g := by
@@ -140,8 +150,14 @@ theorem independent_list_local_lemma {ι β : Type*} [Fintype ι] [DecidableEq �
       _ ≤ (p e*X.card)*F.card :=
         mul_le_mul_of_nonneg_right (cap e he) (by positivity)
       _ = _ := by ring
-  obtain ⟨w,wx,good⟩ := finite_local_lemma_sum J X bad N p xn risk
-    (fun e he=>by simpa [N,filter_filter] using localBudget e he) independence
+  have budgets (e : ι×ι) (he : e∈J) :
+      ∑ f∈(N e).filter (fun f=>f∈J),p f≤1/4 := by
+    have eq : (N e).filter (fun f=>f∈J)=N e := by
+      ext f
+      simp [N, and_assoc, and_left_comm, and_comm]
+    rw [eq]
+    exact localBudget e he
+  obtain ⟨w,wx,good⟩ := finite_local_lemma_sum J X bad N p xn risk budgets independence
   exact ⟨fun i=>(w i).val,fun i=>(w i).property,good⟩
 
 end Erdos708
