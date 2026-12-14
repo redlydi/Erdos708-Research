@@ -10102,8 +10102,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "fff0e03a07ca9b2a844a7992489f06611777630f",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49288233348"
+    "commit": "715dc0a18dbf7202c01825862ae2e3550e5de69e",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49288465040"
   },
   {
     "id": "Erdos708.tau_le_obstruction_transport_dyadic",
@@ -10120,8 +10120,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "fff0e03a07ca9b2a844a7992489f06611777630f",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49288233348"
+    "commit": "715dc0a18dbf7202c01825862ae2e3550e5de69e",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49288465040"
   },
   {
     "id": "Erdos708.profile_boundary_extension",
@@ -10130,10 +10130,14 @@
     "location": "§5 Theorem 5, smooth boundary certificate",
     "statement": "theorem profile_boundary_extension (S : Finset ℕ) (M v d : ℕ)\n    (vp : 0<v) (smooth : v.primeFactors ⊆ S)\n    (dv : d∣v) (small : d≤M) (large : M<v) :\n    ∃ m ∈ profileSmoothBoundary S M, d∣m ∧ m∣v",
     "dependencies": [],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "715dc0a18dbf7202c01825862ae2e3550e5de69e",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49288465040"
   },
   {
     "id": "Erdos708.profile_boundary_card",
@@ -10142,10 +10146,14 @@
     "location": "§5 Theorem 5, smooth boundary certificate",
     "statement": "theorem profile_boundary_card (S : Finset ℕ) (M : ℕ) :\n    (profileSmoothBoundary S M).card ≤ (profileSmoothPrefix S M).card*S.card",
     "dependencies": [],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "715dc0a18dbf7202c01825862ae2e3550e5de69e",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49288465040"
   },
   {
     "id": "Erdos708.profile_smooth_rankin",
@@ -10196,6 +10204,35 @@
     "dependencies": [
       "Erdos708.profile_mobius_coefficients",
       "Erdos708.profile_truncated_comparison"
+    ],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
+  },
+  {
+    "id": "Erdos708.interval_profile_histogram_bound",
+    "lean_file": "Erdos708/ProfileMatching.lean",
+    "source": "reports/01-coverings/erdos708-interval-transport.md",
+    "location": "§5 Theorem 5, histogram comparison and smooth-prefix cost",
+    "statement": "theorem interval_profile_histogram_bound (S : Finset ℕ) (M s : ℕ) (mp : 0<M)\n    (prime : ∀ p∈S,p.Prime) :\n    (intervalProfileLoss S M s:ℝ) ≤\n      (∑ d∈profileSmoothPrefix S M,(d.divisors.card:ℝ))+\n      ∑ m∈profileSmoothBoundary S M,\n        (1+∑ d∈profileSmoothPrefix S M,if d∣m then (d.divisors.card:ℝ) else 0)",
+    "dependencies": [
+      "Erdos708.profile_observable_discrepancy"
+    ],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
+  },
+  {
+    "id": "Erdos708.interval_profile_loss_smooth_bound",
+    "lean_file": "Erdos708/ProfileMatching.lean",
+    "source": "reports/01-coverings/erdos708-interval-transport.md",
+    "location": "§5 Theorem 5, histogram comparison and smooth-prefix cost",
+    "statement": "theorem interval_profile_loss_smooth_bound (S : Finset ℕ) (M s : ℕ)\n    (mp : 0<M) (prime : ∀ p∈S,p.Prime) (B : ℝ) (B0 : 0≤B)\n    (db : ∀ d∈profileSmoothPrefix S M,(d.divisors.card:ℝ)≤B) :\n    (intervalProfileLoss S M s:ℝ) ≤\n      ((profileSmoothPrefix S M).card:ℝ)*(B+(S.card:ℝ)*(1+2*B^2))",
+    "dependencies": [
+      "Erdos708.interval_profile_histogram_bound",
+      "Erdos708.profile_boundary_card"
     ],
     "status": "UNVERIFIED",
     "axioms": [],

@@ -83,7 +83,9 @@
       "Erdos708.obstruction_source_rounding",
       "Erdos708.tau_le_obstruction_transport_rounding",
       "Erdos708.tau_le_obstruction_transport_uniform",
-      "Erdos708.tau_le_obstruction_transport_dyadic"
+      "Erdos708.tau_le_obstruction_transport_dyadic",
+      "Erdos708.profile_boundary_extension",
+      "Erdos708.profile_boundary_card"
     ],
     "limitations": "Theorems 3, 4 (uniform real-endpoint and original dyadic obstruction estimates) and 6 are kernel checked. Theorem 5 still requires checked finite profile discrepancy, uniform smooth-number estimates and the final limit passage, with Corollary 6.1."
   },

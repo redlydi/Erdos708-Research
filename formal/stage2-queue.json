@@ -839,7 +839,9 @@
         "Erdos708.obstruction_source_rounding",
         "Erdos708.tau_le_obstruction_transport_rounding",
         "Erdos708.tau_le_obstruction_transport_uniform",
-        "Erdos708.tau_le_obstruction_transport_dyadic"
+        "Erdos708.tau_le_obstruction_transport_dyadic",
+        "Erdos708.profile_boundary_extension",
+        "Erdos708.profile_boundary_card"
       ],
       "verified_cross_module_dependencies": [
         "Erdos708.countLevel_window",
@@ -854,12 +856,12 @@
       "remaining": "Theorems 3, 4 (uniform real-endpoint and original dyadic obstruction estimates) and 6 are kernel checked. Theorem 5 still requires checked finite profile discrepancy, uniform smooth-number estimates and the final limit passage, with Corollary 6.1.",
       "remaining_obligation_count_rough": 2,
       "candidate_declarations": [
-        "Erdos708.profile_boundary_extension",
-        "Erdos708.profile_boundary_card",
         "Erdos708.profile_smooth_rankin",
         "Erdos708.profile_truncated_comparison",
         "Erdos708.profile_mobius_coefficients",
-        "Erdos708.profile_observable_discrepancy"
+        "Erdos708.profile_observable_discrepancy",
+        "Erdos708.interval_profile_histogram_bound",
+        "Erdos708.interval_profile_loss_smooth_bound"
       ],
       "shared_blockers": [
         "finite_combinatorial_assembly"
@@ -1904,9 +1906,9 @@
     }
   ],
   "latest_full_evidence": {
-    "run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49286406772",
-    "artifact_id": 16750554458,
-    "checked_commit": "a62a519b0363e0924ae27a9fbb76f08ca01b91f4",
-    "public_declarations": 578
+    "run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49288465040",
+    "artifact_id": 16751522079,
+    "checked_commit": "715dc0a18dbf7202c01825862ae2e3550e5de69e",
+    "public_declarations": 582
   }
 }

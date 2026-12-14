@@ -641,5 +641,152 @@ theorem profile_observable_discrepancy (S : Finset ℕ) (M s : ℕ) (mp : 0<M)
   intro d _
   split <;> first | exact bound d | exact le_rfl
 
+
+/-- The actual histogram loss is the discrepancy of the indicator of
+the profiles with a positive source surplus. -/
+theorem interval_profile_histogram_bound (S : Finset ℕ) (M s : ℕ) (mp : 0<M)
+    (prime : ∀ p∈S,p.Prime) :
+    (intervalProfileLoss S M s:ℝ) ≤
+      (∑ d∈profileSmoothPrefix S M,(d.divisors.card:ℝ))+
+      ∑ m∈profileSmoothBoundary S M,
+        (1+∑ d∈profileSmoothPrefix S M,if d∣m then (d.divisors.card:ℝ) else 0) := by
+  classical
+  let g := intervalProfile S
+  let W := window 0 M
+  let I := window s M
+  let V := W.image g
+  let X := fun v => (W.filter (fun b=>g b=v)).card
+  let Y := fun v => (I.filter (fun b=>g b=v)).card
+  let U := V.filter (fun v=>Y v<X v)
+  let f := fun n : ℕ => if g n∈U then (1:ℝ) else 0
+  have pe (b : ℕ) : g (profilePart S b)=g b := by
+    funext p
+    change intervalProfile S (profilePart S b) p=intervalProfile S b p
+    by_cases ps : p∈S
+    · unfold intervalProfile
+      rw [if_pos ps,profilePart_factorization S prime b p]
+      simp [intervalProfile,ps]
+    · simp [intervalProfile,ps]
+  have count (J : Finset ℕ) :
+      (∑ b∈J,f (profilePart S b)) =
+        ∑ v∈U,((J.filter (fun b=>g b=v)).card:ℝ) := by
+    let Q := J.filter (fun b=>g b∈U)
+    have maps : Q.toSet.MapsTo g U := fun b hb=>(mem_filter.mp hb).2
+    have h := card_eq_sum_card_fiberwise maps
+    have eq : Q.card=∑ v∈U,(J.filter (fun b=>g b=v)).card := by
+      rw [h]
+      apply sum_congr rfl
+      intro v hv
+      congr 1
+      ext b
+      simp only [Q,mem_filter]
+      constructor
+      · rintro ⟨⟨bj,_⟩,bv⟩
+        exact ⟨bj,bv⟩
+      · rintro ⟨bj,bv⟩
+        exact ⟨⟨bj,bv.symm ▸ hv⟩,bv⟩
+    calc
+      _ = ∑ b∈J, if g b∈U then (1:ℝ) else 0 := by
+        apply sum_congr rfl
+        intro b _
+        simp [f,pe b]
+      _ = (Q.card:ℝ) := by rw [← sum_filter]; simp [Q]
+      _ = _ := by exact_mod_cast eq
+  have loss : (intervalProfileLoss S M s:ℝ) =
+      ∑ v∈U,((X v:ℝ)-(Y v:ℝ)) := by
+    unfold intervalProfileLoss
+    rw [Nat.cast_sum]
+    change (∑ v∈V,((X v-Y v:ℕ):ℝ))=_
+    dsimp only [U]
+    rw [sum_filter]
+    apply sum_congr rfl
+    intro v _
+    by_cases h : Y v<X v
+    · rw [if_pos h,Nat.cast_sub h.le]
+    · rw [if_neg h,Nat.sub_eq_zero_of_le (le_of_not_gt h),Nat.cast_zero]
+  have h := profile_observable_discrepancy S M s mp prime f
+    (fun n=>by dsimp [f]; split <;> norm_num)
+    (fun n=>by dsimp [f]; split <;> norm_num)
+  rw [count W,count I,← sum_sub_distrib] at h
+  change |∑ v∈U,((X v:ℝ)-(Y v:ℝ))|≤_ at h
+  rw [← loss,abs_of_nonneg (Nat.cast_nonneg _)] at h
+  exact h
+
+private theorem prime_mul_divisor_card (k p : ℕ) (kp : 0<k) (pp : p.Prime) :
+    (k*p).divisors.card≤2*k.divisors.card := by
+  classical
+  have sub : (k*p).divisors⊆k.divisors ∪ (k.divisors.image (fun d=>d*p)) := by
+    intro d hd
+    have dv := Nat.dvd_of_mem_divisors hd
+    by_cases pd : p∣d
+    · obtain ⟨e,he⟩ := pd
+      have dd : e∣k := by
+        obtain ⟨u,hu⟩ := dv
+        refine ⟨u,?_⟩
+        apply Nat.eq_of_mul_eq_mul_left pp.pos
+        calc
+          p*k = k*p := Nat.mul_comm _ _
+          _ = d*u := hu
+          _ = p*(e*u) := by rw [he,Nat.mul_assoc]
+      exact mem_union.mpr (Or.inr (mem_image.mpr
+        ⟨e,Nat.mem_divisors.mpr ⟨dd,kp.ne'⟩,by rw [he,Nat.mul_comm]⟩))
+    · have cop : p.Coprime d := (pp.coprime_iff_not_dvd).mpr pd
+      have dd : d∣k := cop.symm.dvd_of_dvd_mul_right dv
+      exact mem_union.mpr (Or.inl (Nat.mem_divisors.mpr ⟨dd,kp.ne'⟩))
+  calc
+    _ ≤ (k.divisors ∪ (k.divisors.image (fun d=>d*p))).card := card_le_card sub
+    _ ≤ k.divisors.card+(k.divisors.image (fun d=>d*p)).card := card_union_le _ _
+    _ ≤ _ := by have h := card_image_le (s:=k.divisors) (f:=fun d=>d*p); omega
+
+/-- Polynomial loss bound in terms of the smooth-prefix count and a
+uniform divisor bound on its members. The extra prime in a crossing
+modulus can be arbitrarily large. -/
+theorem interval_profile_loss_smooth_bound (S : Finset ℕ) (M s : ℕ)
+    (mp : 0<M) (prime : ∀ p∈S,p.Prime) (B : ℝ) (B0 : 0≤B)
+    (db : ∀ d∈profileSmoothPrefix S M,(d.divisors.card:ℝ)≤B) :
+    (intervalProfileLoss S M s:ℝ) ≤
+      ((profileSmoothPrefix S M).card:ℝ)*(B+(S.card:ℝ)*(1+2*B^2)) := by
+  classical
+  let D := profileSmoothPrefix S M
+  let E := profileSmoothBoundary S M
+  have dsum : (∑ d∈D,(d.divisors.card:ℝ))≤(D.card:ℝ)*B := by
+    calc
+      _ ≤ ∑ _d∈D,B := sum_le_sum db
+      _ = _ := by simp
+  have msum (m : ℕ) (hm : m∈E) :
+      (∑ d∈D,if d∣m then (d.divisors.card:ℝ) else 0)≤2*B^2 := by
+    obtain ⟨mm,big⟩ := mem_filter.mp hm
+    obtain ⟨z,hz,eq⟩ := mem_image.mp mm
+    obtain ⟨hk,hp⟩ := mem_product.mp hz
+    have kp : 0<z.1 := (mem_Icc.mp (mem_filter.mp hk).1).1
+    have pp := prime z.2 hp
+    have pos : 0<m := by omega
+    let F := D.filter (·∣m)
+    have sub : F⊆m.divisors := fun d hd=>
+      Nat.mem_divisors.mpr ⟨(mem_filter.mp hd).2,pos.ne'⟩
+    have cap : (F.card:ℝ)≤2*B := by
+      have h := (card_le_card sub).trans (show m.divisors.card≤2*z.1.divisors.card by
+        rw [← eq]
+        exact prime_mul_divisor_card z.1 z.2 kp pp)
+      have hR : (F.card:ℝ)≤2*(z.1.divisors.card:ℝ) := by exact_mod_cast h
+      linarith only [hR,db z.1 hk]
+    rw [← sum_filter]
+    change (∑ d∈F,(d.divisors.card:ℝ))≤_
+    calc
+      _ ≤ ∑ _d∈F,B := sum_le_sum fun d hd=>db d (mem_filter.mp hd).1
+      _ = (F.card:ℝ)*B := by simp
+      _ ≤ _ := by
+        have h := mul_le_mul_of_nonneg_right cap B0
+        nlinarith only [h]
+  have esum : (∑ m∈E,1+∑ d∈D,if d∣m then (d.divisors.card:ℝ) else 0)≤
+      (D.card:ℝ)*(S.card:ℝ)*(1+2*B^2) := by
+    calc
+      _ ≤ ∑ _m∈E,(1+2*B^2) := sum_le_sum fun m hm=>add_le_add_left (msum m hm) 1
+      _ = (E.card:ℝ)*(1+2*B^2) := by simp
+      _ ≤ _ := mul_le_mul_of_nonneg_right (by exact_mod_cast profile_boundary_card S M) (by positivity)
+  have h := interval_profile_histogram_bound S M s mp prime
+  change (intervalProfileLoss S M s:ℝ)≤(D.card:ℝ)*(B+(S.card:ℝ)*(1+2*B^2))
+  nlinarith only [h,dsum,esum]
+
 end
 end Erdos708
