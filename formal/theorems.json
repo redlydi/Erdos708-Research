@@ -9370,5 +9370,49 @@
     "axioms": [],
     "commit": null,
     "ci_run": null
+  },
+  {
+    "id": "Erdos708.reserved_multiple_list_lower",
+    "lean_file": "Erdos708/RareRepeatPlacement.lean",
+    "source": "reports/01-coverings/group-deficit-and-repair.md",
+    "location": "§1, full lists with one reserved point",
+    "statement": "theorem reserved_multiple_list_lower (s M h b : ℕ) (hp : 0<h)\n    (space : 4*h≤M) :\n    (M:ℝ)/(2*h)≤(reservedMultipleList s M h b).card",
+    "dependencies": [],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
+  },
+  {
+    "id": "Erdos708.reserved_multiple_collision",
+    "lean_file": "Erdos708/RareRepeatPlacement.lean",
+    "source": "reports/01-coverings/group-deficit-and-repair.md",
+    "location": "§1, equation (1.5)",
+    "statement": "theorem reserved_multiple_collision (s M h k b : ℕ)\n    (mp : 0<M) (hp : 0<h) (kp : 0<k)\n    (hs : 4*h≤M) (ks : 4*k≤M) (short : h.lcm k≤M) :\n    ((reservedMultipleList s M h b ∩ reservedMultipleList s M k b).card:ℝ) ≤\n      (8*(h.gcd k:ℝ)/M)*(reservedMultipleList s M h b).card*\n        (reservedMultipleList s M k b).card",
+    "dependencies": [
+      "Erdos708.reserved_multiple_list_lower",
+      "Erdos708.count_common_multiples"
+    ],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
+  },
+  {
+    "id": "Erdos708.rare_repeat_placement",
+    "lean_file": "Erdos708/RareRepeatPlacement.lean",
+    "source": "reports/01-coverings/group-deficit-and-repair.md",
+    "location": "§4, actual conflict-free placement under rare-repeat constant",
+    "statement": "theorem rare_repeat_placement {ι : Type*} [Fintype ι] [LinearOrder ι]\n    (label : ι→ℕ) (s M b : ℕ) (K : ℝ) (mp : 0<M) (kn : 0≤K)\n    (bounds : ∀ i,0<label i ∧ 4*label i≤M)\n    (greedy : ∀ i p,p.Prime→p∣label i→(label i)^2≤M*p)\n    (mult : ∀ h : ℕ,(h:ℝ)*((univ : Finset ι).filter (fun i=>label i=h)).card≤K)\n    (small : ∀ i,K*((label i).divisors.card:ℝ)*(1+Real.log M)≤(M:ℝ)/64) :\n    ∃ a : ι→ℕ,(∀ i,a i∈reservedMultipleList s M (label i) b) ∧\n      ∀ i j,i≠j→a i=a j→(label i).Coprime (label j)",
+    "dependencies": [
+      "Erdos708.rare_repeat_gcd_budget",
+      "Erdos708.independent_list_local_lemma",
+      "Erdos708.reserved_multiple_collision",
+      "Erdos708.conflicting_lcm_le"
+    ],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
   }
 ]

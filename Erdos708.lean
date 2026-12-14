@@ -135,3 +135,4 @@ import Erdos708.FiniteLocalLemma
 import Erdos708.RareRepeatBudget
 import Erdos708.IndependentListLLL
 import Erdos708.IndependentObstruction
+import Erdos708.RareRepeatPlacement
