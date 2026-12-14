@@ -97,7 +97,8 @@ theorem tau_le_rare_repeat_power_saving (δ : ℝ) (dp : 0<δ) :
     · have hd : u i.1∣u i.1*v i.1 := dvd_mul_right _ _
       rw [← split i.1 ha] at hd
       simpa [h,splitLabel,e] using hd
-  have hm := (Nat.le_of_dvd (by have := (bounds i.1 ha).1; omega : 0<i.1) hd).trans (bounds i.1 ha).2
+  have ip : 0<i.1 := lt_of_lt_of_le (by decide : 0<2) (bounds i.1 ha).1
+  have hm := (Nat.le_of_dvd ip hd).trans (bounds i.1 ha).2
   have d := divisor h hp hm
   have h1 := mul_le_mul_of_nonneg_left d kn
   have h2 := mul_le_mul h1 logbig (by linarith only [lognonneg] : 0≤64*(1+Real.log M))
@@ -167,8 +168,9 @@ theorem tau_le_rare_repeat_squares :
         rw [← root i hi,pow_two,← hu _ (source i hi)]
         exact (bounds _ (source i hi)).2
       have hr : (h:ℝ)≤(M:ℝ)^(1/2:ℝ) := by
+        have hsR : (h:ℝ)^2≤(M:ℝ) := by exact_mod_cast hs
         have b := Real.rpow_le_rpow (by positivity : (0:ℝ)≤(h:ℝ)^2)
-          (by exact_mod_cast hs) (by norm_num : (0:ℝ)≤1/2)
+          hsR (by norm_num : (0:ℝ)≤1/2)
         rw [← Real.rpow_natCast (h:ℝ) 2,← Real.rpow_mul (Nat.cast_nonneg h)] at b
         norm_num at b
         exact b
