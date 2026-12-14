@@ -187,7 +187,7 @@ theorem feasible_probability_duality (P : Finset ℕ) (K : Finset (Finset ℕ))
         · have ne : B≠∅ := fun h=>dn.ne_empty (subset_empty.mp (h ▸ sub))
           simp [n,sub,ne]
         · simp [sub]
-      exact (sum_congr rfl fun B _=>h B).trans (by rw [Finset.sum_div])
+      exact (sum_congr rfl fun B _=>h B).trans (by simp only [div_eq_mul_inv,← sum_mul])
     · intro f f0
       have h (B : Finset ℕ) : n B*f B=(m B*f B)/T := by
         by_cases e : B=∅ <;> simp [n,e,f0,div_eq_mul_inv,mul_assoc,mul_left_comm,mul_comm]

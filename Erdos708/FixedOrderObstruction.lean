@@ -44,7 +44,7 @@ private theorem bernoulli_cap_one (P : Finset ℕ) (u : ℝ) :
       simp [h,min_eq_right n]
   change (∑ B∈P.powerset,f B*min (B.card:ℝ) 1)=_
   simp_rw [e]
-  rw [← sum_filter,show P.powerset.filter (fun B=>B≠∅)=P.powerset.erase ∅ by ext B; simp]
+  rw [← sum_filter,show P.powerset.filter (fun B=>B≠∅)=P.powerset.erase ∅ by ext B; simp [and_comm]]
   have h := add_sum_erase P.powerset f (mem_powerset.mpr (empty_subset P))
   have total := bernoulli_total P u
   have emp : f ∅=(1-u)^P.card := by simp [f,jointBernoulliMass,prod_const]
@@ -226,7 +226,8 @@ theorem arbitrary_order_moment_obstruction (k : ℕ) (kp : 1≤k) :
       by_cases h : D⊆B <;> simp [h]
     change (∑ B∈P.powerset,if D⊆B then m B/z else 0)=
       ∑ B∈P.powerset,if D⊆B then n B/z else 0
-    simp_rw [eq,Finset.sum_div,inc D ds dc]
+    simp_rw [eq]
+    simp only [div_eq_mul_inv,← sum_mul,inc D ds dc]
   · intro B bs
     have h : (B.card:ℝ)≤P.card := Nat.cast_le.mpr (card_le_card bs)
     have pn : (0:ℝ)<P.card := by simpa [P] using (show (0:ℝ)<N by exact_mod_cast Np)
@@ -238,7 +239,7 @@ theorem arbitrary_order_moment_obstruction (k : ℕ) (kp : 1≤k) :
     have eq (g : Finset ℕ→ℝ) (c : ℝ) :
         (∑ B∈P.powerset,g B/z*min (B.card:ℝ) c)=
           (∑ B∈P.powerset,g B*min (B.card:ℝ) c)/z := by
-      rw [← Finset.sum_div]
+      simp only [div_eq_mul_inv,sum_mul]
       exact sum_congr rfl fun B _=>by ring
     change (∑ B∈P.powerset,m B/z*min (B.card:ℝ) 2)<
       ∑ B∈P.powerset,n B/z*min (B.card:ℝ) 1
