@@ -22,7 +22,7 @@ theorem prime_rank_sum (n : ℕ) :
 /-- Divisor counts are bounded by two to the total prime-factor rank. -/
 theorem divisor_card_le_rank (n : ℕ) (np : 0<n) :
     n.divisors.card≤2^n.primeFactorsList.length := by
-  rw [Nat.card_divisors np.ne',← prime_rank_sum, pow_sum]
+  rw [Nat.card_divisors np.ne',← prime_rank_sum, ← prod_pow_eq_pow_sum]
   exact prod_le_prod' fun p _=>Nat.lt_two_pow_self (n.factorization p)
 
 /-- A second-moment proof of fixed-rank sparsity, using the already
@@ -70,18 +70,19 @@ theorem few_factors_second_moment (k M : ℕ) (mp : 0<M)
       intro p hp
       obtain ⟨h,dv⟩ := mem_filter.mp hp
       exact List.mem_toFinset.mpr ((Nat.mem_primeFactorsList_iff_dvd bp.ne' (pc p h)).mpr dv)
-    have count := (card_le_card sub).trans (List.toFinset_card_le.trans data.2)
+    have count := (card_le_card sub).trans ((List.toFinset_card_le b.primeFactorsList).trans data.2)
     unfold X saturationLoad
     rw [sum_boole]
     exact_mod_cast count
   have Fsub : F⊆V := by
     intro b hb
     have h := mem_Icc.mp (mem_filter.mp hb).1
-    exact mem_Ioc.mpr h
+    exact mem_Ioc.mpr ⟨by omega,by simpa using h.2⟩
   have variance : (∑ b∈V,(X b-S)^2)≤3*S*(M:ℝ) := by
     have eq : (∑ b∈V,(X b-S)^2)=
         (∑ b∈V,(X b)^2)-2*S*(∑ b∈V,X b)+(M:ℝ)*S^2 := by
-      simp_rw [sub_sq]
+      have pt (b : ℕ) : (X b-S)^2=(X b)^2-2*S*X b+S^2 := by ring
+      simp_rw [pt]
       rw [sum_add_distrib,sum_sub_distrib,← mul_sum,sum_const,nsmul_eq_mul,card]
     rw [eq]
     have l := (le_div_iff₀ mr).mp first
@@ -95,7 +96,8 @@ theorem few_factors_second_moment (k M : ℕ) (mp : 0<M)
   have point (b : ℕ) (hb : b∈F) : (S/2)^2≤(X b-S)^2 := by
     have sp : 0≤S/2 := by dsimp [S]; positivity
     have h : S/2≤S-X b := by change 2*(k:ℝ)≤S at large; linarith only [large,rank b hb]
-    simpa only [sq_sub_comm S (X b)] using (pow_le_pow_left₀ sp h 2)
+    rw [show (X b-S)^2=(S-X b)^2 by ring]
+    exact pow_le_pow_left₀ sp h 2
   have low : (F.card:ℝ)*(S/2)^2≤∑ b∈V,(X b-S)^2 := by
     calc
       _ = ∑ _b∈F,(S/2)^2 := by simp
@@ -103,8 +105,9 @@ theorem few_factors_second_moment (k M : ℕ) (mp : 0<M)
       _ ≤ _ := sum_le_sum_of_subset_of_nonneg Fsub (fun b _ _=>sq_nonneg _)
   change 0<S at pos
   change (F.card:ℝ)*S≤12*(M:ℝ)
-  apply (mul_le_mul_right₀ pos).mp
-  nlinarith only [low.trans variance]
+  by_contra! neg
+  have strict := mul_lt_mul_of_pos_right neg pos
+  nlinarith only [low.trans variance,strict]
 
 /-- Lemma 3 of bounded-prime-factors: for each fixed rank and each
 positive density tolerance, a single threshold works for all y. -/
@@ -117,18 +120,21 @@ theorem few_factors_sublinear (k : ℕ) (δ : ℝ) (dp : 0<δ) :
   filter_upwards [eventually_ge_atTop (2:ℕ),logt.eventually_ge_atTop (K+C)] with M hm hM
   let S := ∑ p∈primesTo M,1/(p:ℝ)
   have band := (abs_le.mp (prime_reciprocal_band_estimate 2 M (by decide) hm)).1
-  have nn : 0≤∑ p∈primesTo 2,1/(p:ℝ) := by positivity
+  have nn : 0≤∑ p∈primesTo 2,1/(p:ℝ) :=
+    sum_nonneg fun p _=>div_nonneg (by norm_num) (Nat.cast_nonneg p)
   have h : K≤S := by dsimp [C] at hM; dsimp [S]; linarith only [band,nn,hM]
   have sK : 2*(k:ℝ)≤S := (le_max_left _ _).trans h
   have sδ : 12/δ≤S := (le_max_right _ _).trans h
   have sp : 0<S := (by positivity : 0<12/δ).trans_le sδ
   have b := few_factors_second_moment k M (by omega) sK sp
-  apply (mul_le_mul_right₀ sp).mp
-  calc
-    _ ≤ 12*(M:ℝ) := b
-    _ ≤ (δ*S)*(M:ℝ) := mul_le_mul_of_nonneg_right
-      (by have z := (div_le_iff₀ dp).mp sδ; simpa [mul_comm] using z) (Nat.cast_nonneg _)
-    _ = _ := by ring
+  have productBound : (fewFactors k M:ℝ)*S≤(δ*(M:ℝ))*S := by
+    calc
+      _ ≤ 12*(M:ℝ) := b
+      _ ≤ (δ*S)*(M:ℝ) := mul_le_mul_of_nonneg_right
+        (by have z := (div_le_iff₀ dp).mp sδ; simpa [mul_comm] using z) (Nat.cast_nonneg _)
+      _ = _ := by ring
+  by_contra! neg
+  exact (not_lt_of_ge productBound) (mul_lt_mul_of_pos_right neg sp)
 
 end
 end Erdos708
