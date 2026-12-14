@@ -10272,10 +10272,14 @@
     "dependencies": [
       "Erdos708.prime_log_estimate"
     ],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "53932921bebeed0333c0303b074543ed03042a42",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49293097835"
   },
   {
     "id": "Erdos708.profile_divisor_subpower",
@@ -10286,10 +10290,14 @@
     "dependencies": [
       "Erdos708.divisor_count_power_bound"
     ],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "53932921bebeed0333c0303b074543ed03042a42",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49293097835"
   },
   {
     "id": "Erdos708.profile_log_subpower",
@@ -10298,10 +10306,14 @@
     "location": "§5 Theorem 5, uniform subpower estimates",
     "statement": "theorem profile_log_subpower (B ε : ℝ) (ep : 0<ε) :\n    ∀ᶠ M : ℕ in atTop, (log (M:ℝ))^B≤(M:ℝ)^ε",
     "dependencies": [],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "53932921bebeed0333c0303b074543ed03042a42",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49293097835"
   },
   {
     "id": "Erdos708.interval_profile_loss_uniform",

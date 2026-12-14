@@ -83,7 +83,7 @@ theorem interval_profile_loss_uniform (B ε : ℝ) (B1 : 1≤B) (ep : 0<ε) :
         rw [eq,← Real.rpow_add Mp]
   refine correction.trans (Real.rpow_le_rpow_of_exponent_le M1 ?_)
   dsimp [σ]
-  linarith only [de]
+  linarith only [de,ep]
 
 /-- The logarithmic number of profiles times their discrepancy is
 smaller than any prescribed positive multiple of M^α above the
@@ -175,7 +175,8 @@ theorem tau_le_profile_corollary (B η ε : ℝ) (Bmax : B<3/2)
       exact_mod_cast h.trans (Nat.sub_le _ _)
     nlinarith only [h',mul_nonneg e0 (Nat.cast_nonneg A.card),
       mul_nonneg ep.le (Nat.cast_nonneg A.card)]
-  have size' := size.trans (Real.rpow_le_rpow_of_exponent_le logM (le_max_left _ _))
+  have size' : (S.card:ℝ)≤(log (M:ℝ))^B' :=
+    size.trans (Real.rpow_le_rpow_of_exponent_le logM (le_max_left B (1:ℝ)))
   have Mp : (0:ℝ)<M := by exact_mod_cast (show 0<M by omega)
   have nc : (M:ℝ)≤(2*(A.card:ℝ))^3 := by
     have h : M≤(2*A.card)^3 := (lt_of_not_ge cube).le.trans
