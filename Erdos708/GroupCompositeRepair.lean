@@ -1,6 +1,7 @@
 import Erdos708.Placement
 import Mathlib.Data.Nat.GCD.BigOperators
 import Mathlib.Algebra.GCDMonoid.Finset
+import Mathlib.Algebra.GCDMonoid.Nat
 
 namespace Erdos708
 open Finset
@@ -309,7 +310,7 @@ private theorem group_lcm_factorization {ι : Type*} (S : Finset ι) (h : ι→�
     have rest : ∀ j∈S,h j≠0 := fun j hj=>pos j (mem_insert_of_mem hj)
     have nz : S.lcm h ≠ 0 := by
       intro z
-      obtain ⟨j,hj,e⟩ := Set.mem_image.mp ((lcm_eq_zero_iff).mp z)
+      obtain ⟨j,hj,e⟩ := (Set.mem_image h (↑S : Set ι) 0).mp ((Finset.lcm_eq_zero_iff).mp z)
       exact rest j hj e
     rw [lcm_insert,sup_insert]
     change (Nat.lcm (h i) (S.lcm h)).factorization p = _
@@ -336,16 +337,17 @@ theorem group_prime_level_deficit {ι : Type*} (S : Finset ι) (h : ι→ℕ)
       obtain ⟨i,hi⟩ := card_pos.mp jn
       obtain ⟨is,div⟩ := mem_filter.mp hi
       have le := (hp.pow_dvd_iff_le_factorization (pos i is)).mp div
-      exact mem_Icc.mpr ⟨(mem_Icc.mp jk).1,le.trans (Finset.le_sup is)⟩
+      exact mem_Icc.mpr ⟨(mem_Icc.mp jk).1,le.trans (Finset.le_sup (f:=fun i=>(h i).factorization p) is)⟩
     · intro hj
       obtain ⟨j1,jv⟩ := mem_Icc.mp hj
       refine mem_filter.mpr ⟨mem_Icc.mpr ⟨j1,jv.trans vmax⟩,?_⟩
       apply card_pos.mpr
-      by_contra none
+      apply Classical.byContradiction
+      intro noMem
       have up : v≤j-1 := by
         apply Finset.sup_le
         intro i hi
-        have no : ¬p^j∣h i := fun hd=>none ⟨i,mem_filter.mpr ⟨hi,hd⟩⟩
+        have no : ¬p^j∣h i := fun hd=>noMem ⟨i,mem_filter.mpr ⟨hi,hd⟩⟩
         have lt : (h i).factorization p<j :=
           lt_of_not_ge (fun le=>no ((hp.pow_dvd_iff_le_factorization (pos i hi)).mpr le))
         omega
