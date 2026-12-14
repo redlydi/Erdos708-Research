@@ -3,6 +3,7 @@ on:
   push:
     branches: [research/lean-formal-verification]
     paths:
+      - 'Erdos708/FeasibleAssembly.lean'
       - 'Erdos708/FixedOrderObstruction.lean'
       - 'Erdos708/OrderedMixed.lean'
       - 'Erdos708/OrderedParity.lean'
@@ -22,7 +23,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        module: [FixedOrderObstruction, OrderedMixed, OrderedParity, PrimePowerBand, UniformProjection, SelbergWeights, AnalyticFiniteInputs, JointCoverConstants]
+        module: [FeasibleAssembly, FixedOrderObstruction, OrderedMixed, OrderedParity, PrimePowerBand, UniformProjection, SelbergWeights, AnalyticFiniteInputs, JointCoverConstants]
     steps:
       - uses: actions/checkout@v4
       - uses: leanprover/lean-action@v1

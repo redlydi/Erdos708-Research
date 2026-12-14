@@ -8880,5 +8880,34 @@
     "axioms": [],
     "commit": null,
     "ci_run": null
+  },
+  {
+    "id": "Erdos708.feasible_core_normalization",
+    "lean_file": "Erdos708/FeasibleAssembly.lean",
+    "source": "reports/04-certificates/erdos708-feasible-monomial-moment-duality.md",
+    "location": "§1 and §4, exact lift of the normalized mixed certificate",
+    "statement": "theorem feasible_core_normalization (P : Finset ℕ) (x w : ℕ → ℝ) (s : ℝ)\n    (sp : 0≤s) (su : s<1) (xp : ∀ i∈P,0≤x i ∧ x i≤1)\n    (wp : ∀ i∈P,0≤w i ∧ w i≤1)\n    (a : Finset ℕ→ℝ)\n    (supp : ∀ D,a D≠0 → D.Nonempty ∧ D⊆P ∧ D.sum x≤1)\n    (upper : ∀ B⊆P,booleanValue a B≤max (B.sum (fun i=>min (w i/(1-s)) 1)-1) 0)\n    (lower : ∀ B⊆P,B.sum x≤1 →\n      max (B.sum (fun i=>min (w i/(1-s)) 1)-2) 0≤booleanValue a B) :\n    ∃ g : Finset ℕ→ℝ,\n      (∀ D,g D≠0 → D.Nonempty ∧ D⊆P ∧ D.sum x≤1) ∧\n      (∀ B⊆P,booleanValue g B≤max (s+B.sum w-1) 0) ∧\n      (∀ B⊆P,B.sum x≤1 → max (s+B.sum w-2) 0≤booleanValue g B) ∧\n      (∀ D⊆P,D.sum x≤1 → |g D|≤3^D.card)",
+    "dependencies": [
+      "Erdos708.automatic_certificate_norm",
+      "Erdos708.signed_four_core_lift"
+    ],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
+  },
+  {
+    "id": "Erdos708.feasible_probability_duality",
+    "lean_file": "Erdos708/FeasibleAssembly.lean",
+    "source": "reports/04-certificates/erdos708-feasible-monomial-moment-duality.md",
+    "location": "§2 (M), exact probability-law duality by empty-mask padding",
+    "statement": "theorem feasible_probability_duality (P : Finset ℕ) (K : Finset (Finset ℕ))\n    (sub : K⊆P.powerset) (emp : ∅∈K) (L U : Finset ℕ→ℝ)\n    (l0 : L ∅=0) (u0 : U ∅=0) :\n    (∃ a : Finset ℕ→ℝ,\n      (∀ D,a D≠0 → D∈K ∧ D.Nonempty) ∧\n      (∀ B⊆P,booleanValue a B≤U B) ∧\n      (∀ B∈K,L B≤booleanValue a B)) ↔\n    ∀ μ ν : Finset ℕ→ℝ,\n      (∀ B∈K,0≤μ B) → (∀ B∈P.powerset,0≤ν B) →\n      (∑ B∈K,μ B)=1 → (∑ B∈P.powerset,ν B)=1 →\n      (∀ D∈K,D.Nonempty →\n        (∑ B∈K,if D⊆B then μ B else 0)=∑ B∈P.powerset,if D⊆B then ν B else 0) →\n      (∑ B∈K,μ B*L B)≤∑ B∈P.powerset,ν B*U B",
+    "dependencies": [
+      "Erdos708.exact_moment_certificate"
+    ],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
   }
 ]
