@@ -564,3 +564,9 @@ Source correspondence: §2 exact prime-valuation loss (GroupLevelValuation) and 
 ### Four-prime local lemma, §§1–3
 
 The [scoped audit at 1b8866a](https://github.com/redlydi/Erdos708-Research/actions/runs/49269643146) accepted tau_le_four_prime_same_scale, tau_le_four_prime_core_assignment, core_hall_placement and four_prime_core_clique with propext, Classical.choice and Quot.sound. The full build failed in FourPrimeExpansion. Coverage remains 38 complete, 42 partial, 3 conditional and 2 open. The Hall proof uses 8D copies per modulus with D bounding the closed core degree. Each point sees at most D conflicting lists by within-core injectivity, giving the checked incidence criterion. The clique bound applies to arbitrary pair choices. Pending checks cover the uniform expansion, Theorem A and the real-scale corollary of Theorem C.
+
+### Four-prime local lemma completed
+
+[PR Lean verification](https://github.com/redlydi/Erdos708-Research/actions/runs/49271350893) and [Research CI](https://github.com/redlydi/Erdos708-Research/actions/runs/49271350952) passed for head 7fc6fff5d69f4ce95363deaa2e6168471db31a5b. The full audit covered 566 declarations, including all dependencies, with only the allowed axioms. Artifact 16741753963. Coverage is 39 complete, 41 partial, 3 conditional and 2 open.
+
+In four-prime-lll §§1–3, semiprime_uniform_rate proves A1 for all shifts and semiprime families. For Theorem A, tau_le_four_prime_degree uses a closed degree bound D = Δ + 1 and c = 1/(3456 (6 + 2 log 4)). Dividing by a core gives L with M ≤ L⁴. The extra copy absorbs the reserved point, then core_hall_placement and tau_le_four_prime_core_assignment give the exact 2n−1 bound. The clique lower bound treats every pair selector. Lemma B is tau_le_four_prime_list_criterion. For Theorem C the rare-repeat argument permits repeated factors. The real-scale theorem takes the floor of X and an integer ratio at least 2C, so the threshold depends only on C.

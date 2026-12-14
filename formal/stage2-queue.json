@@ -338,7 +338,7 @@
       "id": "four-prime-lll-1",
       "source": "reports/01-coverings/four-prime-lll.md",
       "location": "§§1–3",
-      "status": "PARTIALLY VERIFIED",
+      "status": "FORMALLY VERIFIED",
       "category": "C",
       "category_confidence": "provisional triage; never promotes a result",
       "checked_roots": [
@@ -347,23 +347,23 @@
         "Erdos708.actual_list_conflict_placement",
         "Erdos708.tau_le_four_prime_list_criterion",
         "Erdos708.tau_le_four_prime_same_scale",
+        "Erdos708.tau_le_four_prime_real_scale",
         "Erdos708.tau_le_four_prime_core_assignment",
         "Erdos708.core_hall_placement",
-        "Erdos708.four_prime_core_clique"
-      ],
-      "verified_cross_module_dependencies": [],
-      "kernel_transitive_node_count": 2,
-      "other_verified_same_report": [],
-      "remaining": "Lemma B, Theorem C at integer scales, the clique obstruction, within-core Hall lists with conflict-free placement, and final core accounting are checked. The uniform semiprime estimate and its application to Theorem A still require kernel evidence.",
-      "remaining_obligation_count_rough": 1,
-      "candidate_declarations": [
-        "Erdos708.tau_le_four_prime_real_scale",
+        "Erdos708.four_prime_core_clique",
         "Erdos708.semiprime_window_expansion",
         "Erdos708.semiprime_uniform_rate",
         "Erdos708.tau_le_four_prime_degree"
       ],
+      "verified_cross_module_dependencies": [],
+      "kernel_transitive_node_count": 2,
+      "other_verified_same_report": [],
+      "remaining": "",
+      "remaining_obligation_count_rough": 0,
+      "candidate_declarations": [],
       "shared_blockers": [],
-      "without_new_research": "Original proof or existing finite reduction to be formalized; semantic audit not yet complete."
+      "without_new_research": "Theorem A follows from the uniform semiprime estimate, Hall copies and actual list incidence. Theorem C uses the rare-repeat theorem and covers real intervals. The arbitrary-pair clique obstruction and Lemma B are also checked.",
+      "scoped_evidence": "https://github.com/redlydi/Erdos708-Research/actions/runs/49271350893"
     },
     {
       "id": "group-deficit-and-repair-2",
@@ -1883,9 +1883,9 @@
     }
   ],
   "latest_full_evidence": {
-    "run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49243353196",
-    "artifact_id": 16731120174,
-    "checked_commit": "8d0cc92d7ce212353dda496635cddd2125cc5a6b",
-    "public_declarations": 556
+    "run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49271350893",
+    "artifact_id": 16741753963,
+    "checked_commit": "7fc6fff5d69f4ce95363deaa2e6168471db31a5b",
+    "public_declarations": 566
   }
 }

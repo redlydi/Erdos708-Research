@@ -9744,10 +9744,14 @@
       "Erdos708.semiprime_hall_large_mass",
       "Erdos708.prime_count_log_bound"
     ],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "3b7940b99c5e5c492337c1b4ba27d300e6b48eb3",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49270796817"
   },
   {
     "id": "Erdos708.core_hall_placement",
@@ -9780,10 +9784,14 @@
       "Erdos708.interval_multiple_capacity",
       "Erdos708.tau_le_four_prime_core_assignment"
     ],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "7fc6fff5d69f4ce95363deaa2e6168471db31a5b",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49271350893"
   },
   {
     "id": "Erdos708.four_prime_core_clique",
@@ -9814,10 +9822,14 @@
       "Erdos708.prime_count_log_bound",
       "Erdos708.prime_reciprocal_loglog_upper"
     ],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "3b7940b99c5e5c492337c1b4ba27d300e6b48eb3",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49270796817"
   },
   {
     "id": "Erdos708.tau_le_four_prime_real_scale",
@@ -9828,9 +9840,13 @@
     "dependencies": [
       "Erdos708.tau_le_four_prime_same_scale"
     ],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "3b7940b99c5e5c492337c1b4ba27d300e6b48eb3",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49270796817"
   }
 ]
