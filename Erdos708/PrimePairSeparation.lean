@@ -33,8 +33,10 @@ theorem prime_square_clusters (ell : ℕ) :
   have cluster (S : Finset Nat.Primes) (j : ℕ) :
       (S.filter (fun p => key p=j)).card ≤ ell := by
     let T := S.filter (fun p => key p=j)
-    by_contra! h
-    obtain ⟨U,us,uc⟩ := exists_subset_card_eq (show ell≤T.card by omega)
+    apply le_of_not_gt
+    intro h
+    change ell<T.card at h
+    obtain ⟨U,us,uc⟩ := exists_subset_card_eq h.le
     let P := U.image Subtype.val
     have pc : P.card=ell := (card_image_of_injective U Subtype.val_injective).trans uc
     have pp : ∀ p ∈ P, p.Prime := by
@@ -52,19 +54,23 @@ theorem prime_square_clusters (ell : ℕ) :
       change 2^key a ≤ a.val^3 at lo
       change b.val^3 < 2^(key b+1) at hi
       rw [ka] at lo
-      rw [kb,pow_succ] at hi
+      rw [kb,show (2:ℕ)^(j+1)=2^j*2 from pow_succ _ _] at hi
       have cube : b.val^3 < 2*a.val^3 := by omega
-      by_contra! sq
+      change b.val^2 < 2*a.val^2
+      apply lt_of_not_ge
+      intro big
       have ab : a.val≤b.val := by
-        by_contra! e
-        have s := Nat.pow_le_pow_left e.le 2
-        have ap := a.prop.pos
-        nlinarith
-      have prod := Nat.mul_le_mul sq ab
-      rw [← pow_succ] at prod
-      have eq : 2*a.val^2*a.val=2*a.val^3 := by ring
-      rw [eq] at prod
-      omega
+        apply le_of_not_gt
+        intro e
+        have sqle := Nat.pow_le_pow_left e.le 2
+        have ap : 0<a.val^2 := pow_pos a.prop.pos _
+        omega
+      have prod : 2*a.val^3≤b.val^3 := by
+        calc
+          _ = (2*a.val^2)*a.val := by ring
+          _ ≤ b.val^2*b.val := Nat.mul_le_mul big ab
+          _ = _ := by ring
+      exact (not_lt_of_ge prod) cube
     exact no ⟨P,pc,pp,close⟩
   have dyadCard (S : Finset Nat.Primes) (k : ℕ) :
       (S.filter (fun p => dyad p=k)).card ≤ 3*ell := by
@@ -147,6 +153,7 @@ theorem prime_pair_cover_separation (ell : ℕ) (he : 2≤ell) :
     intro S hs U hu eq
     ext p
     have h := congrArg (fun a : ℕ => a.factorization p) eq
+    change (S.prod id).factorization p=(U.prod id).factorization p at h
     rw [pair_factorization P S pr hs p,pair_factorization P U pr hu p] at h
     by_cases a : p∈S <;> by_cases b : p∈U <;> simp_all
   have ac : A.card=ell.choose 2 := by
@@ -184,8 +191,10 @@ theorem prime_pair_cover_separation (ell : ℕ) (he : 2≤ell) :
       ⟨by simp [insert_subset,hp,hq],card_eq_two.mpr ⟨p,q,ne,rfl⟩⟩
     exact mem_image.mpr ⟨{p,q},ht,by simp [prod_insert,ne]⟩
   let c := A.prod id
-  have cp : M≤c := Nat.le_of_dvd (prod_pos (fun a ha => by have := (bounds a ha).1; omega))
-    (dvd_prod_of_mem id mA)
+  have cpos : 0<c := by
+    dsimp [c]
+    exact prod_pos (fun a ha => (show (0:ℕ)<2 by decide).trans_le (bounds a ha).1)
+  have cp : M≤c := Nat.le_of_dvd cpos (dvd_prod_of_mem id mA)
   let s := c-(M/2+1)
   have cm := (bounds M mA).1
   have hc : c∈window s M := by
@@ -249,6 +258,6 @@ theorem prime_pair_cover_separation (ell : ℕ) (he : 2≤ell) :
   have sep := central_prime_level_separation A P s M c (ell-1) an pn (by omega)
     bounds hc (dvd_rfl) (fun p hp => ⟨pr p hp,(base p hp).1,(base p hp).2⟩)
     profile other close
-  exact ⟨A,M,s,ac,mA,bounds,sep.1,by rw [sep.2,pc]; omega⟩
+  exact ⟨A,M,s,ac,mA,bounds,sep.1,by rw [sep.2,pc,show ell-1-1=ell-2 by omega]⟩
 
 end Erdos708
