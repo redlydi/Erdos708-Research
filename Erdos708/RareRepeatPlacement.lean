@@ -79,15 +79,15 @@ theorem reserved_multiple_collision (s M h k b : ℕ)
       exact mul_le_mul_of_nonneg_left prod (by positivity)
 
 set_option maxHeartbeats 900000 in
-/-- Rare repeated labels satisfy the actual local-lemma assignment
-criterion of §4, with the original constant 1/64. All placed
-composites sharing a point are pairwise coprime. -/
-theorem rare_repeat_placement {ι : Type*} [Fintype ι] [LinearOrder ι]
-    (label : ι→ℕ) (s M b : ℕ) (K : ℝ) (mp : 0<M) (kn : 0≤K)
+/-- The shared direct row criterion for bounded and growing factor rank.
+The same local lemma handles repeated numerical labels. -/
+theorem gcd_budget_placement {ι : Type*} [Fintype ι] [LinearOrder ι]
+    (label : ι→ℕ) (s M b : ℕ) (mp : 0<M)
     (bounds : ∀ i,0<label i ∧ 4*label i≤M)
     (greedy : ∀ i p,p.Prime→p∣label i→(label i)^2≤M*p)
-    (mult : ∀ h : ℕ,(h:ℝ)*((univ : Finset ι).filter (fun i=>label i=h)).card≤K)
-    (small : ∀ i,K*((label i).divisors.card:ℝ)*(1+Real.log M)≤(M:ℝ)/64) :
+    (rowBudget : ∀ i,
+      (∑ j∈(univ : Finset ι).filter (fun j=>1<(label i).gcd (label j)),
+        ((label i).gcd (label j):ℝ))≤(M:ℝ)/64) :
     ∃ a : ι→ℕ,(∀ i,a i∈reservedMultipleList s M (label i) b) ∧
       ∀ i j,i≠j→a i=a j→(label i).Coprime (label j) := by
   classical
@@ -99,14 +99,12 @@ theorem rare_repeat_placement {ι : Type*} [Fintype ι] [LinearOrder ι]
   have nn (e : ι×ι) : 0≤p e := by dsimp [p]; positivity
   have budget (i : ι) :
       (∑ j∈(univ : Finset ι).filter (fun j=>1<(label i).gcd (label j)),p (i,j))≤1/8 := by
-    have h := rare_repeat_gcd_budget (univ : Finset ι) label M (label i) K mp
-      (bounds i).1 kn (fun j _=>⟨(bounds j).1,by have := (bounds j).2; omega⟩) mult
     calc
       _ = 8*(∑ j∈(univ : Finset ι).filter (fun j=>1<(label i).gcd (label j)),
           ((label i).gcd (label j):ℝ))/M := by simp [p,div_eq_mul_inv,← sum_mul,← mul_sum]
-      _ ≤ 8*(K*((label i).divisors.card:ℝ)*(1+Real.log M))/M :=
-        div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left h (by norm_num)) mr.le
-      _ ≤ _ := (div_le_iff₀ mr).mpr (by linarith [small i])
+      _ ≤ 8*((M:ℝ)/64)/M :=
+        div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left (rowBudget i) (by norm_num)) mr.le
+      _ ≤ _ := (div_le_iff₀ mr).mpr (by linarith)
   have incident (i : ι) :
       (∑ e∈J.filter (fun e=>e.1=i∨e.2=i),p e)≤1/8 := by
     let E := J.filter (fun e=>e.1=i∨e.2=i)
@@ -201,6 +199,20 @@ theorem rare_repeat_placement {ι : Type*} [Fintype ι] [LinearOrder ι]
   rcases lt_or_gt_of_ne ij with h|h
   · exact free (i,j) (mem_filter.mpr ⟨by simp,h,gt⟩) eq
   · exact free (j,i) (mem_filter.mpr ⟨by simp,h,by rwa [Nat.gcd_comm]⟩) eq.symm
+
+/-- The original rare-repeat sufficient condition implies the direct gcd budget. -/
+theorem rare_repeat_placement {ι : Type*} [Fintype ι] [LinearOrder ι]
+    (label : ι→ℕ) (s M b : ℕ) (K : ℝ) (mp : 0<M) (kn : 0≤K)
+    (bounds : ∀ i,0<label i ∧ 4*label i≤M)
+    (greedy : ∀ i p,p.Prime→p∣label i→(label i)^2≤M*p)
+    (mult : ∀ h : ℕ,(h:ℝ)*((univ : Finset ι).filter (fun i=>label i=h)).card≤K)
+    (small : ∀ i,K*((label i).divisors.card:ℝ)*(1+Real.log M)≤(M:ℝ)/64) :
+    ∃ a : ι→ℕ,(∀ i,a i∈reservedMultipleList s M (label i) b) ∧
+      ∀ i j,i≠j→a i=a j→(label i).Coprime (label j) := by
+  apply gcd_budget_placement label s M b mp bounds greedy
+  intro i
+  exact (rare_repeat_gcd_budget (univ : Finset ι) label M (label i) K mp
+    (bounds i).1 kn (fun j _=>⟨(bounds j).1,by have := (bounds j).2; omega⟩) mult).trans (small i)
 
 /-- The finite form of Theorem 4.1 for the actual composite occurrences
 and postponed primes of a two-block split. The reserved full modulus is
@@ -358,5 +370,119 @@ theorem tau_le_rare_repeat_split (A : Finset ℕ) (s M a₀ : ℕ) (u v : ℕ→
     exact mult k
   · intro i
     exact small i.val i.property
+
+
+set_option maxHeartbeats 1500000 in
+/-- Direct two-block covering criterion for any rank, using the exact row gcd budget. -/
+theorem tau_le_gcd_budget_split (A : Finset ℕ) (s M a₀ : ℕ) (u v : ℕ→ℕ)
+    (ha₀ : a₀∈A) (large : 64≤M)
+    (bounds : ∀ a∈A,2≤a ∧ a≤M)
+    (split : ∀ a∈A,a=u a*v a)
+    (greedy : ∀ a∈A,∀ h∈[u a,v a],∀ p,p.Prime→p∣h→h^2≤a*p)
+    (rowBudget : ∀ i∈compositeOccurrences A a₀ u v,
+      (∑ j∈(compositeOccurrences A a₀ u v).filter
+        (fun j=>1<(splitLabel u v i).gcd (splitLabel u v j)),
+          ((splitLabel u v i).gcd (splitLabel u v j):ℝ))≤(M:ℝ)/64) :
+    tau A (window s M) ≤ 2*A.card-1 := by
+  classical
+  let S := (A.erase a₀) ×ˢ (univ : Finset Bool)
+  let h := splitLabel u v
+  let C := compositeOccurrences A a₀ u v
+  let R := S.filter (fun i=>(h i).Prime)
+  let P := R.toList.map h
+  have ac (i : ℕ×Bool) (hi : i∈S) : i.1∈A :=
+    mem_of_mem_erase (mem_product.mp hi).1
+  have hb (i : ℕ×Bool) (hi : i∈S) : h i∈[u i.1,v i.1] := by
+    cases e : i.2 <;> simp [h,splitLabel,e]
+  have hpos (i : ℕ×Bool) (hi : i∈S) : 0<h i := by
+    have hp : 0<u i.1*v i.1 := by
+      rw [← split i.1 (ac i hi)]
+      exact lt_of_lt_of_le (by decide : 0<2) (bounds i.1 (ac i hi)).1
+    cases e : i.2
+    · simpa [h,splitLabel,e] using Nat.pos_of_mul_pos_left hp
+    · simpa [h,splitLabel,e] using Nat.pos_of_mul_pos_right hp
+  have cg (i : ℕ×Bool) (hi : i∈C) (p : ℕ) (hp : p.Prime) (hd : p∣h i) :
+      (h i)^2≤M*p := by
+    have hs : i∈S := (mem_filter.mp hi).1
+    exact (greedy i.1 (ac i hs) (h i) (hb i hs) p hp hd).trans
+      (Nat.mul_le_mul_right p (bounds i.1 (ac i hs)).2)
+  have space (i : ℕ×Bool) (hi : i∈C) : 4*h i≤M := by
+    have data := (mem_filter.mp hi).2
+    have cube := composite_label_cube data.1 data.2 (cg i hi)
+    by_contra! bad
+    have strict : M^3 < (4*h i)^3 := Nat.pow_lt_pow_left bad (by decide)
+    have le : 64*M^2≤M^3 := by
+      calc
+        _ ≤ M*M^2 := Nat.mul_le_mul_right _ large
+        _ = _ := by ring
+    nlinarith only [cube,strict,le]
+  have dis : Disjoint C R := disjoint_left.mpr (fun i hi hr=>
+    (mem_filter.mp hi).2.2 (mem_filter.mp hr).2)
+  have cs : C⊆S := filter_subset _ _
+  have rs : R⊆S := filter_subset _ _
+  have count : C.card+R.card≤S.card := by
+    rw [← card_union_of_disjoint dis]
+    exact card_le_card (union_subset cs rs)
+  have total : S.card+1=2*A.card-1 := by
+    have ap := card_pos.mpr (show A.Nonempty from ⟨a₀,ha₀⟩)
+    simp [S,card_erase_of_mem ha₀]
+    omega
+  have prodCR : C.prod h * R.prod h = S.prod h := by
+    rw [← prod_union dis]
+    apply prod_subset (union_subset cs rs)
+    intro i hi hn
+    change h i = 1
+    by_cases le : h i ≤ 1
+    · exact Nat.le_antisymm le (Nat.succ_le_of_lt (hpos i hi))
+    · have gt : 1 < h i := lt_of_not_ge le
+      exfalso
+      by_cases prime : (h i).Prime
+      · exact hn (mem_union_right _ (mem_filter.mpr ⟨hi,prime⟩))
+      · exact hn (mem_union_left _ (mem_filter.mpr ⟨hi,gt,prime⟩))
+  have prodS : S.prod h = (A.erase a₀).prod id := by
+    unfold S
+    rw [prod_product]
+    apply prod_congr rfl
+    intro a ha
+    simpa [h,splitLabel,mul_comm] using (split a (mem_of_mem_erase ha)).symm
+  have source : A.prod id = a₀*(C.prod h)*P.prod := by
+    rw [show P.prod=R.prod h by exact prod_map_toList R h, mul_assoc,prodCR,prodS]
+    exact (mul_prod_erase A id ha₀).symm
+  have primeP : ∀ p∈P,p.Prime := by
+    intro p hp
+    obtain ⟨i,hi,rfl⟩ := List.mem_map.mp hp
+    exact (mem_filter.mp (mem_toList.mp hi)).2
+  have plen : P.length=R.card := by simp [P]
+  letI : LinearOrder C := LinearOrder.lift' (Fintype.equivFin C) (Fintype.equivFin C).injective
+  let label : C→ℕ := fun i=>h i.val
+  obtain ⟨b₀,hb₀⟩ := card_pos.mp (interval_multiple_capacity s M a₀ 1
+    (lt_of_lt_of_le (by decide : 0<2) (bounds a₀ ha₀).1) (by simpa using (bounds a₀ ha₀).2))
+  have mp : 0<M := by omega
+  have row (i : C) :
+      (∑ j∈(univ : Finset C).filter (fun j=>1<(label i).gcd (label j)),
+        ((label i).gcd (label j):ℝ))≤(M:ℝ)/64 := by
+    rw [sum_filter,show (∑ j : C, if 1<(label i).gcd (label j) then
+      ((label i).gcd (label j):ℝ) else 0) =
+      ∑ j∈C, if 1<(h i.val).gcd (h j) then ((h i.val).gcd (h j):ℝ) else 0
+      by exact sum_coe_sort C (fun j=>if 1<(h i.val).gcd (h j) then
+        ((h i.val).gcd (h j):ℝ) else 0),← sum_filter]
+    exact rowBudget i.val i.property
+  obtain ⟨point,place,cp⟩ := gcd_budget_placement label s M b₀ mp
+    (fun i=>⟨hpos i.val (cs i.property),space i.val i.property⟩)
+    (fun i p hp hd=>cg i.val i.property p hp hd) row
+  apply tau_le_coprime_assignment A s M b₀ a₀ (univ : Finset C) label point P
+    (fun a ha=>⟨lt_of_lt_of_le (by decide : 0<2) (bounds a ha).1,(bounds a ha).2⟩)
+    (mem_filter.mp hb₀).1 (mem_filter.mp hb₀).2
+  · intro i _
+    have hp := mem_erase.mp (place i)
+    exact ⟨(mem_filter.mp hp.2).1,hp.1,(mem_filter.mp hp.2).2⟩
+  · intro i _ j _ ne eq
+    exact cp i j ne eq
+  · rw [show (∏ i : C,label i)=C.prod h by exact prod_coe_sort C h]
+    exact source.dvd
+  · rw [card_univ,Fintype.card_coe C,plen]
+    omega
+  · exact primeP
+
 
 end Erdos708

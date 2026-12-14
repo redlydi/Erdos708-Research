@@ -430,7 +430,10 @@
       "other_verified_same_report": [],
       "remaining": "The uniform arithmetic count and conflict estimates with variable rank remain.",
       "remaining_obligation_count_rough": 1,
-      "candidate_declarations": [],
+      "candidate_declarations": [
+        "Erdos708.gcd_budget_placement",
+        "Erdos708.tau_le_gcd_budget_split"
+      ],
       "shared_blockers": [
         "arithmetic_transport",
         "asymptotic_uniformity",
@@ -1058,7 +1061,10 @@
       ],
       "remaining": "Still need the uniform few-factor count, conflict sum and local lemma application.",
       "remaining_obligation_count_rough": 3,
-      "candidate_declarations": [],
+      "candidate_declarations": [
+        "Erdos708.gcd_budget_placement",
+        "Erdos708.tau_le_gcd_budget_split"
+      ],
       "shared_blockers": [
         "asymptotic_uniformity"
       ],
