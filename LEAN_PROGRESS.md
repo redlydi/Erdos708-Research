@@ -618,3 +618,5 @@ Coverage: 40 formally verified, 40 partially verified, 3 conditionally verified,
 ### Bounded and growing ranks
 
 Extracted the shared direct gcd-row criterion from the existing local lemma placement. Registered two candidate roots with no change to original statements or CI. The fixed-rank sparsity and growing-rank weighted estimate will supply this criterion; group status unchanged.
+
+Fixed-rank sparsity candidate: a second-moment argument from canonical prime-divisibility counts and the verified Mertens band estimate; no new analytic assumption. Four roots registered pending CI.

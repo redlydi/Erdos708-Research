@@ -432,7 +432,11 @@
       "remaining_obligation_count_rough": 1,
       "candidate_declarations": [
         "Erdos708.gcd_budget_placement",
-        "Erdos708.tau_le_gcd_budget_split"
+        "Erdos708.tau_le_gcd_budget_split",
+        "Erdos708.prime_rank_sum",
+        "Erdos708.divisor_card_le_rank",
+        "Erdos708.few_factors_second_moment",
+        "Erdos708.few_factors_sublinear"
       ],
       "shared_blockers": [
         "arithmetic_transport",
@@ -1063,7 +1067,11 @@
       "remaining_obligation_count_rough": 3,
       "candidate_declarations": [
         "Erdos708.gcd_budget_placement",
-        "Erdos708.tau_le_gcd_budget_split"
+        "Erdos708.tau_le_gcd_budget_split",
+        "Erdos708.prime_rank_sum",
+        "Erdos708.divisor_card_le_rank",
+        "Erdos708.few_factors_second_moment",
+        "Erdos708.few_factors_sublinear"
       ],
       "shared_blockers": [
         "asymptotic_uniformity"
