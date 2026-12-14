@@ -143,3 +143,4 @@ import Erdos708.GroupLevelValuation
 import Erdos708.FourPrimeLLL
 import Erdos708.FourPrimeScale
 import Erdos708.FourPrimeCores
+import Erdos708.FourPrimeExpansion
