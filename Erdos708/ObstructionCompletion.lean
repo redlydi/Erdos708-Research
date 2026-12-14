@@ -63,6 +63,7 @@ theorem obstruction_actual_expectation (P : Finset ℕ) (T B H : ℕ)
     have mem : i.1*(d*i.2)∈A := mem_insert_of_mem h.2.2.2.1
     exact h.2.2.2.2.1.trans_le (le_sup (f:=id) mem)
   have upper : M≤T := by
+    change A.sup id ≤ T
     apply Finset.sup_le
     intro a ha
     rcases mem_insert.mp ha with rfl|ha
@@ -129,14 +130,18 @@ theorem obstruction_actual_expectation (P : Finset ℕ) (T B H : ℕ)
     exact mem_filter.mpr ⟨data.1,(rp i).2.1.trans data.2⟩
   have atom (i : S) : 1/((V i).card:ℝ)≤η := by
     have hr : (0:ℝ)<obstructionLabel i := by exact_mod_cast hpos i
-    have lo := (le_div_iff₀ (mul_pos (by norm_num : (0:ℝ)<2) hr)).mp (vlow i)
+    have lo := (div_le_iff₀ (mul_pos (by norm_num : (0:ℝ)<2) hr)).mp (vlow i)
     have hh : (obstructionLabel i:ℝ)≤H := by exact_mod_cast cap' i
     have z := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hh (by norm_num : (0:ℝ)≤2)) (vpos i).le
     apply (div_le_iff₀ (vpos i)).mpr
     dsimp [η]
     rw [div_mul_eq_mul_div]
     apply (le_div_iff₀ mpr).mpr
-    simpa [one_mul,mul_comm,mul_left_comm,mul_assoc] using lo.trans (by simpa [mul_comm,mul_left_comm,mul_assoc] using z)
+    calc
+      (1:ℝ)*M = M := one_mul _
+      _ ≤ (V i).card*(2*obstructionLabel i) := lo
+      _ = (2*obstructionLabel i)*(V i).card := by ring
+      _ ≤ (2*H)*(V i).card := z
   have ccard : C.card=B := by
     rw [card_image_of_injective _ (fun a b h=> by
       rcases lt_trichotomy a b with l|e|l
@@ -150,7 +155,7 @@ theorem obstruction_actual_expectation (P : Finset ℕ) (T B H : ℕ)
     have p := rp ⟨a,ha⟩
     have ha' := bounds _ (mem_insert_of_mem p.2.2.2.1)
     have hd : d∣a.1*(d*a.2) := p.2.1.trans (dvd_mul_left _ _)
-    exact (Nat.le_of_dvd (by omega : 0<a.1*(d*a.2)) hd).trans ha'.2
+    exact (Nat.le_of_dvd (lt_of_le_of_lt (Nat.zero_le _) p.2.2.2.2.1) hd).trans ha'.2
   have inc : C⊆L := by
     intro q hq
     obtain ⟨j,hj,rfl⟩ := mem_image.mp hq
@@ -165,7 +170,7 @@ theorem obstruction_actual_expectation (P : Finset ℕ) (T B H : ℕ)
   have common : ∀ q∈C,∀ i : S, (decide (q∣obstructionLabel i))=true := by
     intro q hq i
     obtain ⟨j,hj,rfl⟩ := mem_image.mp hq
-    exact decide_eq_true (dvd_trans (pow_dvd_pow 2 (mem_Icc.mp hj).2) (rp i).2.1)
+    exact decide_eq_true ((pow_dvd_pow 2 (mem_Icc.mp hj).2).trans (rp i).2.1)
   have est := independent_group_correction_lower V W η L C
     (by dsimp [η]; positivity) wn vne sub atom cn inc common
   dsimp only at est
