@@ -1,5 +1,6 @@
 import Erdos708.FewFactorsDensity
 import Erdos708.RareRepeatPlacement
+import Erdos708.SignedWindow
 
 namespace Erdos708
 open Finset Filter Real
@@ -197,7 +198,9 @@ theorem fixed_rank_gcd_row_budget (k : ℕ) :
       _ ≤ (t:ℝ)*(2*(fewFactors (k-1) (M/t):ℝ)) :=
         mul_le_mul_of_nonneg_left rc (Nat.cast_nonneg _)
       _ ≤ (t:ℝ)*(2*δ*((M/t:ℕ):ℝ)) :=
-        mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left r (show (0:ℝ)≤2 by norm_num)) (Nat.cast_nonneg t)
+        by
+          simpa only [mul_assoc] using
+            (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left r (show (0:ℝ)≤2 by norm_num)) (Nat.cast_nonneg t))
       _ = 2*δ*((t:ℝ)*((M/t:ℕ):ℝ)) := by ring
       _ ≤ _ := mul_le_mul_of_nonneg_left mul (show 0≤2*δ by positivity)
   refine (gcd_row_divisor_majorant C (splitLabel u v) h hp).trans ?_
@@ -232,6 +235,96 @@ theorem tau_le_bounded_prime_factors (k : ℕ) :
   exact tau_le_gcd_budget_split A s M a₀ u v ha₀ hm
     (fun a ha=>⟨(bounds a ha).1,(bounds a ha).2.1⟩) split greedy
     (row A a₀ u v bounds split greedy)
+
+/-- A positive-window product bound transports to every signed window,
+by reflection for negative windows and the singleton zero otherwise. -/
+theorem signedTau_le_of_positive_windows (A : Finset ℕ) (M : ℕ)
+    (bounds : ∀ a∈A, 0<a ∧ a≤M) (K : ℕ) (hk : 1≤K)
+    (positive : ∀ s : ℕ, tau A (window s M)≤K) (x : ℤ) :
+    signedTau A (signedWindow x M)≤K := by
+  classical
+  have lift (s : ℕ) (f : ℕ → ℤ) (inj : Function.Injective f)
+      (abs : ∀ b, (f b).natAbs=b)
+      (inside : ∀ b∈window s M, f b∈signedWindow x M) :
+      signedTau A (signedWindow x M)≤K := by
+    let I := window s M
+    have adm : Admissible A I :=
+      admissible_of_covers (fun a ha=>(bounds a ha).1.ne')
+        (fun b hb=>by have h := (mem_Ioc.mp hb).1; omega)
+        (fun a ha=>(bounds a ha).2) (whole_window_covers s bounds)
+    have ex : (sizes I (Admissible A)).Nonempty :=
+      ⟨I.card,I,Finset.Subset.rfl,adm,rfl⟩
+    obtain ⟨B,sub,ba,card⟩ := Nat.sInf_mem ex
+    have subset : B.image f ⊆ signedWindow x M := by
+      intro b hb
+      obtain ⟨a,ha,rfl⟩ := mem_image.mp hb
+      exact inside a (sub ha)
+    have sa : signedAdmissible A (B.image f) := by
+      let absHom : ℤ →* ℕ :=
+        { toFun := Int.natAbs, map_one' := rfl, map_mul' := Int.natAbs_mul }
+      have target : (∏ b ∈ B.image f,b).natAbs = ∏ b∈B.image f,b.natAbs :=
+        map_prod absHom id (B.image f)
+      have src : (∏ a∈A,(a:ℤ)).natAbs = ∏ a∈A,a := by
+        rw [show (∏ a∈A,(a:ℤ)) = ((∏ a∈A,a : ℕ):ℤ) by push_cast; rfl,
+          Int.natAbs_natCast]
+      unfold signedAdmissible
+      rw [← Int.natAbs_dvd_natAbs,src,target,Finset.prod_image (fun a _ b _ e=>inj e)]
+      simpa only [abs] using ba
+    exact (Nat.sInf_le (s := {k : ℕ | ∃ B ⊆ signedWindow x M,
+      signedAdmissible A B ∧ B.card=k})
+      ⟨B.image f,subset,sa,(card_image_of_injective B inj).trans card⟩).trans (positive s)
+  by_cases hz : (0:ℤ)∈signedWindow x M
+  · have h : signedTau A (signedWindow x M)≤1 := by
+      apply Nat.sInf_le
+      exact ⟨{0},singleton_subset_iff.mpr hz,by simp [signedAdmissible],by simp⟩
+    exact h.trans hk
+  by_cases hx : 0≤x
+  · let s := x.toNat
+    have sx : (s:ℤ)=x := Int.toNat_of_nonneg hx
+    apply lift s (fun b=> (b:ℤ)) (fun a b e=>by exact_mod_cast e)
+      Int.natAbs_natCast
+    intro b hb
+    have h := mem_Ioc.mp hb
+    apply mem_Ioc.mpr
+    omega
+  · have he : x+(M:ℤ)<0 := by
+      by_contra! h
+      exact hz (mem_Ioc.mpr ⟨by omega,h⟩)
+    let s := (-x-(M:ℤ)-1).toNat
+    have sx : (s:ℤ)=-x-(M:ℤ)-1 := Int.toNat_of_nonneg (by omega)
+    apply lift s (fun b=> -(b:ℤ)) (fun a b e=>by omega)
+      (fun b=>by simp)
+    intro b hb
+    have h := mem_Ioc.mp hb
+    apply mem_Ioc.mpr
+    omega
+
+/-- The fixed-rank theorem for every interval of M consecutive integers. -/
+theorem signedTau_le_bounded_prime_factors (k : ℕ) :
+    ∀ᶠ M : ℕ in atTop, ∀ (A : Finset ℕ) (x : ℤ), A.Nonempty →
+      (∀ a∈A,2≤a ∧ a≤M ∧ a.primeFactorsList.length≤k) →
+      signedTau A (signedWindow x M)≤2*A.card-1 := by
+  filter_upwards [tau_le_bounded_prime_factors k] with M h
+  intro A x ne bounds
+  have n := card_pos.mpr ne
+  exact signedTau_le_of_positive_windows A M
+    (fun a ha=>⟨by have := (bounds a ha).1; omega,(bounds a ha).2.1⟩)
+    (2*A.card-1) (by omega) (fun s=>h A s ne bounds) x
+
+/-- The same bound for all sufficiently large source cardinalities. -/
+theorem signedTau_le_bounded_prime_factors_large_card (k : ℕ) :
+    ∃ N : ℕ, ∀ (A : Finset ℕ) (M : ℕ) (x : ℤ), A.Nonempty →
+      N≤A.card →
+      (∀ a∈A,2≤a ∧ a≤M ∧ a.primeFactorsList.length≤k) →
+      signedTau A (signedWindow x M)≤2*A.card-1 := by
+  obtain ⟨N,hN⟩ := eventually_atTop.1 (signedTau_le_bounded_prime_factors k)
+  refine ⟨N,?_⟩
+  intro A M x ne large bounds
+  have sub : A ⊆ Icc 2 M := fun a ha=>mem_Icc.mpr
+    ⟨(bounds a ha).1,(bounds a ha).2.1⟩
+  have hc := card_le_card sub
+  have cm : (Icc 2 M).card≤M := by simp; omega
+  exact hN M (large.trans (hc.trans cm)) A x ne bounds
 
 end
 end Erdos708

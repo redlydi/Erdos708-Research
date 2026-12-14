@@ -10564,10 +10564,14 @@
     "location": "§§3–4, rank-weighted arithmetic inputs",
     "statement": "theorem rank_weight_mul (z : ℝ) (m n : ℕ) :\n    rankWeight z (m*n)=rankWeight z m*rankWeight z n",
     "dependencies": [],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "d3bcec114da21b39859cefdd15a7a65bebe1e37d",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49305260967"
   },
   {
     "id": "Erdos708.rank_weighted_divisor_bound",
@@ -10576,10 +10580,14 @@
     "location": "§§3–4, rank-weighted arithmetic inputs",
     "statement": "theorem rank_weighted_divisor_bound (z : ℝ) (zp : 0≤z) (n : ℕ) (np : 0<n) :\n    (∑ d∈n.divisors,rankWeight z d)≤(1+z)^n.primeFactorsList.length",
     "dependencies": [],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "d3bcec114da21b39859cefdd15a7a65bebe1e37d",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49305260967"
   },
   {
     "id": "Erdos708.rank_weighted_harmonic_euler",
@@ -10588,10 +10596,14 @@
     "location": "§§3–4, rank-weighted arithmetic inputs",
     "statement": "theorem rank_weighted_harmonic_euler (z : ℝ) (zp : 0<z) (zl : z<1) (M : ℕ) :\n    (∑ n∈window 0 M,rankWeight z n/(n:ℝ))≤\n      ∏ p∈primesTo M,(1-z/(p:ℝ))⁻¹",
     "dependencies": [],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "d3bcec114da21b39859cefdd15a7a65bebe1e37d",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49305260967"
   },
   {
     "id": "Erdos708.rank_weighted_euler_log_bound",
@@ -10600,10 +10612,14 @@
     "location": "§3, weighted Euler product",
     "statement": "theorem rank_weighted_euler_log_bound (z : ℝ) (zp : 0<z) (zl : z<1)\n    (M : ℕ) (hm : 2≤M) :\n    (∏ p∈primesTo M,(1-z/(p:ℝ))⁻¹)≤\n      exp (z*(1+log 4/log 2-log (log 2))+2/log 2) * (log (M:ℝ))^z",
     "dependencies": [],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "d3bcec114da21b39859cefdd15a7a65bebe1e37d",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49305260967"
   },
   {
     "id": "Erdos708.rank_weighted_harmonic_bound",
@@ -10612,10 +10628,14 @@
     "location": "§3, weighted Euler product",
     "statement": "theorem rank_weighted_harmonic_bound (z : ℝ) (zp : 0<z) (zl : z<1)\n    (M : ℕ) (hm : 2≤M) :\n    (∑ n∈window 0 M,rankWeight z n/(n:ℝ))≤\n      exp (z*(1+log 4/log 2-log (log 2))+2/log 2) * (log (M:ℝ))^z",
     "dependencies": [],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "d3bcec114da21b39859cefdd15a7a65bebe1e37d",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49305260967"
   },
   {
     "id": "Erdos708.rank_weighted_mangoldt_bound",
@@ -10624,10 +10644,14 @@
     "location": "§3, weighted logarithmic mean",
     "statement": "theorem rank_weighted_mangoldt_bound (z : ℝ) (zp : 0<z) (zl : z<1) (M : ℕ) :\n    (∑ n∈window 0 M,rankWeight z n*Λ n)≤(M:ℝ)*log 4/(1-z)",
     "dependencies": [],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "d3bcec114da21b39859cefdd15a7a65bebe1e37d",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49305260967"
   },
   {
     "id": "Erdos708.rank_weighted_log_sum",
@@ -10636,10 +10660,14 @@
     "location": "§3, weighted logarithmic mean (3.3)",
     "statement": "theorem rank_weighted_log_sum (z : ℝ) (zp : 0<z) (zl : z<1) (M : ℕ) :\n    (∑ n∈window 0 M,rankWeight z n*log (n:ℝ))≤\n      (log 4/(1-z))*(M:ℝ)*(∑ n∈window 0 M,rankWeight z n/(n:ℝ))",
     "dependencies": [],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "d3bcec114da21b39859cefdd15a7a65bebe1e37d",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49305260967"
   },
   {
     "id": "Erdos708.rank_few_factors_log_bound",
@@ -10651,6 +10679,42 @@
       "Erdos708.rank_weighted_log_sum",
       "Erdos708.rank_weighted_harmonic_bound"
     ],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
+  },
+  {
+    "id": "Erdos708.signedTau_le_of_positive_windows",
+    "lean_file": "Erdos708/PrimeRankCover.lean",
+    "source": "reports/01-coverings/bounded-prime-factors.md",
+    "location": "§§4–6, integer interval transport and cardinality corollary",
+    "statement": "theorem signedTau_le_of_positive_windows (A : Finset ℕ) (M : ℕ)\n    (bounds : ∀ a∈A, 0<a ∧ a≤M) (K : ℕ) (hk : 1≤K)\n    (positive : ∀ s : ℕ, tau A (window s M)≤K) (x : ℤ) :\n    signedTau A (signedWindow x M)≤K",
+    "dependencies": [],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
+  },
+  {
+    "id": "Erdos708.for",
+    "lean_file": "Erdos708/PrimeRankCover.lean",
+    "source": "reports/01-coverings/bounded-prime-factors.md",
+    "location": "§§4–6, integer interval transport and cardinality corollary",
+    "statement": "theorem for every interval of M consecutive integers. -/\ntheorem signedTau_le_bounded_prime_factors (k : ℕ) :\n    ∀ᶠ M : ℕ in atTop, ∀ (A : Finset ℕ) (x : ℤ), A.Nonempty →\n      (∀ a∈A,2≤a ∧ a≤M ∧ a.primeFactorsList.length≤k) →\n      signedTau A (signedWindow x M)≤2*A.card-1",
+    "dependencies": [],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
+  },
+  {
+    "id": "Erdos708.signedTau_le_bounded_prime_factors_large_card",
+    "lean_file": "Erdos708/PrimeRankCover.lean",
+    "source": "reports/01-coverings/bounded-prime-factors.md",
+    "location": "§§4–6, integer interval transport and cardinality corollary",
+    "statement": "theorem signedTau_le_bounded_prime_factors_large_card (k : ℕ) :\n    ∃ N : ℕ, ∀ (A : Finset ℕ) (M : ℕ) (x : ℤ), A.Nonempty →\n      N≤A.card →\n      (∀ a∈A,2≤a ∧ a≤M ∧ a.primeFactorsList.length≤k) →\n      signedTau A (signedWindow x M)≤2*A.card-1",
+    "dependencies": [],
     "status": "UNVERIFIED",
     "axioms": [],
     "commit": null,

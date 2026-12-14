@@ -264,9 +264,16 @@
     "declarations": [
       "Erdos708.prime_factor_split",
       "Erdos708.gcd_budget_placement",
-      "Erdos708.tau_le_gcd_budget_split"
+      "Erdos708.tau_le_gcd_budget_split",
+      "Erdos708.rank_weight_mul",
+      "Erdos708.rank_weighted_divisor_bound",
+      "Erdos708.rank_weighted_harmonic_euler",
+      "Erdos708.rank_weighted_euler_log_bound",
+      "Erdos708.rank_weighted_harmonic_bound",
+      "Erdos708.rank_weighted_mangoldt_bound",
+      "Erdos708.rank_weighted_log_sum"
     ],
-    "limitations": "The exact shared row-conflict local lemma and two-block cover are checked. Remaining: weighted rank count, growing-rank conflict budget, exceptional rows and forest compensation."
+    "limitations": "Weighted Euler product and logarithmic mean are kernel checked. Remaining: uniform lower-tail bound, growing-rank conflict budget, exceptional rows and forest compensation."
   },
   {
     "id": "Erdos708-report-2026-11-26-1",
