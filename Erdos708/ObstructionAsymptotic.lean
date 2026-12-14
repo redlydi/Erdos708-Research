@@ -92,7 +92,9 @@ theorem independent_assignment_obstruction :
   have logs : Real.log (Real.log ((x^15:ℕ):ℝ))-
       Real.log (Real.log ((x^13:ℕ):ℝ)) = a := by
     push_cast
-    rw [Real.log_pow,Real.log_pow,Real.log_mul (by norm_num : (15:ℝ)≠0) lx.ne',
+    rw [Real.log_pow,Real.log_pow]
+    norm_num only [Nat.cast_ofNat]
+    rw [Real.log_mul (by norm_num : (15:ℝ)≠0) lx.ne',
       Real.log_mul (by norm_num : (13:ℝ)≠0) lx.ne']
     dsimp [a]
     rw [Real.log_div (by norm_num : (15:ℝ)≠0) (by norm_num : (13:ℝ)≠0)]
@@ -221,7 +223,8 @@ theorem independent_assignment_obstruction :
       simpa only [div_mul_eq_mul_div] using (show (2*(H:ℝ)/M)*N/2≤N/(4*D) by
         calc
           _ = ((H:ℝ)/M)*N := by ring
-          _ ≤ _ := by simpa [div_mul_eq_mul_div,mul_comm] using q)
+          _ ≤ (1/(4*D))*(N:ℝ) := q
+          _ = _ := by ring)
     have eq2 : (N:ℝ)/(2*D)=2*(N/(4*D)) := by ring
     linarith only [first,eta,eq2]
   have br : (0:ℝ)≤(B:ℝ)-1 := by exact sub_nonneg.mpr (by exact_mod_cast (show 1≤B by dsimp [B]; omega))
@@ -235,7 +238,7 @@ theorem independent_assignment_obstruction :
     dsimp [T] at h
     push_cast at h
     rw [Real.log_pow,lp] at h
-    linarith
+    simpa only [Nat.cast_ofNat,mul_assoc] using h
   have logn : 0≤Real.log M := Real.log_nonneg (by exact_mod_cast (show 1≤M by omega))
   have bbig : Real.log M/(20*Real.log 2)≤(B:ℝ)-1 := by
     apply (div_le_iff₀ (by positivity : 0<20*Real.log 2)).mpr
@@ -265,9 +268,13 @@ theorem independent_assignment_obstruction :
   have e15 : x^15=2^(15*k) := by dsimp [x]; rw [← pow_mul,Nat.mul_comm]
   have e20 : T=2^(20*k) := by dsimp [T,x]; rw [← pow_mul,Nat.mul_comm]
   have ep' : P=primesTo (2^(15*k)) \ primesTo (2^(13*k)) := by simp [P,e13,e15]
+  have nA : N ≤ A.card := by
+    change A.card = N+1 at ac
+    rw [ac]
+    exact Nat.le_succ N
   have result : R≤M ∧ R≤A.card ∧ A.Nonempty ∧ (∀ a∈A,2≤a ∧ a≤M) ∧
     (A.card:ℝ)≤ε*M ∧ (1/(160*D*Real.log 2))*(A.card:ℝ)*Real.log M≤obstructionExpectation P T B :=
-    ⟨kR.trans (kx.trans mX),kR.trans (kx.trans ((show x≤N by exact_mod_cast nx).trans (by omega))),⟨3,mem_insert_self ..⟩,ab,sparsity,final⟩
+    ⟨kR.trans (kx.trans mX),kR.trans (kx.trans ((show x≤N by exact_mod_cast nx).trans nA)),⟨3,mem_insert_self ..⟩,ab,sparsity,final⟩
   simpa only [A,M,B,ep',e20] using result
 
 end
