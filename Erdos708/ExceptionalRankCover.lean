@@ -42,7 +42,7 @@ private theorem paired_block_product (M k d : ℕ) (R : List ℕ)
           omega
         by_cases dz : d=0
         · subst d
-          simp only [pow_one,List.prod_cons]
+          simp only [Nat.zero_add,pow_one,List.prod_cons]
           have pp : 0<S.prod := Nat.pos_of_ne_zero (group_repair_list_nonzero S sp)
           calc
             _ < k*(x*y) := first
@@ -165,7 +165,7 @@ theorem tau_le_exceptional_rank_repair (A G : Finset ℕ) (M s D : ℕ)
 
 /-- The original logarithmic ceiling supplies the exact integer
 power certificate needed by the exceptional-row theorem. -/
-def exceptionalRankD (M K : ℕ) : ℕ :=
+noncomputable def exceptionalRankD (M K : ℕ) : ℕ :=
   Nat.ceil (Real.log (M:ℝ)/Real.log ((M:ℝ)/(K:ℝ)))
 
 theorem exceptional_rank_ceiling_power (M K : ℕ) (kp : 0<K) (large : K<M) :

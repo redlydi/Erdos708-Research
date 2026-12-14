@@ -624,3 +624,8 @@ Fixed-rank sparsity candidate: a second-moment argument from canonical prime-div
 Full Lean CI #712 (https://github.com/redlydi/Erdos708-Research/actions/runs/49298215747) passed all 597 roots, including gcd_budget_placement and tau_le_gcd_budget_split, with the standard three axioms. Artifact 16759485354. The later fixed-rank sparsity and arithmetic row-budget roots are registered candidates. Registry 597/606; no group promoted.
 
 Growing-rank shared inputs: multiplicativity of z^Omega, weighted divisor product and finite harmonic Euler product. Three candidate roots; the weighted logarithmic mean and full growing-rank application remain.
+
+## Source-only verification checkpoint (2026-12-14)
+
+- CI #752 independently checked the ten pending declarations listed in the register at 3ee8945fdffee16a529593f2cb9d6c3d07925662; full build failed in growing-rank and exceptional-rank modules. Fixed-rank Theorem 1 and its large-cardinality consequence now have complete statement evidence. The previous sparsity proof uses a second-moment argument rather than the written induction; this is explicitly recorded as a proof-route difference.
+- Original 46-report scope frozen; original-result completion is the metric. Remaining work is formalization only. Technical repairs to existing pending proofs do not count as new mathematical results.

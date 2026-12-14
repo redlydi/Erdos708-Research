@@ -123,12 +123,12 @@ theorem growing_rank_weighted_row (z : ℝ) (zp : 0<z) (zl : z<1)
         z^(k-t.primeFactorsList.length))*L*rankWeight z t := by rw [rankpow]; ring
       _ ≤ 2*(t:ℝ)*((fewFactors (k-t.primeFactorsList.length) q:ℝ)*
         z^(k-t.primeFactorsList.length))*(4*log (q:ℝ))*rankWeight z t := by
-        gcongr
+        gcongr <;> exact wp t
       _ = 8*(t:ℝ)*((fewFactors (k-t.primeFactorsList.length) q:ℝ)*
         z^(k-t.primeFactorsList.length)*log (q:ℝ))*rankWeight z t := by ring
-      _ ≤ 8*(t:ℝ)*(K*(q:ℝ)*(log (q:ℝ))^z)*rankWeight z t := by gcongr
+      _ ≤ 8*(t:ℝ)*(K*(q:ℝ)*(log (q:ℝ))^z)*rankWeight z t := by gcongr <;> exact wp t
       _ = 8*K*((t:ℝ)*(q:ℝ))*(log (q:ℝ))^z*rankWeight z t := by ring
-      _ ≤ _ := by gcongr
+      _ ≤ _ := by gcongr <;> exact wp t
   have major := gcd_row_divisor_majorant C (splitLabel u v) h hp
   have divisor : (∑ t∈D,rankWeight z t)≤(1+z)^k := calc
     _ ≤ ∑ t∈h.divisors,rankWeight z t :=
@@ -178,7 +178,7 @@ theorem growing_rank_gcd_row_budget (z c : ℝ) (zp : 0<z) (zl : z<1)
   have ltTop : Tendsto (fun M : ℕ=>log (M:ℝ)) atTop atTop :=
     Real.tendsto_log_atTop.comp tendsto_natCast_atTop_atTop
   have van : Tendsto (fun M : ℕ=>(log (M:ℝ))^E) atTop (𝓝 0) := by
-    have h := (Real.tendsto_rpow_neg_atTop (show 0< -E by linarith)).comp ltTop
+    have h := (_root_.tendsto_rpow_neg_atTop (show 0< -E by linarith)).comp ltTop
     simpa only [Function.comp_def,neg_neg] using h
   have small : ∀ᶠ M : ℕ in atTop, (log (M:ℝ))^E<1/(64*(8*K)) :=
     van.eventually (gt_mem_nhds (show (0:ℝ)<1/(64*(8*K)) by positivity))
@@ -202,9 +202,10 @@ theorem growing_rank_gcd_row_budget (z c : ℝ) (zp : 0<z) (zl : z<1)
       _ = 8*K*(M:ℝ)*(L^(z-1)*L)*(b^k*z^k) := by ring
       _ = _ := by rw [powL,powB]
   have row : R≤8*K*(M:ℝ)*L^(z-1)*b^k := by
-    apply (mul_le_mul_right₀ (pow_pos zp k)).mp
-    apply (mul_le_mul_right₀ Lp).mp
-    rwa [eq]
+    by_contra! bad
+    have h := mul_lt_mul_of_pos_right (mul_lt_mul_of_pos_right bad (pow_pos zp k)) Lp
+    rw [eq] at h
+    exact (not_lt_of_ge weighted) h
   have powbound : b^k≤L^(c*log b) := by
     calc
       _ = exp (log b*(k:ℝ)) := by rw [← Real.rpow_natCast,Real.rpow_def_of_pos bp]
@@ -217,7 +218,9 @@ theorem growing_rank_gcd_row_budget (z c : ℝ) (zp : 0<z) (zl : z<1)
   have coeff : 8*K*L^E≤1/64 := by
     have h := (lt_div_iff₀ (show 0<64*(8*K) by positivity)).mp sm
     change L^E*(64*(8*K))<1 at h
-    nlinarith only [h]
+    have heq : L^E*(64*(8*K))=64*(8*K*L^E) := by ring
+    rw [heq] at h
+    linarith only [h]
   change R≤(M:ℝ)/64
   calc
     R ≤ 8*K*(M:ℝ)*L^(z-1)*b^k := row
@@ -258,7 +261,7 @@ theorem signedTau_le_growing_prime_factors (z c : ℝ) (zp : 0<z) (zl : z<1)
     tau_le_gcd_budget_split A s M a₀ u v ha₀ hm
       (fun a ha=>⟨(bounds a ha).1,(bounds a ha).2.1⟩) split greedy
       (row k hk A a₀ u v bounds split greedy)
-  have n := card_pos.mpr ne
+  have n := card_pos.mpr (show A.Nonempty from ⟨a₀,ha₀⟩)
   exact signedTau_le_of_positive_windows A M
     (fun a ha=>⟨by have := (bounds a ha).1; omega,(bounds a ha).2.1⟩)
     (2*A.card-1) (by omega) positive x

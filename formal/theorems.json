@@ -10504,10 +10504,14 @@
     "location": "§§3–6, exact rank counting, conflict majorant and uniform cover",
     "statement": "theorem divisible_label_count_exact_rank (A : Finset ℕ) (M k t : ℕ) (u v : ℕ → ℕ)\n    (ht : 1 < t) (ha : ∀ a ∈ A, 0 < a ∧ a ≤ M ∧ a.primeFactorsList.length ≤ k)\n    (split : ∀ a ∈ A, a = u a * v a) :\n    (A.filter (fun a => t ∣ u a)).card + (A.filter (fun a => t ∣ v a)).card ≤\n      2 * fewFactors (k-t.primeFactorsList.length) (M/t)",
     "dependencies": [],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "3ee8945fdffee16a529593f2cb9d6c3d07925662",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49309186931"
   },
   {
     "id": "Erdos708.gcd_row_divisor_majorant",
@@ -10516,10 +10520,14 @@
     "location": "§§3–6, exact rank counting, conflict majorant and uniform cover",
     "statement": "theorem gcd_row_divisor_majorant {ι : Type*} [DecidableEq ι]\n    (S : Finset ι) (label : ι→ℕ) (h : ℕ) (hp : 0<h) :\n    (∑ i∈S.filter (fun i=>1<h.gcd (label i)),(h.gcd (label i):ℝ))≤\n      ∑ t∈h.divisors.filter (fun t=>1<t),\n        (t:ℝ)*((S.filter (fun i=>t∣label i)).card:ℝ)",
     "dependencies": [],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "3ee8945fdffee16a529593f2cb9d6c3d07925662",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49309186931"
   },
   {
     "id": "Erdos708.composite_occurrence_divisible_count",
@@ -10528,10 +10536,14 @@
     "location": "§§3–6, exact rank counting, conflict majorant and uniform cover",
     "statement": "theorem composite_occurrence_divisible_count (A : Finset ℕ) (M k t a₀ : ℕ)\n    (u v : ℕ→ℕ) (ht : 1<t)\n    (bounds : ∀ a∈A,0<a ∧ a≤M ∧ a.primeFactorsList.length≤k)\n    (split : ∀ a∈A,a=u a*v a) :\n    ((compositeOccurrences A a₀ u v).filter (fun i=>t∣splitLabel u v i)).card≤\n      2*fewFactors (k-t.primeFactorsList.length) (M/t)",
     "dependencies": [],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "3ee8945fdffee16a529593f2cb9d6c3d07925662",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49309186931"
   },
   {
     "id": "Erdos708.fixed_rank_gcd_row_budget",
@@ -10540,10 +10552,14 @@
     "location": "§§3–6, exact rank counting, conflict majorant and uniform cover",
     "statement": "theorem fixed_rank_gcd_row_budget (k : ℕ) :\n    ∀ᶠ M : ℕ in atTop, ∀ (A : Finset ℕ) (a₀ : ℕ) (u v : ℕ→ℕ),\n      (∀ a∈A,2≤a ∧ a≤M ∧ a.primeFactorsList.length≤k) →\n      (∀ a∈A,a=u a*v a) →\n      (∀ a∈A,∀ h∈[u a,v a],∀ p,p.Prime→p∣h→h^2≤a*p) →\n      ∀ i∈compositeOccurrences A a₀ u v,\n        (∑ j∈(compositeOccurrences A a₀ u v).filter\n          (fun j=>1<(splitLabel u v i).gcd (splitLabel u v j)),\n          ((splitLabel u v i).gcd (splitLabel u v j):ℝ))≤(M:ℝ)/64",
     "dependencies": [],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "3ee8945fdffee16a529593f2cb9d6c3d07925662",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49309186931"
   },
   {
     "id": "Erdos708.tau_le_bounded_prime_factors",
@@ -10552,10 +10568,14 @@
     "location": "§§3–6, exact rank counting, conflict majorant and uniform cover",
     "statement": "theorem tau_le_bounded_prime_factors (k : ℕ) :\n    ∀ᶠ M : ℕ in atTop, ∀ (A : Finset ℕ) (s : ℕ), A.Nonempty →\n      (∀ a∈A,2≤a ∧ a≤M ∧ a.primeFactorsList.length≤k) →\n      tau A (window s M)≤2*A.card-1",
     "dependencies": [],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "3ee8945fdffee16a529593f2cb9d6c3d07925662",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49309186931"
   },
   {
     "id": "Erdos708.rank_weight_mul",
@@ -10679,10 +10699,14 @@
       "Erdos708.rank_weighted_log_sum",
       "Erdos708.rank_weighted_harmonic_bound"
     ],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "3ee8945fdffee16a529593f2cb9d6c3d07925662",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49309186931"
   },
   {
     "id": "Erdos708.signedTau_le_of_positive_windows",
@@ -10691,10 +10715,14 @@
     "location": "§§4–6, integer interval transport and cardinality corollary",
     "statement": "theorem signedTau_le_of_positive_windows (A : Finset ℕ) (M : ℕ)\n    (bounds : ∀ a∈A, 0<a ∧ a≤M) (K : ℕ) (hk : 1≤K)\n    (positive : ∀ s : ℕ, tau A (window s M)≤K) (x : ℤ) :\n    signedTau A (signedWindow x M)≤K",
     "dependencies": [],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "3ee8945fdffee16a529593f2cb9d6c3d07925662",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49309186931"
   },
   {
     "id": "Erdos708.signedTau_le_bounded_prime_factors",
@@ -10703,10 +10731,14 @@
     "location": "§§4–6, integer interval transport and cardinality corollary",
     "statement": "theorem signedTau_le_bounded_prime_factors (k : ℕ) :\n    ∀ᶠ M : ℕ in atTop, ∀ (A : Finset ℕ) (x : ℤ), A.Nonempty →\n      (∀ a∈A,2≤a ∧ a≤M ∧ a.primeFactorsList.length≤k) →\n      signedTau A (signedWindow x M)≤2*A.card-1",
     "dependencies": [],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "3ee8945fdffee16a529593f2cb9d6c3d07925662",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49309186931"
   },
   {
     "id": "Erdos708.signedTau_le_bounded_prime_factors_large_card",
@@ -10715,10 +10747,14 @@
     "location": "§§4–6, integer interval transport and cardinality corollary",
     "statement": "theorem signedTau_le_bounded_prime_factors_large_card (k : ℕ) :\n    ∃ N : ℕ, ∀ (A : Finset ℕ) (M : ℕ) (x : ℤ), A.Nonempty →\n      N≤A.card →\n      (∀ a∈A,2≤a ∧ a≤M ∧ a.primeFactorsList.length≤k) →\n      signedTau A (signedWindow x M)≤2*A.card-1",
     "dependencies": [],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "3ee8945fdffee16a529593f2cb9d6c3d07925662",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49309186931"
   },
   {
     "id": "Erdos708.growing_rank_weighted_row",
@@ -10828,10 +10864,14 @@
     "location": "§5, reusable exact block repair",
     "statement": "theorem group_repair_budget (I : Finset ℕ) (D k : ℕ)\n    (pos : ∀ b ∈ I, b ≠ 0) (dpos : D ≠ 0) (whole : D ∣ I.prod id)\n    (R : List ℕ) (F : Finset ℕ) (sub : F ⊆ I)\n    (room : F.card + R.length ≤ k) (covering : D ∣ F.prod id * R.prod)\n    (eligible : ∀ r ∈ R, 0 < r ∧ (r = 1 ∨ r.Prime ∨ k ≤ countLevel I r)) :\n    ∃ B ⊆ I, F ⊆ B ∧ B.card ≤ k ∧ D ∣ B.prod id",
     "dependencies": [],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "3ee8945fdffee16a529593f2cb9d6c3d07925662",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49309186931"
   },
   {
     "id": "Erdos708.exceptional_rank_ceiling_power",

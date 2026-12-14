@@ -49,7 +49,7 @@
     "source": "reports/01-coverings/bounded-prime-factors.md",
     "location": "§§3–6",
     "result": "Fixed prime-factor rank",
-    "status": "PARTIALLY VERIFIED",
+    "status": "FORMALLY VERIFIED",
     "declarations": [
       "Erdos708.divisible_label_count",
       "Erdos708.gcd_budget_placement",
@@ -57,9 +57,17 @@
       "Erdos708.prime_rank_sum",
       "Erdos708.divisor_card_le_rank",
       "Erdos708.few_factors_second_moment",
-      "Erdos708.few_factors_sublinear"
+      "Erdos708.few_factors_sublinear",
+      "Erdos708.divisible_label_count_exact_rank",
+      "Erdos708.gcd_row_divisor_majorant",
+      "Erdos708.composite_occurrence_divisible_count",
+      "Erdos708.fixed_rank_gcd_row_budget",
+      "Erdos708.tau_le_bounded_prime_factors",
+      "Erdos708.signedTau_le_of_positive_windows",
+      "Erdos708.signedTau_le_bounded_prime_factors",
+      "Erdos708.signedTau_le_bounded_prime_factors_large_card"
     ],
-    "limitations": "Uniform fixed-rank sparsity and the divisor bound are kernel checked. Remaining: final exact multiplicity conflict bound and covering theorem."
+    "limitations": "Original theorem and large-cardinality consequence checked for arbitrary signed intervals. The sparsity lemma uses the previously verified second-moment argument, not the report's induction; this certifies the statement, not a literal transcription of that step."
   },
   {
     "id": "erdos708-interval-transport-1",
@@ -271,9 +279,11 @@
       "Erdos708.rank_weighted_euler_log_bound",
       "Erdos708.rank_weighted_harmonic_bound",
       "Erdos708.rank_weighted_mangoldt_bound",
-      "Erdos708.rank_weighted_log_sum"
+      "Erdos708.rank_weighted_log_sum",
+      "Erdos708.rank_few_factors_log_bound",
+      "Erdos708.group_repair_budget"
     ],
-    "limitations": "Weighted Euler product and logarithmic mean are kernel checked. Remaining: uniform lower-tail bound, growing-rank conflict budget, exceptional rows and forest compensation."
+    "limitations": "Uniform lower-tail estimate in the logarithmic range used by the proof and block repair are kernel checked. Remaining: growing-rank covering theorem, full signed exceptional-row theorem, and forest compensation."
   },
   {
     "id": "Erdos708-report-2026-11-26-1",
