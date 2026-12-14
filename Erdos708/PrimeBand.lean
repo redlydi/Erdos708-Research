@@ -221,4 +221,54 @@ theorem sieve_band_mass (P : Finset ℕ) (a T : ℝ) (ha : 10000 ≤ a) (ht : 1 
   exact fun p h => ⟨(band p h).1,(band p h).2.1,
     (band p h).2.2.trans (mul_le_mul_of_nonneg_left scale (by linarith))⟩
 
+
+/-- §3 (3), the dyadic logarithmic blocks in the slow-scale sieve have
+uniformly bounded reciprocal mass, including the lowest block. -/
+theorem slow_dyadic_log_band_mass (P : Finset ℕ) (a : ℝ)
+    (al : 20≤a) (pr : ∀ p∈P,p.Prime ∧ log p≤a)
+    (band : a≤40 ∨ ∀ p∈P,a/2<log p) :
+    reciprocalMass P≤10 := by
+  rcases band with small|strip
+  · let N := ⌊exp a⌋₊
+    have n2 : 2≤N := Nat.le_floor (by linarith [add_one_le_exp a])
+    have ln : 0<log (N:ℝ) := log_pos (by exact_mod_cast (show 1<N by omega))
+    have top : log (N:ℝ)≤a := (floor_exp_bounds a (by linarith)).2.2
+    have sub : P⊆primesTo N := by
+      intro p hp
+      obtain ⟨pp,pl⟩ := pr p hp
+      have up := (log_le_iff_le_exp (by exact_mod_cast pp.pos : (0:ℝ)<p)).mp pl
+      exact mem_filter.mpr ⟨mem_range.mpr (Nat.lt_succ_of_le (Nat.le_floor up)),pp⟩
+    have bound : reciprocalMass P≤∑ p∈primesTo N,1/(p:ℝ) :=
+      sum_le_sum_of_subset_of_nonneg sub fun p _ _=>by positivity
+    have mert := prime_reciprocal_loglog_upper N n2
+    have lp : 0<log (2:ℝ) := log_pos (by norm_num)
+    have lo : (1/2:ℝ)≤log 2 := by
+      have h := log_le_sub_one_of_pos (by norm_num : (0:ℝ)<1/2)
+      rw [log_div one_ne_zero (by norm_num),log_one] at h
+      linarith
+    have hi : log (2:ℝ)≤1 := by linarith [log_le_sub_one_of_pos (by norm_num : (0:ℝ)<2)]
+    have ll : -log (log 2)≤1 := by
+      have h := log_le_log (by norm_num : (0:ℝ)<1/2) lo
+      rw [log_div one_ne_zero (by norm_num),log_one] at h
+      linarith
+    have l4 : log (4:ℝ)=2*log 2 := by
+      rw [show (4:ℝ)=2^2 by norm_num,log_pow]
+      norm_num
+    have q : log (4:ℝ)/log 2=2 := by rw [l4,mul_div_assoc,div_self lp.ne',mul_one]
+    have l64 : log (64:ℝ)=6*log 2 := by
+      rw [show (64:ℝ)=2^6 by norm_num,log_pow]
+      norm_num
+    have t : log (log N)≤6 := by
+      refine (log_le_log ln (show log (N:ℝ)≤64 by linarith)).trans ?_
+      rw [l64]
+      linarith
+    rw [q] at mert
+    linarith
+  · have h := prime_strip P (a/2) a (by linarith) (by linarith)
+      (fun p hp=>⟨(pr p hp).1,strip p hp,(pr p hp).2⟩)
+    apply le_of_mul_le_mul_left _ (show 0<a/2 by linarith)
+    linarith [h,log_le_sub_one_of_pos (by norm_num : (0:ℝ)<2),
+      log_le_sub_one_of_pos (by norm_num : (0:ℝ)<4)]
+
+
 end Erdos708

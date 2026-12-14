@@ -1084,5 +1084,157 @@ theorem slow_sieve_actual_window_of_bands
   simpa [sc,lc,countLevel] using rec
 
 
+
+/-- §3 (3), the full U-rough count on an actual shifted integer window
+at the slow-deficit scale. The dyadic blocks and ceiling depths are
+constructed from U and ell, not supplied as hypotheses. -/
+theorem slow_sieve_integer_window (U s M : ℕ) (ell : ℝ)
+    (hu : 2≤U) (vl : 20≤Real.log (U:ℝ)) (el : 20≤ell)
+    (length : Real.exp (200*ell*Real.log (U:ℝ))≤M) :
+    |((siftRows (window s M) (primesTo U)).card:ℝ)-
+        M*(∏ p∈primesTo U,(1-1/(p:ℝ)))|≤
+      2*Real.exp (-90*ell)*(M*(∏ p∈primesTo U,(1-1/(p:ℝ)))) := by
+  classical
+  let V := Real.log (U:ℝ)
+  have vlarge : 20≤V := vl
+  have pow_bound : ∀ n : ℕ, (n:ℝ)+1≤(2:ℝ)^n := by
+    intro n
+    induction n with
+    | zero => norm_num
+    | succ n ih =>
+      rw [Nat.cast_succ,pow_succ]
+      linarith [Nat.cast_nonneg (α:=ℝ) n]
+  have existsN : ∃ j : ℕ, V/(2:ℝ)^j≤40 := by
+    obtain ⟨j,hj⟩ := exists_nat_gt V
+    refine ⟨j,(div_le_iff₀ (by positivity)).mpr ?_⟩
+    linarith [pow_bound j,Nat.cast_nonneg (α:=ℝ) j]
+  let j := Nat.find existsN
+  have jhi : V/(2:ℝ)^j≤40 := Nat.find_spec existsN
+  have jlo : 20≤V/(2:ℝ)^j := by
+    by_cases hz : j=0
+    · simpa [hz] using vlarge
+    · have h : ¬V/(2:ℝ)^(j-1)≤40 := by
+        intro h
+        have hmin := Nat.find_min' existsN h
+        change j≤j-1 at hmin
+        omega
+      rw [show j=(j-1)+1 by omega,pow_succ,←div_div]
+      linarith [lt_of_not_ge h]
+  let m := j+1
+  let A : ℕ → ℝ := fun i=>V/(2:ℝ)^(j-i)
+  have amono : Monotone A := by
+    intro i k hik
+    dsimp [A]
+    apply div_le_div_of_nonneg_left (by linarith) (by positivity)
+    have h : j-k≤j-i := by omega
+    gcongr
+  have alarge (i : ℕ) : 20≤A i := by
+    have h : 20≤A 0 := by simpa [A] using jlo
+    exact h.trans (amono (Nat.zero_le i))
+  have asmall : A 0≤40 := by simpa [A] using jhi
+  have aprev (i : ℕ) (hi : 0<i) (hm : i<m) : A (i-1)=A i/2 := by
+    have h : j-(i-1)=(j-i)+1 := by dsimp [m] at hm; omega
+    dsimp [A]
+    rw [h,pow_succ,div_div]
+  let P : ℕ → Finset ℕ := fun i=>if i<m then
+    (primesTo U).filter (fun p=>Real.log p≤A i ∧ (i=0 ∨ A (i-1)<Real.log p))
+    else ∅
+  have memP (i p : ℕ) : p∈P i ↔ i<m ∧ p∈primesTo U ∧
+      Real.log p≤A i ∧ (i=0 ∨ A (i-1)<Real.log p) := by
+    by_cases h : i<m <;> simp [P,h]
+  have pr : ∀ i p, p∈P i → p.Prime := by
+    intro i p hp
+    exact (mem_filter.mp ((memP i p).mp hp).2.1).2
+  have dis : ∀ i k, i≠k → Disjoint (P i) (P k) := by
+    intro i k ne
+    apply disjoint_left.mpr
+    intro p hp hq
+    obtain ⟨hi,_,upi,loi⟩ := (memP i p).mp hp
+    obtain ⟨hk,_,upk,lok⟩ := (memP k p).mp hq
+    rcases lt_or_gt_of_ne ne with hik|hki
+    · have h : i≤k-1 := by omega
+      exact (not_lt_of_ge (upi.trans (amono h))) (lok.resolve_left (by omega))
+    · have h : k≤i-1 := by omega
+      exact (not_lt_of_ge (upk.trans (amono h))) (loi.resolve_left (by omega))
+  have cover : (range m).biUnion P=primesTo U := by
+    ext p
+    constructor
+    · intro hp
+      obtain ⟨i,_,hi⟩ := mem_biUnion.mp hp
+      exact ((memP i p).mp hi).2.1
+    · intro hp
+      have pp := (mem_filter.mp hp).2
+      have pu := Nat.le_of_lt_succ (mem_range.mp (mem_filter.mp hp).1)
+      have lu := Real.log_le_log (by exact_mod_cast pp.pos : (0:ℝ)<p)
+        (by exact_mod_cast pu : (p:ℝ)≤U)
+      have ex : ∃ i : ℕ, i<m ∧ Real.log p≤A i :=
+        ⟨j,by dsimp [m]; omega,by simpa [A,V] using lu⟩
+      let i := Nat.find ex
+      have spec : i<m ∧ Real.log p≤A i := Nat.find_spec ex
+      have low : i=0 ∨ A (i-1)<Real.log p := by
+        by_cases iz : i=0
+        · exact Or.inl iz
+        · right
+          apply lt_of_not_ge
+          intro h
+          have hmin := Nat.find_min' ex
+            (show i-1<m ∧ Real.log p≤A (i-1) from ⟨by have := spec.1; omega,h⟩)
+          change i≤i-1 at hmin
+          omega
+      exact mem_biUnion.mpr ⟨i,mem_range.mpr spec.1,(memP i p).mpr ⟨spec.1,hp,spec.2,low⟩⟩
+  have mass : ∀ i<m, reciprocalMass (P i)≤10 := by
+    intro i hi
+    apply slow_dyadic_log_band_mass (P i) (A i) (alarge i)
+      (fun p hp=>⟨pr i p hp,((memP i p).mp hp).2.2.1⟩)
+    by_cases iz : i=0
+    · left
+      simpa [iz] using asmall
+    · right
+      intro p hp
+      have h := ((memP i p).mp hp).2.2.2.resolve_left iz
+      rw [aprev i (by omega) hi] at h
+      exact h
+  let k : ℕ → ℕ := fun i=>⌈64*ell+24*((m-(i+1):ℕ):ℝ)+100⌉₊
+  have depth : ∀ i<m,64*ell+24*((m-(i+1):ℕ):ℝ)+100≤k i :=
+    fun i _=>Nat.le_ceil _
+  have upper : ∀ i<m, (k (m-1-i):ℝ)≤64*ell+24*(i:ℝ)+101 := by
+    intro i hi
+    have e : m-(m-1-i+1)=i := by omega
+    dsimp [k]
+    rw [e]
+    have h := Nat.ceil_lt_add_one
+      (show 0≤64*ell+24*(i:ℝ)+100 by linarith [Nat.cast_nonneg (α:=ℝ) i])
+    linarith
+  have cardbound (i : ℕ) : Real.log (((P i).card:ℝ)+1)≤(5/4)*A i := by
+    have sub : P i⊆Icc 1 ⌊Real.exp (A i)⌋₊ := by
+      intro p hp
+      have pp := pr i p hp
+      have pl := ((memP i p).mp hp).2.2.1
+      exact mem_Icc.mpr ⟨pp.pos,Nat.le_floor ((Real.log_le_iff_le_exp
+        (by exact_mod_cast pp.pos : (0:ℝ)<p)).mp pl)⟩
+    have c := card_le_card sub
+    simp at c
+    have cr : ((P i).card:ℝ)≤Real.exp (A i) :=
+      (Nat.cast_le.mpr c).trans (Nat.floor_le (Real.exp_pos _).le)
+    have ea : 1≤Real.exp (A i) := Real.one_le_exp_iff.mpr (by linarith [alarge i])
+    have e1 : 2≤Real.exp 1 := by linarith [Real.add_one_le_exp 1]
+    have b : ((P i).card:ℝ)+1≤Real.exp (A i+1) := by
+      rw [Real.exp_add]
+      exact (show ((P i).card:ℝ)+1≤Real.exp (A i)*2 by linarith).trans
+        (mul_le_mul_of_nonneg_left e1 (Real.exp_pos _).le)
+    have l := (Real.log_le_iff_le_exp (by positivity : 0<((P i).card:ℝ)+1)).mpr b
+    linarith [alarge i]
+  have size : ∀ i<m, Real.log (((P (m-1-i)).card:ℝ)+1)≤
+      (5/4)*Real.log (U:ℝ)/(2:ℝ)^i := by
+    intro i hi
+    have h : j-(m-1-i)=i := by dsimp [m] at *; omega
+    have cb := cardbound (m-1-i)
+    dsimp [A,V] at cb
+    rw [h] at cb
+    simpa only [←mul_div_assoc] using cb
+  exact slow_sieve_actual_window_of_bands P k m U s M ell hu vl el
+    pr dis cover mass depth upper size length
+
+
 end
 end Erdos708

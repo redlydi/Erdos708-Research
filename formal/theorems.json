@@ -11435,5 +11435,28 @@
       "Erdos708.countLevel_window_error"
     ],
     "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_dyadic_log_band_mass",
+    "lean_file": "Erdos708/PrimeBand.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§3 (3), uniform reciprocal mass of the logarithmic sieve bands including the smallest primes",
+    "statement": "theorem slow_dyadic_log_band_mass (P : Finset ℕ) (a : ℝ)\n    (al : 20≤a) (pr : ∀ p∈P,p.Prime ∧ log p≤a)\n    (band : a≤40 ∨ ∀ p∈P,a/2<log p) :\n    reciprocalMass P≤10",
+    "dependencies": [
+      "Erdos708.prime_reciprocal_loglog_upper"
+    ],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_sieve_integer_window",
+    "lean_file": "Erdos708/AnalyticFiniteInputs.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§3 (3), shift-uniform slow-scale relative sieve estimate on actual integer windows",
+    "statement": "theorem slow_sieve_integer_window (U s M : ℕ) (ell : ℝ)\n    (hu : 2≤U) (vl : 20≤Real.log (U:ℝ)) (el : 20≤ell)\n    (length : Real.exp (200*ell*Real.log (U:ℝ))≤M) :\n    |((siftRows (window s M) (primesTo U)).card:ℝ)-\n        M*(∏ p∈primesTo U,(1-1/(p:ℝ)))|≤\n      2*Real.exp (-90*ell)*(M*(∏ p∈primesTo U,(1-1/(p:ℝ))))",
+    "dependencies": [
+      "Erdos708.slow_sieve_actual_window_of_bands",
+      "Erdos708.slow_dyadic_log_band_mass"
+    ],
+    "status": "PENDING CI"
   }
 ]
