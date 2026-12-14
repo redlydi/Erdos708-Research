@@ -11489,7 +11489,14 @@
     "dependencies": [
       "Erdos708.slow_sieve_integer_window"
     ],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "b25b3b147defed6a441bcb2c3fde4369c6300dbe",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49378149319"
   },
   {
     "id": "Erdos708.slow_sieve_uniform",
@@ -11500,7 +11507,14 @@
     "dependencies": [
       "Erdos708.slow_sieve_real_window"
     ],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "b25b3b147defed6a441bcb2c3fde4369c6300dbe",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49378149319"
   },
   {
     "id": "Erdos708.slow_sieve_error_half",
@@ -11509,7 +11523,14 @@
     "location": "§3 (3), relative error absorption for lower and transfer estimates",
     "statement": "theorem slow_sieve_error_half (ell : ℝ) (el : 21 ≤ ell) :\n    5*Real.exp (9/10)*Real.exp (-90*ell) ≤ 1/2",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "b25b3b147defed6a441bcb2c3fde4369c6300dbe",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49378149319"
   },
   {
     "id": "Erdos708.slow_sieve_fixed_lower",
@@ -11521,7 +11542,14 @@
       "Erdos708.slow_sieve_real_window",
       "Erdos708.slow_sieve_error_half"
     ],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "b25b3b147defed6a441bcb2c3fde4369c6300dbe",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49378149319"
   },
   {
     "id": "Erdos708.slow_profile_window",
@@ -11533,7 +11561,14 @@
       "Erdos708.slow_sieve_real_window",
       "Erdos708.anchor_exact_profile_quotient"
     ],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "b25b3b147defed6a441bcb2c3fde4369c6300dbe",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49378149319"
   },
   {
     "id": "Erdos708.slow_profile_transfer",
@@ -11546,7 +11581,14 @@
       "Erdos708.slow_relative_count_comparison",
       "Erdos708.slow_sieve_error_half"
     ],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "b25b3b147defed6a441bcb2c3fde4369c6300dbe",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49378149319"
   },
   {
     "id": "Erdos708.slow_exact_profile_partition",
@@ -11555,7 +11597,14 @@
     "location": "§3, existence and uniqueness of the full smooth part",
     "statement": "theorem slow_exact_profile_partition (U b : ℕ) (bp : 0 < b) :\n    ∃! h : ℕ, 0 < h ∧ h ∣ b ∧\n      (∀ p : ℕ, p.Prime → p ∣ h → p ∈ primesTo U) ∧\n      (∀ p ∈ primesTo U, ¬p ∣ b/h)",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "b25b3b147defed6a441bcb2c3fde4369c6300dbe",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49378149319"
   },
   {
     "id": "Erdos708.slow_retained_profile_counts",
@@ -11566,7 +11615,14 @@
     "dependencies": [
       "Erdos708.slow_profile_transfer"
     ],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "b25b3b147defed6a441bcb2c3fde4369c6300dbe",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49378149319"
   },
   {
     "id": "Erdos708.slow_saturated_arithmetic_sum",
@@ -11579,7 +11635,14 @@
       "Erdos708.slow_retained_profile_counts",
       "Erdos708.slow_exact_profile_partition"
     ],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "b25b3b147defed6a441bcb2c3fde4369c6300dbe",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49378149319"
   },
   {
     "id": "Erdos708.slow_sieve_short_upper",
@@ -11606,7 +11669,7 @@
     "lean_file": "Erdos708/AnalyticFiniteInputs.lean",
     "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
     "location": "§3 (4), at most one external prime above the transfer cutoff",
-    "statement": "theorem slow_profile_tail (b h : ℕ) (R : Finset ℕ) (z : ℕ → ℝ) (N H : ℝ)\n    (bp : 0 < b) (hd : h ∣ b) (bound : (↑(b/h):ℝ) ≤ N)\n    (hp : 0 < H) (long : H^2 ≤ N)\n    (extp : ∀ p ∈ R, p.Prime ∧ ¬p ∣ h) (cap : ∀ p ∈ R, z p ≤ 1) :\n    (∑ p ∈ R, if p ∣ b then z p else 0) ≤\n      (∑ p ∈ R.filter (fun p => (p:ℝ) ≤ N/H), if p ∣ b then z p else 0) + 1",
+    "statement": "theorem slow_profile_tail (b h : ℕ) (R : Finset ℕ) (z : ℕ → ℝ) (N H : ℝ)\n    (bp : 0 < b) (hd : h ∣ b) (bound : (↑(b/h):ℝ) ≤ N)\n    (hp : 0 < H) (long : H^2 ≤ N)\n    (extp : ∀ p ∈ R, p.Prime ∧ ¬p ∣ h) (cap : ∀ p ∈ R, z p ≤ 1) :\n    (∑ p ∈ R, if p ∣ b then z p else 0) ≤\n      (∑ p ∈ R.filter (fun p : ℕ => (p:ℝ) ≤ N/H), if p ∣ b then z p else 0) + 1",
     "dependencies": [],
     "status": "PENDING CI"
   },

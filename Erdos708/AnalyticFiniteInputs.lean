@@ -1614,8 +1614,8 @@ theorem slow_profile_tail (b h : ℕ) (R : Finset ℕ) (z : ℕ → ℝ) (N H : 
     (hp : 0 < H) (long : H^2 ≤ N)
     (extp : ∀ p ∈ R, p.Prime ∧ ¬p ∣ h) (cap : ∀ p ∈ R, z p ≤ 1) :
     (∑ p ∈ R, if p ∣ b then z p else 0) ≤
-      (∑ p ∈ R.filter (fun p => (p:ℝ) ≤ N/H), if p ∣ b then z p else 0) + 1 := by
-  let T := (R.filter (fun p => ¬(p:ℝ) ≤ N/H)).filter (· ∣ b)
+      (∑ p ∈ R.filter (fun p : ℕ => (p:ℝ) ≤ N/H), if p ∣ b then z p else 0) + 1 := by
+  let T := (R.filter (fun p : ℕ => ¬(p:ℝ) ≤ N/H)).filter (· ∣ b)
   have pos : 0 < b/h := Nat.div_pos (Nat.le_of_dvd bp hd) (Nat.pos_of_dvd_of_pos hd bp)
   have spec (p : ℕ) (pt : p ∈ T) : p ∈ R ∧ p.Prime ∧ p ∣ b/h ∧ N/H < p := by
     obtain ⟨pq,pb⟩ := mem_filter.mp pt
@@ -1626,7 +1626,8 @@ theorem slow_profile_tail (b h : ℕ) (R : Finset ℕ) (z : ℕ → ℝ) (N H : 
   have card : T.card ≤ 1 := by
     apply Finset.card_le_one.mpr
     intro p pt q qt
-    by_contra ne
+    apply Classical.byContradiction
+    intro ne
     obtain ⟨_,pp,pd,pl⟩ := spec p pt
     obtain ⟨_,qp,qd,ql⟩ := spec q qt
     have cop := pp.coprime_iff_not_dvd.mpr (mt (Nat.prime_dvd_prime_iff_eq pp qp).mp ne)
@@ -1641,7 +1642,7 @@ theorem slow_profile_tail (b h : ℕ) (R : Finset ℕ) (z : ℕ → ℝ) (N H : 
       _ ≤ ∑ _p ∈ T, (1:ℝ) := sum_le_sum (fun p pt => cap p (spec p pt).1)
       _ = (T.card:ℝ) := by simp
       _ ≤ 1 := by exact_mod_cast card
-  rw [← sum_filter_add_sum_filter_not R (fun p => (p:ℝ) ≤ N/H)]
+  rw [← sum_filter_add_sum_filter_not R (fun p : ℕ => (p:ℝ) ≤ N/H)]
   apply add_le_add le_rfl
   rw [← sum_filter]
   exact tail
@@ -1672,7 +1673,7 @@ theorem slow_retained_saturation (A D F : Finset ℕ) (r M U : ℕ) (ell : ℝ) 
   let R := primesTo M \ Q
   let H := Real.exp (200*ell*Real.log (U:ℝ))
   let N := fun h : ℕ => (M:ℝ)/h
-  let P := fun h : ℕ => R.filter (fun p => (p:ℝ) ≤ N h/H)
+  let P := fun h : ℕ => R.filter (fun p : ℕ => (p:ℝ) ≤ N h/H)
   have hi : 1 ≤ H := Real.one_le_exp_iff.mpr (mul_nonneg (by linarith) (by linarith))
   have hpos : 0 < H := Real.exp_pos _
   have incl : Q ⊆ primesTo M := by
