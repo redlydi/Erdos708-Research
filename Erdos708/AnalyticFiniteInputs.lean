@@ -442,6 +442,49 @@ theorem joint_heavy_light_dual (P Q : Finset ℕ) (r : ℕ → ℝ) (s : ℝ)
       simp only [div_eq_mul_inv,← sum_mul,mean]
     _ ≤ _ := add_le_add_right nh _
 
+/-- §3 (4) for one saturated profile. The source bound includes
+the one possible prime above N/H*. The comparison uses full target counts. -/
+theorem slow_saturated_profile (A I P : Finset ℕ) (Z z : ℕ → ℝ) (s e : ℝ)
+    (sat : 1 ≤ s) (ep : 0 ≤ e) (zp : ∀ p ∈ P, 0 ≤ z p)
+    (src : ∀ a ∈ A, Z a ≤ s + (∑ p ∈ P, if p ∣ a then z p else 0) + 1)
+    (tgt : ∀ b ∈ I, s + (∑ p ∈ P, if p ∣ b then z p else 0) ≤ Z b)
+    (size : (A.card:ℝ) ≤ (1+e)*I.card)
+    (counts : ∀ p ∈ P, ((A.filter (p ∣ ·)).card:ℝ) ≤
+      (1+e)*((I.filter (p ∣ ·)).card:ℝ)) :
+    (∑ a ∈ A, Z a) - (∑ b ∈ I, max (Z b-1) 0) ≤
+      2*(A.card:ℝ) + e*(∑ b ∈ I, max (Z b-1) 0) := by
+  let F := fun a : ℕ => s-1 + (∑ p ∈ P, if p ∣ a then z p else 0)
+  have expand (S : Finset ℕ) : S.sum F = (S.card:ℝ)*(s-1) +
+      ∑ p ∈ P, ((S.filter (p ∣ ·)).card:ℝ)*z p := by
+    unfold F
+    rw [sum_add_distrib, sum_const, nsmul_eq_mul, sum_comm]
+    congr 1
+    apply sum_congr rfl
+    intro p _
+    rw [← sum_filter, sum_const, nsmul_eq_mul]
+  have pay : A.sum F ≤ (1+e)*I.sum F := by
+    rw [expand, expand, mul_add, mul_sum]
+    apply add_le_add
+    · rw [← mul_assoc]
+      exact mul_le_mul_of_nonneg_right size (sub_nonneg.mpr sat)
+    · apply sum_le_sum
+      intro p hp
+      rw [← mul_assoc]
+      exact mul_le_mul_of_nonneg_right (counts p hp) (zp p hp)
+  have lower : I.sum F ≤ ∑ b ∈ I, max (Z b-1) 0 := by
+    apply sum_le_sum
+    intro b hb
+    apply le_max_of_le_left
+    unfold F
+    linarith [tgt b hb]
+  have upper : (∑ a ∈ A, Z a) ≤ ∑ a ∈ A, (F a + 2) := by
+    apply sum_le_sum
+    intro a ha
+    unfold F
+    linarith [src a ha]
+  rw [sum_add_distrib, sum_const, nsmul_eq_mul] at upper
+  linarith only [upper, pay, mul_le_mul_of_nonneg_left lower (show 0 ≤ 1+e by positivity)]
+
 /-- §6, sum short intersections over the larger anchor.
 H u v denotes the quotient length, A u = C N/d and K is the
 reciprocal-prime estimate's coefficient. -/
@@ -473,7 +516,7 @@ theorem slow_ordered_short_intersections (U : Finset ℕ) (V : ℕ → Finset �
       exact div_le_div_of_nonneg_left (mul_nonneg (aa u hu) (by positivity)) lp
         (Real.log_le_log (by positivity) (by linarith [length u hu v hv]))
     _ = A u * (∑ v ∈ V u, 1/(v:ℝ)) / Real.log (2*R u) := by
-      rw [← sum_div, ← mul_sum]
+      simp only [div_eq_mul_inv, ← sum_mul, ← mul_sum]
     _ ≤ _ := by
       apply (div_le_iff₀ lp).mpr
       rw [mul_assoc (A u), mul_assoc K]
@@ -482,17 +525,31 @@ theorem slow_ordered_short_intersections (U : Finset ℕ) (V : ℕ → Finset �
 
 open Filter Topology
 /-- §3, independent marked Laplace limit. The limit of the intensity
-integrals and the vanishing diagonal mass are separate arithmetic inputs. -/
+integrals and the bounded reciprocal mass are separate arithmetic inputs. -/
 theorem joint_independent_laplace_limit (P : ℕ → Finset ℕ) (w : ℕ → ℕ → ℝ)
     (s L : ℝ) (hs : 0 ≤ s)
     (hp : ∀ n, ∀ p ∈ P n, 1 ≤ (p : ℝ))
     (hw : ∀ n, ∀ p ∈ P n, 0 ≤ w n p)
-    (mass : Tendsto (fun n => ∑ p ∈ P n, (1/(p:ℝ))^2) atTop (𝓝 0))
+    (δ : ℕ → ℝ) (C : ℝ) (small : Tendsto δ atTop (𝓝 0))
+    (dp : ∀ n, 0 ≤ δ n) (cut : ∀ n, ∀ p ∈ P n, 1/(p:ℝ) ≤ δ n)
+    (total : ∀ n, ∑ p ∈ P n, 1/(p:ℝ) ≤ C)
     (intensity : Tendsto (fun n => ∑ p ∈ P n,
       (1/(p:ℝ)) * (Real.exp (-s*w n p) - 1)) atTop (𝓝 L)) :
     Tendsto (fun n => ∑ B ∈ (P n).powerset, (∏ p ∈ B, 1/(p:ℝ)) *
       (∏ p ∈ P n \ B, (1-1/(p:ℝ))) * Real.exp (-s*∑ p ∈ B, w n p))
       atTop (𝓝 (Real.exp L)) := by
+  have mass : Tendsto (fun n => ∑ p ∈ P n, (1/(p:ℝ))^2) atTop (𝓝 0) := by
+    have major := small.mul_const C
+    rw [zero_mul] at major
+    refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds major
+      (fun n => sum_nonneg fun _ _ => sq_nonneg _) ?_
+    intro n
+    refine le_trans ?_ (mul_le_mul_of_nonneg_left (total n) (dp n))
+    rw [mul_sum]
+    apply sum_le_sum
+    intro p hp'
+    rw [sq]
+    exact mul_le_mul_of_nonneg_right (cut n p hp') (by positivity)
   let r := fun p : ℕ => 1/(p:ℝ)
   let x := fun n p => r p * (1 - Real.exp (-s*w n p))
   have est (n : ℕ) (S : Finset ℕ) (sub : S ⊆ P n) :

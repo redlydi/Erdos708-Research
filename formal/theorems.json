@@ -11144,6 +11144,15 @@
     "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49328414050"
   },
   {
+    "id": "Erdos708.slow_saturated_profile",
+    "lean_file": "Erdos708/AnalyticFiniteInputs.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§3 (4), saturated profile comparison from size and divisibility counts",
+    "statement": "theorem slow_saturated_profile (A I P : Finset ℕ) (Z z : ℕ → ℝ) (s e : ℝ)\n    (sat : 1 ≤ s) (ep : 0 ≤ e) (zp : ∀ p ∈ P, 0 ≤ z p)\n    (src : ∀ a ∈ A, Z a ≤ s + (∑ p ∈ P, if p ∣ a then z p else 0) + 1)\n    (tgt : ∀ b ∈ I, s + (∑ p ∈ P, if p ∣ b then z p else 0) ≤ Z b)\n    (size : (A.card:ℝ) ≤ (1+e)*I.card)\n    (counts : ∀ p ∈ P, ((A.filter (p ∣ ·)).card:ℝ) ≤\n      (1+e)*((I.filter (p ∣ ·)).card:ℝ)) :\n    (∑ a ∈ A, Z a) - (∑ b ∈ I, max (Z b-1) 0) ≤\n      2*(A.card:ℝ) + e*(∑ b ∈ I, max (Z b-1) 0)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
     "id": "Erdos708.slow_ordered_short_intersections",
     "lean_file": "Erdos708/AnalyticFiniteInputs.lean",
     "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
@@ -11156,8 +11165,8 @@
     "id": "Erdos708.joint_independent_laplace_limit",
     "lean_file": "Erdos708/AnalyticFiniteInputs.lean",
     "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
-    "location": "§3, Laplace convergence given intensity convergence and negligible diagonal mass",
-    "statement": "theorem joint_independent_laplace_limit (P : ℕ → Finset ℕ) (w : ℕ → ℕ → ℝ)\n    (s L : ℝ) (hs : 0 ≤ s)\n    (hp : ∀ n, ∀ p ∈ P n, 1 ≤ (p : ℝ))\n    (hw : ∀ n, ∀ p ∈ P n, 0 ≤ w n p)\n    (mass : Tendsto (fun n => ∑ p ∈ P n, (1/(p:ℝ))^2) atTop (𝓝 0))\n    (intensity : Tendsto (fun n => ∑ p ∈ P n,\n      (1/(p:ℝ)) * (Real.exp (-s*w n p) - 1)) atTop (𝓝 L)) :\n    Tendsto (fun n => ∑ B ∈ (P n).powerset, (∏ p ∈ B, 1/(p:ℝ)) *\n      (∏ p ∈ P n \\ B, (1-1/(p:ℝ))) * Real.exp (-s*∑ p ∈ B, w n p))\n      atTop (𝓝 (Real.exp L))",
+    "location": "§3, Laplace convergence from intensity convergence, bounded reciprocal mass and moving cutoff",
+    "statement": "theorem joint_independent_laplace_limit (P : ℕ → Finset ℕ) (w : ℕ → ℕ → ℝ)\n    (s L : ℝ) (hs : 0 ≤ s)\n    (hp : ∀ n, ∀ p ∈ P n, 1 ≤ (p : ℝ))\n    (hw : ∀ n, ∀ p ∈ P n, 0 ≤ w n p)\n    (δ : ℕ → ℝ) (C : ℝ) (small : Tendsto δ atTop (𝓝 0))\n    (dp : ∀ n, 0 ≤ δ n) (cut : ∀ n, ∀ p ∈ P n, 1/(p:ℝ) ≤ δ n)\n    (total : ∀ n, ∑ p ∈ P n, 1/(p:ℝ) ≤ C)\n    (intensity : Tendsto (fun n => ∑ p ∈ P n,\n      (1/(p:ℝ)) * (Real.exp (-s*w n p) - 1)) atTop (𝓝 L)) :\n    Tendsto (fun n => ∑ B ∈ (P n).powerset, (∏ p ∈ B, 1/(p:ℝ)) *\n      (∏ p ∈ P n \\ B, (1-1/(p:ℝ))) * Real.exp (-s*∑ p ∈ B, w n p))\n      atTop (𝓝 (Real.exp L))",
     "dependencies": [
       "Erdos708.joint_independent_laplace_product"
     ],
