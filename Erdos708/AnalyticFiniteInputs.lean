@@ -610,5 +610,57 @@ theorem joint_independent_laplace_limit (P : ℕ → Finset ℕ) (w : ℕ → �
     unfold x
     ring
 
+
+/-- §3 (3)–(4), common main term implies relative comparison of actual source and target counts. -/
+theorem slow_relative_count_comparison (S T M e : ℝ)
+    (ep : 0 ≤ e) (es : e ≤ 1/2) (mp : 0 ≤ M)
+    (src : S ≤ (1+e)*M) (tgt : (1-e)*M ≤ T) :
+    S ≤ (1+4*e)*T := by
+  have a : 0 ≤ 1+4*e := by linarith
+  have b := mul_le_mul_of_nonneg_left tgt a
+  have c := mul_nonneg (mul_nonneg (by norm_num : (0:ℝ) ≤ 2) ep)
+    (mul_nonneg (show 0 ≤ 1-2*e by linarith) mp)
+  nlinarith only [src,b,c]
+
+/-- §3 (4), global saturated profile sum with entropy error budget. -/
+theorem slow_saturated_profile_sum (F : Finset ℕ) (A I P : ℕ → Finset ℕ)
+    (Z z : ℕ → ℝ) (s : ℕ → ℝ) (e C n B : ℝ)
+    (ep : 0 ≤ e) (sat : ∀ h ∈ F, 1 ≤ s h)
+    (zp : ∀ h ∈ F, ∀ p ∈ P h, 0 ≤ z p)
+    (src : ∀ h ∈ F, ∀ a ∈ A h,
+      Z a ≤ s h + (∑ p ∈ P h, if p ∣ a then z p else 0) + 1)
+    (tgt : ∀ h ∈ F, ∀ b ∈ I h,
+      s h + (∑ p ∈ P h, if p ∣ b then z p else 0) ≤ Z b)
+    (size : ∀ h ∈ F, ((A h).card:ℝ) ≤ (1+e)*(I h).card)
+    (counts : ∀ h ∈ F, ∀ p ∈ P h, (((A h).filter (p ∣ ·)).card:ℝ) ≤
+      (1+e)*(((I h).filter (p ∣ ·)).card:ℝ))
+    (entropy : (∑ h ∈ F, ∑ b ∈ I h, max (Z b-1) 0) ≤ C*n*B) :
+    (∑ h ∈ F, ∑ a ∈ A h, Z a) -
+      (∑ h ∈ F, ∑ b ∈ I h, max (Z b-1) 0) ≤
+      2*(∑ h ∈ F, ((A h).card:ℝ)) + e*(C*n*B) := by
+  classical
+  have point (h : ℕ) (hh : h ∈ F) :=
+    slow_saturated_profile (A h) (I h) (P h) Z z (s h) e
+      (sat h hh) ep (zp h hh) (src h hh) (tgt h hh) (size h hh) (counts h hh)
+  have total := sum_le_sum (fun h hh => point h hh)
+  rw [sum_sub_distrib, sum_add_distrib, ← mul_sum, ← mul_sum] at total
+  exact total.trans (add_le_add_left (mul_le_mul_of_nonneg_left entropy ep) _)
+
+/-- §8 (10), small rare cutoff forces the long forbidden-prime quotient. -/
+theorem slow_small_rare_quotient (N e U H : ℝ)
+    (ep : 0 < e) (up : 0 < U) (hp : 0 < H)
+    (cut : e^3*U^2 ≤ N) (long : N/e ≤ H^2)
+    (r : ℝ) (re : r ≤ e) :
+    r ≤ H/U := by
+  have a : (e*U)^2 ≤ N/e := by
+    apply (le_div_iff₀ ep).mpr
+    convert cut using 1 <;> ring
+  have b : e*U ≤ H := by
+    by_contra hn
+    have hh := lt_of_not_ge hn
+    have q := mul_pos (sub_pos.mpr hh) (show 0 < e*U+H by positivity)
+    nlinarith only [a.trans long,q]
+  exact (le_div_iff₀ up).mpr ((mul_le_mul_of_nonneg_right re up.le).trans b)
+
 end
 end Erdos708

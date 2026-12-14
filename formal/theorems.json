@@ -11192,5 +11192,34 @@
     ],
     "commit": "35527b5d6cd568d32197fbaac8256556d3d38015",
     "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49336562059/job/151819888620"
+  },
+  {
+    "id": "Erdos708.slow_relative_count_comparison",
+    "lean_file": "Erdos708/AnalyticFiniteInputs.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§3 (3)–(4), common main term implies relative comparison of actual source and target counts",
+    "statement": "theorem slow_relative_count_comparison (S T M e : ℝ)\n    (ep : 0 ≤ e) (es : e ≤ 1/2) (mp : 0 ≤ M)\n    (src : S ≤ (1+e)*M) (tgt : (1-e)*M ≤ T) :\n    S ≤ (1+4*e)*T",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_saturated_profile_sum",
+    "lean_file": "Erdos708/AnalyticFiniteInputs.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§3 (4), global saturated profile sum with entropy error budget",
+    "statement": "theorem slow_saturated_profile_sum (F : Finset ℕ) (A I P : ℕ → Finset ℕ)\n    (Z z : ℕ → ℝ) (s : ℕ → ℝ) (e C n B : ℝ)\n    (ep : 0 ≤ e) (sat : ∀ h ∈ F, 1 ≤ s h)\n    (zp : ∀ h ∈ F, ∀ p ∈ P h, 0 ≤ z p)\n    (src : ∀ h ∈ F, ∀ a ∈ A h,\n      Z a ≤ s h + (∑ p ∈ P h, if p ∣ a then z p else 0) + 1)\n    (tgt : ∀ h ∈ F, ∀ b ∈ I h,\n      s h + (∑ p ∈ P h, if p ∣ b then z p else 0) ≤ Z b)\n    (size : ∀ h ∈ F, ((A h).card:ℝ) ≤ (1+e)*(I h).card)\n    (counts : ∀ h ∈ F, ∀ p ∈ P h, (((A h).filter (p ∣ ·)).card:ℝ) ≤\n      (1+e)*(((I h).filter (p ∣ ·)).card:ℝ))\n    (entropy : (∑ h ∈ F, ∑ b ∈ I h, max (Z b-1) 0) ≤ C*n*B) :\n    (∑ h ∈ F, ∑ a ∈ A h, Z a) -\n      (∑ h ∈ F, ∑ b ∈ I h, max (Z b-1) 0) ≤\n      2*(∑ h ∈ F, ((A h).card:ℝ)) + e*(C*n*B)",
+    "dependencies": [
+      "Erdos708.slow_saturated_profile"
+    ],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_small_rare_quotient",
+    "lean_file": "Erdos708/AnalyticFiniteInputs.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§8 (10), small rare cutoff forces the long forbidden-prime quotient",
+    "statement": "theorem slow_small_rare_quotient (N e U H : ℝ)\n    (ep : 0 < e) (up : 0 < U) (hp : 0 < H)\n    (cut : e^3*U^2 ≤ N) (long : N/e ≤ H^2)\n    (r : ℝ) (re : r ≤ e) :\n    r ≤ H/U",
+    "dependencies": [],
+    "status": "PENDING CI"
   }
 ]
