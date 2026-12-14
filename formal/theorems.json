@@ -9960,10 +9960,14 @@
       "Erdos708.admissible_of_covers",
       "Erdos708.whole_window_covers"
     ],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "8309f187dea390de2624b7336ef0b63f0406d2b0",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49274193931"
   },
   {
     "id": "Erdos708.tau_le_progression_cover",
@@ -9975,6 +9979,20 @@
       "Erdos708.tau_le_deficit_cost",
       "Erdos708.countLevel_window_error",
       "Erdos708.countLevel_window"
+    ],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
+  },
+  {
+    "id": "Erdos708.tau_le_profile_transport",
+    "lean_file": "Erdos708/ProfileMatching.lean",
+    "source": "reports/01-coverings/erdos708-interval-transport.md",
+    "location": "§5 Theorem 6, exact transfer cost using the positive histogram discrepancy of exponent vectors",
+    "statement": "theorem tau_le_profile_transport (A S : Finset ℕ) (M s : ℕ)\n    (bounds : ∀ a ∈ A, 0 < a ∧ a ≤ M) :\n    tau A (window s M) ≤\n      (A.filter (fun a => (a.primeFactors ∩ S).Nonempty)).card +\n      (∑ a ∈ A, (a.primeFactors \\ S).card) + (S.card-1)*intervalProfileLoss S M s",
+    "dependencies": [
+      "Erdos708.tau_le_deficit_cost"
     ],
     "status": "UNVERIFIED",
     "axioms": [],
