@@ -475,7 +475,6 @@ theorem slow_saturated_profile (A I P : Finset ℕ) (Z z : ℕ → ℝ) (s e : �
     apply sum_le_sum
     intro b hb
     apply le_max_of_le_left
-    unfold F
     linarith [tgt b hb]
   have upper : (∑ a ∈ A, Z a) ≤ ∑ a ∈ A, (F a + 2) := by
     apply sum_le_sum
