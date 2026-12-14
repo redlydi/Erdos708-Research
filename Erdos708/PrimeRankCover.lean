@@ -197,7 +197,7 @@ theorem fixed_rank_gcd_row_budget (k : ℕ) :
       _ ≤ (t:ℝ)*(2*(fewFactors (k-1) (M/t):ℝ)) :=
         mul_le_mul_of_nonneg_left rc (Nat.cast_nonneg _)
       _ ≤ (t:ℝ)*(2*δ*((M/t:ℕ):ℝ)) :=
-        mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left r (by norm_num)) (Nat.cast_nonneg _)
+        mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left r (show (0:ℝ)≤2 by norm_num)) (Nat.cast_nonneg t)
       _ = 2*δ*((t:ℝ)*((M/t:ℕ):ℝ)) := by ring
       _ ≤ _ := mul_le_mul_of_nonneg_left mul (show 0≤2*δ by positivity)
   refine (gcd_row_divisor_majorant C (splitLabel u v) h hp).trans ?_

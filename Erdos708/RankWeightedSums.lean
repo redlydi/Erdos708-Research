@@ -291,7 +291,8 @@ theorem rank_weighted_log_sum (z : ℝ) (zp : 0<z) (zl : z<1) (M : ℕ) :
   have reindex :
       (∑ n∈V,∑ d∈n.divisors,f (n/d)*(f d*Λ d)) =
         ∑ m∈V,∑ d∈window 0 (M/m),f m*(f d*Λ d) := by
-    rw [← sum_sigma',← sum_sigma']
+    rw [Finset.sum_sigma' V (fun n => n.divisors) (fun n d => f (n/d)*(f d*Λ d)),
+      Finset.sum_sigma' V (fun m => window 0 (M/m)) (fun m d => f m*(f d*Λ d))]
     apply sum_bij' (fun (x : Sigma (fun _ : ℕ=>ℕ)) _=>⟨x.1/x.2,x.2⟩)
       (fun (x : Sigma (fun _ : ℕ=>ℕ)) _=>⟨x.1*x.2,x.2⟩)
     · intro x hx
