@@ -943,5 +943,146 @@ theorem slow_sieve_arithmetic_floor_absorption
       (mul_le_mul length dens (Real.exp_pos _).le hp) (Real.exp_pos _).le
 
 
+
+/-- §3 (3), instantiate the block recurrence on the actual shifted integer
+window, with the Euler product of all primes up to U. The bands are
+processed from the smallest to the largest. -/
+theorem slow_sieve_actual_window_of_bands
+    (P : ℕ → Finset ℕ) (k : ℕ → ℕ) (m U s M : ℕ) (ell : ℝ)
+    (hu : 2≤U) (vl : 20≤Real.log (U:ℝ)) (el : 20≤ell)
+    (pr : ∀ i p, p∈P i → p.Prime)
+    (dis : ∀ i j, i≠j → Disjoint (P i) (P j))
+    (cover : (range m).biUnion P=primesTo U)
+    (mass : ∀ i<m, reciprocalMass (P i)≤10)
+    (depth : ∀ i<m,64*ell+24*((m-(i+1):ℕ):ℝ)+100≤k i)
+    (upper : ∀ i<m, (k (m-1-i):ℝ)≤64*ell+24*(i:ℝ)+101)
+    (size : ∀ i<m, Real.log (((P (m-1-i)).card:ℝ)+1)≤
+      (5/4)*Real.log (U:ℝ)/(2:ℝ)^i)
+    (length : Real.exp (200*ell*Real.log (U:ℝ))≤M) :
+    |((siftRows (window s M) (primesTo U)).card:ℝ)-
+        M*(∏ p∈primesTo U,(1-1/(p:ℝ)))|≤
+      2*Real.exp (-90*ell)*(M*(∏ p∈primesTo U,(1-1/(p:ℝ)))) := by
+  classical
+  let Q : ℕ → Finset ℕ := fun i => (range i).biUnion P
+  let S : ℕ → Finset ℕ := fun i => siftRows (window s M) (Q i)
+  let L : ℕ → ℝ := fun i => M*sieveProd (Q i) (-1)
+  let E : ℕ → ℝ := fun i => ∏ j∈range i,(((P j).card:ℝ)+1)^k j
+  let δ : ℕ → ℝ := Nat.rec (0:ℝ) (fun i a =>
+    a*Real.exp (3*reciprocalMass (P i))+
+      Real.exp (10*reciprocalMass (P i))/(8:ℝ)^k i)
+  have qs : ∀ i, Q (i+1)=Q i ∪ P i := by
+    intro i
+    ext p
+    simp only [Q,mem_biUnion,mem_union,mem_range]
+    constructor
+    · rintro ⟨j,hj,hp⟩
+      rcases lt_or_eq_of_le (Nat.le_of_lt_succ hj) with h|rfl
+      · exact Or.inl ⟨j,h,hp⟩
+      · exact Or.inr hp
+    · rintro (⟨j,hj,hp⟩|hp)
+      · exact ⟨j,by omega,hp⟩
+      · exact ⟨i,by omega,hp⟩
+  have qpr : ∀ i p, p∈Q i → p.Prime := by
+    intro i p hp
+    obtain ⟨j,_,hj⟩ := mem_biUnion.mp hp
+    exact pr j p hj
+  have dq : ∀ i, Disjoint (P i) (Q i) := by
+    intro i
+    apply disjoint_left.mpr
+    intro p hp hq
+    obtain ⟨j,hj,hjp⟩ := mem_biUnion.mp hq
+    have hj' := mem_range.mp hj
+    exact disjoint_left.mp (dis i j (by omega)) hp hjp
+  have sep : ∀ i,∀ p∈P i,∀ q∈Q i,Nat.Coprime p q := by
+    intro i p hp q hq
+    apply (Nat.coprime_primes (pr i p hp) (qpr i q hq)).mpr
+    intro h
+    subst q
+    exact disjoint_left.mp (dq i) hp hq
+  have ss : ∀ i, S (i+1)=siftRows (S i) (P i) := by
+    intro i
+    ext a
+    simp only [S,qs,siftRows,mem_filter,mem_union]
+    constructor
+    · rintro ⟨ha,h⟩
+      exact ⟨⟨ha,fun q hq=>h q (Or.inl hq)⟩,fun p hp=>h p (Or.inr hp)⟩
+    · rintro ⟨⟨ha,hq⟩,hp⟩
+      exact ⟨ha,fun p h=>h.elim (hq p) (hp p)⟩
+  have hs : ∀ i, L (i+1)=L i*sieveProd (P i) (-1) := by
+    intro i
+    simp only [L,qs,sieveProd,prod_union (dq i).symm,mul_assoc]
+  have es : ∀ i, E (i+1)=E i*(((P i).card:ℝ)+1)^k i := by
+    intro i
+    simp only [E,prod_range_succ]
+  have ds : ∀ i, δ (i+1)=δ i*Real.exp (3*reciprocalMass (P i))+
+      Real.exp (10*reciprocalMass (P i))/(8:ℝ)^k i := by
+    intro i
+    rfl
+  have dz : δ 0=0 := rfl
+  have hp : ∀ i, 0≤L i := by
+    intro i
+    apply mul_nonneg (Nat.cast_nonneg _)
+    unfold sieveProd
+    apply prod_nonneg
+    intro p hp
+    have p1 : (1:ℝ)≤p := by exact_mod_cast (qpr i p hp).pos
+    rw [neg_div,←sub_eq_add_neg]
+    exact sub_nonneg.mpr ((div_le_one (by linarith)).mpr p1)
+  have ep : ∀ i, 0≤E i := by
+    intro i
+    dsimp [E]
+    positivity
+  have dn : ∀ i, 0≤δ i := by
+    intro i
+    induction i with
+    | zero => rw [dz]
+    | succ i ih => rw [ds i]; positivity
+  have base : ∀ d : ℕ,0<d → (∀ q∈Q 0,Nat.Coprime d q) →
+      |(countLevel (S 0) d:ℝ)-L 0/d|≤E 0+L 0*δ 0/d := by
+    intro d dp _
+    have q0 : Q 0=∅ := by simp [Q]
+    have s0 : S 0=window s M := by simp [S,q0,siftRows]
+    have l0 : L 0=M := by simp [L,q0,sieveProd]
+    have e0 : E 0=1 := by simp [E]
+    rw [s0,l0,e0,dz,mul_zero,zero_div,add_zero]
+    obtain ⟨a,b⟩ := countLevel_window_error s M d dp
+    have dr : (0:ℝ)<d := by exact_mod_cast dp
+    have lo : (M:ℝ)/d≤((M/d:ℕ):ℝ)+1 := by
+      rw [div_le_iff₀ dr]
+      exact_mod_cast (Nat.lt_mul_div_succ M dp).le.trans_eq (Nat.mul_comm _ _)
+    have hi : ((M/d:ℕ):ℝ)≤(M:ℝ)/d :=
+      (le_div_iff₀ dr).mpr (by exact_mod_cast Nat.div_mul_le_self M d)
+    have x : ((M/d:ℕ):ℝ)≤(countLevel (window s M) d:ℝ) := by exact_mod_cast a
+    have y : (countLevel (window s M) d:ℝ)≤((M/d:ℕ):ℝ)+1 := by exact_mod_cast b
+    exact abs_le.mpr ⟨by linarith,by linarith⟩
+  have flip : (∏ i∈range m,(((P (m-1-i)).card:ℝ)+1)^k (m-1-i))=E m := by
+    dsimp [E]
+    apply prod_bij (fun i _=>m-1-i)
+    · intro i hi
+      have h := mem_range.mp hi
+      exact mem_range.mpr (by omega)
+    · intro i hi j hj h
+      have a := mem_range.mp hi
+      have b := mem_range.mp hj
+      omega
+    · intro j hj
+      have h := mem_range.mp hj
+      exact ⟨m-1-j,mem_range.mpr (by omega),by omega⟩
+    · intro i _
+      rfl
+  have qc : Q m=primesTo U := cover
+  have lc : L m=M*(∏ p∈primesTo U,(1-1/(p:ℝ))) := by
+    simp only [L,qc,sieveProd,neg_div,←sub_eq_add_neg]
+  have rounding : E m≤Real.exp (-90*ell)*(L m/1) := by
+    rw [←flip,div_one,lc]
+    exact slow_sieve_arithmetic_floor_absorption (fun i=>P (m-1-i))
+      (fun i=>k (m-1-i)) m U M ell hu vl el upper size length
+  have rec := slow_sieve_block_relative_error S Q P k L E δ m 1 ell
+    (by linarith) hp ep dn pr sep ss qs hs es ds base dz mass depth
+    (by decide) (fun q _=>Nat.coprime_one_left q) rounding
+  have sc : S m=siftRows (window s M) (primesTo U) := by simp only [S,qc]
+  simpa [sc,lc,countLevel] using rec
+
+
 end
 end Erdos708

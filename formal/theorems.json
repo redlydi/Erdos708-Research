@@ -11422,5 +11422,18 @@
     ],
     "commit": "1b128cd7980e2d35ea3beac7e4900d21a7ac02b3",
     "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49348059285/job/151861334351"
+  },
+  {
+    "id": "Erdos708.slow_sieve_actual_window_of_bands",
+    "lean_file": "Erdos708/AnalyticFiniteInputs.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§3 (3), actual shifted integer window and complete Euler product from the ordered prime bands",
+    "statement": "theorem slow_sieve_actual_window_of_bands\n    (P : ℕ → Finset ℕ) (k : ℕ → ℕ) (m U s M : ℕ) (ell : ℝ)\n    (hu : 2≤U) (vl : 20≤Real.log (U:ℝ)) (el : 20≤ell)\n    (pr : ∀ i p, p∈P i → p.Prime)\n    (dis : ∀ i j, i≠j → Disjoint (P i) (P j))\n    (cover : (range m).biUnion P=primesTo U)\n    (mass : ∀ i<m, reciprocalMass (P i)≤10)\n    (depth : ∀ i<m,64*ell+24*((m-(i+1):ℕ):ℝ)+100≤k i)\n    (upper : ∀ i<m, (k (m-1-i):ℝ)≤64*ell+24*(i:ℝ)+101)\n    (size : ∀ i<m, Real.log (((P (m-1-i)).card:ℝ)+1)≤\n      (5/4)*Real.log (U:ℝ)/(2:ℝ)^i)\n    (length : Real.exp (200*ell*Real.log (U:ℝ))≤M) :\n    |((siftRows (window s M) (primesTo U)).card:ℝ)-\n        M*(∏ p∈primesTo U,(1-1/(p:ℝ)))|≤\n      2*Real.exp (-90*ell)*(M*(∏ p∈primesTo U,(1-1/(p:ℝ))))",
+    "dependencies": [
+      "Erdos708.slow_sieve_block_relative_error",
+      "Erdos708.slow_sieve_arithmetic_floor_absorption",
+      "Erdos708.countLevel_window_error"
+    ],
+    "status": "PENDING CI"
   }
 ]
