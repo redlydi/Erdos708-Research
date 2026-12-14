@@ -160,3 +160,5 @@ import Erdos708.ProfileGrowth
 import Erdos708.ProfileCompletion
 
 import Erdos708.FewFactorsDensity
+
+import Erdos708.PrimeRankCover

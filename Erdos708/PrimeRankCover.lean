@@ -1,0 +1,234 @@
+import Erdos708.FewFactorsDensity
+import Erdos708.RareRepeatPlacement
+
+namespace Erdos708
+open Finset Filter Real
+open scoped Topology
+noncomputable section
+
+theorem divisible_label_count_exact_rank (A : Finset ℕ) (M k t : ℕ) (u v : ℕ → ℕ)
+    (ht : 1 < t) (ha : ∀ a ∈ A, 0 < a ∧ a ≤ M ∧ a.primeFactorsList.length ≤ k)
+    (split : ∀ a ∈ A, a = u a * v a) :
+    (A.filter (fun a => t ∣ u a)).card + (A.filter (fun a => t ∣ v a)).card ≤
+      2 * fewFactors (k-t.primeFactorsList.length) (M/t) := by
+  let S := A.filter (t ∣ ·)
+  have size : S.card ≤ fewFactors (k-t.primeFactorsList.length) (M/t) := by
+    apply card_le_card_of_injOn (fun a => a/t)
+    · intro a h
+      obtain ⟨mem, dvd⟩ := mem_filter.mp h
+      obtain ⟨pos, bound, factors⟩ := ha a mem
+      have qpos := Nat.div_pos (Nat.le_of_dvd pos dvd) (by omega : 0 < t)
+      have eq := Nat.div_mul_cancel dvd
+      have perm := (Nat.perm_primeFactorsList_mul qpos.ne' (by omega : t ≠ 0)).length_eq
+      rw [eq, List.length_append] at perm
+      have nonempty : t.primeFactorsList ≠ [] := by
+        intro e
+        have := (Nat.primeFactorsList_eq_nil t).mp e
+        omega
+      have lt := List.length_pos_iff.mpr nonempty
+      exact mem_filter.mpr ⟨mem_Icc.mpr ⟨qpos, Nat.div_le_div_right bound⟩, by omega⟩
+    · intro a ha' b hb' eq
+      have aa := Nat.div_mul_cancel (mem_filter.mp ha').2
+      have bb := Nat.div_mul_cancel (mem_filter.mp hb').2
+      change a/t = b/t at eq
+      exact aa.symm.trans ((congrArg (· * t) eq).trans bb)
+  have first : A.filter (fun a => t ∣ u a) ⊆ S := by
+    intro a h
+    obtain ⟨mem, dvd⟩ := mem_filter.mp h
+    exact mem_filter.mpr ⟨mem, split a mem ▸ dvd.trans (dvd_mul_right _ _)⟩
+  have second : A.filter (fun a => t ∣ v a) ⊆ S := by
+    intro a h
+    obtain ⟨mem, dvd⟩ := mem_filter.mp h
+    exact mem_filter.mpr ⟨mem, split a mem ▸ dvd.trans (dvd_mul_left _ _)⟩
+  have l := (card_le_card first).trans size
+  have r := (card_le_card second).trans size
+  omega
+
+
+/-- General divisor majorant for the actual row sum. -/
+theorem gcd_row_divisor_majorant {ι : Type*} [DecidableEq ι]
+    (S : Finset ι) (label : ι→ℕ) (h : ℕ) (hp : 0<h) :
+    (∑ i∈S.filter (fun i=>1<h.gcd (label i)),(h.gcd (label i):ℝ))≤
+      ∑ t∈h.divisors.filter (fun t=>1<t),
+        (t:ℝ)*((S.filter (fun i=>t∣label i)).card:ℝ) := by
+  classical
+  let D := h.divisors.filter (fun t=>1<t)
+  let R := S.filter (fun i=>1<h.gcd (label i))
+  have each (i : ι) (hi : i∈R) :
+      (h.gcd (label i):ℝ)≤∑ t∈D,if t∣label i then (t:ℝ) else 0 := by
+    have gp := (mem_filter.mp hi).2
+    have mem : h.gcd (label i)∈D := mem_filter.mpr
+      ⟨Nat.mem_divisors.mpr ⟨Nat.gcd_dvd_left _ _,hp.ne'⟩,gp⟩
+    have gdiv := Nat.gcd_dvd_right h (label i)
+    have h' := single_le_sum (f:=fun t=>if t∣label i then (t:ℝ) else 0)
+      (fun t ht=>by change 0≤(if t∣label i then (t:ℝ) else 0); positivity) mem
+    simpa [gdiv] using h'
+  calc
+    _ ≤ ∑ i∈R,∑ t∈D,if t∣label i then (t:ℝ) else 0 := sum_le_sum each
+    _ ≤ ∑ i∈S,∑ t∈D,if t∣label i then (t:ℝ) else 0 := by
+      apply sum_le_sum_of_subset_of_nonneg (filter_subset _ _)
+      intro i hi _
+      exact sum_nonneg (fun t ht=>by positivity)
+    _ = _ := by
+      rw [sum_comm]
+      apply sum_congr rfl
+      intro t ht
+      rw [← sum_filter]
+      simp [mul_comm]
+
+/-- Counting both positions of each row, including equal labels. -/
+theorem composite_occurrence_divisible_count (A : Finset ℕ) (M k t a₀ : ℕ)
+    (u v : ℕ→ℕ) (ht : 1<t)
+    (bounds : ∀ a∈A,0<a ∧ a≤M ∧ a.primeFactorsList.length≤k)
+    (split : ∀ a∈A,a=u a*v a) :
+    ((compositeOccurrences A a₀ u v).filter (fun i=>t∣splitLabel u v i)).card≤
+      2*fewFactors (k-t.primeFactorsList.length) (M/t) := by
+  classical
+  let V := (compositeOccurrences A a₀ u v).filter (fun i=>t∣splitLabel u v i)
+  let L := V.filter (fun i=>i.2=true)
+  let R := V.filter (fun i=>i.2=false)
+  have row (i : ℕ×Bool) (hi : i∈V) : i.1∈A :=
+    mem_of_mem_erase (mem_product.mp (mem_filter.mp (mem_filter.mp hi).1).1).1
+  have left : L.card≤(A.filter (fun a=>t∣u a)).card := by
+    apply card_le_card_of_injOn Prod.fst
+    · intro i hi
+      obtain ⟨hv,b⟩ := mem_filter.mp hi
+      exact mem_filter.mpr ⟨row i hv,by simpa [splitLabel,b] using (mem_filter.mp hv).2⟩
+    · intro i hi j hj e
+      exact Prod.ext e ((mem_filter.mp hi).2.trans (mem_filter.mp hj).2.symm)
+  have right : R.card≤(A.filter (fun a=>t∣v a)).card := by
+    apply card_le_card_of_injOn Prod.fst
+    · intro i hi
+      obtain ⟨hv,b⟩ := mem_filter.mp hi
+      exact mem_filter.mpr ⟨row i hv,by simpa [splitLabel,b] using (mem_filter.mp hv).2⟩
+    · intro i hi j hj e
+      exact Prod.ext e ((mem_filter.mp hi).2.trans (mem_filter.mp hj).2.symm)
+  have un : V=L∪R := by
+    ext i
+    cases e : i.2 <;> simp [L,R,e]
+  have cnt := card_union_le L R
+  rw [← un] at cnt
+  have h := divisible_label_count_exact_rank A M k t u v ht bounds split
+  change V.card≤_
+  omega
+
+private theorem rank_label_dvd (A : Finset ℕ) (a₀ : ℕ) (u v : ℕ→ℕ)
+    (split : ∀ a∈A,a=u a*v a) (i : ℕ×Bool)
+    (hi : i∈compositeOccurrences A a₀ u v) :
+    i.1∈A ∧ splitLabel u v i∣i.1 := by
+  have a : i.1∈A := mem_of_mem_erase (mem_product.mp (mem_filter.mp hi).1).1
+  refine ⟨a,?_⟩
+  rw [split i.1 a]
+  cases e : i.2
+  · exact (by simpa [splitLabel,e] using (dvd_mul_left (v i.1) (u i.1)))
+  · exact (by simpa [splitLabel,e] using (dvd_mul_right (u i.1) (v i.1)))
+
+private theorem few_factors_mono_rank (j k M : ℕ) (h : j≤k) :
+    fewFactors j M≤fewFactors k M :=
+  card_le_card (filter_subset_filter _ fun _ h' => h'.trans h)
+
+/-- Fixed-rank conflict budget, with a uniform threshold independent of
+the source set, label multiplicities, and shift. -/
+theorem fixed_rank_gcd_row_budget (k : ℕ) :
+    ∀ᶠ M : ℕ in atTop, ∀ (A : Finset ℕ) (a₀ : ℕ) (u v : ℕ→ℕ),
+      (∀ a∈A,2≤a ∧ a≤M ∧ a.primeFactorsList.length≤k) →
+      (∀ a∈A,a=u a*v a) →
+      (∀ a∈A,∀ h∈[u a,v a],∀ p,p.Prime→p∣h→h^2≤a*p) →
+      ∀ i∈compositeOccurrences A a₀ u v,
+        (∑ j∈(compositeOccurrences A a₀ u v).filter
+          (fun j=>1<(splitLabel u v i).gcd (splitLabel u v j)),
+          ((splitLabel u v i).gcd (splitLabel u v j):ℝ))≤(M:ℝ)/64 := by
+  let δ : ℝ := 1/(128*(2:ℝ)^k)
+  have dp : 0<δ := by dsimp [δ]; positivity
+  obtain ⟨N,hN⟩ := eventually_atTop.1 (few_factors_sublinear (k-1) δ dp)
+  filter_upwards [eventually_ge_atTop (max 64 (N^3))] with M hm
+  intro A a₀ u v bounds split greedy i hi
+  let h := splitLabel u v i
+  let C := compositeOccurrences A a₀ u v
+  let D := h.divisors.filter (fun t=>1<t)
+  have mp : 0<M := by have := le_max_left 64 (N^3); omega
+  obtain ⟨ai,dv⟩ := rank_label_dvd A a₀ u v split i hi
+  have hh : 1<h := (mem_filter.mp hi).2.1
+  have hp : 0<h := by omega
+  have hmem : h∈[u i.1,v i.1] := by cases e : i.2 <;> simp [h,splitLabel,e]
+  have cube := composite_label_cube hh (mem_filter.mp hi).2.2
+    (fun p pp hd=>(greedy i.1 ai h hmem p pp hd).trans
+      (Nat.mul_le_mul_right p (bounds i.1 ai).2.1))
+  have hRank : h.primeFactorsList.length≤k :=
+    (Nat.primeFactorsList_sublist_of_dvd dv (by have := (bounds i.1 ai).1; omega)).length_le.trans
+      (bounds i.1 ai).2.2
+  have dcard : D.card≤2^k :=
+    (card_filter_le _ _).trans ((divisor_card_le_rank h hp).trans
+      (Nat.pow_le_pow_right (by decide : 0<(2:ℕ)) hRank))
+  have term (t : ℕ) (ht : t∈D) :
+      (t:ℝ)*((C.filter (fun j=>t∣splitLabel u v j)).card:ℝ)≤2*δ*(M:ℝ) := by
+    have td := (Nat.mem_divisors.mp (mem_filter.mp ht).1).1
+    have gt := (mem_filter.mp ht).2
+    have tp : 0<t := by omega
+    have th := Nat.le_of_dvd hp td
+    have lower : N≤M/t := by
+      apply (Nat.le_div_iff_mul_le tp).mpr
+      by_contra! bad
+      have strict : M^3 < (N*t)^3 := Nat.pow_lt_pow_left bad (by decide)
+      have n3 : N^3≤M := (le_max_right 64 (N^3)).trans hm
+      have t3 : t^3≤M^2 := (Nat.pow_le_pow_left th 3).trans cube
+      have ub : (N*t)^3≤M^3 := by
+        rw [mul_pow]
+        exact (Nat.mul_le_mul n3 t3).trans_eq (by ring)
+      omega
+    have cnt := composite_occurrence_divisible_count A M k t a₀ u v gt
+      (fun a ha=>⟨by have := (bounds a ha).1; omega,(bounds a ha).2⟩) split
+    have nz : 0<t.primeFactorsList.length := by
+      apply List.length_pos_iff.mpr
+      intro e
+      have := (Nat.primeFactorsList_eq_nil t).mp e
+      omega
+    have sub := few_factors_mono_rank (k-t.primeFactorsList.length) (k-1) (M/t) (by omega)
+    have rc : ((C.filter (fun j=>t∣splitLabel u v j)).card:ℝ)≤
+        2*(fewFactors (k-1) (M/t):ℝ) := by
+      exact_mod_cast cnt.trans (Nat.mul_le_mul_left 2 sub)
+    have r := hN (M/t) lower
+    have mul : (t:ℝ)*((M/t:ℕ):ℝ)≤M := by
+      exact_mod_cast (Nat.mul_comm t (M/t) ▸ Nat.div_mul_le_self M t)
+    calc
+      _ ≤ (t:ℝ)*(2*(fewFactors (k-1) (M/t):ℝ)) :=
+        mul_le_mul_of_nonneg_left rc (Nat.cast_nonneg _)
+      _ ≤ (t:ℝ)*(2*δ*((M/t:ℕ):ℝ)) :=
+        mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left r (by norm_num)) (Nat.cast_nonneg _)
+      _ = 2*δ*((t:ℝ)*((M/t:ℕ):ℝ)) := by ring
+      _ ≤ _ := mul_le_mul_of_nonneg_left mul (by positivity)
+  refine (gcd_row_divisor_majorant C (splitLabel u v) h hp).trans ?_
+  calc
+    _ ≤ ∑ _t∈D,2*δ*(M:ℝ) := sum_le_sum term
+    _ = (D.card:ℝ)*(2*δ*(M:ℝ)) := by simp
+    _ ≤ (2:ℝ)^k*(2*δ*(M:ℝ)) :=
+      mul_le_mul_of_nonneg_right (by exact_mod_cast dcard) (by positivity)
+    _ = (M:ℝ)/64 := by dsimp [δ]; field_simp; ring
+
+/-- Main fixed-rank theorem, bounded-prime-factors §§3–6.
+No restriction on overlap or on multiplicities of the prime factors. -/
+theorem tau_le_bounded_prime_factors (k : ℕ) :
+    ∀ᶠ M : ℕ in atTop, ∀ (A : Finset ℕ) (s : ℕ), A.Nonempty →
+      (∀ a∈A,2≤a ∧ a≤M ∧ a.primeFactorsList.length≤k) →
+      tau A (window s M)≤2*A.card-1 := by
+  classical
+  filter_upwards [eventually_ge_atTop (64:ℕ),fixed_rank_gcd_row_budget k] with M hm row
+  intro A s ne bounds
+  obtain ⟨a₀,ha₀⟩ := ne
+  have existsSplit (a : ℕ) :
+      ∃ u v : ℕ, a∈A → a=u*v ∧
+        ∀ h∈[u,v],∀ p,p.Prime→p∣h→h^2≤a*p := by
+    by_cases ha : a∈A
+    · obtain ⟨u,v,_,_,e,g⟩ := prime_factor_split a (bounds a ha).1
+      exact ⟨u,v,fun _=>⟨e,g⟩⟩
+    · exact ⟨1,1,fun h=>False.elim (ha h)⟩
+  choose u v huv using existsSplit
+  have split : ∀ a∈A,a=u a*v a := fun a ha=>(huv a ha).1
+  have greedy : ∀ a∈A,∀ h∈[u a,v a],∀ p,p.Prime→p∣h→h^2≤a*p :=
+    fun a ha=>(huv a ha).2
+  exact tau_le_gcd_budget_split A s M a₀ u v ha₀ hm
+    (fun a ha=>⟨(bounds a ha).1,(bounds a ha).2.1⟩) split greedy
+    (row A a₀ u v bounds split greedy)
+
+end
+end Erdos708
