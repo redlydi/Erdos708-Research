@@ -125,7 +125,9 @@ theorem tau_le_four_prime_same_scale (C : ℕ) (cpos : 1≤C) :
             linarith only [TL,pow_nonneg cp.le 4]
           have hh := mul_le_mul_of_nonneg_right h mp.le
           nlinarith only [hh]
-    have b := (mul_le_mul_right₀ Lp).mp mulbound
+    have b : 64*(K*4*(9*L))≤(M:ℝ) := by
+      by_contra! bad
+      exact (not_lt_of_ge mulbound) (mul_lt_mul_of_pos_right bad Lp)
     have h := mul_le_mul_of_nonneg_left logb (by positivity : 0≤K*4)
     linarith only [b,h]
   apply tau_le_rare_repeat_split A s M M u v K hM m64 kn bounds split
@@ -160,9 +162,11 @@ theorem tau_le_four_prime_same_scale (C : ℕ) (cpos : 1≤C) :
           · intro i hi
             exact mem_product.mpr ⟨memB _ (otherOf i (inside i hi)),mem_univ _⟩
           · intro i hi j hj eq
-            apply Prod.ext _ (congrArg Prod.snd eq)
-            rw [pairProd i (inside i hi),pairProd j (inside j hj),lab i hi,lab j hj,
-              congrArg Prod.fst eq]
+            have e1 : splitLabel v u i=splitLabel v u j := congrArg Prod.fst eq
+            have e2 : i.2=j.2 := congrArg Prod.snd eq
+            apply Prod.ext
+            · rw [pairProd i (inside i hi),pairProd j (inside j hj),lab i hi,lab j hj,e1]
+            · exact e2
         _ = B.card*2 := by simp
         _ ≤ _ := by simpa [Nat.mul_comm] using Nat.mul_le_mul_right 2 bc
     by_cases nonempty : D.Nonempty

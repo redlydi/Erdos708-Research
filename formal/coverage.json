@@ -158,9 +158,11 @@
     "status": "PARTIALLY VERIFIED",
     "declarations": [
       "Erdos708.lll_incidence_product",
-      "Erdos708.lll_kernel_degree_margin"
+      "Erdos708.lll_kernel_degree_margin",
+      "Erdos708.actual_list_conflict_placement",
+      "Erdos708.tau_le_four_prime_list_criterion"
     ],
-    "limitations": "The numerical local-lemma margin and finite product criterion are checked; actual kernel intersections, neighbor risks and the probabilistic four-prime application remain."
+    "limitations": "Lemma B (actual independent list conflicts and product coverage) is kernel checked. Theorem A's semiprime expansion, Hall lists and core placement and Theorem C's same-scale application remain."
   },
   {
     "id": "group-deficit-and-repair-1",

@@ -4,6 +4,25 @@ import Mathlib.Data.Finset.Max
 namespace Erdos708
 open Finset
 
+private theorem coprime_fibre_product_dvd {ι : Type*} (S : Finset ι)
+    (label : ι → ℕ) (b : ℕ)
+    (dvd : ∀ i ∈ S, label i ∣ b)
+    (cp : ∀ i ∈ S, ∀ j ∈ S, i ≠ j → (label i).Coprime (label j)) :
+    (∏ i ∈ S, label i) ∣ b := by
+  classical
+  induction S using Finset.induction_on with
+  | empty => simp
+  | @insert i S hi ih =>
+    have rest := ih (fun j hj => dvd j (mem_insert_of_mem hj))
+      (fun j hj k hk ne => cp j (mem_insert_of_mem hj) k (mem_insert_of_mem hk) ne)
+    have c : (label i).Coprime (∏ j ∈ S, label j) :=
+      Nat.coprime_prod_right_iff.mpr (fun j hj =>
+        cp i (mem_insert_self ..) j (mem_insert_of_mem hj)
+          (fun eq => hi (eq.symm ▸ hj)))
+    rw [prod_insert hi, ← c.lcm_eq_mul]
+    exact Nat.lcm_dvd (dvd i (mem_insert_self ..)) rest
+
+
 set_option maxHeartbeats 1800000 in
 /-- Theorem A, final counting step. Each occupied point pays every
 pairwise-coprime core and the smallest first prime in its fibre.
@@ -85,7 +104,7 @@ theorem tau_le_four_prime_core_assignment (A : Finset ℕ) (s M a₀ b₀ : ℕ)
       exact (dvd_mul_left (core a) (p a)).trans (place a ha).2.2
   have lcp (i j : ℕ) (hi : i∈S) (hj : j∈S) (ne : i≠j)
       (eq : point i=point j) : (lab i).Coprime (lab j) := by
-    have h := cp i hi j hj ne eq
+    have h : (core i).Coprime (core j) := cp i hi j hj ne eq
     by_cases ir : i∈R <;> by_cases jr : j∈R
     · exact (ne (unique i j ir jr eq)).elim
     · simpa only [lab,if_pos ir,if_neg jr,Nat.coprime_mul_iff_left] using
@@ -139,8 +158,9 @@ theorem tau_le_four_prime_core_assignment (A : Finset ℕ) (s M a₀ b₀ : ℕ)
       _ = _ := prod_fiberwise_of_maps_to (s:=S) (t:=K) (g:=point)
         (fun a ha=>mem_image_of_mem point ha) lab
   have fp : F.prod head=a₀*S.prod lab := by
-    rw [show F=insert b₀ K by rfl,prod_insert fresh,
-      show head b₀=a₀ by simp [head],gp]
+    calc
+      _ = head b₀ * K.prod head := prod_insert fresh
+      _ = _ := by rw [show head b₀=a₀ by simp [head],gp]
   have source : A.prod id=(F.prod head)*P.prod := by
     rw [fp,lp,pp]
     calc

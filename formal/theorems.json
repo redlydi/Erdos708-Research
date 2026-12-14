@@ -9667,10 +9667,14 @@
     "dependencies": [
       "Erdos708.independent_list_local_lemma"
     ],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "0f4a011055c7f98404a0715ccfcd8d78b71d8867",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49252925448"
   },
   {
     "id": "Erdos708.tau_le_four_prime_list_criterion",
@@ -9682,10 +9686,14 @@
       "Erdos708.actual_list_conflict_placement",
       "Erdos708.tau_le_coprime_assignment"
     ],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "0f4a011055c7f98404a0715ccfcd8d78b71d8867",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49252925448"
   },
   {
     "id": "Erdos708.tau_le_four_prime_same_scale",
@@ -9709,7 +9717,6 @@
     "location": "§1, Theorem A final exact distinct-point accounting from actual conflict-free core assignment",
     "statement": "theorem tau_le_four_prime_core_assignment (A : Finset ℕ) (s M a₀ b₀ : ℕ)\n    (p q r t point : ℕ→ℕ) (ha₀ : a₀∈A)\n    (bounds : ∀ a∈A,0<a ∧ a≤M)\n    (factors : ∀ a∈A,a=(p a*(q a*r a))*t a)\n    (primes : ∀ a∈A,(p a).Prime ∧ (q a).Prime ∧ (r a).Prime ∧ (t a).Prime)\n    (order : ∀ a∈A,p a<q a ∧ q a<r a ∧ r a<t a)\n    (reserve : b₀∈window s M) (rdvd : a₀∣b₀)\n    (place : ∀ a∈A.erase a₀,point a∈window s M ∧ point a≠b₀ ∧\n      p a*(q a*r a)∣point a)\n    (cp : ∀ a∈A.erase a₀,∀ b∈A.erase a₀,a≠b→point a=point b→\n      (q a*r a).Coprime (q b*r b)) :\n    tau A (window s M) ≤ 2*A.card-1",
     "dependencies": [
-      "Erdos708.coprime_fibre_product_dvd",
       "Erdos708.tau_le_group_composite_repair"
     ],
     "status": "UNVERIFIED",
