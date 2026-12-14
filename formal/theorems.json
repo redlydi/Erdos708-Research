@@ -10056,10 +10056,14 @@
     "dependencies": [
       "Erdos708.obstruction_source_card"
     ],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "a62a519b0363e0924ae27a9fbb76f08ca01b91f4",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49286406772"
   },
   {
     "id": "Erdos708.tau_le_obstruction_transport_rounding",
@@ -10071,10 +10075,14 @@
       "Erdos708.tau_le_obstruction_transport",
       "Erdos708.obstruction_source_rounding"
     ],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "a62a519b0363e0924ae27a9fbb76f08ca01b91f4",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49286406772"
   },
   {
     "id": "Erdos708.tau_le_obstruction_transport_uniform",

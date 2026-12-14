@@ -227,7 +227,7 @@ theorem tau_le_obstruction_transport_uniform (ε : ℝ) (ep : 0 < ε) :
   have Sp : 0<S := by dsimp [S]; positivity
   have Up : 0<U := exp_pos _
   have Ep : 0<E := exp_pos _
-  have U1 : 1≤U := one_le_exp_iff.mpr (by dsimp [U]; positivity)
+  have U1 : 1≤U := one_le_exp_iff.mpr (mul_nonneg (by norm_num) tp.le)
   have epower : U*E*exp (t/10) = (T:ℝ) := by
     dsimp [U,E]
     rw [← exp_add,← exp_add,show 3/4*t+3/20*t+t/10=t by ring]
@@ -258,9 +258,10 @@ theorem tau_le_obstruction_transport_uniform (ε : ℝ) (ep : 0 < ε) :
     exact (Nat.cast_le.mpr h).trans (Nat.floor_le (exp_pos _).le)
   have lower (p : ℕ) (hp : p∈P) : exp (13/20*t)<(p:ℝ) := by
     have h : ⌊exp (13/20*t)⌋₊<p := by
-      by_contra! h
+      apply lt_of_not_ge
+      intro hh
       exact (mem_sdiff.mp hp).2 (mem_filter.mpr
-        ⟨mem_range.mpr (Nat.lt_succ_of_le h),prime p hp⟩)
+        ⟨mem_range.mpr (Nat.lt_succ_of_le hh),prime p hp⟩)
     exact (Nat.lt_floor_add_one _).trans_le (by exact_mod_cast Nat.succ_le_of_lt h)
   have large (p : ℕ) (hp : p∈P) : T<p^2 := by
     have z : (T:ℝ)≤(exp (13/20*t))^2 := by
@@ -341,14 +342,22 @@ theorem tau_le_obstruction_transport_uniform (ε : ℝ) (ep : 0 < ε) :
     change (1+((primesTo H).card:ℝ))*log H≤C*H at est
     have ln : 0≤log (H:ℝ) := log_nonneg (by linarith only [H2])
     have h := mul_le_mul_of_nonneg_left loglower (show 0≤((primesTo H).card:ℝ) by positivity)
-    have k : ((primesTo H).card:ℝ)*(2*C/η)≤C*H := by nlinarith only [est,h,ln]
+    have k : ((primesTo H).card:ℝ)*(2*C/η)≤C*H := by
+      calc
+        _ ≤ ((primesTo H).card:ℝ)*log H := h
+        _ ≤ (1+((primesTo H).card:ℝ))*log H :=
+          mul_le_mul_of_nonneg_right (by linarith) ln
+        _ ≤ _ := est
     have k' := mul_le_mul_of_nonneg_right k ηp.le
     have eq : ((primesTo H).card:ℝ)*(2*C/η)*η=2*C*((primesTo H).card:ℝ) := by
       field_simp [ηp.ne'] <;> ring
     rw [eq] at k'
     change ((primesTo H).card:ℝ)≤η/2*(H:ℝ)
     apply le_of_mul_le_mul_left _ Cp
-    nlinarith only [k']
+    calc
+      C*((primesTo H).card:ℝ) = (2*C*((primesTo H).card:ℝ))/2 := by ring
+      _ ≤ (C*H*η)/2 := div_le_div_of_nonneg_right k' (by norm_num)
+      _ = C*(η/2*(H:ℝ)) := by ring
   have costP : (∑ p∈P, ((primesTo (T/(p*d))).card:ℝ))≤η*N := by
     calc
       _ ≤ ∑ p∈P, η/2*((T/(p*d):ℕ):ℝ) := sum_le_sum primeCost

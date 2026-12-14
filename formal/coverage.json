@@ -79,9 +79,11 @@
       "Erdos708.tau_le_progression_cover",
       "Erdos708.tau_le_profile_transport",
       "Erdos708.tau_le_band_progression",
-      "Erdos708.tau_le_obstruction_transport"
+      "Erdos708.tau_le_obstruction_transport",
+      "Erdos708.obstruction_source_rounding",
+      "Erdos708.tau_le_obstruction_transport_rounding"
     ],
-    "limitations": "Theorems 3 and 6 and the finite progression estimate in §4 are checked. The uniform Mertens and rounding estimates for the obstruction asymptotic, truncated profile comparison, smooth-number bound and limit passage for Theorem 5 and Corollary 6.1 remain."
+    "limitations": "Theorems 3 and 6, the finite progression estimate and quantitative rounding in §4 are checked. The uniform obstruction asymptotic, truncated profile comparison, smooth-number bound and limit passage for Theorem 5 and Corollary 6.1 remain."
   },
   {
     "id": "erdos708-joint-cover-33-200-1",
