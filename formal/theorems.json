@@ -9729,7 +9729,7 @@
     "lean_file": "Erdos708/FourPrimeExpansion.lean",
     "source": "reports/01-coverings/four-prime-lll.md",
     "location": "§1 Lemma A1, uniform finite expansion bound with explicit reciprocal-prime budget",
-    "statement": "theorem semiprime_window_expansion (T : Finset (ℕ×ℕ)) (s L K : ℕ)\n    (large : 4≤L)\n    (prime : ∀ i∈T,i.1.Prime ∧ i.2.Prime)\n    (ordered : ∀ i∈T,i.1≤i.2)\n    (bound : ∀ i∈T,i.1*i.2≤L)\n    (budget : 48*(6+2*Real.log 4)*(K:ℝ)*\n      (1+∑ p∈T.image Prod.fst,1/(p:ℝ))≤Real.log L) :\n    K*T.card≤(T.biUnion (fun i=>(window s L).filter (i.1∣·))).card",
+    "statement": "theorem semiprime_window_expansion (T : Finset (ℕ×ℕ)) (s L K : ℕ)\n    (large : 4≤L)\n    (prime : ∀ i∈T,i.1.Prime ∧ i.2.Prime)\n    (ordered : ∀ i∈T,i.1 ≤ i.2)\n    (bound : ∀ i∈T,i.1*i.2≤L)\n    (budget : 48*(6+2*Real.log 4)*(K:ℝ)*\n      (1+∑ p∈T.image Prod.fst,1/(p:ℝ))≤Real.log L) :\n    K*T.card≤(T.biUnion (fun i=>(window s L).filter (i.1∣·))).card",
     "dependencies": [
       "Erdos708.family_union_second_moment",
       "Erdos708.semiprime_hall_small_mass",
@@ -9767,6 +9767,36 @@
       "Erdos708.prime_reciprocal_loglog_upper",
       "Erdos708.interval_multiple_capacity",
       "Erdos708.tau_le_four_prime_core_assignment"
+    ],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
+  },
+  {
+    "id": "Erdos708.four_prime_core_clique",
+    "lean_file": "Erdos708/CoreObstruction.lean",
+    "source": "reports/01-coverings/four-prime-lll.md",
+    "location": "§1 method limitation, universal count and clique lower bounds for arbitrary pair selections",
+    "statement": "theorem four_prime_core_clique (P : Finset ℕ) (large : 4 ≤ P.card)\n    (pair : Finset ℕ → Finset ℕ)\n    (choosePair : ∀ Q ∈ P.powersetCard 4, pair Q ⊆ Q ∧ (pair Q).card = 2) :\n    let H := (P.powersetCard 4).image pair\n    P.card * (P.card - 1) ≤ 12 * H.card ∧\n    ∃ p ∈ P, P.card - 1 ≤ 6 * (H.filter (fun e => p ∈ e)).card",
+    "dependencies": [],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
+  },
+  {
+    "id": "Erdos708.semiprime_uniform_rate",
+    "lean_file": "Erdos708/FourPrimeExpansion.lean",
+    "source": "reports/01-coverings/four-prime-lll.md",
+    "location": "§1 Lemma A1, uniform logarithmic expansion for all semiprime families and shifts",
+    "statement": "theorem semiprime_uniform_rate :\n    ∃ c : ℝ, 0 < c ∧ ∃ N : ℕ, ∀ (L s : ℕ) (T : Finset (ℕ×ℕ)),\n      N ≤ L → (∀ i ∈ T, i.1.Prime ∧ i.2.Prime) →\n      (∀ i ∈ T, i.1 ≤ i.2) → (∀ i ∈ T, i.1*i.2 ≤ L) →\n      c * Real.log L / Real.log (Real.log L) * T.card ≤\n        ((T.biUnion (fun i => (window s L).filter (i.1 ∣ ·))).card:ℝ)",
+    "dependencies": [
+      "Erdos708.family_union_second_moment",
+      "Erdos708.semiprime_hall_small_mass",
+      "Erdos708.semiprime_hall_large_mass",
+      "Erdos708.prime_count_log_bound",
+      "Erdos708.prime_reciprocal_loglog_upper"
     ],
     "status": "UNVERIFIED",
     "axioms": [],

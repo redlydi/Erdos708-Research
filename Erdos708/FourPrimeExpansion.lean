@@ -8,10 +8,10 @@ open Finset
 
 set_option maxHeartbeats 4000000 in
 /-- Lemma A1 with an explicit finite constant in the expansion ratio. -/
-theorem semiprime_window_expansion (T : Finset (ℕ×ℕ)) (s L K : ℕ)
+private theorem semiprime_real_expansion (T : Finset (ℕ×ℕ)) (s L : ℕ) (K : ℝ) (Kn : 0 ≤ K)
     (large : 4≤L)
     (prime : ∀ i∈T,i.1.Prime ∧ i.2.Prime)
-    (ordered : ∀ i∈T,i.1≤i.2)
+    (ordered : ∀ i∈T,i.1 ≤ i.2)
     (bound : ∀ i∈T,i.1*i.2≤L)
     (budget : 48*(6+2*Real.log 4)*(K:ℝ)*
       (1+∑ p∈T.image Prod.fst,1/(p:ℝ))≤Real.log L) :
@@ -51,7 +51,7 @@ theorem semiprime_window_expansion (T : Finset (ℕ×ℕ)) (s L K : ℕ)
       (single_le_sum (f:=fun p=>1/(p:ℝ)) (fun _ _=>by positivity) hp)
   have first : (L:ℝ)*x/2≤D := by
     dsimp [x,D]
-    rw [mul_sum,div_eq_mul_inv,← sum_mul]
+    rw [mul_sum,div_eq_mul_inv _ 2,sum_mul]
     apply sum_le_sum
     intro p hp
     have pp := (pData p hp).1
@@ -169,18 +169,14 @@ theorem semiprime_window_expansion (T : Finset (ℕ×ℕ)) (s L K : ℕ)
     convert h' using 1 <;> ring
   have count : (T.card:ℝ)≤4*B*(L:ℝ)*x/Real.log L := by
     have eq : (T.card:ℝ)=∑ p∈S,((T.filter (fun i=>i.1=p)).card:ℝ) := by
-      simp only [← sum_boole]
-      rw [sum_comm]
-      have inside (i : ℕ×ℕ) (hi : i∈T) : i.1∈S := mem_image_of_mem Prod.fst hi
-      simp [inside]
+      exact_mod_cast (card_eq_sum_card_image Prod.fst T)
     rw [eq]
     refine (sum_le_sum fibre).trans_eq ?_
     dsimp [x]
-    rw [mul_sum,div_eq_mul_inv,← sum_mul]
+    rw [mul_sum,div_eq_mul_inv _ (Real.log L),sum_mul]
     apply sum_congr rfl
     intro p hp
     ring
-  have Kn : 0≤(K:ℝ) := by positivity
   have nn : 0≤N := Nat.cast_nonneg _
   have bud : 48*B*(K:ℝ)*(1+x)≤Real.log L := budget
   have tc : (K:ℝ)*T.card≤N := by
@@ -209,6 +205,62 @@ theorem semiprime_window_expansion (T : Finset (ℕ×ℕ)) (s L K : ℕ)
       exact h.trans (c.trans a)
   change K*T.card≤(T.biUnion (fun i=>C i.1)).card
   rw [union]
-  exact_mod_cast tc
+  exact tc
+
+theorem semiprime_window_expansion (T : Finset (ℕ×ℕ)) (s L K : ℕ)
+    (large : 4≤L)
+    (prime : ∀ i∈T,i.1.Prime ∧ i.2.Prime)
+    (ordered : ∀ i∈T,i.1 ≤ i.2)
+    (bound : ∀ i∈T,i.1*i.2≤L)
+    (budget : 48*(6+2*Real.log 4)*(K:ℝ)*
+      (1+∑ p∈T.image Prod.fst,1/(p:ℝ))≤Real.log L) :
+    K*T.card≤(T.biUnion (fun i=>(window s L).filter (i.1∣·))).card := by
+  exact_mod_cast semiprime_real_expansion T s L K (Nat.cast_nonneg _) large prime ordered bound budget
+
+
+/-- Lemma A1 with a universal positive constant, for all shifts and all
+families simultaneously. No bound on the reciprocal mass is assumed. -/
+theorem semiprime_uniform_rate :
+    ∃ c : ℝ, 0 < c ∧ ∃ N : ℕ, ∀ (L s : ℕ) (T : Finset (ℕ×ℕ)),
+      N ≤ L → (∀ i ∈ T, i.1.Prime ∧ i.2.Prime) →
+      (∀ i ∈ T, i.1 ≤ i.2) → (∀ i ∈ T, i.1*i.2 ≤ L) →
+      c * Real.log L / Real.log (Real.log L) * T.card ≤
+        ((T.biUnion (fun i => (window s L).filter (i.1 ∣ ·))).card:ℝ) := by
+  let B := 6+2*Real.log 4
+  let C := 2+Real.log 4/Real.log 2-Real.log (Real.log 2)
+  have bp : 0 < B := by
+    dsimp [B]
+    linarith [Real.log_nonneg (by norm_num : (1:ℝ) ≤ 4)]
+  obtain ⟨n,hn⟩ := exists_nat_ge (Real.exp (Real.exp (max 1 C)))
+  refine ⟨1/(96*B),by positivity,max 4 n,?_⟩
+  intro L s T big prime ordered bound
+  have four : 4 ≤ L := (le_max_left _ _).trans big
+  have nl : n ≤ L := (le_max_right _ _).trans big
+  have ll : max 1 C ≤ Real.log (Real.log L) := by
+    have h := Real.log_le_log (Real.exp_pos _) (hn.trans (show (n:ℝ) ≤ L by exact_mod_cast nl))
+    rw [Real.log_exp] at h
+    have h' := Real.log_le_log (Real.exp_pos _) h
+    rwa [Real.log_exp] at h'
+  have pos : 0 < Real.log (Real.log L) := lt_of_lt_of_le zero_lt_one ((le_max_left _ _).trans ll)
+  have lp : 0 < Real.log L := Real.log_pos (by exact_mod_cast (show 1 < L by omega))
+  have sub : T.image Prod.fst ⊆ primesTo L := by
+    intro p hp
+    obtain ⟨i,hi,rfl⟩ := mem_image.mp hp
+    exact mem_filter.mpr ⟨mem_range.mpr (Nat.lt_succ_of_le
+      ((Nat.le_mul_of_pos_right _ (prime i hi).2.pos).trans (bound i hi))),(prime i hi).1⟩
+  have mass : 1+(∑ p ∈ T.image Prod.fst, 1/(p:ℝ)) ≤ 2*Real.log (Real.log L) := by
+    have h := (le_max_right 1 C).trans ll
+    dsimp [C] at h
+    have u := sum_le_sum_of_subset_of_nonneg (f := fun p : ℕ => 1/(p:ℝ)) sub
+      (fun _ _ _ => by positivity)
+    linarith only [h,u,prime_reciprocal_loglog_upper L (by omega)]
+  let K := 1/(96*B) * Real.log L / Real.log (Real.log L)
+  have kp : 0 ≤ K := by dsimp [K]; positivity
+  apply semiprime_real_expansion T s L K kp four prime ordered bound
+  refine (mul_le_mul_of_nonneg_left mass (show 0 ≤ 48*B*K by positivity)).trans_eq ?_
+  change 48*B*K*(2*Real.log (Real.log L)) = Real.log L
+  dsimp [K]
+  field_simp
+  <;> ring
 
 end Erdos708

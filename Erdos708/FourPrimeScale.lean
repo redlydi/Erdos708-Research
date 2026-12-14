@@ -163,7 +163,8 @@ theorem tau_le_four_prime_same_scale (C : ℕ) (cpos : 1≤C) :
             exact mem_product.mpr ⟨memB _ (otherOf i (inside i hi)),mem_univ _⟩
           · intro i hi j hj eq
             have e1 : splitLabel v u i=splitLabel v u j := congrArg Prod.fst eq
-            have e2 : i.2=j.2 := congrArg Prod.snd eq
+            have sndEq := congrArg Prod.snd eq
+            have e2 : i.2=j.2 := sndEq
             apply Prod.ext
             · rw [pairProd i (inside i hi),pairProd j (inside j hj),lab i hi,lab j hj,e1]
             · exact e2

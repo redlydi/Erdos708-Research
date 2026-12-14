@@ -50,6 +50,21 @@ jobs:
         run: |
           set -euo pipefail
           python3 formal/audit_partial.py 2>&1 | tee lean-partial-axioms.log
+      - name: Report audited pending declarations
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          pending = {r['id'] for r in json.loads(Path('formal/theorems.json').read_text())
+                     if r['status'] != 'FORMALLY VERIFIED'}
+          for path in (Path('formal-evidence.json'), Path('formal-partial-evidence.json')):
+              if path.exists():
+                  evidence = json.loads(path.read_text())
+                  for r in evidence['theorems']:
+                      if r['id'] in pending:
+                          print(f"::notice::{path.stem} {r['id']} {r['axioms']}")
+          PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:

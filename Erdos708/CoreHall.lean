@@ -48,7 +48,7 @@ theorem core_hall_placement {ι : Type*} [Fintype ι] [DecidableEq ι]
   have unique (c : ℕ) (i j : ι) (hi : d i = c) (hj : d j = c)
       (k l : Fin K) (eq : g i k = g j l) : i = j := by
     have aux (a : ι) (ha : d a = c) (m : Fin K) :
-        g a m = f c (⟨a,ha⟩,m) := by subst c; rfl
+        g a m = f c (⟨a,ha⟩,m) := by subst ha; rfl
     rw [aux i hi,aux j hj] at eq
     exact congrArg (fun z : I c × Fin K => z.1.val) (inj c eq)
   have budget (i : ι) :
@@ -74,7 +74,7 @@ theorem core_hall_placement {ι : Type*} [Fintype ι] [DecidableEq ι]
           simp [filter_mem_eq_inter]
         _ = ∑ b ∈ V i, (R.filter (fun j => b ∈ V j)).card := by
           rw [sum_comm]
-          simp only [sum_boole]
+          simp only [sum_boole,Nat.cast_id]
         _ ≤ ∑ _b ∈ V i, H.card := sum_le_sum (fun b _ => count b)
         _ = _ := by simp [size]
     have bound : 8 * (∑ j ∈ R, (V i ∩ V j).card) ≤ K*K := by
