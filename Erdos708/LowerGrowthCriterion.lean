@@ -131,6 +131,7 @@ theorem H_le_lower_growth_finite {A : Finset ℕ} {M W : ℕ}
       2*(U.card:ℝ)*B*((M:ℝ)*n+2*(W:ℝ)^2)/W := by
     apply (le_div_iff₀ (by exact_mod_cast wp)).mpr
     rw [mul_comm _ (W:ℝ)]
+    dsimp [n]
     exact_mod_cast gcd
   have sumG : (∑ ij∈P,G ij)≤32*n*(B:ℝ)^3*(n/W+2*(W:ℝ)/M) := by
     have e : (∑ ij∈P,G ij) ≤
