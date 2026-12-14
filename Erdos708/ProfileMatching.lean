@@ -787,15 +787,18 @@ theorem interval_profile_loss_smooth_bound (S : Finset ℕ) (M s : ℕ)
       _ ≤ _ := by
         have h := mul_le_mul_of_nonneg_right cap B0
         nlinarith only [h]
-  have esum : (∑ m∈E,1+∑ d∈D,if d∣m then (d.divisors.card:ℝ) else 0)≤
+  have esum : (∑ m∈E,(1+∑ d∈D,if d∣m then (d.divisors.card:ℝ) else 0))≤
       (D.card:ℝ)*(S.card:ℝ)*(1+2*B^2) := by
     calc
       _ ≤ ∑ _m∈E,(1+2*B^2) := sum_le_sum fun m hm=>add_le_add_left (msum m hm) 1
-      _ = (E.card:ℝ)*(1+2*B^2) := by simp
-      _ ≤ _ := mul_le_mul_of_nonneg_right (by exact_mod_cast profile_boundary_card S M) (by positivity)
+      _ = (E.card:ℝ)*(1+2*B^2) := by simp <;> ring
+      _ ≤ _ := by
+        have cap : (E.card:ℝ)≤(D.card:ℝ)*(S.card:ℝ) := by
+          exact_mod_cast profile_boundary_card S M
+        exact mul_le_mul_of_nonneg_right cap (by positivity)
   have h := interval_profile_histogram_bound S M s mp prime
   change (intervalProfileLoss S M s:ℝ)≤(D.card:ℝ)*(B+(S.card:ℝ)*(1+2*B^2))
-  nlinarith only [h,dsum,esum]
+  exact (h.trans (add_le_add dsum esum)).trans_eq (by ring)
 
 end
 end Erdos708
