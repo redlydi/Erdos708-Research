@@ -857,5 +857,58 @@ theorem anchor_exact_family_transfer (ε δ : ℝ) (ep : 0<ε) (dp : 0<δ) (du :
     (H*V) C (1-δ) (mul_nonneg Hn vn) cp.le (by linarith) oneBank longPair
   exact bd
 
+/-- Theorem 4 (8), using the universal shifted count for every short pair. -/
+theorem anchor_family_floor_transfer (ε δ : ℝ) (ep : 0<ε) (dp : 0<δ) (du : δ<1) :
+    ∃ C : ℝ, 0<C ∧ ∀ᶠ D : ℝ in Filter.atTop,
+      let B := Real.exp D/(D^2*Real.log D)
+      let U := Real.exp B
+      ∀ (s M h q R : ℕ) (P Q₀ Q₁ : Finset ℕ) (F : Finset (Finset ℕ))
+        (T : Finset ℕ → Finset ℕ) (b : Finset ℕ → ℕ) (t : ℕ → ℝ),
+        0<h → 0<q → 2≤U →
+        Q₀∪Q₁=primesTo ⌊U⌋₊ →
+        (∀ p∈Q₀, p.Prime ∧ Real.log p≤B/D^2) →
+        (∀ p∈Q₁, p.Prime ∧ B/D^2<Real.log p ∧ Real.log p≤B) →
+        (∀ p∈primesTo ⌊U⌋₊, ¬p∣q) →
+        (∀ p∈P,p.Prime ∧ U<(p:ℝ)) →
+        (∀ A∈F,A⊆P ∧ A.card≤R) →
+        (∀ A∈F, 0<b A ∧ (b A:ℝ)≤(M:ℝ)/(h*q*(A.prod id):ℕ) ∧
+          (∀ p∈T A,p.Prime ∧ B<Real.log p ∧ (p≠q → p∣b A)) ∧
+          ε≤∑ p∈T A,t p ∧ (∀ p∈T A,t p≤2*Real.log D/D)) →
+        let V := ∏ p∈primesTo ⌊U⌋₊,(1-1/(p:ℝ))
+        let H := (M:ℝ)/(h*q:ℕ)
+        let banks := fun A : Finset ℕ => (window s M).filter
+          (fun z => h*q*(A.prod id)∣z ∧ ∀ p∈primesTo ⌊U⌋₊,¬p∣z/h)
+        let long := fun A E : Finset ℕ => U*((A.prod id).lcm (E.prod id):ℕ)≤H
+        let S := H*V*∑ A∈F,1/((A.prod id:ℕ):ℝ)
+        let err := ∑ A∈F,∑ E∈F.filter (fun E=>¬long A E),
+          ((M / (h*q*((A.prod id).lcm (E.prod id))) + 1 : ℕ) : ℝ)
+        ((1-δ)*S)^2≤((F.biUnion banks).card:ℝ)*
+          (C*(2:ℝ)^R*Real.exp (∑ p∈P,1/(p:ℝ))*S+err) := by
+  classical
+  obtain ⟨C,cp,transfer⟩ := anchor_exact_family_transfer ε δ ep dp du
+  refine ⟨C,cp,?_⟩
+  filter_upwards [transfer] with D actual
+  intro B U s M h q R P Q₀ Q₁ F T b t hp qp u2 partition small band qfree outer fam witness V H banks long S err
+  have bound := actual s M h q R P Q₀ Q₁ F T b t hp qp u2 partition small band qfree outer fam witness
+  refine le_trans bound (mul_le_mul_of_nonneg_left (add_le_add le_rfl ?_) (Nat.cast_nonneg _))
+  apply sum_le_sum
+  intro A ha
+  apply sum_le_sum
+  intro E he
+  have ef := (mem_filter.mp he).1
+  let m := h*q*((A.prod id).lcm (E.prod id))
+  have pos (J : Finset ℕ) (hj : J∈F) : 0<J.prod id :=
+    prod_pos (fun p hh => (outer p ((fam J hj).1 hh)).1.pos)
+  have mp : 0<m := Nat.mul_pos (Nat.mul_pos hp qp) (Nat.lcm_pos (pos A ha) (pos E ef))
+  have sub : banks A ∩ banks E ⊆ (window s M).filter (m ∣ ·) := by
+    intro z hz
+    obtain ⟨az,ez⟩ := mem_inter.mp hz
+    obtain ⟨win,da,_⟩ := mem_filter.mp az
+    refine mem_filter.mpr ⟨win,?_⟩
+    dsimp only [m]
+    rw [← Nat.lcm_mul_left,Nat.lcm_dvd_iff]
+    exact ⟨da,(mem_filter.mp ez).2.1⟩
+  exact Nat.cast_le.mpr ((card_le_card sub).trans (countLevel_window_error s M m mp).2)
+
 end
 end Erdos708

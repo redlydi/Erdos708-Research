@@ -400,9 +400,11 @@
         "Erdos708.anchor_conditional_sifted_tail",
         "Erdos708.anchor_exact_family_transfer",
         "Erdos708.anchor_sieve_asymptotic",
-        "Erdos708.selberg_short_window_mertens"
+        "Erdos708.selberg_short_window_mertens",
+        "Erdos708.anchor_rooted_family_payment",
+        "Erdos708.full_atom_common_root_lcm"
       ],
-      "remaining": "The exact conditional tail (5), short and long sieve estimates, actual family bank inequality, finite hypergraph capacity and bank-sum payment, convex split and pointwise residual bound are checked. The growing-parameter asymptotic tail, full rooted-bank application and two-prime obstruction remain.",
+      "remaining": "The exact conditional tail (5), short and long sieve estimates, actual family bank inequality, finite hypergraph capacity and bank-sum payment, convex split and pointwise residual bound are checked. Theorem 7 (15) is checked from (9), with the common-root size criterion (16). The growing-parameter asymptotic tail, full rooted-bank application and two-prime obstruction remain.",
       "blocker_families": [
         "short_uniform_sieve",
         "arithmetic_transport",
