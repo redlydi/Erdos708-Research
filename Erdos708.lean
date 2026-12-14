@@ -141,3 +141,4 @@ import Erdos708.ObstructionCompletion
 import Erdos708.ObstructionAsymptotic
 import Erdos708.GroupLevelValuation
 import Erdos708.FourPrimeLLL
+import Erdos708.FourPrimeScale
