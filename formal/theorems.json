@@ -10405,10 +10405,14 @@
       "Erdos708.independent_list_local_lemma",
       "Erdos708.reserved_multiple_collision"
     ],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "750133b3d4e15698a2bf9fca31daaf43bff12880",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49298215747"
   },
   {
     "id": "Erdos708.tau_le_gcd_budget_split",
@@ -10420,10 +10424,14 @@
       "Erdos708.gcd_budget_placement",
       "Erdos708.tau_le_coprime_assignment"
     ],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "750133b3d4e15698a2bf9fca31daaf43bff12880",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49298215747"
   },
   {
     "id": "Erdos708.prime_rank_sum",

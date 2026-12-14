@@ -51,9 +51,11 @@
     "result": "Fixed prime-factor rank",
     "status": "PARTIALLY VERIFIED",
     "declarations": [
-      "Erdos708.divisible_label_count"
+      "Erdos708.divisible_label_count",
+      "Erdos708.gcd_budget_placement",
+      "Erdos708.tau_le_gcd_budget_split"
     ],
-    "limitations": "Still need the uniform few-factor count, conflict sum and local lemma application."
+    "limitations": "The exact shared row-conflict local lemma and two-block cover are checked. Remaining: uniform few-factor density and proof of the arithmetic row budget."
   },
   {
     "id": "erdos708-interval-transport-1",
@@ -256,9 +258,11 @@
     "result": "Growing ranks and exceptional high-rank rows",
     "status": "PARTIALLY VERIFIED",
     "declarations": [
-      "Erdos708.prime_factor_split"
+      "Erdos708.prime_factor_split",
+      "Erdos708.gcd_budget_placement",
+      "Erdos708.tau_le_gcd_budget_split"
     ],
-    "limitations": "The uniform arithmetic count and conflict estimates with variable rank remain."
+    "limitations": "The exact shared row-conflict local lemma and two-block cover are checked. Remaining: weighted rank count, growing-rank conflict budget, exceptional rows and forest compensation."
   },
   {
     "id": "Erdos708-report-2026-11-26-1",

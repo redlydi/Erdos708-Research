@@ -423,16 +423,16 @@
       "category": "C",
       "category_confidence": "provisional triage; never promotes a result",
       "checked_roots": [
-        "Erdos708.prime_factor_split"
+        "Erdos708.prime_factor_split",
+        "Erdos708.gcd_budget_placement",
+        "Erdos708.tau_le_gcd_budget_split"
       ],
       "verified_cross_module_dependencies": [],
       "kernel_transitive_node_count": 9,
       "other_verified_same_report": [],
-      "remaining": "The uniform arithmetic count and conflict estimates with variable rank remain.",
+      "remaining": "The exact shared row-conflict local lemma and two-block cover are checked. Remaining: weighted rank count, growing-rank conflict budget, exceptional rows and forest compensation.",
       "remaining_obligation_count_rough": 1,
       "candidate_declarations": [
-        "Erdos708.gcd_budget_placement",
-        "Erdos708.tau_le_gcd_budget_split",
         "Erdos708.prime_rank_sum",
         "Erdos708.divisor_card_le_rank",
         "Erdos708.few_factors_second_moment",
@@ -1058,7 +1058,9 @@
       "category": "C",
       "category_confidence": "provisional triage; never promotes a result",
       "checked_roots": [
-        "Erdos708.divisible_label_count"
+        "Erdos708.divisible_label_count",
+        "Erdos708.gcd_budget_placement",
+        "Erdos708.tau_le_gcd_budget_split"
       ],
       "verified_cross_module_dependencies": [],
       "kernel_transitive_node_count": 7,
@@ -1068,11 +1070,9 @@
         "Erdos708.composite_label_cube",
         "Erdos708.two_prime_support"
       ],
-      "remaining": "Still need the uniform few-factor count, conflict sum and local lemma application.",
+      "remaining": "The exact shared row-conflict local lemma and two-block cover are checked. Remaining: uniform few-factor density and proof of the arithmetic row budget.",
       "remaining_obligation_count_rough": 3,
       "candidate_declarations": [
-        "Erdos708.gcd_budget_placement",
-        "Erdos708.tau_le_gcd_budget_split",
         "Erdos708.prime_rank_sum",
         "Erdos708.divisor_card_le_rank",
         "Erdos708.few_factors_second_moment",
@@ -1935,9 +1935,9 @@
     }
   ],
   "latest_full_evidence": {
-    "run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49294411387",
-    "artifact_id": 16754761557,
-    "checked_commit": "d900f72b0d0e8bdb8580ccb1b7b32355467afda3",
-    "public_declarations": 595
+    "run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49298215747",
+    "artifact_id": 16759485354,
+    "checked_commit": "750133b3d4e15698a2bf9fca31daaf43bff12880",
+    "public_declarations": 597
   }
 }
