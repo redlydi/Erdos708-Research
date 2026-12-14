@@ -2393,6 +2393,7 @@ theorem slow_cheapest_factors (S : Finset ℕ) (z : ℕ → ℝ) (k : ℕ) (hk :
   simp only [sum_const,nsmul_eq_mul,← mul_sum,card_sdiff cs,
     Nat.cast_sub (card_le_card cs),ce] at b
   have e : (S \ C).sum z + C.sum z = S.sum z := sum_sdiff cs
+  rw [Nat.cast_sub hk] at b
   rw [← e]
   nlinarith only [b]
 
@@ -2756,7 +2757,8 @@ theorem slow_restore_one (A : Finset ℕ) (M s a p : ℕ)
   have step := tau_le_valuation_repair (insert a A) M s (insert b B) bounds
     (insert_subset bi sub)
   rw [card_insert_of_not_mem bn,eq] at step
-  exact step.trans (add_le_add le_rfl cost)
+  dsimp only [I] at step
+  omega
 
 theorem slow_restore_rows (A D : Finset ℕ) (M s n : ℕ)
     (bounds : ∀ a ∈ A ∪ D, 0 < a ∧ a ≤ M) (dis : Disjoint A D)
