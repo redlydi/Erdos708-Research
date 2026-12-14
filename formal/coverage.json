@@ -115,7 +115,7 @@
     "source": "reports/01-coverings/erdos708-power-level-cover.md",
     "location": "§§7–8",
     "result": "Lower growth regimes and separation of level coverage from product divisibility",
-    "status": "PARTIALLY VERIFIED",
+    "status": "FORMALLY VERIFIED",
     "declarations": [
       "Erdos708.central_bank_minimum",
       "Erdos708.central_prime_bank_disjoint",
@@ -130,9 +130,10 @@
       "Erdos708.H_lower_growth_parameters",
       "Erdos708.H_lower_growth_asymptotic",
       "Erdos708.H_le_joint_incidence_repair",
-      "Erdos708.H_le_signed_joint_correction"
+      "Erdos708.H_le_signed_joint_correction",
+      "Erdos708.signedH_lower_growth_asymptotic"
     ],
-    "limitations": "The prime-pair construction, lower-growth residual criterion, structural long-lcm reduction and actual joint signed repair bound are kernel checked. The strengthened transport preserving exact lists and residual mass on original signed windows awaits CI."
+    "limitations": ""
   },
   {
     "id": "erdos708-rank-three-2026-11-27-1",

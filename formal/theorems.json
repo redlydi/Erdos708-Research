@@ -9274,9 +9274,13 @@
       "Erdos708.whole_window_covers",
       "Erdos708.slotLabel_unitary"
     ],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "51044877774aac04e7e9efcd4917e8a0ec89e5c9",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49227287802"
   }
 ]

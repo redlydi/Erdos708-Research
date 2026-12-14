@@ -214,7 +214,7 @@
       "id": "erdos708-power-level-cover-3",
       "source": "reports/01-coverings/erdos708-power-level-cover.md",
       "location": "§§7–8",
-      "status": "PARTIALLY VERIFIED",
+      "status": "FORMALLY VERIFIED",
       "category": "C",
       "category_confidence": "provisional triage; never promotes a result",
       "checked_roots": [
@@ -231,7 +231,8 @@
         "Erdos708.H_lower_growth_parameters",
         "Erdos708.H_lower_growth_asymptotic",
         "Erdos708.H_le_joint_incidence_repair",
-        "Erdos708.H_le_signed_joint_correction"
+        "Erdos708.H_le_signed_joint_correction",
+        "Erdos708.signedH_lower_growth_asymptotic"
       ],
       "verified_cross_module_dependencies": [
         "Erdos708.group_level_deficit",
@@ -327,13 +328,11 @@
         "Erdos708.signedTau_largeM_asymptotic",
         "Erdos708.sum_levels_map"
       ],
-      "remaining": "The prime-pair construction, lower-growth residual criterion, structural long-lcm reduction and actual joint signed repair bound are kernel checked. The strengthened transport preserving exact lists and residual mass on original signed windows awaits CI.",
-      "remaining_obligation_count_rough": 1,
+      "remaining": "",
+      "remaining_obligation_count_rough": 0,
       "candidate_declarations": [],
-      "shared_blockers": [
-        "asymptotic_uniformity"
-      ],
-      "without_new_research": "Original proof or existing finite reduction to be formalized; semantic audit not yet complete."
+      "shared_blockers": [],
+      "without_new_research": "Closed by checked original conclusions: exact prime-pair construction, uniform residual criterion, actual signed joint repair and signed-window exact-list transport. No unconditional uniform residual bound is claimed."
     },
     {
       "id": "four-prime-lll-1",
@@ -1854,9 +1853,9 @@
     }
   ],
   "latest_full_evidence": {
-    "run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49226142837",
-    "artifact_id": 16723382411,
-    "checked_commit": "35b274254f68b985acd30976804d1aee2fe561f9",
-    "public_declarations": 534
+    "run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49227287802",
+    "artifact_id": 16724275247,
+    "checked_commit": "51044877774aac04e7e9efcd4917e8a0ec89e5c9",
+    "public_declarations": 535
   }
 }
