@@ -637,3 +637,5 @@ CI #758 independently confirms the five remaining original checkpoint declaratio
 Full Lean CI #756 (https://github.com/redlydi/Erdos708-Research/actions/runs/49316270433) passed all 628 original checkpoint declarations. Full Lean CI #762 (https://github.com/redlydi/Erdos708-Research/actions/runs/49317832518) passed all 631 roots at 2cbf3909e9059b4b300a3a0dedc416c04a50feac, explicitly reporting the three Theorem 2 roots with the standard three axioms. Both original principal growing-rank theorems are checked. The forest argument remains pending, so its source group is not promoted.
 
 CI #772 (49322765805) passed the full build and both forest correction roots with only the allowed three axioms. The positive-window expectation (6.1) is verified; signed transfer and the two source endpoint/corollary obligations remain pending.
+
+CI #776 independent module audit confirms the original real lower-tail and polynomial-range consequences. Fix signed forest transfer errors in union coercions, explicit rank unfolding and integer cast injectivity. No statement changes.

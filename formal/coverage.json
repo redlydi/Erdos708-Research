@@ -296,9 +296,11 @@
       "Erdos708.growing_rank_exceptions_asymptotic",
       "Erdos708.exceptional_rank_ceiling_polynomial",
       "Erdos708.tau_le_forest_conflict_outcome",
-      "Erdos708.tau_le_forest_conflict"
+      "Erdos708.tau_le_forest_conflict",
+      "Erdos708.rank_few_factors_uniform",
+      "Erdos708.growing_rank_exceptions_polynomial"
     ],
-    "limitations": "Theorems 1 and 2, the polynomial-range ceiling and Lemma 5 (6.1) for positive windows are kernel checked. Remaining: signed forest transfer, final polynomial-range consequence, real lower-tail domain. Block partition uses minimal admissible blocks rather than the written greedy order."
+    "limitations": "Theorems 1 and 2, the original uniform real lower-tail bound (3.1), polynomial-range consequence, and Lemma 5 (6.1) for positive windows are kernel checked. Remaining: signed forest transfer. Block partition uses minimal admissible blocks rather than the written greedy order."
   },
   {
     "id": "Erdos708-report-2026-11-26-1",

@@ -439,10 +439,10 @@ theorem signedTau_le_forest_conflict {ι : Type*} [Fintype ι] [LinearOrder ι]
     have wc (i : ι) : (W i).card=(V i).card :=
       card_image_of_injOn (fun a ha b hb eq=>ai (vs i ha) (vs i hb) eq)
     have wi (i j : ι) : (W i∩W j).card=(V i∩V j).card := by
-      have u : Set.InjOn Int.natAbs (↑(V i∪V j) : Set ℤ) := by
+      have u : Set.InjOn Int.natAbs ((↑(V i) : Set ℤ)∪↑(V j)) := by
         intro a ha b hb eq
-        exact ai ((mem_union.mp ha).elim (vs i) (vs j))
-          ((mem_union.mp hb).elim (vs i) (vs j)) eq
+        exact ai (ha.elim (fun h=>vs i h) (fun h=>vs j h))
+          (hb.elim (fun h=>vs i h) (fun h=>vs j h)) eq
       change ((V i).image Int.natAbs∩(V j).image Int.natAbs).card=_
       rw [←image_inter_of_injOn _ _ u]
       exact card_image_of_injOn (fun a ha b hb eq=>ai (vs i (mem_inter.mp ha).1)
@@ -500,10 +500,9 @@ theorem signedTau_le_forest_conflict {ι : Type*} [Fintype ι] [LinearOrder ι]
       apply mul_nonneg _ (by positivity)
       have gt := (mem_filter.mp he).2
       have rank : 1≤pairRank h e := by
-        by_contra! bad
-        have zero : ((h e.1).gcd (h e.2)).primeFactorsList.length=0 := by
-          change pairRank h e=0
-          omega
+        unfold pairRank
+        by_contra bad
+        have zero : ((h e.1).gcd (h e.2)).primeFactorsList.length=0 := by omega
         have prod := Nat.prod_primeFactorsList (show (h e.1).gcd (h e.2)≠0 by omega)
         rw [List.length_eq_zero_iff.mp zero,List.prod_nil] at prod
         omega
@@ -515,7 +514,7 @@ theorem signedTau_le_forest_conflict {ι : Type*} [Fintype ι] [LinearOrder ι]
   by_cases hx : 0≤x
   · let s := x.toNat
     have sx : (s:ℤ)=x := Int.toNat_of_nonneg hx
-    apply lift s (fun b=>(b:ℤ)) (fun a b e=>by exact_mod_cast e) Int.natAbs_natCast
+    apply lift s (fun b=>(b:ℤ)) (fun a b e=>by change (a:ℤ)=(b:ℤ) at e; omega) Int.natAbs_natCast
     · intro b hb
       have hh := mem_Ioc.mp hb
       exact Int.natAbs_of_nonneg (by omega)
@@ -532,7 +531,7 @@ theorem signedTau_le_forest_conflict {ι : Type*} [Fintype ι] [LinearOrder ι]
       lt_of_not_ge (fun h=>hz (mem_Ioc.mpr ⟨lt_of_not_ge hx,h⟩))
     let s := (-x-(M:ℤ)-1).toNat
     have sx : (s:ℤ)=-x-(M:ℤ)-1 := Int.toNat_of_nonneg (by omega)
-    apply lift s (fun b=>-(b:ℤ)) (fun a b e=>by omega) (fun b=>by simp)
+    apply lift s (fun b=>-(b:ℤ)) (fun a b e=>by change -(a:ℤ)=-(b:ℤ) at e; omega) (fun b=>by simp)
     · intro b hb
       have hh := mem_Ioc.mp hb
       have eq := Int.natAbs_of_nonneg (show 0≤-b by omega)
