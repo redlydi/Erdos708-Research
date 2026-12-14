@@ -11709,5 +11709,38 @@
       "Erdos708.capped_mean_and_entropy"
     ],
     "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_smooth_local_mass",
+    "lean_file": "Erdos708/CappedMoments.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§3, local factor of the full smooth-part moment",
+    "statement": "theorem slow_smooth_local_mass (p J : ℕ) (V : ℝ)\n    (pp : p.Prime) (vl : 20 ≤ V) (pl : log p ≤ V) :\n    priceMass (fun q j => exp (log q / V)^j) J p ≤\n      exp (4*exp 1/V * (log p / p))",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_smooth_moment",
+    "lean_file": "Erdos708/CappedMoments.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§3, bounded positive divisor moment of the full smooth part",
+    "statement": "theorem slow_smooth_moment (U M : ℕ) (mp : 0 < M) (up : 0 < U)\n    (vl : 20 ≤ log U) :\n    (∑ b ∈ window 0 M, ∏ p ∈ primesTo U,\n      exp (log p/log U)^b.factorization p)/(M:ℝ) ≤ exp (8*exp 1)",
+    "dependencies": [
+      "Erdos708.slow_smooth_local_mass",
+      "Erdos708.prime_log_estimate",
+      "Erdos708.canonical_divisor_layer_product"
+    ],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_large_smooth_count",
+    "lean_file": "Erdos708/CappedMoments.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§3, full smooth-part tail at the square-root boundary",
+    "statement": "theorem slow_large_smooth_count (U M : ℕ) (mp : 0 < M) (up : 0 < U)\n    (vl : 20 ≤ log U) :\n    let h := fun b : ℕ => ∏ p ∈ primesTo U, p^b.factorization p\n    (((window 0 M).filter (fun b => M < (h b)^2)).card:ℝ) ≤\n      (M:ℝ)*exp (8*exp 1 - log M/(2*log U))",
+    "dependencies": [
+      "Erdos708.slow_smooth_moment"
+    ],
+    "status": "PENDING CI"
   }
 ]

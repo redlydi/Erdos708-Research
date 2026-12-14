@@ -1,3 +1,4 @@
+import Erdos708.PrimeLog
 import Erdos708.DivisorExpansion
 import Erdos708.Cap
 import Erdos708.WeightedStability
@@ -230,6 +231,136 @@ theorem capped_mean_and_entropy (M J s : ℕ) (A P : Finset ℕ) (w : ℕ → �
     simp only [one_mul,card]
     exact (div_le_iff₀ mr).mp u
   simpa only [div_one,card] using deleted_load_le_log_moment C V sub ne Z 1 _ one_pos total
+
+/-- §3, local factor for the positive divisor expansion of h^(1/V). -/
+theorem slow_smooth_local_mass (p J : ℕ) (V : ℝ)
+    (pp : p.Prime) (vl : 20 ≤ V) (pl : log p ≤ V) :
+    priceMass (fun q j => exp (log q / V)^j) J p ≤
+      exp (4*exp 1/V * (log p / p)) := by
+  let x := exp (log p / V)
+  have pr : (2:ℝ) ≤ p := by exact_mod_cast pp.two_le
+  have po : (0:ℝ) < p := by linarith
+  have vp : 0 < V := by linarith
+  have lp : 0 ≤ log p := log_nonneg (by linarith)
+  have xl : 1 ≤ x := one_le_exp_iff.mpr (div_nonneg lp vp.le)
+  have xu : x ≤ exp 1 := exp_le_exp.mpr ((div_le_iff₀ vp).mpr (by linarith))
+  have sq : x^2 ≤ (p:ℝ) := by
+    dsimp [x]
+    rw [sq, ← exp_add]
+    exact (exp_le_iff_le_log po).mpr (by
+      rw [← add_div, div_le_iff₀ vp]
+      nlinarith)
+  have gap : (p:ℝ)/4 ≤ (p:ℝ)-x := by
+    by_contra! h
+    nlinarith [mul_nonneg (show 0 ≤ (p:ℝ)-2 by linarith) po.le,
+      mul_nonneg (show 0 ≤ x - 3*(p:ℝ)/4 by linarith)
+        (show 0 ≤ x + 3*(p:ℝ)/4 by linarith)]
+  have ex : x-1 ≤ exp 1*(log p/V) := by
+    have a := mul_le_mul_of_nonneg_right (add_one_le_exp (-(log p/V))) (exp_pos (log p/V)).le
+    rw [← exp_add,neg_add_cancel,exp_zero] at a
+    change _ ≤ (1:ℝ) at a
+    dsimp [x] at xu ⊢
+    nlinarith [mul_le_mul_of_nonneg_right xu (div_nonneg lp vp.le)]
+  let w := fun (q j : ℕ) => exp (log q/V)^j
+  have ident (k : ℕ) :
+      ((p:ℝ)-x)*(priceMass w k p-1) = (x-1)*(1-(x/(p:ℝ))^k) := by
+    induction k with
+    | zero => simp [priceMass,priceLayer,w]
+    | succ k ih =>
+      have step : priceMass w (k+1) p = priceMass w k p +
+          (x^(k+1)-x^k)/(p:ℝ)^(k+1) := by
+        unfold priceMass
+        rw [sum_range_succ]
+        rfl
+      rw [step,add_sub_right_comm,mul_add,ih,div_pow,div_pow,pow_succ,pow_succ]
+      field_simp <;> ring
+  by_cases lo : 1 ≤ priceMass w J p
+  · have bd := mul_le_mul_of_nonneg_right gap (sub_nonneg.mpr lo)
+    rw [ident J] at bd
+    have b : (p:ℝ)/4*(priceMass w J p-1) ≤ exp 1*(log p/V) := by
+      refine bd.trans (le_trans ?_ ex)
+      exact mul_le_of_le_one_right (sub_nonneg.mpr xl)
+        (sub_le_self _ (pow_nonneg (div_nonneg (by linarith) po.le) _))
+    refine le_trans ?_ (add_one_le_exp _)
+    change priceMass w J p ≤ 4*exp 1/V * (log p / p) + 1
+    field_simp at b ⊢
+    linarith
+  · exact (le_of_not_ge lo).trans (one_le_exp_iff.mpr (by positivity))
+
+/-- §3, uniform moment of the full small-prime part on the canonical interval. -/
+theorem slow_smooth_moment (U M : ℕ) (mp : 0 < M) (up : 0 < U)
+    (vl : 20 ≤ log U) :
+    (∑ b ∈ window 0 M, ∏ p ∈ primesTo U,
+      exp (log p/log U)^b.factorization p)/(M:ℝ) ≤ exp (8*exp 1) := by
+  let V := log U
+  have vp : 0 < V := by dsimp [V]; linarith
+  let w := fun (q j : ℕ) => exp (log q/V)^j
+  have pr : ∀ p ∈ primesTo U, p.Prime := fun p hp => (mem_filter.mp hp).2
+  have zero : ∀ p ∈ primesTo U, 0 ≤ w p 0 := by intros; simp [w]
+  have mono : ∀ p ∈ primesTo U, Monotone (w p) := by
+    intro p hp i j ij
+    have lp : 0 ≤ log p := log_nonneg (by exact_mod_cast (pr p hp).pos)
+    exact pow_le_pow_right₀ (one_le_exp_iff.mpr (div_nonneg lp vp.le)) ij
+  have est := layer_product M M (primesTo U) w mp le_rfl pr zero mono
+  refine est.trans (le_trans (b := exp (4*exp 1/V * primeLogSum U)) ?_ ?_)
+  · unfold primeLogSum
+    rw [mul_sum,exp_sum]
+    apply prod_le_prod
+    · intro p hp
+      exact sum_nonneg (fun j _ => div_nonneg
+        (layer_pos _ (zero p hp) (mono p hp) j) (by positivity))
+    · intro p hp
+      have pu := Nat.le_of_lt_succ (mem_range.mp (mem_filter.mp hp).1)
+      exact slow_smooth_local_mass p M V (pr p hp) vl
+        (log_le_log (by exact_mod_cast (pr p hp).pos) (Nat.cast_le.mpr pu))
+  · apply exp_le_exp.mpr
+    have lu : log 4 ≤ 3 := by linarith [log_le_sub_one_of_pos (by norm_num : (0:ℝ) < 4)]
+    have hi : primeLogSum U ≤ 2*V := by
+      dsimp [V]
+      linarith [(prime_log_estimate U up).2]
+    refine le_trans (mul_le_mul_of_nonneg_left hi (show 0 ≤ 4*exp 1/V by positivity)) ?_
+    field_simp <;> linarith
+
+/-- §3, discard rows whose full U-smooth part exceeds sqrt M. -/
+theorem slow_large_smooth_count (U M : ℕ) (mp : 0 < M) (up : 0 < U)
+    (vl : 20 ≤ log U) :
+    let h := fun b : ℕ => ∏ p ∈ primesTo U, p^b.factorization p
+    (((window 0 M).filter (fun b => M < (h b)^2)).card:ℝ) ≤
+      (M:ℝ)*exp (8*exp 1 - log M/(2*log U)) := by
+  intro h
+  let D := (window 0 M).filter (fun b => M < (h b)^2)
+  let Y := fun b : ℕ => ∏ p ∈ primesTo U, exp (log p/log U)^b.factorization p
+  have vp : 0 < log U := by linarith
+  have mr : (0:ℝ) < M := by exact_mod_cast mp
+  have pt (b : ℕ) (hb : b ∈ D) : exp (log M/(2*log U)) ≤ Y b := by
+    have large := (mem_filter.mp hb).2
+    have big : (M:ℝ) ≤ (h b:ℝ)^2 := by exact_mod_cast large.le
+    have lg := log_le_log mr big
+    rw [log_pow] at lg
+    have e : (h b:ℝ) = ∏ p ∈ primesTo U, (p:ℝ)^b.factorization p := by
+      dsimp [h]
+      push_cast <;> rfl
+    have id : Y b = exp (log (h b)/log U) := by
+      rw [e,log_prod _ _ (fun p hp => pow_ne_zero _
+        (by exact_mod_cast (mem_filter.mp hp).2.ne_zero)),Finset.sum_div,exp_sum]
+      apply prod_congr rfl
+      intro p _
+      rw [log_pow,mul_div_assoc,exp_nat_mul]
+    rw [id,exp_le_exp]
+    norm_num at lg
+    rw [div_le_div_iff₀ (by positivity) vp]
+    nlinarith
+  have sum : (D.card:ℝ)*exp (log M/(2*log U)) ≤ exp (8*exp 1)*(M:ℝ) := by
+    calc
+      _ = ∑ _b ∈ D, exp (log M/(2*log U)) := by simp
+      _ ≤ ∑ b ∈ D, Y b := sum_le_sum pt
+      _ ≤ ∑ b ∈ window 0 M, Y b := by
+        apply sum_le_sum_of_subset_of_nonneg (filter_subset _ _)
+        intro b _ _
+        exact prod_nonneg (fun _ _ => by positivity)
+      _ ≤ _ := (div_le_iff₀ mr).mp (slow_smooth_moment U M mp up vl)
+  rw [exp_sub, ← mul_div_assoc, mul_comm (M:ℝ)]
+  exact (le_div_iff₀ (exp_pos _)).mpr sum
 
 end
 end Erdos708
