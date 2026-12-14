@@ -1,3 +1,4 @@
+import Mathlib.Data.Complex.ExponentialBounds
 import Erdos708.FewFactorsDensity
 import Mathlib.NumberTheory.ArithmeticFunction
 import Mathlib.NumberTheory.VonMangoldt
@@ -451,6 +452,63 @@ theorem rank_few_factors_log_bound (z : ℝ) (zp : 0<z) (zl : z<1)
   have mk := mul_le_mul_of_nonneg_right markov lp
   change (fewFactors k M:ℝ)*z^k*L≤(2+2*D*C)*(M:ℝ)*L^z
   nlinarith only [mk,sum,small,logbound,hh,base]
+
+
+/-- The uniform lower-tail bound (3.1), at the original real threshold. -/
+theorem rank_few_factors_uniform (z : ℝ) (zp : 0<z) (zl : z<1) :
+    ∃ C : ℝ, 0<C ∧ ∀ (k : ℕ) (y : ℝ), 3≤y →
+      (fewFactors k (Nat.floor y):ℝ)/y≤C*z^(-(k:ℝ))*(log y)^(z-1) := by
+  let K := 2+2*(log 4/(1-z))*exp (z*(1+log 4/log 2-log (log 2))+2/log 2)
+  have Dp : 0≤log 4/(1-z) := div_nonneg (log_nonneg (by norm_num)) (sub_pos.mpr zl).le
+  have Kp : 0<K := by dsimp [K]; positivity
+  refine ⟨2*K,by positivity,?_⟩
+  intro k y hy
+  let q := Nat.floor y
+  have yp : 0<y := by linarith
+  have q3 : 3≤q := (Nat.le_floor_iff' (by decide : (3:ℕ)≠0)).mpr (by simpa using hy)
+  have qr : (3:ℝ)≤q := by exact_mod_cast q3
+  have qp : 0<(q:ℝ) := by linarith
+  have qle : (q:ℝ)≤y := Nat.floor_le yp.le
+  have qnext : y<(q:ℝ)+1 := Nat.lt_floor_add_one y
+  have qsq : y≤(q:ℝ)^2 := by nlinarith only [qnext,qr,sq_nonneg ((q:ℝ)-3)]
+  have logq : 1≤log (q:ℝ) := by
+    apply (Real.le_log_iff_exp_le qp).mpr
+    have e := Real.exp_one_lt_d9
+    linarith only [e,qr]
+  have ll : log (q:ℝ)≤log y := Real.log_le_log qp qle
+  have lp : 0<log y := by linarith
+  have upper : log y≤2*log (q:ℝ) := by
+    have b := Real.log_le_log yp qsq
+    rw [Real.log_pow] at b
+    norm_num at b
+    exact b
+  have tail := rank_few_factors_log_bound z zp zl k q (by omega) logq
+  change (fewFactors k q:ℝ)*z^k*log (q:ℝ)≤K*(q:ℝ)*(log (q:ℝ))^z at tail
+  have scaled : (fewFactors k q:ℝ)*z^k*log y≤2*K*y*(log y)^z := calc
+    _ ≤ (fewFactors k q:ℝ)*z^k*(2*log (q:ℝ)) :=
+      mul_le_mul_of_nonneg_left upper (by positivity)
+    _ = 2*((fewFactors k q:ℝ)*z^k*log (q:ℝ)) := by ring
+    _ ≤ 2*(K*(q:ℝ)*(log (q:ℝ))^z) := mul_le_mul_of_nonneg_left tail (by norm_num)
+    _ = 2*K*(q:ℝ)*(log (q:ℝ))^z := by ring
+    _ ≤ _ := by
+      have r := Real.rpow_le_rpow (show 0≤log (q:ℝ) by linarith) ll zp.le
+      exact mul_le_mul (mul_le_mul_of_nonneg_left qle (by positivity)) r
+        (Real.rpow_nonneg (by linarith) _) (by positivity)
+  have pz : z^(-(k:ℝ))*z^k=1 := by
+    rw [Real.rpow_neg zp.le,Real.rpow_natCast,inv_mul_cancel₀ (pow_pos zp k).ne']
+  have pl : (log y)^(z-1)*log y=(log y)^z := by
+    rw [←Real.rpow_add_one lp.ne']
+    congr 1
+    ring
+  apply (div_le_iff₀ yp).mpr
+  by_contra! bad
+  have b := mul_lt_mul_of_pos_right (mul_lt_mul_of_pos_right bad (pow_pos zp k)) lp
+  have eq : (2*K*z^(-(k:ℝ))*(log y)^(z-1)*y)*z^k*log y=
+      2*K*y*(log y)^z := calc
+    _ = 2*K*y*(z^(-(k:ℝ))*z^k)*((log y)^(z-1)*log y) := by ring
+    _ = _ := by rw [pz,pl,mul_one]
+  rw [eq] at b
+  exact (not_lt_of_ge scaled) b
 
 end
 end Erdos708

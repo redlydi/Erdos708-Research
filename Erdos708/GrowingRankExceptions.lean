@@ -164,5 +164,40 @@ theorem exceptional_rank_ceiling_polynomial (ε : ℝ) (ep : 0<ε) :
   have id : 2*(1+ε)/ε*(ε/(2*(1+ε))*log (M:ℝ))=log (M:ℝ) := by field_simp <;> ring
   rwa [id] at h
 
+
+/-- The final polynomial-range consequence of Theorem 2. -/
+theorem growing_rank_exceptions_polynomial
+    (A G : ℕ→Finset ℕ) (M : ℕ→ℕ) (x : ℕ→ℤ)
+    (nlarge : Tendsto (fun t=>(A t).card) atTop atTop)
+    (sub : ∀ t,G t⊆A t) (gne : ∀ t,(G t).Nonempty)
+    (bounds : ∀ t,∀ a∈A t,2≤a ∧ a≤M t)
+    (rank : ∀ t,∀ a∈G t,(a.primeFactorsList.length:ℝ)≤
+      (12/25:ℝ)*log (log (M t:ℝ)))
+    (large : ∀ t,3*(A t).card<M t)
+    (δ : ℝ) (dp : 0<δ)
+    (polynomial : ∀ᶠ t : ℕ in atTop, ((A t).card:ℝ)^(1+δ)≤M t)
+    (rare : Tendsto (fun t=>((A t\G t).card:ℝ)/(A t).card) atTop (𝓝 0)) :
+    ∀ ε : ℝ, 0<ε → ∀ᶠ t : ℕ in atTop,
+      signedTau (A t) (signedWindow (x t) (M t))≤
+        2*(G t).card-1+(2*exceptionalRankD (M t) (3*(A t).card)-1)*(A t\G t).card ∧
+      (signedTau (A t) (signedWindow (x t) (M t)):ℝ)≤(2+ε)*(A t).card := by
+  let C := Nat.ceil (2*(1+δ)/δ)
+  have bounded : ∀ᶠ t : ℕ in atTop, exceptionalRankD (M t) (3*(A t).card)≤C := by
+    have h := nlarge.eventually (exceptional_rank_ceiling_polynomial δ dp)
+    filter_upwards [h,polynomial] with t ht hp
+    exact ht (M t) hp
+  have vanish : Tendsto (fun t=>((2*exceptionalRankD (M t) (3*(A t).card)*
+      (A t\G t).card:ℕ):ℝ)/(A t).card) atTop (𝓝 0) := by
+    have upper : Tendsto (fun t : ℕ=>(2*(C:ℝ))*(((A t\G t).card:ℝ)/(A t).card))
+        atTop (𝓝 0) := by
+      simpa only [mul_zero] using rare.const_mul (2*(C:ℝ))
+    apply squeeze_zero' (Eventually.of_forall (fun _=>by positivity)) _ upper
+    filter_upwards [bounded] with t ht
+    push_cast
+    rw [mul_div_assoc]
+    apply mul_le_mul_of_nonneg_right _ (by positivity)
+    exact mul_le_mul_of_nonneg_left (by exact_mod_cast ht) (by norm_num)
+  exact growing_rank_exceptions_asymptotic A G M x nlarge sub gne bounds rank large vanish
+
 end
 end Erdos708
