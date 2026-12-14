@@ -1,3 +1,4 @@
+import Erdos708.ShortSieveCompletion
 import Erdos708.ArithmeticMoments
 import Erdos708.PrimeLog
 import Erdos708.CappedMoments
@@ -1316,6 +1317,80 @@ theorem slow_sieve_uniform (W z H B : ℝ)
       Real.exp_nat_mul, Real.exp_log bp]
   rw [e] at h
   exact h
+
+theorem slow_sieve_error_half (ell : ℝ) (el : 21 ≤ ell) :
+    5*Real.exp (9/10)*Real.exp (-90*ell) ≤ 1/2 := by
+  rw [mul_assoc, ← Real.exp_add, show 9/10 + -90*ell = -(90*ell-9/10) by ring, Real.exp_neg, ← div_eq_mul_inv]
+  apply (div_le_iff₀ (Real.exp_pos _)).mpr
+  linarith [Real.add_one_le_exp (90*ell-9/10)]
+
+/-- Fixed-depth lower estimate of §3 (3), with c₀ = 4200. -/
+theorem slow_sieve_fixed_lower (U : ℕ) (z H : ℝ)
+    (hu : 2 ≤ U) (vl : 20 ≤ Real.log (U:ℝ)) (zp : 0 ≤ z)
+    (length : Real.exp (4200*Real.log (U:ℝ)) ≤ H) :
+    (1/2)*(H*(∏ p∈primesTo U, (1-1/(p:ℝ)))) ≤
+      ((siftRows (Ioc ⌊z⌋₊ ⌊z+H⌋₊) (primesTo U)).card:ℝ) := by
+  have a := slow_sieve_real_window U z H 21 hu vl (by norm_num) zp
+    (by rw [show (200:ℝ)*21 = 4200 by norm_num]; exact length)
+  have vp : 0 ≤ ∏ p∈primesTo U, (1-1/(p:ℝ)) := by
+    apply prod_nonneg
+    intro p hq
+    have pp : p.Prime := (mem_filter.mp hq).2
+    have po : (1:ℝ) ≤ p := by exact_mod_cast pp.pos
+    exact sub_nonneg.mpr ((div_le_one (by linarith)).mpr po)
+  dsimp only at a
+  have b := mul_le_mul_of_nonneg_right (slow_sieve_error_half 21 (by norm_num))
+    (mul_nonneg ((Real.exp_pos _).le.trans length) vp)
+  linarith only [(abs_le.mp a).1, b]
+
+/-- Exact h-profile with an external divisor d, in the original shifted window. -/
+theorem slow_profile_window (s M h d U : ℕ) (ell : ℝ)
+    (hp : 0 < h) (dp : 0 < d) (free : ∀ p ∈ primesTo U, ¬p ∣ d)
+    (hu : 2 ≤ U) (vl : 20 ≤ Real.log (U:ℝ)) (el : 21 ≤ ell)
+    (length : Real.exp (200*ell*Real.log (U:ℝ)) ≤ (M:ℝ)/↑(h*d)) :
+    let V := ∏ p∈primesTo U, (1-1/(p:ℝ))
+    let S := (window s M).filter (fun b => h*d ∣ b ∧ ∀ p ∈ primesTo U, ¬ p ∣ b/h)
+    |(S.card:ℝ) - (M:ℝ)/↑(h*d)*V| ≤
+      5*Real.exp (9/10)*Real.exp (-90*ell)*((M:ℝ)/↑(h*d)*V) := by
+  have kp := Nat.mul_pos hp dp
+  have kr : (0:ℝ) < ↑(h*d) := by exact_mod_cast kp
+  have fl (x : ℕ) : ⌊(x:ℝ)/↑(h*d)⌋₊ = x/(h*d) := by
+    apply le_antisymm
+    · apply (Nat.le_div_iff_mul_le kp).mpr
+      have b := (le_div_iff₀ kr).mp (Nat.floor_le
+        (show 0 ≤ (x:ℝ)/↑(h*d) by positivity))
+      exact_mod_cast b
+    · apply Nat.le_floor
+      apply (le_div_iff₀ kr).mpr
+      exact_mod_cast Nat.div_mul_le_self x (h*d)
+  have a := slow_sieve_real_window U ((s:ℝ)/↑(h*d)) ((M:ℝ)/↑(h*d)) ell
+    hu vl el (by positivity) length
+  dsimp only at a ⊢
+  rw [← add_div, ← Nat.cast_add, fl, fl] at a
+  rw [anchor_exact_profile_quotient s M h d (primesTo U) hp dp
+    (fun p hq => (mem_filter.mp hq).2) free]
+  exact a
+
+/-- Uniform comparison for both d = 1 and external prime divisibility. -/
+theorem slow_profile_transfer (s M h d U : ℕ) (ell : ℝ)
+    (hp : 0 < h) (dp : 0 < d) (free : ∀ p ∈ primesTo U, ¬p ∣ d)
+    (hu : 2 ≤ U) (vl : 20 ≤ Real.log (U:ℝ)) (el : 21 ≤ ell)
+    (length : Real.exp (200*ell*Real.log (U:ℝ)) ≤ (M:ℝ)/↑(h*d)) :
+    let S := fun r => (window r M).filter (fun b => h*d ∣ b ∧ ∀ p ∈ primesTo U, ¬ p ∣ b/h)
+    ((S 0).card:ℝ) ≤ (1+4*(5*Real.exp (9/10)*Real.exp (-90*ell)))*(S s).card := by
+  have a := slow_profile_window 0 M h d U ell hp dp free hu vl el length
+  have b := slow_profile_window s M h d U ell hp dp free hu vl el length
+  dsimp only at a b ⊢
+  have vp : 0 ≤ ∏ p∈primesTo U, (1-1/(p:ℝ)) := by
+    apply prod_nonneg
+    intro p hq
+    have pp : p.Prime := (mem_filter.mp hq).2
+    have po : (1:ℝ) ≤ p := by exact_mod_cast pp.pos
+    exact sub_nonneg.mpr ((div_le_one (by linarith)).mpr po)
+  refine slow_relative_count_comparison _ _ _ _ (by positivity)
+    (slow_sieve_error_half ell el) (mul_nonneg ((Real.exp_pos _).le.trans length) vp) ?_ ?_
+  · linarith only [(abs_le.mp a).2]
+  · linarith only [(abs_le.mp b).1]
 
 end
 end Erdos708

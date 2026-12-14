@@ -11487,5 +11487,51 @@
       "Erdos708.slow_sieve_real_window"
     ],
     "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_sieve_error_half",
+    "lean_file": "Erdos708/AnalyticFiniteInputs.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§3 (3), relative error absorption for lower and transfer estimates",
+    "statement": "theorem slow_sieve_error_half (ell : ℝ) (el : 21 ≤ ell) :\n    5*Real.exp (9/10)*Real.exp (-90*ell) ≤ 1/2",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_sieve_fixed_lower",
+    "lean_file": "Erdos708/AnalyticFiniteInputs.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§3 (3), fixed-depth uniform lower sieve",
+    "statement": "theorem slow_sieve_fixed_lower (U : ℕ) (z H : ℝ)\n    (hu : 2 ≤ U) (vl : 20 ≤ Real.log (U:ℝ)) (zp : 0 ≤ z)\n    (length : Real.exp (4200*Real.log (U:ℝ)) ≤ H) :\n    (1/2)*(H*(∏ p∈primesTo U, (1-1/(p:ℝ)))) ≤\n      ((siftRows (Ioc ⌊z⌋₊ ⌊z+H⌋₊) (primesTo U)).card:ℝ)",
+    "dependencies": [
+      "Erdos708.slow_sieve_real_window",
+      "Erdos708.slow_sieve_error_half"
+    ],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_profile_window",
+    "lean_file": "Erdos708/AnalyticFiniteInputs.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§3 (3)–(4), shifted exact profile with external divisor",
+    "statement": "theorem slow_profile_window (s M h d U : ℕ) (ell : ℝ)\n    (hp : 0 < h) (dp : 0 < d) (free : ∀ p ∈ primesTo U, ¬p ∣ d)\n    (hu : 2 ≤ U) (vl : 20 ≤ Real.log (U:ℝ)) (el : 21 ≤ ell)\n    (length : Real.exp (200*ell*Real.log (U:ℝ)) ≤ (M:ℝ)/↑(h*d)) :\n    let V := ∏ p∈primesTo U, (1-1/(p:ℝ))\n    let S := (window s M).filter (fun b => h*d ∣ b ∧ ∀ p ∈ primesTo U, ¬ p ∣ b/h)\n    |(S.card:ℝ) - (M:ℝ)/↑(h*d)*V| ≤\n      5*Real.exp (9/10)*Real.exp (-90*ell)*((M:ℝ)/↑(h*d)*V)",
+    "dependencies": [
+      "Erdos708.slow_sieve_real_window",
+      "Erdos708.anchor_exact_profile_quotient"
+    ],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_profile_transfer",
+    "lean_file": "Erdos708/AnalyticFiniteInputs.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§3 (4), transfer of exact arithmetic profile counts",
+    "statement": "theorem slow_profile_transfer (s M h d U : ℕ) (ell : ℝ)\n    (hp : 0 < h) (dp : 0 < d) (free : ∀ p ∈ primesTo U, ¬p ∣ d)\n    (hu : 2 ≤ U) (vl : 20 ≤ Real.log (U:ℝ)) (el : 21 ≤ ell)\n    (length : Real.exp (200*ell*Real.log (U:ℝ)) ≤ (M:ℝ)/↑(h*d)) :\n    let S := fun r => (window r M).filter (fun b => h*d ∣ b ∧ ∀ p ∈ primesTo U, ¬ p ∣ b/h)\n    ((S 0).card:ℝ) ≤ (1+4*(5*Real.exp (9/10)*Real.exp (-90*ell)))*(S s).card",
+    "dependencies": [
+      "Erdos708.slow_profile_window",
+      "Erdos708.slow_relative_count_comparison",
+      "Erdos708.slow_sieve_error_half"
+    ],
+    "status": "PENDING CI"
   }
 ]
