@@ -10075,5 +10075,36 @@
     "axioms": [],
     "commit": null,
     "ci_run": null
+  },
+  {
+    "id": "Erdos708.tau_le_obstruction_transport_uniform",
+    "lean_file": "Erdos708/ObstructionTransport.lean",
+    "source": "reports/01-coverings/erdos708-interval-transport.md",
+    "location": "§4 Theorem 4, uniform asymptotic estimate",
+    "statement": "theorem tau_le_obstruction_transport_uniform (ε : ℝ) (ep : 0 < ε) :\n    ∀ᶠ T : ℕ in atTop, ∀ d : ℕ, 0 < d →\n      (d:ℝ) ≤ exp (log (T:ℝ)/10) → ∀ s : ℕ,\n      let P := primesTo ⌊exp ((3/4:ℝ)*log (T:ℝ))⌋₊ \\\n        primesTo ⌊exp ((13/20:ℝ)*log (T:ℝ))⌋₊\n      let A := insert 3 (obstructionSource P T d)\n      (tau A (window s (A.sup id)):ℝ) ≤ (2-log (15/13)+ε)*(A.card:ℝ)",
+    "dependencies": [
+      "Erdos708.tau_le_obstruction_transport_rounding",
+      "Erdos708.obstruction_source_rounding",
+      "Erdos708.prime_power_band_mass_limit",
+      "Erdos708.prime_count_log_bound"
+    ],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
+  },
+  {
+    "id": "Erdos708.tau_le_obstruction_transport_dyadic",
+    "lean_file": "Erdos708/ObstructionTransport.lean",
+    "source": "reports/01-coverings/erdos708-interval-transport.md",
+    "location": "§4 Theorem 4, uniform asymptotic estimate",
+    "statement": "theorem tau_le_obstruction_transport_dyadic (ε : ℝ) (ep : 0<ε) :\n    ∀ᶠ T : ℕ in atTop, ∀ s : ℕ,\n      let d := 2^⌊log (T:ℝ)/(10*log 2)⌋₊\n      let P := primesTo ⌊exp ((3/4:ℝ)*log (T:ℝ))⌋₊ \\\n        primesTo ⌊exp ((13/20:ℝ)*log (T:ℝ))⌋₊\n      let A := insert 3 (obstructionSource P T d)\n      (tau A (window s (A.sup id)):ℝ) ≤ (2-log (15/13)+ε)*(A.card:ℝ)",
+    "dependencies": [
+      "Erdos708.tau_le_obstruction_transport_uniform"
+    ],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
   }
 ]
