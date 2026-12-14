@@ -96,7 +96,7 @@ theorem slow_relative_sieve_pass (S Q P : Finset ℕ) (d k : ℕ)
   norm_num at r1
   have r2 := sieve_ratio P pr t tp.le
   have a := mul_le_mul_of_nonneg_left r1 (mul_nonneg hp dn)
-  have b := mul_le_mul_of_nonneg_left r2 (div_nonneg hp (pow_nonneg tp.le _))
+  have b := mul_le_mul_of_nonneg_left r2 (div_nonneg hp (pow_nonneg tp.le k))
   have dr : (0:ℝ)≤d := Nat.cast_nonneg _
   calc
     _ ≤ _ := h
@@ -167,7 +167,7 @@ theorem slow_sieve_relative_contraction (ell r μ δ : ℝ) (k : ℕ)
     nlinarith only [mass,depth,el,rp,
       mul_le_mul_of_nonneg_left log8 (Nat.cast_nonneg (α := ℝ) k)]
   have half : 2*exp (-2)≤1 := by
-    rw [exp_neg,mul_inv_eq_div]
+    rw [exp_neg,← div_eq_mul_inv]
     exact (div_le_one (exp_pos 2)).mpr (by linarith [add_one_le_exp 2])
   calc
     _ ≤ exp (-90*ell-32*r-2)+exp (-90*ell-32*r-2) := add_le_add a b
