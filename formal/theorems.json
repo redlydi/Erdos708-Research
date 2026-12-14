@@ -9199,5 +9199,35 @@
     "axioms": [],
     "commit": null,
     "ci_run": null
+  },
+  {
+    "id": "Erdos708.H_le_joint_incidence_repair",
+    "lean_file": "Erdos708/JointSignedRepair.lean",
+    "source": "reports/01-coverings/erdos708-power-level-cover.md",
+    "location": "§7, simultaneous repair by repeated prime incidences",
+    "statement": "theorem H_le_joint_incidence_repair {ι : Type*} [DecidableEq ι] (A : Finset ℕ) (s M : ℕ)\n    (bounds : ∀ a ∈ A, 0 < a ∧ a ≤ M)\n    (S K : Finset ι) (row label point : ι → ℕ)\n    (owns : ∀ a ∈ A, ∀ p : ℕ, p.Prime → ∀ j : ℕ, 0 < j → p^j ∣ a →\n      ∃ i ∈ S, row i = a ∧ p^j ∣ label i)\n    (place : ∀ i ∈ K, point i ∈ window s M ∧ label i ∣ point i)\n    (labelpos : ∀ i ∈ S, 0 < label i) :\n    H M A (window s M) ≤ (K.image point).card +\n      (∑ i ∈ S \\ K, (label i).primeFactors.card) +\n      ∑ b ∈ K.image point, ∑ p ∈ primesTo M, localPrimeRepeat K label point b p",
+    "dependencies": [
+      "Erdos708.H_deficit_formula"
+    ],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
+  },
+  {
+    "id": "Erdos708.H_le_signed_joint_correction",
+    "lean_file": "Erdos708/JointSignedRepair.lean",
+    "source": "reports/01-coverings/erdos708-power-level-cover.md",
+    "location": "§7, signed local correction summed over actual occupied points",
+    "statement": "theorem H_le_signed_joint_correction {A : Finset ℕ} {M W : ℕ}\n    (slots : ExtractedSlots A M W) (s r : ℕ)\n    (bounds : ∀ a∈A,0<a ∧ a≤M)\n    (K : Finset Slot) (point : Slot → ℕ)\n    (sub : K⊆A ×ˢ (univ : Finset Bool))\n    (place : ∀ i∈K,point i∈window s M ∧ slotLabel slots i∣point i)\n    (rank : ∀ i∈A ×ˢ (univ : Finset Bool),(slotLabel slots i).primeFactors.card≤r) :\n    (H M A (window s M):ℝ) ≤ 2*(A.card:ℝ) +\n      (((A ×ˢ (univ : Finset Bool) \\ K).filter\n        (fun i=>2≤(slotLabel slots i).primeFactors.card)).card:ℝ)*r +\n      ∑ b∈K.image point, ((∑ p∈primesTo M,(localPrimeRepeat K (slotLabel slots) point b p:ℝ)) -\n        (((K.filter (fun i=>point i=b)).card:ℝ)-1))",
+    "dependencies": [
+      "Erdos708.H_le_joint_incidence_repair",
+      "Erdos708.extracted_slots_own_levels",
+      "Erdos708.slotLabel_unitary"
+    ],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
   }
 ]
