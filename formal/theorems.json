@@ -9578,5 +9578,22 @@
     "axioms": [],
     "commit": null,
     "ci_run": null
+  },
+  {
+    "id": "Erdos708.independent_assignment_obstruction",
+    "lean_file": "Erdos708/ObstructionCompletion.lean",
+    "source": "reports/01-coverings/group-deficit-and-repair.md",
+    "location": "§3, Theorem 3.1 unbounded original arithmetic counterexample sequence with arbitrarily small density and expected correction at least c n log M",
+    "statement": "theorem independent_assignment_obstruction :\n    ∃ c : ℝ, 0<c ∧ ∀ R : ℕ, ∀ ε : ℝ, 0<ε →\n      ∃ k : ℕ,\n        let P := primesTo (2^(15*k)) \\ primesTo (2^(13*k))\n        let T := 2^(20*k)\n        let B := 2*k\n        let A := obstructionFamily P T B\n        let M := obstructionMax P T B\n        R≤M ∧ A.Nonempty ∧ (∀ a∈A,2≤a ∧ a≤M) ∧\n        (A.card:ℝ)≤ε*M ∧\n        c*(A.card:ℝ)*Real.log M≤obstructionExpectation P T B",
+    "dependencies": [
+      "Erdos708.obstruction_actual_expectation",
+      "Erdos708.obstruction_source_lower",
+      "Erdos708.prime_reciprocal_band_estimate",
+      "Erdos708.obstruction_row_split"
+    ],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
   }
 ]
