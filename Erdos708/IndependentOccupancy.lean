@@ -289,7 +289,7 @@ private theorem correction_common_levels {ι β : Type*} [Fintype ι] [Decidable
       _ ≤ _ := sum_le_sum_of_subset_of_nonneg inc (fun q _ _=>le_max_right _ _)
   change ((C.card:ℝ)-1)*((S b).card-1) ≤
     (∑ q∈L,f q)-((S b).card-1)
-  linarith only [h]
+  nlinarith only [h]
 
 /-- The finite expectation lower bound of §3 for actual group
 corrections, including the savings in the number of occupied points. -/
@@ -322,7 +322,9 @@ theorem independent_group_correction_lower {ι β : Type*} [Fintype ι] [Decidab
     simp [nsmul_eq_mul]
   have q := div_le_div_of_nonneg_right total op.le
   change (∑ a∈Ω,c*((Fintype.card ι:ℝ)-((univ : Finset ι).image a).card))/Ω.card ≤ _ at q
-  rw [e,mul_div_assoc,sub_div,mul_div_cancel_left₀ _ op.ne'] at q
+  have cancel : ((Ω.card:ℝ)*Fintype.card ι)/Ω.card = Fintype.card ι := by
+    field_simp [op.ne']
+  rw [e,mul_div_assoc,sub_div,cancel] at q
   exact q
 
 end Erdos708

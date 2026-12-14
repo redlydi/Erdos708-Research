@@ -312,7 +312,7 @@ theorem tau_le_rare_repeat_split (A : Finset ℕ) (s M a₀ : ℕ) (u v : ℕ→
     rw [prod_product]
     apply prod_congr rfl
     intro a ha
-    simp [h,splitLabel,split a (mem_of_mem_erase ha)]
+    simpa [h,splitLabel,mul_comm] using (split a (mem_of_mem_erase ha)).symm
   have source : A.prod id = a₀*(C.prod h)*P.prod := by
     rw [show P.prod=R.prod h by exact prod_map_toList R h, mul_assoc,prodCR,prodS]
     exact (mul_prod_erase A id ha₀).symm
