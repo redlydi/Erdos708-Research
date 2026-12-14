@@ -11414,6 +11414,13 @@
       "Erdos708.slow_sieve_floor_budget",
       "Erdos708.prime_mertens_product_lower"
     ],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "1b128cd7980e2d35ea3beac7e4900d21a7ac02b3",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49348059285/job/151861334351"
   }
 ]
