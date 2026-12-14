@@ -8942,7 +8942,7 @@
     "lean_file": "Erdos708/JointArithmeticLimits.lean",
     "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
     "location": "§4.1, exact canonical limit and positive source excess",
-    "statement": "theorem joint_canonical_fourth_order_limit :\n    let P := fun M=>exactPowerBand (26/100) (27/100) M\n    let λ := log (27/26)\n    Tendsto (fun M : ℕ=>(∑ n∈window 0 M,\n      max ((4:ℝ)/5*saturationLoad (P M) n-1) 0)/(M:ℝ))\n      atTop (𝓝 (3*λ^2/10-λ^3/15)) ∧\n    Tendsto (fun M : ℕ=>(∑ n∈window 0 M,\n      max ((4:ℝ)/5*saturationLoad (P M) n-2) 0)/(M:ℝ))\n      atTop (𝓝 (λ^3/15))",
+    "statement": "theorem joint_canonical_fourth_order_limit :\n    let P := fun M=>exactPowerBand (26/100) (27/100) M\n    let ell := log (27/26)\n    Tendsto (fun M : ℕ=>(∑ n∈window 0 M,\n      max ((4:ℝ)/5*saturationLoad (P M) n-1) 0)/(M:ℝ))\n      atTop (𝓝 (3*ell^2/10-ell^3/15)) ∧\n    Tendsto (fun M : ℕ=>(∑ n∈window 0 M,\n      max ((4:ℝ)/5*saturationLoad (P M) n-2) 0)/(M:ℝ))\n      atTop (𝓝 (ell^3/15))",
     "dependencies": [
       "Erdos708.canonical_power_band_factorial_limit",
       "Erdos708.canonical_power_band_rank"
