@@ -4,6 +4,24 @@ Baseline: PR #2 merged at 1aa9c5f. The 614 source entries in docs/claims.json in
 
 The historical Window files are byte-identical. Dense708 contains arithmetic endpoint certificates and two general inequalities. The original source files are preserved under archive/sources. Neither collection establishes the asymptotic dense theorem.
 
+## Slow density proof dependencies (14 December 2026)
+
+Scope is (1) for t = log(M/n) tending to infinity with t ≤ 2 log log M, followed by its integer consequence. The independent sparse theorem only enters the wider synthesis.
+
+| Source step | Required inputs | Application still needed for (1) |
+|---|---|---|
+| §3 (3) | Disjoint log bands in increasing order, reversed depth budget, relative iteration and floor absorption | Instantiate at W = exp(log M / B³), ell = log B. Check the eventual cutoff and quotient length conditions uniformly in the stated range. |
+| §3 source exceptions | §2 subset entropy, count of external squares, Rankin bound for the full smooth part | Bound the total discarded price by o(n). Keep every target row. |
+| §3 (4) | Exact profiles, (3) for d = 1 and p, one omitted prime, §2 entropy | Apply to retained saturated rows with H*² ≤ M/h. Restore the source exceptions and absorb the relative error times nB. |
+| §4 (5)–(6) | §2 penalty, symmetric reciprocal sums with repeated choices removed, distinct product floor errors | Extract rare pools by price bands and prove the regular second-maximum bound. |
+| §5 (7)–(8) | Exact profile counts and lcm intersections from (3), common-root comparison, (4)–(6) | Establish multiplicities for the two strip prunings, first full rank then significant rank. Charge roots once per target. |
+| §6 (9) | (7)–(8), ordered reciprocal complements, short intersection bounds | Sum actual ordered pairs and exclude low total rank to obtain the insignificant cofactor lower bound. |
+| §7 | (5), (7)–(9) | Exclude two rare factors and a rare factor with an overloaded regular anchor at negligible price. |
+| §8 (10)–(11) | §7, first-rare partition, forbidden-prime deletion, second-maximum payment | Account for the disjoint target resources and restore exceptions. Take M to infinity at fixed delta before sending delta to zero, then use the cap inequality. |
+| §11 integer consequence | (1), capped-atom overlap when the residual deficit exceeds 2 log log M, uniform linear bound, slack LP and restoration | Split on residual size, bound rounding by pi(4n), and restore peeled rows at cost at most two each. |
+
+The declaration register distinguishes kernel evidence from pending statements. A verified row in that register does not certify the entire application above.
+
 ## Local kernel replay and build notes
 
 Lean 4.19.0 accepted both distinct historical modules. In the first Mathlib run, the runner accepted the pathwise hinge identity (joint-threshold report, equation 5). The original cache command used filenames relative to the dependency checkout; the project-level command requires dotted module names. The covering proof was revised after the runner exposed an unexpanded cardinality and an ambiguous supremum function. The rooted-half partition proof uses insertion into the lighter bin, tracking every nonempty subset of either bin.

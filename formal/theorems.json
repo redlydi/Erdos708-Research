@@ -11609,5 +11609,19 @@
     "statement": "theorem slow_profile_tail (b h : ℕ) (R : Finset ℕ) (z : ℕ → ℝ) (N H : ℝ)\n    (bp : 0 < b) (hd : h ∣ b) (bound : (↑(b/h):ℝ) ≤ N)\n    (hp : 0 < H) (long : H^2 ≤ N)\n    (extp : ∀ p ∈ R, p.Prime ∧ ¬p ∣ h) (cap : ∀ p ∈ R, z p ≤ 1) :\n    (∑ p ∈ R, if p ∣ b then z p else 0) ≤\n      (∑ p ∈ R.filter (fun p => (p:ℝ) ≤ N/H), if p ∣ b then z p else 0) + 1",
     "dependencies": [],
     "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_retained_saturation",
+    "lean_file": "Erdos708/AnalyticFiniteInputs.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§3 (4), saturated retained rows with the full-source entropy budget",
+    "statement": "theorem slow_retained_saturation (A D F : Finset ℕ) (r M U : ℕ) (ell : ℝ) (z : ℕ → ℝ)\n    (bank : A ⊆ window 0 M) (sub : D ⊆ A) (half : 2*A.card ≤ M) (ne : A.Nonempty)\n    (hu : 2 ≤ U) (um : U ≤ M) (vl : 20 ≤ Real.log (U:ℝ)) (el : 21 ≤ ell)\n    (price : ∀ p ∈ primesTo M, 0 ≤ z p ∧ z p ≤ 1)\n    (sf : ∀ a ∈ D, ∀ p ∈ primesTo M \\ primesTo U, ¬p^2 ∣ a)\n    (hp : ∀ h ∈ F, 0 < h)\n    (smooth : ∀ h ∈ F, ∀ p : ℕ, p.Prime → p ∣ h → p ∈ primesTo U)\n    (long : ∀ h ∈ F, Real.exp (200*ell*Real.log (U:ℝ))^2 ≤ (M:ℝ)/h) :\n    let w := fun (p j : ℕ) => min (z p * (j:ℝ)) 1\n    let Z := cappedLoad (primesTo M) w\n    let S := fun (X : Finset ℕ) (h : ℕ) =>\n      X.filter (fun b => h ∣ b ∧ ∀ p ∈ primesTo U, ¬p ∣ b/h)\n    0 ≤ objective A (window r M) Z →\n    (∀ h ∈ F, 1 ≤ cappedLoad (primesTo U) w h) →\n    (∑ h ∈ F, ∑ a ∈ S D h, Z a) -\n      (∑ h ∈ F, ∑ b ∈ S (window r M) h, max (Z b-1) 0) ≤\n      2*(∑ h ∈ F, ((S D h).card:ℝ)) +\n        4*(5*Real.exp (9/10)*Real.exp (-90*ell))*\n          (1*(A.card:ℝ)*(Real.exp 1*8+Real.log ((M:ℝ)/A.card)))",
+    "dependencies": [
+      "Erdos708.slow_saturated_arithmetic_sum",
+      "Erdos708.slow_profile_capped_load",
+      "Erdos708.slow_profile_tail",
+      "Erdos708.slow_entropy_penalty_budget"
+    ],
+    "status": "PENDING CI"
   }
 ]

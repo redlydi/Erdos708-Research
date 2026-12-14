@@ -1646,5 +1646,105 @@ theorem slow_profile_tail (b h : ℕ) (R : Finset ℕ) (z : ℕ → ℝ) (N H : 
   rw [← sum_filter]
   exact tail
 
+/-- §3 (4) on retained rows. No squarefree hypothesis is made on the target.
+The entropy budget uses the full source A, including discarded rows. -/
+theorem slow_retained_saturation (A D F : Finset ℕ) (r M U : ℕ) (ell : ℝ) (z : ℕ → ℝ)
+    (bank : A ⊆ window 0 M) (sub : D ⊆ A) (half : 2*A.card ≤ M) (ne : A.Nonempty)
+    (hu : 2 ≤ U) (um : U ≤ M) (vl : 20 ≤ Real.log (U:ℝ)) (el : 21 ≤ ell)
+    (price : ∀ p ∈ primesTo M, 0 ≤ z p ∧ z p ≤ 1)
+    (sf : ∀ a ∈ D, ∀ p ∈ primesTo M \ primesTo U, ¬p^2 ∣ a)
+    (hp : ∀ h ∈ F, 0 < h)
+    (smooth : ∀ h ∈ F, ∀ p : ℕ, p.Prime → p ∣ h → p ∈ primesTo U)
+    (long : ∀ h ∈ F, Real.exp (200*ell*Real.log (U:ℝ))^2 ≤ (M:ℝ)/h) :
+    let w := fun (p j : ℕ) => min (z p * (j:ℝ)) 1
+    let Z := cappedLoad (primesTo M) w
+    let S := fun (X : Finset ℕ) (h : ℕ) =>
+      X.filter (fun b => h ∣ b ∧ ∀ p ∈ primesTo U, ¬p ∣ b/h)
+    0 ≤ objective A (window r M) Z →
+    (∀ h ∈ F, 1 ≤ cappedLoad (primesTo U) w h) →
+    (∑ h ∈ F, ∑ a ∈ S D h, Z a) -
+      (∑ h ∈ F, ∑ b ∈ S (window r M) h, max (Z b-1) 0) ≤
+      2*(∑ h ∈ F, ((S D h).card:ℝ)) +
+        4*(5*Real.exp (9/10)*Real.exp (-90*ell))*
+          (1*(A.card:ℝ)*(Real.exp 1*8+Real.log ((M:ℝ)/A.card))) := by
+  intro w Z S good sat
+  let Q := primesTo U
+  let R := primesTo M \ Q
+  let H := Real.exp (200*ell*Real.log (U:ℝ))
+  let N := fun h : ℕ => (M:ℝ)/h
+  let P := fun h : ℕ => R.filter (fun p => (p:ℝ) ≤ N h/H)
+  have hi : 1 ≤ H := Real.one_le_exp_iff.mpr (mul_nonneg (by linarith) (by linarith))
+  have hpos : 0 < H := Real.exp_pos _
+  have incl : Q ⊆ primesTo M := by
+    intro p pq
+    obtain ⟨pl,pp⟩ := mem_filter.mp pq
+    exact mem_filter.mpr ⟨mem_range.mpr (lt_of_lt_of_le (mem_range.mp pl)
+      (Nat.succ_le_succ um)),pp⟩
+  have eq : Q ∪ R = primesTo M := union_sdiff_of_subset incl
+  have dis : Disjoint Q R := disjoint_left.mpr (fun _ pq pr => (mem_sdiff.mp pr).2 pq)
+  have primes : ∀ p ∈ primesTo M, p.Prime := fun p pq => (mem_filter.mp pq).2
+  have pr : ∀ p ∈ Q ∪ R, p.Prime := by rw [eq]; exact primes
+  have cost : ∀ p ∈ R, 0 ≤ z p ∧ z p ≤ 1 := fun p pq => price p (mem_sdiff.mp pq).1
+  have extp : ∀ h ∈ F, ∀ p ∈ P h, p.Prime ∧ p ∉ primesTo U := by
+    intro h _ p pq
+    obtain ⟨pm,pu⟩ := mem_sdiff.mp (mem_filter.mp pq).1
+    exact ⟨primes p pm,pu⟩
+  have size : (primesTo M).card ≤ M := by
+    have inc : primesTo M ⊆ Icc 1 M := by
+      intro p pq
+      exact mem_Icc.mpr ⟨(primes p pq).pos,Nat.le_of_lt_succ (mem_range.mp (mem_filter.mp pq).1)⟩
+    simpa using card_le_card inc
+  have ent := slow_entropy_penalty_budget M M r A (primesTo M) w (by omega) le_rfl
+    primes size (by intro p _; simp [w])
+    (by
+      intro p pq i j ij
+      exact min_le_min (mul_le_mul_of_nonneg_left (Nat.cast_le.mpr ij) (price p pq).1) le_rfl)
+    (fun _ _ _ => min_le_right _ _) bank half ne good
+  have len : ∀ h ∈ F, H ≤ N h := by
+    intro h hh
+    exact le_trans (show H ≤ H^2 by nlinarith) (long h hh)
+  have plen : ∀ h ∈ F, ∀ p ∈ P h, H ≤ (M:ℝ)/↑(h*p) := by
+    intro h hh p pq
+    have pl : (p:ℝ) ≤ N h/H := (mem_filter.mp pq).2
+    have pp : (0:ℝ) < p := by exact_mod_cast (extp h hh p pq).1.pos
+    have hr : (0:ℝ) < h := by exact_mod_cast hp h hh
+    have le := (le_div_iff₀ hr).mp ((le_div_iff₀ hpos).mp pl)
+    rw [Nat.cast_mul, le_div_iff₀ (mul_pos hr pp)]
+    linarith only [le]
+  refine slow_saturated_arithmetic_sum D F r M U ell P Z z (cappedLoad Q w)
+    1 A.card (Real.exp 1*8+Real.log ((M:ℝ)/A.card)) (sub.trans bank) hu vl el hp smooth
+    extp len plen sat (fun _ _ p pq => (cost p (mem_filter.mp pq).1).1)
+    (by rw [one_mul]; exact ent) ?_ ?_
+  · intro h hh a ah
+    obtain ⟨ad,hd,clean⟩ := mem_filter.mp ah
+    have aw := mem_Ioc.mp (bank (sub ad))
+    have ap : 0 < a := aw.1
+    have val := (slow_profile_capped_load a h Q R z ap hd pr dis clean cost).2 (sf a ad)
+    rw [eq] at val
+    have bound : (↑(a/h):ℝ) ≤ N h := by
+      apply (le_div_iff₀ (show (0:ℝ) < h by exact_mod_cast hp h hh)).mpr
+      have am : a ≤ M := by simpa using aw.2
+      exact_mod_cast (Nat.div_mul_le_self a h).trans am
+    have tail := slow_profile_tail a h R z (N h) H ap hd bound hpos (long h hh)
+      (by
+        intro p pq
+        obtain ⟨pm,pu⟩ := mem_sdiff.mp pq
+        exact ⟨primes p pm,fun d => pu (smooth h hh p (primes p pm) d)⟩)
+      (fun p pq => (cost p pq).2)
+    change Z a = cappedLoad Q w h + (∑ p ∈ R, if p ∣ a then z p else 0) at val
+    rw [val, add_assoc]
+    exact add_le_add le_rfl tail
+  · intro h _ b bh
+    obtain ⟨bw,hd,clean⟩ := mem_filter.mp bh
+    have bp := lt_of_le_of_lt (Nat.zero_le r) (mem_Ioc.mp bw).1
+    have val := (slow_profile_capped_load b h Q R z bp hd pr dis clean cost).1
+    rw [eq] at val
+    refine le_trans (add_le_add le_rfl ?_) val
+    apply sum_le_sum_of_subset_of_nonneg (filter_subset _ _)
+    intro p pq _
+    split_ifs
+    · exact (cost p pq).1
+    · exact le_rfl
+
 end
 end Erdos708
