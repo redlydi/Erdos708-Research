@@ -872,7 +872,7 @@ theorem slow_sieve_block_relative_error
         prev (depth i im)
   have rec := slow_relative_sieve_iteration S Q P k H E δ (fun _=>8)
     hp ep dn (fun _=>by norm_num) pr sep ss qs hs es
-    (fun i=>by norm_num using ds i) base m d dp free
+    (fun i=>by simpa only [show (8:ℝ)+2=10 by norm_num] using ds i) base m d dp free
   have bound : δ m≤Real.exp (-90*ell) := by simpa using delta m le_rfl
   have a := mul_le_mul_of_nonneg_left bound (hp m)
   have b := div_le_div_of_nonneg_right a (Nat.cast_nonneg (α := ℝ) d)
