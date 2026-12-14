@@ -1,4 +1,6 @@
 import Erdos708.Deficit
+import Erdos708.DivisorGrowth
+import Mathlib.Tactic.Ring
 
 namespace Erdos708
 open Finset
@@ -180,15 +182,11 @@ theorem profile_boundary_extension (S : Finset ℕ) (M v d : ℕ)
   have hk := max'_mem D ne
   obtain ⟨kv,dk,km⟩ := mem_filter.mp hk
   have kdv : k∣v := (Nat.mem_divisors.mp kv).1
-  have kp : 0<k := by
-    by_contra! h
-    have e : k=0 := by omega
-    rw [e] at kdv
-    simp at kdv
-    omega
+  have kp : 0<k := Nat.pos_of_dvd_of_pos kdv vp
   have eq : v/k*k=v := Nat.div_mul_cancel kdv
   have qgt : 1<v/k := by
-    by_contra! h
+    apply lt_of_not_ge
+    intro h
     have h' := Nat.mul_le_mul_right k h
     rw [eq,one_mul] at h'
     omega
@@ -210,9 +208,11 @@ theorem profile_boundary_extension (S : Finset ℕ) (M v d : ℕ)
     exact smooth (Nat.mem_primeFactors.mpr ⟨qp,qd.trans kdv,vp.ne'⟩)
   have gt : k<k*p := by
     have h := Nat.mul_le_mul_left k pp.two_le
+    have hp' : 0<k := kp
     omega
   have cross : M<k*p := by
-    by_contra! h
+    apply lt_of_not_ge
+    intro h
     have member : k*p∈D := mem_filter.mpr
       ⟨Nat.mem_divisors.mpr ⟨mdv,vp.ne'⟩,dk.trans (dvd_mul_right k p),h⟩
     have le := le_max' D (k*p) member
