@@ -9118,10 +9118,14 @@
     "location": "§7, nonnegative exact residual mass",
     "statement": "theorem long_collision_mass_nonneg {A : Finset ℕ} {M W : ℕ}\n    (slots : ExtractedSlots A M W) (s : ℕ) (U : Finset Slot) :\n    0 ≤ longCollisionMass slots s U",
     "dependencies": [],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "e11238568db327a60e6a06139a2155a4bd656bb4",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49225924540"
   },
   {
     "id": "Erdos708.long_exact_intersection_card",
@@ -9132,10 +9136,14 @@
     "dependencies": [
       "Erdos708.count_common_multiples"
     ],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "e11238568db327a60e6a06139a2155a4bd656bb4",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49225924540"
   },
   {
     "id": "Erdos708.long_pair_additional",
@@ -9147,10 +9155,14 @@
       "Erdos708.atom_bounded_lcm_le",
       "Erdos708.main_slot_eligible"
     ],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "e11238568db327a60e6a06139a2155a4bd656bb4",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49225924540"
   },
   {
     "id": "Erdos708.H_le_lower_growth_finite",
@@ -9165,10 +9177,14 @@
       "Erdos708.exactList_collision_short",
       "Erdos708.long_collision_mass_nonneg"
     ],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "e11238568db327a60e6a06139a2155a4bd656bb4",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49225924540"
   },
   {
     "id": "Erdos708.H_lower_growth_parameters",
@@ -9179,10 +9195,14 @@
     "dependencies": [
       "Erdos708.H_le_lower_growth_finite"
     ],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "e11238568db327a60e6a06139a2155a4bd656bb4",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49225924540"
   },
   {
     "id": "Erdos708.H_lower_growth_asymptotic",
@@ -9195,10 +9215,14 @@
       "Erdos708.H_le_two_sub_one_of_cube",
       "Erdos708.divisor_count_power_bound"
     ],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "e11238568db327a60e6a06139a2155a4bd656bb4",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49225924540"
   },
   {
     "id": "Erdos708.H_le_joint_incidence_repair",

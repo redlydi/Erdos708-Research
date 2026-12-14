@@ -122,9 +122,15 @@
       "Erdos708.central_prime_level_separation",
       "Erdos708.local_collision_correction",
       "Erdos708.prime_square_clusters",
-      "Erdos708.prime_pair_cover_separation"
+      "Erdos708.prime_pair_cover_separation",
+      "Erdos708.long_collision_mass_nonneg",
+      "Erdos708.long_exact_intersection_card",
+      "Erdos708.long_pair_additional",
+      "Erdos708.H_le_lower_growth_finite",
+      "Erdos708.H_lower_growth_parameters",
+      "Erdos708.H_lower_growth_asymptotic"
     ],
-    "limitations": "Exact prime-bank minimum, central H/tau separation, the unconditional prime-pair construction and signed local collision identity are kernel checked. The lower-growth residual criterion and full signed correction audit remain."
+    "limitations": "Unconditional prime-pair construction and the finite and uniform lower-growth residual criterion, including the structural long-lcm reduction, are kernel checked. The final joint signed repair bound and integer-window transport are awaiting CI."
   },
   {
     "id": "erdos708-rank-three-2026-11-27-1",
