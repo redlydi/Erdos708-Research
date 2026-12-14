@@ -15,7 +15,7 @@ theorem independent_assignment_obstruction :
         let B := 2*k
         let A := obstructionFamily P T B
         let M := obstructionMax P T B
-        R≤M ∧ A.Nonempty ∧ (∀ a∈A,2≤a ∧ a≤M) ∧
+        R≤M ∧ R≤A.card ∧ A.Nonempty ∧ (∀ a∈A,2≤a ∧ a≤M) ∧
         (A.card:ℝ)≤ε*M ∧
         c*(A.card:ℝ)*Real.log M≤obstructionExpectation P T B := by
   classical
@@ -29,20 +29,14 @@ theorem independent_assignment_obstruction :
   refine ⟨1/(160*D*Real.log 2),by positivity,?_⟩
   intro R ε ep
   obtain ⟨k,hk⟩ := exists_nat_ge
-    (2+(R:ℝ)+20/(13*Real.log 2*a)+16/a+16*D+4/ε)
-  have rn : (0:ℝ)≤R := Nat.cast_nonneg _
-  have ln : 0≤20/(13*Real.log 2*a) := by positivity
-  have an0 : 0≤16/a := by positivity
-  have dn : 0≤16*D := by positivity
-  have en : 0≤4/ε := by positivity
-  have k2r : (2:ℝ)≤k := by linarith only [hk,rn,ln,an0,dn,en]
+    (max (2:ℝ) (max (R:ℝ) (max (20/(13*Real.log 2*a)) (max (16/a) (max (16*D) (4/ε))))))
+  obtain ⟨k2r,hk⟩ := max_le_iff.mp hk
+  obtain ⟨kRr,hk⟩ := max_le_iff.mp hk
+  obtain ⟨klog,hk⟩ := max_le_iff.mp hk
+  obtain ⟨ka,hk⟩ := max_le_iff.mp hk
+  obtain ⟨kD,ke⟩ := max_le_iff.mp hk
   have k2 : 2≤k := by exact_mod_cast k2r
-  have kRr : (R:ℝ)≤k := by linarith only [hk,rn,ln,an0,dn,en]
   have kR : R≤k := by exact_mod_cast kRr
-  have klog : 20/(13*Real.log 2*a)≤k := by linarith only [hk,rn,ln,an0,dn,en]
-  have ka : 16/a≤k := by linarith only [hk,rn,ln,an0,dn,en]
-  have kD : 16*D≤k := by linarith only [hk,rn,ln,an0,dn,en]
-  have ke : 4/ε≤k := by linarith only [hk,rn,ln,an0,dn,en]
   have kp : (0:ℝ)<k := by linarith only [k2r]
   let x : ℕ := 2^k
   have xp : 0<x := by dsimp [x]; positivity
@@ -77,7 +71,7 @@ theorem independent_assignment_obstruction :
     have upper := row.2.2.2.2.2
     apply Nat.le_of_mul_le_mul_left (c:=x^13) _ (by positivity)
     calc
-      x^13*(d*i.2)≤i.1*(d*i.2) := Nat.mul_le_mul_right _ p.le
+      x^13 * (d * i.2) ≤ i.1 * (d * i.2) := Nat.mul_le_mul_right _ p.le
       _ ≤ T := upper
       _ = x^13*H := by dsimp [T,H]; ring
   have room : 8*H≤T := by
@@ -158,6 +152,21 @@ theorem independent_assignment_obstruction :
     rw [scale] at h lower
     dsimp [δ] at error ⊢
     nlinarith only [lower,h,error]
+  have nx : (x:ℝ) ≤ N := by
+    have e := (div_le_iff₀ ap).mp ka
+    have ax : 16 ≤ a*(x:ℝ) := by
+      calc
+        _ ≤ (k:ℝ)*a := e
+        _ ≤ (x:ℝ)*a := mul_le_mul_of_nonneg_right kxr ap.le
+        _ = _ := by ring
+    have dx : 2 ≤ δ*(x:ℝ) := by dsimp [δ]; linarith only [ax]
+    have x17 : (x:ℝ) ≤ (x:ℝ)^17 := by
+      simpa using pow_le_pow_right₀ x1 (by decide : 1≤17)
+    calc
+      _ ≤ 2*(x:ℝ)^17 := by linarith only [x17,xr]
+      _ ≤ (δ*(x:ℝ))*(x:ℝ)^17 := mul_le_mul_of_nonneg_right dx (by positivity)
+      _ = δ*(x:ℝ)^18 := by ring
+      _ ≤ _ := nlower
   have np : (0:ℝ)<N := (mul_pos dp (by positivity)).trans_le nlower
   have rows : S.Nonempty := card_pos.mp (by exact_mod_cast np)
   have actual := obstruction_actual_expectation P T B H (by dsimp [B]; omega)
@@ -256,9 +265,9 @@ theorem independent_assignment_obstruction :
   have e15 : x^15=2^(15*k) := by dsimp [x]; rw [← pow_mul,Nat.mul_comm]
   have e20 : T=2^(20*k) := by dsimp [T,x]; rw [← pow_mul,Nat.mul_comm]
   have ep' : P=primesTo (2^(15*k)) \ primesTo (2^(13*k)) := by simp [P,e13,e15]
-  have result : R≤M ∧ A.Nonempty ∧ (∀ a∈A,2≤a ∧ a≤M) ∧
+  have result : R≤M ∧ R≤A.card ∧ A.Nonempty ∧ (∀ a∈A,2≤a ∧ a≤M) ∧
     (A.card:ℝ)≤ε*M ∧ (1/(160*D*Real.log 2))*(A.card:ℝ)*Real.log M≤obstructionExpectation P T B :=
-    ⟨kR.trans (kx.trans mX),⟨3,mem_insert_self ..⟩,ab,sparsity,final⟩
+    ⟨kR.trans (kx.trans mX),kR.trans (kx.trans ((show x≤N by exact_mod_cast nx).trans (by omega))),⟨3,mem_insert_self ..⟩,ab,sparsity,final⟩
   simpa only [A,M,B,ep',e20] using result
 
 end
