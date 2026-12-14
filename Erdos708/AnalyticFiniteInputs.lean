@@ -1079,7 +1079,7 @@ theorem slow_sieve_actual_window_of_bands
       (fun i=>k (m-1-i)) m U M ell hu vl el upper size length
   have rec := slow_sieve_block_relative_error S Q P k L E δ m 1 ell
     (by linarith) hp ep dn pr sep ss qs hs es ds base dz mass depth
-    (by decide) (fun q _=>Nat.coprime_one_left q) rounding
+    (by decide) (fun q _=>Nat.coprime_one_left q) (by simpa using rounding)
   have sc : S m=siftRows (window s M) (primesTo U) := by simp only [S,qc]
   simpa [sc,lc,countLevel] using rec
 
