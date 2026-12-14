@@ -10928,5 +10928,29 @@
     "axioms": [],
     "commit": null,
     "ci_run": null
+  },
+  {
+    "id": "Erdos708.growing_rank_exceptions_asymptotic",
+    "lean_file": "Erdos708/GrowingRankExceptions.lean",
+    "source": "reports/01-coverings/growing-prime-factors.md",
+    "location": "§5 Theorem 2, asymptotic rare-exception conclusion",
+    "statement": "theorem growing_rank_exceptions_asymptotic\n    (A G : ℕ→Finset ℕ) (M : ℕ→ℕ) (x : ℕ→ℤ)\n    (nlarge : Tendsto (fun t=>(A t).card) atTop atTop)\n    (sub : ∀ t,G t⊆A t) (gne : ∀ t,(G t).Nonempty)\n    (bounds : ∀ t,∀ a∈A t,2≤a ∧ a≤M t)\n    (rank : ∀ t,∀ a∈G t,(a.primeFactorsList.length:ℝ)≤\n      (12/25:ℝ)*log (log (M t:ℝ)))\n    (large : ∀ t,3*(A t).card<M t)\n    (rare : Tendsto (fun t=>((2*exceptionalRankD (M t) (3*(A t).card)*\n      (A t\\G t).card:ℕ):ℝ)/(A t).card) atTop (𝓝 0)) :\n    ∀ ε : ℝ, 0<ε → ∀ᶠ t : ℕ in atTop,\n      signedTau (A t) (signedWindow (x t) (M t))≤\n        2*(G t).card-1+(2*exceptionalRankD (M t) (3*(A t).card)-1)*(A t\\G t).card ∧\n      (signedTau (A t) (signedWindow (x t) (M t)):ℝ)≤(2+ε)*(A t).card",
+    "dependencies": [],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
+  },
+  {
+    "id": "Erdos708.exceptional_rank_ceiling_polynomial",
+    "lean_file": "Erdos708/GrowingRankExceptions.lean",
+    "source": "reports/01-coverings/growing-prime-factors.md",
+    "location": "§5 Theorem 2, polynomial-range logarithmic ceiling",
+    "statement": "theorem exceptional_rank_ceiling_polynomial (ε : ℝ) (ep : 0<ε) :\n    ∀ᶠ n : ℕ in atTop, ∀ M : ℕ, (n:ℝ)^(1+ε)≤M →\n      exceptionalRankD M (3*n)≤Nat.ceil (2*(1+ε)/ε)",
+    "dependencies": [],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
   }
 ]
