@@ -124,3 +124,4 @@ import Erdos708.OrderedMixed
 import Erdos708.FixedOrderObstruction
 import Erdos708.FeasibleAssembly
 import Erdos708.JointArithmeticLimits
+import Erdos708.DiagonalMaskLaws

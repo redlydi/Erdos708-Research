@@ -8959,5 +8959,21 @@
     "axioms": [],
     "commit": null,
     "ci_run": null
+  },
+  {
+    "id": "Erdos708.diagonal_general_mask_laws",
+    "lean_file": "Erdos708/DiagonalMaskLaws.lean",
+    "source": "reports/04-certificates/erdos708-global-high-moment-cone.md",
+    "location": "§8, arbitrary number of unit labels, all feasible moments and both penalties",
+    "statement": "theorem diagonal_general_mask_laws (P : Finset ℕ) (f : ℕ) (hf : f∉P)\n    (hm : 3≤P.card) (v : ℝ) (vp : 0<v) (vu : v<1) :\n    let m := (P.card:ℝ)\n    let a := 2/(m*(m-1))\n    let b := 2-m*a\n    ∃ μ ν : Finset ℕ→ℝ,\n      (∀ B∈P.powerset,0≤μ B ∧ 0≤ν B) ∧\n      (∀ B∈P.powerset,μ B≠0 → (6:ℝ)/17*B.card+4/17≤1) ∧\n      (∑ B∈P.powerset,μ B)=a+b ∧\n      (∑ B∈P.powerset,ν B)=a+b ∧\n      (∀ D⊆insert f P,\n        (6:ℝ)/17*(D.erase f).card+(if f∈D then 4/17 else 0)≤1 →\n        (∑ B∈P.powerset,if D⊆insert f B then μ B else 0)=\n          ∑ B∈P.powerset,if D⊆insert f B then ν B else 0) ∧\n      (∑ B∈P.powerset,μ B*max ((B.card:ℝ)+v-2) 0)=v ∧\n      (∑ B∈P.powerset,ν B*max ((B.card:ℝ)+v-1) 0)=2*v+2*(1-v)/m ∧\n      (∑ B∈P.powerset,μ B*max ((B.card:ℝ)+v-1) 0)=1+v",
+    "dependencies": [
+      "Erdos708.diagonal_general_masses",
+      "Erdos708.diagonal_general_moment_balance",
+      "Erdos708.diagonal_general_penalty"
+    ],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
   }
 ]
