@@ -400,6 +400,7 @@ theorem rank_few_factors_log_bound (z : ℝ) (zp : 0<z) (zl : z<1)
       exact_mod_cast (Nat.lt_succ_sqrt' M).le
     have h := Real.log_le_log (show 0<(M:ℝ) by positivity) sq
     rw [Real.log_pow] at h
+    norm_num at h
     have e := Real.log_le_sub_one_of_pos (show 0<(Nat.sqrt M:ℝ)+1 by positivity)
     dsimp [L]
     linarith only [h,e]
@@ -424,6 +425,7 @@ theorem rank_few_factors_log_bound (z : ℝ) (zp : 0<z) (zl : z<1)
         exact_mod_cast (Nat.sqrt_lt'.mp (lt_of_not_ge h)).le
       have l := Real.log_le_log (show 0<(M:ℝ) by positivity) sq
       rw [Real.log_pow] at l
+      norm_num at l
       have e := mul_le_mul_of_nonneg_left l (fp n)
       dsimp [L]
       nlinarith only [e]
@@ -442,7 +444,7 @@ theorem rank_few_factors_log_bound (z : ℝ) (zp : 0<z) (zl : z<1)
   have harmonic := rank_weighted_harmonic_bound z zp zl M hm
   change (∑ n∈V,rankWeight z n*log (n:ℝ))≤D*(M:ℝ)*(∑ n∈V,rankWeight z n/(n:ℝ)) at logbound
   change (∑ n∈V,rankWeight z n/(n:ℝ))≤C*L^z at harmonic
-  have Dp : 0≤D := by dsimp [D]; positivity
+  have Dp : 0≤D := div_nonneg (Real.log_nonneg (by norm_num)) (sub_pos.mpr zl).le
   have hh := mul_le_mul_of_nonneg_left harmonic (mul_nonneg Dp (Nat.cast_nonneg M))
   have power : 1≤L^z := Real.one_le_rpow hl zp.le
   have base := mul_le_mul_of_nonneg_left power (show 0≤2*(M:ℝ) by positivity)

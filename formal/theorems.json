@@ -10722,7 +10722,7 @@
   },
   {
     "id": "Erdos708.growing_rank_weighted_row",
-    "lean_file": "Erdos708/PrimeRankCover.lean",
+    "lean_file": "Erdos708/GrowingRankCover.lean",
     "source": "reports/01-coverings/growing-prime-factors.md",
     "location": "§4, uniform weighted row estimate (4.5)",
     "statement": "theorem growing_rank_weighted_row (z : ℝ) (zp : 0<z) (zl : z<1)\n    (M k : ℕ) (hm : 512≤M) (hl : 4≤log (M:ℝ))\n    (A : Finset ℕ) (a₀ : ℕ) (u v : ℕ→ℕ)\n    (bounds : ∀ a∈A,2≤a ∧ a≤M ∧ a.primeFactorsList.length≤k)\n    (split : ∀ a∈A,a=u a*v a)\n    (greedy : ∀ a∈A,∀ h∈[u a,v a],∀ p,p.Prime→p∣h→h^2≤a*p)\n    (i : ℕ×Bool) (hi : i∈compositeOccurrences A a₀ u v) :\n    (∑ j∈(compositeOccurrences A a₀ u v).filter\n      (fun j=>1<(splitLabel u v i).gcd (splitLabel u v j)),\n      ((splitLabel u v i).gcd (splitLabel u v j):ℝ))*z^k*log (M:ℝ)≤\n      8*(2+2*(log 4/(1-z))*exp (z*(1+log 4/log 2-log (log 2))+2/log 2))*\n        (M:ℝ)*(log (M:ℝ))^z*(1+z)^k",
