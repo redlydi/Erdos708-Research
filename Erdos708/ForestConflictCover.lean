@@ -1,0 +1,268 @@
+import Erdos708.GroupLevelValuation
+import Erdos708.FewFactorsDensity
+import Mathlib.Data.Finset.Max
+import Mathlib.Data.Fintype.Pi
+
+namespace Erdos708
+open Finset
+noncomputable section
+
+private def increasingPairs {ι : Type*} [LinearOrder ι] (S : Finset ι) :
+    Finset (ι×ι) :=
+  (S ×ˢ S).filter (fun e=>e.1<e.2)
+
+private def pairRank {ι : Type*} (h : ι→ℕ) (e : ι×ι) : ℕ :=
+  ((h e.1).gcd (h e.2)).primeFactorsList.length
+
+-- Use the pointwise minimum of prime multiplicities, as in (6.2).
+private theorem gcd_lcm_pair_product {ι : Type*} (S : Finset ι) (h : ι→ℕ)
+    (a : ℕ) (ap : 0<a) (hp : ∀ i∈S,0<h i) :
+    a.gcd (S.lcm h) ∣ ∏ i∈S,a.gcd (h i) := by
+  classical
+  induction S using Finset.induction_on with
+  | empty => simp
+  | @insert i S hi ih =>
+    have pos : ∀ j∈S,0<h j := fun j hj=>hp j (mem_insert_of_mem hj)
+    have nz : S.lcm h ≠ 0 := by
+      intro z
+      obtain ⟨j,hj,e⟩ := (Set.mem_image h (↑S : Set ι) 0).mp ((Finset.lcm_eq_zero_iff).mp z)
+      exact (pos j hj).ne' e
+    have ip := (hp i (mem_insert_self ..)).ne'
+    have lp := Nat.lcm_ne_zero ip nz
+    have g1 := (Nat.gcd_pos_of_pos_left (h i) ap).ne'
+    have g2 := (Nat.gcd_pos_of_pos_left (S.lcm h) ap).ne'
+    have g3 := (Nat.gcd_pos_of_pos_left (Nat.lcm (h i) (S.lcm h)) ap).ne'
+    rw [lcm_insert,prod_insert hi]
+    change a.gcd (Nat.lcm (h i) (S.lcm h)) ∣ _
+    apply dvd_trans _ (mul_dvd_mul dvd_rfl (ih pos))
+    apply (Nat.factorization_le_iff_dvd g3 (mul_ne_zero g1 g2)).mp
+    intro p
+    rw [Nat.factorization_gcd ap.ne' lp,Nat.factorization_lcm ip nz,
+      Nat.factorization_mul g1 g2,Nat.factorization_gcd ap.ne' ip,
+      Nat.factorization_gcd ap.ne' nz]
+    simp only [Finsupp.inf_apply,Finsupp.sup_apply,Finsupp.add_apply,inf_eq_min,sup_eq_max]
+    omega
+
+private theorem rank_of_product {ι : Type*} (S : Finset ι) (h : ι→ℕ)
+    (pos : ∀ i∈S,h i≠0) :
+    (S.prod h).primeFactorsList.length=∑ i∈S,(h i).primeFactorsList.length := by
+  classical
+  induction S using Finset.induction_on with
+  | empty => simp
+  | @insert i S hi ih =>
+    have pp : ∀ j∈S,h j≠0 := fun j hj=>pos j (mem_insert_of_mem hj)
+    have eq := (Nat.perm_primeFactorsList_mul (pos i (mem_insert_self ..))
+      (prod_ne_zero_iff.mpr pp)).length_eq
+    rw [List.length_append,ih pp] at eq
+    simpa only [prod_insert hi,sum_insert hi] using eq
+
+private theorem fibre_prime_repair {ι : Type*} [LinearOrder ι]
+    (S : Finset ι) (h : ι→ℕ) (pos : ∀ i∈S,0<h i) :
+    ∃ R : List ℕ, S.prod h=S.lcm h*R.prod ∧
+      (∀ p∈R,p.Prime) ∧ R.length≤∑ e∈increasingPairs S,pairRank h e := by
+  classical
+  induction S using Finset.induction_on_max with
+  | h0 => exact ⟨[],by simp,by simp,by simp [increasingPairs]⟩
+  | step i S lt ih =>
+    have hi : i∉S := fun x=>(lt_irrefl i) (lt i x)
+    have hp : ∀ j∈S,0<h j := fun j hj=>pos j (mem_insert_of_mem hj)
+    obtain ⟨R,eq,prime,len⟩ := ih hp
+    let g := (h i).gcd (S.lcm h)
+    have gp : 0<g := Nat.gcd_pos_of_pos_left _ (pos i (mem_insert_self ..))
+    have div := gcd_lcm_pair_product S h (h i) (pos i (mem_insert_self ..)) hp
+    have gn : ∀ j∈S,(h i).gcd (h j)≠0 :=
+      fun j hj=>(Nat.gcd_pos_of_pos_left _ (pos i (mem_insert_self ..))).ne'
+    have rl : g.primeFactorsList.length≤∑ j∈S,((h i).gcd (h j)).primeFactorsList.length := by
+      rw [← rank_of_product S (fun j=>(h i).gcd (h j)) gn]
+      exact (Nat.primeFactorsList_sublist_of_dvd div (prod_ne_zero_iff.mpr gn)).length_le
+    refine ⟨g.primeFactorsList++R,?_,?_,?_⟩
+    · rw [prod_insert hi,eq,lcm_insert,List.prod_append,Nat.prod_primeFactorsList gp.ne']
+      change h i*(S.lcm h*R.prod)=Nat.lcm (h i) (S.lcm h)*(g*R.prod)
+      have e : Nat.lcm (h i) (S.lcm h)*g=h i*S.lcm h := by
+        rw [Nat.mul_comm _ g]
+        exact Nat.gcd_mul_lcm _ _
+      rw [←Nat.mul_assoc,←Nat.mul_assoc,e]
+    · intro p hp
+      exact (List.mem_append.mp hp).elim Nat.prime_of_mem_primeFactorsList (prime p)
+    · have pairs : increasingPairs (insert i S) =
+          increasingPairs S ∪ S.image (fun j=>(j,i)) := by
+        ext e
+        rcases e with ⟨j,k⟩
+        simp only [increasingPairs,mem_filter,mem_product,mem_insert,mem_union,mem_image,Prod.mk.injEq]
+        constructor
+        · rintro ⟨⟨hj,hk⟩,jk⟩
+          rcases hj with rfl|hj
+          · rcases hk with rfl|hk
+            · exact ((lt_irrefl _) jk).elim
+            · exact ((not_lt_of_ge (lt k hk).le) jk).elim
+          · rcases hk with rfl|hk
+            · exact Or.inr ⟨j,hj,rfl,rfl⟩
+            · exact Or.inl ⟨⟨hj,hk⟩,jk⟩
+        · rintro (⟨⟨hj,hk⟩,jk⟩|⟨u,hu,rfl,rfl⟩)
+          · exact ⟨⟨Or.inr hj,Or.inr hk⟩,jk⟩
+          · exact ⟨⟨Or.inr hu,Or.inl rfl⟩,lt u hu⟩
+      have dis : Disjoint (increasingPairs S) (S.image (fun j=>(j,i))) := by
+        apply disjoint_left.mpr
+        intro e he he'
+        obtain ⟨j,hj,rfl⟩ := mem_image.mp he'
+        exact hi (mem_product.mp (mem_filter.mp he).1).2
+      rw [List.length_append,pairs,sum_union dis,sum_image (fun x _ y _ e=>congrArg Prod.fst e)]
+      have eqsum : (∑ j∈S,pairRank h (j,i))=
+          ∑ j∈S,((h i).gcd (h j)).primeFactorsList.length := by
+        apply sum_congr rfl
+        intro j hj
+        simp only [pairRank,Nat.gcd_comm (h j) (h i)]
+      rw [eqsum]
+      omega
+
+/-- The finite edge-set definition of a forest: each nonempty induced
+vertex set has at most one fewer edge than vertices. Edges are increasing
+pairs, so each unordered edge is counted only once. -/
+def rankConflictForest {ι : Type*} [Fintype ι] [LinearOrder ι]
+    (F : Finset (ι×ι)) : Prop :=
+  F⊆increasingPairs (univ : Finset ι) ∧
+    ∀ S : Finset ι,S.Nonempty →
+      (F.filter (fun e=>e.1∈S ∧ e.2∈S)).card≤S.card-1
+
+/-- The deterministic bound in the proof of (6.1). The source partition
+consists of a reserved full modulus, the indexed composite labels, and
+the postponed simple-prime occurrences. -/
+theorem tau_le_forest_conflict_outcome {ι : Type*} [Fintype ι] [LinearOrder ι]
+    (A : Finset ℕ) (M s b₀ a₀ : ℕ) (h point : ι→ℕ) (P : List ℕ)
+    (F : Finset (ι×ι)) (forest : rankConflictForest F)
+    (edges : ∀ e∈F,1<(h e.1).gcd (h e.2))
+    (bounds : ∀ a∈A,0<a ∧ a≤M)
+    (reserve : b₀∈window s M) (rdvd : a₀∣b₀)
+    (pos : ∀ i,0<h i)
+    (place : ∀ i,point i∈window s M ∧ point i≠b₀ ∧ h i∣point i)
+    (source : A.prod id∣(a₀*(∏ i,h i))*P.prod)
+    (budget : 1+Fintype.card ι+P.length≤2*A.card-1)
+    (primeP : ∀ p∈P,p.Prime) :
+    (tau A (window s M):ℝ)≤(2*A.card-1:ℕ)+
+      ∑ e∈(increasingPairs (univ : Finset ι)).filter
+        (fun e=>point e.1=point e.2 ∧ 1<(h e.1).gcd (h e.2)),
+        ((pairRank h e:ℝ)-(if e∈F then 1 else 0)) := by
+  classical
+  let K := (univ : Finset ι).image point
+  let S := fun b=>(univ : Finset ι).filter (fun i=>point i=b)
+  let C := (increasingPairs (univ : Finset ι)).filter (fun e=>point e.1=point e.2)
+  let E := F.filter (fun e=>point e.1=point e.2)
+  have fresh : b₀∉K := by
+    intro h'
+    obtain ⟨i,_,eq⟩ := mem_image.mp h'
+    exact (place i).2.1 eq
+  have sub : insert b₀ K⊆window s M := by
+    apply insert_subset reserve
+    intro b hb
+    obtain ⟨i,_,rfl⟩ := mem_image.mp hb
+    exact (place i).1
+  have nonempty (b : ℕ) (hb : b∈K) : (S b).Nonempty := by
+    obtain ⟨i,_,eq⟩ := mem_image.mp hb
+    exact ⟨i,mem_filter.mpr ⟨mem_univ _,eq⟩⟩
+  have repair (b : ℕ) (hb : b∈K) :
+      ∃ R : List ℕ,(∏ i∈S b,h i)∣b*R.prod ∧
+        (∀ p∈R,p.Prime) ∧ R.length≤∑ e∈increasingPairs (S b),pairRank h e := by
+    obtain ⟨R,eq,pr,le⟩ := fibre_prime_repair (S b) h (fun i _=>pos i)
+    have dv : (S b).lcm h∣b := Finset.lcm_dvd (fun i hi=>(mem_filter.mp hi).2 ▸ (place i).2.2)
+    exact ⟨R,eq ▸ mul_dvd_mul dv dvd_rfl,pr,le⟩
+  have assemble (T : Finset ℕ) (ts : T⊆K) :
+      ∃ R : List ℕ,(∏ b∈T,∏ i∈S b,h i)∣T.prod id*R.prod ∧
+        (∀ p∈R,p.Prime) ∧ R.length≤∑ b∈T,∑ e∈increasingPairs (S b),pairRank h e := by
+    induction T using Finset.induction_on with
+    | empty => exact ⟨[],by simp,by simp,by simp⟩
+    | @insert b T hb ih =>
+      obtain ⟨R,r,p,l⟩ := ih (fun u hu=>ts (mem_insert_of_mem hu))
+      obtain ⟨Q,q,pr,len⟩ := repair b (ts (mem_insert_self ..))
+      refine ⟨Q++R,?_,?_,?_⟩
+      · rw [List.prod_append,prod_insert hb,prod_insert hb]
+        convert mul_dvd_mul q r using 1 <;> ac_rfl
+      · intro p hp
+        exact (List.mem_append.mp hp).elim (pr p) (‹∀ p∈R,p.Prime› p)
+      · rw [List.length_append,sum_insert hb]
+        omega
+  obtain ⟨R,rd,pr,rl⟩ := assemble K (Subset.rfl)
+  have product : (∏ b∈K,∏ i∈S b,h i)=∏ i,h i :=
+    prod_fiberwise_of_maps_to (fun i _=>mem_image_of_mem point (mem_univ i)) h
+  rw [product] at rd
+  have cov : A.prod id∣(insert b₀ K).prod id*(R++P).prod := by
+    apply source.trans
+    rw [prod_insert fresh,List.prod_append]
+    convert mul_dvd_mul (mul_dvd_mul rdvd rd) (dvd_rfl : P.prod∣P.prod) using 1 <;> ac_rfl
+  have cover := tau_le_prime_completion A (insert b₀ K) s M (R++P) bounds sub cov
+    (fun p hp=>(List.mem_append.mp hp).elim (pr p) (primeP p))
+  have localPairs (b : ℕ) : increasingPairs (S b) =
+      C.filter (fun e=>point e.1=b) := by
+    ext e
+    simp only [increasingPairs,S,C,mem_filter,mem_product,mem_univ,true_and]
+    constructor <;> intro h'
+    · exact ⟨⟨h'.2,h'.1.1.trans h'.1.2.symm⟩,h'.1.1⟩
+    · exact ⟨⟨h'.2,h'.1.2.symm.trans h'.2⟩,h'.1.1⟩
+  have mapsC : ∀ e∈C,point e.1∈K := fun e _=>mem_image_of_mem point (mem_univ e.1)
+  have cost : (∑ b∈K,∑ e∈increasingPairs (S b),pairRank h e)=
+      ∑ e∈C,pairRank h e := by
+    simp_rw [localPairs]
+    exact sum_fiberwise_of_maps_to mapsC _
+  rw [cost] at rl
+  have localEdges (b : ℕ) : F.filter (fun e=>e.1∈S b ∧ e.2∈S b) =
+      E.filter (fun e=>point e.1=b) := by
+    ext e
+    simp only [S,E,mem_filter,mem_univ,true_and]
+    constructor
+    · rintro ⟨he,h1,h2⟩
+      exact ⟨⟨he,h1.trans h2.symm⟩,h1⟩
+    · rintro ⟨⟨he,eq⟩,h1⟩
+      exact ⟨he,h1,eq.symm.trans h1⟩
+  have cardS : (∑ b∈K,(S b).card)=Fintype.card ι := by
+    simpa only [card_univ] using (card_eq_sum_card_image point (univ : Finset ι)).symm
+  have cardE : (∑ b∈K,(E.filter (fun e=>point e.1=b)).card)=E.card :=
+    (card_eq_sum_card_fiberwise (s:=E) (t:=K)
+      (f:=fun e=>point e.1) (fun e _=>mem_image_of_mem point (mem_univ e.1))).symm
+  have save : E.card+K.card≤Fintype.card ι := by
+    have h' := sum_le_sum (s:=K) (fun b hb=>show
+        (E.filter (fun e=>point e.1=b)).card+1≤(S b).card from by
+      rw [←localEdges]
+      have l := forest.2 (S b) (nonempty b hb)
+      have p := card_pos.mpr (nonempty b hb)
+      omega)
+    rw [sum_add_distrib,cardE,cardS] at h'
+    simpa using h'
+  rw [card_insert_of_not_mem fresh,List.length_append] at cover
+  have boundNat : tau A (window s M)+E.card≤
+      (2*A.card-1)+(∑ e∈C,pairRank h e) := by omega
+  have br : (tau A (window s M):ℝ)+E.card≤
+      ((2*A.card-1:ℕ):ℝ)+(∑ e∈C,(pairRank h e:ℝ)) := by exact_mod_cast boundNat
+  have eFilter : C.filter (fun e=>e∈F)=E := by
+    ext e
+    simp only [C,E,mem_filter]
+    exact ⟨fun h'=>⟨h'.2,h'.1.2⟩,fun h'=>⟨⟨forest.1 h'.1,h'.2⟩,h'.1⟩⟩
+  have eSum : (∑ e∈C,if e∈F then (1:ℝ) else 0)=E.card := by
+    rw [←sum_filter,eFilter]
+    simp
+  have eqCost : (∑ e∈C,(pairRank h e:ℝ)-(if e∈F then 1 else 0))=
+      (∑ e∈C,(pairRank h e:ℝ))-E.card := by rw [sum_sub_distrib,eSum]
+  have zero (e : ι×ι) (he : e∈C) (ng : ¬1<(h e.1).gcd (h e.2)) :
+      (pairRank h e:ℝ)-(if e∈F then 1 else 0)=0 := by
+    have gp := Nat.gcd_pos_of_pos_left (h e.2) (pos e.1)
+    have g1 : (h e.1).gcd (h e.2)=1 := by omega
+    have notF : e∉F := fun hf=>ng (edges e hf)
+    simp [pairRank,g1,notF]
+  have restrict : (∑ e∈C.filter (fun e=>1<(h e.1).gcd (h e.2)),
+      (pairRank h e:ℝ)-(if e∈F then 1 else 0))=
+      ∑ e∈C,(pairRank h e:ℝ)-(if e∈F then 1 else 0) := by
+    rw [sum_filter]
+    apply sum_congr rfl
+    intro e he
+    split
+    · rfl
+    · rename_i ng
+      exact (zero e he ng).symm
+  have filterEq : C.filter (fun e=>1<(h e.1).gcd (h e.2)) =
+      (increasingPairs (univ : Finset ι)).filter
+        (fun e=>point e.1=point e.2 ∧ 1<(h e.1).gcd (h e.2)) := by
+    ext e
+    simp [C,and_assoc]
+  rw [←filterEq,restrict,eqCost]
+  linarith only [br]
+
+end
+end Erdos708
