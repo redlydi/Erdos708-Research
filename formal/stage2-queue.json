@@ -358,7 +358,7 @@
       "id": "group-deficit-and-repair-2",
       "source": "reports/01-coverings/group-deficit-and-repair.md",
       "location": "§§2–5",
-      "status": "PARTIALLY VERIFIED",
+      "status": "FORMALLY VERIFIED",
       "category": "C",
       "category_confidence": "provisional triage; never promotes a result",
       "checked_roots": [
@@ -385,22 +385,18 @@
         "Erdos708.tau_le_rare_repeat_power_saving",
         "Erdos708.tau_le_rare_repeat_squares",
         "Erdos708.obstruction_actual_expectation",
-        "Erdos708.group_prime_level_deficit"
+        "Erdos708.group_prime_level_deficit",
+        "Erdos708.independent_assignment_obstruction"
       ],
       "verified_cross_module_dependencies": [],
       "kernel_transitive_node_count": 2,
       "other_verified_same_report": [],
-      "remaining": "The exact prime valuation deficit, actual bank and expected correction, rare-repeat placement and covering, power-saving multiplicity and square-family corollaries, and composite repair are kernel checked. The original prime-band asymptotic obstruction (Theorem 3.1) still requires successful kernel verification, followed by semantic audit and a successful aggregate build.",
-      "remaining_obligation_count_rough": 1,
-      "candidate_declarations": [
-        "Erdos708.independent_assignment_obstruction"
-      ],
-      "shared_blockers": [
-        "arithmetic_transport",
-        "source_obstruction"
-      ],
-      "without_new_research": "Original proof or existing finite reduction to be formalized; semantic audit not yet complete.",
-      "scoped_evidence": "https://github.com/redlydi/Erdos708-Research/actions/runs/49239519669/job/151482365981"
+      "remaining": "",
+      "remaining_obligation_count_rough": 0,
+      "candidate_declarations": [],
+      "shared_blockers": [],
+      "without_new_research": "Closed after source comparison of §§2–5 and full kernel, axiom and dependency audit. Theorem 3.1 uses the original T=2^(20k) prime band and actual complete assignment lists with arbitrary prescribed cardinality and sparsity. The proof uses a finite collision/occupancy lower bound instead of Jensen's inequality; the original asymptotic conclusion is unchanged.",
+      "scoped_evidence": "https://github.com/redlydi/Erdos708-Research/actions/runs/49243353196"
     },
     {
       "id": "growing-prime-factors-1",
@@ -1876,9 +1872,9 @@
     }
   ],
   "latest_full_evidence": {
-    "run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49227287802",
-    "artifact_id": 16724275247,
-    "checked_commit": "51044877774aac04e7e9efcd4917e8a0ec89e5c9",
-    "public_declarations": 535
+    "run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49243353196",
+    "artifact_id": 16731120174,
+    "checked_commit": "8d0cc92d7ce212353dda496635cddd2125cc5a6b",
+    "public_declarations": 556
   }
 }

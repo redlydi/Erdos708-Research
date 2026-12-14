@@ -9631,10 +9631,14 @@
       "Erdos708.prime_reciprocal_band_estimate",
       "Erdos708.obstruction_row_split"
     ],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "8d0cc92d7ce212353dda496635cddd2125cc5a6b",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49243353196"
   },
   {
     "id": "Erdos708.group_prime_level_deficit",

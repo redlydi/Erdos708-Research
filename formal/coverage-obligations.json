@@ -117,7 +117,7 @@
       "id": "group-deficit-and-repair-2",
       "source": "reports/01-coverings/group-deficit-and-repair.md",
       "location": "§§2–5",
-      "status": "PARTIALLY VERIFIED",
+      "status": "FORMALLY VERIFIED",
       "verified_declarations": [
         "Erdos708.group_level_deficit",
         "Erdos708.group_common_level_loss",
@@ -142,15 +142,11 @@
         "Erdos708.tau_le_rare_repeat_power_saving",
         "Erdos708.tau_le_rare_repeat_squares",
         "Erdos708.obstruction_actual_expectation",
-        "Erdos708.group_prime_level_deficit"
+        "Erdos708.group_prime_level_deficit",
+        "Erdos708.independent_assignment_obstruction"
       ],
-      "remaining": "The exact prime valuation deficit, actual bank and expected correction, rare-repeat placement and covering, power-saving multiplicity and square-family corollaries, and composite repair are kernel checked. The original prime-band asymptotic obstruction (Theorem 3.1) still requires successful kernel verification, followed by semantic audit and a successful aggregate build.",
-      "blocker_families": [
-        "arithmetic_transport",
-        "source_obstruction",
-        "finite_combinatorial_assembly",
-        "asymptotic_uniformity"
-      ]
+      "remaining": "",
+      "blocker_families": []
     },
     {
       "id": "growing-prime-factors-1",
@@ -1013,7 +1009,6 @@
       "REPORT-2",
       "erdos708-joint-cover-33-200-1",
       "erdos708-rank-three-2026-11-27-1",
-      "group-deficit-and-repair-2",
       "growing-prime-factors-1",
       "erdos708_profile_compensation-2",
       "erdos708_terminal_synthesis-1",
@@ -1097,7 +1092,6 @@
     ],
     "source_obstruction": [
       "erdos708-rank-three-2026-11-27-1",
-      "group-deficit-and-repair-2",
       "erdos708-global-synthesis-1",
       "erdos708_profile_compensation-2",
       "erdos708-anchor-family-transfer-5",

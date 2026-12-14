@@ -560,12 +560,6 @@
         "remaining": "The numerical local-lemma margin and finite product criterion are checked; actual kernel intersections, neighbor risks and the probabilistic four-prime application remain."
       },
       {
-        "id": "group-deficit-and-repair-2",
-        "result": "Group loss, independent-assignment counterexample and composite repair",
-        "status": "PARTIALLY VERIFIED",
-        "remaining": "The exact prime valuation deficit, actual bank and expected correction, rare-repeat placement and covering, power-saving multiplicity and square-family corollaries, and composite repair are kernel checked. The original prime-band asymptotic obstruction (Theorem 3.1) still requires successful kernel verification, followed by semantic audit and a successful aggregate build."
-      },
-      {
         "id": "growing-prime-factors-1",
         "result": "Growing ranks and exceptional high-rank rows",
         "status": "PARTIALLY VERIFIED",
@@ -1072,24 +1066,18 @@
     }
   ],
   "confirmed_checkpoint": {
-    "commit": "62a9f130946cd8ebc4ebb40d79edc830d7c7361d",
-    "ci": "https://github.com/redlydi/Erdos708-Research/actions/runs/49227287802",
-    "verified": 551,
-    "registered": 555,
+    "commit": "8d0cc92d7ce212353dda496635cddd2125cc5a6b",
+    "ci": "https://github.com/redlydi/Erdos708-Research/actions/runs/49243353196",
+    "verified": 556,
+    "registered": 556,
     "coverage_counts": {
-      "FORMALLY VERIFIED": 37,
-      "PARTIALLY VERIFIED": 43,
+      "FORMALLY VERIFIED": 38,
+      "PARTIALLY VERIFIED": 42,
       "CONDITIONALLY VERIFIED": 3,
       "OPEN": 2
     },
-    "scope": "535 full build plus separately audited declarations; aggregate pending",
-    "additional_scoped_ci": "https://github.com/redlydi/Erdos708-Research/actions/runs/49239519669/job/151482365981",
-    "additional_scoped_commit": "40d70df149cd7498a69c3b96cac6d65e2554d3a2",
-    "other_scoped_ci": [
-      "https://github.com/redlydi/Erdos708-Research/actions/runs/49231045507/job/151454819189",
-      "https://github.com/redlydi/Erdos708-Research/actions/runs/49233791667/job/151463682835",
-      "https://github.com/redlydi/Erdos708-Research/actions/runs/49234839072/job/151467116464"
-    ]
+    "scope": "Complete aggregate build, axiom audit, local dependency graph and coverage index check",
+    "artifact_id": 16731120174
   },
   "stage2": {
     "path": "formal/stage2-queue.json",
