@@ -317,5 +317,54 @@ theorem anchor_pair_bank_identity (I : Finset ℕ) (profile : ℕ → Prop)
   simp only [mem_inter,mem_filter,Nat.lcm_dvd_iff]
   tauto
 
+
+/-- Theorem 7, (15): pay the rooted families through the single
+actual base penalty, using the expansion (9) of each family's union.
+The exact profile makes the same root count at most once per point. -/
+theorem anchor_rooted_family_payment
+    (F : Finset (ℕ×ℕ)) (I : Finset ℕ) (C E : ℕ×ℕ→Finset ℕ)
+    (profile : ℕ→ℕ) (P : ℕ→Finset ℕ) (w B : ℕ→ℝ)
+    (σ R : ℝ) (sp : 0<σ) (rp : 0≤R)
+    (wp : ∀ p,0≤w p)
+    (inside : ∀ e∈F,C e⊆I)
+    (bank : ∀ e∈F,∀ b∈C e,profile b=e.1 ∧ e.2∈P b ∧ 1+σ≤B b)
+    (load : ∀ b∈I,(P b).sum w≤B b)
+    (expansion : ∀ e∈F,R*(E e).card≤(C e).card) :
+    σ/(1+σ)*R*(∑ e∈F,w e.2*((E e).card:ℝ))≤
+      ∑ b∈I,max (B b-1) 0 := by
+  classical
+  have charge (b : ℕ) (hb : b∈I) :
+      (∑ e∈F,if b∈C e then w e.2 else 0)≤B b := by
+    let G := F.filter (fun e=>b∈C e)
+    rw [←sum_filter]
+    change G.sum (fun e=>w e.2)≤B b
+    have inj : ∀ e∈G,∀ f∈G,e.2=f.2→e=f := by
+      intro e he f hf eq
+      have h := mem_filter.mp he
+      have k := mem_filter.mp hf
+      exact Prod.ext ((bank e h.1 b h.2).1.symm.trans (bank f k.1 b k.2).1) eq
+    have sub : G.image Prod.snd⊆P b := by
+      intro p hp
+      obtain ⟨e,he,rfl⟩ := mem_image.mp hp
+      have h := mem_filter.mp he
+      exact (bank e h.1 b h.2).2.1
+    calc
+      _ = (G.image Prod.snd).sum w := by rw [sum_image inj]
+      _ ≤ (P b).sum w := sum_le_sum_of_subset_of_nonneg sub (fun p _ _=>wp p)
+      _ ≤ _ := load b hb
+  have payment := adaptive_root_charge F I C (fun e=>w e.2) B σ sp inside charge
+    (fun e he b hb=>(bank e he b hb).2.2)
+  have expand : R*(∑ e∈F,w e.2*((E e).card:ℝ))≤
+      ∑ e∈F,w e.2*((C e).card:ℝ) := by
+    rw [mul_sum]
+    apply sum_le_sum
+    intro e he
+    have h := mul_le_mul_of_nonneg_left (expansion e he) (wp e.2)
+    calc
+      _ = w e.2*(R*((E e).card:ℝ)) := by ring
+      _ ≤ _ := h
+  rw [mul_assoc]
+  exact (mul_le_mul_of_nonneg_left expand (div_nonneg sp.le (by linarith))).trans payment
+
 end
 end Erdos708

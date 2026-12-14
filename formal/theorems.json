@@ -11071,5 +11071,19 @@
     ],
     "commit": "30f0824e4dcd4b851002b24aa1ff389cd7d30173",
     "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49324938061"
+  },
+  {
+    "id": "Erdos708.anchor_rooted_family_payment",
+    "lean_file": "Erdos708/RemainingFiniteTransfer.lean",
+    "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
+    "location": "§6 Theorem 7 (15), rooted family payment from expansion (9)",
+    "statement": "theorem anchor_rooted_family_payment\n    (F : Finset (ℕ×ℕ)) (I : Finset ℕ) (C E : ℕ×ℕ→Finset ℕ)\n    (profile : ℕ→ℕ) (P : ℕ→Finset ℕ) (w B : ℕ→ℝ)\n    (σ R : ℝ) (sp : 0<σ) (rp : 0≤R)\n    (wp : ∀ p,0≤w p)\n    (inside : ∀ e∈F,C e⊆I)\n    (bank : ∀ e∈F,∀ b∈C e,profile b=e.1 ∧ e.2∈P b ∧ 1+σ≤B b)\n    (load : ∀ b∈I,(P b).sum w≤B b)\n    (expansion : ∀ e∈F,R*(E e).card≤(C e).card) :\n    σ/(1+σ)*R*(∑ e∈F,w e.2*((E e).card:ℝ))≤\n      ∑ b∈I,max (B b-1) 0",
+    "dependencies": [
+      "Erdos708.adaptive_root_charge"
+    ],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
   }
 ]
