@@ -9859,10 +9859,14 @@
       "Erdos708.semiprime_uniform_rate",
       "Erdos708.interval_multiple_capacity"
     ],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "d3e5243590766820744aa8c887ffb02d185319cd",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49272747768"
   },
   {
     "id": "Erdos708.bounded_cofactor_placement",
@@ -9873,10 +9877,14 @@
     "dependencies": [
       "Erdos708.semiprime_reserved_expansion"
     ],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "d3e5243590766820744aa8c887ffb02d185319cd",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49272747768"
   },
   {
     "id": "Erdos708.tau_le_large_cofactor_groups",
@@ -9889,10 +9897,14 @@
       "Erdos708.interval_multiple_capacity",
       "Erdos708.tau_le_coprime_assignment"
     ],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "d3e5243590766820744aa8c887ffb02d185319cd",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49272747768"
   },
   {
     "id": "Erdos708.tau_le_prime_completion",
@@ -9904,10 +9916,14 @@
       "Erdos708.admissible_of_covers",
       "Erdos708.whole_window_covers"
     ],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "f394bf1516a782a0790c48d6912416ed1a4b9da5",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49273508386"
   },
   {
     "id": "Erdos708.tau_le_bounded_cofactor_groups",
@@ -9922,10 +9938,14 @@
       "Erdos708.admissible_of_covers",
       "Erdos708.whole_window_covers"
     ],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "f394bf1516a782a0790c48d6912416ed1a4b9da5",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49273508386"
   },
   {
     "id": "Erdos708.tau_le_small_group_square",
@@ -9939,6 +9959,22 @@
       "Erdos708.interval_multiple_capacity",
       "Erdos708.admissible_of_covers",
       "Erdos708.whole_window_covers"
+    ],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
+  },
+  {
+    "id": "Erdos708.tau_le_progression_cover",
+    "lean_file": "Erdos708/ProgressionCover.lean",
+    "source": "reports/01-coverings/erdos708-interval-transport.md",
+    "location": "§3 Theorem 3, joint placement and prime-level completion for overlapping quotient intervals",
+    "statement": "theorem tau_le_progression_cover (A J : Finset ℕ) (S : ℕ → Finset ℕ)\n    (d t u r : ℕ → ℕ) (s M : ℕ)\n    (bounds : ∀ a ∈ A, 0 < a ∧ a ≤ M)\n    (partition : J.biUnion S = A) (dis : (↑J : Set ℕ).PairwiseDisjoint S)\n    (dp : ∀ i ∈ J, 0 < d i)\n    (shape : ∀ i ∈ J, ∀ a ∈ S i, a = d i*u a*r a)\n    (bij : ∀ i ∈ J, Set.BijOn u (S i) (window (t i) (S i).card))\n    (budget : ∑ i ∈ J, d i*(S i).card ≤ M) :\n    tau A (window s M) ≤ A.card + (∑ a ∈ A, (r a).primeFactors.card) +\n      ∑ i ∈ J, (primesTo (t i+(S i).card)).card",
+    "dependencies": [
+      "Erdos708.tau_le_deficit_cost",
+      "Erdos708.countLevel_window_error",
+      "Erdos708.countLevel_window"
     ],
     "status": "UNVERIFIED",
     "axioms": [],

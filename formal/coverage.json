@@ -21,9 +21,14 @@
       "Erdos708.semiprime_hall_large_mass",
       "Erdos708.grouped_cycle_example",
       "Erdos708.tau_le_support_width",
-      "Erdos708.tau_le_laminar_supports"
+      "Erdos708.tau_le_laminar_supports",
+      "Erdos708.semiprime_reserved_expansion",
+      "Erdos708.bounded_cofactor_placement",
+      "Erdos708.tau_le_large_cofactor_groups",
+      "Erdos708.tau_le_prime_completion",
+      "Erdos708.tau_le_bounded_cofactor_groups"
     ],
-    "limitations": "The numerical second-moment Hall slack branches, cyclic example, full support-width bound and laminar consequence are checked. Bounded cofactor groups, acyclic placement and the coprime alphabet theorem remain."
+    "limitations": "Theorem 1 (including arbitrary bounded cofactor groups), the cyclic example, support width and the laminar consequence are checked. Theorem 2 still needs Hall with one deletion for all lengths, cycle accounting and the repeated-factor family. The coprime alphabet theorem in §4 remains."
   },
   {
     "id": "bounded-prime-factors-1",

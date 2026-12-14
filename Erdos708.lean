@@ -152,3 +152,4 @@ import Erdos708.SemiprimeReserve
 import Erdos708.CofactorPlacement
 import Erdos708.CofactorLarge
 import Erdos708.CofactorBound
+import Erdos708.ProgressionCover

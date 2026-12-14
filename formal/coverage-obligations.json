@@ -10,9 +10,16 @@
       "verified_declarations": [
         "Erdos708.semiprime_hall_small_mass",
         "Erdos708.semiprime_hall_large_mass",
-        "Erdos708.grouped_cycle_example"
+        "Erdos708.grouped_cycle_example",
+        "Erdos708.tau_le_support_width",
+        "Erdos708.tau_le_laminar_supports",
+        "Erdos708.semiprime_reserved_expansion",
+        "Erdos708.bounded_cofactor_placement",
+        "Erdos708.tau_le_large_cofactor_groups",
+        "Erdos708.tau_le_prime_completion",
+        "Erdos708.tau_le_bounded_cofactor_groups"
       ],
-      "remaining": "The two numerical second-moment Hall slack branches and the explicit cyclic example are checked; incidence-to-bank transfer, acyclic placement and chain decomposition remain.",
+      "remaining": "Theorem 1 (including arbitrary bounded cofactor groups), the cyclic example, support width and the laminar consequence are checked. Theorem 2 still needs Hall with one deletion for all lengths, cycle accounting and the repeated-factor family. The coprime alphabet theorem in §4 remains.",
       "blocker_families": [
         "arithmetic_transport",
         "finite_combinatorial_assembly"
