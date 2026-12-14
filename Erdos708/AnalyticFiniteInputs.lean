@@ -1,3 +1,4 @@
+import Erdos708.DenseGap
 import Erdos708.ProductRounding
 import Erdos708.Placement
 import Erdos708.Atoms
@@ -2317,8 +2318,8 @@ theorem slow_rare_regular_split (S : Finset ℕ) (z : ℕ → ℝ) (P₀ lam w :
   classical
   let i := fun p : ℕ => ⌊z p / w⌋₊
   let I := range (⌊1/w⌋₊+1)
-  let A := S.filter (fun p => (p:ℝ) ≤ P₀)
-  let B := fun j : ℕ => S.filter (fun p => P₀ < (p:ℝ) ∧ i p = j)
+  let A := S.filter (fun p : ℕ => (p:ℝ) ≤ P₀)
+  let B := fun j : ℕ => S.filter (fun p : ℕ => P₀ < (p:ℝ) ∧ i p = j)
   have pools := fun j : ℕ => slow_initial_prime_pool (B j) P₀ lam pp lp
     (fun p hp => (mem_filter.mp hp).2.1)
   let Q := fun j => (pools j).choose
@@ -2375,10 +2376,10 @@ theorem slow_cheapest_factors (S : Finset ℕ) (z : ℕ → ℝ) (k : ℕ) (hk :
     | zero => exact ⟨∅,empty_subset _,rfl,by simp⟩
     | succ k ih =>
       obtain ⟨C,cs,ce,h⟩ := ih (by omega)
-      have ne : (S \ C).Nonempty := card_pos.mp (by rw [card_sdiff_of_subset cs]; omega)
+      have ne : (S \ C).Nonempty := card_pos.mp (by rw [card_sdiff cs]; omega)
       obtain ⟨p,hp,cheap⟩ := exists_min_image _ z ne
       obtain ⟨ps,pc⟩ := mem_sdiff.mp hp
-      refine ⟨insert p C,insert_subset_iff.mpr ⟨ps,cs⟩,by rw [card_insert_of_notMem pc,ce],?_⟩
+      refine ⟨insert p C,insert_subset_iff.mpr ⟨ps,cs⟩,by rw [card_insert_of_not_mem pc,ce],?_⟩
       intro i hi q hq
       have qc : q ∈ S \ C := mem_sdiff.mpr ⟨(mem_sdiff.mp hq).1,
         fun a => (mem_sdiff.mp hq).2 (mem_insert_of_mem a)⟩
@@ -2389,7 +2390,7 @@ theorem slow_cheapest_factors (S : Finset ℕ) (z : ℕ → ℝ) (k : ℕ) (hk :
   refine ⟨C,cs,ce,?_⟩
   have b : (∑ p ∈ C, ∑ _q ∈ S \ C, z p) ≤ ∑ _p ∈ C, ∑ q ∈ S \ C, z q :=
     sum_le_sum fun p hp => sum_le_sum (h p hp)
-  simp only [sum_const,nsmul_eq_mul,← mul_sum,card_sdiff_of_subset cs,
+  simp only [sum_const,nsmul_eq_mul,← mul_sum,card_sdiff cs,
     Nat.cast_sub (card_le_card cs),ce] at b
   have e : (S \ C).sum z + C.sum z = S.sum z := sum_sdiff cs
   rw [← e]
@@ -2399,7 +2400,7 @@ theorem slow_pruned_anchor (S : Finset ℕ) (z : ℕ → ℝ) (s δ θ : ℝ) (k
     (pr : ∀ p ∈ S, p.Prime) (pos : ∀ p ∈ S, 0 ≤ z p)
     (sp : 0 ≤ s) (su : s < 1) (dp : 0 < δ) (du : δ ≤ 1)
     (over : 2+δ < s+S.sum z)
-    (omit : (k:ℝ) ≤ δ/64*S.card)
+    (quota : (k:ℝ) ≤ δ/64*S.card)
     (light : ∀ T ⊆ S, (T.filter (fun p => z p < θ)).sum z ≤ δ/64) :
     ∃ C ⊆ S, C.card = k ∧ ∃ D ⊆ S \ C, D.Nonempty ∧
       1+δ/4 < s+D.sum z ∧ ∀ p ∈ D, θ ≤ z p ∧
@@ -2412,12 +2413,12 @@ theorem slow_pruned_anchor (S : Finset ℕ) (z : ℕ → ℝ) (s δ θ : ℝ) (k
     linarith
   have sr : (0:ℝ) < S.card := by exact_mod_cast sn
   have sk : k ≤ S.card := by
-    have a : (k:ℝ) ≤ S.card := omit.trans (by nlinarith)
+    have a : (k:ℝ) ≤ S.card := quota.trans (by nlinarith)
     exact_mod_cast a
   obtain ⟨C,cs,ce,cheap⟩ := slow_cheapest_factors S z k sk
   have budget : C.sum z ≤ δ/64*S.sum z := by
     apply le_of_mul_le_mul_left _ sr
-    exact cheap.trans ((mul_le_mul_of_nonneg_right omit (sum_nonneg pos)).trans (by apply le_of_eq; ring))
+    exact cheap.trans ((mul_le_mul_of_nonneg_right quota (sum_nonneg pos)).trans (by apply le_of_eq; ring))
   let T := S \ C
   let R := T.filter (fun p => θ ≤ z p)
   have ts : T ⊆ S := fun _ h => (mem_sdiff.mp h).1
@@ -2779,6 +2780,59 @@ theorem slow_restore_rows (A D : Finset ℕ) (M s n : ℕ)
       · exact disjoint_left.mp dis l (mem_insert_self _ _)
       · exact ha l
     exact (slow_restore_one (A ∪ D) M s a p bounds fresh pp pd (by omega)).trans (by omega)
+
+theorem slow_integer_reduction (ε : ℝ) (ep : 0 < ε) (eu : ε ≤ 1) :
+    ∀ᶠ n : ℕ in atTop, ∀ (A : Finset ℕ) (M s : ℕ), A.card = n →
+      (∀ a ∈ A, 0 < a ∧ a ≤ M) →
+      let R := A.filter (fun a => ∀ p ∈ a.primeFactors, p ≤ 4*n)
+      ((R.card:ℝ) ≤ ε*n/12 → tau R (window s M) ≤ 12*R.card) →
+      (ε*n/12 < (R.card:ℝ) → ∀ w : ℕ → ℝ,
+        (∀ p ∈ primesTo (4*n), 0 ≤ w p ∧ w p ≤ 1) →
+        objective R (window s M) (load (primesTo (4*n))
+          (fun b p => (b.factorization p : ℝ)) w) ≤ 2*R.card + ε*n/2) →
+      (tau A (window s M):ℝ) ≤ (2+ε)*n := by
+  obtain ⟨N,hN⟩ := eventually_atTop.1 (prime_count_sublinear (ε/8) (by positivity))
+  filter_upwards [eventually_ge_atTop N,eventually_gt_atTop 0] with n hn np
+  intro A M s size bounds R tiny dual
+  let D := A \ R
+  let I := window s M
+  have sub : R ⊆ A := filter_subset _ _
+  have un : R ∪ D = A := union_sdiff_of_subset sub
+  have dis : Disjoint R D := disjoint_left.mpr fun _ hr hd => (mem_sdiff.mp hd).2 hr
+  have total : R.card + D.card = n := by rw [← card_union_of_disjoint dis,un,size]
+  have peel : ∀ a ∈ D, ∃ p : ℕ, p.Prime ∧ p ∣ a ∧ 4*n < p := by
+    intro a ha
+    obtain ⟨aa,nr⟩ := mem_sdiff.mp ha
+    have bad : ¬∀ p ∈ a.primeFactors, p ≤ 4*n := fun h => nr (mem_filter.mpr ⟨aa,h⟩)
+    simp only [not_forall,not_le] at bad
+    obtain ⟨p,hp,gt⟩ := bad
+    have pr := Nat.mem_primeFactors.mp hp
+    exact ⟨p,pr.1,pr.2.1,gt⟩
+  have core : (tau R I:ℝ) ≤ 2*R.card + ε*n := by
+    rcases le_or_gt (R.card:ℝ) (ε*n/12) with h | h
+    · have a : (tau R I:ℝ) ≤ 12*R.card := by exact_mod_cast tiny h
+      linarith [Nat.cast_nonneg (α:=ℝ) R.card]
+    have round := slow_retained_rounding R M s n (fun a ha => bounds a (sub ha))
+      (fun a ha p pp pd => (mem_filter.mp ha).2 p
+        (Nat.mem_primeFactors.mpr ⟨pp,pd,(bounds a (sub ha)).1.ne'⟩))
+    obtain ⟨w,box,eq⟩ := (product_lp_duality R I (primesTo (4*n))).1
+    have primes := (div_le_iff₀ (by positivity : (0:ℝ) < ((4*n:ℕ):ℝ))).mp
+      (hN (4*n) (by omega))
+    push_cast at primes
+    change (tau R I:ℝ) ≤ weightedOptimum R I (primesTo (4*n)) + _ at round
+    rw [eq] at round
+    dsimp only [I] at round ⊢
+    linarith only [round,dual h w box,primes]
+  have count : (R.card:ℝ) + D.card = n := by exact_mod_cast total
+  have room : tau R I + 2*D.card ≤ 4*n := by
+    have a : (tau R I:ℝ) + 2*D.card ≤ 4*n := by
+      nlinarith [Nat.cast_nonneg (α:=ℝ) n]
+    exact_mod_cast a
+  have restore := slow_restore_rows R D M s n (by rwa [un]) dis peel room
+  rw [un] at restore
+  have a : (tau A I:ℝ) ≤ tau R I + 2*D.card := by exact_mod_cast restore
+  change (tau A I:ℝ) ≤ _
+  linarith only [a,core,count]
 
 end
 end Erdos708

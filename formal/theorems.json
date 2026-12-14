@@ -11979,7 +11979,7 @@
     "lean_file": "Erdos708/AnalyticFiniteInputs.lean",
     "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
     "location": "§5, common anchor construction for external and significant rank pruning",
-    "statement": "theorem slow_pruned_anchor (S : Finset ℕ) (z : ℕ → ℝ) (s δ θ : ℝ) (k : ℕ)\n    (pr : ∀ p ∈ S, p.Prime) (pos : ∀ p ∈ S, 0 ≤ z p)\n    (sp : 0 ≤ s) (su : s < 1) (dp : 0 < δ) (du : δ ≤ 1)\n    (over : 2+δ < s+S.sum z)\n    (omit : (k:ℝ) ≤ δ/64*S.card)\n    (light : ∀ T ⊆ S, (T.filter (fun p => z p < θ)).sum z ≤ δ/64) :\n    ∃ C ⊆ S, C.card = k ∧ ∃ D ⊆ S \\ C, D.Nonempty ∧\n      1+δ/4 < s+D.sum z ∧ ∀ p ∈ D, θ ≤ z p ∧\n        (D.prod id)^2 ≤ (S \\ C).prod id * p",
+    "statement": "theorem slow_pruned_anchor (S : Finset ℕ) (z : ℕ → ℝ) (s δ θ : ℝ) (k : ℕ)\n    (pr : ∀ p ∈ S, p.Prime) (pos : ∀ p ∈ S, 0 ≤ z p)\n    (sp : 0 ≤ s) (su : s < 1) (dp : 0 < δ) (du : δ ≤ 1)\n    (over : 2+δ < s+S.sum z)\n    (quota : (k:ℝ) ≤ δ/64*S.card)\n    (light : ∀ T ⊆ S, (T.filter (fun p => z p < θ)).sum z ≤ δ/64) :\n    ∃ C ⊆ S, C.card = k ∧ ∃ D ⊆ S \\ C, D.Nonempty ∧\n      1+δ/4 < s+D.sum z ∧ ∀ p ∈ D, θ ≤ z p ∧\n        (D.prod id)^2 ≤ (S \\ C).prod id * p",
     "dependencies": [
       "Erdos708.slow_cheapest_factors",
       "Erdos708.atom_partition"
@@ -12072,6 +12072,20 @@
     "statement": "theorem slow_restore_rows (A D : Finset ℕ) (M s n : ℕ)\n    (bounds : ∀ a ∈ A ∪ D, 0 < a ∧ a ≤ M) (dis : Disjoint A D)\n    (large : ∀ a ∈ D, ∃ p : ℕ, p.Prime ∧ p ∣ a ∧ 4*n < p)\n    (room : tau A (window s M) + 2*D.card ≤ 4*n) :\n    tau (A ∪ D) (window s M) ≤ tau A (window s M) + 2*D.card",
     "dependencies": [
       "Erdos708.slow_restore_one"
+    ],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_integer_reduction",
+    "lean_file": "Erdos708/AnalyticFiniteInputs.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§11, uniform integer reduction with the tiny remainder and retained dual obligations separated",
+    "statement": "theorem slow_integer_reduction (ε : ℝ) (ep : 0 < ε) (eu : ε ≤ 1) :\n    ∀ᶠ n : ℕ in atTop, ∀ (A : Finset ℕ) (M s : ℕ), A.card = n →\n      (∀ a ∈ A, 0 < a ∧ a ≤ M) →\n      let R := A.filter (fun a => ∀ p ∈ a.primeFactors, p ≤ 4*n)\n      ((R.card:ℝ) ≤ ε*n/12 → tau R (window s M) ≤ 12*R.card) →\n      (ε*n/12 < (R.card:ℝ) → ∀ w : ℕ → ℝ,\n        (∀ p ∈ primesTo (4*n), 0 ≤ w p ∧ w p ≤ 1) →\n        objective R (window s M) (load (primesTo (4*n))\n          (fun b p => (b.factorization p : ℝ)) w) ≤ 2*R.card + ε*n/2) →\n      (tau A (window s M):ℝ) ≤ (2+ε)*n",
+    "dependencies": [
+      "Erdos708.prime_count_sublinear",
+      "Erdos708.slow_retained_rounding",
+      "Erdos708.product_lp_duality",
+      "Erdos708.slow_restore_rows"
     ],
     "status": "PENDING CI"
   }
