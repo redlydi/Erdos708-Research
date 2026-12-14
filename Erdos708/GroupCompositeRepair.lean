@@ -1,4 +1,5 @@
 import Erdos708.Placement
+import Mathlib.Data.Nat.GCD.BigOperators
 
 namespace Erdos708
 open Finset
@@ -218,5 +219,83 @@ theorem tau_le_group_composite_repair (A F : Finset ℕ) (s M : ℕ)
   obtain ⟨B, bi, _, bc, bd⟩ := group_repair_budget I (A.prod id) k pos
     (prod_ne_zero_iff.mpr apos) whole (R ++ P) F sub room cov eligible
   exact (Nat.sInf_le (s := sizes I (Admissible A)) ⟨B, bi, bd, rfl⟩).trans bc
+
+/-- Pairwise coprime demands at one point can be paid by that single
+point, even when the demands are indexed by separate source occurrences. -/
+private theorem coprime_fibre_product_dvd {ι : Type*} (S : Finset ι)
+    (label : ι → ℕ) (b : ℕ)
+    (dvd : ∀ i ∈ S, label i ∣ b)
+    (cp : ∀ i ∈ S, ∀ j ∈ S, i ≠ j → (label i).Coprime (label j)) :
+    (∏ i ∈ S, label i) ∣ b := by
+  classical
+  induction S using Finset.induction_on with
+  | empty => simp
+  | @insert i S hi ih =>
+    have rest := ih (fun j hj => dvd j (mem_insert_of_mem hj))
+      (fun j hj k hk ne => cp j (mem_insert_of_mem hj) k (mem_insert_of_mem hk) ne)
+    have c : (label i).Coprime (∏ j ∈ S, label j) :=
+      Nat.coprime_prod_right_iff.mpr (fun j hj =>
+        cp i (mem_insert_self ..) j (mem_insert_of_mem hj)
+          (fun eq => hi (eq.symm ▸ hj)))
+    rw [prod_insert hi, ← c.lcm_eq_mul]
+    exact Nat.lcm_dvd (dvd i (mem_insert_self ..)) rest
+
+/-- Section 4: actual product covering from a conflict-free assignment,
+a reserved full modulus and the postponed simple-prime demands. -/
+theorem tau_le_coprime_assignment {ι : Type*} (A : Finset ℕ) (s M b₀ a₀ : ℕ)
+    (S : Finset ι) (label point : ι → ℕ) (P : List ℕ)
+    (bounds : ∀ a ∈ A, 0 < a ∧ a ≤ M)
+    (reserve : b₀ ∈ window s M) (rdvd : a₀ ∣ b₀)
+    (place : ∀ i ∈ S, point i ∈ window s M ∧ point i ≠ b₀ ∧ label i ∣ point i)
+    (cp : ∀ i ∈ S, ∀ j ∈ S, i ≠ j → point i = point j → (label i).Coprime (label j))
+    (source : A.prod id ∣ (a₀ * (∏ i ∈ S, label i)) * P.prod)
+    (budget : 1 + S.card + P.length ≤ 2*A.card-1)
+    (primeP : ∀ p ∈ P, p.Prime) :
+    tau A (window s M) ≤ 2*A.card-1 := by
+  classical
+  let I := window s M
+  let K := S.image point
+  let F := insert b₀ K
+  have fresh : b₀ ∉ K := by
+    intro h
+    obtain ⟨i,hi,eq⟩ := mem_image.mp h
+    exact (place i hi).2.1 eq
+  have sub : F ⊆ I := by
+    apply insert_subset reserve
+    intro b hb
+    obtain ⟨i,hi,rfl⟩ := mem_image.mp hb
+    exact (place i hi).1
+  have grouped : (∏ i ∈ S, label i) ∣ K.prod id := by
+    rw [← prod_fiberwise_of_maps_to (s:=S) (t:=K) (g:=point)
+      (fun i hi => mem_image_of_mem point hi) label]
+    apply prod_dvd_prod_of_dvd
+    intro b hb
+    apply coprime_fibre_product_dvd
+    · intro i hi
+      obtain ⟨hs,eq⟩ := mem_filter.mp hi
+      exact eq ▸ (place i hs).2.2
+    · intro i hi j hj ne
+      obtain ⟨hiS,hiB⟩ := mem_filter.mp hi
+      obtain ⟨hjS,hjB⟩ := mem_filter.mp hj
+      exact cp i hiS j hjS ne (hiB.trans hjB.symm)
+  have cov : A.prod id ∣ F.prod id * P.prod := by
+    apply source.trans
+    rw [show F.prod id = b₀ * K.prod id by exact prod_insert fresh]
+    exact mul_dvd_mul (mul_dvd_mul rdvd grouped) dvd_rfl
+  have room : F.card + P.length ≤ 2*A.card-1 := by
+    have h : K.card ≤ S.card := card_image_le
+    have eq : F.card = K.card+1 := card_insert_of_not_mem fresh
+    omega
+  have pos : ∀ b ∈ I, b ≠ 0 := by
+    intro b hb
+    exact (Nat.zero_lt_of_lt (mem_Ioc.mp hb).1).ne'
+  have apos : ∀ a ∈ A, a ≠ 0 := fun a ha => (bounds a ha).1.ne'
+  have whole : A.prod id ∣ I.prod id :=
+    admissible_of_covers apos pos (fun a ha => (bounds a ha).2)
+      (whole_window_covers s bounds)
+  obtain ⟨B,bi,_,bc,bd⟩ := group_repair_budget I (A.prod id) (2*A.card-1) pos
+    (prod_ne_zero_iff.mpr apos) whole P F sub room cov
+    (fun p hp => ⟨(primeP p hp).pos, Or.inr (Or.inl (primeP p hp))⟩)
+  exact (Nat.sInf_le (s := sizes I (Admissible A)) ⟨B,bi,bd,rfl⟩).trans bc
 
 end Erdos708
