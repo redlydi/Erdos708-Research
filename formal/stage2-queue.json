@@ -365,19 +365,34 @@
         "Erdos708.group_level_deficit",
         "Erdos708.group_common_level_loss",
         "Erdos708.group_repair_identity",
-        "Erdos708.tau_le_group_composite_repair"
+        "Erdos708.tau_le_group_composite_repair",
+        "Erdos708.independent_occupancy_loss",
+        "Erdos708.finite_local_lemma_sum",
+        "Erdos708.rare_repeat_gcd_budget",
+        "Erdos708.tau_le_coprime_assignment"
       ],
       "verified_cross_module_dependencies": [],
       "kernel_transitive_node_count": 2,
       "other_verified_same_report": [],
-      "remaining": "Exact level-deficit formula, common-level lower bound, LCM/GCD identity and grouped composite repair criterion are checked. The asymptotic independent-assignment counterexample and rare-repeat LLL covering theorem remain.",
-      "remaining_obligation_count_rough": 1,
-      "candidate_declarations": [],
+      "remaining": "Exact level deficit, common-level loss, LCM/GCD repair, finite independent occupancy loss, finite local lemma, harmonic gcd budget and actual coprime assignment product-cover assembly are checked. Actual arithmetic obstruction, product-space expectation and placement, greedy split instantiation and the original asymptotic corollaries remain pending.",
+      "remaining_obligation_count_rough": 5,
+      "candidate_declarations": [
+        "Erdos708.independent_list_local_lemma",
+        "Erdos708.obstruction_source_card",
+        "Erdos708.obstruction_source_lower",
+        "Erdos708.obstruction_row_split",
+        "Erdos708.reserved_multiple_list_lower",
+        "Erdos708.reserved_multiple_collision",
+        "Erdos708.rare_repeat_placement",
+        "Erdos708.tau_le_rare_repeat_cover",
+        "Erdos708.independent_list_expected_loss"
+      ],
       "shared_blockers": [
         "arithmetic_transport",
         "source_obstruction"
       ],
-      "without_new_research": "Original proof or existing finite reduction to be formalized; semantic audit not yet complete."
+      "without_new_research": "Original proof or existing finite reduction to be formalized; semantic audit not yet complete.",
+      "scoped_evidence": "https://github.com/redlydi/Erdos708-Research/actions/runs/49233791667/job/151463682835"
     },
     {
       "id": "growing-prime-factors-1",

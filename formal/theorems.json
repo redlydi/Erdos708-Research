@@ -9434,10 +9434,14 @@
     "location": "§4, actual product-cover assembly after conflict-free placement",
     "statement": "theorem tau_le_coprime_assignment {ι : Type*} (A : Finset ℕ) (s M b₀ a₀ : ℕ)\n    (S : Finset ι) (label point : ι → ℕ) (P : List ℕ)\n    (bounds : ∀ a ∈ A, 0 < a ∧ a ≤ M)\n    (reserve : b₀ ∈ window s M) (rdvd : a₀ ∣ b₀)\n    (place : ∀ i ∈ S, point i ∈ window s M ∧ point i ≠ b₀ ∧ label i ∣ point i)\n    (cp : ∀ i ∈ S, ∀ j ∈ S, i ≠ j → point i = point j → (label i).Coprime (label j))\n    (source : A.prod id ∣ (a₀ * (∏ i ∈ S, label i)) * P.prod)\n    (budget : 1 + S.card + P.length ≤ 2*A.card-1)\n    (primeP : ∀ p ∈ P, p.Prime) :\n    tau A (window s M) ≤ 2*A.card-1",
     "dependencies": [],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "2aba80915707f0aea1fe485c4d2add9ffe6a65b4",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49233791667/job/151463682835"
   },
   {
     "id": "Erdos708.tau_le_rare_repeat_cover",

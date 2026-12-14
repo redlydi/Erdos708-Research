@@ -188,9 +188,10 @@
       "Erdos708.tau_le_group_composite_repair",
       "Erdos708.independent_occupancy_loss",
       "Erdos708.finite_local_lemma_sum",
-      "Erdos708.rare_repeat_gcd_budget"
+      "Erdos708.rare_repeat_gcd_budget",
+      "Erdos708.tau_le_coprime_assignment"
     ],
-    "limitations": "Exact level deficit, common-level loss, LCM/GCD repair, finite independent occupancy loss, finite local lemma and harmonic gcd budget are checked. Actual obstruction construction, product-space placement and covering assembly, and the original asymptotic corollaries remain pending."
+    "limitations": "Exact level deficit, common-level loss, LCM/GCD repair, finite independent occupancy loss, finite local lemma, harmonic gcd budget and actual coprime assignment product-cover assembly are checked. Actual arithmetic obstruction, product-space expectation and placement, greedy split instantiation and the original asymptotic corollaries remain pending."
   },
   {
     "id": "growing-prime-factors-1",

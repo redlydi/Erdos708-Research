@@ -563,7 +563,7 @@
         "id": "group-deficit-and-repair-2",
         "result": "Group loss, independent-assignment counterexample and composite repair",
         "status": "PARTIALLY VERIFIED",
-        "remaining": "The exact level-deficit formula and common-level lower bound are checked; the arithmetic assignment counterexample and composite repair remain."
+        "remaining": "Exact level deficit, common-level loss, LCM/GCD repair, finite independent occupancy loss, finite local lemma, harmonic gcd budget and actual coprime assignment product-cover assembly are checked. Actual arithmetic obstruction, product-space expectation and placement, greedy split instantiation and the original asymptotic corollaries remain pending."
       },
       {
         "id": "growing-prime-factors-1",
@@ -1072,19 +1072,20 @@
     }
   ],
   "confirmed_checkpoint": {
-    "commit": "d1f58fc38eec16f41a0f895cb16aaebbd3486167",
-    "ci": "https://github.com/redlydi/Erdos708-Research/actions/runs/49106592005",
-    "verified": 472,
-    "registered": 485,
+    "commit": "f91b2e4e5bd31bb35073e003de26477f1308a5a2",
+    "ci": "https://github.com/redlydi/Erdos708-Research/actions/runs/49227287802",
+    "verified": 539,
+    "registered": 548,
     "coverage_counts": {
-      "FORMALLY VERIFIED": 29,
-      "PARTIALLY VERIFIED": 50,
-      "CONDITIONALLY VERIFIED": 4,
+      "FORMALLY VERIFIED": 37,
+      "PARTIALLY VERIFIED": 43,
+      "CONDITIONALLY VERIFIED": 3,
       "OPEN": 2
     },
-    "scope": "469 full build plus three separately audited declarations; new aggregate pending",
-    "additional_scoped_ci": "https://github.com/redlydi/Erdos708-Research/actions/runs/49107748026",
-    "additional_scoped_commit": "947c9f050ea470f665f82610199fcb17c7f843c4"
+    "scope": "535 full build plus four separately audited declarations; full aggregate pending",
+    "additional_scoped_ci": "https://github.com/redlydi/Erdos708-Research/actions/runs/49233791667/job/151463682835",
+    "additional_scoped_commit": "2aba80915707f0aea1fe485c4d2add9ffe6a65b4",
+    "other_scoped_ci": "https://github.com/redlydi/Erdos708-Research/actions/runs/49231045507/job/151454819189"
   },
   "stage2": {
     "path": "formal/stage2-queue.json",
