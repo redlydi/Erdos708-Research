@@ -1,3 +1,4 @@
+import Erdos708.SignedWindow
 import Erdos708.GroupLevelValuation
 import Erdos708.FewFactorsDensity
 import Mathlib.Data.Finset.Max
@@ -399,6 +400,154 @@ theorem tau_le_forest_conflict {ι : Type*} [Fintype ι] [LinearOrder ι]
           simp only [div_eq_mul_inv,sum_mul]] at av
   rw [sum_congr rfl term] at av
   exact av
+
+
+/-- Lemma 5 for the original signed intervals, including those
+containing zero. Reflection preserves the lists and their intersections. -/
+theorem signedTau_le_forest_conflict {ι : Type*} [Fintype ι] [LinearOrder ι]
+    (A : Finset ℕ) (M : ℕ) (x b₀ : ℤ) (a₀ : ℕ) (h : ι→ℕ)
+    (V : ι→Finset ℤ) (P : List ℕ)
+    (F : Finset (ι×ι)) (forest : rankConflictForest F)
+    (edges : ∀ e∈F,1<(h e.1).gcd (h e.2))
+    (bounds : ∀ a∈A,0<a ∧ a≤M)
+    (reserve : b₀∈signedWindow x M) (rdvd : (a₀:ℤ)∣b₀)
+    (pos : ∀ i,0<h i) (ne : ∀ i,(V i).Nonempty)
+    (place : ∀ i b,b∈V i→b∈signedWindow x M ∧ b≠b₀ ∧ (h i:ℤ)∣b)
+    (source : A.prod id∣(a₀*(∏ i,h i))*P.prod)
+    (budget : 1+Fintype.card ι+P.length≤2*A.card-1)
+    (primeP : ∀ p∈P,p.Prime) :
+    (signedTau A (signedWindow x M):ℝ)≤(2*A.card-1:ℕ)+
+      ∑ e∈(increasingPairs (univ : Finset ι)).filter (fun e=>1<(h e.1).gcd (h e.2)),
+        ((pairRank h e:ℝ)-(if e∈F then 1 else 0))*
+        (((V e.1∩V e.2).card:ℝ)/((V e.1).card*(V e.2).card)) := by
+  classical
+  let I := signedWindow x M
+  let J := (increasingPairs (univ : Finset ι)).filter (fun e=>1<(h e.1).gcd (h e.2))
+  have lift (s : ℕ) (f : ℕ→ℤ) (inj : Function.Injective f)
+      (abs : ∀ b,(f b).natAbs=b)
+      (inv : ∀ b∈I,f b.natAbs=b)
+      (pre : ∀ b∈I,b.natAbs∈window s M)
+      (inside : ∀ b∈window s M,f b∈I) :
+      (signedTau A I:ℝ)≤(2*A.card-1:ℕ)+
+        ∑ e∈J,((pairRank h e:ℝ)-(if e∈F then 1 else 0))*
+          (((V e.1∩V e.2).card:ℝ)/((V e.1).card*(V e.2).card)) := by
+    let W := fun i=>(V i).image Int.natAbs
+    have ai : Set.InjOn Int.natAbs (↑I : Set ℤ) := by
+      intro b hb c hc eq
+      rw [←inv b hb,←inv c hc,eq]
+    have vs (i : ι) : V i⊆I := fun b hb=>(place i b hb).1
+    have wc (i : ι) : (W i).card=(V i).card :=
+      card_image_of_injOn (fun a ha b hb eq=>ai (vs i ha) (vs i hb) eq)
+    have wi (i j : ι) : (W i∩W j).card=(V i∩V j).card := by
+      have u : Set.InjOn Int.natAbs (↑(V i∪V j) : Set ℤ) := by
+        intro a ha b hb eq
+        exact ai ((mem_union.mp ha).elim (vs i) (vs j))
+          ((mem_union.mp hb).elim (vs i) (vs j)) eq
+      change ((V i).image Int.natAbs∩(V j).image Int.natAbs).card=_
+      rw [←image_inter_of_injOn _ _ u]
+      exact card_image_of_injOn (fun a ha b hb eq=>ai (vs i (mem_inter.mp ha).1)
+        (vs i (mem_inter.mp hb).1) eq)
+    have divabs {a : ℕ} {b : ℤ} (d : (a:ℤ)∣b) : a∣b.natAbs := by
+      rwa [←Int.natCast_dvd_natCast,Int.dvd_natAbs]
+    have wplace (i : ι) (b : ℕ) (hb : b∈W i) :
+        b∈window s M ∧ b≠b₀.natAbs ∧ h i∣b := by
+      obtain ⟨c,hc,rfl⟩ := mem_image.mp hb
+      have p := place i c hc
+      exact ⟨pre c p.1,fun e=>p.2.1 (ai p.1 reserve e),divabs p.2.2⟩
+    have hpos := tau_le_forest_conflict A M s b₀.natAbs a₀ h W P F forest edges
+      bounds (pre b₀ reserve) (divabs rdvd) pos
+      (fun i=>(ne i).image _) wplace source budget primeP
+    change (tau A (window s M):ℝ)≤(2*A.card-1:ℕ)+
+      ∑ e∈J,((pairRank h e:ℝ)-(if e∈F then 1 else 0))*
+        (((W e.1∩W e.2).card:ℝ)/((W e.1).card*(W e.2).card)) at hpos
+    simp_rw [wi,wc] at hpos
+    have adm : Admissible A (window s M) :=
+      admissible_of_covers (fun a ha=>(bounds a ha).1.ne')
+        (fun b hb=>by have hh := (mem_Ioc.mp hb).1; omega)
+        (fun a ha=>(bounds a ha).2) (whole_window_covers s bounds)
+    have ex : (sizes (window s M) (Admissible A)).Nonempty :=
+      ⟨(window s M).card,window s M,Finset.Subset.rfl,adm,rfl⟩
+    obtain ⟨B,sub,ba,card⟩ := Nat.sInf_mem ex
+    have subset : B.image f⊆I := by
+      intro b hb
+      obtain ⟨a,ha,rfl⟩ := mem_image.mp hb
+      exact inside a (sub ha)
+    have sa : signedAdmissible A (B.image f) := by
+      let absHom : ℤ→*ℕ :=
+        {toFun:=Int.natAbs,map_one':=rfl,map_mul':=Int.natAbs_mul}
+      have target : (∏ b∈B.image f,b).natAbs=∏ b∈B.image f,b.natAbs :=
+        map_prod absHom id (B.image f)
+      have src : (∏ a∈A,(a:ℤ)).natAbs=∏ a∈A,a := by
+        rw [show (∏ a∈A,(a:ℤ))=((∏ a∈A,a : ℕ):ℤ) by push_cast; rfl,
+          Int.natAbs_natCast]
+      unfold signedAdmissible
+      rw [←Int.natAbs_dvd_natAbs,src,target,Finset.prod_image (fun a _ b _ e=>inj e)]
+      simpa only [abs] using ba
+    have le : signedTau A I≤tau A (window s M) :=
+      Nat.sInf_le (s:={k : ℕ | ∃ B⊆I,signedAdmissible A B ∧ B.card=k})
+        ⟨B.image f,subset,sa,(card_image_of_injective B inj).trans card⟩
+    exact (by exact_mod_cast le : (signedTau A I:ℝ)≤tau A (window s M)).trans hpos
+  change (signedTau A I:ℝ)≤(2*A.card-1:ℕ)+
+    ∑ e∈J,((pairRank h e:ℝ)-(if e∈F then 1 else 0))*
+      (((V e.1∩V e.2).card:ℝ)/((V e.1).card*(V e.2).card))
+  by_cases hz : (0:ℤ)∈I
+  · have one : signedTau A I≤1 :=
+      Nat.sInf_le ⟨{0},singleton_subset_iff.mpr hz,by simp [signedAdmissible],by simp⟩
+    have nn : 0≤∑ e∈J,((pairRank h e:ℝ)-(if e∈F then 1 else 0))*
+        (((V e.1∩V e.2).card:ℝ)/((V e.1).card*(V e.2).card)) := by
+      apply sum_nonneg
+      intro e he
+      apply mul_nonneg _ (by positivity)
+      have gt := (mem_filter.mp he).2
+      have rank : 1≤pairRank h e := by
+        by_contra! bad
+        have zero : ((h e.1).gcd (h e.2)).primeFactorsList.length=0 := by
+          change pairRank h e=0
+          omega
+        have prod := Nat.prod_primeFactorsList (show (h e.1).gcd (h e.2)≠0 by omega)
+        rw [List.length_eq_zero_iff.mp zero,List.prod_nil] at prod
+        omega
+      have rr : (1:ℝ)≤pairRank h e := by exact_mod_cast rank
+      split <;> linarith
+    have base : (1:ℝ)≤(2*A.card-1:ℕ) := by exact_mod_cast (show 1≤2*A.card-1 by omega)
+    have o : (signedTau A I:ℝ)≤1 := by exact_mod_cast one
+    linarith
+  by_cases hx : 0≤x
+  · let s := x.toNat
+    have sx : (s:ℤ)=x := Int.toNat_of_nonneg hx
+    apply lift s (fun b=>(b:ℤ)) (fun a b e=>by exact_mod_cast e) Int.natAbs_natCast
+    · intro b hb
+      have hh := mem_Ioc.mp hb
+      exact Int.natAbs_of_nonneg (by omega)
+    · intro b hb
+      have hh := mem_Ioc.mp hb
+      have eq := Int.natAbs_of_nonneg (show 0≤b by omega)
+      apply mem_Ioc.mpr
+      omega
+    · intro b hb
+      have hh := mem_Ioc.mp hb
+      apply mem_Ioc.mpr
+      omega
+  · have he : x+(M:ℤ)<0 :=
+      lt_of_not_ge (fun h=>hz (mem_Ioc.mpr ⟨lt_of_not_ge hx,h⟩))
+    let s := (-x-(M:ℤ)-1).toNat
+    have sx : (s:ℤ)=-x-(M:ℤ)-1 := Int.toNat_of_nonneg (by omega)
+    apply lift s (fun b=>-(b:ℤ)) (fun a b e=>by omega) (fun b=>by simp)
+    · intro b hb
+      have hh := mem_Ioc.mp hb
+      have eq := Int.natAbs_of_nonneg (show 0≤-b by omega)
+      rw [Int.natAbs_neg] at eq
+      omega
+    · intro b hb
+      have hh := mem_Ioc.mp hb
+      have eq := Int.natAbs_of_nonneg (show 0≤-b by omega)
+      rw [Int.natAbs_neg] at eq
+      apply mem_Ioc.mpr
+      omega
+    · intro b hb
+      have hh := mem_Ioc.mp hb
+      apply mem_Ioc.mpr
+      omega
 
 end
 end Erdos708

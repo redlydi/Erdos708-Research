@@ -11037,5 +11037,19 @@
     "axioms": [],
     "commit": null,
     "ci_run": null
+  },
+  {
+    "id": "Erdos708.signedTau_le_forest_conflict",
+    "lean_file": "Erdos708/ForestConflictCover.lean",
+    "source": "reports/01-coverings/growing-prime-factors.md",
+    "location": "§6 Lemma 5, (6.1), original signed interval domain",
+    "statement": "theorem signedTau_le_forest_conflict {ι : Type*} [Fintype ι] [LinearOrder ι]\n    (A : Finset ℕ) (M : ℕ) (x b₀ : ℤ) (a₀ : ℕ) (h : ι→ℕ)\n    (V : ι→Finset ℤ) (P : List ℕ)\n    (F : Finset (ι×ι)) (forest : rankConflictForest F)\n    (edges : ∀ e∈F,1<(h e.1).gcd (h e.2))\n    (bounds : ∀ a∈A,0<a ∧ a≤M)\n    (reserve : b₀∈signedWindow x M) (rdvd : (a₀:ℤ)∣b₀)\n    (pos : ∀ i,0<h i) (ne : ∀ i,(V i).Nonempty)\n    (place : ∀ i b,b∈V i→b∈signedWindow x M ∧ b≠b₀ ∧ (h i:ℤ)∣b)\n    (source : A.prod id∣(a₀*(∏ i,h i))*P.prod)\n    (budget : 1+Fintype.card ι+P.length≤2*A.card-1)\n    (primeP : ∀ p∈P,p.Prime) :\n    (signedTau A (signedWindow x M):ℝ)≤(2*A.card-1:ℕ)+\n      ∑ e∈(increasingPairs (univ : Finset ι)).filter (fun e=>1<(h e.1).gcd (h e.2)),\n        ((pairRank h e:ℝ)-(if e∈F then 1 else 0))*\n        (((V e.1∩V e.2).card:ℝ)/((V e.1).card*(V e.2).card))",
+    "dependencies": [
+      "Erdos708.tau_le_forest_conflict"
+    ],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
   }
 ]
