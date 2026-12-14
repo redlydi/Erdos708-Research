@@ -28,10 +28,7 @@ theorem rare_repeat_gcd_budget {ι : Type*} [DecidableEq ι]
       have mul := Nat.div_mul_cancel hd
       apply mem_Icc.mpr
       constructor
-      · by_contra h
-        have e : label i/t=0 := by omega
-        rw [e,zero_mul] at mul
-        omega
+      · exact Nat.div_pos (Nat.le_of_dvd pos hd) tp
       · exact (Nat.div_le_self _ _).trans (bounds i hs).2
     have part := sum_fiberwise_of_maps_to (s:=V) (t:=Q)
       (g:=fun i=>label i/t) maps (fun _=>(1:ℕ))
@@ -73,7 +70,7 @@ theorem rare_repeat_gcd_budget {ι : Type*} [DecidableEq ι]
       ⟨Nat.mem_divisors.mpr ⟨Nat.gcd_dvd_left _ _,zp.ne'⟩,gp⟩
     have gdiv := Nat.gcd_dvd_right z (label i)
     have h := single_le_sum (f:=fun t=>if t∣label i then (t:ℝ) else 0)
-      (fun t ht=>by split <;> positivity) mem
+      (fun t ht=>by change 0≤(if t∣label i then (t:ℝ) else 0); positivity) mem
     simpa [gdiv] using h
   have hlog : 0≤1+Real.log (M:ℝ) := by
     have l := Real.log_nonneg (by exact_mod_cast mp : (1:ℝ)≤M)
@@ -84,7 +81,7 @@ theorem rare_repeat_gcd_budget {ι : Type*} [DecidableEq ι]
     _ ≤ ∑ i∈S,∑ t∈D,if t∣label i then (t:ℝ) else 0 := by
       apply sum_le_sum_of_subset_of_nonneg (filter_subset _ _)
       intro i hi _
-      exact sum_nonneg (fun t ht=>by split <;> positivity)
+      exact sum_nonneg (fun t ht=>by positivity)
     _ = ∑ t∈D,(t:ℝ)*((S.filter (fun i=>t∣label i)).card:ℝ) := by
       rw [sum_comm]
       apply sum_congr rfl

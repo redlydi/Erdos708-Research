@@ -24,7 +24,7 @@ private theorem avoid_mono {E Ω : Type*} (X : Finset Ω)
   obtain ⟨wx,ha⟩ := mem_filter.mp hw
   exact mem_filter.mpr ⟨wx,fun j hj=>ha j (h hj)⟩
 
-private theorem avoidance_union_bound {E Ω : Type*} [DecidableEq Ω]
+private theorem avoidance_union_bound {E Ω : Type*} [DecidableEq E] [DecidableEq Ω]
     (X : Finset Ω) (bad : E → Ω → Prop) (T U V : Finset E)
     (cover : T⊆U∪V) :
     (avoidEvents X bad U).card ≤ (avoidEvents X bad T).card +
@@ -37,13 +37,8 @@ private theorem avoidance_union_bound {E Ω : Type*} [DecidableEq Ω]
     · exact mem_union_left _ h
     · apply mem_union_right
       have xw := (mem_filter.mp hw).1
-      have existsBad : ∃ j∈T,bad j w := by
-        by_contra he
-        apply h
-        apply mem_filter.mpr
-        refine ⟨xw,?_⟩
-        intro j hj bj
-        exact he ⟨j,hj,bj⟩
+      have existsBad : ∃ j∈T,bad j w := Classical.byContradiction (fun he =>
+        h (mem_filter.mpr ⟨xw,fun j hj bj=>he ⟨j,hj,bj⟩⟩))
       obtain ⟨j,hj,bj⟩ := existsBad
       rcases mem_union.mp (cover hj) with hu|hv
       · exact False.elim ((mem_filter.mp hw).2 j hu bj)
@@ -78,6 +73,7 @@ theorem finite_local_lemma_sum {E Ω : Type*} [DecidableEq E] [DecidableEq Ω]
         · obtain ⟨j,jt⟩ := emp
           let U := T.erase j
           have uj : U⊆J := (erase_subset j T).trans tj
+          have np : 0<n := tc ▸ card_pos.mpr ⟨j,jt⟩
           have uc : U.card<n := by dsimp [U]; rw [card_erase_of_mem jt,tc]; omega
           have small := ih U.card uc U uj rfl
           have dis : j∉U := by simp [U]
@@ -115,12 +111,17 @@ theorem finite_local_lemma_sum {E Ω : Type*} [DecidableEq E] [DecidableEq Ω]
       by_cases ve : V.Nonempty
       · have uc : U.card<n := by
           obtain ⟨j,hj⟩ := ve
-          have h : U ⊂ T := by
-            refine lt_of_le_of_ne ut ?_
+          have jt := (mem_inter.mp hj).1
+          have jn := (mem_inter.mp hj).2
+          have inc : U⊆T.erase j := by
+            intro k hk
+            refine mem_erase.mpr ⟨?_,ut hk⟩
             intro e
-            have ju : j∈U := e.symm ▸ (mem_inter.mp hj).1
-            exact (mem_sdiff.mp ju).2 (mem_inter.mp hj).2
-          exact (card_lt_card h).trans_eq tc
+            exact (mem_sdiff.mp hk).2 (e.symm ▸ jn)
+          have h := card_le_card inc
+          rw [card_erase_of_mem jt,tc] at h
+          have np : 0<n := tc ▸ card_pos.mpr ⟨j,jt⟩
+          omega
         have small := ih U.card uc U (ut.trans tj) rfl
         have cov : T⊆U∪V := by
           intro j hj
@@ -161,6 +162,6 @@ theorem finite_local_lemma_sum {E Ω : Type*} [DecidableEq E] [DecidableEq Ω]
         rw [eq] at bn
         exact bn.trans (mul_le_mul_of_nonneg_right (by linarith [(risk i ij).1]) (by positivity))
   obtain ⟨w,hw⟩ := card_pos.mp (bound J.card J Subset.rfl rfl).1
-  exact mem_filter.mp hw
+  exact ⟨w,(mem_filter.mp hw).1,(mem_filter.mp hw).2⟩
 
 end Erdos708

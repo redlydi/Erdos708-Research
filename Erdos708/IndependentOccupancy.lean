@@ -79,7 +79,9 @@ theorem independent_occupancy_loss {ι β : Type*} (S : Finset ι) (B : Finset �
   have total : ∑ b∈B,l b=N := by
     dsimp only [l,N]
     rw [sum_comm]
-    simp [mass]
+    calc
+      _ = ∑ i∈S,(1:ℝ) := sum_congr rfl mass
+      _ = _ := by simp
   have each (b : β) (hb : b∈B) :
       (l b)^2/(1+l b) ≤ 2*(l b-1+q b)+η*l b := by
     have z := occupancy_prod_bounds S (fun i=>p i b)
