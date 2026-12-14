@@ -9290,10 +9290,14 @@
     "location": "§3, equations (3.4)–(3.5), finite lower bound for independent occupancy loss",
     "statement": "theorem independent_occupancy_loss {ι β : Type*} (S : Finset ι) (B : Finset β)\n    (p : ι → β → ℝ) (η : ℝ) (en : 0≤η) (bn : B.Nonempty)\n    (hp : ∀ i∈S,∀ b∈B,0≤p i b ∧ p i b≤1 ∧ p i b≤η)\n    (mass : ∀ i∈S,∑ b∈B,p i b=1) :\n    (S.card:ℝ) - (∑ b∈B, (1-∏ i∈S,(1-p i b))) ≥\n      (S.card:ℝ)^2/(2*((B.card:ℝ)+S.card))-η*S.card/2",
     "dependencies": [],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "ab1e62e246cdb0ebf0c78aa8019d402a4702b778",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49231045507/job/151454819189"
   },
   {
     "id": "Erdos708.finite_local_lemma_sum",
@@ -9302,10 +9306,14 @@
     "location": "§4, finite asymmetric local lemma from summed neighbor risks",
     "statement": "theorem finite_local_lemma_sum {E Ω : Type*} [DecidableEq E] [DecidableEq Ω]\n    (J : Finset E) (X : Finset Ω) (bad : E → Ω → Prop)\n    (neighbors : E → Finset E) (p : E → ℝ)\n    (xn : X.Nonempty)\n    (risk : ∀ i∈J,0≤p i ∧ p i≤1/4)\n    (localBudget : ∀ i∈J,∑ j∈(neighbors i).filter (fun j=>j∈J),p j≤1/4)\n    (indep : ∀ i∈J,∀ U⊆J,i∉U → Disjoint U (neighbors i) →\n      ((badAmong X bad U i).card:ℝ)≤p i*(avoidEvents X bad U).card) :\n    ∃ w∈X,∀ i∈J,¬bad i w",
     "dependencies": [],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "ab1e62e246cdb0ebf0c78aa8019d402a4702b778",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49231045507/job/151454819189"
   },
   {
     "id": "Erdos708.rare_repeat_gcd_budget",
@@ -9314,10 +9322,14 @@
     "location": "§4, equation (4.3), multiplicity-weighted harmonic gcd bound",
     "statement": "theorem rare_repeat_gcd_budget {ι : Type*} [DecidableEq ι]\n    (S : Finset ι) (label : ι → ℕ) (M z : ℕ) (K : ℝ)\n    (mp : 0<M) (zp : 0<z) (kn : 0≤K)\n    (bounds : ∀ i∈S,0<label i ∧ label i≤M)\n    (mult : ∀ h : ℕ,(h:ℝ)*(S.filter (fun i=>label i=h)).card≤K) :\n    (∑ i∈S.filter (fun i=>1<z.gcd (label i)),(z.gcd (label i):ℝ))≤\n      K*(z.divisors.card:ℝ)*(1+Real.log M)",
     "dependencies": [],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "ab1e62e246cdb0ebf0c78aa8019d402a4702b778",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49231045507/job/151454819189"
   },
   {
     "id": "Erdos708.independent_list_local_lemma",

@@ -120,12 +120,19 @@
       "status": "PARTIALLY VERIFIED",
       "verified_declarations": [
         "Erdos708.group_level_deficit",
-        "Erdos708.group_common_level_loss"
+        "Erdos708.group_common_level_loss",
+        "Erdos708.group_repair_identity",
+        "Erdos708.tau_le_group_composite_repair",
+        "Erdos708.independent_occupancy_loss",
+        "Erdos708.finite_local_lemma_sum",
+        "Erdos708.rare_repeat_gcd_budget"
       ],
-      "remaining": "The exact level-deficit formula and common-level lower bound are checked; the arithmetic assignment counterexample and composite repair remain.",
+      "remaining": "Exact level deficit, common-level loss, LCM/GCD repair, finite independent occupancy loss, finite local lemma and harmonic gcd budget are checked. Actual obstruction construction, product-space placement and covering assembly, and the original asymptotic corollaries remain pending.",
       "blocker_families": [
         "arithmetic_transport",
-        "source_obstruction"
+        "source_obstruction",
+        "finite_combinatorial_assembly",
+        "asymptotic_uniformity"
       ]
     },
     {
