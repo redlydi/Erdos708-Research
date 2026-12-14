@@ -10106,5 +10106,29 @@
     "axioms": [],
     "commit": null,
     "ci_run": null
+  },
+  {
+    "id": "Erdos708.profile_boundary_extension",
+    "lean_file": "Erdos708/ProfileMatching.lean",
+    "source": "reports/01-coverings/erdos708-interval-transport.md",
+    "location": "§5 Theorem 5, smooth boundary certificate",
+    "statement": "theorem profile_boundary_extension (S : Finset ℕ) (M v d : ℕ)\n    (vp : 0<v) (smooth : v.primeFactors ⊆ S)\n    (dv : d∣v) (small : d≤M) (large : M<v) :\n    ∃ m ∈ profileSmoothBoundary S M, d∣m ∧ m∣v",
+    "dependencies": [],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
+  },
+  {
+    "id": "Erdos708.profile_boundary_card",
+    "lean_file": "Erdos708/ProfileMatching.lean",
+    "source": "reports/01-coverings/erdos708-interval-transport.md",
+    "location": "§5 Theorem 5, smooth boundary certificate",
+    "statement": "theorem profile_boundary_card (S : Finset ℕ) (M : ℕ) :\n    (profileSmoothBoundary S M).card ≤ (profileSmoothPrefix S M).card*S.card",
+    "dependencies": [],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
   }
 ]

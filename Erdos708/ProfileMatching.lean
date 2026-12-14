@@ -155,5 +155,83 @@ theorem tau_le_profile_transport (A S : Finset ℕ) (M s : ℕ)
   change F.card + (∑ p ∈ P, _) ≤ U.card + _ + _
   omega
 
+
+/-- Actual S-smooth divisors below the truncation threshold. This avoids
+coding profiles by a separate alphabet of initial primes. -/
+def profileSmoothPrefix (S : Finset ℕ) (M : ℕ) : Finset ℕ :=
+  (Icc 1 M).filter (fun d => d.primeFactors ⊆ S)
+
+/-- Every minimal extension across the cutoff is a small smooth divisor
+times one prime from S. The values of the primes may be arbitrarily large. -/
+def profileSmoothBoundary (S : Finset ℕ) (M : ℕ) : Finset ℕ :=
+  (((profileSmoothPrefix S M) ×ˢ S).image (fun z : ℕ × ℕ => z.1*z.2)).filter (fun m => M<m)
+
+/-- The boundary certificate in Theorem 5, directly on the actual
+prime factors, without a bound on the largest prime in S. -/
+theorem profile_boundary_extension (S : Finset ℕ) (M v d : ℕ)
+    (vp : 0<v) (smooth : v.primeFactors ⊆ S)
+    (dv : d∣v) (small : d≤M) (large : M<v) :
+    ∃ m ∈ profileSmoothBoundary S M, d∣m ∧ m∣v := by
+  classical
+  let D := v.divisors.filter (fun k => d∣k ∧ k≤M)
+  have ne : D.Nonempty := ⟨d,mem_filter.mpr
+    ⟨Nat.mem_divisors.mpr ⟨dv,vp.ne'⟩,dvd_refl _,small⟩⟩
+  let k := D.max' ne
+  have hk := max'_mem D ne
+  obtain ⟨kv,dk,km⟩ := mem_filter.mp hk
+  have kdv : k∣v := (Nat.mem_divisors.mp kv).1
+  have kp : 0<k := by
+    by_contra! h
+    have e : k=0 := by omega
+    rw [e] at kdv
+    simp at kdv
+    omega
+  have eq : v/k*k=v := Nat.div_mul_cancel kdv
+  have qgt : 1<v/k := by
+    by_contra! h
+    have h' := Nat.mul_le_mul_right k h
+    rw [eq,one_mul] at h'
+    omega
+  let p := (v/k).minFac
+  have pp : p.Prime := Nat.minFac_prime (by omega : v/k≠1)
+  have pq : p∣v/k := Nat.minFac_dvd _
+  obtain ⟨r,hr⟩ := pq
+  have mdv : k*p∣v := by
+    refine ⟨r,?_⟩
+    calc
+      v = (v/k)*k := eq.symm
+      _ = k*p*r := by rw [hr]; ring
+  have ps : p∈S := smooth (Nat.mem_primeFactors.mpr
+    ⟨pp,(dvd_mul_left p k).trans mdv,vp.ne'⟩)
+  have ks : k ∈ profileSmoothPrefix S M := by
+    refine mem_filter.mpr ⟨mem_Icc.mpr ⟨kp,km⟩,?_⟩
+    intro q hq
+    obtain ⟨qp,qd,_⟩ := Nat.mem_primeFactors.mp hq
+    exact smooth (Nat.mem_primeFactors.mpr ⟨qp,qd.trans kdv,vp.ne'⟩)
+  have gt : k<k*p := by
+    have h := Nat.mul_le_mul_left k pp.two_le
+    omega
+  have cross : M<k*p := by
+    by_contra! h
+    have member : k*p∈D := mem_filter.mpr
+      ⟨Nat.mem_divisors.mpr ⟨mdv,vp.ne'⟩,dk.trans (dvd_mul_right k p),h⟩
+    have le := le_max' D (k*p) member
+    omega
+  exact ⟨k*p,mem_filter.mpr ⟨mem_image.mpr ⟨(k,p),mem_product.mpr ⟨ks,ps⟩,rfl⟩,cross⟩,
+    dk.trans (dvd_mul_right k p),mdv⟩
+
+/-- The entire boundary contains at most s times as many moduli as the
+small smooth-divisor set. In particular no largest-prime factor enters
+the count, even if primes in S exceed the interval length. -/
+theorem profile_boundary_card (S : Finset ℕ) (M : ℕ) :
+    (profileSmoothBoundary S M).card ≤ (profileSmoothPrefix S M).card*S.card := by
+  classical
+  unfold profileSmoothBoundary
+  calc
+    _ ≤ (((profileSmoothPrefix S M) ×ˢ S).image (fun z : ℕ × ℕ => z.1*z.2)).card :=
+      card_filter_le _ _
+    _ ≤ ((profileSmoothPrefix S M) ×ˢ S).card := card_image_le
+    _ = _ := card_product _ _
+
 end
 end Erdos708
