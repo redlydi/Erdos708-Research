@@ -849,7 +849,14 @@
       ],
       "remaining": "Theorems 3 and 6 and the finite progression estimate in §4 are checked. The uniform Mertens and rounding estimates for the obstruction asymptotic, truncated profile comparison, smooth-number bound and limit passage for Theorem 5 and Corollary 6.1 remain.",
       "remaining_obligation_count_rough": 2,
-      "candidate_declarations": [],
+      "candidate_declarations": [
+        "Erdos708.obstruction_source_rounding",
+        "Erdos708.tau_le_obstruction_transport_rounding",
+        "Erdos708.tau_le_obstruction_transport_uniform",
+        "Erdos708.tau_le_obstruction_transport_dyadic",
+        "Erdos708.profile_boundary_extension",
+        "Erdos708.profile_boundary_card"
+      ],
       "shared_blockers": [
         "finite_combinatorial_assembly"
       ],
