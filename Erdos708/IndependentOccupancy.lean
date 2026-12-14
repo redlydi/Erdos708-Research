@@ -285,7 +285,7 @@ private theorem correction_common_levels {ι β : Type*} [Fintype ι] [Decidable
     simp only [f,e,max_eq_left (sub_nonneg.mpr one)]
   have h : (C.card:ℝ)*((S b).card-1) ≤ ∑ q∈L,f q := by
     calc
-      _ = ∑ q∈C,f q := by rw [sum_congr rfl each]; simp [nsmul_eq_mul]
+      _ = ∑ q∈C,f q := by rw [sum_congr rfl each]; simp [nsmul_eq_mul] <;> ring
       _ ≤ _ := sum_le_sum_of_subset_of_nonneg inc (fun q _ _=>le_max_right _ _)
   change ((C.card:ℝ)-1)*((S b).card-1) ≤
     (∑ q∈L,f q)-((S b).card-1)
