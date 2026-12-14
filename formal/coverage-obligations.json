@@ -43,17 +43,37 @@
       "id": "erdos708-interval-transport-2",
       "source": "reports/01-coverings/erdos708-interval-transport.md",
       "location": "§§3–5",
-      "status": "PARTIALLY VERIFIED",
+      "status": "FORMALLY VERIFIED",
       "verified_declarations": [
         "Erdos708.interval_simultaneous_progressions",
         "Erdos708.interval_source_level_budget",
         "Erdos708.interval_large_profile_witness",
-        "Erdos708.tau_le_progression_cover"
+        "Erdos708.tau_le_progression_cover",
+        "Erdos708.tau_le_profile_transport",
+        "Erdos708.tau_le_band_progression",
+        "Erdos708.tau_le_obstruction_transport",
+        "Erdos708.obstruction_source_rounding",
+        "Erdos708.tau_le_obstruction_transport_rounding",
+        "Erdos708.tau_le_obstruction_transport_uniform",
+        "Erdos708.tau_le_obstruction_transport_dyadic",
+        "Erdos708.profile_boundary_extension",
+        "Erdos708.profile_boundary_card",
+        "Erdos708.profile_smooth_rankin",
+        "Erdos708.profile_truncated_comparison",
+        "Erdos708.profile_mobius_coefficients",
+        "Erdos708.profile_observable_discrepancy",
+        "Erdos708.interval_profile_histogram_bound",
+        "Erdos708.interval_profile_loss_smooth_bound",
+        "Erdos708.profile_euler_subpower",
+        "Erdos708.profile_divisor_subpower",
+        "Erdos708.profile_log_subpower",
+        "Erdos708.interval_profile_loss_uniform",
+        "Erdos708.interval_profile_correction_uniform",
+        "Erdos708.tau_le_profile_dense",
+        "Erdos708.tau_le_profile_corollary"
       ],
-      "remaining": "Theorem 3 is checked by separate disjoint blocks per quotient interval. The obstruction asymptotic in §4 and uniform profile and almost-all-shift estimates in §5 remain.",
-      "blocker_families": [
-        "finite_combinatorial_assembly"
-      ]
+      "remaining": "",
+      "blocker_families": []
     },
     {
       "id": "erdos708-joint-cover-33-200-1",
@@ -1088,7 +1108,6 @@
     ],
     "finite_combinatorial_assembly": [
       "REPORT-2",
-      "erdos708-interval-transport-2",
       "erdos708-joint-cover-33-200-1",
       "erdos708-global-synthesis-1",
       "erdos708_dense_reserve-1",

@@ -123,3 +123,7 @@ Five candidates transcribe the marked independent Laplace product, exponential-m
 ## Stage 2: Boolean augmentation scoped audit
 
 [Lean CI #364](https://github.com/redlydi/Erdos708-Research/actions/runs/49107748026) built and audited the three BooleanLowAugmentation declarations at `947c9f0`; the module blob is unchanged. All three use only the standard three Lean axioms. The same run failed in separate ExactFarkas and SelbergWeights modules. Their latest corrections are committed but not yet certified. The register now has 472 verified of 485 declarations, including 469 from the last successful full build and three with scoped evidence. No group has been promoted. The original 54 incomplete rows remain. The stage 2 queue's transitive counts refer to the successful 469-declaration artifact, supplemented by the separately audited Boolean roots.
+
+## Stage 2: 40th complete report group
+
+[Full Lean CI #708](https://github.com/redlydi/Erdos708-Research/actions/runs/49294411387) verified all 595 declarations, including [Theorem 5 and Corollary 6.1](../Erdos708/ProfileCompletion.lean), the [uniform analytic bounds](../Erdos708/ProfileGrowth.lean), and [Theorem 4](../Erdos708/ObstructionTransport.lean). The interval-transport §§3–5 group is fully verified in the source-aligned positive-window formulation. Coverage is 40 complete, 40 partial, 3 conditional and 2 open. The global open problems are not solved by this result.

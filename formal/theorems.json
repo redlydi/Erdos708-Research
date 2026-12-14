@@ -10328,10 +10328,14 @@
       "Erdos708.profile_log_subpower",
       "Erdos708.interval_profile_loss_smooth_bound"
     ],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "d900f72b0d0e8bdb8580ccb1b7b32355467afda3",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49294411387"
   },
   {
     "id": "Erdos708.interval_profile_correction_uniform",
@@ -10343,10 +10347,14 @@
       "Erdos708.interval_profile_loss_uniform",
       "Erdos708.profile_log_subpower"
     ],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "d900f72b0d0e8bdb8580ccb1b7b32355467afda3",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49294411387"
   },
   {
     "id": "Erdos708.tau_le_profile_dense",
@@ -10358,10 +10366,14 @@
       "Erdos708.interval_profile_correction_uniform",
       "Erdos708.tau_le_profile_transport"
     ],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "d900f72b0d0e8bdb8580ccb1b7b32355467afda3",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49294411387"
   },
   {
     "id": "Erdos708.tau_le_profile_corollary",
@@ -10374,9 +10386,13 @@
       "Erdos708.tau_le_profile_transport",
       "Erdos708.tau_le_two_sub_one_of_cube"
     ],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "d900f72b0d0e8bdb8580ccb1b7b32355467afda3",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49294411387"
   }
 ]

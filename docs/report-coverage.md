@@ -4,7 +4,7 @@ Each row covers the named result or group only. Shared lemmas appear under more 
 
 A proof link on a partial row covers only a component. A conditional row links a checked implication and lists the inputs still required for the application. An unverified row makes no judgment about the written proof.
 
-3 conditionally verified · 39 formally verified · 2 open · 41 partially verified
+3 conditionally verified · 40 formally verified · 2 open · 40 partially verified
 
 ## 01-coverings
 
@@ -15,7 +15,7 @@ A proof link on a partial row covers only a component. A conditional row links a
 | [bounded prime factors](../reports/01-coverings/bounded-prime-factors.md) §2 | Greedy factor splitting, shared-prime LCM and composite size | FORMALLY VERIFIED | [Factors](../Erdos708/Factors.lean) |
 | [bounded prime factors](../reports/01-coverings/bounded-prime-factors.md) §§3–6 | Fixed prime-factor rank | PARTIALLY VERIFIED | [Factors](../Erdos708/Factors.lean) Still need the uniform few-factor count, conflict sum and local lemma application. |
 | [interval transport](../reports/01-coverings/erdos708-interval-transport.md) §2 | Completion via deficits | FORMALLY VERIFIED | [Deficit](../Erdos708/Deficit.lean) |
-| [interval transport](../reports/01-coverings/erdos708-interval-transport.md) §§3–5 | Composite placement, obstruction and almost-all shifts | PARTIALLY VERIFIED | [RemainingFiniteTransfer](../Erdos708/RemainingFiniteTransfer.lean) [ProgressionCover](../Erdos708/ProgressionCover.lean) [ProfileMatching](../Erdos708/ProfileMatching.lean) [ObstructionTransport](../Erdos708/ObstructionTransport.lean) [ProfileGrowth](../Erdos708/ProfileGrowth.lean) Theorems 3, 4 and 6, finite profile discrepancy, Rankin bound and all uniform subpower estimates are kernel checked. Remaining: the final composition in Theorem 5 and Corollary 6.1 (four registered roots). |
+| [interval transport](../reports/01-coverings/erdos708-interval-transport.md) §§3–5 | Composite placement, obstruction and almost-all shifts | FORMALLY VERIFIED | [RemainingFiniteTransfer](../Erdos708/RemainingFiniteTransfer.lean) [ProgressionCover](../Erdos708/ProgressionCover.lean) [ProfileMatching](../Erdos708/ProfileMatching.lean) [ObstructionTransport](../Erdos708/ObstructionTransport.lean) [ProfileGrowth](../Erdos708/ProfileGrowth.lean) [ProfileCompletion](../Erdos708/ProfileCompletion.lean) |
 | [joint cover 33 200](../reports/01-coverings/erdos708-joint-cover-33-200.md) §§3–7,10 | Joint covering at exponent 33/200 | PARTIALLY VERIFIED | [JointCoverConstants](../Erdos708/JointCoverConstants.lean) Exact outward-rounded rational grid bounds, logarithmic mass bounds, and both strict reserve comparisons (original and strengthened) are verified. The integral-to-grid comparison, target certificates, source balance and extension frequencies still need the combined arithmetic proof. |
 | [power level cover](../reports/01-coverings/erdos708-power-level-cover.md) §1 | Prime-power deficit formula | FORMALLY VERIFIED | [Deficit](../Erdos708/Deficit.lean) |
 | [power level cover](../reports/01-coverings/erdos708-power-level-cover.md) §§1–6 | Large-M cover and cubic case | FORMALLY VERIFIED | [SignedWindow](../Erdos708/SignedWindow.lean) |
