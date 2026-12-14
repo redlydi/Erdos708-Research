@@ -59,7 +59,7 @@ theorem finite_local_lemma_sum {E Ω : Type*} [DecidableEq E] [DecidableEq Ω]
     (neighbors : E → Finset E) (p : E → ℝ)
     (xn : X.Nonempty)
     (risk : ∀ i∈J,0≤p i ∧ p i≤1/4)
-    (local : ∀ i∈J,∑ j∈(neighbors i).filter (fun j=>j∈J),p j≤1/4)
+    (localBudget : ∀ i∈J,∑ j∈(neighbors i).filter (fun j=>j∈J),p j≤1/4)
     (indep : ∀ i∈J,∀ U⊆J,i∉U → Disjoint U (neighbors i) →
       ((badAmong X bad U i).card:ℝ)≤p i*(avoidEvents X bad U).card) :
     ∃ w∈X,∀ i∈J,¬bad i w := by
@@ -131,7 +131,7 @@ theorem finite_local_lemma_sum {E Ω : Type*} [DecidableEq E] [DecidableEq Ω]
           exact mem_filter.mpr ⟨(mem_inter.mp hj).2,tj (vt hj)⟩
         have vb : ∑ j∈V,p j≤1/4 :=
           (sum_le_sum_of_subset_of_nonneg vr
-            (fun j hj _=>(risk j (mem_filter.mp hj).2).1)).trans (local i ij)
+            (fun j hj _=>(risk j (mem_filter.mp hj).2).1)).trans (localBudget i ij)
         have an : (0:ℝ)≤(avoidEvents X bad U).card := by positivity
         have vs : (∑ j∈V,((badAmong X bad U j).card:ℝ))≤
             2*(∑ j∈V,p j)*(avoidEvents X bad U).card := by

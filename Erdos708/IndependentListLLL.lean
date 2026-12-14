@@ -4,7 +4,7 @@ import Mathlib.Data.Fintype.Pi
 namespace Erdos708
 open Finset
 
-private def edgeMeets {ι : Type*} (e f : ι×ι) : Prop :=
+abbrev edgeMeets {ι : Type*} (e f : ι×ι) : Prop :=
   e.1=f.1 ∨ e.1=f.2 ∨ e.2=f.1 ∨ e.2=f.2
 
 set_option maxHeartbeats 1000000 in
@@ -19,11 +19,11 @@ theorem independent_list_local_lemma {ι β : Type*} [Fintype ι] [DecidableEq �
     (risk : ∀ e∈J,0≤p e ∧ p e≤1/4)
     (ratio : ∀ e∈J,((V e.1∩V e.2).card:ℝ) ≤
       p e*((V e.1).card:ℝ)*(V e.2).card)
-    (local : ∀ e∈J,∑ f∈J.filter (edgeMeets e),p f≤1/4) :
+    (localBudget : ∀ e∈J,∑ f∈J.filter (edgeMeets e),p f≤1/4) :
     ∃ a : ι→β,(∀ i,a i∈V i) ∧ ∀ e∈J,a e.1≠a e.2 := by
   classical
   let Ω := ∀ i : ι, {b // b∈V i}
-  letI : Fintype Ω := Pi.instFintype
+  letI : Fintype Ω := inferInstanceAs (Fintype (∀ i : ι, {b // b∈V i}))
   let X : Finset Ω := univ
   let bad : (ι×ι)→Ω→Prop := fun e a=>(a e.1).val=(a e.2).val
   let N := fun e=>J.filter (edgeMeets e)
@@ -141,7 +141,7 @@ theorem independent_list_local_lemma {ι β : Type*} [Fintype ι] [DecidableEq �
         mul_le_mul_of_nonneg_right (cap e he) (by positivity)
       _ = _ := by ring
   obtain ⟨w,wx,good⟩ := finite_local_lemma_sum J X bad N p xn risk
-    (fun e he=>by simpa [N,filter_filter] using local e he) independence
+    (fun e he=>by simpa [N,filter_filter] using localBudget e he) independence
   exact ⟨fun i=>(w i).val,fun i=>(w i).property,good⟩
 
 end Erdos708
