@@ -48,7 +48,8 @@ private theorem semiprime_real_expansion (T : Finset (ℕ×ℕ)) (s L : ℕ) (K 
     obtain ⟨p,hp⟩ := sn
     have pr : (0:ℝ)<p := by exact_mod_cast (pData p hp).1.pos
     exact lt_of_lt_of_le (by positivity : (0:ℝ)<1/(p:ℝ))
-      (single_le_sum (f:=fun p=>1/(p:ℝ)) (fun _ _=>by positivity) hp)
+      (single_le_sum (f:=fun p : ℕ => 1/(p:ℝ))
+        (fun q _ => div_nonneg zero_le_one (Nat.cast_nonneg q)) hp)
   have first : (L:ℝ)*x/2≤D := by
     dsimp [x,D]
     rw [mul_sum,div_eq_mul_inv _ 2,sum_mul]
@@ -189,8 +190,7 @@ private theorem semiprime_real_expansion (T : Finset (ℕ×ℕ)) (s L : ℕ) (K 
         rw [← mul_div_assoc]
         apply (div_le_iff₀ logp).mpr
         have z := mul_le_mul_of_nonneg_right b (show 0≤(L:ℝ)*x by positivity)
-        linarith only [show 12*((K:ℝ)*(4*B*(L:ℝ)*x))≤((L:ℝ)*x)*Real.log L by
-          convert z using 1 <;> ring]
+        convert div_le_div_of_nonneg_right z (by norm_num : (0:ℝ) ≤ 12) using 1 <;> ring
       linarith only [h,c,a,first,mul_nonneg Lp.le xp.le]
     · have largeX : 1≤x := le_of_lt (lt_of_not_ge small)
       have a := semiprime_hall_large_mass (L:ℝ) x D N Lp largeX nn first second
@@ -200,8 +200,7 @@ private theorem semiprime_real_expansion (T : Finset (ℕ×ℕ)) (s L : ℕ) (K 
         rw [← mul_div_assoc]
         apply (div_le_iff₀ logp).mpr
         have z := mul_le_mul_of_nonneg_right b Lp.le
-        linarith only [show 12*((K:ℝ)*(4*B*(L:ℝ)*x))≤(L:ℝ)*Real.log L by
-          convert z using 1 <;> ring]
+        convert div_le_div_of_nonneg_right z (by norm_num : (0:ℝ) ≤ 12) using 1 <;> ring
       exact h.trans (c.trans a)
   change K*T.card≤(T.biUnion (fun i=>C i.1)).card
   rw [union]

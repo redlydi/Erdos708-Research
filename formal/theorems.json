@@ -9705,10 +9705,14 @@
       "Erdos708.tau_le_rare_repeat_split",
       "Erdos708.large_prime_count_log_le"
     ],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "1b8866a4217fe4c4f3273d186b3a15b7cf0dd4bc",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49269643146"
   },
   {
     "id": "Erdos708.tau_le_four_prime_core_assignment",
@@ -9719,10 +9723,14 @@
     "dependencies": [
       "Erdos708.tau_le_group_composite_repair"
     ],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "1b8866a4217fe4c4f3273d186b3a15b7cf0dd4bc",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49269643146"
   },
   {
     "id": "Erdos708.semiprime_window_expansion",
@@ -9750,10 +9758,14 @@
     "dependencies": [
       "Erdos708.actual_list_conflict_placement"
     ],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "1b8866a4217fe4c4f3273d186b3a15b7cf0dd4bc",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49269643146"
   },
   {
     "id": "Erdos708.tau_le_four_prime_degree",
@@ -9780,10 +9792,14 @@
     "location": "§1 method limitation, universal count and clique lower bounds for arbitrary pair selections",
     "statement": "theorem four_prime_core_clique (P : Finset ℕ) (large : 4 ≤ P.card)\n    (pair : Finset ℕ → Finset ℕ)\n    (choosePair : ∀ Q ∈ P.powersetCard 4, pair Q ⊆ Q ∧ (pair Q).card = 2) :\n    let H := (P.powersetCard 4).image pair\n    P.card * (P.card - 1) ≤ 12 * H.card ∧\n    ∃ p ∈ P, P.card - 1 ≤ 6 * (H.filter (fun e => p ∈ e)).card",
     "dependencies": [],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "1b8866a4217fe4c4f3273d186b3a15b7cf0dd4bc",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49269643146"
   },
   {
     "id": "Erdos708.semiprime_uniform_rate",
@@ -9797,6 +9813,20 @@
       "Erdos708.semiprime_hall_large_mass",
       "Erdos708.prime_count_log_bound",
       "Erdos708.prime_reciprocal_loglog_upper"
+    ],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
+  },
+  {
+    "id": "Erdos708.tau_le_four_prime_real_scale",
+    "lean_file": "Erdos708/FourPrimeRealScale.lean",
+    "source": "reports/01-coverings/four-prime-lll.md",
+    "location": "§3 Theorem C for real scales and ratios, with the prime interval constructed internally",
+    "statement": "theorem tau_le_four_prime_real_scale (C : ℝ) (hc : 1 < C) :\n    ∃ X₀ : ℝ, ∀ (X : ℝ) (A : Finset ℕ) (M s : ℕ),\n      X₀ ≤ X → M ∈ A → (∀ a ∈ A, a ≤ M) →\n      (∀ a ∈ A, ∃ p q r t : ℕ, a = (p*q)*(r*t) ∧\n        ∀ z ∈ ({p,q,r,t} : Finset ℕ), z.Prime ∧ X ≤ z ∧ (z:ℝ) ≤ C*X) →\n      tau A (window s M) ≤ 2*A.card-1",
+    "dependencies": [
+      "Erdos708.tau_le_four_prime_same_scale"
     ],
     "status": "UNVERIFIED",
     "axioms": [],

@@ -147,3 +147,4 @@ import Erdos708.FourPrimeExpansion
 import Erdos708.CoreHall
 import Erdos708.FourPrimeDegree
 import Erdos708.CoreObstruction
+import Erdos708.FourPrimeRealScale

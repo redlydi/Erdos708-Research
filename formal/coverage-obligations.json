@@ -110,9 +110,13 @@
         "Erdos708.lll_incidence_product",
         "Erdos708.lll_kernel_degree_margin",
         "Erdos708.actual_list_conflict_placement",
-        "Erdos708.tau_le_four_prime_list_criterion"
+        "Erdos708.tau_le_four_prime_list_criterion",
+        "Erdos708.tau_le_four_prime_same_scale",
+        "Erdos708.tau_le_four_prime_core_assignment",
+        "Erdos708.core_hall_placement",
+        "Erdos708.four_prime_core_clique"
       ],
-      "remaining": "Lemma B (actual independent list conflicts and product coverage) is kernel checked. Theorem A's semiprime expansion, Hall lists and core placement and Theorem C's same-scale application remain.",
+      "remaining": "Lemma B, Theorem C at integer scales, the clique obstruction, within-core Hall lists with conflict-free placement, and final core accounting are checked. The uniform semiprime estimate and its application to Theorem A still require kernel evidence.",
       "blocker_families": []
     },
     {

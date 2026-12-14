@@ -3,8 +3,6 @@ import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Data.Finset.Powerset
 import Mathlib.Data.Finset.Max
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Linarith
 
 namespace Erdos708
 open Finset
@@ -55,10 +53,10 @@ theorem four_prime_core_clique (P : Finset ℕ) (large : 4 ≤ P.card)
     have h : P.card.choose 4 * 6 = P.card.choose 2 * (P.card-2).choose 2 :=
       Nat.choose_mul large (show 2 ≤ 4 by decide)
     calc
-      _ = (P.card.choose 4 * 6)*2 := by rw [h]; ring
+      _ = (P.card.choose 4 * 6)*2 := by rw [h]; ac_rfl
       _ ≤ (H.card * (P.card-2).choose 2 * 6)*2 :=
         Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ cover)
-      _ = _ := by ring
+      _ = _ := by rw [show (12:ℕ) = 6*2 by decide]; ac_rfl
   let deg := fun p => (H.filter (fun e => p ∈ e)).card
   obtain ⟨p,hp,top⟩ := exists_max_image P deg (card_pos.mp (by omega))
   have inc : 2 * H.card ≤ P.card * deg p := by
@@ -75,6 +73,10 @@ theorem four_prime_core_clique (P : Finset ℕ) (large : 4 ≤ P.card)
   refine ⟨edges,p,hp,?_⟩
   change P.card - 1 ≤ 6 * deg p
   apply Nat.le_of_mul_le_mul_left _ (show 0 < P.card by omega)
-  nlinarith only [inc,edges]
+  calc
+    _ ≤ 12 * H.card := edges
+    _ = 6 * (2 * H.card) := by rw [← Nat.mul_assoc]
+    _ ≤ 6 * (P.card * deg p) := Nat.mul_le_mul_left _ inc
+    _ = _ := Nat.mul_left_comm _ _ _
 
 end Erdos708
