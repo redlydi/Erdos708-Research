@@ -1,3 +1,4 @@
+import Erdos708.SignedWindow
 import Erdos708.LowerGrowthCriterion
 
 namespace Erdos708
@@ -175,5 +176,32 @@ theorem H_le_signed_joint_correction {A : Finset ℕ} {M W : ℕ}
       (((K.filter (fun i=>point i=b)).card:ℝ)-1))
   rw [sum_sub_distrib,sum_sub_distrib,partr,sum_const,nsmul_eq_mul,mul_one]
   linarith only [bound,sr]
+
+
+/-- The lower-growth residual estimate also applies to every integer
+window by using a positive translated representative, with the actual
+collision sum at that representative. -/
+theorem signedH_lower_growth_asymptotic (ε : ℝ) (eps : 0 < ε) :
+    ∃ c : ℝ, 0 < c ∧ ∃ N : ℕ, ∀ (A : Finset ℕ) (M : ℕ) (x : ℤ),
+      N ≤ A.card →
+      (∀ a ∈ A, 0 < a ∧ a ≤ M) →
+      (A.card : ℝ)^(1+ε) ≤ M →
+      ((signedH M A (signedWindow x M) : ℝ) ≤ 2*A.card) ∨
+      ∃ s W : ℕ, ∃ slots : ExtractedSlots A M W,
+        ∃ U ⊆ (A ×ˢ (univ : Finset Bool)).filter
+          (fun i => 2≤(slotLabel slots i).primeFactors.card),
+          (∀ h, (U.filter (fun i=>slotLabel slots i=h)).card≤(exactList s M h).card) ∧
+          (signedH M A (signedWindow x M) : ℝ) ≤
+            2*A.card + 336*(A.card : ℝ)^(1-c) +
+              2*longCollisionMass slots s U * (Nat.log 2 M : ℝ) := by
+  obtain ⟨c,cp,N,h⟩ := H_lower_growth_asymptotic ε eps
+  refine ⟨c,cp,N,?_⟩
+  intro A M x size bounds large
+  obtain ⟨s,hs⟩ := signedH_le_positive_window A M x bounds
+  have hsr : (signedH M A (signedWindow x M):ℝ) ≤ H M A (window s M) := by
+    exact_mod_cast hs
+  rcases h A M s size bounds large with small | ⟨W,slots,U,us,fits,est⟩
+  · exact Or.inl (hsr.trans small)
+  · exact Or.inr ⟨s,W,slots,U,us,fits,hsr.trans est⟩
 
 end Erdos708
