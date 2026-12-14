@@ -345,5 +345,140 @@ theorem profile_smooth_rankin (S : Finset ℕ) (M : ℕ) (σ : ℝ)
     _ = (M:ℝ)^σ*(∑ n∈D, (n:ℝ)^(-σ)) := by rw [mul_sum]
     _ ≤ _ := mul_le_mul_of_nonneg_left (sumW.trans euler) (Real.rpow_nonneg (Nat.cast_nonneg _) _)
 
+
+set_option maxHeartbeats 3000000 in
+/-- The truncated profile comparison of Theorem 5. The profile encoding
+g is the actual S-part; the identity for small profiles is supplied by
+finite Mobius inversion. Boundary witnesses are charged only once,
+independently of the magnitude of the shift. -/
+theorem profile_truncated_comparison (S : Finset ℕ) (M s : ℕ)
+    (mp : 0<M) (g : ℕ→ℕ) (f coeff : ℕ→ℝ)
+    (gp : ∀ b, 0<b → 0<g b)
+    (gd : ∀ b, g b∣b)
+    (gs : ∀ b, (g b).primeFactors⊆S)
+    (equiv : ∀ b d, 0<b → d∈profileSmoothPrefix S M → (d∣g b ↔ d∣b))
+    (f0 : ∀ n, 0≤f n) (f1 : ∀ n, f n≤1)
+    (exactSmall : ∀ v, 0<v → v≤M → v.primeFactors⊆S →
+      f v = ∑ d∈profileSmoothPrefix S M, if d∣v then coeff d else 0) :
+    |(∑ b∈window 0 M,f (g b))-(∑ b∈window s M,f (g b))| ≤
+      (∑ d∈profileSmoothPrefix S M, |coeff d|) +
+      ∑ m∈profileSmoothBoundary S M,
+        (1+∑ d∈profileSmoothPrefix S M, if d∣m then |coeff d| else 0) := by
+  classical
+  let D := profileSmoothPrefix S M
+  let B := profileSmoothBoundary S M
+  let L := fun b => ∑ d∈D, if d∣g b then coeff d else 0
+  let C := fun m => (1:ℝ)+∑ d∈D, if d∣m then |coeff d| else 0
+  have C0 (m : ℕ) : 0≤C m := by
+    dsimp [C]
+    have z : 0≤∑ d∈D, if d∣m then |coeff d| else 0 :=
+      sum_nonneg fun d _ => by split <;> positivity
+    linarith only [z]
+  have source (b : ℕ) (hb : b∈window 0 M) : f (g b)=L b := by
+    have bp := (mem_Ioc.mp hb).1
+    have bm := (mem_Ioc.mp hb).2
+    exact exactSmall (g b) (gp b bp) ((Nat.le_of_dvd bp (gd b)).trans bm) (gs b)
+  have err (b : ℕ) (bp : 0<b) :
+      |L b-f (g b)|≤∑ m∈B, if m∣b then C m else 0 := by
+    by_cases small : g b≤M
+    · rw [show f (g b)=L b from exactSmall _ (gp b bp) small (gs b),sub_self,abs_zero]
+      exact sum_nonneg fun m _ => by split <;> first | exact C0 m | exact le_rfl
+    have large : M<g b := lt_of_not_ge small
+    obtain ⟨m,hm,_,mv⟩ := profile_boundary_extension S M (g b) 1
+      (gp b bp) (gs b) (one_dvd _) mp.le large
+    have one : (1:ℝ)≤∑ m∈B, if m∣b then 1 else 0 := by
+      have h := single_le_sum
+        (f:=fun m : ℕ => if m∣b then (1:ℝ) else 0)
+        (fun m _ => by split <;> norm_num) hm
+      simpa only [if_pos (mv.trans (gd b))] using h
+    let W := fun m d : ℕ => if m∣b ∧ d∣m then |coeff d| else 0
+    have point (d : ℕ) (hd : d∈D) :
+        (if d∣g b then |coeff d| else 0)≤∑ m∈B,W m d := by
+      by_cases dv : d∣g b
+      · obtain ⟨m,hm,dm,mv⟩ := profile_boundary_extension S M (g b) d
+          (gp b bp) (gs b) dv (mem_Icc.mp (mem_filter.mp hd).1).2 large
+        rw [if_pos dv]
+        have h := single_le_sum (f:=fun m=>W m d)
+          (fun m _ => by dsimp [W]; split <;> positivity) hm
+        simpa only [W,if_pos ⟨mv.trans (gd b),dm⟩] using h
+      · rw [if_neg dv]
+        exact sum_nonneg fun m _ => by dsimp [W]; split <;> positivity
+    have h := sum_le_sum point
+    rw [sum_comm] at h
+    have weighted :
+        (∑ d∈D, if d∣g b then |coeff d| else 0) ≤
+        ∑ m∈B, if m∣b then (∑ d∈D, if d∣m then |coeff d| else 0) else 0 := by
+      refine h.trans_eq (sum_congr rfl ?_)
+      intro m _
+      by_cases dv : m∣b <;> simp [W,dv]
+    have triangle : |L b|≤∑ d∈D, if d∣g b then |coeff d| else 0 := by
+      dsimp [L]
+      refine (abs_sum_le_sum_abs _ _).trans_eq (sum_congr rfl ?_)
+      intro d _
+      by_cases dv : d∣g b <;> simp [dv]
+    have comb :
+        (∑ m∈B, if m∣b then C m else 0) =
+          (∑ m∈B, if m∣b then (1:ℝ) else 0) +
+          ∑ m∈B, if m∣b then (∑ d∈D, if d∣m then |coeff d| else 0) else 0 := by
+      rw [← sum_add_distrib]
+      apply sum_congr rfl
+      intro m _
+      by_cases dv : m∣b <;> simp [C,dv]
+    rw [comb]
+    have z := abs_sub_le (L b) 0 (f (g b))
+    rw [sub_zero,zero_sub,abs_neg,abs_of_nonneg (f0 _)] at z
+    linarith only [triangle,weighted,one,z,f1 (g b)]
+  have expand (J : Finset ℕ) (pos : ∀ b∈J, 0<b) :
+      (∑ b∈J,L b)=∑ d∈D, coeff d*(countLevel J d:ℝ) := by
+    dsimp only [L]
+    rw [sum_comm]
+    apply sum_congr rfl
+    intro d hd
+    rw [sum_congr rfl (fun b hb => by rw [equiv b d (pos b hb) hd]),← sum_filter]
+    simp [countLevel,mul_comm]
+  have drift : |(∑ b∈window 0 M,L b)-(∑ b∈window s M,L b)| ≤
+      ∑ d∈D, |coeff d| := by
+    rw [expand _ (fun b hb=>(mem_Ioc.mp hb).1),
+      expand _ (fun b hb=>Nat.zero_lt_of_lt (mem_Ioc.mp hb).1),← sum_sub_distrib]
+    refine (abs_sum_le_sum_abs _ _).trans (sum_le_sum ?_)
+    intro d hd
+    have dp : 0<d := (mem_Icc.mp (mem_filter.mp hd).1).1
+    have c0 : countLevel (window 0 M) d=M/d := by
+      rw [countLevel_window 0 M d dp]
+      simp
+    obtain ⟨lo,hi⟩ := countLevel_window_error s M d dp
+    have loR : ((M/d:ℕ):ℝ)≤countLevel (window s M) d := by exact_mod_cast lo
+    have hiR : (countLevel (window s M) d:ℝ)≤((M/d:ℕ):ℝ)+1 := by exact_mod_cast hi
+    rw [← mul_sub,abs_mul,c0]
+    have bd : |((M/d:ℕ):ℝ)-(countLevel (window s M) d:ℝ)|≤1 := by
+      rw [abs_le]
+      constructor <;> linarith only [loR,hiR]
+    simpa using mul_le_mul_of_nonneg_left bd (abs_nonneg (coeff d))
+  have errorSum : |(∑ b∈window s M,L b)-(∑ b∈window s M,f (g b))| ≤
+      ∑ m∈B,C m := by
+    rw [← sum_sub_distrib]
+    calc
+      _ ≤ ∑ b∈window s M, |L b-f (g b)| := abs_sum_le_sum_abs _ _
+      _ ≤ ∑ b∈window s M,∑ m∈B,if m∣b then C m else 0 :=
+        sum_le_sum fun b hb => err b (Nat.zero_lt_of_lt (mem_Ioc.mp hb).1)
+      _ = ∑ m∈B,C m*(countLevel (window s M) m:ℝ) := by
+        rw [sum_comm]
+        apply sum_congr rfl
+        intro m _
+        rw [← sum_filter]
+        simp [countLevel,mul_comm]
+      _ ≤ _ := by
+        apply sum_le_sum
+        intro m hm
+        have big : M<m := (mem_filter.mp hm).2
+        have cap := (countLevel_window_error s M m (by omega)).2
+        rw [Nat.div_eq_of_lt big,zero_add] at cap
+        have h : (countLevel (window s M) m:ℝ)≤1 := by exact_mod_cast cap
+        simpa using mul_le_mul_of_nonneg_left h (C0 m)
+  rw [sum_congr rfl source]
+  have z := abs_sub_le (∑ b∈window 0 M,L b) (∑ b∈window s M,L b)
+    (∑ b∈window s M,f (g b))
+  exact z.trans (add_le_add drift errorSum)
+
 end
 end Erdos708

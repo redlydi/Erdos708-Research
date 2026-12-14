@@ -10150,5 +10150,21 @@
     "axioms": [],
     "commit": null,
     "ci_run": null
+  },
+  {
+    "id": "Erdos708.profile_truncated_comparison",
+    "lean_file": "Erdos708/ProfileMatching.lean",
+    "source": "reports/01-coverings/erdos708-interval-transport.md",
+    "location": "§5 Theorem 5, truncated profile comparison conditional on exact finite inversion",
+    "statement": "theorem profile_truncated_comparison (S : Finset ℕ) (M s : ℕ)\n    (mp : 0<M) (g : ℕ→ℕ) (f coeff : ℕ→ℝ)\n    (gp : ∀ b, 0<b → 0<g b)\n    (gd : ∀ b, g b∣b)\n    (gs : ∀ b, (g b).primeFactors⊆S)\n    (equiv : ∀ b d, 0<b → d∈profileSmoothPrefix S M → (d∣g b ↔ d∣b))\n    (f0 : ∀ n, 0≤f n) (f1 : ∀ n, f n≤1)\n    (exactSmall : ∀ v, 0<v → v≤M → v.primeFactors⊆S →\n      f v = ∑ d∈profileSmoothPrefix S M, if d∣v then coeff d else 0) :\n    |(∑ b∈window 0 M,f (g b))-(∑ b∈window s M,f (g b))| ≤\n      (∑ d∈profileSmoothPrefix S M, |coeff d|) +\n      ∑ m∈profileSmoothBoundary S M,\n        (1+∑ d∈profileSmoothPrefix S M, if d∣m then |coeff d| else 0)",
+    "dependencies": [
+      "Erdos708.profile_boundary_extension",
+      "Erdos708.countLevel_window",
+      "Erdos708.countLevel_window_error"
+    ],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
   }
 ]
