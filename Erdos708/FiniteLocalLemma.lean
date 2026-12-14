@@ -4,12 +4,14 @@ namespace Erdos708
 open Finset
 
 noncomputable def avoidEvents {E Ω : Type*} (X : Finset Ω)
-    (bad : E → Ω → Prop) (T : Finset E) : Finset Ω :=
-  X.filter (fun w => ∀ j∈T, ¬bad j w)
+    (bad : E → Ω → Prop) (T : Finset E) : Finset Ω := by
+  classical
+  exact X.filter (fun w => ∀ j∈T, ¬bad j w)
 
 noncomputable def badAmong {E Ω : Type*} (X : Finset Ω)
-    (bad : E → Ω → Prop) (T : Finset E) (i : E) : Finset Ω :=
-  (avoidEvents X bad T).filter (bad i)
+    (bad : E → Ω → Prop) (T : Finset E) (i : E) : Finset Ω := by
+  classical
+  exact (avoidEvents X bad T).filter (bad i)
 
 private theorem avoid_mono {E Ω : Type*} (X : Finset Ω)
     (bad : E → Ω → Prop) {U T : Finset E} (h : U⊆T) :
@@ -98,7 +100,10 @@ theorem finite_local_lemma_sum {E Ω : Type*} [DecidableEq E] [DecidableEq Ω]
       let V := T ∩ neighbors i
       have ut : U⊆T := sdiff_subset
       have vt : V⊆T := inter_subset_left
-      have un : Disjoint U (neighbors i) := disjoint_sdiff_left
+      have un : Disjoint U (neighbors i) := by
+        apply disjoint_left.mpr
+        intro j hj hn
+        exact (mem_sdiff.mp hj).2 hn
       have b := indep i ij U (ut.trans tj) (fun hu=>it (ut hu)) un
       have mono : badAmong X bad T i ⊆ badAmong X bad U i :=
         filter_subset_filter _ (avoid_mono X bad ut)
@@ -107,9 +112,8 @@ theorem finite_local_lemma_sum {E Ω : Type*} [DecidableEq E] [DecidableEq Ω]
       by_cases ve : V.Nonempty
       · have uc : U.card<n := by
           obtain ⟨j,hj⟩ := ve
-          have h : U⊂T := by
-            apply ssubset_iff_subset_ne.mpr
-            refine ⟨ut,?_⟩
+          have h : U ⊂ T := by
+            refine lt_of_le_of_ne ut ?_
             intro e
             have ju : j∈U := e.symm ▸ (mem_inter.mp hj).1
             exact (mem_sdiff.mp ju).2 (mem_inter.mp hj).2
