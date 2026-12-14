@@ -94,7 +94,7 @@ private theorem ordered_node (P : Finset ℕ) (x : ℕ → ℝ) (R c m s d : ℝ
       have hr : -s≠d → c+x i≤R := by
         intro hn
         have e : s=d := by
-          rcases hs with h|h <;> rcases hd with k|k <;> linarith
+          rcases hs with h|h <;> rcases hd with k|k <;> first | linarith only [h,k] | exact (hn (by linarith only [h,k])).elim
         have h : c+m≤R := le_of_not_gt (fun h=>stop ⟨e,h⟩)
         linarith
       have sn : -s=1 ∨ -s= -1 := by rcases hs with h|h <;> simp [h]
