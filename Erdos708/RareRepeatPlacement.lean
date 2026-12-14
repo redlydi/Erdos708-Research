@@ -68,7 +68,9 @@ theorem reserved_multiple_collision (s M h k b : ℕ)
     nlinarith only [gcd]
   change ((X∩Y).card:ℝ)≤_
   calc
-    _ ≤ 2*(M:ℝ)/(h.lcm k) := by linarith
+    _ ≤ 2*(M:ℝ)/(h.lcm k) := by
+      rw [mul_div_assoc]
+      linarith only [cr,div,one]
     _ = _ := e
     _ ≤ (8*(h.gcd k:ℝ)/M)*X.card*Y.card := by
       rw [mul_assoc]
@@ -130,17 +132,21 @@ theorem rare_repeat_placement {ι : Type*} [Fintype ι] [LinearOrder ι]
       · exact Prod.ext (e1.trans f1.symm) (by simpa [other,e1,f1] using same)
       · have fn : f.1≠i := fun eq=>fl.ne (eq.trans f2.symm)
         have eq : e.2=f.1 := by simpa [other,e1,fn] using same
-        exact False.elim ((e1 ▸ el).not_ge (eq.symm ▸ (f2 ▸ fl).le))
+        have h₁ : i < e.2 := by simpa only [e1] using el
+         have h₂ : f.1 < i := by simpa only [f2] using fl
+         exact False.elim ((not_lt_of_ge h₁.le) (eq ▸ h₂))
       · have en : e.1≠i := fun eq=>el.ne (eq.trans e2.symm)
         have eq : e.1=f.2 := by simpa [other,en,f1] using same
-        exact False.elim ((f1 ▸ fl).not_ge (eq ▸ (e2 ▸ el).le))
+        have h₁ : i < f.2 := by simpa only [f1] using fl
+         have h₂ : e.1 < i := by simpa only [e2] using el
+         exact False.elim ((not_lt_of_ge h₁.le) (eq ▸ h₂))
       · have en : e.1≠i := fun eq=>el.ne (eq.trans e2.symm)
         have fn : f.1≠i := fun eq=>fl.ne (eq.trans f2.symm)
         exact Prod.ext (by simpa [other,en,fn] using same) (e2.trans f2.symm)
     change ∑ e∈E,p e≤_
     calc
       _ = ∑ e∈E,p (i,other e) := sum_congr rfl eqRisk
-      _ = ∑ j∈E.image other,p (i,j) := (sum_image inj).symm
+      _ = ∑ j∈E.image other,p (i,j) := (sum_image (f:=fun j=>p (i,j)) inj).symm
       _ ≤ ∑ j∈R,p (i,j) := sum_le_sum_of_subset_of_nonneg maps (fun j _ _=>nn _)
       _ ≤ _ := budget i
   have risk (e : ι×ι) (he : e∈J) : 0≤p e ∧ p e≤1/4 := by
@@ -160,7 +166,7 @@ theorem rare_repeat_placement {ι : Type*} [Fintype ι] [LinearOrder ι]
       · exact mem_union_right _ (mem_filter.mpr ⟨fj,Or.inl h.symm⟩)
       · exact mem_union_right _ (mem_filter.mpr ⟨fj,Or.inr h.symm⟩)
     have sub := sum_le_sum_of_subset_of_nonneg inc (fun f _ _=>nn f)
-    have un := sum_union_inter (s:=L) (t:=R) (f:=p)
+    have un := sum_union_inter (s₁:=L) (s₂:=R) (f:=p)
     have nonneg : 0≤∑ f∈L∩R,p f := sum_nonneg (fun f _=>nn f)
     linarith only [sub,un,nonneg,incident e.1,incident e.2]
   have ratio (e : ι×ι) (he : e∈J) :
@@ -175,16 +181,18 @@ theorem rare_repeat_placement {ι : Type*} [Fintype ι] [LinearOrder ι]
       (bounds e.1).2 (bounds e.2).2 short
   have ne (i : ι) : (V i).Nonempty := by
     have h := reserved_multiple_list_lower s M (label i) b (bounds i).1 (bounds i).2
-    have pos : (0:ℝ)<(V i).card := (by positivity : (0:ℝ)<(M:ℝ)/(2*label i)).trans_le h
+    have li : (0:ℝ)<label i := by exact_mod_cast (bounds i).1
+    have pos : (0:ℝ)<(V i).card := (div_pos mr (mul_pos (by norm_num) li)).trans_le h
     exact card_pos.mp (by exact_mod_cast pos)
   obtain ⟨a,place,free⟩ := independent_list_local_lemma V J ne
     (fun e he=>(mem_filter.mp he).2.1.ne) p risk ratio localBudget
   refine ⟨a,place,?_⟩
   intro i j ij eq
-  by_contra no
+  change (label i).gcd (label j)=1
+  apply Classical.byContradiction
+  intro no
   have gt : 1<(label i).gcd (label j) := by
     have gp := Nat.gcd_pos_of_pos_left (label j) (bounds i).1
-    change (label i).gcd (label j)≠1 at no
     omega
   rcases lt_or_gt_of_ne ij with h|h
   · exact free (i,j) (mem_filter.mpr ⟨by simp,h,gt⟩) eq

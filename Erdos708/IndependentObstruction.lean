@@ -33,7 +33,7 @@ private theorem obstruction_row_bounds {P : Finset ℕ} {T d : ℕ}
     rw [pow_two] at bad
     rw [← Nat.mul_assoc] at h
     omega
-  exact ⟨pp,by omega,lower,upper,small⟩
+  exact ⟨pp,lt_of_le_of_lt (Nat.zero_le _) lo,lower,upper,small⟩
 
 /-- The large prime is uniquely identifiable in each source integer.
 Thus the indexed rows are distinct integers, not a multiset of modules. -/
