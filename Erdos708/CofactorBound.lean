@@ -1,6 +1,5 @@
 import Erdos708.CofactorPlacement
 import Erdos708.GroupCompositeRepair
-import Erdos708.Cubic
 
 namespace Erdos708
 open Finset
@@ -30,10 +29,7 @@ private theorem cofactor_gap (f : ℕ → ℕ) (k a : ℕ) :
 
 private theorem cofactor_reserve (U : Finset ℕ) (M s m : ℕ)
     (bounds : ∀ a ∈ U, 0 < a ∧ a ≤ M) (size : U.card ≤ m) :
-    ∃ F ⊆ window s M, U.prod id ∣ F.prod id ∧ F.card ≤ (2*m+1)^3 := by
-  by_cases ne : U.Nonempty
-  swap
-  · exact ⟨∅,empty_subset _,by simp [not_nonempty_iff_eq_empty.mp ne],by simp⟩
+    ∃ F ⊆ window s M, U.prod id ∣ F.prod id ∧ F.card ≤ 16*m^2 := by
   have whole : Admissible U (window s M) :=
     admissible_of_covers (fun a ha => (bounds a ha).1.ne')
       (fun _ hb => (Nat.zero_lt_of_lt (mem_Ioc.mp hb).1).ne')
@@ -44,12 +40,8 @@ private theorem cofactor_reserve (U : Finset ℕ) (M s m : ℕ)
   refine ⟨F,sub,div,?_⟩
   change F.card = tau U (window s M) at card
   rw [card]
-  by_cases large : (2*U.card-1)^3 ≤ M
-  · refine (tau_le_two_sub_one_of_cube U M s ne bounds large).trans ?_
-    exact le_trans (show 2*U.card-1 ≤ 2*m+1 by omega)
-      (Nat.le_self_pow (by decide : 3 ≠ 0) _)
-  · exact (tau_le_H s bounds).trans ((H_le_window_length s bounds).trans
-      ((le_of_not_ge large).trans (Nat.pow_le_pow_left (by omega) 3)))
+  exact (tau_le_small_group_square U M s bounds).trans
+    (Nat.mul_le_mul_left 16 (Nat.pow_le_pow_left size 2))
 
 set_option maxHeartbeats 4000000 in
 /-- REPORT §1 Theorem 1. No growth assumption on M/d. All small groups
@@ -63,7 +55,7 @@ theorem tau_le_bounded_cofactor_groups (k : ℕ) :
       tau A (window s M) ≤ 2*A.card+C := by
   classical
   choose N place using bounded_cofactor_placement k
-  let cost := fun z : ℕ => (2*(k*z)+1)^3
+  let cost := fun z : ℕ => 16*(k*z)^2
   obtain ⟨B,gap⟩ := cofactor_gap (fun z => N (cost z)) k 1
   refine ⟨cost B,?_⟩
   intro A G M s d p r bounds sub groups prime split small
@@ -150,8 +142,8 @@ theorem tau_le_bounded_cofactor_groups (k : ℕ) :
     have h : R.card + G.card = A.card := card_sdiff_add_card_eq_card sub
     have := card_le_card tg
     omega
-  have cb : F.card ≤ cost B := fc.trans (Nat.pow_le_pow_left
-    (Nat.add_le_add_right (Nat.mul_le_mul_left _ (Nat.mul_le_mul_left k zb)) _) _)
+  have cb : F.card ≤ cost B := fc.trans (Nat.mul_le_mul_left 16
+    (Nat.pow_le_pow_left (Nat.mul_le_mul_left k zb) 2))
   rw [card_union_of_disjoint dis,wc]
   simp only [P,List.length_append,List.length_map,length_toList]
   omega

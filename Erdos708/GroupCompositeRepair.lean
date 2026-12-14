@@ -314,4 +314,89 @@ theorem tau_le_prime_completion (A F : Finset ℕ) (s M : ℕ) (P : List ℕ)
     (fun p hp => ⟨(prime p hp).pos,Or.inr (Or.inl (prime p hp))⟩)
   exact (Nat.sInf_le (s := sizes (window s M) (Admissible A)) ⟨B,bi,bd,rfl⟩).trans bc
 
+private theorem short_block_list (a M k : ℕ) (ap : 0 < a) (am : a ≤ M) (kk : k*k ≤ M) :
+    ∃ R : List ℕ, R.prod = a ∧ R.length ≤ 3 ∧
+      ∀ q ∈ R, 0 < q ∧ (q.Prime ∨ k*q ≤ M) := by
+  classical
+  let good := fun q : ℕ => 0 < q ∧ (q.Prime ∨ k*q ≤ M)
+  let P := fun n : ℕ => ∃ R : List ℕ, R.prod = a ∧ (∀ q ∈ R, good q) ∧ R.length = n
+  have ex : ∃ n, P n := by
+    refine ⟨_,a.primeFactorsList,Nat.prod_primeFactorsList ap.ne',?_,rfl⟩
+    intro q hq
+    have pr := Nat.prime_of_mem_primeFactorsList hq
+    exact ⟨pr.pos,Or.inl pr⟩
+  obtain ⟨R,prodR,hR,len⟩ := Nat.find_spec ex
+  refine ⟨R,prodR,?_,hR⟩
+  have minimal (S : List ℕ) (eq : S.prod = a) (hs : ∀ q ∈ S, good q) :
+      R.length ≤ S.length := len.le.trans (Nat.find_min' ex ⟨S,eq,hs,rfl⟩)
+  match R with
+  | [] | [_] | [_,_] | [_,_,_] => simp
+  | x::y::u::v::L =>
+    simp only [List.prod_cons] at prodR
+    simp only [List.forall_mem_cons] at hR
+    obtain ⟨hx,hy,hu,hv,hl⟩ := hR
+    have first : M < k*(x*y) := by
+      by_contra! h
+      have l := minimal ((x*y)::u::v::L)
+        (by simp only [List.prod_cons]; rw [← prodR]; ac_rfl)
+        (by simp only [List.forall_mem_cons]; exact ⟨⟨Nat.mul_pos hx.1 hy.1,Or.inr h⟩,hu,hv,hl⟩)
+      simp at l
+    have second : M < k*(u*v) := by
+      by_contra! h
+      have l := minimal (x::y::(u*v)::L)
+        (by simp only [List.prod_cons]; rw [← prodR]; ac_rfl)
+        (by simp only [List.forall_mem_cons]; exact ⟨hx,hy,⟨Nat.mul_pos hu.1 hv.1,Or.inr h⟩,hl⟩)
+      simp at l
+    have xy : (x*y)*(u*v) ≤ M := by
+      have dvd : (x*y)*(u*v) ∣ a := ⟨L.prod,by rw [← prodR]; ac_rfl⟩
+      exact (Nat.le_of_dvd ap dvd).trans am
+    have bad : M*M < M*M := by
+      calc
+        _ < (k*(x*y))*(k*(u*v)) := Nat.mul_lt_mul_of_lt_of_lt first second
+        _ = k*k*((x*y)*(u*v)) := by ac_rfl
+        _ ≤ _ := Nat.mul_le_mul kk xy
+    exact (lt_irrefl _ bad).elim
+
+private theorem short_block_family (A : Finset ℕ) (M k : ℕ)
+    (bounds : ∀ a ∈ A, 0 < a ∧ a ≤ M) (kk : k*k ≤ M) :
+    ∃ R : List ℕ, R.prod = A.prod id ∧ R.length ≤ 3*A.card ∧
+      ∀ q ∈ R, 0 < q ∧ (q.Prime ∨ k*q ≤ M) := by
+  induction A using Finset.induction_on with
+  | empty => exact ⟨[],by simp,by simp,by simp⟩
+  | @insert a A ha ih =>
+    obtain ⟨ap,am⟩ := bounds a (mem_insert_self ..)
+    obtain ⟨R,e,l,g⟩ := short_block_list a M k ap am kk
+    obtain ⟨S,f,m,h⟩ := ih (fun b hb => bounds b (mem_insert_of_mem hb))
+    refine ⟨R++S,by rw [List.prod_append,e,f,prod_insert ha]; rfl,?_,?_⟩
+    · rw [List.length_append,card_insert_of_not_mem ha]
+      omega
+    · intro q hq
+      exact (List.mem_append.mp hq).elim (g q) (h q)
+
+/-- REPORT §1 small-group bound. Three blocks per source suffice above
+the square threshold. Below it the whole interval is affordable. -/
+theorem tau_le_small_group_square (A : Finset ℕ) (M s : ℕ)
+    (bounds : ∀ a ∈ A, 0 < a ∧ a ≤ M) :
+    tau A (window s M) ≤ 16*A.card^2 := by
+  let k := 4*A.card
+  have sq : k*k = 16*A.card^2 := by unfold k; rw [show (16:ℕ) = 4*4 by decide,pow_two]; ac_rfl
+  by_cases kk : k*k ≤ M
+  swap
+  · exact (tau_le_H s bounds).trans ((H_le_window_length s bounds).trans (by omega))
+  obtain ⟨R,eq,len,good⟩ := short_block_family A M k bounds kk
+  have pos : ∀ b ∈ window s M, b ≠ 0 :=
+    fun b hb => (Nat.zero_lt_of_lt (mem_Ioc.mp hb).1).ne'
+  have ap : ∀ a ∈ A, a ≠ 0 := fun a ha => (bounds a ha).1.ne'
+  have whole := admissible_of_covers ap pos (fun a ha => (bounds a ha).2)
+    (whole_window_covers s bounds)
+  obtain ⟨B,bi,_,bc,bd⟩ := group_repair_budget (window s M) (A.prod id) k
+    pos (prod_ne_zero_iff.mpr ap) whole R ∅ (empty_subset _)
+    (by simp only [card_empty]; dsimp [k]; omega) (by simp [eq]) (by
+      intro q hq
+      obtain ⟨qp,h⟩ := good q hq
+      exact ⟨qp,Or.inr (h.imp_right (interval_multiple_capacity s M q k qp))⟩)
+  refine (Nat.sInf_le (s := sizes (window s M) (Admissible A)) ⟨B,bi,bd,rfl⟩).trans (bc.trans ?_)
+  rw [← sq]
+  exact Nat.le_mul_self k
+
 end Erdos708

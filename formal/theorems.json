@@ -9918,9 +9918,25 @@
     "dependencies": [
       "Erdos708.bounded_cofactor_placement",
       "Erdos708.tau_le_prime_completion",
-      "Erdos708.tau_le_two_sub_one_of_cube",
+      "Erdos708.tau_le_small_group_square",
+      "Erdos708.admissible_of_covers",
+      "Erdos708.whole_window_covers"
+    ],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
+  },
+  {
+    "id": "Erdos708.tau_le_small_group_square",
+    "lean_file": "Erdos708/GroupCompositeRepair.lean",
+    "source": "reports/01-coverings/REPORT.md",
+    "location": "§1 Small groups, uniform 16m² reserve via a shortest eligible block list",
+    "statement": "theorem tau_le_small_group_square (A : Finset ℕ) (M s : ℕ)\n    (bounds : ∀ a ∈ A, 0 < a ∧ a ≤ M) :\n    tau A (window s M) ≤ 16*A.card^2",
+    "dependencies": [
       "Erdos708.tau_le_H",
       "Erdos708.H_le_window_length",
+      "Erdos708.interval_multiple_capacity",
       "Erdos708.admissible_of_covers",
       "Erdos708.whole_window_covers"
     ],
