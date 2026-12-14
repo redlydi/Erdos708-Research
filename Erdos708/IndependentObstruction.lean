@@ -16,7 +16,8 @@ private theorem obstruction_row_bounds {P : Finset ℕ} {T d : ℕ}
     (dp : 0<d) (prime : ∀ p∈P,p.Prime)
     (large : ∀ p∈P,T<p^2)
     (i : Σ _ : ℕ,ℕ) (hi : i∈obstructionRows P T d) :
-    i.1.Prime ∧ 0<i.2 ∧ T/2<i.1*d*i.2 ∧ i.1*d*i.2≤T ∧ d*i.2<i.1 := by
+    Nat.Prime i.1 ∧ (0 < i.2) ∧ (T / 2 < i.1 * d * i.2) ∧
+      (i.1 * d * i.2 ≤ T) ∧ (d * i.2 < i.1) := by
   obtain ⟨ip,iu⟩ := mem_sigma.mp hi
   obtain ⟨lo,up⟩ := mem_Ioc.mp iu
   have pp := prime i.1 ip
@@ -117,9 +118,9 @@ theorem obstruction_row_split (P : Finset ℕ) (T d : ℕ)
     (dp : 0<d) (prime : ∀ p∈P,p.Prime)
     (large : ∀ p∈P,T<p^2)
     (i : Σ _ : ℕ,ℕ) (hi : i∈obstructionRows P T d) :
-    i.1.Prime ∧ d∣d*i.2 ∧ d*i.2<i.1 ∧
-      i.1*(d*i.2)∈obstructionSource P T d ∧
-      T/2<i.1*(d*i.2) ∧ i.1*(d*i.2)≤T := by
+    Nat.Prime i.1 ∧ (d ∣ d * i.2) ∧ (d * i.2 < i.1) ∧
+      (i.1 * (d * i.2) ∈ obstructionSource P T d) ∧
+      (T / 2 < i.1 * (d * i.2)) ∧ (i.1 * (d * i.2) ≤ T) := by
   obtain ⟨ip,iu,lo,up,small⟩ := obstruction_row_bounds dp prime large i hi
   exact ⟨ip,dvd_mul_right _ _,small,mem_image.mpr ⟨i,hi,by ring⟩,
     by simpa [Nat.mul_assoc] using lo,by simpa [Nat.mul_assoc] using up⟩
