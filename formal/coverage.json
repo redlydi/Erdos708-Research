@@ -201,9 +201,13 @@
       "Erdos708.tau_le_rare_repeat_cover",
       "Erdos708.independent_group_correction_lower",
       "Erdos708.tau_le_rare_repeat_split",
-      "Erdos708.obstruction_balanced_split"
+      "Erdos708.obstruction_balanced_split",
+      "Erdos708.tau_le_rare_repeat_power_saving",
+      "Erdos708.tau_le_rare_repeat_squares",
+      "Erdos708.obstruction_actual_expectation",
+      "Erdos708.group_prime_level_deficit"
     ],
-    "limitations": "The actual rare-repeat placement and source split, the actual uniform expectation with common levels, and isolation of the large prime in every balanced split are now checked, in addition to the finite deficit and composite-repair results. Remaining: kernel verification of the power-saving and square corollaries, the actual arithmetic bank and the explicit original prime-band asymptotic obstruction, followed by source-level semantic audit. No promotion before successful aggregate build."
+    "limitations": "The exact prime valuation deficit, actual bank and expected correction, rare-repeat placement and covering, power-saving multiplicity and square-family corollaries, and composite repair are kernel checked. The original prime-band asymptotic obstruction (Theorem 3.1) still requires successful kernel verification, followed by semantic audit and a successful aggregate build."
   },
   {
     "id": "growing-prime-factors-1",

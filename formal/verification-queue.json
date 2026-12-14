@@ -563,7 +563,7 @@
         "id": "group-deficit-and-repair-2",
         "result": "Group loss, independent-assignment counterexample and composite repair",
         "status": "PARTIALLY VERIFIED",
-        "remaining": "The actual rare-repeat placement and source split, the actual uniform expectation with common levels, and isolation of the large prime in every balanced split are now checked, in addition to the finite deficit and composite-repair results. Remaining: kernel verification of the power-saving and square corollaries, the actual arithmetic bank and the explicit original prime-band asymptotic obstruction, followed by source-level semantic audit. No promotion before successful aggregate build."
+        "remaining": "The exact prime valuation deficit, actual bank and expected correction, rare-repeat placement and covering, power-saving multiplicity and square-family corollaries, and composite repair are kernel checked. The original prime-band asymptotic obstruction (Theorem 3.1) still requires successful kernel verification, followed by semantic audit and a successful aggregate build."
       },
       {
         "id": "growing-prime-factors-1",
