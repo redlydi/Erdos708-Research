@@ -9453,5 +9453,19 @@
     "axioms": [],
     "commit": null,
     "ci_run": null
+  },
+  {
+    "id": "Erdos708.independent_list_expected_loss",
+    "lean_file": "Erdos708/IndependentOccupancy.lean",
+    "source": "reports/01-coverings/group-deficit-and-repair.md",
+    "location": "§3, actual uniform list-space expected duplicated placements",
+    "statement": "theorem independent_list_expected_loss {ι β : Type*} [Fintype ι] [DecidableEq ι]\n    [DecidableEq β] (V : ι → Finset β) (B : Finset β) (η : ℝ)\n    (en : 0 ≤ η) (bn : B.Nonempty)\n    (ne : ∀ i, (V i).Nonempty) (sub : ∀ i, V i ⊆ B)\n    (atom : ∀ i, 1/((V i).card:ℝ) ≤ η) :\n    let Ω := Fintype.piFinset V\n    (Fintype.card ι:ℝ) -\n      (∑ a∈Ω, (((univ : Finset ι).image a).card:ℝ))/Ω.card ≥\n      (Fintype.card ι:ℝ)^2/(2*((B.card:ℝ)+Fintype.card ι)) -\n        η*Fintype.card ι/2",
+    "dependencies": [
+      "Erdos708.independent_occupancy_loss"
+    ],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
   }
 ]

@@ -2,6 +2,7 @@ import Erdos708.LowMomentCompletion
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FieldSimp
+import Mathlib.Data.Fintype.BigOperators
 
 namespace Erdos708
 open Finset
@@ -127,5 +128,116 @@ theorem independent_occupancy_loss {ι β : Type*} (S : Finset ι) (B : Finset �
   change N-(∑ b∈B,(1-q b))≥N^2/(2*D)-η*N/2
   rw [iden]
   linarith only [h]
+
+set_option maxHeartbeats 900000 in
+/-- The occupancy-loss estimate for the actual uniform product of finite
+lists. The expectation is a finite average over all assignments, not an
+assumed probability table. Each list is contained in the common bank B. -/
+theorem independent_list_expected_loss {ι β : Type*} [Fintype ι] [DecidableEq ι]
+    [DecidableEq β] (V : ι → Finset β) (B : Finset β) (η : ℝ)
+    (en : 0 ≤ η) (bn : B.Nonempty)
+    (ne : ∀ i, (V i).Nonempty) (sub : ∀ i, V i ⊆ B)
+    (atom : ∀ i, 1/((V i).card:ℝ) ≤ η) :
+    let Ω := Fintype.piFinset V
+    (Fintype.card ι:ℝ) -
+      (∑ a∈Ω, (((univ : Finset ι).image a).card:ℝ))/Ω.card ≥
+      (Fintype.card ι:ℝ)^2/(2*((B.card:ℝ)+Fintype.card ι)) -
+        η*Fintype.card ι/2 := by
+  classical
+  let Ω := Fintype.piFinset V
+  let p := fun i b => if b∈V i then (1:ℝ)/(V i).card else 0
+  have pos (i : ι) : (0:ℝ)<(V i).card := by exact_mod_cast card_pos.mpr (ne i)
+  have op : (0:ℝ)<Ω.card := by
+    exact_mod_cast card_pos.mpr (Fintype.piFinset_nonempty.mpr ne)
+  have size : (Ω.card:ℝ) = ∏ i, ((V i).card:ℝ) := by
+    exact_mod_cast Fintype.card_piFinset V
+  have emptyProb (b : β) :
+      ((Ω.filter (fun a=>∀ i,a i≠b)).card:ℝ)/Ω.card =
+        ∏ i,(1-p i b) := by
+    have eq : Ω.filter (fun a=>∀ i,a i≠b) =
+        Fintype.piFinset (fun i=>(V i).erase b) := by
+      ext a
+      simp only [Ω,mem_filter,Fintype.mem_piFinset,mem_erase]
+      constructor
+      · rintro ⟨h,h'⟩ i
+        exact ⟨h' i,h i⟩
+      · intro h
+        exact ⟨fun i=>(h i).2,fun i=>(h i).1⟩
+    have sz : ((Ω.filter (fun a=>∀ i,a i≠b)).card:ℝ) =
+        ∏ i, (((V i).erase b).card:ℝ) := by
+      rw [eq]
+      exact_mod_cast Fintype.card_piFinset (fun i=>(V i).erase b)
+    rw [sz,size,← Finset.prod_div_distrib]
+    apply prod_congr rfl
+    intro i hi
+    by_cases hb : b∈V i
+    · have h := card_pos.mpr (ne i)
+      rw [card_erase_of_mem hb,Nat.cast_sub (by omega),Nat.cast_one,
+        sub_div,div_self (pos i).ne']
+      simp [p,hb]
+    · simp [p,hb,erase_eq_of_not_mem hb,(pos i).ne']
+  have obs (a : ι→β) (ha : a∈Ω) :
+      (((univ : Finset ι).image a).card:ℝ) =
+        ∑ b∈B, if b∈(univ : Finset ι).image a then (1:ℝ) else 0 := by
+    have inc : (univ : Finset ι).image a ⊆ B := by
+      intro b hb
+      obtain ⟨i,_,rfl⟩ := mem_image.mp hb
+      exact sub i (Fintype.mem_piFinset.mp ha i)
+    have eq : B.filter (fun b=>b∈(univ : Finset ι).image a) =
+        (univ : Finset ι).image a := by
+      ext b
+      exact ⟨fun hb=>(mem_filter.mp hb).2,fun hb=>mem_filter.mpr ⟨inc hb,hb⟩⟩
+    rw [← sum_filter,eq]
+    simp
+  have count (b : β) :
+      (∑ a∈Ω,if b∈(univ : Finset ι).image a then (1:ℝ) else 0) =
+        (Ω.card:ℝ)-((Ω.filter (fun a=>∀ i,a i≠b)).card:ℝ) := by
+    have h : (∑ a∈Ω,if b∈(univ : Finset ι).image a then (1:ℝ) else 0) +
+        (∑ a∈Ω,if ∀ i,a i≠b then (1:ℝ) else 0) = Ω.card := by
+      rw [← sum_add_distrib]
+      calc
+        _ = ∑ _a∈Ω,(1:ℝ) := by
+          apply sum_congr rfl
+          intro a ha
+          by_cases e : b∈(univ : Finset ι).image a
+          · obtain ⟨i,_,ie⟩ := mem_image.mp e
+            have h : ¬∀ j,a j≠b := fun h=>h i ie
+            simp [e,h]
+          · have h : ∀ i,a i≠b := fun i ie=>e (mem_image.mpr ⟨i,mem_univ _,ie⟩)
+            simp [e,h]
+        _ = _ := by simp
+    rw [← sum_filter] at h
+    simp only [sum_const,nsmul_eq_mul,mul_one] at h
+    linarith only [h]
+  have exp :
+      (∑ a∈Ω,(((univ : Finset ι).image a).card:ℝ))/Ω.card =
+        ∑ b∈B,(1-∏ i,(1-p i b)) := by
+    calc
+      _ = (∑ a∈Ω,∑ b∈B,if b∈(univ : Finset ι).image a then (1:ℝ) else 0)/Ω.card := by
+        rw [show (∑ a∈Ω,(((univ : Finset ι).image a).card:ℝ)) =
+          ∑ a∈Ω,∑ b∈B,if b∈(univ : Finset ι).image a then (1:ℝ) else 0 from sum_congr rfl obs]
+      _ = ∑ b∈B,(∑ a∈Ω,if b∈(univ : Finset ι).image a then (1:ℝ) else 0)/Ω.card := by
+        rw [sum_comm,sum_div]
+      _ = _ := by
+        apply sum_congr rfl
+        intro b hb
+        rw [count b,sub_div,div_self op.ne',emptyProb b]
+  have prob (i : ι) (hi : i∈(univ : Finset ι)) (b : β) (hb : b∈B) :
+      0≤p i b ∧ p i b≤1 ∧ p i b≤η := by
+    by_cases h : b∈V i
+    · simp only [p,if_pos h]
+      have one : (1:ℝ)≤(V i).card := by exact_mod_cast card_pos.mpr (ne i)
+      exact ⟨by positivity,(div_le_one (pos i)).mpr one,atom i⟩
+    · simp [p,h,en]
+  have mass (i : ι) (hi : i∈(univ : Finset ι)) : ∑ b∈B,p i b=1 := by
+    have eq : B.filter (fun b=>b∈V i)=V i := by
+      ext b
+      exact ⟨fun h=>(mem_filter.mp h).2,fun h=>mem_filter.mpr ⟨sub i h,h⟩⟩
+    change (∑ b∈B,if b∈V i then (1:ℝ)/(V i).card else 0)=1
+    rw [← sum_filter,eq]
+    simp [sum_const,nsmul_eq_mul,div_eq_mul_inv,(pos i).ne']
+  have h := independent_occupancy_loss (univ : Finset ι) B p η en bn prob mass
+  rw [← exp] at h
+  simpa only [card_univ] using h
 
 end Erdos708
