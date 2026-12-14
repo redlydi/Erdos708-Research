@@ -85,9 +85,15 @@
       "Erdos708.tau_le_obstruction_transport_uniform",
       "Erdos708.tau_le_obstruction_transport_dyadic",
       "Erdos708.profile_boundary_extension",
-      "Erdos708.profile_boundary_card"
+      "Erdos708.profile_boundary_card",
+      "Erdos708.profile_smooth_rankin",
+      "Erdos708.profile_truncated_comparison",
+      "Erdos708.profile_mobius_coefficients",
+      "Erdos708.profile_observable_discrepancy",
+      "Erdos708.interval_profile_histogram_bound",
+      "Erdos708.interval_profile_loss_smooth_bound"
     ],
-    "limitations": "Theorems 3, 4 (uniform real-endpoint and original dyadic obstruction estimates) and 6 are kernel checked. Theorem 5 still requires checked finite profile discrepancy, uniform smooth-number estimates and the final limit passage, with Corollary 6.1."
+    "limitations": "Theorems 3, 4 and 6 and the complete finite profile discrepancy and Rankin bound for Theorem 5 are kernel checked. Remaining: uniform Euler-product, divisor and logarithmic subpower estimates and their composition in Theorem 5 and Corollary 6.1."
   },
   {
     "id": "erdos708-joint-cover-33-200-1",

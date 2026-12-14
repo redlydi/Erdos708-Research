@@ -10162,10 +10162,14 @@
     "location": "§5 Theorem 5, uniform finite Rankin bound",
     "statement": "theorem profile_smooth_rankin (S : Finset ℕ) (M : ℕ) (σ : ℝ)\n    (mp : 0<M) (sp : 0<σ) (prime : ∀ p∈S, p.Prime) :\n    ((profileSmoothPrefix S M).card:ℝ) ≤\n      (M:ℝ)^σ * ∏ p∈S, (1-(p:ℝ)^(-σ))⁻¹",
     "dependencies": [],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "a8a69f7ed40d38587f6987dc8fef0a07cd37a01d",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49291207051"
   },
   {
     "id": "Erdos708.profile_truncated_comparison",
@@ -10178,10 +10182,14 @@
       "Erdos708.countLevel_window",
       "Erdos708.countLevel_window_error"
     ],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "a8a69f7ed40d38587f6987dc8fef0a07cd37a01d",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49291207051"
   },
   {
     "id": "Erdos708.profile_mobius_coefficients",
@@ -10190,10 +10198,14 @@
     "location": "§5 Theorem 5, finite profile inversion and comparison",
     "statement": "theorem profile_mobius_coefficients (S : Finset ℕ) (M : ℕ)\n    (f : ℕ→ℝ) (f0 : ∀ n, 0≤f n) (f1 : ∀ n, f n≤1) :\n    ∃ coeff : ℕ→ℝ,\n      (∀ d, |coeff d|≤d.divisors.card) ∧\n      (∀ v, 0<v → v≤M → v.primeFactors⊆S →\n        f v=∑ d∈profileSmoothPrefix S M, if d∣v then coeff d else 0)",
     "dependencies": [],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "a8a69f7ed40d38587f6987dc8fef0a07cd37a01d",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49291207051"
   },
   {
     "id": "Erdos708.profile_observable_discrepancy",
@@ -10205,10 +10217,14 @@
       "Erdos708.profile_mobius_coefficients",
       "Erdos708.profile_truncated_comparison"
     ],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "a8a69f7ed40d38587f6987dc8fef0a07cd37a01d",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49291207051"
   },
   {
     "id": "Erdos708.interval_profile_histogram_bound",
@@ -10219,10 +10235,14 @@
     "dependencies": [
       "Erdos708.profile_observable_discrepancy"
     ],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "a8a69f7ed40d38587f6987dc8fef0a07cd37a01d",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49291207051"
   },
   {
     "id": "Erdos708.interval_profile_loss_smooth_bound",
@@ -10234,10 +10254,14 @@
       "Erdos708.interval_profile_histogram_bound",
       "Erdos708.profile_boundary_card"
     ],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "a8a69f7ed40d38587f6987dc8fef0a07cd37a01d",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49291207051"
   },
   {
     "id": "Erdos708.profile_euler_subpower",
