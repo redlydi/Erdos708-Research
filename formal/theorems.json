@@ -11326,7 +11326,14 @@
     "dependencies": [
       "Erdos708.sieve_pass"
     ],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "7c159cacdf4348259ef43f79c8d08bc6502faca4",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49344497254/job/151848490251"
   },
   {
     "id": "Erdos708.slow_relative_sieve_iteration",
@@ -11337,7 +11344,14 @@
     "dependencies": [
       "Erdos708.slow_relative_sieve_pass"
     ],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "7c159cacdf4348259ef43f79c8d08bc6502faca4",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49344497254/job/151848490251"
   },
   {
     "id": "Erdos708.slow_sieve_relative_contraction",
@@ -11346,7 +11360,14 @@
     "location": "§3 (3), per-band depth budget for the B^-90 relative error at slow deficit scale",
     "statement": "theorem slow_sieve_relative_contraction (ell r μ δ : ℝ) (k : ℕ)\n    (el : 0≤ell) (rp : 0≤r) (mass : μ≤10)\n    (incoming : δ≤exp (-90*ell-32*(r+1)))\n    (depth : 64*ell+24*r+100≤k) :\n    δ*exp (3*μ)+exp (10*μ)/(8:ℝ)^k≤exp (-90*ell-32*r)",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "7c159cacdf4348259ef43f79c8d08bc6502faca4",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49344497254/job/151848490251"
   },
   {
     "id": "Erdos708.slow_sieve_floor_budget",
@@ -11355,7 +11376,14 @@
     "location": "§3 (3), absolute floor error budget for dyadically decreasing logarithmic prime bands",
     "statement": "theorem slow_sieve_floor_budget (P : ℕ → Finset ℕ) (k : ℕ → ℕ)\n    (m : ℕ) (V ell : ℝ) (vp : 0≤V) (el : 20≤ell)\n    (depth : ∀ i<m, (k i:ℝ)≤64*ell+24*(i:ℝ)+101)\n    (size : ∀ i<m, log (((P i).card:ℝ)+1)≤(5/4)*V/(2:ℝ)^i) :\n    (∏ i∈range m,(((P i).card:ℝ)+1)^k i)≤exp (180*ell*V)",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "7c159cacdf4348259ef43f79c8d08bc6502faca4",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49344497254/job/151848490251"
   },
   {
     "id": "Erdos708.slow_sieve_block_relative_error",
