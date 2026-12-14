@@ -264,5 +264,139 @@ theorem tau_le_forest_conflict_outcome {ι : Type*} [Fintype ι] [LinearOrder ι
   rw [←filterEq,restrict,eqCost]
   linarith only [br]
 
+
+-- Counting the fibres of a pair of coordinates gives the exact
+-- independent uniform collision probability used in (6.1).
+private theorem pair_collision_probability {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (V : ι→Finset ℕ) (ne : ∀ i,(V i).Nonempty) (i j : ι) (ij : i≠j) :
+    let Ω := Fintype.piFinset V
+    (((Ω.filter (fun a=>a i=a j)).card:ℝ)/Ω.card)=
+      ((V i∩V j).card:ℝ)/((V i).card*(V j).card) := by
+  classical
+  dsimp only
+  let Ω := Fintype.piFinset V
+  let C := Ω.filter (fun a=>a i=a j)
+  let T := V i∩V j
+  let Q := ((univ : Finset ι).erase i).erase j
+  have ji : j∈(univ : Finset ι).erase i := mem_erase.mpr ⟨ij.symm,mem_univ _⟩
+  have whole : Ω.card=(V i).card*(V j).card*(∏ k∈Q,(V k).card) := by
+    rw [show Ω.card=∏ k,(V k).card from Fintype.card_piFinset V,
+      ←mul_prod_erase univ (fun k=>(V k).card) (mem_univ i),
+      ←mul_prod_erase ((univ : Finset ι).erase i) (fun k=>(V k).card) ji]
+    simp only [Q]
+    ring
+  have cardC : C.card=∑ b∈T,(C.filter (fun a=>a i=b)).card := by
+    apply card_eq_sum_card_fiberwise
+    intro a ha
+    have h := mem_filter.mp ha
+    have hm := Fintype.mem_piFinset.mp h.1
+    exact mem_inter.mpr ⟨hm i,h.2.symm ▸ hm j⟩
+  have fibre (b : ℕ) (hb : b∈T) :
+      (C.filter (fun a=>a i=b)).card=∏ k∈Q,(V k).card := by
+    let W : ι→Finset ℕ := fun k=>if k=i∨k=j then {b} else V k
+    have eq : C.filter (fun a=>a i=b)=Fintype.piFinset W := by
+      ext a
+      simp only [C,Ω,mem_filter,Fintype.mem_piFinset]
+      constructor
+      · rintro ⟨⟨h,e⟩,ab⟩ k
+        by_cases hk : k=i∨k=j
+        · rcases hk with rfl|rfl
+          · simp [W,ab]
+          · simp [W,e.symm.trans ab]
+        · simpa [W,hk] using h k
+      · intro h
+        have hi : a i=b := by simpa [W] using h i
+        have hj : a j=b := by simpa [W] using h j
+        refine ⟨⟨?_,hi.trans hj.symm⟩,hi⟩
+        intro k
+        by_cases hk : k=i∨k=j
+        · rcases hk with rfl|rfl
+          · rw [hi]; exact (mem_inter.mp hb).1
+          · rw [hj]; exact (mem_inter.mp hb).2
+        · simpa [W,hk] using h k
+    rw [eq,Fintype.card_piFinset,
+      ←mul_prod_erase univ (fun k=>(W k).card) (mem_univ i),
+      ←mul_prod_erase ((univ : Finset ι).erase i) (fun k=>(W k).card) ji]
+    have wi : (W i).card=1 := by simp [W]
+    have wj : (W j).card=1 := by simp [W]
+    rw [wi,wj,one_mul,one_mul]
+    apply prod_congr rfl
+    intro k hk
+    have hk' := mem_erase.mp hk
+    have k' := mem_erase.mp hk'.2
+    simp [W,hk'.1,k'.1]
+  rw [sum_congr rfl fibre] at cardC
+  have cardC' : C.card=T.card*(∏ k∈Q,(V k).card) := by
+    simpa [sum_const,nsmul_eq_mul] using cardC
+  have eq : C.card*((V i).card*(V j).card)=T.card*Ω.card := by
+    rw [cardC',whole]
+    ring
+  have op : (0:ℝ)<Ω.card := by
+    exact_mod_cast card_pos.mpr (Fintype.piFinset_nonempty.mpr ne)
+  have ip : (0:ℝ)<(V i).card := by exact_mod_cast card_pos.mpr (ne i)
+  have jp : (0:ℝ)<(V j).card := by exact_mod_cast card_pos.mpr (ne j)
+  change (C.card:ℝ)/Ω.card=(T.card:ℝ)/((V i).card*(V j).card)
+  apply (div_eq_div_iff op.ne' (mul_pos ip jp).ne').mpr
+  exact_mod_cast eq
+
+/-- Lemma 5, equation (6.1): average the original deterministic
+forest correction over independent uniform representatives. -/
+theorem tau_le_forest_conflict {ι : Type*} [Fintype ι] [LinearOrder ι]
+    (A : Finset ℕ) (M s b₀ a₀ : ℕ) (h : ι→ℕ) (V : ι→Finset ℕ) (P : List ℕ)
+    (F : Finset (ι×ι)) (forest : rankConflictForest F)
+    (edges : ∀ e∈F,1<(h e.1).gcd (h e.2))
+    (bounds : ∀ a∈A,0<a ∧ a≤M)
+    (reserve : b₀∈window s M) (rdvd : a₀∣b₀)
+    (pos : ∀ i,0<h i) (ne : ∀ i,(V i).Nonempty)
+    (place : ∀ i b,b∈V i→b∈window s M ∧ b≠b₀ ∧ h i∣b)
+    (source : A.prod id∣(a₀*(∏ i,h i))*P.prod)
+    (budget : 1+Fintype.card ι+P.length≤2*A.card-1)
+    (primeP : ∀ p∈P,p.Prime) :
+    (tau A (window s M):ℝ)≤(2*A.card-1:ℕ)+
+      ∑ e∈(increasingPairs (univ : Finset ι)).filter (fun e=>1<(h e.1).gcd (h e.2)),
+        ((pairRank h e:ℝ)-(if e∈F then 1 else 0))*
+        (((V e.1∩V e.2).card:ℝ)/((V e.1).card*(V e.2).card)) := by
+  classical
+  let Ω := Fintype.piFinset V
+  let J := (increasingPairs (univ : Finset ι)).filter (fun e=>1<(h e.1).gcd (h e.2))
+  let c := fun e : ι×ι=>(pairRank h e:ℝ)-(if e∈F then 1 else 0)
+  let B : ℝ := (2*A.card-1:ℕ)
+  let t : ℝ := tau A (window s M)
+  have op : (0:ℝ)<Ω.card := by
+    exact_mod_cast card_pos.mpr (Fintype.piFinset_nonempty.mpr ne)
+  have each (a : ι→ℕ) (ha : a∈Ω) :
+      t≤B+∑ e∈J,if a e.1=a e.2 then c e else 0 := by
+    have b := tau_le_forest_conflict_outcome A M s b₀ a₀ h a P F forest edges
+      bounds reserve rdvd pos (fun i=>place i (a i) (Fintype.mem_piFinset.mp ha i))
+      source budget primeP
+    have eq : J.filter (fun e=>a e.1=a e.2)=
+        (increasingPairs (univ : Finset ι)).filter
+          (fun e=>a e.1=a e.2 ∧ 1<(h e.1).gcd (h e.2)) := by
+      ext e
+      simp [J,and_assoc,and_comm,and_left_comm]
+    rw [←sum_filter,eq]
+    exact b
+  have total := sum_le_sum (s:=Ω) each
+  have term (e : ι×ι) (he : e∈J) :
+      (∑ a∈Ω,if a e.1=a e.2 then c e else 0)/Ω.card=
+        c e*(((V e.1∩V e.2).card:ℝ)/((V e.1).card*(V e.2).card)) := by
+    have lt : e.1<e.2 := (mem_filter.mp (mem_filter.mp he).1).2
+    have eq := pair_collision_probability V ne e.1 e.2 lt.ne
+    rw [←sum_filter]
+    simp only [sum_const,nsmul_eq_mul]
+    rw [mul_comm, mul_div_assoc]
+    exact congrArg (fun x : ℝ=>c e*x) eq
+  have av := div_le_div_of_nonneg_right total op.le
+  rw [sum_add_distrib,sum_comm (s:=Ω) (t:=J)] at av
+  simp only [sum_const,nsmul_eq_mul] at av
+  have cancel (q : ℝ) : (Ω.card:ℝ)*q/Ω.card=q := by
+    field_simp [op.ne']
+  rw [add_div,cancel,cancel] at av
+  rw [show (∑ e∈J,∑ a∈Ω,if a e.1=a e.2 then c e else 0)/Ω.card =
+        ∑ e∈J,(∑ a∈Ω,if a e.1=a e.2 then c e else 0)/Ω.card by
+          simp only [div_eq_mul_inv,sum_mul]] at av
+  rw [sum_congr rfl term] at av
+  exact av
+
 end
 end Erdos708
