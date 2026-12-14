@@ -622,3 +622,5 @@ Extracted the shared direct gcd-row criterion from the existing local lemma plac
 Fixed-rank sparsity candidate: a second-moment argument from canonical prime-divisibility counts and the verified Mertens band estimate; no new analytic assumption. Four roots registered pending CI.
 
 Full Lean CI #712 (https://github.com/redlydi/Erdos708-Research/actions/runs/49298215747) passed all 597 roots, including gcd_budget_placement and tau_le_gcd_budget_split, with the standard three axioms. Artifact 16759485354. The later fixed-rank sparsity and arithmetic row-budget roots are registered candidates. Registry 597/606; no group promoted.
+
+Growing-rank shared inputs: multiplicativity of z^Omega, weighted divisor product and finite harmonic Euler product. Three candidate roots; the weighted logarithmic mean and full growing-rank application remain.

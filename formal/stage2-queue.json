@@ -441,7 +441,10 @@
         "Erdos708.gcd_row_divisor_majorant",
         "Erdos708.composite_occurrence_divisible_count",
         "Erdos708.fixed_rank_gcd_row_budget",
-        "Erdos708.tau_le_bounded_prime_factors"
+        "Erdos708.tau_le_bounded_prime_factors",
+        "Erdos708.rank_weight_mul",
+        "Erdos708.rank_weighted_divisor_bound",
+        "Erdos708.rank_weighted_harmonic_euler"
       ],
       "shared_blockers": [
         "arithmetic_transport",

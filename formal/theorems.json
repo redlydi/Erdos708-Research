@@ -10540,5 +10540,41 @@
     "axioms": [],
     "commit": null,
     "ci_run": null
+  },
+  {
+    "id": "Erdos708.rank_weight_mul",
+    "lean_file": "Erdos708/RankWeightedSums.lean",
+    "source": "reports/01-coverings/growing-prime-factors.md",
+    "location": "§§3–4, rank-weighted arithmetic inputs",
+    "statement": "theorem rank_weight_mul (z : ℝ) (m n : ℕ) :\n    rankWeight z (m*n)=rankWeight z m*rankWeight z n",
+    "dependencies": [],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
+  },
+  {
+    "id": "Erdos708.rank_weighted_divisor_bound",
+    "lean_file": "Erdos708/RankWeightedSums.lean",
+    "source": "reports/01-coverings/growing-prime-factors.md",
+    "location": "§§3–4, rank-weighted arithmetic inputs",
+    "statement": "theorem rank_weighted_divisor_bound (z : ℝ) (zp : 0≤z) (n : ℕ) (np : 0<n) :\n    (∑ d∈n.divisors,rankWeight z d)≤(1+z)^n.primeFactorsList.length",
+    "dependencies": [],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
+  },
+  {
+    "id": "Erdos708.rank_weighted_harmonic_euler",
+    "lean_file": "Erdos708/RankWeightedSums.lean",
+    "source": "reports/01-coverings/growing-prime-factors.md",
+    "location": "§§3–4, rank-weighted arithmetic inputs",
+    "statement": "theorem rank_weighted_harmonic_euler (z : ℝ) (zp : 0<z) (zl : z<1) (M : ℕ) :\n    (∑ n∈window 0 M,rankWeight z n/(n:ℝ))≤\n      ∏ p∈primesTo M,(1-z/(p:ℝ))⁻¹",
+    "dependencies": [],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
   }
 ]
