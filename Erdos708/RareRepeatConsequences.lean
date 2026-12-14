@@ -91,12 +91,16 @@ theorem tau_le_rare_repeat_power_saving (δ : ℝ) (dp : 0<δ) :
   have hp : 0<h := lt_trans Nat.zero_lt_one data.2.1
   have hd : h∣i.1 := by
     cases e : i.2
-    · simpa [h,splitLabel,e,split i.1 ha] using dvd_mul_left (v i.1) (u i.1)
-    · simpa [h,splitLabel,e,split i.1 ha] using dvd_mul_right (u i.1) (v i.1)
+    · have hd : v i.1∣u i.1*v i.1 := dvd_mul_left _ _
+      rw [← split i.1 ha] at hd
+      simpa [h,splitLabel,e] using hd
+    · have hd : u i.1∣u i.1*v i.1 := dvd_mul_right _ _
+      rw [← split i.1 ha] at hd
+      simpa [h,splitLabel,e] using hd
   have hm := (Nat.le_of_dvd (by have := (bounds i.1 ha).1; omega : 0<i.1) hd).trans (bounds i.1 ha).2
   have d := divisor h hp hm
   have h1 := mul_le_mul_of_nonneg_left d kn
-  have h2 := mul_le_mul h1 logbig (by positivity : 0≤64*(1+Real.log M))
+  have h2 := mul_le_mul h1 logbig (by linarith only [lognonneg] : 0≤64*(1+Real.log M))
     (mul_nonneg kn tp.le)
   change K*(h.divisors.card:ℝ)*(1+Real.log M)≤(M:ℝ)/64
   linarith only [show 64*(K*(h.divisors.card:ℝ)*(1+Real.log M)) ≤ (M:ℝ) by

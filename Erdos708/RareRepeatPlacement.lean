@@ -135,13 +135,15 @@ theorem rare_repeat_placement {ι : Type*} [Fintype ι] [LinearOrder ι]
       · have fn : f.1≠i := fun eq=>fl.ne (eq.trans f2.symm)
         have eq : e.2=f.1 := by simpa [other,e1,fn] using same
         have h₁ : i < e.2 := by simpa only [e1] using el
-         have h₂ : f.1 < i := by simpa only [f2] using fl
-         exact False.elim ((not_lt_of_ge h₁.le) (eq ▸ h₂))
+        have h₂ : f.1 < i := by simpa only [f2] using fl
+        rw [eq] at h₁
+        exact False.elim (not_lt_of_ge h₁.le h₂)
       · have en : e.1≠i := fun eq=>el.ne (eq.trans e2.symm)
         have eq : e.1=f.2 := by simpa [other,en,f1] using same
         have h₁ : i < f.2 := by simpa only [f1] using fl
-         have h₂ : e.1 < i := by simpa only [e2] using el
-         exact False.elim ((not_lt_of_ge h₁.le) (eq ▸ h₂))
+        have h₂ : e.1 < i := by simpa only [e2] using el
+        rw [← eq] at h₁
+        exact False.elim (not_lt_of_ge h₁.le h₂)
       · have en : e.1≠i := fun eq=>el.ne (eq.trans e2.symm)
         have fn : f.1≠i := fun eq=>fl.ne (eq.trans f2.symm)
         exact Prod.ext (by simpa [other,en,fn] using same) (e2.trans f2.symm)
@@ -302,7 +304,8 @@ theorem tau_le_rare_repeat_split (A : Finset ℕ) (s M a₀ : ℕ) (u v : ℕ→
     apply prod_subset (union_subset cs rs)
     intro i hi hn
     have pos := hpos i hi
-    by_contra! no
+    apply Classical.byContradiction
+    intro no
     have gt : 1<h i := by omega
     by_cases prime : (h i).Prime
     · exact hn (mem_union_right _ (mem_filter.mpr ⟨hi,prime⟩))
