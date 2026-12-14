@@ -11925,7 +11925,14 @@
     "location": "§4, first reciprocal-mass crossing in increasing prime order",
     "statement": "theorem slow_initial_prime_pool (P : Finset ℕ) (X t : ℝ)\n    (xp : 0 < X) (tp : 0 < t) (above : ∀ p ∈ P, X < (p:ℝ)) :\n    ∃ Q : Finset ℕ, Q ⊆ P ∧ reciprocalMass Q ≤ t + 1/X ∧\n      (t ≤ reciprocalMass P → t ≤ reciprocalMass Q) ∧\n      (∀ p ∈ P, p ∉ Q → t ≤ reciprocalMass Q ∧ ∀ q ∈ Q, q < p)",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "c23bfc56318463ca590718649ea1a05ff2279583",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49388385031"
   },
   {
     "id": "Erdos708.slow_small_pool_entropy",
@@ -11937,6 +11944,24 @@
       "Erdos708.slow_initial_prime_pool",
       "Erdos708.slow_small_pool_hinge",
       "Erdos708.slow_entropy_penalty_budget"
+    ],
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "c23bfc56318463ca590718649ea1a05ff2279583",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49388385031"
+  },
+  {
+    "id": "Erdos708.slow_rare_regular_split",
+    "lean_file": "Erdos708/AnalyticFiniteInputs.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§4, price bands, rare mass and smaller replacement pools",
+    "statement": "theorem slow_rare_regular_split (S : Finset ℕ) (z : ℕ → ℝ) (P₀ λ₀ w : ℝ)\n    (pp : 0 < P₀) (lp : 0 < λ₀) (wp : 0 < w)\n    (price : ∀ p ∈ S, 0 ≤ z p ∧ z p ≤ 1) :\n    ∃ E : Finset ℕ, E ⊆ S ∧\n      reciprocalMass E ≤ reciprocalMass (S.filter (fun p => (p:ℝ) ≤ P₀)) +\n        (⌊1/w⌋₊+1 : ℕ) * (λ₀+1/P₀) ∧\n      ∀ p ∈ S \\ E, P₀ < (p:ℝ) ∧ ∃ Q : Finset ℕ, Q ⊆ E ∧\n        λ₀ ≤ reciprocalMass Q ∧ reciprocalMass Q ≤ λ₀+1/P₀ ∧\n        ∀ q ∈ Q, P₀ < (q:ℝ) ∧ q < p ∧ |z q-z p| ≤ w",
+    "dependencies": [
+      "Erdos708.slow_initial_prime_pool"
     ],
     "status": "PENDING CI"
   }

@@ -2302,5 +2302,63 @@ theorem slow_small_pool_entropy (s M k : ℕ) (A : Finset ℕ) (z : ℕ → ℝ)
     (pow_le_pow_left₀ (Nat.cast_nonneg _) card k))
     (pow_le_pow_left₀ (Nat.cast_nonneg _) card (k+1))
 
+theorem slow_rare_regular_split (S : Finset ℕ) (z : ℕ → ℝ) (P₀ λ₀ w : ℝ)
+    (pp : 0 < P₀) (lp : 0 < λ₀) (wp : 0 < w)
+    (price : ∀ p ∈ S, 0 ≤ z p ∧ z p ≤ 1) :
+    ∃ E : Finset ℕ, E ⊆ S ∧
+      reciprocalMass E ≤ reciprocalMass (S.filter (fun p => (p:ℝ) ≤ P₀)) +
+        (⌊1/w⌋₊+1 : ℕ) * (λ₀+1/P₀) ∧
+      ∀ p ∈ S \ E, P₀ < (p:ℝ) ∧ ∃ Q : Finset ℕ, Q ⊆ E ∧
+        λ₀ ≤ reciprocalMass Q ∧ reciprocalMass Q ≤ λ₀+1/P₀ ∧
+        ∀ q ∈ Q, P₀ < (q:ℝ) ∧ q < p ∧ |z q-z p| ≤ w := by
+  classical
+  let i := fun p : ℕ => ⌊z p / w⌋₊
+  let I := range (⌊1/w⌋₊+1)
+  let A := S.filter (fun p => (p:ℝ) ≤ P₀)
+  let B := fun j : ℕ => S.filter (fun p => P₀ < (p:ℝ) ∧ i p = j)
+  choose Q sub upper crossing rest using fun j => slow_initial_prime_pool (B j) P₀ λ₀ pp lp
+    (fun p hp => (mem_filter.mp hp).2.1)
+  let D := I.biUnion Q
+  have info : ∀ p ∈ D, p ∈ S ∧ P₀ < (p:ℝ) := by
+    intro p hp
+    obtain ⟨j,_,hj⟩ := mem_biUnion.mp hp
+    have h := mem_filter.mp (sub j hj)
+    exact ⟨h.1,h.2.1⟩
+  have dis : Disjoint A D := by
+    refine disjoint_left.mpr fun p ha hd => ?_
+    exact (not_lt_of_ge (mem_filter.mp ha).2) (info p hd).2
+  have pair : Set.PairwiseDisjoint (↑I : Set ℕ) Q := by
+    intro j _ k _ h
+    refine disjoint_left.mpr fun p hj hk => h ?_
+    exact (mem_filter.mp (sub j hj)).2.2.symm.trans (mem_filter.mp (sub k hk)).2.2
+  refine ⟨A ∪ D, union_subset (filter_subset _ _) (fun p hp => (info p hp).1), ?_, ?_⟩
+  · unfold reciprocalMass
+    rw [sum_union dis]
+    refine add_le_add le_rfl ?_
+    dsimp only [D]
+    rw [sum_biUnion pair]
+    calc
+      _ ≤ ∑ _j ∈ I, (λ₀+1/P₀) := sum_le_sum (fun j _ => upper j)
+      _ = _ := by rw [sum_const, nsmul_eq_mul, show I.card = ⌊1/w⌋₊+1 from card_range _]
+  intro p hp
+  obtain ⟨hs,hn⟩ := mem_sdiff.mp hp
+  have big : P₀ < (p:ℝ) := lt_of_not_ge fun h =>
+    hn (mem_union.mpr (Or.inl (mem_filter.mpr ⟨hs,h⟩)))
+  have hi : i p ∈ I := mem_range.mpr (Nat.lt_succ_of_le
+    (Nat.floor_mono (div_le_div_of_nonneg_right (price p hs).2 wp.le)))
+  have inc : Q (i p) ⊆ A ∪ D := fun q hq =>
+    mem_union.mpr (Or.inr (mem_biUnion.mpr ⟨i p,hi,hq⟩))
+  have h := rest (i p) p (mem_filter.mpr ⟨hs,big,rfl⟩) (fun h => hn (inc h))
+  refine ⟨big,Q (i p),inc,h.1,upper _,?_⟩
+  intro q hq
+  obtain ⟨qs,qb,eq⟩ := mem_filter.mp (sub _ hq)
+  have band : ∀ a ∈ S, (i a:ℝ)*w ≤ z a ∧ z a < ((i a:ℝ)+1)*w := by
+    intro a ha
+    exact ⟨(le_div_iff₀ wp).mp (Nat.floor_le (div_nonneg (price a ha).1 wp.le)),
+      (div_lt_iff₀ wp).mp (Nat.lt_floor_add_one _)⟩
+  have b := band q qs
+  rw [eq] at b
+  exact ⟨qb,h.2 q hq,abs_le.mpr ⟨by linarith [band p hs],by linarith [band p hs]⟩⟩
+
 end
 end Erdos708
