@@ -12088,5 +12088,28 @@
       "Erdos708.slow_restore_rows"
     ],
     "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_rank_cutoff",
+    "lean_file": "Erdos708/AnalyticFiniteInputs.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§5, uniform logarithmic strip cutoff at either reciprocal mass scale",
+    "statement": "theorem slow_rank_cutoff (η A : ℝ) (ep : 0 < η) (ap : 0 ≤ A) :\n    ∃ C : ℝ, 0 < C ∧ ∀ (B μ : ℝ) (m : ℕ),\n      0 < B → 1 ≤ Real.log B → 0 ≤ μ → μ ≤ A*Real.log B →\n      C*Real.log B ≤ m →\n      let k := ⌊η*m/2⌋₊\n      k+1 ≤ ⌊η*m⌋₊ ∧ η*m/3 ≤ (k:ℝ) ∧\n        (2:ℝ)^(2*m) * Real.exp μ * B^12 * μ^k ≤ k.factorial",
+    "dependencies": [
+      "Erdos708.slow_strip_factorial_gain"
+    ],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_rank_strip_anchor",
+    "lean_file": "Erdos708/AnalyticFiniteInputs.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§5, external and significant strip anchors with k+1 omitted factors and twelfth-power gain",
+    "statement": "theorem slow_rank_strip_anchor (δ A : ℝ) (dp : 0 < δ) (du : δ ≤ 1) (ap : 0 ≤ A) :\n    ∃ C : ℝ, 0 < C ∧ ∀ (B μ θ s : ℝ) (m : ℕ) (S : Finset ℕ) (z : ℕ → ℝ),\n      0 < B → 1 ≤ Real.log B → 0 ≤ μ → μ ≤ A*Real.log B →\n      C*Real.log B ≤ m → m ≤ S.card → S.card < 2*m →\n      (∀ p ∈ S, p.Prime) → (∀ p ∈ S, 0 ≤ z p) → 0 ≤ s → s < 1 →\n      2+δ < s+S.sum z → 0 ≤ θ →\n      (θ*S.card ≤ δ/64 ∨ ∀ p ∈ S, θ ≤ z p) →\n      let k := ⌊δ/64*m/2⌋₊\n      (2:ℝ)^(2*m) * Real.exp μ * B^12 * μ^k ≤ k.factorial ∧\n      ∃ O ⊆ S, k+1 ≤ O.card ∧ ∃ D ⊆ S \\ O, D.Nonempty ∧ D.card < 2*m ∧\n        1+δ/4 < s+D.sum z ∧ ∀ p ∈ D, θ ≤ z p ∧ (D.prod id)^2 ≤ (S \\ O).prod id * p",
+    "dependencies": [
+      "Erdos708.slow_rank_cutoff",
+      "Erdos708.slow_pruned_anchor"
+    ],
+    "status": "PENDING CI"
   }
 ]

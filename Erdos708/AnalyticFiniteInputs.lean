@@ -2756,7 +2756,7 @@ theorem slow_restore_one (A : Finset ℕ) (M s a p : ℕ)
   have step := tau_le_valuation_repair (insert a A) M s (insert b B) bounds
     (insert_subset bi sub)
   rw [card_insert_of_not_mem bn,eq] at step
-  exact step.trans ((add_le_add le_rfl cost).trans (by omega))
+  exact step.trans (add_le_add le_rfl cost)
 
 theorem slow_restore_rows (A D : Finset ℕ) (M s n : ℕ)
     (bounds : ∀ a ∈ A ∪ D, 0 < a ∧ a ≤ M) (dis : Disjoint A D)
@@ -2768,7 +2768,7 @@ theorem slow_restore_rows (A D : Finset ℕ) (M s n : ℕ)
   | empty => simp
   | @insert a D ha ih =>
     rw [card_insert_of_not_mem ha] at room ⊢
-    have e : A ∪ insert a D = insert a (A ∪ D) := by ext x; simp; tauto
+    have e : A ∪ insert a D = insert a (A ∪ D) := by ext x; simp
     rw [e] at bounds ⊢
     have ds : Disjoint A D := dis.mono_right (subset_insert _ _)
     have prev := ih (fun x hx => bounds x (mem_insert_of_mem hx)) ds
@@ -2833,6 +2833,81 @@ theorem slow_integer_reduction (ε : ℝ) (ep : 0 < ε) (eu : ε ≤ 1) :
   have a : (tau A I:ℝ) ≤ tau R I + 2*D.card := by exact_mod_cast restore
   change (tau A I:ℝ) ≤ _
   linarith only [a,core,count]
+
+theorem slow_rank_cutoff (η A : ℝ) (ep : 0 < η) (ap : 0 ≤ A) :
+    ∃ C : ℝ, 0 < C ∧ ∀ (B μ : ℝ) (m : ℕ),
+      0 < B → 1 ≤ Real.log B → 0 ≤ μ → μ ≤ A*Real.log B →
+      C*Real.log B ≤ m →
+      let k := ⌊η*m/2⌋₊
+      k+1 ≤ ⌊η*m⌋₊ ∧ η*m/3 ≤ (k:ℝ) ∧
+        (2:ℝ)^(2*m) * Real.exp μ * B^12 * μ^k ≤ k.factorial := by
+  let c := 12/η
+  let E := Real.exp (c+1)
+  have cp : 0 < c := by unfold c; positivity
+  have ee : 0 < E := Real.exp_pos _
+  let C := A+12+(6+3*A*E)/η
+  refine ⟨C,by unfold C; positivity,?_⟩
+  intro B μ m bp bl mn ma cm k
+  have lp : 0 ≤ Real.log B := by linarith
+  have ec : 6+3*A*E ≤ C*η := by
+    unfold C
+    rw [add_mul,div_mul_cancel₀ _ ep.ne']
+    linarith [mul_nonneg (by linarith : 0 ≤ A+12) ep.le]
+  have low : 6+3*μ*E ≤ η*m := by
+    have a := mul_le_mul_of_nonneg_right ec lp
+    have b := mul_le_mul_of_nonneg_left cm ep.le
+    have d := mul_le_mul_of_nonneg_right ma ee.le
+    linarith only [a,b,d,bl]
+  have h : 6 ≤ η*m := by linarith [mul_nonneg mn ee.le]
+  have f : η*m/2 < (k:ℝ)+1 := Nat.lt_floor_add_one _
+  have g : (k:ℝ) ≤ η*m/2 := Nat.floor_le (by positivity)
+  have big : η*m/3 ≤ (k:ℝ) := by linarith
+  refine ⟨Nat.le_floor (by push_cast; linarith),big,?_⟩
+  refine slow_strip_factorial_gain m k μ B c mn bp (by change μ*E ≤ _; linarith) ?_
+  have ac : A+12 ≤ C := le_add_of_nonneg_right (by positivity : 0 ≤ (6+3*A*E)/η)
+  have b := (mul_le_mul_of_nonneg_right ac lp).trans cm
+  have cc : c*η = 12 := div_mul_cancel₀ _ ep.ne'
+  have r := mul_le_mul_of_nonneg_right big cp.le
+  linarith only [b,ma,r,show c*η*m = 12*m by rw [cc],Nat.cast_nonneg (α:=ℝ) m]
+
+theorem slow_rank_strip_anchor (δ A : ℝ) (dp : 0 < δ) (du : δ ≤ 1) (ap : 0 ≤ A) :
+    ∃ C : ℝ, 0 < C ∧ ∀ (B μ θ s : ℝ) (m : ℕ) (S : Finset ℕ) (z : ℕ → ℝ),
+      0 < B → 1 ≤ Real.log B → 0 ≤ μ → μ ≤ A*Real.log B →
+      C*Real.log B ≤ m → m ≤ S.card → S.card < 2*m →
+      (∀ p ∈ S, p.Prime) → (∀ p ∈ S, 0 ≤ z p) → 0 ≤ s → s < 1 →
+      2+δ < s+S.sum z → 0 ≤ θ →
+      (θ*S.card ≤ δ/64 ∨ ∀ p ∈ S, θ ≤ z p) →
+      let k := ⌊δ/64*m/2⌋₊
+      (2:ℝ)^(2*m) * Real.exp μ * B^12 * μ^k ≤ k.factorial ∧
+      ∃ O ⊆ S, k+1 ≤ O.card ∧ ∃ D ⊆ S \ O, D.Nonempty ∧ D.card < 2*m ∧
+        1+δ/4 < s+D.sum z ∧ ∀ p ∈ D, θ ≤ z p ∧ (D.prod id)^2 ≤ (S \ O).prod id * p := by
+  obtain ⟨C,cp,cut⟩ := slow_rank_cutoff (δ/64) A (by positivity) ap
+  refine ⟨C,cp,?_⟩
+  intro B μ θ s m S z bp bl mn ma cm ms sm pr pos sp su over tp test k
+  obtain ⟨om,_,gain⟩ := cut B μ m bp bl mn ma cm
+  have quota : (⌊δ/64*m⌋₊:ℝ) ≤ δ/64*S.card :=
+    (Nat.floor_le (by positivity : 0 ≤ δ/64*m)).trans
+      (mul_le_mul_of_nonneg_left (Nat.cast_le.mpr ms) (by positivity))
+  have light (T : Finset ℕ) (ts : T ⊆ S) :
+      (T.filter (fun p => z p < θ)).sum z ≤ δ/64 := by
+    rcases test with cheap | allHigh
+    · let L := T.filter (fun p => z p < θ)
+      have ls : L ⊆ S := (filter_subset _ _).trans ts
+      calc
+        _ ≤ ∑ _p ∈ L, θ := sum_le_sum fun p hp => (mem_filter.mp hp).2.le
+        _ = θ*L.card := by rw [sum_const,nsmul_eq_mul,mul_comm]
+        _ ≤ θ*S.card := mul_le_mul_of_nonneg_left (Nat.cast_le.mpr (card_le_card ls)) tp
+        _ ≤ _ := cheap
+    · have e : T.filter (fun p => z p < θ) = ∅ := by
+        apply not_nonempty_iff_eq_empty.mp
+        rintro ⟨p,hp⟩
+        exact (not_lt_of_ge (allHigh p (ts (mem_filter.mp hp).1))) (mem_filter.mp hp).2
+      rw [e,sum_empty]
+      positivity
+  obtain ⟨O,os,oe,D,sub,ne,sat,root⟩ :=
+    slow_pruned_anchor S z s δ θ _ pr pos sp su dp du over quota light
+  have ds : D ⊆ S := fun p hp => (mem_sdiff.mp (sub hp)).1
+  exact ⟨gain,O,os,om.trans oe.ge,D,sub,ne,(card_le_card ds).trans_lt sm,sat,root⟩
 
 end
 end Erdos708
