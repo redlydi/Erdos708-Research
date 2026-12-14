@@ -229,9 +229,11 @@
         "Erdos708.signedTau_le_growing_prime_factors_048",
         "Erdos708.signedTau_le_growing_rank_exceptions",
         "Erdos708.growing_rank_exceptions_asymptotic",
-        "Erdos708.exceptional_rank_ceiling_polynomial"
+        "Erdos708.exceptional_rank_ceiling_polynomial",
+        "Erdos708.tau_le_forest_conflict_outcome",
+        "Erdos708.tau_le_forest_conflict"
       ],
-      "remaining": "Theorem 1 (explicit 0.48 constant and strict parameter range) and Theorem 2 (signed exact exceptional-row bound and asymptotic conclusion) are kernel checked, together with the polynomial-range ceiling. Remaining: forest compensation (§6), the final polynomial-range corollary and lower-tail domain endpoint. Block partition uses minimal admissible blocks rather than the written greedy order.",
+      "remaining": "Theorems 1 and 2, the polynomial-range ceiling and Lemma 5 (6.1) for positive windows are kernel checked. Remaining: signed forest transfer, final polynomial-range consequence, real lower-tail domain. Block partition uses minimal admissible blocks rather than the written greedy order.",
       "blocker_families": [
         "arithmetic_transport",
         "asymptotic_uniformity",

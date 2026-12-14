@@ -635,3 +635,5 @@ CI #754: five exceptional-rank declarations passed the independent kernel and ax
 CI #758 independently confirms the five remaining original checkpoint declarations, including Theorem 1 for growing prime-factor rank with the exact 0.48 constant. New Theorem 2 assembly had a consumed nonempty hypothesis; retain a copy. No changes to source reports or theorem statements.
 
 Full Lean CI #756 (https://github.com/redlydi/Erdos708-Research/actions/runs/49316270433) passed all 628 original checkpoint declarations. Full Lean CI #762 (https://github.com/redlydi/Erdos708-Research/actions/runs/49317832518) passed all 631 roots at 2cbf3909e9059b4b300a3a0dedc416c04a50feac, explicitly reporting the three Theorem 2 roots with the standard three axioms. Both original principal growing-rank theorems are checked. The forest argument remains pending, so its source group is not promoted.
+
+CI #772 (49322765805) passed the full build and both forest correction roots with only the allowed three axioms. The positive-window expectation (6.1) is verified; signed transfer and the two source endpoint/corollary obligations remain pending.

@@ -10992,10 +10992,14 @@
     "location": "§6, deterministic bound in the proof of (6.1)",
     "statement": "theorem tau_le_forest_conflict_outcome {ι : Type*} [Fintype ι] [LinearOrder ι]\n    (A : Finset ℕ) (M s b₀ a₀ : ℕ) (h point : ι→ℕ) (P : List ℕ)\n    (F : Finset (ι×ι)) (forest : rankConflictForest F)\n    (edges : ∀ e∈F,1<(h e.1).gcd (h e.2))\n    (bounds : ∀ a∈A,0<a ∧ a≤M)\n    (reserve : b₀∈window s M) (rdvd : a₀∣b₀)\n    (pos : ∀ i,0<h i)\n    (place : ∀ i,point i∈window s M ∧ point i≠b₀ ∧ h i∣point i)\n    (source : A.prod id∣(a₀*(∏ i,h i))*P.prod)\n    (budget : 1+Fintype.card ι+P.length≤2*A.card-1)\n    (primeP : ∀ p∈P,p.Prime) :\n    (tau A (window s M):ℝ)≤(2*A.card-1:ℕ)+\n      ∑ e∈(increasingPairs (univ : Finset ι)).filter\n        (fun e=>point e.1=point e.2 ∧ 1<(h e.1).gcd (h e.2)),\n        ((pairRank h e:ℝ)-(if e∈F then 1 else 0))",
     "dependencies": [],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "8d5e6d938055f21a23f9f22899d60ec3e521fb5a",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49322765805"
   },
   {
     "id": "Erdos708.tau_le_forest_conflict",
@@ -11004,10 +11008,14 @@
     "location": "§6, deterministic bound in the proof of (6.1)",
     "statement": "theorem tau_le_forest_conflict {ι : Type*} [Fintype ι] [LinearOrder ι]\n    (A : Finset ℕ) (M s b₀ a₀ : ℕ) (h : ι→ℕ) (V : ι→Finset ℕ) (P : List ℕ)\n    (F : Finset (ι×ι)) (forest : rankConflictForest F)\n    (edges : ∀ e∈F,1<(h e.1).gcd (h e.2))\n    (bounds : ∀ a∈A,0<a ∧ a≤M)\n    (reserve : b₀∈window s M) (rdvd : a₀∣b₀)\n    (pos : ∀ i,0<h i) (ne : ∀ i,(V i).Nonempty)\n    (place : ∀ i b,b∈V i→b∈window s M ∧ b≠b₀ ∧ h i∣b)\n    (source : A.prod id∣(a₀*(∏ i,h i))*P.prod)\n    (budget : 1+Fintype.card ι+P.length≤2*A.card-1)\n    (primeP : ∀ p∈P,p.Prime) :\n    (tau A (window s M):ℝ)≤(2*A.card-1:ℕ)+\n      ∑ e∈(increasingPairs (univ : Finset ι)).filter (fun e=>1<(h e.1).gcd (h e.2)),\n        ((pairRank h e:ℝ)-(if e∈F then 1 else 0))*\n        (((V e.1∩V e.2).card:ℝ)/((V e.1).card*(V e.2).card))",
     "dependencies": [],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "8d5e6d938055f21a23f9f22899d60ec3e521fb5a",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49322765805"
   },
   {
     "id": "Erdos708.rank_few_factors_uniform",
