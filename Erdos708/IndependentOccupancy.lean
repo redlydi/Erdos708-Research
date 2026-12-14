@@ -265,7 +265,7 @@ private theorem correction_common_levels {ι β : Type*} [Fintype ι] [Decidable
     have h := (card_eq_sum_card_image a (univ : Finset ι)).symm
     exact_mod_cast (by simpa [Z,S] using h :
       (∑ b∈Z,(S b).card) = Fintype.card ι)
-  have eq : (∑ b∈Z, ((S b).card:ℝ)-1) = (Fintype.card ι:ℝ)-Z.card := by
+  have eq : (∑ b∈Z, (((S b).card:ℝ)-1)) = (Fintype.card ι:ℝ)-Z.card := by
     rw [sum_sub_distrib,fibre]
     simp
   rw [← eq,mul_sum]
