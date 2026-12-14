@@ -11395,7 +11395,14 @@
       "Erdos708.slow_relative_sieve_iteration",
       "Erdos708.slow_sieve_relative_contraction"
     ],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "0caa6bfb889a09ef302350c083a48961db79f44e",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49347766792/job/151860263136"
   },
   {
     "id": "Erdos708.slow_sieve_arithmetic_floor_absorption",

@@ -292,12 +292,17 @@
       "Erdos708.slow_prime_interval_reciprocal",
       "Erdos708.slow_ordered_reciprocal_complements",
       "Erdos708.slow_entropy_penalty_budget",
-      "Erdos708.slow_root_family_comparison"
+      "Erdos708.slow_root_family_comparison",
+      "Erdos708.slow_relative_sieve_pass",
+      "Erdos708.slow_relative_sieve_iteration",
+      "Erdos708.slow_sieve_relative_contraction",
+      "Erdos708.slow_sieve_floor_budget",
+      "Erdos708.slow_sieve_block_relative_error"
     ],
-    "next_goal": "§2 entropy penalty bound, §3 relative count comparison and entropy summation, §5 finite rooted family comparison, §6 reciprocal prime interval and squarefree complement sum, and §8 small-rare quotient geometry are checked. Remaining: actual uniform sieve scale O(B^-90), instantiate ordered reciprocal intervals and exact profile partitions, rare separation, rank pruning and full boundary assembly. For §11 rounding, the capped theorem handles the shifted endpoint. Denis is only needed in the broader sparse synthesis.",
+    "next_goal": "§3 finite block relative sieve and floor budget are checked. Actual-cutoff floor absorption is pending CI. Remaining: instantiate prime-band partition and ordered reciprocal intervals, exact profile partitions, rare separation, rank pruning and full boundary assembly; then §11 integer rounding. Denis is only needed in the broader sparse synthesis.",
     "required_inputs": [],
-    "commit": "20eb8b1376b0d02d6556c7e5618dd712e9575876",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49343062821/job/151843380016",
+    "commit": "0caa6bfb889a09ef302350c083a48961db79f44e",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49347766792/job/151860263136",
     "scope": "Section 2 mean, exponential moment and subset entropy estimates for any finite common layer cutoff at least M."
   },
   {
