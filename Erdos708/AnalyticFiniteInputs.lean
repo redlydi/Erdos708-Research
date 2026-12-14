@@ -1392,5 +1392,131 @@ theorem slow_profile_transfer (s M h d U : ℕ) (ell : ℝ)
   · linarith only [(abs_le.mp a).2]
   · linarith only [(abs_le.mp b).1]
 
+/-- Every positive row belongs to exactly one full small-prime profile. -/
+theorem slow_exact_profile_partition (U b : ℕ) (bp : 0 < b) :
+    ∃! h : ℕ, 0 < h ∧ h ∣ b ∧
+      (∀ p : ℕ, p.Prime → p ∣ h → p ∈ primesTo U) ∧
+      (∀ p ∈ primesTo U, ¬p ∣ b/h) := by
+  classical
+  let smooth := fun h : ℕ => ∀ p : ℕ, p.Prime → p ∣ h → p ∈ primesTo U
+  let F := b.divisors.filter smooth
+  have one : 1 ∈ F := by
+    refine mem_filter.mpr ⟨Nat.mem_divisors.mpr ⟨one_dvd _, bp.ne'⟩, ?_⟩
+    intro p pp pd
+    exact (pp.not_dvd_one pd).elim
+  have ne : F.Nonempty := ⟨1,one⟩
+  let h := F.max' ne
+  have hm : h ∈ F := max'_mem F ne
+  obtain ⟨hd,hs⟩ := mem_filter.mp hm
+  have div := (Nat.mem_divisors.mp hd).1
+  have hp : 0 < h := Nat.pos_of_dvd_of_pos div bp
+  have clean : ∀ p ∈ primesTo U, ¬p ∣ b/h := by
+    intro p pU pd
+    have pp : p.Prime := (mem_filter.mp pU).2
+    have mem : h*p ∈ F := by
+      refine mem_filter.mpr ⟨Nat.mem_divisors.mpr ⟨?_,bp.ne'⟩,?_⟩
+      · have d := Nat.mul_dvd_mul_left h pd
+        rwa [Nat.mul_div_cancel' div] at d
+      · intro q qp qd
+        rcases qp.dvd_mul.mp qd with qh|qpp
+        · exact hs q qp qh
+        · rwa [(Nat.prime_dvd_prime_iff_eq qp pp).mp qpp]
+    have le : h*p ≤ h := le_max' F _ mem
+    exact (not_lt_of_ge le) (by simpa using Nat.mul_lt_mul_of_pos_left pp.one_lt hp)
+  refine ⟨h,⟨hp,div,hs,clean⟩,?_⟩
+  rintro k ⟨kp,kd,ks,kc⟩
+  have km : k ∈ F := mem_filter.mpr ⟨Nat.mem_divisors.mpr ⟨kd,bp.ne'⟩,ks⟩
+  have cop : h.Coprime (b/k) := by
+    by_contra no
+    obtain ⟨p,pp,ph,pk⟩ := Nat.Prime.not_coprime_iff_dvd.mp no
+    exact kc p (hs p pp ph) pk
+  have hk : h ∣ k := cop.dvd_of_dvd_mul_left (by rw [Nat.div_mul_cancel kd]; exact div)
+  exact le_antisymm (le_max' F _ km) (Nat.le_of_dvd kp hk)
+
+/-- Restricting the source to retained rows costs nothing in the count comparison. -/
+theorem slow_retained_profile_counts (A : Finset ℕ) (s M h d U : ℕ) (ell : ℝ)
+    (bank : A ⊆ window 0 M) (hp : 0 < h) (dp : 0 < d)
+    (cop : h.Coprime d) (free : ∀ p ∈ primesTo U, ¬p ∣ d)
+    (hu : 2 ≤ U) (vl : 20 ≤ Real.log (U:ℝ)) (el : 21 ≤ ell)
+    (length : Real.exp (200*ell*Real.log (U:ℝ)) ≤ (M:ℝ)/↑(h*d)) :
+    let S := fun X : Finset ℕ => X.filter (fun b => h ∣ b ∧ ∀ p ∈ primesTo U, ¬ p ∣ b/h)
+    (((S A).filter (d ∣ ·)).card:ℝ) ≤
+      (1+4*(5*Real.exp (9/10)*Real.exp (-90*ell)))*
+      (((S (window s M)).filter (d ∣ ·)).card:ℝ) := by
+  let S := fun X : Finset ℕ => X.filter (fun b => h ∣ b ∧ ∀ p ∈ primesTo U, ¬ p ∣ b/h)
+  have eq (X : Finset ℕ) : (S X).filter (d ∣ ·) =
+      X.filter (fun b => h*d ∣ b ∧ ∀ p ∈ primesTo U, ¬p ∣ b/h) := by
+    ext b
+    simp only [S, mem_filter]
+    constructor
+    · rintro ⟨⟨bx,bh,bc⟩,bd⟩
+      exact ⟨bx,cop.mul_dvd_of_dvd_of_dvd bh bd,bc⟩
+    · rintro ⟨bx,bhd,bc⟩
+      exact ⟨⟨bx,(dvd_mul_right h d).trans bhd,bc⟩,(dvd_mul_left d h).trans bhd⟩
+  change (((S A).filter (d ∣ ·)).card:ℝ) ≤ _ * (((S (window s M)).filter (d ∣ ·)).card:ℝ)
+  rw [eq,eq]
+  refine le_trans ?_ (slow_profile_transfer s M h d U ell hp dp free hu vl el length)
+  apply Nat.cast_le.mpr
+  apply card_le_card
+  intro b hb
+  exact mem_filter.mpr ⟨bank (mem_filter.mp hb).1,(mem_filter.mp hb).2⟩
+
+/-- §3 (4) with arithmetic profiles and both count estimates discharged. -/
+theorem slow_saturated_arithmetic_sum (A F : Finset ℕ) (r M U : ℕ) (ell : ℝ)
+    (P : ℕ → Finset ℕ) (Z z s : ℕ → ℝ) (C n B : ℝ)
+    (bank : A ⊆ window 0 M) (hu : 2 ≤ U) (vl : 20 ≤ Real.log (U:ℝ)) (el : 21 ≤ ell)
+    (hp : ∀ h ∈ F, 0 < h)
+    (smooth : ∀ h ∈ F, ∀ p : ℕ, p.Prime → p ∣ h → p ∈ primesTo U)
+    (extp : ∀ h ∈ F, ∀ p ∈ P h, p.Prime ∧ p ∉ primesTo U)
+    (len : ∀ h ∈ F, Real.exp (200*ell*Real.log (U:ℝ)) ≤ (M:ℝ)/h)
+    (plen : ∀ h ∈ F, ∀ p ∈ P h, Real.exp (200*ell*Real.log (U:ℝ)) ≤ (M:ℝ)/↑(h*p))
+    (sat : ∀ h ∈ F, 1 ≤ s h)
+    (zp : ∀ h ∈ F, ∀ p ∈ P h, 0 ≤ z p)
+    (entropy : (∑ b ∈ window r M, max (Z b-1) 0) ≤ C*n*B) :
+    let S := fun (X : Finset ℕ) (h : ℕ) =>
+      X.filter (fun b => h ∣ b ∧ ∀ p ∈ primesTo U, ¬p ∣ b/h)
+    (∀ h ∈ F, ∀ a ∈ S A h,
+      Z a ≤ s h + (∑ p ∈ P h, if p ∣ a then z p else 0) + 1) →
+    (∀ h ∈ F, ∀ b ∈ S (window r M) h,
+      s h + (∑ p ∈ P h, if p ∣ b then z p else 0) ≤ Z b) →
+    (∑ h ∈ F, ∑ a ∈ S A h, Z a) -
+      (∑ h ∈ F, ∑ b ∈ S (window r M) h, max (Z b-1) 0) ≤
+      2*(∑ h ∈ F, ((S A h).card:ℝ)) +
+        4*(5*Real.exp (9/10)*Real.exp (-90*ell))*(C*n*B) := by
+  intro S src tgt
+  refine slow_saturated_profile_sum F (S A) (S (window r M)) P Z z s _ C n B
+    (by positivity) sat zp src tgt ?_ ?_ ?_
+  · intro h hh
+    have a := slow_retained_profile_counts A r M h 1 U ell bank (hp h hh) (by decide)
+      (Nat.coprime_one_right _) (fun p pq => (show p.Prime from (mem_filter.mp pq).2).not_dvd_one)
+      hu vl el (by simpa only [mul_one] using len h hh)
+    simpa [S] using a
+  · intro h hh p pq
+    obtain ⟨pp,outside⟩ := extp h hh p pq
+    have cop : h.Coprime p :=
+      (pp.coprime_iff_not_dvd.mpr (fun d => outside (smooth h hh p pp d))).symm
+    have free : ∀ q ∈ primesTo U, ¬q ∣ p := by
+      intro q qu qd
+      have qp : q.Prime := (mem_filter.mp qu).2
+      exact outside ((Nat.prime_dvd_prime_iff_eq qp pp).mp qd ▸ qu)
+    exact slow_retained_profile_counts A r M h p U ell bank (hp h hh) pp.pos cop free
+      hu vl el (plen h hh p pq)
+  · have dis : Set.PairwiseDisjoint (↑F : Set ℕ) (S (window r M)) := by
+      intro h hh k hk ne
+      apply disjoint_left.mpr
+      intro b bh bk
+      obtain ⟨bw,hd,hc⟩ := mem_filter.mp bh
+      obtain ⟨_,kd,kc⟩ := mem_filter.mp bk
+      have bp : 0 < b := lt_of_le_of_lt (Nat.zero_le r) (mem_Ioc.mp bw).1
+      exact ne ((slow_exact_profile_partition U b bp).unique
+        ⟨hp h hh,hd,smooth h hh,hc⟩ ⟨hp k hk,kd,smooth k hk,kc⟩)
+    rw [← sum_biUnion dis]
+    refine le_trans (sum_le_sum_of_subset_of_nonneg ?_ ?_) entropy
+    · intro b hb
+      obtain ⟨h,_,bh⟩ := mem_biUnion.mp hb
+      exact (mem_filter.mp bh).1
+    · intro b _ _
+      exact le_max_right _ _
+
 end
 end Erdos708

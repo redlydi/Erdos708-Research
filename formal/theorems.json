@@ -11533,5 +11533,38 @@
       "Erdos708.slow_sieve_error_half"
     ],
     "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_exact_profile_partition",
+    "lean_file": "Erdos708/AnalyticFiniteInputs.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§3, existence and uniqueness of the full smooth part",
+    "statement": "theorem slow_exact_profile_partition (U b : ℕ) (bp : 0 < b) :\n    ∃! h : ℕ, 0 < h ∧ h ∣ b ∧\n      (∀ p : ℕ, p.Prime → p ∣ h → p ∈ primesTo U) ∧\n      (∀ p ∈ primesTo U, ¬p ∣ b/h)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_retained_profile_counts",
+    "lean_file": "Erdos708/AnalyticFiniteInputs.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§3 (4), retained source and target divisibility counts",
+    "statement": "theorem slow_retained_profile_counts (A : Finset ℕ) (s M h d U : ℕ) (ell : ℝ)\n    (bank : A ⊆ window 0 M) (hp : 0 < h) (dp : 0 < d)\n    (cop : h.Coprime d) (free : ∀ p ∈ primesTo U, ¬p ∣ d)\n    (hu : 2 ≤ U) (vl : 20 ≤ Real.log (U:ℝ)) (el : 21 ≤ ell)\n    (length : Real.exp (200*ell*Real.log (U:ℝ)) ≤ (M:ℝ)/↑(h*d)) :\n    let S := fun X : Finset ℕ => X.filter (fun b => h ∣ b ∧ ∀ p ∈ primesTo U, ¬ p ∣ b/h)\n    (((S A).filter (d ∣ ·)).card:ℝ) ≤\n      (1+4*(5*Real.exp (9/10)*Real.exp (-90*ell)))*\n      (((S (window s M)).filter (d ∣ ·)).card:ℝ)",
+    "dependencies": [
+      "Erdos708.slow_profile_transfer"
+    ],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_saturated_arithmetic_sum",
+    "lean_file": "Erdos708/AnalyticFiniteInputs.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§3 (4), sum over disjoint saturated arithmetic profiles",
+    "statement": "theorem slow_saturated_arithmetic_sum (A F : Finset ℕ) (r M U : ℕ) (ell : ℝ)\n    (P : ℕ → Finset ℕ) (Z z s : ℕ → ℝ) (C n B : ℝ)\n    (bank : A ⊆ window 0 M) (hu : 2 ≤ U) (vl : 20 ≤ Real.log (U:ℝ)) (el : 21 ≤ ell)\n    (hp : ∀ h ∈ F, 0 < h)\n    (smooth : ∀ h ∈ F, ∀ p : ℕ, p.Prime → p ∣ h → p ∈ primesTo U)\n    (extp : ∀ h ∈ F, ∀ p ∈ P h, p.Prime ∧ p ∉ primesTo U)\n    (len : ∀ h ∈ F, Real.exp (200*ell*Real.log (U:ℝ)) ≤ (M:ℝ)/h)\n    (plen : ∀ h ∈ F, ∀ p ∈ P h, Real.exp (200*ell*Real.log (U:ℝ)) ≤ (M:ℝ)/↑(h*p))\n    (sat : ∀ h ∈ F, 1 ≤ s h)\n    (zp : ∀ h ∈ F, ∀ p ∈ P h, 0 ≤ z p)\n    (entropy : (∑ b ∈ window r M, max (Z b-1) 0) ≤ C*n*B) :\n    let S := fun (X : Finset ℕ) (h : ℕ) =>\n      X.filter (fun b => h ∣ b ∧ ∀ p ∈ primesTo U, ¬p ∣ b/h)\n    (∀ h ∈ F, ∀ a ∈ S A h,\n      Z a ≤ s h + (∑ p ∈ P h, if p ∣ a then z p else 0) + 1) →\n    (∀ h ∈ F, ∀ b ∈ S (window r M) h,\n      s h + (∑ p ∈ P h, if p ∣ b then z p else 0) ≤ Z b) →\n    (∑ h ∈ F, ∑ a ∈ S A h, Z a) -\n      (∑ h ∈ F, ∑ b ∈ S (window r M) h, max (Z b-1) 0) ≤\n      2*(∑ h ∈ F, ((S A h).card:ℝ)) +\n        4*(5*Real.exp (9/10)*Real.exp (-90*ell))*(C*n*B)",
+    "dependencies": [
+      "Erdos708.slow_saturated_profile_sum",
+      "Erdos708.slow_retained_profile_counts",
+      "Erdos708.slow_exact_profile_partition"
+    ],
+    "status": "PENDING CI"
   }
 ]
