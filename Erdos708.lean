@@ -121,3 +121,4 @@ import Erdos708.UniformProjection
 import Erdos708.PrimePowerBand
 import Erdos708.OrderedParity
 import Erdos708.OrderedMixed
+import Erdos708.FixedOrderObstruction

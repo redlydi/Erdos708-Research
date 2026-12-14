@@ -8866,5 +8866,19 @@
     "axioms": [],
     "commit": null,
     "ci_run": null
+  },
+  {
+    "id": "Erdos708.arbitrary_order_moment_obstruction",
+    "lean_file": "Erdos708/FixedOrderObstruction.lean",
+    "source": "reports/04-certificates/erdos708-global-high-moment-cone.md",
+    "location": "§7, arbitrary fixed-order obstruction via alternative interpolation of exchangeable product laws",
+    "statement": "theorem arbitrary_order_moment_obstruction (k : ℕ) (kp : 1≤k) :\n    ∃ (P : Finset ℕ) (μ ν : Finset ℕ → ℝ), P.Nonempty ∧\n      (∀ B∈P.powerset,0≤μ B ∧ 0≤ν B) ∧\n      (∑ B∈P.powerset,μ B)=1 ∧ (∑ B∈P.powerset,ν B)=1 ∧\n      (∀ D⊆P,D.card≤k →\n        (∑ B∈P.powerset,if D⊆B then μ B else 0)=\n        (∑ B∈P.powerset,if D⊆B then ν B else 0)) ∧\n      (∀ B⊆P,(∑ _i∈B,(1:ℝ)/P.card)≤1) ∧\n      (∑ B∈P.powerset,μ B*min (B.card:ℝ) 2)<\n        ∑ B∈P.powerset,ν B*min (B.card:ℝ) 1",
+    "dependencies": [
+      "Erdos708.joint_bernoulli_inclusion"
+    ],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
   }
 ]
