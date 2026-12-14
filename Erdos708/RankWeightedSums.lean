@@ -365,5 +365,90 @@ theorem rank_weighted_log_sum (z : ℝ) (zp : 0<z) (zl : z<1) (M : ℕ) :
       ring
 
 
+/-- Uniform weighted lower-tail estimate. The constant is independent of k. -/
+theorem rank_few_factors_log_bound (z : ℝ) (zp : 0<z) (zl : z<1)
+    (k M : ℕ) (hm : 2≤M) (hl : 1≤log (M:ℝ)) :
+    (fewFactors k M:ℝ)*z^k*log (M:ℝ)≤
+      (2+2*(log 4/(1-z))*exp (z*(1+log 4/log 2-log (log 2))+2/log 2)) *
+        (M:ℝ)*(log (M:ℝ))^z := by
+  classical
+  let V := window 0 M
+  let F := (Icc 1 M).filter (fun n=>n.primeFactorsList.length≤k)
+  let L := log (M:ℝ)
+  let C := exp (z*(1+log 4/log 2-log (log 2))+2/log 2)
+  let D := log 4/(1-z)
+  have lp : 0≤L := by dsimp [L]; linarith
+  have fp (n : ℕ) : 0≤rankWeight z n := by unfold rankWeight; split <;> positivity
+  have Fsub : F⊆V := by
+    intro n hn
+    have h := mem_Icc.mp (mem_filter.mp hn).1
+    exact mem_Ioc.mpr ⟨by omega,by simpa using h.2⟩
+  have markov : (fewFactors k M:ℝ)*z^k≤∑ n∈V,rankWeight z n := by
+    change (F.card:ℝ)*z^k≤_
+    calc
+      _ = ∑ _n∈F,z^k := by simp
+      _ ≤ ∑ n∈F,rankWeight z n := by
+        apply sum_le_sum
+        intro n hn
+        have b := mem_filter.mp hn
+        have np : n≠0 := by have := (mem_Icc.mp b.1).1; omega
+        rw [rankWeight,if_neg np,← Real.rpow_natCast,← Real.rpow_natCast]
+        exact Real.rpow_le_rpow_of_exponent_ge zp zl.le (by exact_mod_cast b.2)
+      _ ≤ _ := sum_le_sum_of_subset_of_nonneg Fsub (fun n _ _=>fp n)
+  have logsmall : L≤2*(Nat.sqrt M:ℝ) := by
+    have sq : (M:ℝ)≤((Nat.sqrt M:ℝ)+1)^2 := by
+      exact_mod_cast (Nat.lt_succ_sqrt' M).le
+    have h := Real.log_le_log (show 0<(M:ℝ) by positivity) sq
+    rw [Real.log_pow] at h
+    have e := Real.log_le_sub_one_of_pos (show 0<(Nat.sqrt M:ℝ)+1 by positivity)
+    dsimp [L]
+    linarith only [h,e]
+  have small : (Nat.sqrt M:ℝ)*L≤2*(M:ℝ) := by
+    have sq : (Nat.sqrt M:ℝ)*(Nat.sqrt M:ℝ)≤M := by exact_mod_cast Nat.sqrt_le M
+    have h := mul_le_mul_of_nonneg_left logsmall (Nat.cast_nonneg (Nat.sqrt M))
+    nlinarith only [h,sq]
+  have point (n : ℕ) (hn : n∈V) :
+      rankWeight z n*L≤(if n≤Nat.sqrt M then L else 0)+2*(rankWeight z n*log (n:ℝ)) := by
+    have np : 0<n := (mem_Ioc.mp hn).1
+    have ln : 0≤log (n:ℝ) := Real.log_nonneg (by exact_mod_cast np)
+    by_cases h : n≤Nat.sqrt M
+    · rw [if_pos h]
+      have w : rankWeight z n≤1 := by
+        rw [rankWeight,if_neg np.ne']
+        exact pow_le_one₀ zp.le zl.le
+      have q := mul_le_mul_of_nonneg_right w lp
+      have e := mul_nonneg (fp n) ln
+      linarith
+    · rw [if_neg h,zero_add]
+      have sq : (M:ℝ)≤(n:ℝ)^2 := by
+        exact_mod_cast (Nat.sqrt_lt'.mp (lt_of_not_ge h)).le
+      have l := Real.log_le_log (show 0<(M:ℝ) by positivity) sq
+      rw [Real.log_pow] at l
+      have e := mul_le_mul_of_nonneg_left l (fp n)
+      dsimp [L]
+      nlinarith only [e]
+  have ind : (∑ n∈V,if n≤Nat.sqrt M then L else 0)=(Nat.sqrt M:ℝ)*L := by
+    rw [← sum_filter]
+    have eq : V.filter (fun n=>n≤Nat.sqrt M)=window 0 (Nat.sqrt M) := by
+      ext n
+      simp only [V,window,mem_filter,mem_Ioc,zero_add]
+      have := Nat.sqrt_le_self M
+      omega
+    rw [eq]
+    simp [window]
+  have sum := sum_le_sum point
+  rw [sum_add_distrib,← mul_sum,← sum_mul,ind] at sum
+  have logbound := rank_weighted_log_sum z zp zl M
+  have harmonic := rank_weighted_harmonic_bound z zp zl M hm
+  change (∑ n∈V,rankWeight z n*log (n:ℝ))≤D*(M:ℝ)*(∑ n∈V,rankWeight z n/(n:ℝ)) at logbound
+  change (∑ n∈V,rankWeight z n/(n:ℝ))≤C*L^z at harmonic
+  have Dp : 0≤D := by dsimp [D]; positivity
+  have hh := mul_le_mul_of_nonneg_left harmonic (mul_nonneg Dp (Nat.cast_nonneg M))
+  have power : 1≤L^z := Real.one_le_rpow hl zp.le
+  have base := mul_le_mul_of_nonneg_left power (show 0≤2*(M:ℝ) by positivity)
+  have mk := mul_le_mul_of_nonneg_right markov lp
+  change (fewFactors k M:ℝ)*z^k*L≤(2+2*D*C)*(M:ℝ)*L^z
+  nlinarith only [mk,sum,small,logbound,hh,base]
+
 end
 end Erdos708

@@ -10640,5 +10640,20 @@
     "axioms": [],
     "commit": null,
     "ci_run": null
+  },
+  {
+    "id": "Erdos708.rank_few_factors_log_bound",
+    "lean_file": "Erdos708/RankWeightedSums.lean",
+    "source": "reports/01-coverings/growing-prime-factors.md",
+    "location": "§3, uniform lower-tail estimate (3.1)",
+    "statement": "theorem rank_few_factors_log_bound (z : ℝ) (zp : 0<z) (zl : z<1)\n    (k M : ℕ) (hm : 2≤M) (hl : 1≤log (M:ℝ)) :\n    (fewFactors k M:ℝ)*z^k*log (M:ℝ)≤\n      (2+2*(log 4/(1-z))*exp (z*(1+log 4/log 2-log (log 2))+2/log 2)) *\n        (M:ℝ)*(log (M:ℝ))^z",
+    "dependencies": [
+      "Erdos708.rank_weighted_log_sum",
+      "Erdos708.rank_weighted_harmonic_bound"
+    ],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
   }
 ]
