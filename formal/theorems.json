@@ -11434,7 +11434,14 @@
       "Erdos708.slow_sieve_arithmetic_floor_absorption",
       "Erdos708.countLevel_window_error"
     ],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "0338aa797bae7a5978aa3049d352e5397f4f67e9",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49376433075"
   },
   {
     "id": "Erdos708.slow_dyadic_log_band_mass",
@@ -11464,7 +11471,14 @@
       "Erdos708.slow_sieve_actual_window_of_bands",
       "Erdos708.slow_dyadic_log_band_mass"
     ],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "0338aa797bae7a5978aa3049d352e5397f4f67e9",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49376433075"
   },
   {
     "id": "Erdos708.slow_sieve_real_window",
@@ -11565,6 +11579,35 @@
       "Erdos708.slow_retained_profile_counts",
       "Erdos708.slow_exact_profile_partition"
     ],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_sieve_short_upper",
+    "lean_file": "Erdos708/AnalyticFiniteInputs.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§3 (3), uniform short sieve down to unit length",
+    "statement": "theorem slow_sieve_short_upper (W z H : ℝ) (wp : 2 ≤ W) (zp : 0 ≤ z) (hp : 1 ≤ H) :\n    ((siftRows (Ioc ⌊z⌋₊ ⌊z+H⌋₊) (primesTo ⌊W⌋₊)).card:ℝ) ≤\n      144*H/Real.log (2*min W H)",
+    "dependencies": [
+      "Erdos708.selberg_real_short_window"
+    ],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_profile_capped_load",
+    "lean_file": "Erdos708/AnalyticFiniteInputs.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§3 (4), capped loads of exact small profiles and external primes",
+    "statement": "theorem slow_profile_capped_load (b h : ℕ) (Q R : Finset ℕ) (z : ℕ → ℝ)\n    (bp : 0 < b) (hd : h ∣ b) (pr : ∀ p ∈ Q ∪ R, p.Prime)\n    (dis : Disjoint Q R) (clean : ∀ p ∈ Q, ¬p ∣ b/h)\n    (price : ∀ p ∈ R, 0 ≤ z p ∧ z p ≤ 1) :\n    let Z := fun (T : Finset ℕ) (v : ℕ) =>\n      ∑ p ∈ T, min (z p * (v.factorization p : ℝ)) 1\n    Z Q h + (∑ p ∈ R, if p ∣ b then z p else 0) ≤ Z (Q ∪ R) b ∧\n    ((∀ p ∈ R, ¬p^2 ∣ b) →\n      Z (Q ∪ R) b = Z Q h + (∑ p ∈ R, if p ∣ b then z p else 0))",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_profile_tail",
+    "lean_file": "Erdos708/AnalyticFiniteInputs.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§3 (4), at most one external prime above the transfer cutoff",
+    "statement": "theorem slow_profile_tail (b h : ℕ) (R : Finset ℕ) (z : ℕ → ℝ) (N H : ℝ)\n    (bp : 0 < b) (hd : h ∣ b) (bound : (↑(b/h):ℝ) ≤ N)\n    (hp : 0 < H) (long : H^2 ≤ N)\n    (extp : ∀ p ∈ R, p.Prime ∧ ¬p ∣ h) (cap : ∀ p ∈ R, z p ≤ 1) :\n    (∑ p ∈ R, if p ∣ b then z p else 0) ≤\n      (∑ p ∈ R.filter (fun p => (p:ℝ) ≤ N/H), if p ∣ b then z p else 0) + 1",
+    "dependencies": [],
     "status": "PENDING CI"
   }
 ]

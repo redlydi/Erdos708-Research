@@ -1,4 +1,4 @@
-import Erdos708.ShortSieveCompletion
+import Erdos708.SelbergWeights
 import Erdos708.ArithmeticMoments
 import Erdos708.PrimeLog
 import Erdos708.CappedMoments
@@ -1517,6 +1517,134 @@ theorem slow_saturated_arithmetic_sum (A F : Finset ℕ) (r M U : ℕ) (ell : �
       exact (mem_filter.mp bh).1
     · intro b _ _
       exact le_max_right _ _
+
+/-- Short-interval upper estimate of §3 (3), including 1 ≤ H < 2. -/
+theorem slow_sieve_short_upper (W z H : ℝ) (wp : 2 ≤ W) (zp : 0 ≤ z) (hp : 1 ≤ H) :
+    ((siftRows (Ioc ⌊z⌋₊ ⌊z+H⌋₊) (primesTo ⌊W⌋₊)).card:ℝ) ≤
+      144*H/Real.log (2*min W H) := by
+  let T := min W H
+  have t1 : 1 ≤ T := le_min (by linarith) hp
+  have lp : 0 < Real.log (2*T) := Real.log_pos (by linarith)
+  apply (le_div_iff₀ lp).mpr
+  by_cases t2 : 2 ≤ T
+  · have a := selberg_real_short_window z H T zp t2 (min_le_right W H)
+      (primesTo ⌊W⌋₊) (by
+        intro p pp pl
+        exact mem_filter.mpr ⟨mem_range.mpr (Nat.lt_succ_of_le (Nat.le_floor
+          (pl.trans (min_le_left W H)))),pp⟩)
+    have b := (le_div_iff₀ (Real.log_pos (show 1 < T by linarith))).mp a
+    have c := Real.log_le_log (show 0 < 2*T by linarith)
+      (show 2*T ≤ T^2 by nlinarith)
+    rw [Real.log_pow] at c
+    norm_num at c
+    refine le_trans (mul_le_mul_of_nonneg_left c (Nat.cast_nonneg _)) ?_
+    linarith only [b]
+  · have sub : siftRows (Ioc ⌊z⌋₊ ⌊z+H⌋₊) (primesTo ⌊W⌋₊) ⊆ Ioc ⌊z⌋₊ ⌊z+H⌋₊ :=
+      filter_subset _ _
+    have c := card_le_card sub
+    simp only [Nat.card_Ioc] at c
+    have a : ((⌊z+H⌋₊ - ⌊z⌋₊ : ℕ):ℝ) ≤ 2*H := by
+      rw [Nat.cast_sub (Nat.floor_mono (show z ≤ z+H by linarith))]
+      linarith [Nat.floor_le (show 0 ≤ z+H by linarith), Nat.lt_floor_add_one z]
+    have b := (Nat.cast_le.mpr c).trans a
+    have d : Real.log (2*T) ≤ 4 := by
+      linarith [Real.log_le_sub_one_of_pos (show 0 < 2*T by linarith)]
+    exact (mul_le_mul b d lp.le (by linarith)).trans (by linarith)
+
+/-- The small-prime contribution is exact even at unbounded target valuations. -/
+theorem slow_profile_capped_load (b h : ℕ) (Q R : Finset ℕ) (z : ℕ → ℝ)
+    (bp : 0 < b) (hd : h ∣ b) (pr : ∀ p ∈ Q ∪ R, p.Prime)
+    (dis : Disjoint Q R) (clean : ∀ p ∈ Q, ¬p ∣ b/h)
+    (price : ∀ p ∈ R, 0 ≤ z p ∧ z p ≤ 1) :
+    let Z := fun (T : Finset ℕ) (v : ℕ) =>
+      ∑ p ∈ T, min (z p * (v.factorization p : ℝ)) 1
+    Z Q h + (∑ p ∈ R, if p ∣ b then z p else 0) ≤ Z (Q ∪ R) b ∧
+    ((∀ p ∈ R, ¬p^2 ∣ b) →
+      Z (Q ∪ R) b = Z Q h + (∑ p ∈ R, if p ∣ b then z p else 0)) := by
+  intro Z
+  have hp := Nat.pos_of_dvd_of_pos hd bp
+  have qp : b/h ≠ 0 := by
+    intro e
+    have a := Nat.div_mul_cancel hd
+    rw [e,zero_mul] at a
+    exact bp.ne' a.symm
+  have small : Z Q b = Z Q h := by
+    apply sum_congr rfl
+    intro p pq
+    have pp := pr p (mem_union_left R pq)
+    have zero : (b/h).factorization p = 0 := by
+      by_contra nz
+      apply clean p pq
+      simpa using (pp.pow_dvd_iff_le_factorization qp).mpr
+        (show 1 ≤ (b/h).factorization p from Nat.pos_of_ne_zero nz)
+    have eq := Nat.factorization_mul qp hp.ne'
+    rw [Nat.div_mul_cancel hd] at eq
+    rw [eq, Finsupp.add_apply, zero, zero_add]
+  have split : Z (Q ∪ R) b = Z Q h + Z R b := by
+    rw [← small]
+    exact sum_union dis
+  rw [split]
+  have one (p : ℕ) (pq : p ∈ R) : 1 ≤ b.factorization p ↔ p ∣ b := by
+    rw [← (pr p (mem_union_right Q pq)).pow_dvd_iff_le_factorization bp.ne', pow_one]
+  constructor
+  · apply add_le_add le_rfl
+    apply sum_le_sum
+    intro p pq
+    obtain ⟨lo,hi⟩ := price p pq
+    split_ifs with d
+    · exact le_min (le_mul_of_one_le_right lo (by exact_mod_cast (one p pq).mpr d)) hi
+    · exact le_min (by positivity) zero_le_one
+  · intro sf
+    congr 1
+    apply sum_congr rfl
+    intro p pq
+    have pp := pr p (mem_union_right Q pq)
+    have lt : b.factorization p < 2 := lt_of_not_ge
+      (fun a => sf p pq ((pp.pow_dvd_iff_le_factorization bp.ne').mpr a))
+    by_cases d : p ∣ b
+    · have lo := (one p pq).mpr d
+      rw [if_pos d, show b.factorization p = 1 by omega, Nat.cast_one, mul_one,
+        min_eq_left (price p pq).2]
+    · have lo := mt (one p pq).mp d
+      simp [d, show b.factorization p = 0 by omega]
+
+/-- Above N/H* there is room for at most one external prime on a retained row. -/
+theorem slow_profile_tail (b h : ℕ) (R : Finset ℕ) (z : ℕ → ℝ) (N H : ℝ)
+    (bp : 0 < b) (hd : h ∣ b) (bound : (↑(b/h):ℝ) ≤ N)
+    (hp : 0 < H) (long : H^2 ≤ N)
+    (extp : ∀ p ∈ R, p.Prime ∧ ¬p ∣ h) (cap : ∀ p ∈ R, z p ≤ 1) :
+    (∑ p ∈ R, if p ∣ b then z p else 0) ≤
+      (∑ p ∈ R.filter (fun p => (p:ℝ) ≤ N/H), if p ∣ b then z p else 0) + 1 := by
+  let T := (R.filter (fun p => ¬(p:ℝ) ≤ N/H)).filter (· ∣ b)
+  have pos : 0 < b/h := Nat.div_pos (Nat.le_of_dvd bp hd) (Nat.pos_of_dvd_of_pos hd bp)
+  have spec (p : ℕ) (pt : p ∈ T) : p ∈ R ∧ p.Prime ∧ p ∣ b/h ∧ N/H < p := by
+    obtain ⟨pq,pb⟩ := mem_filter.mp pt
+    obtain ⟨pr,pl⟩ := mem_filter.mp pq
+    obtain ⟨pp,ph⟩ := extp p pr
+    have d : p ∣ b/h*h := by rw [Nat.div_mul_cancel hd]; exact pb
+    exact ⟨pr,pp,(pp.dvd_mul.mp d).resolve_right ph,lt_of_not_ge pl⟩
+  have card : T.card ≤ 1 := by
+    apply Finset.card_le_one.mpr
+    intro p pt q qt
+    by_contra ne
+    obtain ⟨_,pp,pd,pl⟩ := spec p pt
+    obtain ⟨_,qp,qd,ql⟩ := spec q qt
+    have cop := pp.coprime_iff_not_dvd.mpr (mt (Nat.prime_dvd_prime_iff_eq pp qp).mp ne)
+    have le : (p:ℝ)*q ≤ (↑(b/h):ℝ) := by
+      exact_mod_cast Nat.le_of_dvd pos (cop.mul_dvd_of_dvd_of_dvd pd qd)
+    have hq : H ≤ (q:ℝ) := le_trans ((le_div_iff₀ hp).mpr (by nlinarith)) ql.le
+    have np : N < (p:ℝ)*H := (div_lt_iff₀ hp).mp pl
+    exact (not_lt_of_ge (le.trans bound)) (np.trans_le
+      (mul_le_mul_of_nonneg_left hq (Nat.cast_nonneg _)))
+  have tail : (∑ p ∈ T, z p) ≤ 1 := by
+    calc
+      _ ≤ ∑ _p ∈ T, (1:ℝ) := sum_le_sum (fun p pt => cap p (spec p pt).1)
+      _ = (T.card:ℝ) := by simp
+      _ ≤ 1 := by exact_mod_cast card
+  rw [← sum_filter_add_sum_filter_not R (fun p => (p:ℝ) ≤ N/H)]
+  apply add_le_add le_rfl
+  rw [← sum_filter]
+  exact tail
 
 end
 end Erdos708
