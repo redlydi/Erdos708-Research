@@ -153,7 +153,8 @@ theorem tau_le_four_prime_degree :
     have fin := (le_div_iff₀ (by positivity)).mp sm
     have u := mul_le_mul_of_nonneg_left mass (show 0 ≤ 192*B*((K+1:ℕ):ℝ) by positivity)
     have v := mul_le_mul_of_nonneg_left dk (show 0 ≤ 384*B*Real.log (Real.log M) by positivity)
-    linarith only [u,v,fin]
+    refine u.trans (le_trans ?_ fin)
+    convert v using 1 <;> ring
   have bounds (a : ℕ) (ha : a ∈ A) : 0 < a ∧ a ≤ M := by
     refine ⟨?_,upper a ha⟩
     rw [factors a ha]
