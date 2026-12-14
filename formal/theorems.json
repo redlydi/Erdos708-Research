@@ -9102,5 +9102,64 @@
     "axioms": [],
     "commit": null,
     "ci_run": null
+  },
+  {
+    "id": "Erdos708.long_collision_mass_nonneg",
+    "lean_file": "Erdos708/LowerGrowthCriterion.lean",
+    "source": "reports/01-coverings/erdos708-power-level-cover.md",
+    "location": "§7, nonnegative exact residual mass",
+    "statement": "theorem long_collision_mass_nonneg {A : Finset ℕ} {M W : ℕ}\n    (slots : ExtractedSlots A M W) (s : ℕ) (U : Finset Slot) :\n    0 ≤ longCollisionMass slots s U",
+    "dependencies": [],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
+  },
+  {
+    "id": "Erdos708.long_exact_intersection_card",
+    "lean_file": "Erdos708/LowerGrowthCriterion.lean",
+    "source": "reports/01-coverings/erdos708-power-level-cover.md",
+    "location": "§7, one common point for a long lcm",
+    "statement": "theorem long_exact_intersection_card (s M h k : ℕ)\n    (hp : 0<h) (kp : 0<k) (long : M<h.lcm k) :\n    (exactList s M h ∩ exactList s M k).card ≤ 1",
+    "dependencies": [
+      "Erdos708.count_common_multiples"
+    ],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
+  },
+  {
+    "id": "Erdos708.long_pair_additional",
+    "lean_file": "Erdos708/LowerGrowthCriterion.lean",
+    "source": "reports/01-coverings/erdos708-power-level-cover.md",
+    "location": "§7, long compatible pairs involve an additional slot",
+    "statement": "theorem long_pair_additional {A : Finset ℕ} {M W : ℕ}\n    (slots : ExtractedSlots A M W) (i j : Slot)\n    (hi : i.1∈A) (hj : j.1∈A) (bounds : ∀ a∈A,0<a ∧ a≤M)\n    (mi : 2≤(slotLabel slots i).primeFactors.card)\n    (mj : 2≤(slotLabel slots j).primeFactors.card)\n    (rel : relevantLabels (slotLabel slots i) (slotLabel slots j))\n    (long : M<(slotLabel slots i).lcm (slotLabel slots j)) :\n    additionalSlot slots i ∨ additionalSlot slots j",
+    "dependencies": [
+      "Erdos708.atom_bounded_lcm_le",
+      "Erdos708.main_slot_eligible"
+    ],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
+  },
+  {
+    "id": "Erdos708.H_le_lower_growth_finite",
+    "lean_file": "Erdos708/LowerGrowthCriterion.lean",
+    "source": "reports/01-coverings/erdos708-power-level-cover.md",
+    "location": "§7, full finite residual criterion with logarithmic repair cost",
+    "statement": "theorem H_le_lower_growth_finite {A : Finset ℕ} {M W : ℕ}\n    (slots : ExtractedSlots A M W) (s L B : ℕ)\n    (bounds : ∀ a∈A,0<a ∧ a≤M)\n    (mp : 0<M) (wp : 0<W) (lp : 0<L) (bp : 0<B)\n    (cube : M^2≤L^3) (cofactor : M*A.card≤L*W)\n    (space : 4*L*B^2≤M)\n    (divisors : ∀ h : ℕ,0<h → h≤M → h.divisors.card≤B) :\n    ∃ U ⊆ (A ×ˢ (univ : Finset Bool)).filter\n        (fun i => 2≤(slotLabel slots i).primeFactors.card),\n      (∀ h, (U.filter (fun i=>slotLabel slots i=h)).card≤(exactList s M h).card) ∧\n      (H M A (window s M) : ℝ) ≤\n        2*A.card + (8*(A.card:ℝ)*B^2*L/M +\n          64*(A.card:ℝ)*B^3*((A.card:ℝ)/W+2*(W:ℝ)/M))*B +\n          2*longCollisionMass slots s U * (Nat.log 2 M : ℝ)",
+    "dependencies": [
+      "Erdos708.mixed_slots_ready",
+      "Erdos708.ordered_gcd_budget",
+      "Erdos708.H_le_exact_list_ratios",
+      "Erdos708.exactList_collision_short",
+      "Erdos708.long_collision_mass_nonneg"
+    ],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
   }
 ]

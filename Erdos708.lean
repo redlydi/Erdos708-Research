@@ -128,3 +128,4 @@ import Erdos708.DiagonalMaskLaws
 import Erdos708.GroupCompositeRepair
 import Erdos708.SupportWidth
 import Erdos708.PrimePairSeparation
+import Erdos708.LowerGrowthCriterion
