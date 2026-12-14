@@ -10832,5 +10832,29 @@
     "axioms": [],
     "commit": null,
     "ci_run": null
+  },
+  {
+    "id": "Erdos708.exceptional_rank_ceiling_power",
+    "lean_file": "Erdos708/ExceptionalRankCover.lean",
+    "source": "reports/01-coverings/growing-prime-factors.md",
+    "location": "§5, logarithmic ceiling and exceptional-row bound",
+    "statement": "theorem exceptional_rank_ceiling_power (M K : ℕ) (kp : 0<K) (large : K<M) :\n    0<exceptionalRankD M K ∧ M*K^(exceptionalRankD M K)≤M^(exceptionalRankD M K)",
+    "dependencies": [],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
+  },
+  {
+    "id": "Erdos708.tau_le_exceptional_rank_ceiling",
+    "lean_file": "Erdos708/ExceptionalRankCover.lean",
+    "source": "reports/01-coverings/growing-prime-factors.md",
+    "location": "§5, logarithmic ceiling and exceptional-row bound",
+    "statement": "theorem tau_le_exceptional_rank_ceiling (A G : Finset ℕ) (M s : ℕ)\n    (sub : G⊆A) (gne : G.Nonempty) (bounds : ∀ a∈A,0<a ∧ a≤M)\n    (good : tau G (window s M)≤2*G.card-1) (large : 3*A.card<M)\n    (room : 2*G.card-1+(2*exceptionalRankD M (3*A.card)-1)*(A\\G).card≤3*A.card) :\n    tau A (window s M)≤2*G.card-1+(2*exceptionalRankD M (3*A.card)-1)*(A\\G).card",
+    "dependencies": [],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
   }
 ]

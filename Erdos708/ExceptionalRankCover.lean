@@ -1,4 +1,6 @@
 import Erdos708.GroupCompositeRepair
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Algebra.Order.Floor.Semiring
 
 namespace Erdos708
 open Finset
@@ -160,5 +162,50 @@ theorem tau_le_exceptional_rank_repair (A G : Finset ℕ) (M s D : ℕ)
   obtain ⟨B,bi,_,bc,bd⟩ := group_repair_budget I (A.prod id) k
     pos (prod_ne_zero_iff.mpr ap) whole R F fs space cover eligible
   exact (Nat.sInf_le (s:=sizes I (Admissible A)) ⟨B,bi,bd,rfl⟩).trans bc
+
+/-- The original logarithmic ceiling supplies the exact integer
+power certificate needed by the exceptional-row theorem. -/
+def exceptionalRankD (M K : ℕ) : ℕ :=
+  Nat.ceil (Real.log (M:ℝ)/Real.log ((M:ℝ)/(K:ℝ)))
+
+theorem exceptional_rank_ceiling_power (M K : ℕ) (kp : 0<K) (large : K<M) :
+    0<exceptionalRankD M K ∧ M*K^(exceptionalRankD M K)≤M^(exceptionalRankD M K) := by
+  let D := exceptionalRankD M K
+  let U := (M:ℝ)/(K:ℝ)
+  have kr : 0<(K:ℝ) := by exact_mod_cast kp
+  have mr : 1<(M:ℝ) := by exact_mod_cast (show 1<M by omega)
+  have mp : 0<(M:ℝ) := by linarith
+  have u1 : 1<U := (lt_div_iff₀ kr).mpr (by simpa using (show (K:ℝ)<(M:ℝ) by exact_mod_cast large))
+  have up : 0<U := by linarith
+  have lp : 0<Real.log U := Real.log_pos u1
+  have rp : 0<Real.log (M:ℝ)/Real.log U := div_pos (Real.log_pos mr) lp
+  have ceil : Real.log (M:ℝ)/Real.log U≤(D:ℝ) := Nat.le_ceil _
+  have dp : 0<D := by
+    by_contra! h
+    have z : D=0 := by omega
+    rw [z,Nat.cast_zero] at ceil
+    linarith
+  have power : (M:ℝ)≤U^D := by
+    apply (Real.log_le_log_iff mp (pow_pos up D)).mp
+    rw [Real.log_pow]
+    exact (div_le_iff₀ lp).mp ceil
+  have mul : (M:ℝ)*(K:ℝ)^D≤(M:ℝ)^D := by
+    dsimp [U] at power
+    rw [div_pow] at power
+    exact (le_div_iff₀ (pow_pos kr D)).mp power
+  exact ⟨dp,by exact_mod_cast mul⟩
+
+/-- Exceptional-row theorem with D defined by the report's logarithmic
+ceiling rather than an assumed block-count bound. -/
+theorem tau_le_exceptional_rank_ceiling (A G : Finset ℕ) (M s : ℕ)
+    (sub : G⊆A) (gne : G.Nonempty) (bounds : ∀ a∈A,0<a ∧ a≤M)
+    (good : tau G (window s M)≤2*G.card-1) (large : 3*A.card<M)
+    (room : 2*G.card-1+(2*exceptionalRankD M (3*A.card)-1)*(A\G).card≤3*A.card) :
+    tau A (window s M)≤2*G.card-1+(2*exceptionalRankD M (3*A.card)-1)*(A\G).card := by
+  have gn := card_pos.mpr gne
+  have ga := card_le_card sub
+  obtain ⟨dp,power⟩ := exceptional_rank_ceiling_power M (3*A.card) (by omega) large
+  exact tau_le_exceptional_rank_repair A G M s (exceptionalRankD M (3*A.card))
+    sub bounds good dp power room
 
 end Erdos708
