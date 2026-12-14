@@ -6,6 +6,8 @@ The historical Window files are byte-identical. Dense708 contains arithmetic end
 
 ## Slow density proof dependencies (14 December 2026)
 
+[Lean CI #865](https://github.com/redlydi/Erdos708-Research/actions/runs/49384070841) checked 683 declarations at `4895dd7f2f705362c1b7727c49783252b0c986d6`. Lean verifies all three §3 sieve estimates, including the shift-uniform relative error 5 exp(9/10) B^(-90). It bounds both discarded source prices, sums saturated retained profiles against the full entropy budget and bounds the ordered short quotient windows in §6. Section 4 now has a shifted factorial count and a lower bound for the actual hinge at exact rank. Still needed are the eventual parameter bounds, the rare-pool and regular-prime estimates, both rank cutoffs, the arithmetic root and boundary applications, the ordered limits and §11 rounding. The independent sparse theorem enters only the wider synthesis.
+
 Scope is (1) for t = log(M/n) tending to infinity with t ≤ 2 log log M, followed by its integer consequence. The independent sparse theorem only enters the wider synthesis.
 
 | Source step | Required inputs | Application still needed for (1) |
@@ -19,6 +21,8 @@ Scope is (1) for t = log(M/n) tending to infinity with t ≤ 2 log log M, follow
 | §7 | (5), (7)–(9) | Exclude two rare factors and a rare factor with an overloaded regular anchor at negligible price. |
 | §8 (10)–(11) | §7, first-rare partition, forbidden-prime deletion, second-maximum payment | Account for the disjoint target resources and restore exceptions. Take M to infinity at fixed delta before sending delta to zero, then use the cap inequality. |
 | §11 integer consequence | (1), capped-atom overlap when the residual deficit exceeds 2 log log M, uniform linear bound, slack LP and restoration | Split on residual size, bound rounding by pi(4n), and restore peeled rows at cost at most two each. |
+
+The 683-declaration checkpoint has no pending entries. On commit 4895dd7f the full audit lists only propext, Classical.choice and Quot.sound, with the subset for each theorem in the register. The latest additions cover the exact-rank hinge inequality and shifted factorial comparison. The extraction of an initial reciprocal-mass segment and the asymptotic contradiction in §4 remain separate steps.
 
 The declaration register distinguishes kernel evidence from pending statements. A verified row in that register does not certify the entire application above.
 

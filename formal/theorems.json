@@ -11653,7 +11653,14 @@
     "dependencies": [
       "Erdos708.selberg_real_short_window"
     ],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "4895dd7f2f705362c1b7727c49783252b0c986d6",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49384070841"
   },
   {
     "id": "Erdos708.slow_profile_capped_load",
@@ -11662,7 +11669,14 @@
     "location": "§3 (4), capped loads of exact small profiles and external primes",
     "statement": "theorem slow_profile_capped_load (b h : ℕ) (Q R : Finset ℕ) (z : ℕ → ℝ)\n    (bp : 0 < b) (hd : h ∣ b) (pr : ∀ p ∈ Q ∪ R, p.Prime)\n    (dis : Disjoint Q R) (clean : ∀ p ∈ Q, ¬p ∣ b/h)\n    (price : ∀ p ∈ R, 0 ≤ z p ∧ z p ≤ 1) :\n    let Z := fun (T : Finset ℕ) (v : ℕ) =>\n      ∑ p ∈ T, min (z p * (v.factorization p : ℝ)) 1\n    Z Q h + (∑ p ∈ R, if p ∣ b then z p else 0) ≤ Z (Q ∪ R) b ∧\n    ((∀ p ∈ R, ¬p^2 ∣ b) →\n      Z (Q ∪ R) b = Z Q h + (∑ p ∈ R, if p ∣ b then z p else 0))",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "4895dd7f2f705362c1b7727c49783252b0c986d6",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49384070841"
   },
   {
     "id": "Erdos708.slow_profile_tail",
@@ -11671,7 +11685,14 @@
     "location": "§3 (4), at most one external prime above the transfer cutoff",
     "statement": "theorem slow_profile_tail (b h : ℕ) (R : Finset ℕ) (z : ℕ → ℝ) (N H : ℝ)\n    (bp : 0 < b) (hd : h ∣ b) (bound : (↑(b/h):ℝ) ≤ N)\n    (hp : 0 < H) (long : H^2 ≤ N)\n    (extp : ∀ p ∈ R, p.Prime ∧ ¬p ∣ h) (cap : ∀ p ∈ R, z p ≤ 1) :\n    (∑ p ∈ R, if p ∣ b then z p else 0) ≤\n      (∑ p ∈ R.filter (fun p : ℕ => (p:ℝ) ≤ N/H), if p ∣ b then z p else 0) + 1",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "4895dd7f2f705362c1b7727c49783252b0c986d6",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49384070841"
   },
   {
     "id": "Erdos708.slow_retained_saturation",
@@ -11685,7 +11706,14 @@
       "Erdos708.slow_profile_tail",
       "Erdos708.slow_entropy_penalty_budget"
     ],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "4895dd7f2f705362c1b7727c49783252b0c986d6",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49384070841"
   },
   {
     "id": "Erdos708.slow_external_square_count",
@@ -11696,7 +11724,14 @@
     "dependencies": [
       "Erdos708.countLevel_window"
     ],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "4895dd7f2f705362c1b7727c49783252b0c986d6",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49384070841"
   },
   {
     "id": "Erdos708.slow_external_square_price",
@@ -11708,7 +11743,14 @@
       "Erdos708.slow_external_square_count",
       "Erdos708.capped_mean_and_entropy"
     ],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "4895dd7f2f705362c1b7727c49783252b0c986d6",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49384070841"
   },
   {
     "id": "Erdos708.slow_smooth_local_mass",
@@ -11717,7 +11759,14 @@
     "location": "§3, local factor of the full smooth-part moment",
     "statement": "theorem slow_smooth_local_mass (p J : ℕ) (V : ℝ)\n    (pp : p.Prime) (vl : 20 ≤ V) (pl : log p ≤ V) :\n    priceMass (fun q j => exp (log q / V)^j) J p ≤\n      exp (4*exp 1/V * (log p / p))",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "4895dd7f2f705362c1b7727c49783252b0c986d6",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49384070841"
   },
   {
     "id": "Erdos708.slow_smooth_moment",
@@ -11730,7 +11779,14 @@
       "Erdos708.prime_log_estimate",
       "Erdos708.canonical_divisor_layer_product"
     ],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "4895dd7f2f705362c1b7727c49783252b0c986d6",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49384070841"
   },
   {
     "id": "Erdos708.slow_large_smooth_count",
@@ -11741,7 +11797,14 @@
     "dependencies": [
       "Erdos708.slow_smooth_moment"
     ],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "4895dd7f2f705362c1b7727c49783252b0c986d6",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49384070841"
   },
   {
     "id": "Erdos708.slow_large_smooth_price",
@@ -11753,7 +11816,14 @@
       "Erdos708.slow_large_smooth_count",
       "Erdos708.capped_mean_and_entropy"
     ],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "4895dd7f2f705362c1b7727c49783252b0c986d6",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49384070841"
   },
   {
     "id": "Erdos708.slow_ordered_prime_intervals",
@@ -11764,7 +11834,14 @@
     "dependencies": [
       "Erdos708.slow_ordered_reciprocal_complements"
     ],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "4895dd7f2f705362c1b7727c49783252b0c986d6",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49384070841"
   },
   {
     "id": "Erdos708.slow_ranked_reciprocal_interval",
@@ -11775,7 +11852,14 @@
     "dependencies": [
       "Erdos708.slow_ordered_prime_intervals"
     ],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "4895dd7f2f705362c1b7727c49783252b0c986d6",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49384070841"
   },
   {
     "id": "Erdos708.slow_ordered_quotient_windows",
@@ -11788,7 +11872,14 @@
       "Erdos708.slow_ordered_short_intersections",
       "Erdos708.slow_sieve_short_upper"
     ],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "4895dd7f2f705362c1b7727c49783252b0c986d6",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49384070841"
   },
   {
     "id": "Erdos708.slow_shifted_factorial_bounds",
@@ -11799,7 +11890,14 @@
     "dependencies": [
       "Erdos708.countLevel_window_error"
     ],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "4895dd7f2f705362c1b7727c49783252b0c986d6",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49384070841"
   },
   {
     "id": "Erdos708.slow_small_pool_hinge",
@@ -11811,6 +11909,13 @@
       "Erdos708.slow_shifted_factorial_bounds",
       "Erdos708.factorial_average_bounds"
     ],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "4895dd7f2f705362c1b7727c49783252b0c986d6",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49384070841"
   }
 ]
