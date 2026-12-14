@@ -447,7 +447,8 @@
         "Erdos708.rank_weighted_harmonic_euler",
         "Erdos708.rank_weighted_euler_log_bound",
         "Erdos708.rank_weighted_harmonic_bound",
-        "Erdos708.rank_weighted_mangoldt_bound"
+        "Erdos708.rank_weighted_mangoldt_bound",
+        "Erdos708.rank_weighted_log_sum"
       ],
       "shared_blockers": [
         "arithmetic_transport",

@@ -276,5 +276,93 @@ theorem rank_weighted_mangoldt_bound (z : ℝ) (zp : 0<z) (zl : z<1) (M : ℕ) :
     _ = _ := by ring
 
 
+/-- The weighted logarithmic sum, after reindexing n=m*d. -/
+theorem rank_weighted_log_sum (z : ℝ) (zp : 0<z) (zl : z<1) (M : ℕ) :
+    (∑ n∈window 0 M,rankWeight z n*log (n:ℝ))≤
+      (log 4/(1-z))*(M:ℝ)*(∑ n∈window 0 M,rankWeight z n/(n:ℝ)) := by
+  classical
+  let V := window 0 M
+  let f := rankWeight z
+  let S := V.sigma (fun n=>n.divisors)
+  let T := V.sigma (fun m=>window 0 (M/m))
+  have fpos (n : ℕ) : 0≤f n := by
+    dsimp [f,rankWeight]
+    split <;> positivity
+  have reindex :
+      (∑ n∈V,∑ d∈n.divisors,f (n/d)*(f d*Λ d)) =
+        ∑ m∈V,∑ d∈window 0 (M/m),f m*(f d*Λ d) := by
+    rw [← sum_sigma',← sum_sigma']
+    apply sum_bij' (fun (x : Sigma (fun _ : ℕ=>ℕ)) _=>⟨x.1/x.2,x.2⟩)
+      (fun (x : Sigma (fun _ : ℕ=>ℕ)) _=>⟨x.1*x.2,x.2⟩)
+    · intro x hx
+      obtain ⟨nv,dv⟩ := mem_sigma.mp hx
+      have nbd : 0<x.1 ∧ x.1≤M := by simpa [V,window] using nv
+      have d := (Nat.mem_divisors.mp dv).1
+      have dp : 0<x.2 := Nat.pos_of_dvd_of_pos d nbd.1
+      have qp : 0<x.1/x.2 := Nat.div_pos (Nat.le_of_dvd nbd.1 d) dp
+      have qbd : x.1/x.2≤M := (Nat.div_le_self _ _).trans nbd.2
+      apply mem_sigma.mpr
+      refine ⟨by simpa [V,window] using And.intro qp qbd,?_⟩
+      have db : x.2≤M/(x.1/x.2) := by
+        apply (Nat.le_div_iff_mul_le qp).mpr
+        rw [mul_comm,Nat.div_mul_cancel d]
+        exact nbd.2
+      simpa [window] using And.intro dp db
+    · intro x hx
+      obtain ⟨mv,dv⟩ := mem_sigma.mp hx
+      have mbd : 0<x.1 ∧ x.1≤M := by simpa [V,window] using mv
+      have dbd : 0<x.2 ∧ x.2≤M/x.1 := by simpa [window] using dv
+      have bd : x.1*x.2≤M := by
+        rw [mul_comm]
+        exact (Nat.le_div_iff_mul_le mbd.1).mp dbd.2
+      have pos := mul_pos mbd.1 dbd.1
+      exact mem_sigma.mpr ⟨by simpa [V,window] using And.intro pos bd,
+        Nat.mem_divisors.mpr ⟨dvd_mul_left _ _,pos.ne'⟩⟩
+    · intro x hx
+      obtain ⟨_,dv⟩ := mem_sigma.mp hx
+      have eq := Nat.div_mul_cancel (Nat.mem_divisors.mp dv).1
+      cases x
+      simp_all
+    · intro x hx
+      obtain ⟨_,dv⟩ := mem_sigma.mp hx
+      have dp : 0<x.2 := by have h := mem_Ioc.mp dv; omega
+      have eq : x.1*x.2/x.2=x.1 := Nat.mul_div_cancel _ dp
+      cases x
+      simp_all
+    · intro x hx
+      rfl
+  have inner (n : ℕ) (hn : n∈V) :
+      f n*log (n:ℝ)=∑ d∈n.divisors,f (n/d)*(f d*Λ d) := by
+    rw [← ArithmeticFunction.vonMangoldt_sum,mul_sum]
+    apply sum_congr rfl
+    intro d hd
+    have eq : n/d*d=n := Nat.div_mul_cancel (Nat.mem_divisors.mp hd).1
+    have ff := rank_weight_mul z (n/d) d
+    rw [eq] at ff
+    change f n=f (n/d)*f d at ff
+    rw [ff,mul_assoc]
+  calc
+    _ = ∑ n∈V,∑ d∈n.divisors,f (n/d)*(f d*Λ d) := sum_congr rfl inner
+    _ = _ := reindex
+    _ ≤ ∑ m∈V,f m*((M:ℝ)/(m:ℝ)*log 4/(1-z)) := by
+      apply sum_le_sum
+      intro m hm
+      rw [← mul_sum]
+      have h := rank_weighted_mangoldt_bound z zp zl (M/m)
+      have mp : 0<m := (mem_Ioc.mp hm).1
+      have b : ((M/m:ℕ):ℝ)≤(M:ℝ)/(m:ℝ) := by
+        apply (le_div_iff₀ (by exact_mod_cast mp)).mpr
+        exact_mod_cast Nat.div_mul_le_self M m
+      exact mul_le_mul_of_nonneg_left (h.trans
+        (div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right b (log_nonneg (by norm_num))) (sub_pos.mpr zl).le))
+        (fpos m)
+    _ = _ := by
+      rw [mul_sum]
+      apply sum_congr rfl
+      intro m hm
+      dsimp [f]
+      ring
+
+
 end
 end Erdos708
