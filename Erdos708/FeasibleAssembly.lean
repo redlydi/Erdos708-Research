@@ -49,9 +49,9 @@ theorem feasible_core_normalization (P : Finset ℕ) (x w : ℕ → ℝ) (s : �
     by_cases h : B.sum b=0
     · rw [decomp,h,zero_add,show s+d*B.sum v-1=d*(B.sum v-1) by dsimp [d]; ring]
       by_cases h : 0≤B.sum v-1
-      · rw [max_eq_left h,max_eq_left (mul_nonneg dp.le h)]
+      · rw [max_eq_left h,max_eq_left (mul_nonneg dp.le h),zero_add]
       · have h' : B.sum v-1≤0 := le_of_not_ge h
-        rw [max_eq_right h',max_eq_right (mul_nonpos_of_nonneg_of_nonpos dp.le h'),mul_zero]
+        rw [max_eq_right h',max_eq_right (mul_nonpos_of_nonneg_of_nonpos dp.le h'),mul_zero,zero_add]
     · obtain ⟨i,hi,ne⟩ := exists_ne_zero_of_sum_ne_zero h
       have iw : d<w i := by
         exact lt_of_not_ge (fun e=>ne (max_eq_right (sub_nonpos.mpr e)))
@@ -209,11 +209,11 @@ theorem feasible_probability_duality (P : Finset ℕ) (K : Finset (Finset ℕ))
     have mn (X : Finset ℕ) (hx : X∈K) : 0≤m X := by
       apply div_nonneg _ tp.le
       apply add_nonneg (mp X hx)
-      split <;> (dsimp [T]; linarith)
+      split <;> (dsimp [T] <;> linarith)
     have nn (X : Finset ℕ) (hx : X∈P.powerset) : 0≤n X := by
       apply div_nonneg _ tp.le
       apply add_nonneg (np X hx)
-      split <;> (dsimp [T]; linarith)
+      split <;> (dsimp [T] <;> linarith)
     obtain ⟨mt,mm,ml⟩ := pad K emp μ T tp
     obtain ⟨nt,nm,nu⟩ := pad P.powerset (mem_powerset.mpr (empty_subset P)) ν T tp
     have eq (D : Finset ℕ) (hd : D∈K) (dn : D.Nonempty) :

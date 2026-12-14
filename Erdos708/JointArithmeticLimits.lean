@@ -61,10 +61,10 @@ theorem canonical_power_band_factorial_limit (a b : ℝ) (k : ℕ)
     Real.tendsto_log_atTop.comp tendsto_natCast_atTop_atTop
   have st : Tendsto S atTop (𝓝 ell) := band_mass_tendsto a b ap ab
   have dt : Tendsto δ atTop (𝓝 0) :=
-    Real.tendsto_exp_atBot.comp ((tendsto_const_mul_atTop_of_neg (by linarith : -a<0)).mpr logt)
+    Real.tendsto_exp_atBot.comp ((tendsto_const_mul_atBot_of_neg (by linarith : -a<0)).mpr logt)
   have et : Tendsto err atTop (𝓝 0) := by
     have h := Real.tendsto_exp_atBot.comp
-      ((tendsto_const_mul_atTop_of_neg (by linarith : b*(k:ℝ)-1<0)).mpr logt)
+      ((tendsto_const_mul_atBot_of_neg (by linarith : b*(k:ℝ)-1<0)).mpr logt)
     simpa [err] using h.const_mul ((2:ℝ)^k)
   have rt : Tendsto r atTop (𝓝 ell) := by
     have h := (st.sub (dt.const_mul (k:ℝ))).max (tendsto_const_nhds (x:=0))
@@ -188,9 +188,9 @@ theorem joint_canonical_fourth_order_limit :
     rw [sum_congr rfl (fun n hn=>(point M n (by omega) hn).2)]
     simp only [← mul_sum,mul_div_assoc,factorialAverage,one_dvd,if_true]
   constructor
-  · have h := ((t2.const_mul (3/10:ℝ)).sub (t3.const_mul (1/15:ℝ))).congr' e₁.symm
+  · have h := ((t2.const_mul (3/10:ℝ)).sub (t3.const_mul (1/15:ℝ))).congr' (e₁.mono fun _ h=>h.symm)
     convert h using 1 <;> ring
-  · have h := (t3.const_mul (1/15:ℝ)).congr' e₂.symm
+  · have h := (t3.const_mul (1/15:ℝ)).congr' (e₂.mono fun _ h=>h.symm)
     convert h using 1 <;> ring
 
 end
