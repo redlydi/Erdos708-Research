@@ -126,9 +126,10 @@
         "Erdos708.independent_occupancy_loss",
         "Erdos708.finite_local_lemma_sum",
         "Erdos708.rare_repeat_gcd_budget",
-        "Erdos708.tau_le_coprime_assignment"
+        "Erdos708.tau_le_coprime_assignment",
+        "Erdos708.independent_list_local_lemma"
       ],
-      "remaining": "Exact level deficit, common-level loss, LCM/GCD repair, finite independent occupancy loss, finite local lemma, harmonic gcd budget and actual coprime assignment product-cover assembly are checked. Actual arithmetic obstruction, product-space expectation and placement, greedy split instantiation and the original asymptotic corollaries remain pending.",
+      "remaining": "Exact level deficit, common-level loss, LCM/GCD repair, finite independent occupancy loss, finite local lemma, harmonic gcd budget, actual independent-list local lemma and coprime assignment product-cover assembly are checked. Arithmetic obstruction, actual product-space occupancy expectation, rare-repeat placement and greedy split instantiation, and original asymptotic corollaries remain pending.",
       "blocker_families": [
         "arithmetic_transport",
         "source_obstruction",

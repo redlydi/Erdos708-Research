@@ -9340,10 +9340,14 @@
     "dependencies": [
       "Erdos708.finite_local_lemma_sum"
     ],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "189e7ea0cfb77ef4a9c21653aef005bfa8c7635d",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49233888010/job/151464003561"
   },
   {
     "id": "Erdos708.obstruction_source_card",
