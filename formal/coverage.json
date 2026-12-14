@@ -19,9 +19,11 @@
     "declarations": [
       "Erdos708.semiprime_hall_small_mass",
       "Erdos708.semiprime_hall_large_mass",
-      "Erdos708.grouped_cycle_example"
+      "Erdos708.grouped_cycle_example",
+      "Erdos708.tau_le_support_width",
+      "Erdos708.tau_le_laminar_supports"
     ],
-    "limitations": "The two numerical second-moment Hall slack branches and the explicit cyclic example are checked; incidence-to-bank transfer, acyclic placement and chain decomposition remain."
+    "limitations": "The numerical second-moment Hall slack branches, cyclic example, full support-width bound and laminar consequence are checked. Bounded cofactor groups, acyclic placement and the coprime alphabet theorem remain."
   },
   {
     "id": "bounded-prime-factors-1",
@@ -170,9 +172,11 @@
     "status": "PARTIALLY VERIFIED",
     "declarations": [
       "Erdos708.group_level_deficit",
-      "Erdos708.group_common_level_loss"
+      "Erdos708.group_common_level_loss",
+      "Erdos708.group_repair_identity",
+      "Erdos708.tau_le_group_composite_repair"
     ],
-    "limitations": "The exact level-deficit formula and common-level lower bound are checked; the arithmetic assignment counterexample and composite repair remain."
+    "limitations": "Exact level-deficit formula, common-level lower bound, LCM/GCD identity and grouped composite repair criterion are checked. The asymptotic independent-assignment counterexample and rare-repeat LLL covering theorem remain."
   },
   {
     "id": "growing-prime-factors-1",

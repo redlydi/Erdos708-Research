@@ -9011,10 +9011,13 @@
     "location": "§5 Lemma 5.1, exact LCM/GCD identity",
     "statement": "theorem group_repair_identity (L : ℕ) (hs : List ℕ) :\n    L * hs.prod = groupRepairLcm L hs * (groupRepairFactors L hs).prod",
     "dependencies": [],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "commit": "f60fc3778269a2d02c4d5e795d4b1a747cc89441",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49218632968"
   },
   {
     "id": "Erdos708.tau_le_group_composite_repair",
@@ -9028,10 +9031,14 @@
       "Erdos708.whole_window_covers",
       "Erdos708.admissible_of_covers"
     ],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "f60fc3778269a2d02c4d5e795d4b1a747cc89441",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49218632968"
   },
   {
     "id": "Erdos708.tau_le_support_width",
@@ -9042,10 +9049,14 @@
     "dependencies": [
       "Erdos708.admissible_of_covers"
     ],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "f60fc3778269a2d02c4d5e795d4b1a747cc89441",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49218632968"
   },
   {
     "id": "Erdos708.tau_le_laminar_supports",
@@ -9056,9 +9067,13 @@
     "dependencies": [
       "Erdos708.tau_le_support_width"
     ],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "f60fc3778269a2d02c4d5e795d4b1a747cc89441",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49218632968"
   }
 ]

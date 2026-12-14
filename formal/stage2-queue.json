@@ -192,14 +192,16 @@
       "checked_roots": [
         "Erdos708.semiprime_hall_small_mass",
         "Erdos708.semiprime_hall_large_mass",
-        "Erdos708.grouped_cycle_example"
+        "Erdos708.grouped_cycle_example",
+        "Erdos708.tau_le_support_width",
+        "Erdos708.tau_le_laminar_supports"
       ],
       "verified_cross_module_dependencies": [],
       "kernel_transitive_node_count": 4,
       "other_verified_same_report": [
         "Erdos708.grouped_hall_assignment"
       ],
-      "remaining": "The two numerical second-moment Hall slack branches and the explicit cyclic example are checked; incidence-to-bank transfer, acyclic placement and chain decomposition remain.",
+      "remaining": "The numerical second-moment Hall slack branches, cyclic example, full support-width bound and laminar consequence are checked. Bounded cofactor groups, acyclic placement and the coprime alphabet theorem remain.",
       "remaining_obligation_count_rough": 1,
       "candidate_declarations": [],
       "shared_blockers": [
@@ -352,12 +354,14 @@
       "category_confidence": "provisional triage; never promotes a result",
       "checked_roots": [
         "Erdos708.group_level_deficit",
-        "Erdos708.group_common_level_loss"
+        "Erdos708.group_common_level_loss",
+        "Erdos708.group_repair_identity",
+        "Erdos708.tau_le_group_composite_repair"
       ],
       "verified_cross_module_dependencies": [],
       "kernel_transitive_node_count": 2,
       "other_verified_same_report": [],
-      "remaining": "The exact level-deficit formula and common-level lower bound are checked; the arithmetic assignment counterexample and composite repair remain.",
+      "remaining": "Exact level-deficit formula, common-level lower bound, LCM/GCD identity and grouped composite repair criterion are checked. The asymptotic independent-assignment counterexample and rare-repeat LLL covering theorem remain.",
       "remaining_obligation_count_rough": 1,
       "candidate_declarations": [],
       "shared_blockers": [
@@ -1840,9 +1844,9 @@
     }
   ],
   "latest_full_evidence": {
-    "run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49211880026",
-    "artifact_id": 16716987977,
-    "checked_commit": "0c9ceb7d81f7dd5a6094ddde9f6f2fd061a6515b",
-    "public_declarations": 513
+    "run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49218632968",
+    "artifact_id": 16719947173,
+    "checked_commit": "f60fc3778269a2d02c4d5e795d4b1a747cc89441",
+    "public_declarations": 524
   }
 }

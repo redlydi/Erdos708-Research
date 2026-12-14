@@ -509,3 +509,7 @@ Starting checkpoint: `f9e143890dc9ce0fe63e744607824b68073bd018`, 508/510 declara
 - Joint Threshold Duality §§4.1–4.2 remains partial. Three canonical arithmetic declarations passed (https://github.com/redlydi/Erdos708-Research/actions/runs/49213666871/job/151398994762). Independent Poisson hinge limit, higher powers, mixed moment limits and the final arithmetic separation remain.
 
 All newly checked declarations use only propext, Classical.choice, Quot.sound. Coverage: 36 complete / 44 partial / 3 conditional / 2 open. No original reports, open targets or mandatory proof checks were removed.
+
+## Full CI #486 — grouped repair and support-width bounds
+
+[Full build and audit #486](https://github.com/redlydi/Erdos708-Research/actions/runs/49218632968) at `f60fc3778269a2d02c4d5e795d4b1a747cc89441` verified all 524 registered declarations. Artifact 16719947173. The four new roots use only permitted axioms. The LCM/GCD identity uses propext and Quot.sound; the other three also use Classical.choice. REPORT-2 and group-deficit-and-repair-2 remain partial because their other original theorems are not yet proved in Lean. Coverage: 36 complete, 44 partial, 3 conditional, 2 open.
