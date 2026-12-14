@@ -148,3 +148,6 @@ import Erdos708.CoreHall
 import Erdos708.FourPrimeDegree
 import Erdos708.CoreObstruction
 import Erdos708.FourPrimeRealScale
+import Erdos708.SemiprimeReserve
+import Erdos708.CofactorPlacement
+import Erdos708.CofactorLarge

@@ -9848,5 +9848,50 @@
     ],
     "commit": "3b7940b99c5e5c492337c1b4ba27d300e6b48eb3",
     "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49270796817"
+  },
+  {
+    "id": "Erdos708.semiprime_reserved_expansion",
+    "lean_file": "Erdos708/SemiprimeReserve.lean",
+    "source": "reports/01-coverings/REPORT.md",
+    "location": "§1 Uniform Hall slack for arbitrary bounded reserves, including the square-root bound",
+    "statement": "theorem semiprime_reserved_expansion (K h : ℕ) :\n    ∃ N : ℕ, ∀ (L s : ℕ) (T : Finset (ℕ×ℕ)) (F : Finset ℕ),\n      N ≤ L → F.card ≤ h → T.Nonempty →\n      (∀ i ∈ T, i.1.Prime ∧ i.2.Prime) →\n      (∀ i ∈ T, i.1 ≤ i.2) → (∀ i ∈ T, i.1*i.2 ≤ L) →\n      let V := T.biUnion (fun i => (window s L).filter (i.1 ∣ ·))\n      L.sqrt ≤ V.card ∧ K*T.card ≤ (V \\ F).card",
+    "dependencies": [
+      "Erdos708.semiprime_uniform_rate",
+      "Erdos708.interval_multiple_capacity"
+    ],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
+  },
+  {
+    "id": "Erdos708.bounded_cofactor_placement",
+    "lean_file": "Erdos708/CofactorPlacement.lean",
+    "source": "reports/01-coverings/REPORT.md",
+    "location": "§1 Joint placement of bounded cofactor groups for large quotients after arbitrary bounded deletions",
+    "statement": "theorem bounded_cofactor_placement (k h : ℕ) :\n    ∃ N : ℕ, ∀ (A F : Finset ℕ) (s M : ℕ) (d p r : ℕ → ℕ),\n      (A.image d).card ≤ k → F.card ≤ h →\n      (∀ a ∈ A, 0 < d a ∧ N ≤ M / d a) →\n      (∀ a ∈ A, (p a).Prime ∧ (r a).Prime ∧ p a ≤ r a) →\n      (∀ a ∈ A, a = (p a*r a)*d a ∧ a ≤ M) →\n      ∃ f : A → ℕ, Function.Injective f ∧\n        ∀ i, f i ∈ window s M ∧ f i ∉ F ∧ p i.val*d i.val ∣ f i",
+    "dependencies": [
+      "Erdos708.semiprime_reserved_expansion"
+    ],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
+  },
+  {
+    "id": "Erdos708.tau_le_large_cofactor_groups",
+    "lean_file": "Erdos708/CofactorLarge.lean",
+    "source": "reports/01-coverings/REPORT.md",
+    "location": "§1 Theorem 1, sharp bound when all active quotients are sufficiently large",
+    "statement": "theorem tau_le_large_cofactor_groups (k : ℕ) :\n    ∃ N : ℕ, ∀ (A G : Finset ℕ) (M s : ℕ) (d p r : ℕ → ℕ),\n      M ∈ A → (∀ a ∈ A, 0 < a ∧ a ≤ M) → G ⊆ A → (G.image d).card ≤ k →\n      (∀ a ∈ A, (p a).Prime ∧ (r a).Prime) →\n      (∀ a ∈ G, 0 < d a ∧ N ≤ M / d a ∧ p a ≤ r a ∧ a = (p a*r a)*d a) →\n      (∀ a ∈ A, a ∉ G → a ∣ p a*r a) →\n      tau A (window s M) ≤ 2*A.card-1",
+    "dependencies": [
+      "Erdos708.bounded_cofactor_placement",
+      "Erdos708.interval_multiple_capacity",
+      "Erdos708.tau_le_coprime_assignment"
+    ],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
   }
 ]
