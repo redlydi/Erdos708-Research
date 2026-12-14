@@ -1,6 +1,7 @@
 import Erdos708.Deficit
 import Erdos708.DivisorGrowth
 import Mathlib.Tactic.Ring
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 namespace Erdos708
 open Finset
@@ -232,6 +233,117 @@ theorem profile_boundary_card (S : Finset ℕ) (M : ℕ) :
       card_filter_le _ _
     _ ≤ ((profileSmoothPrefix S M) ×ˢ S).card := card_image_le
     _ = _ := card_product _ _
+
+
+/-- Finite Rankin bound for the actual smooth-prefix set, with no upper
+bound on the primes in S. The finite geometric sums can be replaced by
+their infinite bounds, uniformly in S. -/
+theorem profile_smooth_rankin (S : Finset ℕ) (M : ℕ) (σ : ℝ)
+    (mp : 0<M) (sp : 0<σ) (prime : ∀ p∈S, p.Prime) :
+    ((profileSmoothPrefix S M).card:ℝ) ≤
+      (M:ℝ)^σ * ∏ p∈S, (1-(p:ℝ)^(-σ))⁻¹ := by
+  classical
+  let D := profileSmoothPrefix S M
+  let w := fun p : ℕ => (p:ℝ)^(-σ)
+  let F := fun (k : ∀ p∈S, ℕ) => ∏ p ∈ S.attach, p.val^k p.val p.property
+  let K := S.pi (fun _ => range (M+1))
+  have wp (p : ℕ) (hp : p∈S) : 0<w p :=
+    Real.rpow_pos_of_pos (by exact_mod_cast (prime p hp).pos) _
+  have wlt (p : ℕ) (hp : p∈S) : w p<1 := by
+    have pp : (1:ℝ)<p := by exact_mod_cast (prime p hp).one_lt
+    dsimp [w]
+    rw [Real.rpow_neg (by positivity)]
+    exact inv_lt_one_of_one_lt₀ (Real.one_lt_rpow pp sp)
+  have product (n : ℕ) (hn : n∈D) :
+      ∏ p∈S, p^n.factorization p = n := by
+    obtain ⟨inM,smooth⟩ := mem_filter.mp hn
+    have np := (mem_Icc.mp inM).1
+    calc
+      _ = ∏ p∈n.primeFactors, p^n.factorization p := by
+        symm
+        apply prod_subset smooth
+        intro p _ hp
+        have z : n.factorization p=0 := by
+          by_contra nz
+          exact hp (by simpa [Nat.support_factorization] using
+            (Finsupp.mem_support_iff.mpr nz : p∈n.factorization.support))
+        simp [z]
+      _ = _ := Nat.factorization_prod_pow_eq_self (by omega)
+  have sub : D⊆K.image F := by
+    intro n hn
+    obtain ⟨inM,_⟩ := mem_filter.mp hn
+    have np : 0<n := (mem_Icc.mp inM).1
+    have nm := (mem_Icc.mp inM).2
+    let k : ∀ p∈S, ℕ := fun p _ => n.factorization p
+    have km : k∈K := by
+      apply mem_pi.mpr
+      intro p hp
+      have dvd : p^n.factorization p∣n :=
+        ((prime p hp).pow_dvd_iff_le_factorization np.ne').mpr le_rfl
+      have cap := Nat.le_of_dvd np dvd
+      have lt : n.factorization p < p^n.factorization p :=
+        Nat.lt_pow_self (prime p hp).one_lt
+      exact mem_range.mpr (by dsimp [k]; omega)
+    exact mem_image.mpr ⟨k,km,by
+      dsimp [F,k]
+      rw [prod_attach]
+      exact product n hn⟩
+  have prodF (k : ∀ p∈S, ℕ) :
+      ((F k:ℕ):ℝ)^(-σ)=∏ p∈S.attach, w p.val ^ k p.val p.property := by
+    dsimp [F]
+    have h (R : Finset {p // p∈S}) :
+        ((∏ p∈R, p.val^k p.val p.property:ℕ):ℝ)^(-σ) =
+          ∏ p∈R, w p.val ^ k p.val p.property := by
+      induction R using Finset.induction_on with
+      | empty => simp
+      | insert p R hp ih =>
+        rw [prod_insert hp,prod_insert hp,Nat.cast_mul,
+          Real.mul_rpow (Nat.cast_nonneg _) (Nat.cast_nonneg _),ih]
+        congr 1
+        rw [Nat.cast_pow,← Real.rpow_natCast,← Real.rpow_mul (Nat.cast_nonneg _),
+          ← Real.rpow_mul (Nat.cast_nonneg _)]
+        congr 1
+        ring
+    exact h S.attach
+  have sumW : (∑ n∈D, (n:ℝ)^(-σ)) ≤
+      ∏ p∈S, ∑ j∈range (M+1), w p^j := by
+    calc
+      _ ≤ ∑ n∈K.image F, (n:ℝ)^(-σ) :=
+        sum_le_sum_of_subset_of_nonneg sub (fun n _ _ => Real.rpow_nonneg (Nat.cast_nonneg _) _)
+      _ ≤ ∑ k∈K, ((F k:ℕ):ℝ)^(-σ) :=
+        sum_image_le_of_nonneg (fun n _ => Real.rpow_nonneg (Nat.cast_nonneg _) _)
+      _ = _ := by
+        rw [sum_congr rfl (fun k _ => prodF k),Finset.prod_sum]
+  have geo (x : ℝ) (xp : 0≤x) (xl : x<1) (n : ℕ) :
+      (∑ j∈range n, x^j) ≤ (1-x)⁻¹ := by
+    have identity (n : ℕ) : (∑ j∈range n,x^j)*(1-x)=1-x^n := by
+      induction n with
+      | zero => simp
+      | succ n ih =>
+        rw [sum_range_succ,add_mul,ih,pow_succ]
+        ring
+    rw [← one_div]
+    apply (le_div_iff₀ (sub_pos.mpr xl)).mpr
+    rw [identity]
+    exact sub_le_self _ (pow_nonneg xp _)
+  have euler : (∏ p∈S, ∑ j∈range (M+1), w p^j) ≤
+      ∏ p∈S, (1-w p)⁻¹ := by
+    apply prod_le_prod
+    · intro p hp
+      exact sum_nonneg fun j _ => pow_nonneg (wp p hp).le _
+    · intro p hp
+      exact geo (w p) (wp p hp).le (wlt p hp) _
+  have point (n : ℕ) (hn : n∈D) : (1:ℝ)≤(M:ℝ)^σ*(n:ℝ)^(-σ) := by
+    have h := mem_Icc.mp (mem_filter.mp hn).1
+    have np : (0:ℝ)<n := by exact_mod_cast h.1
+    have r := Real.rpow_le_rpow np.le (show (n:ℝ)≤M by exact_mod_cast h.2) sp.le
+    rw [Real.rpow_neg np.le,← div_eq_mul_inv]
+    exact (le_div_iff₀ (Real.rpow_pos_of_pos np _)).mpr (by simpa using r)
+  calc
+    ((D.card:ℕ):ℝ) = ∑ _n∈D, (1:ℝ) := by simp
+    _ ≤ ∑ n∈D, (M:ℝ)^σ*(n:ℝ)^(-σ) := sum_le_sum point
+    _ = (M:ℝ)^σ*(∑ n∈D, (n:ℝ)^(-σ)) := by rw [mul_sum]
+    _ ≤ _ := mul_le_mul_of_nonneg_left (sumW.trans euler) (Real.rpow_nonneg (Nat.cast_nonneg _) _)
 
 end
 end Erdos708

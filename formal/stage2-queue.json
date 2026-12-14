@@ -855,7 +855,8 @@
         "Erdos708.tau_le_obstruction_transport_uniform",
         "Erdos708.tau_le_obstruction_transport_dyadic",
         "Erdos708.profile_boundary_extension",
-        "Erdos708.profile_boundary_card"
+        "Erdos708.profile_boundary_card",
+        "Erdos708.profile_smooth_rankin"
       ],
       "shared_blockers": [
         "finite_combinatorial_assembly"

@@ -10138,5 +10138,17 @@
     "axioms": [],
     "commit": null,
     "ci_run": null
+  },
+  {
+    "id": "Erdos708.profile_smooth_rankin",
+    "lean_file": "Erdos708/ProfileMatching.lean",
+    "source": "reports/01-coverings/erdos708-interval-transport.md",
+    "location": "§5 Theorem 5, uniform finite Rankin bound",
+    "statement": "theorem profile_smooth_rankin (S : Finset ℕ) (M : ℕ) (σ : ℝ)\n    (mp : 0<M) (sp : 0<σ) (prime : ∀ p∈S, p.Prime) :\n    ((profileSmoothPrefix S M).card:ℝ) ≤\n      (M:ℝ)^σ * ∏ p∈S, (1-(p:ℝ)^(-σ))⁻¹",
+    "dependencies": [],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
   }
 ]
