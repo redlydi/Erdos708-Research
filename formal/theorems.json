@@ -8793,13 +8793,17 @@
     "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
     "location": "§§4.1–4.2, actual reciprocal-prime power-band Mertens limit with rounded endpoints",
     "statement": "theorem prime_power_band_mass_error (a b t : ℝ) (ap : 0<a) (ab : a≤b)\n    (atwo : 2≤a*t) :\n    |(∑ p ∈ primesTo ⌊exp (b*t)⌋₊ \\ primesTo ⌊exp (a*t)⌋₊, 1/(p:ℝ)) -\n      log (b/a)| ≤ 12/(a*t-1)",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.prime_reciprocal_band_estimate"
     ],
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "378aa207682f89ddf6ec1a7116bf568a980ae9a0",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49210739559/job/151389616286"
   },
   {
     "id": "Erdos708.prime_power_band_mass_limit",
@@ -8807,13 +8811,17 @@
     "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
     "location": "§§4.1–4.2, actual reciprocal-prime power-band Mertens limit with rounded endpoints",
     "statement": "theorem prime_power_band_mass_limit (a b : ℝ) (ap : 0<a) (ab : a≤b) (ε : ℝ) (ep : 0<ε) :\n    ∃ T : ℝ, ∀ t≥T,\n      |(∑ p ∈ primesTo ⌊exp (b*t)⌋₊ \\ primesTo ⌊exp (a*t)⌋₊, 1/(p:ℝ)) -\n        log (b/a)| < ε",
-    "status": "UNVERIFIED",
+    "status": "FORMALLY VERIFIED",
     "dependencies": [
       "Erdos708.prime_power_band_mass_error"
     ],
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "378aa207682f89ddf6ec1a7116bf568a980ae9a0",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49210739559/job/151389616286"
   },
   {
     "id": "Erdos708.ordered_stopping_parity",

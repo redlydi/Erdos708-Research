@@ -1063,9 +1063,11 @@
       "Erdos708.joint_bernoulli_inclusion",
       "Erdos708.joint_heavy_dual_probability",
       "Erdos708.joint_heavy_light_dual",
-      "Erdos708.joint_arithmetic_obstruction_margins"
+      "Erdos708.joint_arithmetic_obstruction_margins",
+      "Erdos708.prime_power_band_mass_error",
+      "Erdos708.prime_power_band_mass_limit"
     ],
-    "limitations": "The finite deletion obstruction, signed analytic margin and explicit heavy/light dual law with all admissible mixed moments are checked. The canonical arithmetic factorial moment limits and final separation on actual prime bands remain."
+    "limitations": "The finite deletion obstruction, signed analytic margin, explicit heavy/light dual law and uniform reciprocal-prime power-band limit are kernel-checked. Canonical factorial and mixed moment limits, higher prime powers and final strict separation remain."
   },
   {
     "id": "erdos708-stage4-joint-threshold-duality-4",

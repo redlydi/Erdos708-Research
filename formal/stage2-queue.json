@@ -64,7 +64,9 @@
         "Erdos708.joint_bernoulli_inclusion",
         "Erdos708.joint_heavy_dual_probability",
         "Erdos708.joint_heavy_light_dual",
-        "Erdos708.joint_arithmetic_obstruction_margins"
+        "Erdos708.joint_arithmetic_obstruction_margins",
+        "Erdos708.prime_power_band_mass_error",
+        "Erdos708.prime_power_band_mass_limit"
       ],
       "verified_cross_module_dependencies": [],
       "kernel_transitive_node_count": 1,
@@ -97,18 +99,15 @@
         "Erdos708.joint_independent_exponential_moment",
         "Erdos708.joint_hinge_exponential_tail"
       ],
-      "remaining": "The finite deletion obstruction, signed analytic margin and explicit heavy/light dual law with all admissible mixed moments are checked. The canonical arithmetic factorial moment limits and final separation on actual prime bands remain.",
+      "remaining": "The finite deletion obstruction, signed analytic margin, explicit heavy/light dual law and uniform reciprocal-prime power-band limit are kernel-checked. Canonical factorial and mixed moment limits, higher prime powers and final strict separation remain.",
       "remaining_obligation_count_rough": 2,
-      "candidate_declarations": [
-        "Erdos708.prime_power_band_mass_error",
-        "Erdos708.prime_power_band_mass_limit"
-      ],
+      "candidate_declarations": [],
       "shared_blockers": [
         "arithmetic_transport",
         "source_obstruction"
       ],
       "without_new_research": "Original proof or existing finite reduction to be formalized; semantic audit not yet complete.",
-      "scoped_evidence": "https://github.com/redlydi/Erdos708-Research/actions/runs/49153076695"
+      "scoped_evidence": "https://github.com/redlydi/Erdos708-Research/actions/runs/49210739559/job/151389616286"
     },
     {
       "id": "erdos708-moment-projection-and-fractional-variance-2",
