@@ -11789,5 +11789,28 @@
       "Erdos708.slow_sieve_short_upper"
     ],
     "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_shifted_factorial_bounds",
+    "lean_file": "Erdos708/AnalyticFiniteInputs.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§4, arbitrary-shift floor error for ordered distinct primes",
+    "statement": "theorem slow_shifted_factorial_bounds (s M d k : ℕ) (Q : Finset ℕ)\n    (dp : 0 < d) (pr : ∀ p ∈ Q, p.Prime) (cd : ∀ p ∈ Q, d.Coprime p) :\n    let F := fun r : ℕ => ∑ b ∈ window r M, if d ∣ b then falling k (saturationLoad Q b) else 0\n    F 0 ≤ F s ∧ F s ≤ F 0 + (Q.card:ℝ)^k",
+    "dependencies": [
+      "Erdos708.countLevel_window_error"
+    ],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_small_pool_hinge",
+    "lean_file": "Erdos708/AnalyticFiniteInputs.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§4, exact-rank lower bound on the actual target penalty for a small significant pool",
+    "statement": "theorem slow_small_pool_hinge (s M k : ℕ) (Q P : Finset ℕ) (z : ℕ → ℝ)\n    (κ r δ : ℝ) (mp : 0 < M) (pr : ∀ p ∈ Q, p.Prime) (sub : Q ⊆ P)\n    (price : ∀ p ∈ P, 0 ≤ z p ∧ z p ≤ 1) (sig : ∀ p ∈ Q, κ ≤ z p)\n    (high : 2 ≤ (k:ℝ)*κ) (rp : 0 ≤ r) (del : 0 ≤ δ)\n    (atom : ∀ p ∈ Q, (1:ℝ)/p ≤ δ) (room : r+k*δ ≤ reciprocalMass Q) :\n    let Z := fun b : ℕ => ∑ p ∈ P, min (z p * (b.factorization p:ℝ)) 1\n    (M:ℝ)*(r^k-(reciprocalMass Q)^(k+1)) - (Q.card:ℝ)^k - (Q.card:ℝ)^(k+1) ≤\n      (k.factorial:ℝ)*(∑ b ∈ window s M, max (Z b-1) 0)",
+    "dependencies": [
+      "Erdos708.slow_shifted_factorial_bounds",
+      "Erdos708.factorial_average_bounds"
+    ],
+    "status": "PENDING CI"
   }
 ]

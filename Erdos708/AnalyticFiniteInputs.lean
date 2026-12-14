@@ -2047,5 +2047,141 @@ theorem slow_ordered_quotient_windows (P U : Finset ℕ) (V : ℕ → Finset ℕ
     · exact sum_congr rfl (fun v hv => by rw [eq v hv])
     · dsimp [K]; ring
 
+/-- §4, ordered distinct-prime counts on an arbitrary target window.
+Each tuple contributes the canonical floor count or one more. -/
+theorem slow_shifted_factorial_bounds (s M d k : ℕ) (Q : Finset ℕ)
+    (dp : 0 < d) (pr : ∀ p ∈ Q, p.Prime) (cd : ∀ p ∈ Q, d.Coprime p) :
+    let F := fun r : ℕ => ∑ b ∈ window r M, if d ∣ b then falling k (saturationLoad Q b) else 0
+    F 0 ≤ F s ∧ F s ≤ F 0 + (Q.card:ℝ)^k := by
+  let G := fun (r d k : ℕ) (Q : Finset ℕ) =>
+    ∑ b ∈ window r M, if d ∣ b then falling k (saturationLoad Q b) else 0
+  have step (r d k : ℕ) (Q : Finset ℕ) (cd : ∀ p ∈ Q, d.Coprime p) :
+      G r d (k+1) Q = ∑ p ∈ Q, G r (d*p) k (Q.erase p) := by
+    have expand (b : ℕ) :
+        (if d ∣ b then falling (k+1) (saturationLoad Q b) else 0) =
+        ∑ q ∈ Q, if d*q ∣ b then falling k (saturationLoad (Q.erase q) b) else 0 := by
+      rw [falling]
+      by_cases h : d ∣ b
+      · rw [if_pos h]
+        conv_lhs => lhs; unfold saturationLoad
+        rw [sum_mul]
+        refine sum_congr rfl fun q hq => ?_
+        by_cases qb : q ∣ b
+        · have eq : saturationLoad Q b = 1 + saturationLoad (Q.erase q) b := by
+            unfold saturationLoad
+            rw [← add_sum_erase Q _ hq,if_pos qb]
+          rw [if_pos qb,if_pos ((cd q hq).mul_dvd_of_dvd_of_dvd h qb),one_mul,eq,add_sub_cancel_left]
+        · have no : ¬d*q ∣ b := fun dv => qb ((dvd_mul_left q d).trans dv)
+          rw [if_neg qb,if_neg no,zero_mul]
+      · rw [if_neg h]
+        exact (sum_eq_zero fun q _ => if_neg fun dv => h ((dvd_mul_right d q).trans dv)).symm
+    dsimp only [G]
+    simp_rw [expand]
+    rw [sum_comm]
+  change G 0 d k Q ≤ G s d k Q ∧ G s d k Q ≤ G 0 d k Q + (Q.card:ℝ)^k
+  induction k generalizing d Q with
+  | zero =>
+    have c := countLevel_window_error s M d dp
+    have e : countLevel (window 0 M) d = M/d := by rw [countLevel_window _ _ _ dp]; simp
+    simp only [G,falling,pow_zero,sum_boole]
+    change (countLevel (window 0 M) d:ℝ) ≤ countLevel (window s M) d ∧
+      (countLevel (window s M) d:ℝ) ≤ (countLevel (window 0 M) d:ℝ)+1
+    rw [e]
+    exact_mod_cast c
+  | succ k ih =>
+    rw [step 0 d k Q cd,step s d k Q cd]
+    have pair (p : ℕ) (hp : p ∈ Q) :
+        G 0 (d*p) k (Q.erase p) ≤ G s (d*p) k (Q.erase p) ∧
+        G s (d*p) k (Q.erase p) ≤ G 0 (d*p) k (Q.erase p) + (Q.card:ℝ)^k := by
+      have sub := erase_subset p Q
+      have a := ih (d*p) (Q.erase p) (Nat.mul_pos dp (pr p hp).pos)
+        (fun q hq => pr q (sub hq)) (by
+          intro q hq
+          exact Nat.coprime_mul_iff_left.mpr ⟨cd q (sub hq),
+            (Nat.coprime_primes (pr p hp) (pr q (sub hq))).mpr (mem_erase.mp hq).1.symm⟩)
+      exact ⟨a.1,a.2.trans (add_le_add le_rfl (pow_le_pow_left₀ (Nat.cast_nonneg _)
+        (Nat.cast_le.mpr (card_le_card sub)) _))⟩
+    refine ⟨sum_le_sum (fun p hp => (pair p hp).1),?_⟩
+    have a := sum_le_sum (fun p hp => (pair p hp).2)
+    rwa [sum_add_distrib,sum_const,nsmul_eq_mul,← pow_succ'] at a
+
+/-- §4, the small significant pool forces target hinge mass at exact rank k.
+The lower bound retains both floor errors and the repeated-choice loss. -/
+theorem slow_small_pool_hinge (s M k : ℕ) (Q P : Finset ℕ) (z : ℕ → ℝ)
+    (κ r δ : ℝ) (mp : 0 < M) (pr : ∀ p ∈ Q, p.Prime) (sub : Q ⊆ P)
+    (price : ∀ p ∈ P, 0 ≤ z p ∧ z p ≤ 1) (sig : ∀ p ∈ Q, κ ≤ z p)
+    (high : 2 ≤ (k:ℝ)*κ) (rp : 0 ≤ r) (del : 0 ≤ δ)
+    (atom : ∀ p ∈ Q, (1:ℝ)/p ≤ δ) (room : r+k*δ ≤ reciprocalMass Q) :
+    let Z := fun b : ℕ => ∑ p ∈ P, min (z p * (b.factorization p:ℝ)) 1
+    (M:ℝ)*(r^k-(reciprocalMass Q)^(k+1)) - (Q.card:ℝ)^k - (Q.card:ℝ)^(k+1) ≤
+      (k.factorial:ℝ)*(∑ b ∈ window s M, max (Z b-1) 0) := by
+  intro Z
+  have point (j n : ℕ) : falling j (n:ℝ) - falling (j+1) (n:ℝ) ≤
+      if n = j then (j.factorial:ℝ) else 0 := by
+    induction j generalizing n with
+    | zero =>
+      cases n with
+      | zero => simp [falling]
+      | succ n => simp [falling] <;> linarith [Nat.cast_nonneg (α:=ℝ) n]
+    | succ j ih =>
+      cases n with
+      | zero => simp [falling]
+      | succ n =>
+        change ((n+1:ℕ):ℝ)*falling j (((n+1:ℕ):ℝ)-1) -
+          ((n+1:ℕ):ℝ)*falling (j+1) (((n+1:ℕ):ℝ)-1) ≤ _
+        rw [Nat.cast_succ,add_sub_cancel_right,← mul_sub]
+        have a := mul_le_mul_of_nonneg_left (ih n) (show (0:ℝ) ≤ n+1 by positivity)
+        by_cases e : n = j
+        · subst n
+          simpa [Nat.factorial_succ] using a
+        · simpa [e] using a
+  have pay (b : ℕ) (hb : b ∈ window s M) :
+      falling k (saturationLoad Q b) - falling (k+1) (saturationLoad Q b) ≤
+        (k.factorial:ℝ)*max (Z b-1) 0 := by
+    have bp : 0 < b := lt_of_le_of_lt (Nat.zero_le s) (mem_Ioc.mp hb).1
+    let T := Q.filter (· ∣ b)
+    have eq : saturationLoad Q b = (T.card:ℝ) := by simp [T,saturationLoad,sum_boole]
+    rw [eq]
+    refine (point k T.card).trans ?_
+    split_ifs with e
+    · have lo : (T.card:ℝ)*κ ≤ Z b := by
+        calc
+          _ = ∑ _p ∈ T, κ := by simp
+          _ ≤ ∑ p ∈ T, min (z p * (b.factorization p:ℝ)) 1 := by
+            apply sum_le_sum
+            intro p pt
+            obtain ⟨pq,pd⟩ := mem_filter.mp pt
+            have v : 1 ≤ b.factorization p :=
+              ((pr p pq).pow_dvd_iff_le_factorization bp.ne').mp (by simpa using pd)
+            obtain ⟨zp,zu⟩ := price p (sub pq)
+            exact (sig p pq).trans (le_min
+              (le_mul_of_one_le_right zp (by exact_mod_cast v)) zu)
+          _ ≤ Z b := by
+            apply sum_le_sum_of_subset_of_nonneg ((filter_subset _ _).trans sub)
+            intro p ph _
+            exact le_min (mul_nonneg (price p ph).1 (Nat.cast_nonneg _)) zero_le_one
+      rw [e] at lo
+      exact le_mul_of_one_le_right (Nat.cast_nonneg _) (le_max_of_le_left (by linarith))
+    · exact mul_nonneg (Nat.cast_nonneg _) (le_max_right _ _)
+  let F := fun (a j : ℕ) => ∑ b ∈ window a M, falling j (saturationLoad Q b)
+  have shift (j : ℕ) : F 0 j ≤ F s j ∧ F s j ≤ F 0 j + (Q.card:ℝ)^j := by
+    simpa [F] using slow_shifted_factorial_bounds s M 1 j Q one_pos pr
+      (fun p _ => Nat.coprime_one_left p)
+  have cop : ∀ p ∈ Q, ∀ q ∈ Q, p ≠ q → p.Coprime q :=
+    fun p hp q hq => (Nat.coprime_primes (pr p hp) (pr q hq)).mpr
+  have low := (factorial_average_bounds M 1 Q k mp one_pos (fun p hp => (pr p hp).pos)
+    cop (fun p _ => Nat.coprime_one_left p) r δ rp del atom (Or.inr room)).1
+  have hi := (factorial_average_bounds M 1 Q (k+1) mp one_pos (fun p hp => (pr p hp).pos)
+    cop (fun p _ => Nat.coprime_one_left p) 0 δ le_rfl del atom (Or.inl rfl)).2
+  have mr : (0:ℝ) < M := by exact_mod_cast mp
+  have l : r^k - (Q.card:ℝ)^k/M ≤ F 0 k/M := by simpa [factorialAverage,F] using low
+  have u : F 0 (k+1)/M ≤ (reciprocalMass Q)^(k+1) := by simpa [factorialAverage,F] using hi
+  have a := (le_div_iff₀ mr).mp l
+  rw [sub_mul,div_mul_cancel₀ _ mr.ne'] at a
+  have tot := sum_le_sum pay
+  rw [sum_sub_distrib,← mul_sum] at tot
+  change F s k - F s (k+1) ≤ _ at tot
+  linarith only [a,(div_le_iff₀ mr).mp u,(shift k).1,(shift (k+1)).2,tot]
+
 end
 end Erdos708
