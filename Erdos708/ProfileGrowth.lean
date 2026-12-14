@@ -105,7 +105,7 @@ theorem profile_euler_subpower (B σ δ : ℝ)
   have all : (∑ p∈S,w p)≤Y^(1-σ)*((log Y+log 4)/log 2+1) := by
     have eq : (∑ p∈L,w p)+(∑ p∈H,w p)=∑ p∈S,w p :=
       sum_filter_add_sum_filter_not S (fun p : ℕ=>(p:ℝ)≤Y) w
-    have h := mul_le_mul_of_nonneg_left logsum (Real.rpow_nonneg Yp.le _)
+    have h := mul_le_mul_of_nonneg_left logsum (Real.rpow_nonneg Yp.le (1-σ))
     rw [← eq]
     nlinarith only [small,large,h]
   have el (p : ℕ) (hp : p∈S) : log ((1-w p)⁻¹)≤C*w p := by
