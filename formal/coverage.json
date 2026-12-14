@@ -128,9 +128,11 @@
       "Erdos708.long_pair_additional",
       "Erdos708.H_le_lower_growth_finite",
       "Erdos708.H_lower_growth_parameters",
-      "Erdos708.H_lower_growth_asymptotic"
+      "Erdos708.H_lower_growth_asymptotic",
+      "Erdos708.H_le_joint_incidence_repair",
+      "Erdos708.H_le_signed_joint_correction"
     ],
-    "limitations": "Unconditional prime-pair construction and the finite and uniform lower-growth residual criterion, including the structural long-lcm reduction, are kernel checked. The final joint signed repair bound and integer-window transport are awaiting CI."
+    "limitations": "The prime-pair construction, lower-growth residual criterion, structural long-lcm reduction and actual joint signed repair bound are kernel checked. The strengthened transport preserving exact lists and residual mass on original signed windows awaits CI."
   },
   {
     "id": "erdos708-rank-three-2026-11-27-1",

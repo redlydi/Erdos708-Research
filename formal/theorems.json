@@ -9233,10 +9233,14 @@
     "dependencies": [
       "Erdos708.H_deficit_formula"
     ],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "35b274254f68b985acd30976804d1aee2fe561f9",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49226142837"
   },
   {
     "id": "Erdos708.H_le_signed_joint_correction",
@@ -9249,10 +9253,14 @@
       "Erdos708.extracted_slots_own_levels",
       "Erdos708.slotLabel_unitary"
     ],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "35b274254f68b985acd30976804d1aee2fe561f9",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49226142837"
   },
   {
     "id": "Erdos708.signedH_lower_growth_asymptotic",

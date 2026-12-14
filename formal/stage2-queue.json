@@ -229,7 +229,9 @@
         "Erdos708.long_pair_additional",
         "Erdos708.H_le_lower_growth_finite",
         "Erdos708.H_lower_growth_parameters",
-        "Erdos708.H_lower_growth_asymptotic"
+        "Erdos708.H_lower_growth_asymptotic",
+        "Erdos708.H_le_joint_incidence_repair",
+        "Erdos708.H_le_signed_joint_correction"
       ],
       "verified_cross_module_dependencies": [
         "Erdos708.group_level_deficit",
@@ -325,7 +327,7 @@
         "Erdos708.signedTau_largeM_asymptotic",
         "Erdos708.sum_levels_map"
       ],
-      "remaining": "Unconditional prime-pair construction and the finite and uniform lower-growth residual criterion, including the structural long-lcm reduction, are kernel checked. The final joint signed repair bound and integer-window transport are awaiting CI.",
+      "remaining": "The prime-pair construction, lower-growth residual criterion, structural long-lcm reduction and actual joint signed repair bound are kernel checked. The strengthened transport preserving exact lists and residual mass on original signed windows awaits CI.",
       "remaining_obligation_count_rough": 1,
       "candidate_declarations": [],
       "shared_blockers": [
@@ -1852,9 +1854,9 @@
     }
   ],
   "latest_full_evidence": {
-    "run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49225924540",
-    "artifact_id": 16723606200,
-    "checked_commit": "e11238568db327a60e6a06139a2155a4bd656bb4",
-    "public_declarations": 532
+    "run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49226142837",
+    "artifact_id": 16723382411,
+    "checked_commit": "35b274254f68b985acd30976804d1aee2fe561f9",
+    "public_declarations": 534
   }
 }
