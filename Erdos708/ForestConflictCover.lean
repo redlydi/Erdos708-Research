@@ -290,7 +290,9 @@ private theorem pair_collision_probability {ι : Type*} [Fintype ι] [DecidableE
     intro a ha
     have h := mem_filter.mp ha
     have hm := Fintype.mem_piFinset.mp h.1
-    exact mem_inter.mpr ⟨hm i,h.2.symm ▸ hm j⟩
+    apply mem_inter.mpr
+    change a i∈V i ∧ a i∈V j
+    exact ⟨hm i,by rw [h.2]; exact hm j⟩
   have fibre (b : ℕ) (hb : b∈T) :
       (C.filter (fun a=>a i=b)).card=∏ k∈Q,(V k).card := by
     let W : ι→Finset ℕ := fun k=>if k=i∨k=j then {b} else V k
