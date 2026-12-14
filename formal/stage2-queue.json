@@ -374,30 +374,32 @@
         "Erdos708.obstruction_source_card",
         "Erdos708.obstruction_source_lower",
         "Erdos708.obstruction_row_split",
-        "Erdos708.independent_list_expected_loss"
-      ],
-      "verified_cross_module_dependencies": [],
-      "kernel_transitive_node_count": 2,
-      "other_verified_same_report": [],
-      "remaining": "Finite actual arithmetic obstruction rows, their exact cardinality and floor lower bound, and the actual uniform product-space occupancy expectation are checked, together with the previous group deficit, repair, and finite local lemma results. Expected common-level correction, actual rare-repeat split covering, power-saving and square corollaries are new proof candidates. The prime-band scaling and final asymptotic obstruction, plus source-level semantic audit, remain. Large-prime isolation for every balanced split is implemented as a candidate; actual bank/prime-power level instantiation and asymptotic scaling remain.",
-      "remaining_obligation_count_rough": 5,
-      "candidate_declarations": [
+        "Erdos708.independent_list_expected_loss",
         "Erdos708.reserved_multiple_list_lower",
         "Erdos708.reserved_multiple_collision",
         "Erdos708.rare_repeat_placement",
         "Erdos708.tau_le_rare_repeat_cover",
         "Erdos708.independent_group_correction_lower",
         "Erdos708.tau_le_rare_repeat_split",
+        "Erdos708.obstruction_balanced_split"
+      ],
+      "verified_cross_module_dependencies": [],
+      "kernel_transitive_node_count": 2,
+      "other_verified_same_report": [],
+      "remaining": "The actual rare-repeat placement and source split, the actual uniform expectation with common levels, and isolation of the large prime in every balanced split are now checked, in addition to the finite deficit and composite-repair results. Remaining: kernel verification of the power-saving and square corollaries, the actual arithmetic bank and the explicit original prime-band asymptotic obstruction, followed by source-level semantic audit. No promotion before successful aggregate build.",
+      "remaining_obligation_count_rough": 5,
+      "candidate_declarations": [
         "Erdos708.tau_le_rare_repeat_power_saving",
         "Erdos708.tau_le_rare_repeat_squares",
-        "Erdos708.obstruction_balanced_split"
+        "Erdos708.obstruction_actual_expectation",
+        "Erdos708.independent_assignment_obstruction"
       ],
       "shared_blockers": [
         "arithmetic_transport",
         "source_obstruction"
       ],
       "without_new_research": "Original proof or existing finite reduction to be formalized; semantic audit not yet complete.",
-      "scoped_evidence": "https://github.com/redlydi/Erdos708-Research/actions/runs/49234839072/job/151467116464"
+      "scoped_evidence": "https://github.com/redlydi/Erdos708-Research/actions/runs/49239519669/job/151482365981"
     },
     {
       "id": "growing-prime-factors-1",

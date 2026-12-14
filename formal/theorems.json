@@ -9406,10 +9406,14 @@
     "location": "§1, full lists with one reserved point",
     "statement": "theorem reserved_multiple_list_lower (s M h b : ℕ) (hp : 0<h)\n    (space : 4*h≤M) :\n    (M:ℝ)/(2*h)≤(reservedMultipleList s M h b).card",
     "dependencies": [],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "40d70df149cd7498a69c3b96cac6d65e2554d3a2",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49239519669/job/151482365981"
   },
   {
     "id": "Erdos708.reserved_multiple_collision",
@@ -9421,10 +9425,14 @@
       "Erdos708.reserved_multiple_list_lower",
       "Erdos708.count_common_multiples"
     ],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "40d70df149cd7498a69c3b96cac6d65e2554d3a2",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49239519669/job/151482365981"
   },
   {
     "id": "Erdos708.rare_repeat_placement",
@@ -9438,10 +9446,14 @@
       "Erdos708.reserved_multiple_collision",
       "Erdos708.conflicting_lcm_le"
     ],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "40d70df149cd7498a69c3b96cac6d65e2554d3a2",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49239519669/job/151482365981"
   },
   {
     "id": "Erdos708.tau_le_coprime_assignment",
@@ -9469,10 +9481,14 @@
       "Erdos708.rare_repeat_placement",
       "Erdos708.tau_le_coprime_assignment"
     ],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "40d70df149cd7498a69c3b96cac6d65e2554d3a2",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49239519669/job/151482365981"
   },
   {
     "id": "Erdos708.independent_list_expected_loss",
@@ -9501,10 +9517,14 @@
     "dependencies": [
       "Erdos708.independent_list_expected_loss"
     ],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "40d70df149cd7498a69c3b96cac6d65e2554d3a2",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49239519669/job/151482365981"
   },
   {
     "id": "Erdos708.tau_le_rare_repeat_split",
@@ -9516,10 +9536,14 @@
       "Erdos708.tau_le_rare_repeat_cover",
       "Erdos708.composite_label_cube"
     ],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "40d70df149cd7498a69c3b96cac6d65e2554d3a2",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49239519669/job/151482365981"
   },
   {
     "id": "Erdos708.tau_le_rare_repeat_power_saving",
@@ -9557,10 +9581,14 @@
     "location": "§3, large-prime isolation in the actual balanced split of the arithmetic construction",
     "statement": "theorem obstruction_balanced_split (p c h k : ℕ) (pp : p.Prime)\n    (cp : 0<c) (small : c<p) (eq : p*c=h*k)\n    (greedy : ∀ t∈[h,k],∀ q,q.Prime→q∣t→t^2≤p*c*q) :\n    (h=p ∧ k=c) ∨ (k=p ∧ h=c)",
     "dependencies": [],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "40d70df149cd7498a69c3b96cac6d65e2554d3a2",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49239519669/job/151482365981"
   },
   {
     "id": "Erdos708.obstruction_actual_expectation",

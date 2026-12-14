@@ -563,7 +563,7 @@
         "id": "group-deficit-and-repair-2",
         "result": "Group loss, independent-assignment counterexample and composite repair",
         "status": "PARTIALLY VERIFIED",
-        "remaining": "Finite actual arithmetic obstruction rows, their exact cardinality and floor lower bound, and the actual uniform product-space occupancy expectation are checked, together with the previous group deficit, repair, and finite local lemma results. Expected common-level correction, actual rare-repeat split covering, power-saving and square corollaries are new proof candidates. The prime-band scaling and final asymptotic obstruction, plus source-level semantic audit, remain. Large-prime isolation for every balanced split is implemented as a candidate; actual bank/prime-power level instantiation and asymptotic scaling remain."
+        "remaining": "The actual rare-repeat placement and source split, the actual uniform expectation with common levels, and isolation of the large prime in every balanced split are now checked, in addition to the finite deficit and composite-repair results. Remaining: kernel verification of the power-saving and square corollaries, the actual arithmetic bank and the explicit original prime-band asymptotic obstruction, followed by source-level semantic audit. No promotion before successful aggregate build."
       },
       {
         "id": "growing-prime-factors-1",
@@ -1072,10 +1072,10 @@
     }
   ],
   "confirmed_checkpoint": {
-    "commit": "92fbe4a4334d389c0eb3470865ae31de89d29fa1",
+    "commit": "62a9f130946cd8ebc4ebb40d79edc830d7c7361d",
     "ci": "https://github.com/redlydi/Erdos708-Research/actions/runs/49227287802",
-    "verified": 544,
-    "registered": 553,
+    "verified": 551,
+    "registered": 555,
     "coverage_counts": {
       "FORMALLY VERIFIED": 37,
       "PARTIALLY VERIFIED": 43,
@@ -1083,11 +1083,12 @@
       "OPEN": 2
     },
     "scope": "535 full build plus separately audited declarations; aggregate pending",
-    "additional_scoped_ci": "https://github.com/redlydi/Erdos708-Research/actions/runs/49234839072/job/151467116464",
-    "additional_scoped_commit": "9b4d8060a3af70133d3fbaccdd46fec67f2b8159",
+    "additional_scoped_ci": "https://github.com/redlydi/Erdos708-Research/actions/runs/49239519669/job/151482365981",
+    "additional_scoped_commit": "40d70df149cd7498a69c3b96cac6d65e2554d3a2",
     "other_scoped_ci": [
       "https://github.com/redlydi/Erdos708-Research/actions/runs/49231045507/job/151454819189",
-      "https://github.com/redlydi/Erdos708-Research/actions/runs/49233791667/job/151463682835"
+      "https://github.com/redlydi/Erdos708-Research/actions/runs/49233791667/job/151463682835",
+      "https://github.com/redlydi/Erdos708-Research/actions/runs/49234839072/job/151467116464"
     ]
   },
   "stage2": {
