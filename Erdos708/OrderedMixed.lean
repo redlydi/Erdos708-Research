@@ -176,8 +176,8 @@ theorem ordered_mixed_certificate (U F : Finset ℕ) (x w : ℕ → ℝ)
         exact ⟨by simp,singleton_subset_iff.mpr (mem_union_left _ (u (by simp [e]))),
           by simpa using (xp i (mem_union_left _ (u (by simp [e])))).2⟩
       · exact ⟨(asup D h).1,u.trans subset_union_left,(asup D h).2.2⟩
-    · have jz : j D=0 := by by_contra h; exact u (jsub D h).2
-      have az : a D=0 := by by_contra h; exact u (asup D h).2.1
+    · have jz : j D=0 := Classical.byContradiction (fun h=>u (jsub D h).2)
+      have az : a D=0 := Classical.byContradiction (fun h=>u (asup D h).2.1)
       have nz' : (∑ q∈F,f q D)≠0 := by simpa [g,jz,az] using nz
       obtain ⟨q,hq,ne⟩ := exists_ne_zero_of_sum_ne_zero nz'
       obtain ⟨qd,dn,ds,dc⟩ := fsup q hq D ne
@@ -194,11 +194,15 @@ theorem ordered_mixed_certificate (U F : Finset ℕ) (x w : ℕ → ℝ)
         have a0 : a ∅=0 := by by_contra e; exact (asup ∅ e).1.ne_empty rfl
         obtain ⟨i,e⟩ := card_eq_one.mp h
         have ae : a D=1 := by
-          simpa [e,booleanValue,powerset_singleton,a0] using value
+          rw [e] at value ⊢
+          change booleanValue a (insert i ∅)=1 at value
+          unfold booleanValue at value
+          rw [sum_powerset_insert (not_mem_empty i)] at value
+          simpa [a0] using value
         simp [g,jval,u,h,ae,z]
       · simpa [g,jval,h,z] using an D
-    · have jz : j D=0 := by by_contra h; exact u (jsub D h).2
-      have az : a D=0 := by by_contra h; exact u (asup D h).2.1
+    · have jz : j D=0 := Classical.byContradiction (fun h=>u (jsub D h).2)
+      have az : a D=0 := Classical.byContradiction (fun h=>u (asup D h).2.1)
       by_cases nz : (∑ q∈F,f q D)=0
       · simp [g,jz,az,nz]
       · obtain ⟨q,hq,ne⟩ := exists_ne_zero_of_sum_ne_zero nz
@@ -206,9 +210,8 @@ theorem ordered_mixed_certificate (U F : Finset ℕ) (x w : ℕ → ℝ)
         have eq : (∑ i∈F,f i D)=f q D := by
           apply sum_eq_single q
           · intro i hi iq
-            by_contra hn
-            have id := (fsup i hi D hn).1
-            exact disjoint_left.mp dis (ds (mem_erase.mpr ⟨iq,id⟩)) hi
+            exact Classical.byContradiction (fun hn=>
+              disjoint_left.mp dis (ds (mem_erase.mpr ⟨iq,(fsup i hi D hn).1⟩)) hi)
           · exact fun h=>(h hq).elim
         rw [show g D=f q D by simp [g,jz,az,eq],show f q D=w q*b q (D.erase q) from if_pos qd,abs_mul,abs_of_nonneg (wp q hq).1]
         exact (mul_le_mul (wp q hq).2 ((hb q hq).2.1 _) (abs_nonneg _) zero_le_one).trans (by norm_num)
@@ -222,10 +225,14 @@ theorem ordered_mixed_certificate (U F : Finset ℕ) (x w : ℕ → ℝ)
         (wp q (mem_inter.mp hq).2).1
     have z := sum_le_sum r
     rw [← sum_mul] at z
-    change (E.card:ℝ)-booleanValue a E+∑ q∈V,w q*booleanValue (b q) E≤_
+    change (E.card:ℝ)-booleanValue a E+∑ q∈V,w q*booleanValue (b q) E≤
+      max ((E.card:ℝ)+V.sum w-1) 0
     by_cases e : E=∅
-    · have a0 : a ∅=0 := by by_contra h; exact (asup ∅ h).1.ne_empty rfl
-      simp [e,booleanValue,a0] at z ⊢
+    · have a0 : a ∅=0 := Classical.byContradiction (fun h=>(asup ∅ h).1.ne_empty rfl)
+      have az : booleanValue a E=0 := by rw [e]; simp [booleanValue,a0]
+      have cz : E.card=0 := by rw [e]; simp
+      rw [if_pos e,mul_zero] at z
+      rw [cz,Nat.cast_zero,az,sub_self,zero_add]
       exact z.trans (le_max_right _ _)
     · simp [e] at upper z
       exact (show _≤(E.card:ℝ)+V.sum w-1 by linarith only [upper,z]).trans (le_max_left _ _)
@@ -250,17 +257,20 @@ theorem ordered_mixed_certificate (U F : Finset ℕ) (x w : ℕ → ℝ)
     have rn : 0≤∑ q∈V,w q*booleanValue (b q) E :=
       sum_nonneg fun q hq=>mul_nonneg (wp q (mem_inter.mp hq).2).1
         ((hb q (mem_inter.mp hq).2).2.2.2 E er (cost q hq)).1
-    change 0≤(E.card:ℝ)-booleanValue a E+∑ q∈V,w q*booleanValue (b q) E ∧ _
+    change 0≤(E.card:ℝ)-booleanValue a E+∑ q∈V,w q*booleanValue (b q) E ∧
+      max ((E.card:ℝ)+V.sum w-2) 0-
+        ((E.card:ℝ)-booleanValue a E+∑ q∈V,w q*booleanValue (b q) E)≤
+        (if E.card=0 then max (V.sum w-2) 0 else if (-1:ℝ)^E.card= -1 then max (V.sum w-1) 0 else 0)
     by_cases e : E=∅
-    · have a0 : a ∅=0 := by by_contra h; exact (asup ∅ h).1.ne_empty rfl
+    · have a0 : a ∅=0 := Classical.byContradiction (fun h=>(asup ∅ h).1.ne_empty rfl)
       have bz (q : ℕ) (hq : q∈V) : b q ∅=0 := by
-        by_contra h
-        exact ((hb q (mem_inter.mp hq).2).1 ∅ h).1.ne_empty rfl
+        exact Classical.byContradiction (fun h=>((hb q (mem_inter.mp hq).2).1 ∅ h).1.ne_empty rfl)
       have zz : (∑ q∈V,w q*booleanValue (b q) E)=0 := by
         apply sum_eq_zero
         intro q hq
         simp [e,booleanValue,bz q hq]
-      simp [e,booleanValue,a0,zz]
+      rw [zz,e]
+      simp [booleanValue,a0]
     · have n0 : E.card≠0 := fun h=>e (card_eq_zero.mp h)
       have n1 : (1:ℝ)≤E.card := by exact_mod_cast (show 1≤E.card by omega)
       have signs : (-1:ℝ)^E.card=1 ∨ (-1:ℝ)^E.card= -1 := by
@@ -278,13 +288,13 @@ theorem ordered_mixed_certificate (U F : Finset ℕ) (x w : ℕ → ℝ)
             (nonempty_iff_ne_empty.mpr e) even,mul_one]
         simp [e] at le
         rw [eq]
-        simp only [n0,if_false,even,show (1:ℝ)≠ -1 by norm_num]
+        rw [if_neg n0,if_neg (by rw [even]; norm_num)]
         constructor
         · linarith
         · apply sub_nonpos.mpr
           exact max_le (by linarith) (by linarith)
       · rw [odd od]
-        simp only [n0,if_false,od,if_true]
+        rw [if_neg n0,if_pos od]
         constructor
         · linarith
         · have h : max ((E.card:ℝ)+V.sum w-2) 0 ≤
