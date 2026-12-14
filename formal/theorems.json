@@ -10440,10 +10440,14 @@
     "location": "§3, fixed-rank sparsity and rank arithmetic",
     "statement": "theorem prime_rank_sum (n : ℕ) :\n    (∑ p∈n.primeFactors,n.factorization p)=n.primeFactorsList.length",
     "dependencies": [],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "9a5ca51936f05fe8165a6774d8c46195fd0bef37",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49300866662"
   },
   {
     "id": "Erdos708.divisor_card_le_rank",
@@ -10452,10 +10456,14 @@
     "location": "§3, fixed-rank sparsity and rank arithmetic",
     "statement": "theorem divisor_card_le_rank (n : ℕ) (np : 0<n) :\n    n.divisors.card≤2^n.primeFactorsList.length",
     "dependencies": [],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "9a5ca51936f05fe8165a6774d8c46195fd0bef37",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49300866662"
   },
   {
     "id": "Erdos708.few_factors_second_moment",
@@ -10464,10 +10472,14 @@
     "location": "§3, fixed-rank sparsity and rank arithmetic",
     "statement": "theorem few_factors_second_moment (k M : ℕ) (mp : 0<M)\n    (large : 2*(k:ℝ)≤∑ p∈primesTo M,1/(p:ℝ))\n    (pos : 0<∑ p∈primesTo M,1/(p:ℝ)) :\n    (fewFactors k M:ℝ)*(∑ p∈primesTo M,1/(p:ℝ))≤12*(M:ℝ)",
     "dependencies": [],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "9a5ca51936f05fe8165a6774d8c46195fd0bef37",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49300866662"
   },
   {
     "id": "Erdos708.few_factors_sublinear",
@@ -10476,10 +10488,14 @@
     "location": "§3, fixed-rank sparsity and rank arithmetic",
     "statement": "theorem few_factors_sublinear (k : ℕ) (δ : ℝ) (dp : 0<δ) :\n    ∀ᶠ M : ℕ in atTop, (fewFactors k M:ℝ)≤δ*(M:ℝ)",
     "dependencies": [],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "9a5ca51936f05fe8165a6774d8c46195fd0bef37",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49300866662"
   },
   {
     "id": "Erdos708.divisible_label_count_exact_rank",

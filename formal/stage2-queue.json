@@ -425,7 +425,11 @@
       "checked_roots": [
         "Erdos708.prime_factor_split",
         "Erdos708.gcd_budget_placement",
-        "Erdos708.tau_le_gcd_budget_split"
+        "Erdos708.tau_le_gcd_budget_split",
+        "Erdos708.prime_rank_sum",
+        "Erdos708.divisor_card_le_rank",
+        "Erdos708.few_factors_second_moment",
+        "Erdos708.few_factors_sublinear"
       ],
       "verified_cross_module_dependencies": [],
       "kernel_transitive_node_count": 9,
@@ -433,10 +437,6 @@
       "remaining": "The exact shared row-conflict local lemma and two-block cover are checked. Remaining: weighted rank count, growing-rank conflict budget, exceptional rows and forest compensation.",
       "remaining_obligation_count_rough": 1,
       "candidate_declarations": [
-        "Erdos708.prime_rank_sum",
-        "Erdos708.divisor_card_le_rank",
-        "Erdos708.few_factors_second_moment",
-        "Erdos708.few_factors_sublinear",
         "Erdos708.divisible_label_count_exact_rank",
         "Erdos708.gcd_row_divisor_majorant",
         "Erdos708.composite_occurrence_divisible_count",
@@ -1067,7 +1067,11 @@
       "checked_roots": [
         "Erdos708.divisible_label_count",
         "Erdos708.gcd_budget_placement",
-        "Erdos708.tau_le_gcd_budget_split"
+        "Erdos708.tau_le_gcd_budget_split",
+        "Erdos708.prime_rank_sum",
+        "Erdos708.divisor_card_le_rank",
+        "Erdos708.few_factors_second_moment",
+        "Erdos708.few_factors_sublinear"
       ],
       "verified_cross_module_dependencies": [],
       "kernel_transitive_node_count": 7,
@@ -1077,13 +1081,9 @@
         "Erdos708.composite_label_cube",
         "Erdos708.two_prime_support"
       ],
-      "remaining": "The exact shared row-conflict local lemma and two-block cover are checked. Remaining: uniform few-factor density and proof of the arithmetic row budget.",
+      "remaining": "Uniform fixed-rank sparsity and the divisor bound are kernel checked. Remaining: final exact multiplicity conflict bound and covering theorem.",
       "remaining_obligation_count_rough": 3,
       "candidate_declarations": [
-        "Erdos708.prime_rank_sum",
-        "Erdos708.divisor_card_le_rank",
-        "Erdos708.few_factors_second_moment",
-        "Erdos708.few_factors_sublinear",
         "Erdos708.divisible_label_count_exact_rank",
         "Erdos708.gcd_row_divisor_majorant",
         "Erdos708.composite_occurrence_divisible_count",

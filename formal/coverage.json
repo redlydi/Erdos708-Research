@@ -53,9 +53,13 @@
     "declarations": [
       "Erdos708.divisible_label_count",
       "Erdos708.gcd_budget_placement",
-      "Erdos708.tau_le_gcd_budget_split"
+      "Erdos708.tau_le_gcd_budget_split",
+      "Erdos708.prime_rank_sum",
+      "Erdos708.divisor_card_le_rank",
+      "Erdos708.few_factors_second_moment",
+      "Erdos708.few_factors_sublinear"
     ],
-    "limitations": "The exact shared row-conflict local lemma and two-block cover are checked. Remaining: uniform few-factor density and proof of the arithmetic row budget."
+    "limitations": "Uniform fixed-rank sparsity and the divisor bound are kernel checked. Remaining: final exact multiplicity conflict bound and covering theorem."
   },
   {
     "id": "erdos708-interval-transport-1",

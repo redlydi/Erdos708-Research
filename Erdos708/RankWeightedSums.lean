@@ -40,7 +40,7 @@ private theorem rankHarmonic_mult (z : ℝ) : (rankHarmonicFn z).IsMultiplicativ
 
 private theorem rankWeight_prime_pow (z : ℝ) (p j : ℕ) (pp : p.Prime) :
     rankWeight z (p^j)=z^j := by
-  simp [rankWeight,pow_ne_zero j pp.ne_zero,pp.primeFactorsList_pow]
+  simp [rankWeight,pp.ne_zero,pp.primeFactorsList_pow]
 
 private theorem geometric_bound (x : ℝ) (xp : 0≤x) (xl : x<1) (n : ℕ) :
     (∑ j∈range n,x^j)≤(1-x)⁻¹ := by

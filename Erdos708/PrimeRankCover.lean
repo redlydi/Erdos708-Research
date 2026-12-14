@@ -125,7 +125,10 @@ private theorem rank_label_dvd (A : Finset ℕ) (a₀ : ℕ) (u v : ℕ→ℕ)
 
 private theorem few_factors_mono_rank (j k M : ℕ) (h : j≤k) :
     fewFactors j M≤fewFactors k M :=
-  card_le_card (filter_subset_filter _ fun _ h' => h'.trans h)
+  card_le_card (by
+    intro a ha
+    obtain ⟨hm,hr⟩ := mem_filter.mp ha
+    exact mem_filter.mpr ⟨hm,hr.trans h⟩)
 
 /-- Fixed-rank conflict budget, with a uniform threshold independent of
 the source set, label multiplicities, and shift. -/
@@ -196,14 +199,14 @@ theorem fixed_rank_gcd_row_budget (k : ℕ) :
       _ ≤ (t:ℝ)*(2*δ*((M/t:ℕ):ℝ)) :=
         mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left r (by norm_num)) (Nat.cast_nonneg _)
       _ = 2*δ*((t:ℝ)*((M/t:ℕ):ℝ)) := by ring
-      _ ≤ _ := mul_le_mul_of_nonneg_left mul (by positivity)
+      _ ≤ _ := mul_le_mul_of_nonneg_left mul (show 0≤2*δ by positivity)
   refine (gcd_row_divisor_majorant C (splitLabel u v) h hp).trans ?_
   calc
     _ ≤ ∑ _t∈D,2*δ*(M:ℝ) := sum_le_sum term
     _ = (D.card:ℝ)*(2*δ*(M:ℝ)) := by simp
     _ ≤ (2:ℝ)^k*(2*δ*(M:ℝ)) :=
       mul_le_mul_of_nonneg_right (by exact_mod_cast dcard) (by positivity)
-    _ = (M:ℝ)/64 := by dsimp [δ]; field_simp; ring
+    _ = (M:ℝ)/64 := by dsimp [δ]; field_simp <;> ring
 
 /-- Main fixed-rank theorem, bounded-prime-factors §§3–6.
 No restriction on overlap or on multiplicities of the prime factors. -/
