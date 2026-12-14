@@ -697,7 +697,7 @@ theorem slow_prime_interval_reciprocal (P : Finset ℕ) (L M : ℕ)
     linarith only [a,b,c,d]
   calc
     _ ≤ _ := e
-    _ = _ := by ring
+    _ = _ := by field_simp [lp.ne'] <;> ring
 
 /-- §6, largest-prime marking and reciprocal summation over squarefree complementary products. -/
 theorem slow_ordered_reciprocal_complements (P : Finset ℕ)
