@@ -11104,5 +11104,31 @@
     "axioms": [],
     "commit": null,
     "ci_run": null
+  },
+  {
+    "id": "Erdos708.anchor_increment_family_payment",
+    "lean_file": "Erdos708/RemainingFiniteTransfer.lean",
+    "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
+    "location": "§5 Theorem 6 (10), incremental penalty from expansion (9)",
+    "statement": "theorem anchor_increment_family_payment\n    (F : Finset (ℕ×ℕ)) (I : Finset ℕ) (C E : ℕ×ℕ→Finset ℕ)\n    (profile : ℕ→ℕ) (P : ℕ→Finset ℕ) (w B T : ℕ→ℝ)\n    (R : ℝ) (tp : ∀ b∈I,0≤T b)\n    (wp : ∀ p,0≤w p)\n    (inside : ∀ e∈F,C e⊆I)\n    (bank : ∀ e∈F,∀ b∈C e,profile b=e.1 ∧ e.2∈P b ∧ 1≤B b)\n    (load : ∀ b∈I,(P b).sum w≤T b)\n    (expansion : ∀ e∈F,R*(E e).card≤(C e).card) :\n    R*(∑ e∈F,w e.2*((E e).card:ℝ))≤\n      (∑ b∈I,max (B b+T b-1) 0) - ∑ b∈I,max (B b-1) 0",
+    "dependencies": [],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
+  },
+  {
+    "id": "Erdos708.anchor_rooted_row_payment",
+    "lean_file": "Erdos708/RemainingFiniteTransfer.lean",
+    "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
+    "location": "§6 (17), row sum over eligible profile-root pairs from (15)",
+    "statement": "theorem anchor_rooted_row_payment\n    (F : Finset (ℕ×ℕ)) (I : Finset ℕ) (A : Finset ℕ) (eligible : ℕ → Finset (ℕ×ℕ))\n    (C : ℕ×ℕ→Finset ℕ)\n    (profile : ℕ→ℕ) (P : ℕ→Finset ℕ) (w B : ℕ→ℝ)\n    (σ R : ℝ) (sp : 0<σ) (rp : 0≤R)\n    (wp : ∀ p,0≤w p)\n    (inside : ∀ e∈F,C e⊆I)\n    (bank : ∀ e∈F,∀ b∈C e,profile b=e.1 ∧ e.2∈P b ∧ 1+σ≤B b)\n    (load : ∀ b∈I,(P b).sum w≤B b)\n    (sub : ∀ a∈A,eligible a⊆F)\n    (expansion : ∀ e∈F,R*(A.filter (fun a=>e∈eligible a)).card≤(C e).card) :\n    σ/(1+σ)*R*(∑ a∈A,∑ e∈eligible a,w e.2)≤\n      ∑ b∈I,max (B b-1) 0",
+    "dependencies": [
+      "Erdos708.anchor_rooted_family_payment"
+    ],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
   }
 ]

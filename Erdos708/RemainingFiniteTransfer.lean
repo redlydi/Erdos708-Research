@@ -366,5 +366,100 @@ theorem anchor_rooted_family_payment
   rw [mul_assoc]
   exact (mul_le_mul_of_nonneg_left expand (div_nonneg sp.le (by linarith))).trans payment
 
+/-- §5 Theorem 6 (10), incremental penalty from expansion (9). -/
+theorem anchor_increment_family_payment
+    (F : Finset (ℕ×ℕ)) (I : Finset ℕ) (C E : ℕ×ℕ→Finset ℕ)
+    (profile : ℕ→ℕ) (P : ℕ→Finset ℕ) (w B T : ℕ→ℝ)
+    (R : ℝ) (tp : ∀ b∈I,0≤T b)
+    (wp : ∀ p,0≤w p)
+    (inside : ∀ e∈F,C e⊆I)
+    (bank : ∀ e∈F,∀ b∈C e,profile b=e.1 ∧ e.2∈P b ∧ 1≤B b)
+    (load : ∀ b∈I,(P b).sum w≤T b)
+    (expansion : ∀ e∈F,R*(E e).card≤(C e).card) :
+    R*(∑ e∈F,w e.2*((E e).card:ℝ))≤
+      (∑ b∈I,max (B b+T b-1) 0) - ∑ b∈I,max (B b-1) 0 := by
+  classical
+  have charge (b : ℕ) (hb : b∈I) :
+      (∑ e∈F,if b∈C e then w e.2 else 0)≤T b := by
+    let G := F.filter (fun e=>b∈C e)
+    rw [←sum_filter]
+    change G.sum (fun e=>w e.2)≤T b
+    have inj : ∀ e∈G,∀ f∈G,e.2=f.2→e=f := by
+      intro e he f hf eq
+      have h := mem_filter.mp he
+      have k := mem_filter.mp hf
+      exact Prod.ext ((bank e h.1 b h.2).1.symm.trans (bank f k.1 b k.2).1) eq
+    have sub : G.image Prod.snd⊆P b := by
+      intro p hp
+      obtain ⟨e,he,rfl⟩ := mem_image.mp hp
+      have h := mem_filter.mp he
+      exact (bank e h.1 b h.2).2.1
+    calc
+      _ = (G.image Prod.snd).sum w := by rw [sum_image inj]
+      _ ≤ (P b).sum w := sum_le_sum_of_subset_of_nonneg sub (fun p _ _=>wp p)
+      _ ≤ _ := load b hb
+  have expand : R*(∑ e∈F,w e.2*((E e).card:ℝ))≤
+      ∑ e∈F,w e.2*((C e).card:ℝ) := by
+    rw [mul_sum]
+    apply sum_le_sum
+    intro e he
+    have h := mul_le_mul_of_nonneg_left (expansion e he) (wp e.2)
+    calc
+      _ = w e.2*(R*((E e).card:ℝ)) := by ring
+      _ ≤ _ := h
+  have point (b : ℕ) (hb : b∈I) :
+      (∑ e∈F,if b∈C e then w e.2 else 0) ≤
+        max (B b+T b-1) 0 - max (B b-1) 0 := by
+    by_cases sat : 1≤B b
+    · rw [max_eq_left (show 0≤B b+T b-1 by linarith [tp b hb]),
+          max_eq_left (sub_nonneg.mpr sat)]
+      linarith [charge b hb]
+    · have zero : (∑ e∈F,if b∈C e then w e.2 else 0) = 0 := by
+        apply sum_eq_zero
+        intro e he
+        exact if_neg (fun h => sat (bank e he b h).2.2)
+      rw [zero]
+      exact sub_nonneg.mpr (max_le_max (by linarith [tp b hb]) le_rfl)
+  have total := sum_le_sum point
+  rw [sum_comm,sum_sub_distrib] at total
+  refine expand.trans (le_trans (le_of_eq ?_) total)
+  apply sum_congr rfl
+  intro e he
+  rw [← sum_filter,filter_mem_eq_inter,inter_eq_right.mpr (inside e he)]
+  simp [mul_comm]
+
+/-- §6 (17), row sum over eligible profile-root pairs from (15). -/
+theorem anchor_rooted_row_payment
+    (F : Finset (ℕ×ℕ)) (I : Finset ℕ) (A : Finset ℕ) (eligible : ℕ → Finset (ℕ×ℕ))
+    (C : ℕ×ℕ→Finset ℕ)
+    (profile : ℕ→ℕ) (P : ℕ→Finset ℕ) (w B : ℕ→ℝ)
+    (σ R : ℝ) (sp : 0<σ) (rp : 0≤R)
+    (wp : ∀ p,0≤w p)
+    (inside : ∀ e∈F,C e⊆I)
+    (bank : ∀ e∈F,∀ b∈C e,profile b=e.1 ∧ e.2∈P b ∧ 1+σ≤B b)
+    (load : ∀ b∈I,(P b).sum w≤B b)
+    (sub : ∀ a∈A,eligible a⊆F)
+    (expansion : ∀ e∈F,R*(A.filter (fun a=>e∈eligible a)).card≤(C e).card) :
+    σ/(1+σ)*R*(∑ a∈A,∑ e∈eligible a,w e.2)≤
+      ∑ b∈I,max (B b-1) 0 := by
+  classical
+  have paid := anchor_rooted_family_payment F I C
+    (fun e=>A.filter (fun a=>e∈eligible a)) profile P w B σ R sp rp wp inside bank load expansion
+  have eq : (∑ a∈A,∑ e∈eligible a,w e.2) =
+      ∑ e∈F,w e.2*((A.filter (fun a=>e∈eligible a)).card:ℝ) := by
+    calc
+      _ = ∑ a∈A,∑ e∈F,if e∈eligible a then w e.2 else 0 := by
+        apply sum_congr rfl
+        intro a ha
+        rw [← sum_filter,filter_mem_eq_inter,inter_eq_right.mpr (sub a ha)]
+      _ = _ := by
+        rw [sum_comm]
+        apply sum_congr rfl
+        intro e he
+        rw [← sum_filter]
+        simp [mul_comm]
+  rw [eq]
+  exact paid
+
 end
 end Erdos708
