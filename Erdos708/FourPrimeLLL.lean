@@ -4,7 +4,7 @@ namespace Erdos708
 open Finset
 
 /-- Exact probability that two independent uniform list choices coincide. -/
-def listCollisionRisk {ι : Type*} (V : ι→Finset ℕ) (i j : ι) : ℝ :=
+noncomputable def listCollisionRisk {ι : Type*} (V : ι→Finset ℕ) (i j : ι) : ℝ :=
   ((V i∩V j).card:ℝ)/(((V i).card:ℝ)*(V j).card)
 
 set_option maxHeartbeats 1000000 in
@@ -123,7 +123,8 @@ theorem actual_list_conflict_placement {ι : Type*} [Fintype ι] [LinearOrder ι
 def fourPrimeTasks (A : Finset ℕ) (a₀ : ℕ) : Finset (ℕ×Bool) :=
   (A.erase a₀) ×ˢ univ
 
-set_option maxHeartbeats 1000000 in
+set_option maxHeartbeats 6000000 in
+set_option maxRecDepth 4000 in
 /-- Lemma B, including the actual indexed split, reserve, divisibility and
 number of distinct interval points. Works also for repeated pair labels. -/
 theorem tau_le_four_prime_list_criterion (A : Finset ℕ) (s M b a₀ : ℕ)
@@ -144,7 +145,7 @@ theorem tau_le_four_prime_list_criterion (A : Finset ℕ) (s M b a₀ : ℕ)
   letI : LinearOrder S := LinearOrder.lift' (Fintype.equivFin S) (Fintype.equivFin S).injective
   let label : S→ℕ := fun i=>splitLabel u v i.val
   have ac (i : S) : i.val.1∈A :=
-    mem_of_mem_erase (mem_product.mp i.property).1
+    mem_of_mem_erase (mem_product.mp (show i.val∈(A.erase a₀)×ˢ(univ : Finset Bool) from i.property)).1
   have lp (i : S) : 0<label i := by
     have hp : 0<u i.val.1*v i.val.1 := by
       rw [← split i.val.1 (ac i)]
@@ -152,7 +153,11 @@ theorem tau_le_four_prime_list_criterion (A : Finset ℕ) (s M b a₀ : ℕ)
     cases e : i.val.2
     · simpa [label,splitLabel,e] using Nat.pos_of_mul_pos_left hp
     · simpa [label,splitLabel,e] using Nat.pos_of_mul_pos_right hp
-  obtain ⟨a,ha,cp⟩ := actual_list_conflict_placement label V lp ne risk
+  have risk' : ∀ i : S, ∑ j∈(univ : Finset S).filter
+      (fun j=>j≠i ∧ 1<(label i).gcd (label j)), listCollisionRisk V i j ≤ 1/8 := by
+    intro i
+    simpa only [label] using risk i
+  obtain ⟨a,ha,cp⟩ := actual_list_conflict_placement label V lp ne risk'
   have prodS : S.prod (splitLabel u v) = (A.erase a₀).prod id := by
     unfold S fourPrimeTasks
     rw [prod_product]
@@ -164,7 +169,9 @@ theorem tau_le_four_prime_list_criterion (A : Finset ℕ) (s M b a₀ : ℕ)
     exact (mul_prod_erase A id ha₀).symm
   have total : S.card+1=2*A.card-1 := by
     have ap := card_pos.mpr (show A.Nonempty from ⟨a₀,ha₀⟩)
-    simp [S,fourPrimeTasks,card_erase_of_mem ha₀]
+    change ((A.erase a₀)×ˢ(univ : Finset Bool)).card+1=2*A.card-1
+    rw [card_product,card_erase_of_mem ha₀]
+    simp only [card_univ,Fintype.card_bool]
     omega
   apply tau_le_coprime_assignment A s M b a₀ (univ : Finset S) label a [] bounds reserve rdvd
   · intro i hi
