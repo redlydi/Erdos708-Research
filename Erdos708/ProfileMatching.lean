@@ -480,5 +480,168 @@ theorem profile_truncated_comparison (S : Finset ℕ) (M s : ℕ)
     (∑ b∈window s M,f (g b))
   exact z.trans (add_le_add drift errorSum)
 
+
+/-- Encode a profile by its actual S-part, without the auxiliary
+small-prime relabeling. -/
+def profilePart (S : Finset ℕ) (b : ℕ) : ℕ :=
+  ∏ p∈S, p^b.factorization p
+
+private theorem profilePart_pos (S : Finset ℕ) (prime : ∀ p∈S,p.Prime) (b : ℕ) :
+    0<profilePart S b := by
+  unfold profilePart
+  exact prod_pos fun p hp=>pow_pos (prime p hp).pos _
+
+private theorem profilePart_factorization (S : Finset ℕ) (prime : ∀ p∈S,p.Prime) (b p : ℕ) :
+    (profilePart S b).factorization p = intervalProfile S b p := by
+  classical
+  unfold profilePart
+  rw [Nat.factorization_prod (fun q hq => pow_ne_zero _ (prime q hq).ne_zero)]
+  simp only [Finsupp.finset_sum_apply]
+  have eq : (∑ q∈S,(q^b.factorization q).factorization p) =
+      ∑ q∈S, if q=p then b.factorization q else 0 := by
+    apply sum_congr rfl
+    intro q hq
+    rw [(prime q hq).factorization_pow,Finsupp.single_apply]
+  rw [eq]
+  by_cases ps : p∈S
+  · rw [intervalProfile,if_pos ps]
+    rw [sum_eq_single p]
+    · simp
+    · intro q _ ne
+      simp [ne]
+    · exact fun h => (h ps).elim
+  · rw [intervalProfile,if_neg ps]
+    apply sum_eq_zero
+    intro q hq
+    have ne : q≠p := fun e=>ps (e ▸ hq)
+    simp [ne]
+
+private theorem profilePart_dvd (S : Finset ℕ) (prime : ∀ p∈S,p.Prime) (b : ℕ) :
+    profilePart S b∣b := by
+  by_cases bp : b=0
+  · simp [bp]
+  apply (Nat.factorization_prime_le_iff_dvd (profilePart_pos S prime b).ne' bp).mp
+  intro p _
+  rw [profilePart_factorization S prime b p]
+  unfold intervalProfile
+  split <;> omega
+
+private theorem profilePart_smooth (S : Finset ℕ) (prime : ∀ p∈S,p.Prime) (b : ℕ) :
+    (profilePart S b).primeFactors⊆S := by
+  intro p hp
+  by_contra h
+  have z := (Nat.prime_of_mem_primeFactors hp).factorization_pos_of_dvd
+    (profilePart_pos S prime b).ne' (Nat.mem_primeFactors.mp hp).2.1
+  rw [profilePart_factorization S prime b p,intervalProfile,if_neg h] at z
+  omega
+
+private theorem profilePart_dvd_iff (S : Finset ℕ) (prime : ∀ p∈S,p.Prime)
+    {b d : ℕ} (bp : 0<b) (dp : 0<d) (smooth : d.primeFactors⊆S) :
+    d∣profilePart S b ↔ d∣b := by
+  constructor
+  · exact fun h=>h.trans (profilePart_dvd S prime b)
+  · intro h
+    apply (Nat.factorization_prime_le_iff_dvd dp.ne' (profilePart_pos S prime b).ne').mp
+    intro p pp
+    rw [profilePart_factorization S prime b p,intervalProfile]
+    by_cases ps : p∈S
+    · rw [if_pos ps]
+      exact (Nat.factorization_prime_le_iff_dvd dp.ne' bp.ne').mpr h p pp
+    · rw [if_neg ps]
+      have eq : d.factorization p=0 := by
+        by_contra nz
+        exact ps (smooth (by simpa [Nat.support_factorization] using
+          (Finsupp.mem_support_iff.mpr nz : p∈d.factorization.support)))
+      simp [eq]
+
+open scoped ArithmeticFunction
+
+/-- Exact finite inversion on the smooth downset, with coefficient
+absolute value bounded by the number of divisors. This uses the
+Dirichlet convolution identity in Mathlib, not an analytic estimate. -/
+theorem profile_mobius_coefficients (S : Finset ℕ) (M : ℕ)
+    (f : ℕ→ℝ) (f0 : ∀ n, 0≤f n) (f1 : ∀ n, f n≤1) :
+    ∃ coeff : ℕ→ℝ,
+      (∀ d, |coeff d|≤d.divisors.card) ∧
+      (∀ v, 0<v → v≤M → v.primeFactors⊆S →
+        f v=∑ d∈profileSmoothPrefix S M, if d∣v then coeff d else 0) := by
+  classical
+  let F : ArithmeticFunction ℝ := ⟨fun n=>if n=0 then 0 else f n,by simp⟩
+  let G : ArithmeticFunction ℝ := F*(ArithmeticFunction.moebius : ArithmeticFunction ℝ)
+  refine ⟨G,?_,?_⟩
+  · intro d
+    change |G d|≤_
+    unfold G
+    rw [ArithmeticFunction.mul_apply]
+    have term (x : ℕ×ℕ) (hx : x∈d.divisorsAntidiagonal) :
+        |F x.1*(ArithmeticFunction.moebius : ArithmeticFunction ℝ) x.2|≤1 := by
+      have xp := Nat.left_ne_zero_of_mem_divisorsAntidiagonal hx
+      have Fp : F x.1=f x.1 := by simp [F,xp,ArithmeticFunction.coe_mk]
+      rw [Fp,abs_mul,abs_of_nonneg (f0 _)]
+      have mub : |(ArithmeticFunction.moebius x.2:ℝ)|≤1 := by
+        exact_mod_cast (ArithmeticFunction.abs_moebius_le_one (n:=x.2))
+      exact (mul_le_mul_of_nonneg_right (f1 _) (abs_nonneg _)).trans (by simpa using mub)
+    have card : d.divisorsAntidiagonal.card≤d.divisors.card := by
+      apply card_le_card_of_injOn Prod.fst
+      · intro x hx
+        obtain ⟨he,hn⟩ := Nat.mem_divisorsAntidiagonal.mp hx
+        exact Nat.mem_divisors.mpr ⟨⟨x.2,he.symm⟩,hn⟩
+      · intro x hx y hy e
+        obtain ⟨xe,_⟩ := Nat.mem_divisorsAntidiagonal.mp hx
+        obtain ⟨ye,_⟩ := Nat.mem_divisorsAntidiagonal.mp hy
+        have xp := Nat.pos_of_ne_zero (Nat.left_ne_zero_of_mem_divisorsAntidiagonal hx)
+        have eq : x.1*x.2=x.1*y.2 := by rw [xe,e,ye]
+        exact Prod.ext e (Nat.eq_of_mul_eq_mul_left xp eq)
+    calc
+      _ ≤ ∑ x∈d.divisorsAntidiagonal,|F x.1*(ArithmeticFunction.moebius : ArithmeticFunction ℝ) x.2| :=
+        abs_sum_le_sum_abs _ _
+      _ ≤ ∑ _x∈d.divisorsAntidiagonal,(1:ℝ) := sum_le_sum term
+      _ ≤ _ := by simp only [sum_const,nsmul_eq_mul,mul_one]; exact_mod_cast card
+  · intro v vp vm vs
+    have convolution : G*(ArithmeticFunction.zeta : ArithmeticFunction ℝ)=F := by
+      dsimp [G]
+      rw [mul_assoc,ArithmeticFunction.coe_moebius_mul_coe_zeta,mul_one]
+    have h := congrArg (fun H : ArithmeticFunction ℝ=>H v) convolution
+    change (G*(ArithmeticFunction.zeta : ArithmeticFunction ℝ)) v=F v at h
+    rw [ArithmeticFunction.coe_mul_zeta_apply] at h
+    have fv : F v=f v := by simp [F,vp.ne',ArithmeticFunction.coe_mk]
+    rw [fv] at h
+    rw [← sum_filter,← h]
+    congr 1
+    ext d
+    constructor
+    · intro hd
+      exact Nat.mem_divisors.mpr ⟨(mem_filter.mp hd).2,vp.ne'⟩
+    · intro hd
+      have dvd := Nat.dvd_of_mem_divisors hd
+      refine mem_filter.mpr ⟨mem_filter.mpr ⟨mem_Icc.mpr
+        ⟨Nat.pos_of_dvd_of_pos dvd vp,(Nat.le_of_dvd vp dvd).trans vm⟩,?_⟩,dvd⟩
+      intro p hp
+      obtain ⟨pp,pd,_⟩ := Nat.mem_primeFactors.mp hp
+      exact vs (Nat.mem_primeFactors.mpr ⟨pp,pd.trans dvd,vp.ne'⟩)
+
+/-- Uniform finite discrepancy for any bounded observable of the actual
+prime-exponent profiles. The right side depends on smooth divisors and
+the crossing moduli, not on the location of the target interval. -/
+theorem profile_observable_discrepancy (S : Finset ℕ) (M s : ℕ) (mp : 0<M)
+    (prime : ∀ p∈S,p.Prime) (f : ℕ→ℝ) (f0 : ∀ n, 0≤f n) (f1 : ∀ n, f n≤1) :
+    |(∑ b∈window 0 M,f (profilePart S b))-(∑ b∈window s M,f (profilePart S b))| ≤
+      (∑ d∈profileSmoothPrefix S M,(d.divisors.card:ℝ))+
+      ∑ m∈profileSmoothBoundary S M,
+        (1+∑ d∈profileSmoothPrefix S M,if d∣m then (d.divisors.card:ℝ) else 0) := by
+  obtain ⟨coeff,bound,inv⟩ := profile_mobius_coefficients S M f f0 f1
+  have h := profile_truncated_comparison S M s mp (profilePart S) f coeff
+    (fun b _=>profilePart_pos S prime b) (profilePart_dvd S prime)
+    (profilePart_smooth S prime)
+    (fun b d bp hd=>profilePart_dvd_iff S prime bp
+      (mem_Icc.mp (mem_filter.mp hd).1).1 (mem_filter.mp hd).2) f0 f1 inv
+  refine h.trans (add_le_add (sum_le_sum fun d _=>bound d) ?_)
+  apply sum_le_sum
+  intro m _
+  apply add_le_add_left
+  apply sum_le_sum
+  intro d _
+  split <;> first | exact bound d | exact le_rfl
+
 end
 end Erdos708

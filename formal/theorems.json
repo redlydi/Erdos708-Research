@@ -10166,5 +10166,32 @@
     "axioms": [],
     "commit": null,
     "ci_run": null
+  },
+  {
+    "id": "Erdos708.profile_mobius_coefficients",
+    "lean_file": "Erdos708/ProfileMatching.lean",
+    "source": "reports/01-coverings/erdos708-interval-transport.md",
+    "location": "§5 Theorem 5, finite profile inversion and comparison",
+    "statement": "theorem profile_mobius_coefficients (S : Finset ℕ) (M : ℕ)\n    (f : ℕ→ℝ) (f0 : ∀ n, 0≤f n) (f1 : ∀ n, f n≤1) :\n    ∃ coeff : ℕ→ℝ,\n      (∀ d, |coeff d|≤d.divisors.card) ∧\n      (∀ v, 0<v → v≤M → v.primeFactors⊆S →\n        f v=∑ d∈profileSmoothPrefix S M, if d∣v then coeff d else 0)",
+    "dependencies": [],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
+  },
+  {
+    "id": "Erdos708.profile_observable_discrepancy",
+    "lean_file": "Erdos708/ProfileMatching.lean",
+    "source": "reports/01-coverings/erdos708-interval-transport.md",
+    "location": "§5 Theorem 5, finite profile inversion and comparison",
+    "statement": "theorem profile_observable_discrepancy (S : Finset ℕ) (M s : ℕ) (mp : 0<M)\n    (prime : ∀ p∈S,p.Prime) (f : ℕ→ℝ) (f0 : ∀ n, 0≤f n) (f1 : ∀ n, f n≤1) :\n    |(∑ b∈window 0 M,f (profilePart S b))-(∑ b∈window s M,f (profilePart S b))| ≤\n      (∑ d∈profileSmoothPrefix S M,(d.divisors.card:ℝ))+\n      ∑ m∈profileSmoothBoundary S M,\n        (1+∑ d∈profileSmoothPrefix S M,if d∣m then (d.divisors.card:ℝ) else 0)",
+    "dependencies": [
+      "Erdos708.profile_mobius_coefficients",
+      "Erdos708.profile_truncated_comparison"
+    ],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
   }
 ]
