@@ -151,3 +151,4 @@ import Erdos708.FourPrimeRealScale
 import Erdos708.SemiprimeReserve
 import Erdos708.CofactorPlacement
 import Erdos708.CofactorLarge
+import Erdos708.CofactorBound

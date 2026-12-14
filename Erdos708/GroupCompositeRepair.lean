@@ -298,4 +298,20 @@ theorem tau_le_coprime_assignment {ι : Type*} (A : Finset ℕ) (s M b₀ a₀ :
     (fun p hp => ⟨(primeP p hp).pos, Or.inr (Or.inl (primeP p hp))⟩)
   exact (Nat.sInf_le (s := sizes I (Admissible A)) ⟨B,bi,bd,rfl⟩).trans bc
 
+/-- Completing a partial product by individual primes needs at most one
+new point per occurrence, for an arbitrary initial set of occupied points. -/
+theorem tau_le_prime_completion (A F : Finset ℕ) (s M : ℕ) (P : List ℕ)
+    (bounds : ∀ a ∈ A, 0 < a ∧ a ≤ M) (sub : F ⊆ window s M)
+    (cover : A.prod id ∣ F.prod id * P.prod) (prime : ∀ p ∈ P, p.Prime) :
+    tau A (window s M) ≤ F.card + P.length := by
+  have pos : ∀ b ∈ window s M, b ≠ 0 :=
+    fun b hb => (Nat.zero_lt_of_lt (mem_Ioc.mp hb).1).ne'
+  have ap : ∀ a ∈ A, a ≠ 0 := fun a ha => (bounds a ha).1.ne'
+  have whole := admissible_of_covers ap pos (fun a ha => (bounds a ha).2)
+    (whole_window_covers s bounds)
+  obtain ⟨B,bi,_,bc,bd⟩ := group_repair_budget (window s M) (A.prod id)
+    (F.card + P.length) pos (prod_ne_zero_iff.mpr ap) whole P F sub le_rfl cover
+    (fun p hp => ⟨(prime p hp).pos,Or.inr (Or.inl (prime p hp))⟩)
+  exact (Nat.sInf_le (s := sizes (window s M) (Admissible A)) ⟨B,bi,bd,rfl⟩).trans bc
+
 end Erdos708

@@ -9893,5 +9893,40 @@
     "axioms": [],
     "commit": null,
     "ci_run": null
+  },
+  {
+    "id": "Erdos708.tau_le_prime_completion",
+    "lean_file": "Erdos708/GroupCompositeRepair.lean",
+    "source": "reports/01-coverings/REPORT.md",
+    "location": "Introduction and §1, prime completion from an arbitrary occupied subset",
+    "statement": "theorem tau_le_prime_completion (A F : Finset ℕ) (s M : ℕ) (P : List ℕ)\n    (bounds : ∀ a ∈ A, 0 < a ∧ a ≤ M) (sub : F ⊆ window s M)\n    (cover : A.prod id ∣ F.prod id * P.prod) (prime : ∀ p ∈ P, p.Prime) :\n    tau A (window s M) ≤ F.card + P.length",
+    "dependencies": [
+      "Erdos708.admissible_of_covers",
+      "Erdos708.whole_window_covers"
+    ],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
+  },
+  {
+    "id": "Erdos708.tau_le_bounded_cofactor_groups",
+    "lean_file": "Erdos708/CofactorBound.lean",
+    "source": "reports/01-coverings/REPORT.md",
+    "location": "§1 Theorem 1, uniform additive constant for arbitrary bounded cofactor groups, including small quotients",
+    "statement": "theorem tau_le_bounded_cofactor_groups (k : ℕ) :\n    ∃ C : ℕ, ∀ (A G : Finset ℕ) (M s : ℕ) (d p r : ℕ → ℕ),\n      (∀ a ∈ A, 0 < a ∧ a ≤ M) → G ⊆ A → (G.image d).card ≤ k →\n      (∀ a ∈ A, (p a).Prime ∧ (r a).Prime) →\n      (∀ a ∈ G, 0 < d a ∧ p a ≤ r a ∧ a = (p a*r a)*d a) →\n      (∀ a ∈ A, a ∉ G → a ∣ p a*r a) →\n      tau A (window s M) ≤ 2*A.card+C",
+    "dependencies": [
+      "Erdos708.bounded_cofactor_placement",
+      "Erdos708.tau_le_prime_completion",
+      "Erdos708.tau_le_two_sub_one_of_cube",
+      "Erdos708.tau_le_H",
+      "Erdos708.H_le_window_length",
+      "Erdos708.admissible_of_covers",
+      "Erdos708.whole_window_covers"
+    ],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
   }
 ]
