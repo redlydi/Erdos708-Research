@@ -11964,5 +11964,26 @@
       "Erdos708.slow_initial_prime_pool"
     ],
     "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_cheapest_factors",
+    "lean_file": "Erdos708/AnalyticFiniteInputs.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§5, remove the cheapest factors at proportional price",
+    "statement": "theorem slow_cheapest_factors (S : Finset ℕ) (z : ℕ → ℝ) (k : ℕ) (hk : k ≤ S.card) :\n    ∃ C ⊆ S, C.card = k ∧ (S.card:ℝ)*C.sum z ≤ (k:ℝ)*S.sum z",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_pruned_anchor",
+    "lean_file": "Erdos708/AnalyticFiniteInputs.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§5, common anchor construction for external and significant rank pruning",
+    "statement": "theorem slow_pruned_anchor (S : Finset ℕ) (z : ℕ → ℝ) (s δ θ : ℝ) (k : ℕ)\n    (pr : ∀ p ∈ S, p.Prime) (pos : ∀ p ∈ S, 0 ≤ z p)\n    (sp : 0 ≤ s) (su : s < 1) (dp : 0 < δ) (du : δ ≤ 1)\n    (over : 2+δ < s+S.sum z)\n    (omit : (k:ℝ) ≤ δ/64*S.card)\n    (light : ∀ T ⊆ S, (T.filter (fun p => z p < θ)).sum z ≤ δ/64) :\n    ∃ C ⊆ S, C.card = k ∧ ∃ D ⊆ S \\ C, D.Nonempty ∧\n      1+δ/4 < s+D.sum z ∧ ∀ p ∈ D, θ ≤ z p ∧\n        (D.prod id)^2 ≤ (S \\ C).prod id * p",
+    "dependencies": [
+      "Erdos708.slow_cheapest_factors",
+      "Erdos708.atom_partition"
+    ],
+    "status": "PENDING CI"
   }
 ]

@@ -1,3 +1,4 @@
+import Erdos708.Atoms
 import Erdos708.SelbergWeights
 import Erdos708.ArithmeticMoments
 import Erdos708.PrimeLog
@@ -2359,6 +2360,95 @@ theorem slow_rare_regular_split (S : Finset ℕ) (z : ℕ → ℝ) (P₀ λ₀ w
   have b := band q qs
   rw [eq] at b
   exact ⟨qb,h.2 q hq,abs_le.mpr ⟨by linarith [band p hs],by linarith [band p hs]⟩⟩
+
+theorem slow_cheapest_factors (S : Finset ℕ) (z : ℕ → ℝ) (k : ℕ) (hk : k ≤ S.card) :
+    ∃ C ⊆ S, C.card = k ∧ (S.card:ℝ)*C.sum z ≤ (k:ℝ)*S.sum z := by
+  classical
+  have pick : ∃ C ⊆ S, C.card = k ∧ ∀ p ∈ C, ∀ q ∈ S \ C, z p ≤ z q := by
+    induction k with
+    | zero => exact ⟨∅,empty_subset _,rfl,by simp⟩
+    | succ k ih =>
+      obtain ⟨C,cs,ce,h⟩ := ih (by omega)
+      have ne : (S \ C).Nonempty := card_pos.mp (by rw [card_sdiff_of_subset cs]; omega)
+      obtain ⟨p,hp,cheap⟩ := exists_min_image _ z ne
+      obtain ⟨ps,pc⟩ := mem_sdiff.mp hp
+      refine ⟨insert p C,insert_subset_iff.mpr ⟨ps,cs⟩,by rw [card_insert_of_notMem pc,ce],?_⟩
+      intro i hi q hq
+      have qc : q ∈ S \ C := mem_sdiff.mpr ⟨(mem_sdiff.mp hq).1,
+        fun a => (mem_sdiff.mp hq).2 (mem_insert_of_mem a)⟩
+      rcases mem_insert.mp hi with rfl | b
+      · exact cheap q qc
+      · exact h i b q qc
+  obtain ⟨C,cs,ce,h⟩ := pick
+  refine ⟨C,cs,ce,?_⟩
+  have b : (∑ p ∈ C, ∑ _q ∈ S \ C, z p) ≤ ∑ _p ∈ C, ∑ q ∈ S \ C, z q :=
+    sum_le_sum fun p hp => sum_le_sum (h p hp)
+  simp only [sum_const,nsmul_eq_mul,← mul_sum,card_sdiff_of_subset cs,
+    Nat.cast_sub (card_le_card cs),ce] at b
+  have e : (S \ C).sum z + C.sum z = S.sum z := sum_sdiff cs
+  rw [← e]
+  nlinarith only [b]
+
+theorem slow_pruned_anchor (S : Finset ℕ) (z : ℕ → ℝ) (s δ θ : ℝ) (k : ℕ)
+    (pr : ∀ p ∈ S, p.Prime) (pos : ∀ p ∈ S, 0 ≤ z p)
+    (sp : 0 ≤ s) (su : s < 1) (dp : 0 < δ) (du : δ ≤ 1)
+    (over : 2+δ < s+S.sum z)
+    (omit : (k:ℝ) ≤ δ/64*S.card)
+    (light : ∀ T ⊆ S, (T.filter (fun p => z p < θ)).sum z ≤ δ/64) :
+    ∃ C ⊆ S, C.card = k ∧ ∃ D ⊆ S \ C, D.Nonempty ∧
+      1+δ/4 < s+D.sum z ∧ ∀ p ∈ D, θ ≤ z p ∧
+        (D.prod id)^2 ≤ (S \ C).prod id * p := by
+  classical
+  have sn : 0 < S.card := by
+    by_contra! h
+    have e := card_eq_zero.mp (Nat.eq_zero_of_le_zero h)
+    simp [e] at over
+    linarith
+  have sr : (0:ℝ) < S.card := by exact_mod_cast sn
+  have sk : k ≤ S.card := by
+    have a : (k:ℝ) ≤ S.card := omit.trans (by nlinarith)
+    exact_mod_cast a
+  obtain ⟨C,cs,ce,cheap⟩ := slow_cheapest_factors S z k sk
+  have budget : C.sum z ≤ δ/64*S.sum z := by
+    apply le_of_mul_le_mul_left _ sr
+    exact cheap.trans ((mul_le_mul_of_nonneg_right omit (sum_nonneg pos)).trans (by apply le_of_eq; ring))
+  let T := S \ C
+  let R := T.filter (fun p => θ ≤ z p)
+  have ts : T ⊆ S := fun _ h => (mem_sdiff.mp h).1
+  have rt : R ⊆ T := filter_subset _ _
+  have rs := rt.trans ts
+  have eq : R.sum z + (T.filter (fun p => z p < θ)).sum z = T.sum z := by
+    simpa only [R,not_le] using sum_filter_add_sum_filter_not T (fun p => θ ≤ z p) z
+  have st : T.sum z + C.sum z = S.sum z := sum_sdiff cs
+  have big : 2+δ/2 < s+R.sum z := by
+    have a := mul_pos (show 0 < 1-δ/64 by linarith) (sub_pos.mpr over)
+    nlinarith only [a,mul_nonneg dp.le sp,mul_nonneg dp.le (sub_nonneg.mpr du),
+      dp,budget,eq,st,light T ts]
+  obtain ⟨G,H,dis,un,g,h⟩ := atom_partition id R (fun p hp => (pr p (rs hp)).pos)
+  have split : G.sum z + H.sum z = R.sum z := by rw [← sum_union dis,un]
+  have prodle : R.prod id ≤ T.prod id := by
+    have a : 1 ≤ (T \ R).prod id :=
+      Nat.pos_of_ne_zero (prod_ne_zero_iff.mpr fun p hp => (pr p (ts (mem_sdiff.mp hp).1)).ne_zero)
+    calc
+      _ ≤ (T \ R).prod id * R.prod id := by simpa only [one_mul] using Nat.mul_le_mul_right (R.prod id) a
+      _ = _ := prod_sdiff rt
+  have takeBlock (D : Finset ℕ) (sub : D ⊆ R) (sat : 1+δ/4 < s+D.sum z)
+      (sq : ∀ p ∈ D, (D.prod id)^2 ≤ R.prod id * id p) :
+      D.Nonempty ∧ ∀ p ∈ D, θ ≤ z p ∧ (D.prod id)^2 ≤ T.prod id * p := by
+    constructor
+    · by_contra em
+      simp [not_nonempty_iff_eq_empty.mp em] at sat
+      linarith
+    · exact fun p hp => ⟨(mem_filter.mp (sub hp)).2,(sq p hp).trans (Nat.mul_le_mul_right p prodle)⟩
+  refine ⟨C,cs,ce,?_⟩
+  by_cases a : 1+δ/4 < s+G.sum z
+  · have sub : G ⊆ R := un ▸ subset_union_left
+    have b := takeBlock G sub a g
+    exact ⟨G,sub.trans rt,b.1,a,b.2⟩
+  · have sub : H ⊆ R := un ▸ subset_union_right
+    have c : 1+δ/4 < s+H.sum z := by linarith
+    have b := takeBlock H sub c h
+    exact ⟨H,sub.trans rt,b.1,c,b.2⟩
 
 end
 end Erdos708
