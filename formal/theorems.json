@@ -11396,5 +11396,17 @@
       "Erdos708.slow_sieve_relative_contraction"
     ],
     "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_sieve_arithmetic_floor_absorption",
+    "lean_file": "Erdos708/AnalyticFiniteInputs.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§3 (3), actual prime cutoff and long-window floor-error absorption",
+    "statement": "theorem slow_sieve_arithmetic_floor_absorption\n    (P : ℕ → Finset ℕ) (k : ℕ → ℕ) (m U : ℕ) (H ell : ℝ)\n    (hu : 2≤U) (vl : 20≤Real.log (U:ℝ)) (el : 20≤ell)\n    (depth : ∀ i<m, (k i:ℝ)≤64*ell+24*(i:ℝ)+101)\n    (size : ∀ i<m, Real.log (((P i).card:ℝ)+1)≤\n      (5/4)*Real.log (U:ℝ)/(2:ℝ)^i)\n    (length : Real.exp (200*ell*Real.log (U:ℝ))≤H) :\n    (∏ i∈range m,(((P i).card:ℝ)+1)^k i)≤\n      Real.exp (-90*ell)*(H*(∏ p∈primesTo U, (1-1/(p:ℝ))))",
+    "dependencies": [
+      "Erdos708.slow_sieve_floor_budget",
+      "Erdos708.prime_mertens_product_lower"
+    ],
+    "status": "PENDING CI"
   }
 ]

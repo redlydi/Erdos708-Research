@@ -882,5 +882,66 @@ theorem slow_sieve_block_relative_error
       add_le_add rounding b
     _ = _ := by ring
 
+
+/-- §3 (3), absorb the accumulated absolute divisor-count error at the
+actual cutoff U and window length H ≥ U^(200 log B), using the proved
+Mertens product lower bound. Here ell = log B. -/
+theorem slow_sieve_arithmetic_floor_absorption
+    (P : ℕ → Finset ℕ) (k : ℕ → ℕ) (m U : ℕ) (H ell : ℝ)
+    (hu : 2≤U) (vl : 20≤Real.log (U:ℝ)) (el : 20≤ell)
+    (depth : ∀ i<m, (k i:ℝ)≤64*ell+24*(i:ℝ)+101)
+    (size : ∀ i<m, Real.log (((P i).card:ℝ)+1)≤
+      (5/4)*Real.log (U:ℝ)/(2:ℝ)^i)
+    (length : Real.exp (200*ell*Real.log (U:ℝ))≤H) :
+    (∏ i∈range m,(((P i).card:ℝ)+1)^k i)≤
+      Real.exp (-90*ell)*(H*(∏ p∈primesTo U, (1-1/(p:ℝ)))) := by
+  let V := Real.log (U:ℝ)
+  let C := 1+Real.log 4/Real.log 2-Real.log (Real.log 2)+2/Real.log 2
+  have v : 20≤V := vl
+  have lp : 0<Real.log (2:ℝ) := Real.log_pos (by norm_num)
+  have lo : (1/2:ℝ)≤Real.log 2 := by
+    have h := Real.log_le_sub_one_of_pos (by norm_num : (0:ℝ)<1/2)
+    rw [Real.log_div one_ne_zero (by norm_num),Real.log_one] at h
+    linarith
+  have hi : Real.log (2:ℝ)≤1 := by
+    linarith [Real.log_le_sub_one_of_pos (by norm_num : (0:ℝ)<2)]
+  have l4 : Real.log (4:ℝ)=2*Real.log 2 := by
+    rw [show (4:ℝ)=2^2 by norm_num,Real.log_pow]
+    norm_num
+  have q : Real.log (4:ℝ)/Real.log 2=2 := by
+    rw [l4,mul_div_assoc,div_self lp.ne',mul_one]
+  have ll : -Real.log (Real.log 2)≤1 := by
+    have h := Real.log_le_log (by norm_num : (0:ℝ)<1/2) lo
+    rw [Real.log_div one_ne_zero (by norm_num),Real.log_one] at h
+    linarith
+  have q2 : (2:ℝ)/Real.log 2≤4 := (div_le_iff₀ lp).mpr (by linarith)
+  have c : C≤8 := by dsimp [C]; rw [q]; linarith
+  have vp : 0<V := by linarith
+  have vh : Real.log V≤V/2 := by
+    have h := Real.log_le_sub_one_of_pos (show 0<V/2 by positivity)
+    rw [Real.log_div vp.ne' (by norm_num)] at h
+    linarith
+  have mert := prime_mertens_product_lower U hu
+  change 1/V≤Real.exp C*(∏ p∈primesTo U, (1-1/(p:ℝ))) at mert
+  have dens : Real.exp (-V)≤∏ p∈primesTo U, (1-1/(p:ℝ)) := by
+    calc
+      _ ≤ Real.exp (-C-Real.log V) := Real.exp_le_exp.mpr (by linarith)
+      _ = (1/V)/Real.exp C := by
+        rw [Real.exp_sub,Real.exp_neg,Real.exp_log vp]
+        ring
+      _ ≤ _ := (div_le_iff₀ (Real.exp_pos C)).mpr (by simpa [mul_comm] using mert)
+  have hp : 0≤H := (Real.exp_pos _).le.trans length
+  calc
+    _ ≤ Real.exp (180*ell*V) :=
+      slow_sieve_floor_budget P k m V ell vp.le el depth size
+    _ ≤ Real.exp (-90*ell+200*ell*V-V) := Real.exp_le_exp.mpr (by
+      nlinarith [mul_nonneg (show 0≤ell-20 by linarith) (show 0≤V-20 by linarith)])
+    _ = Real.exp (-90*ell)*(Real.exp (200*ell*V)*Real.exp (-V)) := by
+      rw [sub_eq_add_neg,Real.exp_add,Real.exp_add]
+      ring
+    _ ≤ _ := mul_le_mul_of_nonneg_left
+      (mul_le_mul length dens (Real.exp_pos _).le hp) (Real.exp_pos _).le
+
+
 end
 end Erdos708
