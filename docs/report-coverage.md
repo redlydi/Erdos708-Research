@@ -6,7 +6,6 @@ A proof link on a partial row covers only a component. A conditional row links a
 
 3 conditionally verified · 34 formally verified · 2 open · 46 partially verified
 
-
 ## 01-coverings
 
 | Report and location | Result | Status | Proofs and limits |
@@ -26,7 +25,6 @@ A proof link on a partial row covers only a component. A conditional row links a
 | [group deficit and repair](../reports/01-coverings/group-deficit-and-repair.md) §1 | Two-block estimates shared with the bounded-rank report | FORMALLY VERIFIED | [Factors](../Erdos708/Factors.lean) |
 | [group deficit and repair](../reports/01-coverings/group-deficit-and-repair.md) §§2–5 | Group loss, independent-assignment counterexample and composite repair | PARTIALLY VERIFIED | [LowMomentCompletion](../Erdos708/LowMomentCompletion.lean) The exact level-deficit formula and common-level lower bound are checked; the arithmetic assignment counterexample and composite repair remain. |
 | [growing prime factors](../reports/01-coverings/growing-prime-factors.md) §§2–6 | Growing ranks and exceptional high-rank rows | PARTIALLY VERIFIED | [Factors](../Erdos708/Factors.lean) The uniform arithmetic count and conflict estimates with variable rank remain. |
-
 ## 02-density
 
 | Report and location | Result | Status | Proofs and limits |
@@ -45,7 +43,6 @@ A proof link on a partial row covers only a component. A conditional row links a
 | [erdos708_profile_compensation](../reports/02-density/erdos708_profile_compensation.md) §1 (2) | Budget saving at an attained discounted minimum | FORMALLY VERIFIED | [HeavyDemand](../Erdos708/HeavyDemand.lean) |
 | [erdos708_profile_compensation](../reports/02-density/erdos708_profile_compensation.md) §§1–5,7 | Residual dual decomposition, compensation and its limitation | PARTIALLY VERIFIED | [LowMomentCompletion](../Erdos708/LowMomentCompletion.lean) [DiscountedLP](../Erdos708/DiscountedLP.lean) Residual objective decomposition and attained discounted LP duality are checked; profile transfer and the counterexample remain. |
 | [erdos708_terminal_synthesis](../reports/02-density/erdos708_terminal_synthesis.md) §§2–7 | Terminal cofactor compression, gluing and mixed residual | PARTIALLY VERIFIED | [DenseAndRarePayments](../Erdos708/DenseAndRarePayments.lean) The exact integer/fractional triangle component and aggregate gap are checked; cofactor compression and arithmetic gluing remain. |
-
 ## 03-transfer
 
 | Report and location | Result | Status | Proofs and limits |
@@ -72,7 +69,6 @@ A proof link on a partial row covers only a component. A conditional row links a
 | [slow density and fixed gap](../reports/03-transfer/erdos708-slow-density-and-fixed-gap.md) §§3–8,11 | Slowly vanishing density | PARTIALLY VERIFIED | [CappedMoments](../Erdos708/CappedMoments.lean) [AnalyticFiniteInputs](../Erdos708/AnalyticFiniteInputs.lean) The short common-root intersection coprimality and relative bank deletion estimate conditional on sieve counts are checked. Need distinct uniform sieve error O(B^-90), saturated profiles, rare pools, rank pruning, ordered pair counts and boundary assembly. |
 | [slow density and fixed gap](../reports/03-transfer/erdos708-slow-density-and-fixed-gap.md) §§9–11 | Fixed-gap price floor and inverse theorem | PARTIALLY VERIFIED | [CoverageCompletion](../Erdos708/CoverageCompletion.lean) The exact constant-offset objective identity, exclusion of saturated offsets under level domination, and the scalar split (13) are checked. The diffuse-price approximation, recapping application, arithmetic bank estimates and full inverse theorem remain. |
 | [stopping prefix transfer](../reports/03-transfer/erdos708-stopping-prefix-transfer.md) §§2–5 | Stopping-prefix comparison | PARTIALLY VERIFIED | [StoppingPrefix](../Erdos708/StoppingPrefix.lean) Existence and uniqueness of the first strict crossing, disjoint first-crossing banks at fixed core and threshold, and the retained-prefix inclusion are verified. Threshold-dependent exclusion estimates, arithmetic bank transfer and the integral comparison remain. |
-
 ## 04-certificates
 
 | Report and location | Result | Status | Proofs and limits |
@@ -96,7 +92,6 @@ A proof link on a partial row covers only a component. A conditional row links a
 | [moment projection and fractional variance](../reports/04-certificates/erdos708-moment-projection-and-fractional-variance.md) §6 | Arithmetic projection and variance consequences | PARTIALLY VERIFIED | [FiniteSignedTransfer](../Erdos708/FiniteSignedTransfer.lean) The canonical finite variance sum bound and inverse inequality with explicit transfer error are verified. The uniform arithmetic error estimate for the full projection certificate and its general asymptotic application remain. |
 | [overlap compensation](../reports/04-certificates/erdos708-overlap-compensation.md) §§2–7 | Anchored interpolation and overlap compensation | PARTIALLY VERIFIED | [FiniteSignedTransfer](../Erdos708/FiniteSignedTransfer.lean) [AnchoredOverlap](../Erdos708/AnchoredOverlap.lean) Finite hinge supermodularity, ordered multi-block gluing with exact incremental intersections, finite fractional layer payment, coefficient base and weighted quadratic/cubic overlap bounds are verified. The uniform anchored polynomial construction, derivation of the tax certificates from the arithmetic interfaces and full arithmetic comparison remain. |
 | [xor compensation and low load](../reports/04-certificates/erdos708-xor-compensation-and-low-load.md) §§2–7 | XOR compensation | PARTIALLY VERIFIED | [XorObstructions](../Erdos708/XorObstructions.lean) [XorAndTriggerBounds](../Erdos708/XorAndTriggerBounds.lean) [XorCertificateCore](../Erdos708/XorCertificateCore.lean) [CovariancePayment](../Erdos708/CovariancePayment.lean) Critical suffix, finite-law variance, source/target bounds from sieve inputs, normalization, both exact seven-label obstructions, and the finite direct reciprocal covariance obstruction (12) are checked. The global ordered polynomial construction and full arithmetic transfer remain. |
-
 ## 05-global
 
 | Report and location | Result | Status | Proofs and limits |
