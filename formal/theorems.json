@@ -9075,5 +9075,32 @@
     ],
     "commit": "f60fc3778269a2d02c4d5e795d4b1a747cc89441",
     "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49218632968"
+  },
+  {
+    "id": "Erdos708.prime_square_clusters",
+    "lean_file": "Erdos708/PrimePairSeparation.lean",
+    "source": "reports/01-coverings/erdos708-power-level-cover.md",
+    "location": "§8, existence of arbitrarily large close-prime clusters; alternative elementary proof",
+    "statement": "theorem prime_square_clusters (ell : ℕ) :\n    ∃ P : Finset ℕ, P.card = ell ∧ (∀ p ∈ P, p.Prime) ∧\n      ∀ p ∈ P, ∀ q ∈ P, q^2 < 2*p^2",
+    "dependencies": [],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
+  },
+  {
+    "id": "Erdos708.prime_pair_cover_separation",
+    "lean_file": "Erdos708/PrimePairSeparation.lean",
+    "source": "reports/01-coverings/erdos708-power-level-cover.md",
+    "location": "§8, exact arithmetic construction of unbounded H/tau separation",
+    "statement": "theorem prime_pair_cover_separation (ell : ℕ) (he : 2≤ell) :\n    ∃ A : Finset ℕ, ∃ M s : ℕ,\n      A.card=ell.choose 2 ∧ M∈A ∧ (∀ a∈A,2≤a ∧ a≤M) ∧\n      tau A (window s M)=1 ∧ H M A (window s M)=1+ell*(ell-2)",
+    "dependencies": [
+      "Erdos708.prime_square_clusters",
+      "Erdos708.central_prime_level_separation"
+    ],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
   }
 ]
