@@ -8834,5 +8834,33 @@
     "axioms": [],
     "commit": null,
     "ci_run": null
+  },
+  {
+    "id": "Erdos708.ordered_mixed_certificate",
+    "lean_file": "Erdos708/OrderedMixed.lean",
+    "source": "reports/04-certificates/erdos708-feasible-monomial-moment-duality.md",
+    "location": "§4, polynomial (P), signed residual (D)",
+    "statement": "theorem ordered_mixed_certificate (U F : Finset ℕ) (x w : ℕ → ℝ)\n    (dis : Disjoint U F)\n    (xp : ∀ i∈U∪F,0≤x i ∧ x i≤1)\n    (ord : ∀ i∈U,∀ j∈U,i≤j → x i≤x j)\n    (wp : ∀ i∈F,0≤w i ∧ w i≤1) :\n    ∃ g : Finset ℕ → ℝ,\n      (∀ D,g D≠0 → D.Nonempty ∧ D⊆U∪F ∧ D.sum x≤1) ∧\n      (∀ D,|g D|≤1) ∧\n      (∀ B,booleanValue g B≤max (((B∩U).card:ℝ)+(B∩F).sum w-1) 0) ∧\n      (∀ B⊆U∪F,B.sum x≤1 →\n        let N := (B∩U).card\n        let V := (B∩F).sum w\n        0≤booleanValue g B ∧\n          max ((N:ℝ)+V-2) 0-booleanValue g B≤\n            if N=0 then max (V-2) 0 else if (-1:ℝ)^N= -1 then max (V-1) 0 else 0)",
+    "dependencies": [
+      "Erdos708.ordered_stopping_parity"
+    ],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
+  },
+  {
+    "id": "Erdos708.ordered_fractional_mass_certificate",
+    "lean_file": "Erdos708/OrderedMixed.lean",
+    "source": "reports/04-certificates/erdos708-feasible-monomial-moment-duality.md",
+    "location": "§4, unrestricted-rank binary and fractional-mass certificate",
+    "statement": "theorem ordered_fractional_mass_certificate (U F : Finset ℕ) (x w : ℕ → ℝ)\n    (dis : Disjoint U F)\n    (xp : ∀ i∈U∪F,0≤x i ∧ x i≤1)\n    (ord : ∀ i∈U,∀ j∈U,i≤j → x i≤x j)\n    (wp : ∀ i∈F,0≤w i ∧ w i≤1)\n    (fm : ∀ B⊆U∪F,B.sum x≤1 → (B∩F).sum w≤1) :\n    ∃ g : Finset ℕ → ℝ,\n      (∀ D,g D≠0 → D.Nonempty ∧ D⊆U∪F ∧ D.sum x≤1) ∧\n      (∀ D,|g D|≤1) ∧\n      (∀ B,booleanValue g B≤max (((B∩U).card:ℝ)+(B∩F).sum w-1) 0) ∧\n      (∀ B⊆U∪F,B.sum x≤1 →\n        max (((B∩U).card:ℝ)+(B∩F).sum w-2) 0≤booleanValue g B)",
+    "dependencies": [
+      "Erdos708.ordered_mixed_certificate"
+    ],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
   }
 ]
