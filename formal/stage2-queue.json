@@ -864,7 +864,11 @@
         "Erdos708.interval_profile_loss_smooth_bound",
         "Erdos708.profile_euler_subpower",
         "Erdos708.profile_divisor_subpower",
-        "Erdos708.profile_log_subpower"
+        "Erdos708.profile_log_subpower",
+        "Erdos708.interval_profile_loss_uniform",
+        "Erdos708.interval_profile_correction_uniform",
+        "Erdos708.tau_le_profile_dense",
+        "Erdos708.tau_le_profile_corollary"
       ],
       "shared_blockers": [
         "finite_combinatorial_assembly"

@@ -157,3 +157,4 @@ import Erdos708.ProfileMatching
 import Erdos708.ObstructionTransport
 
 import Erdos708.ProfileGrowth
+import Erdos708.ProfileCompletion
