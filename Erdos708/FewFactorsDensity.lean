@@ -23,7 +23,7 @@ theorem prime_rank_sum (n : ℕ) :
 theorem divisor_card_le_rank (n : ℕ) (np : 0<n) :
     n.divisors.card≤2^n.primeFactorsList.length := by
   rw [Nat.card_divisors np.ne',← prime_rank_sum, ← prod_pow_eq_pow_sum]
-  exact prod_le_prod' fun p _=>Nat.lt_two_pow_self (n.factorization p)
+  exact prod_le_prod' fun p _=>Nat.lt_two_pow_self
 
 /-- A second-moment proof of fixed-rank sparsity, using the already
 verified canonical arithmetic moments. The quantitative bound is uniform
