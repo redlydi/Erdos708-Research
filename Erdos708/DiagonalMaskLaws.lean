@@ -36,6 +36,7 @@ private theorem diagonal_containing_count (P D : Finset ℕ) (k : ℕ)
       · rw [card_sdiff db,bc]
   have inj : Set.InjOn (fun B : Finset ℕ=>B∪D) (↑T : Set (Finset ℕ)) := by
     intro A ha B hb e
+    change A∪D=B∪D at e
     have as := (mem_powersetCard.mp (show A∈T from ha)).1
     have bs := (mem_powersetCard.mp (show B∈T from hb)).1
     ext x
@@ -87,7 +88,7 @@ theorem diagonal_general_mask_laws (P : Finset ℕ) (f : ℕ) (hf : f∉P)
       (∑ B∈P.powerset,μ B*max ((B.card:ℝ)+v-1) 0)=1+v := by
   classical
   intro m a b
-  have hmR : 3≤m := by exact_mod_cast hm
+  have hmR : 3≤m := by change (3:ℝ)≤(P.card:ℝ); exact_mod_cast hm
   have mp : 0<m := by linarith
   have m1 : 0<m-1 := by linarith
   have masses := diagonal_general_masses m hmR
@@ -106,13 +107,13 @@ theorem diagonal_general_mask_laws (P : Finset ℕ) (f : ℕ) (hf : f∉P)
         a*(∑ B∈P.powersetCard 2,g B)+(a+b-1)*g ∅ := by
     simp only [μ,add_mul,sum_add_distrib,ite_mul,zero_mul,← sum_filter,← powersetCard_eq_filter]
     rw [← mul_sum]
-    have e : P.powerset.filter (fun B=>B=∅)={∅} := by ext B; simp
+    have e : P.powerset.filter (fun B=>B=∅)={∅} := by ext B; simp; intro h; rw [h]; exact empty_subset _
     rw [e,sum_singleton]
   have intν (g : Finset ℕ→ℝ) :
       (∑ B∈P.powerset,ν B*g B)=
         a*g P+(b/m)*(∑ B∈P.powersetCard 1,g B) := by
     simp only [ν,add_mul,sum_add_distrib,ite_mul,zero_mul,← sum_filter,← powersetCard_eq_filter]
-    have e : P.powerset.filter (fun B=>B=P)={P} := by ext B; simp
+    have e : P.powerset.filter (fun B=>B=P)={P} := by ext B; simp; intro h; rw [h]
     rw [e,sum_singleton,← mul_sum]
   have intCount (E : Finset ℕ) (es : E⊆P) (k : ℕ) (ek : E.card≤k) :
       (∑ B∈P.powersetCard k,if E⊆B then (1:ℝ) else 0)=
@@ -131,14 +132,17 @@ theorem diagonal_general_mask_laws (P : Finset ℕ) (f : ℕ) (hf : f∉P)
   refine ⟨μ,ν,?_,?_,?_,?_,?_,?_,?_,?_⟩
   · intro B _
     constructor
-    · exact add_nonneg (by split <;> assumption <;> positivity)
-        (by split <;> assumption <;> positivity)
-    · exact add_nonneg (by split <;> assumption <;> positivity)
+    · exact add_nonneg (by split <;> first | assumption | positivity)
+        (by split <;> first | assumption | positivity)
+    · exact add_nonneg (by split <;> first | assumption | positivity)
         (by split <;> positivity)
   · intro B hB hn
     have h : B.card=2 ∨ B=∅ := by
-      by_contra! e
-      exact hn (by simp [μ,e.1,e.2])
+      by_cases h : B.card=2
+      · exact Or.inl h
+      · right
+        by_contra ne
+        exact hn (by simp [μ,h,ne])
     rcases h with h|h
     · rw [h]; norm_num
     · rw [h]; norm_num
@@ -159,7 +163,8 @@ theorem diagonal_general_mask_laws (P : Finset ℕ) (f : ℕ) (hf : f∉P)
     have ec : E.card≤2 := by
       have ep : 0≤(if f∈D then (4:ℝ)/17 else 0) := by split <;> norm_num
       have h : (E.card:ℝ)<3 := by change (6:ℝ)/17*E.card+_≤1 at cost; linarith
-      exact_mod_cast (show E.card<3 by exact_mod_cast h)
+      have hn : E.card<3 := by exact_mod_cast h
+      omega
     have pred (B : Finset ℕ) : D⊆insert f B ↔ E⊆B := by
       constructor
       · intro h x hx
@@ -202,11 +207,9 @@ theorem diagonal_general_mask_laws (P : Finset ℕ) (f : ℕ) (hf : f∉P)
           apply sum_congr rfl
           intro B hb
           rw [(mem_powersetCard.mp hb).2]
-          norm_num
-          rw [max_eq_left (by linarith : 0≤2+v-2)]
-          ring
-        _ = _ := by simp [card_powersetCard,nsmul_eq_mul]
-    rw [e,show max (((∅:Finset ℕ).card:ℝ)+v-2) 0=0 by simp; exact max_eq_right (by linarith),mul_zero,add_zero]
+          rw [show ((2:ℕ):ℝ)+v-2=v by push_cast; ring,max_eq_left vp.le]
+        _ = _ := by simp [card_powersetCard,nsmul_eq_mul] <;> ring
+    rw [e,show max (((∅:Finset ℕ).card:ℝ)+v-2) 0=0 by norm_num only [card_empty,Nat.cast_zero,zero_add]; exact max_eq_right (by linarith),mul_zero,add_zero]
     rw [← mul_assoc,mul_comm a,pc,one_mul]
   · rw [intν]
     have e : (∑ B∈P.powersetCard 1,max ((B.card:ℝ)+v-1) 0)=m*v := by
@@ -215,12 +218,10 @@ theorem diagonal_general_mask_laws (P : Finset ℕ) (f : ℕ) (hf : f∉P)
           apply sum_congr rfl
           intro B hb
           rw [(mem_powersetCard.mp hb).2]
-          norm_num
-          rw [max_eq_left (by linarith : 0≤1+v-1)]
-          ring
+          rw [show ((1:ℕ):ℝ)+v-1=v by push_cast; ring,max_eq_left vp.le]
         _ = _ := by simp [m,card_powersetCard,nsmul_eq_mul]
     rw [e,max_eq_left (by change 0≤m+v-1; linarith)]
-    have eq : b/m*(m*v)=b*v := by field_simp [mp.ne']
+    have eq : b/m*(m*v)=b*v := by field_simp [mp.ne'] <;> ring
     rw [eq]
     change a*(m+v-1)+b*v=_
     convert diagonal_general_penalty m v hmR using 1 <;> ring
@@ -232,9 +233,7 @@ theorem diagonal_general_mask_laws (P : Finset ℕ) (f : ℕ) (hf : f∉P)
           apply sum_congr rfl
           intro B hb
           rw [(mem_powersetCard.mp hb).2]
-          norm_num
-          rw [max_eq_left (by linarith : 0≤2+v-1)]
-          ring
+          rw [show ((2:ℕ):ℝ)+v-1=1+v by push_cast; ring,max_eq_left (by linarith)]
         _ = _ := by simp [card_powersetCard,nsmul_eq_mul]
     rw [e,show max (((∅:Finset ℕ).card:ℝ)+v-1) 0=0 by simp; exact max_eq_right (by linarith),mul_zero,add_zero]
     rw [← mul_assoc,mul_comm a,pc,one_mul]
