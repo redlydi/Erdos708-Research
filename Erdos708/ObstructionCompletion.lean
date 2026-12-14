@@ -210,24 +210,20 @@ theorem independent_assignment_obstruction :
   intro R ε ep
   obtain ⟨k,hk⟩ := exists_nat_ge
     (2+(R:ℝ)+20/(13*Real.log 2*a)+16/a+16*D+4/ε)
-  have kr : (0:ℝ)≤k := Nat.cast_nonneg _
-  have k2 : 2≤k := by
-    have h : (2:ℝ)≤k := by linarith only [hk,show 0≤(R:ℝ) by positivity,
-      show 0≤20/(13*Real.log 2*a) by positivity,show 0≤16/a by positivity,
-      show 0≤16*D by positivity,show 0≤4/ε by positivity]
-    exact_mod_cast h
-  have kR : R≤k := by
-    have h : (R:ℝ)≤k := by linarith only [hk,show 0≤20/(13*Real.log 2*a) by positivity,
-      show 0≤16/a by positivity,show 0≤16*D by positivity,show 0≤4/ε by positivity]
-    exact_mod_cast h
-  have klog : 20/(13*Real.log 2*a)≤k := by linarith only [hk,show 0≤(R:ℝ) by positivity,
-    show 0≤16/a by positivity,show 0≤16*D by positivity,show 0≤4/ε by positivity]
-  have ka : 16/a≤k := by linarith only [hk,show 0≤(R:ℝ) by positivity,
-    show 0≤20/(13*Real.log 2*a) by positivity,show 0≤16*D by positivity,show 0≤4/ε by positivity]
-  have kD : 16*D≤k := by linarith only [hk,show 0≤(R:ℝ) by positivity,
-    show 0≤20/(13*Real.log 2*a) by positivity,show 0≤16/a by positivity,show 0≤4/ε by positivity]
-  have ke : 4/ε≤k := by linarith only [hk,show 0≤(R:ℝ) by positivity,
-    show 0≤20/(13*Real.log 2*a) by positivity,show 0≤16/a by positivity,show 0≤16*D by positivity]
+  have rn : (0:ℝ)≤R := Nat.cast_nonneg _
+  have ln : 0≤20/(13*Real.log 2*a) := by positivity
+  have an0 : 0≤16/a := by positivity
+  have dn : 0≤16*D := by positivity
+  have en : 0≤4/ε := by positivity
+  have k2r : (2:ℝ)≤k := by linarith only [hk,rn,ln,an0,dn,en]
+  have k2 : 2≤k := by exact_mod_cast k2r
+  have kRr : (R:ℝ)≤k := by linarith only [hk,rn,ln,an0,dn,en]
+  have kR : R≤k := by exact_mod_cast kRr
+  have klog : 20/(13*Real.log 2*a)≤k := by linarith only [hk,rn,ln,an0,dn,en]
+  have ka : 16/a≤k := by linarith only [hk,rn,ln,an0,dn,en]
+  have kD : 16*D≤k := by linarith only [hk,rn,ln,an0,dn,en]
+  have ke : 4/ε≤k := by linarith only [hk,rn,ln,an0,dn,en]
+  have kp : (0:ℝ)<k := by linarith only [k2r]
   let x : ℕ := 2^k
   have xp : 0<x := by dsimp [x]; positivity
   have kx : k≤x := Nat.lt_two_pow_self.le
@@ -365,7 +361,8 @@ theorem independent_assignment_obstruction :
   have nup : (N:ℝ)≤(M:ℝ)/d+1 := nu
   have bank : (M:ℝ)/d+1≤(2/δ)*(N:ℝ) := by
     have h := div_le_div_of_nonneg_right mr dr.le
-    have e : (T:ℝ)/d=(x:ℝ)^18 := by linarith only [scale,show (T:ℝ)/(2*d)=((T:ℝ)/d)/2 by ring]
+    have e0 : (T:ℝ)/(2*d)=((T:ℝ)/d)/2 := by ring
+    have e : (T:ℝ)/d=(x:ℝ)^18 := by linarith only [scale,e0]
     rw [e] at h
     have h18 : (1:ℝ)≤(x:ℝ)^18 := one_le_pow₀ x1
     calc
