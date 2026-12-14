@@ -219,8 +219,8 @@ theorem growing_rank_gcd_row_budget (z c : ℝ) (zp : 0<z) (zl : z<1)
     have h := (lt_div_iff₀ (show 0<64*(8*K) by positivity)).mp sm
     change L^E*(64*(8*K))<1 at h
     have heq : L^E*(64*(8*K))=64*(8*K*L^E) := by ring
-    rw [heq] at h
-    linarith only [h]
+    rw [heq, mul_comm 64 (8*K*L^E)] at h
+    exact ((lt_div_iff₀ (show (0:ℝ)<64 by norm_num)).mpr h).le
   change R≤(M:ℝ)/64
   calc
     R ≤ 8*K*(M:ℝ)*L^(z-1)*b^k := row

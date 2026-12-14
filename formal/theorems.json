@@ -10828,10 +10828,14 @@
     "location": "§5, exceptional-rank factor partition and repair",
     "statement": "theorem exceptional_rank_block_list (a M k D : ℕ) (ap : 0<a) (am : a≤M)\n    (dp : 0<D) (power : M*k^D≤M^D) :\n    ∃ R : List ℕ, R.prod=a ∧ R.length≤2*D-1 ∧\n      ∀ q∈R,0<q ∧ (q.Prime ∨ k*q≤M)",
     "dependencies": [],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "884bceac30df024b4ac964e94db83dfdce019de7",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49311285408"
   },
   {
     "id": "Erdos708.exceptional_rank_block_family",
@@ -10840,10 +10844,14 @@
     "location": "§5, exceptional-rank factor partition and repair",
     "statement": "theorem exceptional_rank_block_family (A : Finset ℕ) (M k D : ℕ)\n    (bounds : ∀ a∈A,0<a ∧ a≤M) (dp : 0<D) (power : M*k^D≤M^D) :\n    ∃ R : List ℕ, R.prod=A.prod id ∧ R.length≤(2*D-1)*A.card ∧\n      ∀ q∈R,0<q ∧ (q.Prime ∨ k*q≤M)",
     "dependencies": [],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "884bceac30df024b4ac964e94db83dfdce019de7",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49311285408"
   },
   {
     "id": "Erdos708.tau_le_exceptional_rank_repair",
@@ -10852,10 +10860,14 @@
     "location": "§5, exceptional-rank factor partition and repair",
     "statement": "theorem tau_le_exceptional_rank_repair (A G : Finset ℕ) (M s D : ℕ)\n    (sub : G⊆A) (bounds : ∀ a∈A,0<a ∧ a≤M)\n    (good : tau G (window s M)≤2*G.card-1)\n    (dp : 0<D) (power : M*(3*A.card)^D≤M^D)\n    (room : 2*G.card-1+(2*D-1)*(A\\G).card≤3*A.card) :\n    tau A (window s M)≤2*G.card-1+(2*D-1)*(A\\G).card",
     "dependencies": [],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "884bceac30df024b4ac964e94db83dfdce019de7",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49311285408"
   },
   {
     "id": "Erdos708.group_repair_budget",
@@ -10880,10 +10892,14 @@
     "location": "§5, logarithmic ceiling and exceptional-row bound",
     "statement": "theorem exceptional_rank_ceiling_power (M K : ℕ) (kp : 0<K) (large : K<M) :\n    0<exceptionalRankD M K ∧ M*K^(exceptionalRankD M K)≤M^(exceptionalRankD M K)",
     "dependencies": [],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "884bceac30df024b4ac964e94db83dfdce019de7",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49311285408"
   },
   {
     "id": "Erdos708.tau_le_exceptional_rank_ceiling",
@@ -10892,9 +10908,13 @@
     "location": "§5, logarithmic ceiling and exceptional-row bound",
     "statement": "theorem tau_le_exceptional_rank_ceiling (A G : Finset ℕ) (M s : ℕ)\n    (sub : G⊆A) (gne : G.Nonempty) (bounds : ∀ a∈A,0<a ∧ a≤M)\n    (good : tau G (window s M)≤2*G.card-1) (large : 3*A.card<M)\n    (room : 2*G.card-1+(2*exceptionalRankD M (3*A.card)-1)*(A\\G).card≤3*A.card) :\n    tau A (window s M)≤2*G.card-1+(2*exceptionalRankD M (3*A.card)-1)*(A\\G).card",
     "dependencies": [],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "884bceac30df024b4ac964e94db83dfdce019de7",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49311285408"
   }
 ]

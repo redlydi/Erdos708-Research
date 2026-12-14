@@ -281,9 +281,14 @@
       "Erdos708.rank_weighted_mangoldt_bound",
       "Erdos708.rank_weighted_log_sum",
       "Erdos708.rank_few_factors_log_bound",
-      "Erdos708.group_repair_budget"
+      "Erdos708.group_repair_budget",
+      "Erdos708.exceptional_rank_block_list",
+      "Erdos708.exceptional_rank_block_family",
+      "Erdos708.tau_le_exceptional_rank_repair",
+      "Erdos708.exceptional_rank_ceiling_power",
+      "Erdos708.tau_le_exceptional_rank_ceiling"
     ],
-    "limitations": "Uniform lower-tail estimate in the logarithmic range used by the proof and block repair are kernel checked. Remaining: growing-rank covering theorem, full signed exceptional-row theorem, and forest compensation."
+    "limitations": "Uniform lower-tail estimate and exceptional block partition, logarithmic ceiling, and positive-window repair are kernel checked. Remaining: growing-rank covering theorem, signed exceptional-row assembly and asymptotic corollary, and forest compensation. Block partition uses minimal admissible blocks rather than the written greedy order."
   },
   {
     "id": "Erdos708-report-2026-11-26-1",
