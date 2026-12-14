@@ -8814,5 +8814,17 @@
     "axioms": [],
     "commit": null,
     "ci_run": null
+  },
+  {
+    "id": "Erdos708.ordered_stopping_parity",
+    "lean_file": "Erdos708/OrderedParity.lean",
+    "source": "reports/04-certificates/erdos708-feasible-monomial-moment-duality.md",
+    "location": "§3, upper and lower ordered stopping polynomials, support, coefficient bound, exact feasible parity",
+    "statement": "theorem ordered_stopping_parity (P : Finset ℕ) (x : ℕ → ℝ) (R : ℝ)\n    (rp : 0≤R) (xp : ∀ i∈P,0≤x i)\n    (ord : ∀ i∈P,∀ j∈P,i≤j → x i≤x j) :\n    ( (∀ i∈P,x i≤R) → ∃ a : Finset ℕ → ℝ,\n      (∀ D,a D≠0 → D.Nonempty ∧ D⊆P ∧ D.sum x≤R) ∧\n      (∀ D,|a D|≤1) ∧\n      (∀ B⊆P,(if B=∅ then 0 else 1)≤booleanValue a B) ∧\n      (∀ B⊆P,B.sum x≤R → booleanValue a B≤(if B=∅ then 0 else 2) ∧\n        ( (-1:ℝ)^B.card= -1 → booleanValue a B=1))) ∧\n    (∃ b : Finset ℕ → ℝ,\n      (∀ D,b D≠0 → D.Nonempty ∧ D⊆P ∧ D.sum x≤R) ∧\n      (∀ D,|b D|≤1) ∧\n      (∀ B⊆P,booleanValue b B≤(if B=∅ then 0 else 1)) ∧\n      (∀ B⊆P,B.sum x≤R → 0≤booleanValue b B ∧\n        (B.Nonempty → (-1:ℝ)^B.card=1 → booleanValue b B=1)))",
+    "dependencies": [],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
   }
 ]

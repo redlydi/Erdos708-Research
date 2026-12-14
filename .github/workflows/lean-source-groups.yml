@@ -3,6 +3,7 @@ on:
   push:
     branches: [research/lean-formal-verification]
     paths:
+      - 'Erdos708/OrderedParity.lean'
       - 'Erdos708/PrimePowerBand.lean'
       - 'Erdos708/UniformProjection.lean'
       - 'Erdos708/SelbergWeights.lean'
@@ -19,7 +20,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        module: [PrimePowerBand, UniformProjection, SelbergWeights, AnalyticFiniteInputs, JointCoverConstants]
+        module: [OrderedParity, PrimePowerBand, UniformProjection, SelbergWeights, AnalyticFiniteInputs, JointCoverConstants]
     steps:
       - uses: actions/checkout@v4
       - uses: leanprover/lean-action@v1
