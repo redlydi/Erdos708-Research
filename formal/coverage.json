@@ -120,9 +120,11 @@
       "Erdos708.central_bank_minimum",
       "Erdos708.central_prime_bank_disjoint",
       "Erdos708.central_prime_level_separation",
-      "Erdos708.local_collision_correction"
+      "Erdos708.local_collision_correction",
+      "Erdos708.prime_square_clusters",
+      "Erdos708.prime_pair_cover_separation"
     ],
-    "limitations": "Exact prime-bank minimum, central H/tau separation under the stated prime-level profile and window conditions, and signed local collision identity are checked; the asymptotic prime-pair construction and lower-growth-regime separation remain."
+    "limitations": "Exact prime-bank minimum, central H/tau separation, the unconditional prime-pair construction and signed local collision identity are kernel checked. The lower-growth residual criterion and full signed correction audit remain."
   },
   {
     "id": "erdos708-rank-three-2026-11-27-1",

@@ -9083,10 +9083,14 @@
     "location": "§8, existence of arbitrarily large close-prime clusters; alternative elementary proof",
     "statement": "theorem prime_square_clusters (ell : ℕ) :\n    ∃ P : Finset ℕ, P.card = ell ∧ (∀ p ∈ P, p.Prime) ∧\n      ∀ p ∈ P, ∀ q ∈ P, q^2 < 2*p^2",
     "dependencies": [],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "d847295b5bf27ad0500e7fc3a1521f9ea1e13320",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49221479455/job/151423873816"
   },
   {
     "id": "Erdos708.prime_pair_cover_separation",
@@ -9098,10 +9102,14 @@
       "Erdos708.prime_square_clusters",
       "Erdos708.central_prime_level_separation"
     ],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "d847295b5bf27ad0500e7fc3a1521f9ea1e13320",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49221479455/job/151423873816"
   },
   {
     "id": "Erdos708.long_collision_mass_nonneg",

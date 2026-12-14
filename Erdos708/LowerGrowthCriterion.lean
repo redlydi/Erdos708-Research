@@ -368,6 +368,7 @@ theorem H_lower_growth_asymptotic (ε : ℝ) (eps : 0 < ε) :
       dsimp [t]
       rw [← Real.rpow_natCast (n^δ) 4, ← Real.rpow_mul np.le, Real.rpow_sub np,
         Real.rpow_one, mul_comm 4 δ]
+      norm_num
     have eq' : 336*n/t^4 = 336*n^(1-4*δ : ℝ) := by
       rw [mul_div_assoc,eq]
     exact h.trans (by rw [eq'])
