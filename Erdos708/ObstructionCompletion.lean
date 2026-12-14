@@ -67,7 +67,8 @@ theorem obstruction_actual_expectation (P : Finset ℕ) (T B H : ℕ)
     apply Finset.sup_le
     intro a ha
     rcases mem_insert.mp ha with rfl|ha
-    · omega
+    · change 3≤T
+      omega
     · obtain ⟨i,hi,rfl⟩ := mem_image.mp ha
       simpa [Nat.mul_assoc] using (rp ⟨i,hi⟩).2.2.2.2.2
   have mp : 0<M := by omega
@@ -164,15 +165,16 @@ theorem obstruction_actual_expectation (P : Finset ℕ) (T B H : ℕ)
     have powle : 2^j≤M := (Nat.pow_le_pow_right (by decide : 0<(2:ℕ)) jb).trans dm
     have twoM : 2≤M := (Nat.le_pow (by omega : 0<j)).trans powle
     have jm : j≤M := (Nat.lt_two_pow_self : j<2^j).le.trans powle
-    exact mem_image.mpr ⟨⟨2,j⟩,mem_sigma.mpr
-      ⟨mem_filter.mpr ⟨mem_range.mpr (by omega),by decide⟩,
-      mem_filter.mpr ⟨mem_Icc.mpr ⟨j1,jm⟩,powle⟩⟩,rfl⟩
+    have pm : 2∈primesTo M := mem_filter.mpr ⟨mem_range.mpr (by omega),by decide⟩
+    have jm' : j∈exponentsTo M 2 := mem_filter.mpr ⟨mem_Icc.mpr ⟨j1,jm⟩,powle⟩
+    exact mem_image.mpr ⟨⟨2,j⟩,mem_sigma.mpr ⟨pm,jm'⟩,rfl⟩
   have common : ∀ q∈C,∀ i : S, (decide (q∣obstructionLabel i))=true := by
     intro q hq i
     obtain ⟨j,hj,rfl⟩ := mem_image.mp hq
     exact decide_eq_true ((pow_dvd_pow 2 (mem_Icc.mp hj).2).trans (rp i).2.1)
+  have en : 0≤η := by dsimp [η]; positivity
   have est := independent_group_correction_lower V W η L C
-    (by dsimp [η]; positivity) wn vne sub atom cn inc common
+    (fun i q=>decide (q∣obstructionLabel i)) en wn vne sub atom cn inc common
   dsimp only at est
   rw [ccard,Fintype.card_coe] at est
   have den : (0:ℝ)<2*((W.card:ℝ)+N) := by positivity
