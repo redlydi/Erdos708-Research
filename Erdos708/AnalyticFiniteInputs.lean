@@ -2303,22 +2303,26 @@ theorem slow_small_pool_entropy (s M k : ℕ) (A : Finset ℕ) (z : ℕ → ℝ)
     (pow_le_pow_left₀ (Nat.cast_nonneg _) card k))
     (pow_le_pow_left₀ (Nat.cast_nonneg _) card (k+1))
 
-theorem slow_rare_regular_split (S : Finset ℕ) (z : ℕ → ℝ) (P₀ λ₀ w : ℝ)
-    (pp : 0 < P₀) (lp : 0 < λ₀) (wp : 0 < w)
+theorem slow_rare_regular_split (S : Finset ℕ) (z : ℕ → ℝ) (P₀ lam w : ℝ)
+    (pp : 0 < P₀) (lp : 0 < lam) (wp : 0 < w)
     (price : ∀ p ∈ S, 0 ≤ z p ∧ z p ≤ 1) :
     ∃ E : Finset ℕ, E ⊆ S ∧
       reciprocalMass E ≤ reciprocalMass (S.filter (fun p => (p:ℝ) ≤ P₀)) +
-        (⌊1/w⌋₊+1 : ℕ) * (λ₀+1/P₀) ∧
+        (⌊1/w⌋₊+1 : ℕ) * (lam+1/P₀) ∧
       ∀ p ∈ S \ E, P₀ < (p:ℝ) ∧ ∃ Q : Finset ℕ, Q ⊆ E ∧
-        λ₀ ≤ reciprocalMass Q ∧ reciprocalMass Q ≤ λ₀+1/P₀ ∧
+        lam ≤ reciprocalMass Q ∧ reciprocalMass Q ≤ lam+1/P₀ ∧
         ∀ q ∈ Q, P₀ < (q:ℝ) ∧ q < p ∧ |z q-z p| ≤ w := by
   classical
   let i := fun p : ℕ => ⌊z p / w⌋₊
   let I := range (⌊1/w⌋₊+1)
   let A := S.filter (fun p => (p:ℝ) ≤ P₀)
   let B := fun j : ℕ => S.filter (fun p => P₀ < (p:ℝ) ∧ i p = j)
-  choose Q sub upper crossing rest using fun j => slow_initial_prime_pool (B j) P₀ λ₀ pp lp
+  have pools := fun j : ℕ => slow_initial_prime_pool (B j) P₀ lam pp lp
     (fun p hp => (mem_filter.mp hp).2.1)
+  let Q := fun j => (pools j).choose
+  have sub (j) : Q j ⊆ B j := (pools j).choose_spec.1
+  have upper (j) : reciprocalMass (Q j) ≤ lam+1/P₀ := (pools j).choose_spec.2.1
+  have rest (j : ℕ) := (pools j).choose_spec.2.2.2
   let D := I.biUnion Q
   have info : ∀ p ∈ D, p ∈ S ∧ P₀ < (p:ℝ) := by
     intro p hp
@@ -2339,7 +2343,7 @@ theorem slow_rare_regular_split (S : Finset ℕ) (z : ℕ → ℝ) (P₀ λ₀ w
     dsimp only [D]
     rw [sum_biUnion pair]
     calc
-      _ ≤ ∑ _j ∈ I, (λ₀+1/P₀) := sum_le_sum (fun j _ => upper j)
+      _ ≤ ∑ _j ∈ I, (lam+1/P₀) := sum_le_sum (fun j _ => upper j)
       _ = _ := by rw [sum_const, nsmul_eq_mul, show I.card = ⌊1/w⌋₊+1 from card_range _]
   intro p hp
   obtain ⟨hs,hn⟩ := mem_sdiff.mp hp
@@ -2449,6 +2453,96 @@ theorem slow_pruned_anchor (S : Finset ℕ) (z : ℕ → ℝ) (s δ θ : ℝ) (k
     have c : 1+δ/4 < s+H.sum z := by linarith
     have b := takeBlock H sub c h
     exact ⟨H,sub.trans rt,b.1,c,b.2⟩
+
+theorem slow_strip_factorial_gain (m k : ℕ) (μ B C : ℝ)
+    (mn : 0 ≤ μ) (bp : 0 < B)
+    (rank : μ * Real.exp (C+1) ≤ k)
+    (scale : 2*m + μ + 12*Real.log B ≤ k*C) :
+    (2:ℝ)^(2*m) * Real.exp μ * B^12 * μ^k ≤ k.factorial := by
+  have term : (k:ℝ)^k / k.factorial ≤ Real.exp k := by
+    refine le_trans ?_ (Real.sum_le_exp_of_nonneg (Nat.cast_nonneg k) (k+1))
+    exact single_le_sum (f := fun i : ℕ => (k:ℝ)^i / i.factorial)
+      (fun i _ => by positivity) (mem_range.mpr (Nat.lt_succ_self _))
+  have fact := (div_le_iff₀ (by exact_mod_cast Nat.factorial_pos k : (0:ℝ) < k.factorial)).mp term
+  have base : (2:ℝ) ≤ Real.exp 1 := by linarith [Real.add_one_le_exp 1]
+  have budget : (2:ℝ)^(2*m) * Real.exp μ * B^12 ≤ Real.exp (k*C) := by
+    calc
+      _ ≤ Real.exp 1 ^ (2*m) * Real.exp μ * B^12 := by
+        exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right
+          (pow_le_pow_left₀ (by norm_num) base _) (by positivity)) (by positivity)
+      _ = Real.exp (2*m + μ + 12*Real.log B) := by
+        rw [Real.exp_add,Real.exp_add,show (12:ℝ) = ((12:ℕ):ℝ) by norm_num,
+          Real.exp_nat_mul, Real.exp_log bp,← Real.exp_nat_mul]
+        push_cast
+        <;> ring_nf
+      _ ≤ _ := Real.exp_le_exp.mpr scale
+  apply le_of_mul_le_mul_left _ (Real.exp_pos (k:ℝ))
+  calc
+    _ ≤ Real.exp k * (Real.exp (k*C) * μ^k) :=
+      mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right budget (by positivity)) (by positivity)
+    _ = (μ * Real.exp (C+1))^k := by
+      rw [mul_pow,← Real.exp_nat_mul,← mul_assoc,← Real.exp_add,
+        show (k:ℝ)+k*C = k*(C+1) by ring,mul_comm]
+    _ ≤ (k:ℝ)^k := pow_le_pow_left₀ (by positivity) rank _
+    _ ≤ _ := fact
+
+theorem slow_short_pair_arithmetic (u v : ℕ) (T U L : ℝ)
+    (up : 0 < u) (vp : 0 < v) (ut : (u:ℝ) ≤ T) (vt : (v:ℝ) ≤ T)
+    (wp : 0 < U) (scale : Real.exp (L/13)*U ≤ T)
+    (rough : ∀ p : ℕ, p.Prime → p ∣ u → U < (p:ℝ))
+    (short : T^2*(u.gcd v:ℝ)/u/v < U) :
+    u.Coprime v ∧ Real.exp (L/13) ≤ (v:ℝ) ∧ T^2/u/v ≤ U := by
+  have a : (0:ℝ) < u := by exact_mod_cast up
+  have b : (0:ℝ) < v := by exact_mod_cast vp
+  have t := a.trans_le ut
+  have bound : (u.gcd v:ℝ) < U := by
+    refine lt_of_le_of_lt ?_ short
+    rw [le_div_iff₀ b,le_div_iff₀ a]
+    have m := mul_le_mul ut vt b.le t.le
+    nlinarith only [mul_le_mul_of_nonneg_right m (Nat.cast_nonneg (u.gcd v) : (0:ℝ) ≤ _)]
+  have cg : u.gcd v = 1 := by
+    by_contra ne
+    obtain ⟨p,hp,d⟩ := Nat.exists_prime_and_dvd ne
+    have le : p ≤ u.gcd v := Nat.le_of_dvd (Nat.gcd_pos_of_pos_left v up) d
+    exact (not_lt_of_ge (Nat.cast_le.mpr le : (p:ℝ) ≤ _))
+      (bound.trans (rough p hp (d.trans (Nat.gcd_dvd_left u v))))
+  rw [cg,Nat.cast_one,mul_one] at short
+  refine ⟨cg,?_,short.le⟩
+  have h : T ≤ T^2/u := (le_div_iff₀ a).mpr (by nlinarith)
+  have m := (div_lt_iff₀ b).mp short
+  exact le_of_mul_le_mul_right (scale.trans (by linarith)) wp
+
+theorem slow_large_rare_boundary (N e d p U : ℝ)
+    (ep : 0 < e) (pp : 1 ≤ p) (up : 1 ≤ U)
+    (space : e*d*U^2 ≤ N) (large : N < e^3*U^2)
+    (escape : e*p < d) :
+    p < e ∧ e^2 < N ∧ d*p ≤ N := by
+  have up2 : 1 ≤ U^2 := by nlinarith
+  have pos : 0 < d := (mul_pos ep (by linarith : 0 < p)).trans escape
+  have ed : e*d ≤ N := (le_mul_of_one_le_right (mul_pos ep pos).le up2).trans space
+  have de : d < e^2 := by
+    apply lt_of_mul_lt_mul_left _ ep.le
+    apply lt_of_mul_lt_mul_right _ (show 0 ≤ U^2 by positivity)
+    nlinarith only [space,large]
+  have pe : p < e := lt_of_mul_lt_mul_left (by nlinarith only [escape,de]) ep.le
+  have el : e < d := (le_mul_of_one_le_right ep.le pp).trans_lt escape
+  exact ⟨pe,by nlinarith only [ed,mul_lt_mul_of_pos_left el ep],
+    by nlinarith only [ed,mul_lt_mul_of_pos_left pe pos]⟩
+
+theorem slow_no_rare_boundary (N K U H r : ℝ)
+    (up : 0 < U) (kp : 0 ≤ K) (hp : 0 < H)
+    (cut : K^3*U^2 ≤ N) (scale : U^2 ≤ N) (long : N ≤ H^2)
+    (rk : r ≤ K) : r ≤ H/U := by
+  have uh : U ≤ H := by nlinarith
+  have cube : (K*U)^3 ≤ H^3 := by
+    calc
+      _ = K^3*U^2*U := by ring
+      _ ≤ H^2*H := mul_le_mul (cut.trans long) uh up.le (sq_nonneg _)
+      _ = _ := by ring
+  apply (le_div_iff₀ up).mpr
+  refine (mul_le_mul_of_nonneg_right rk up.le).trans ?_
+  by_contra! h
+  exact (not_lt_of_ge cube) (pow_lt_pow_left₀ h hp.le (by decide))
 
 end
 end Erdos708

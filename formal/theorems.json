@@ -11959,7 +11959,7 @@
     "lean_file": "Erdos708/AnalyticFiniteInputs.lean",
     "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
     "location": "§4, price bands, rare mass and smaller replacement pools",
-    "statement": "theorem slow_rare_regular_split (S : Finset ℕ) (z : ℕ → ℝ) (P₀ λ₀ w : ℝ)\n    (pp : 0 < P₀) (lp : 0 < λ₀) (wp : 0 < w)\n    (price : ∀ p ∈ S, 0 ≤ z p ∧ z p ≤ 1) :\n    ∃ E : Finset ℕ, E ⊆ S ∧\n      reciprocalMass E ≤ reciprocalMass (S.filter (fun p => (p:ℝ) ≤ P₀)) +\n        (⌊1/w⌋₊+1 : ℕ) * (λ₀+1/P₀) ∧\n      ∀ p ∈ S \\ E, P₀ < (p:ℝ) ∧ ∃ Q : Finset ℕ, Q ⊆ E ∧\n        λ₀ ≤ reciprocalMass Q ∧ reciprocalMass Q ≤ λ₀+1/P₀ ∧\n        ∀ q ∈ Q, P₀ < (q:ℝ) ∧ q < p ∧ |z q-z p| ≤ w",
+    "statement": "theorem slow_rare_regular_split (S : Finset ℕ) (z : ℕ → ℝ) (P₀ lam w : ℝ)\n    (pp : 0 < P₀) (lp : 0 < lam) (wp : 0 < w)\n    (price : ∀ p ∈ S, 0 ≤ z p ∧ z p ≤ 1) :\n    ∃ E : Finset ℕ, E ⊆ S ∧\n      reciprocalMass E ≤ reciprocalMass (S.filter (fun p => (p:ℝ) ≤ P₀)) +\n        (⌊1/w⌋₊+1 : ℕ) * (lam+1/P₀) ∧\n      ∀ p ∈ S \\ E, P₀ < (p:ℝ) ∧ ∃ Q : Finset ℕ, Q ⊆ E ∧\n        lam ≤ reciprocalMass Q ∧ reciprocalMass Q ≤ lam+1/P₀ ∧\n        ∀ q ∈ Q, P₀ < (q:ℝ) ∧ q < p ∧ |z q-z p| ≤ w",
     "dependencies": [
       "Erdos708.slow_initial_prime_pool"
     ],
@@ -11984,6 +11984,42 @@
       "Erdos708.slow_cheapest_factors",
       "Erdos708.atom_partition"
     ],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_strip_factorial_gain",
+    "lean_file": "Erdos708/AnalyticFiniteInputs.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§5, factorial gain for the two strip scales B and log B",
+    "statement": "theorem slow_strip_factorial_gain (m k : ℕ) (μ B C : ℝ)\n    (mn : 0 ≤ μ) (bp : 0 < B)\n    (rank : μ * Real.exp (C+1) ≤ k)\n    (scale : 2*m + μ + 12*Real.log B ≤ k*C) :\n    (2:ℝ)^(2*m) * Real.exp μ * B^12 * μ^k ≤ k.factorial",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_short_pair_arithmetic",
+    "lean_file": "Erdos708/AnalyticFiniteInputs.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§6, coprimality and lower cutoff for short ordered intersections",
+    "statement": "theorem slow_short_pair_arithmetic (u v : ℕ) (T U L : ℝ)\n    (up : 0 < u) (vp : 0 < v) (ut : (u:ℝ) ≤ T) (vt : (v:ℝ) ≤ T)\n    (wp : 0 < U) (scale : Real.exp (L/13)*U ≤ T)\n    (rough : ∀ p : ℕ, p.Prime → p ∣ u → U < (p:ℝ))\n    (short : T^2*(u.gcd v:ℝ)/u/v < U) :\n    u.Coprime v ∧ Real.exp (L/13) ≤ (v:ℝ) ∧ T^2/u/v ≤ U",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_large_rare_boundary",
+    "lean_file": "Erdos708/AnalyticFiniteInputs.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§8, large rare prime and second maximum after the §7 exclusion",
+    "statement": "theorem slow_large_rare_boundary (N e d p U : ℝ)\n    (ep : 0 < e) (pp : 1 ≤ p) (up : 1 ≤ U)\n    (space : e*d*U^2 ≤ N) (large : N < e^3*U^2)\n    (escape : e*p < d) :\n    p < e ∧ e^2 < N ∧ d*p ≤ N",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_no_rare_boundary",
+    "lean_file": "Erdos708/AnalyticFiniteInputs.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§8, forbidden primes on the no-rare profile",
+    "statement": "theorem slow_no_rare_boundary (N K U H r : ℝ)\n    (up : 0 < U) (kp : 0 ≤ K) (hp : 0 < H)\n    (cut : K^3*U^2 ≤ N) (scale : U^2 ≤ N) (long : N ≤ H^2)\n    (rk : r ≤ K) : r ≤ H/U",
+    "dependencies": [],
     "status": "PENDING CI"
   }
 ]
