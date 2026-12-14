@@ -8909,5 +8909,47 @@
     "axioms": [],
     "commit": null,
     "ci_run": null
+  },
+  {
+    "id": "Erdos708.canonical_power_band_factorial_limit",
+    "lean_file": "Erdos708/JointArithmeticLimits.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§4.1–4.2, canonical arithmetic moments and strict rank",
+    "statement": "theorem canonical_power_band_factorial_limit (a b : ℝ) (k : ℕ)\n    (ap : 0<a) (ab : a≤b) (bk : b*k<1) :\n    Tendsto (fun M : ℕ=>factorialAverage M 1 (exactPowerBand a b M) k)\n      atTop (𝓝 ((log (b/a))^k))",
+    "dependencies": [
+      "Erdos708.prime_power_band_mass_limit",
+      "Erdos708.factorial_average_bounds"
+    ],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
+  },
+  {
+    "id": "Erdos708.canonical_power_band_rank",
+    "lean_file": "Erdos708/JointArithmeticLimits.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§4.1–4.2, canonical arithmetic moments and strict rank",
+    "statement": "theorem canonical_power_band_rank (a b : ℝ) (M n j : ℕ)\n    (mp : 1<M) (np : 0<n) (nm : n≤M) (jp : 0<j)\n    (cost : 1≤a*j) :\n    ((exactPowerBand a b M).filter (·∣n)).card<j",
+    "dependencies": [],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
+  },
+  {
+    "id": "Erdos708.joint_canonical_fourth_order_limit",
+    "lean_file": "Erdos708/JointArithmeticLimits.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§4.1, exact canonical limit and positive source excess",
+    "statement": "theorem joint_canonical_fourth_order_limit :\n    let P := fun M=>exactPowerBand (26/100) (27/100) M\n    let λ := log (27/26)\n    Tendsto (fun M : ℕ=>(∑ n∈window 0 M,\n      max ((4:ℝ)/5*saturationLoad (P M) n-1) 0)/(M:ℝ))\n      atTop (𝓝 (3*λ^2/10-λ^3/15)) ∧\n    Tendsto (fun M : ℕ=>(∑ n∈window 0 M,\n      max ((4:ℝ)/5*saturationLoad (P M) n-2) 0)/(M:ℝ))\n      atTop (𝓝 (λ^3/15))",
+    "dependencies": [
+      "Erdos708.canonical_power_band_factorial_limit",
+      "Erdos708.canonical_power_band_rank"
+    ],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
   }
 ]
