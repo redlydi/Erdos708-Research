@@ -10736,5 +10736,53 @@
     "axioms": [],
     "commit": null,
     "ci_run": null
+  },
+  {
+    "id": "Erdos708.growing_rank_gcd_row_budget",
+    "lean_file": "Erdos708/GrowingRankCover.lean",
+    "source": "reports/01-coverings/growing-prime-factors.md",
+    "location": "§4, growing-rank theorem and explicit constant",
+    "statement": "theorem growing_rank_gcd_row_budget (z c : ℝ) (zp : 0<z) (zl : z<1)\n    (crit : c*log (1+1/z)<1-z) :\n    ∀ᶠ M : ℕ in atTop, ∀ (k : ℕ), (k:ℝ)≤c*log (log (M:ℝ)) →\n      ∀ (A : Finset ℕ) (a₀ : ℕ) (u v : ℕ→ℕ),\n      (∀ a∈A,2≤a ∧ a≤M ∧ a.primeFactorsList.length≤k) →\n      (∀ a∈A,a=u a*v a) →\n      (∀ a∈A,∀ h∈[u a,v a],∀ p,p.Prime→p∣h→h^2≤a*p) →\n      ∀ i∈compositeOccurrences A a₀ u v,\n        (∑ j∈(compositeOccurrences A a₀ u v).filter\n          (fun j=>1<(splitLabel u v i).gcd (splitLabel u v j)),\n          ((splitLabel u v i).gcd (splitLabel u v j):ℝ))≤(M:ℝ)/64",
+    "dependencies": [],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
+  },
+  {
+    "id": "Erdos708.signedTau_le_growing_prime_factors",
+    "lean_file": "Erdos708/GrowingRankCover.lean",
+    "source": "reports/01-coverings/growing-prime-factors.md",
+    "location": "§4, growing-rank theorem and explicit constant",
+    "statement": "theorem signedTau_le_growing_prime_factors (z c : ℝ) (zp : 0<z) (zl : z<1)\n    (crit : c*log (1+1/z)<1-z) :\n    ∀ᶠ M : ℕ in atTop, ∀ (k : ℕ), (k:ℝ)≤c*log (log (M:ℝ)) →\n      ∀ (A : Finset ℕ) (x : ℤ), A.Nonempty →\n      (∀ a∈A,2≤a ∧ a≤M ∧ a.primeFactorsList.length≤k) →\n      signedTau A (signedWindow x M)≤2*A.card-1",
+    "dependencies": [],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
+  },
+  {
+    "id": "Erdos708.growing_rank_constant_certificate",
+    "lean_file": "Erdos708/GrowingRankCover.lean",
+    "source": "reports/01-coverings/growing-prime-factors.md",
+    "location": "§4, growing-rank theorem and explicit constant",
+    "statement": "theorem growing_rank_constant_certificate :\n    (12/25:ℝ)*log (1+1/(9/25:ℝ))<1-(9/25:ℝ)",
+    "dependencies": [],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
+  },
+  {
+    "id": "Erdos708.signedTau_le_growing_prime_factors_048",
+    "lean_file": "Erdos708/GrowingRankCover.lean",
+    "source": "reports/01-coverings/growing-prime-factors.md",
+    "location": "§4, growing-rank theorem and explicit constant",
+    "statement": "theorem signedTau_le_growing_prime_factors_048 :\n    ∀ᶠ M : ℕ in atTop, ∀ (k : ℕ), (k:ℝ)≤(12/25:ℝ)*log (log (M:ℝ)) →\n      ∀ (A : Finset ℕ) (x : ℤ), A.Nonempty →\n      (∀ a∈A,2≤a ∧ a≤M ∧ a.primeFactorsList.length≤k) →\n      signedTau A (signedWindow x M)≤2*A.card-1",
+    "dependencies": [],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
   }
 ]

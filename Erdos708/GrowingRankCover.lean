@@ -1,5 +1,6 @@
 import Erdos708.PrimeRankCover
 import Erdos708.RankWeightedSums
+import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 
 namespace Erdos708
 open Finset Filter Real
@@ -144,6 +145,144 @@ theorem growing_rank_weighted_row (z : ℝ) (zp : 0<z) (zl : z<1)
     _ ≤ ∑ t∈D,8*K*(M:ℝ)*L^z*rankWeight z t := sum_le_sum term
     _ = 8*K*(M:ℝ)*L^z*(∑ t∈D,rankWeight z t) := by rw [mul_sum]
     _ ≤ _ := by gcongr
+
+/-- The logarithmic exponent is negative throughout the claimed
+parameter range. The threshold is uniform in the source and rank. -/
+theorem growing_rank_gcd_row_budget (z c : ℝ) (zp : 0<z) (zl : z<1)
+    (crit : c*log (1+1/z)<1-z) :
+    ∀ᶠ M : ℕ in atTop, ∀ (k : ℕ), (k:ℝ)≤c*log (log (M:ℝ)) →
+      ∀ (A : Finset ℕ) (a₀ : ℕ) (u v : ℕ→ℕ),
+      (∀ a∈A,2≤a ∧ a≤M ∧ a.primeFactorsList.length≤k) →
+      (∀ a∈A,a=u a*v a) →
+      (∀ a∈A,∀ h∈[u a,v a],∀ p,p.Prime→p∣h→h^2≤a*p) →
+      ∀ i∈compositeOccurrences A a₀ u v,
+        (∑ j∈(compositeOccurrences A a₀ u v).filter
+          (fun j=>1<(splitLabel u v i).gcd (splitLabel u v j)),
+          ((splitLabel u v i).gcd (splitLabel u v j):ℝ))≤(M:ℝ)/64 := by
+  let b := 1+1/z
+  let E := z-1+c*log b
+  let K := 2+2*(log 4/(1-z))*exp (z*(1+log 4/log 2-log (log 2))+2/log 2)
+  have dp : 0≤log 4/(1-z) := div_nonneg (Real.log_nonneg (by norm_num)) (sub_pos.mpr zl).le
+  have kp : 0<K := by
+    dsimp [K]
+    have h := mul_nonneg (mul_nonneg (show (0:ℝ)≤2 by norm_num) dp)
+      (Real.exp_pos (z*(1+log 4/log 2-log (log 2))+2/log 2)).le
+    linarith only [h]
+  have b1 : 1<b := by
+    dsimp [b]
+    have h := div_pos (show (0:ℝ)<1 by norm_num) zp
+    linarith
+  have bp : 0<b := by linarith
+  have ep : E<0 := by dsimp [E,b]; linarith only [crit]
+  have bz : b*z=1+z := by dsimp [b]; field_simp [zp.ne'] <;> ring
+  have ltTop : Tendsto (fun M : ℕ=>log (M:ℝ)) atTop atTop :=
+    Real.tendsto_log_atTop.comp tendsto_natCast_atTop_atTop
+  have van : Tendsto (fun M : ℕ=>(log (M:ℝ))^E) atTop (𝓝 0) := by
+    have h := (Real.tendsto_rpow_neg_atTop (show 0< -E by linarith)).comp ltTop
+    simpa only [Function.comp_def,neg_neg] using h
+  have small : ∀ᶠ M : ℕ in atTop, (log (M:ℝ))^E<1/(64*(8*K)) :=
+    van.eventually (gt_mem_nhds (show (0:ℝ)<1/(64*(8*K)) by positivity))
+  filter_upwards [eventually_ge_atTop (512:ℕ),(tendsto_atTop.1 ltTop) 4,small] with M hm hl sm
+  intro k hk A a₀ u v bounds split greedy i hi
+  let L := log (M:ℝ)
+  let R := ∑ j∈(compositeOccurrences A a₀ u v).filter
+      (fun j=>1<(splitLabel u v i).gcd (splitLabel u v j)),
+      ((splitLabel u v i).gcd (splitLabel u v j):ℝ)
+  have Lp : 0<L := by dsimp [L]; linarith
+  have weighted := growing_rank_weighted_row z zp zl M k hm hl A a₀ u v bounds split greedy i hi
+  change R*z^k*L≤8*K*(M:ℝ)*L^z*(1+z)^k at weighted
+  have powL : L^(z-1)*L=L^z := by
+    rw [← Real.rpow_add_one Lp.ne']
+    congr 1
+    ring
+  have powB : b^k*z^k=(1+z)^k := by rw [←mul_pow,bz]
+  have eq : (8*K*(M:ℝ)*L^(z-1)*b^k)*z^k*L=
+      8*K*(M:ℝ)*L^z*(1+z)^k := by
+    calc
+      _ = 8*K*(M:ℝ)*(L^(z-1)*L)*(b^k*z^k) := by ring
+      _ = _ := by rw [powL,powB]
+  have row : R≤8*K*(M:ℝ)*L^(z-1)*b^k := by
+    apply (mul_le_mul_right₀ (pow_pos zp k)).mp
+    apply (mul_le_mul_right₀ Lp).mp
+    rwa [eq]
+  have powbound : b^k≤L^(c*log b) := by
+    calc
+      _ = exp (log b*(k:ℝ)) := by rw [← Real.rpow_natCast,Real.rpow_def_of_pos bp]
+      _ ≤ exp (log L*(c*log b)) := by
+        apply Real.exp_le_exp.mpr
+        have h := mul_le_mul_of_nonneg_left hk (Real.log_nonneg b1.le)
+        change log b*(k:ℝ)≤log b*(c*log L) at h
+        nlinarith only [h]
+      _ = _ := (Real.rpow_def_of_pos Lp _).symm
+  have coeff : 8*K*L^E≤1/64 := by
+    have h := (lt_div_iff₀ (show 0<64*(8*K) by positivity)).mp sm
+    change L^E*(64*(8*K))<1 at h
+    nlinarith only [h]
+  change R≤(M:ℝ)/64
+  calc
+    R ≤ 8*K*(M:ℝ)*L^(z-1)*b^k := row
+    _ ≤ 8*K*(M:ℝ)*L^(z-1)*L^(c*log b) :=
+      mul_le_mul_of_nonneg_left powbound (by positivity)
+    _ = 8*K*(M:ℝ)*L^E := by
+      dsimp [E]
+      rw [Real.rpow_add Lp]
+      ring
+    _ = (8*K*L^E)*(M:ℝ) := by ring
+    _ ≤ (1/64)*(M:ℝ) := mul_le_mul_of_nonneg_right coeff (Nat.cast_nonneg M)
+    _ = _ := by ring
+
+/-- Main growing-rank theorem, for arbitrary integer intervals and
+every parameter pair in the strict admissible range. -/
+theorem signedTau_le_growing_prime_factors (z c : ℝ) (zp : 0<z) (zl : z<1)
+    (crit : c*log (1+1/z)<1-z) :
+    ∀ᶠ M : ℕ in atTop, ∀ (k : ℕ), (k:ℝ)≤c*log (log (M:ℝ)) →
+      ∀ (A : Finset ℕ) (x : ℤ), A.Nonempty →
+      (∀ a∈A,2≤a ∧ a≤M ∧ a.primeFactorsList.length≤k) →
+      signedTau A (signedWindow x M)≤2*A.card-1 := by
+  classical
+  filter_upwards [eventually_ge_atTop (64:ℕ),growing_rank_gcd_row_budget z c zp zl crit] with M hm row
+  intro k hk A x ne bounds
+  obtain ⟨a₀,ha₀⟩ := ne
+  have existsSplit (a : ℕ) :
+      ∃ u v : ℕ, a∈A → a=u*v ∧
+        ∀ h∈[u,v],∀ p,p.Prime→p∣h→h^2≤a*p := by
+    by_cases ha : a∈A
+    · obtain ⟨u,v,_,_,e,g⟩ := prime_factor_split a (bounds a ha).1
+      exact ⟨u,v,fun _=>⟨e,g⟩⟩
+    · exact ⟨1,1,fun h=>False.elim (ha h)⟩
+  choose u v huv using existsSplit
+  have split : ∀ a∈A,a=u a*v a := fun a ha=>(huv a ha).1
+  have greedy : ∀ a∈A,∀ h∈[u a,v a],∀ p,p.Prime→p∣h→h^2≤a*p :=
+    fun a ha=>(huv a ha).2
+  have positive (s : ℕ) : tau A (window s M)≤2*A.card-1 :=
+    tau_le_gcd_budget_split A s M a₀ u v ha₀ hm
+      (fun a ha=>⟨(bounds a ha).1,(bounds a ha).2.1⟩) split greedy
+      (row k hk A a₀ u v bounds split greedy)
+  have n := card_pos.mpr ne
+  exact signedTau_le_of_positive_windows A M
+    (fun a ha=>⟨by have := (bounds a ha).1; omega,(bounds a ha).2.1⟩)
+    (2*A.card-1) (by omega) positive x
+
+/-- Exact rational certificate for the numerical parameter in §4.
+The finite exponential series has excess 23/3645 over 34/9. -/
+theorem growing_rank_constant_certificate :
+    (12/25:ℝ)*log (1+1/(9/25:ℝ))<1-(9/25:ℝ) := by
+  have series := Real.sum_le_exp_of_nonneg (show (0:ℝ)≤4/3 by norm_num) 6
+  have rat : (34/9:ℝ)<∑ j∈range 6,(4/3:ℝ)^j/(j.factorial:ℝ) := by
+    norm_num [Finset.sum_range_succ,Nat.factorial]
+  have expb := rat.trans_le series
+  have logb : log (34/9:ℝ)<4/3 := (Real.log_lt_iff_lt_exp (by norm_num)).mpr expb
+  rw [show (1+1/(9/25:ℝ))=34/9 by norm_num]
+  linarith only [logb]
+
+/-- The explicit 0.48 log log M rank threshold of the report. -/
+theorem signedTau_le_growing_prime_factors_048 :
+    ∀ᶠ M : ℕ in atTop, ∀ (k : ℕ), (k:ℝ)≤(12/25:ℝ)*log (log (M:ℝ)) →
+      ∀ (A : Finset ℕ) (x : ℤ), A.Nonempty →
+      (∀ a∈A,2≤a ∧ a≤M ∧ a.primeFactorsList.length≤k) →
+      signedTau A (signedWindow x M)≤2*A.card-1 :=
+  signedTau_le_growing_prime_factors (9/25) (12/25) (by norm_num) (by norm_num)
+    growing_rank_constant_certificate
 
 end
 end Erdos708
