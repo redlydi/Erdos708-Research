@@ -234,8 +234,11 @@ theorem diagonal_general_mask_laws (P : Finset ℕ) (f : ℕ) (hf : f∉P)
           intro B hb
           rw [(mem_powersetCard.mp hb).2]
           rw [show ((2:ℕ):ℝ)+v-1=1+v by push_cast; ring,max_eq_left (by linarith)]
-        _ = _ := by simp [card_powersetCard,nsmul_eq_mul]
-    rw [e,show max (((∅:Finset ℕ).card:ℝ)+v-1) 0=0 by simp; exact max_eq_right (by linarith),mul_zero,add_zero]
+        _ = _ := by simp [card_powersetCard,nsmul_eq_mul] <;> ring
+    have emptyHinge : max (((∅:Finset ℕ).card:ℝ)+v-1) 0=0 := by
+      norm_num only [card_empty,Nat.cast_zero,zero_add]
+      exact max_eq_right (by linarith)
+    rw [e,emptyHinge,mul_zero,add_zero]
     rw [← mul_assoc,mul_comm a,pc,one_mul]
 
 end
