@@ -491,3 +491,7 @@ All four independent source-group jobs at `815c55f2935299a3b6946050b49d71ef0b09d
 ## Power-band input confirmed
 
 The only Lean error in full CI #434 was an extra tactic after successful field simplification. Fixed at `378aa207682f89ddf6ec1a7116bf568a980ae9a0`. [Scoped PowerBand audit](https://github.com/redlydi/Erdos708-Research/actions/runs/49210739559/job/151389616286) confirms both declarations with the three standard axioms. The 510 original registered declarations now have evidence; the ordered stopping parity construction is a new pending candidate. Full aggregate CI is being checked separately.
+
+## Full build restored, ordered stopping parity verified
+
+[Full CI #438](https://github.com/redlydi/Erdos708-Research/actions/runs/49210775746) succeeded at `c558d14eeef4dff529d48bb77c257a80077450c9` with 510 declarations, full audit, report coverage and group dependency checks. [OrderedParity scoped CI](https://github.com/redlydi/Erdos708-Research/actions/runs/49211387580/job/151391681753) confirms the full arbitrary-rank parity table with the three permitted standard axioms. 511/513 confirmed after adding two pending mixed-certificate declarations. Group closure awaits both mixed assertions and core normalization; current coverage 34 complete, 46 partial, 3 conditional, 2 open.

@@ -593,9 +593,13 @@
       "status": "PARTIALLY VERIFIED",
       "verified_declarations": [
         "Erdos708.seven_label_threshold_obstruction",
-        "Erdos708.cap_fourth_difference_obstruction"
+        "Erdos708.cap_fourth_difference_obstruction",
+        "Erdos708.exact_moment_certificate",
+        "Erdos708.indexed_unboxed_farkas",
+        "Erdos708.finite_unboxed_farkas",
+        "Erdos708.ordered_stopping_parity"
       ],
-      "remaining": "The finite seven-label threshold and fourth-difference obstructions are checked; the unboxed converse, ordered stopping parity and mixed certificates remain.",
+      "remaining": "The exact unboxed moment/certificate converse and finite Farkas alternatives, seven-label threshold and fourth-difference obstructions, and the full arbitrary-rank ordered stopping parity theorem are checked. The mixed certificate, its signed deficit and core-normalized assembly remain pending.",
       "blocker_families": [
         "finite_polynomial_certificate",
         "source_obstruction"

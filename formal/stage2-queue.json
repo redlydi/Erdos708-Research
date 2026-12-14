@@ -553,7 +553,8 @@
         "Erdos708.cap_fourth_difference_obstruction",
         "Erdos708.exact_moment_certificate",
         "Erdos708.indexed_unboxed_farkas",
-        "Erdos708.finite_unboxed_farkas"
+        "Erdos708.finite_unboxed_farkas",
+        "Erdos708.ordered_stopping_parity"
       ],
       "verified_cross_module_dependencies": [],
       "kernel_transitive_node_count": 9,
@@ -563,15 +564,18 @@
         "Erdos708.finite_unboxed_farkas",
         "Erdos708.indexed_unboxed_farkas"
       ],
-      "remaining": "The exact unboxed moment/certificate converse and finite Farkas alternatives, seven-label threshold and fourth-difference obstructions are checked. Ordered stopping parity and mixed certificates remain.",
+      "remaining": "The exact unboxed moment/certificate converse and finite Farkas alternatives, seven-label threshold and fourth-difference obstructions, and the full arbitrary-rank ordered stopping parity theorem are checked. The mixed certificate, its signed deficit and core-normalized assembly remain pending.",
       "remaining_obligation_count_rough": 1,
-      "candidate_declarations": [],
+      "candidate_declarations": [
+        "Erdos708.ordered_mixed_certificate",
+        "Erdos708.ordered_fractional_mass_certificate"
+      ],
       "shared_blockers": [
         "finite_polynomial_certificate",
         "source_obstruction"
       ],
       "without_new_research": "Original proof or existing finite reduction to be formalized; semantic audit not yet complete.",
-      "scoped_evidence": "https://github.com/redlydi/Erdos708-Research/actions/runs/49110059909"
+      "scoped_evidence": "https://github.com/redlydi/Erdos708-Research/actions/runs/49211387580/job/151391681753"
     },
     {
       "id": "erdos708-interaction-repair-and-canonical-obstruction-1",
@@ -1832,9 +1836,9 @@
     }
   ],
   "latest_full_evidence": {
-    "run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49110059909",
-    "artifact_id": 16673824541,
-    "checked_commit": "e453b4a735f8e3e74fcffc72b152509425bee79b",
-    "public_declarations": 489
+    "run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49210775746",
+    "artifact_id": 16716887567,
+    "checked_commit": "c558d14eeef4dff529d48bb77c257a80077450c9",
+    "public_declarations": 510
   }
 }
