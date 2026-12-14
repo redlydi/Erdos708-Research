@@ -247,14 +247,11 @@ theorem slow_smooth_local_mass (p J : ℕ) (V : ℝ)
   have sq : x^2 ≤ (p:ℝ) := by
     dsimp [x]
     rw [sq, ← exp_add]
-    exact (exp_le_iff_le_log po).mpr (by
+    exact (le_log_iff_exp_le po).mp (by
       rw [← add_div, div_le_iff₀ vp]
       nlinarith)
   have gap : (p:ℝ)/4 ≤ (p:ℝ)-x := by
-    by_contra! h
-    nlinarith [mul_nonneg (show 0 ≤ (p:ℝ)-2 by linarith) po.le,
-      mul_nonneg (show 0 ≤ x - 3*(p:ℝ)/4 by linarith)
-        (show 0 ≤ x + 3*(p:ℝ)/4 by linarith)]
+    nlinarith [sq_nonneg (x-1)]
   have ex : x-1 ≤ exp 1*(log p/V) := by
     have a := mul_le_mul_of_nonneg_right (add_one_le_exp (-(log p/V))) (exp_pos (log p/V)).le
     rw [← exp_add,neg_add_cancel,exp_zero] at a
@@ -283,8 +280,10 @@ theorem slow_smooth_local_mass (p J : ℕ) (V : ℝ)
         (sub_le_self _ (pow_nonneg (div_nonneg (by linarith) po.le) _))
     refine le_trans ?_ (add_one_le_exp _)
     change priceMass w J p ≤ 4*exp 1/V * (log p / p) + 1
-    field_simp at b ⊢
-    linarith
+    rw [← mul_div_assoc] at b
+    have bb := (le_div_iff₀ vp).mp b
+    rw [div_mul_div_comm, ← sub_le_iff_le_add, le_div_iff₀ (mul_pos vp po)]
+    linarith only [bb]
   · exact (le_of_not_ge lo).trans (one_le_exp_iff.mpr (by positivity))
 
 /-- §3, uniform moment of the full small-prime part on the canonical interval. -/
@@ -319,7 +318,8 @@ theorem slow_smooth_moment (U M : ℕ) (mp : 0 < M) (up : 0 < U)
       dsimp [V]
       linarith [(prime_log_estimate U up).2]
     refine le_trans (mul_le_mul_of_nonneg_left hi (show 0 ≤ 4*exp 1/V by positivity)) ?_
-    field_simp <;> linarith
+    rw [div_mul_eq_mul_div, div_le_iff₀ vp]
+    exact le_of_eq (by ring)
 
 /-- §3, discard rows whose full U-smooth part exceeds sqrt M. -/
 theorem slow_large_smooth_count (U M : ℕ) (mp : 0 < M) (up : 0 < U)
@@ -342,10 +342,10 @@ theorem slow_large_smooth_count (U M : ℕ) (mp : 0 < M) (up : 0 < U)
       push_cast <;> rfl
     have id : Y b = exp (log (h b)/log U) := by
       rw [e,log_prod _ _ (fun p hp => pow_ne_zero _
-        (by exact_mod_cast (mem_filter.mp hp).2.ne_zero)),Finset.sum_div,exp_sum]
+        (by exact_mod_cast (mem_filter.mp hp).2.ne_zero)),div_eq_mul_inv,sum_mul,exp_sum]
       apply prod_congr rfl
       intro p _
-      rw [log_pow,mul_div_assoc,exp_nat_mul]
+      rw [log_pow,mul_assoc,← div_eq_mul_inv,exp_nat_mul]
     rw [id,exp_le_exp]
     norm_num at lg
     rw [div_le_div_iff₀ (by positivity) vp]

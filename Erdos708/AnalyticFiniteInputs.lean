@@ -1769,8 +1769,9 @@ theorem slow_external_square_count (U M : ℕ) (up : 0 < U) :
       simp
     rw [c]
     have h : (0:ℝ) < ↑(U+i) := by exact_mod_cast (show 0 < U+i by omega)
-    have b : ((M/(U+i+1)^2:ℕ):ℝ) ≤ (M:ℝ)/↑((U+i+1)^2) := by
-      apply (le_div_iff₀ (by positivity)).mpr
+    have b : ((M/(U+i+1)^2:ℕ):ℝ) ≤ (M:ℝ)/↑((U+i+1)^2 : ℕ) := by
+      have den : (0:ℝ) < ↑((U+i+1)^2 : ℕ) := by exact_mod_cast pow_pos pos 2
+      apply (le_div_iff₀ den).mpr
       exact_mod_cast Nat.div_mul_le_self M ((U+i+1)^2)
     refine b.trans ?_
     dsimp only [f]
@@ -1826,6 +1827,46 @@ theorem slow_external_square_price (M U r : ℕ) (A P : Finset ℕ) (w : ℕ →
   rw [eq] at ent
   have cost := mul_le_mul_of_nonneg_right cb (show 0 ≤ Real.exp 1*8 + Real.log U by positivity)
   linarith only [ent,err,cost,cr]
+
+/-- §3, full capped price of the smooth-part exception. -/
+theorem slow_large_smooth_price (M U r : ℕ) (A P : Finset ℕ) (w : ℕ → ℕ → ℝ)
+    (up : 0 < U) (mp : 0 < M) (vl : 20 ≤ Real.log U)
+    (primes : ∀ p ∈ P, p.Prime) (size : P.card ≤ M)
+    (zero : ∀ p ∈ P, w p 0 = 0) (mono : ∀ p ∈ P, Monotone (w p))
+    (cap : ∀ p ∈ P, ∀ j, w p j ≤ 1) (bank : A ⊆ window 0 M)
+    (half : 2*A.card ≤ M) (good : 0 ≤ objective A (window r M) (cappedLoad P w)) :
+    let h := fun b : ℕ => ∏ p ∈ primesTo U, p^b.factorization p
+    let L := Real.log M/(2*Real.log U)
+    (∑ a ∈ A.filter (fun b => M < (h b)^2), cappedLoad P w a) ≤
+      (M:ℝ)*Real.exp (8*Real.exp 1-L)*(L+1) := by
+  intro h L
+  let C := A.filter (fun b => M < (h b)^2)
+  let Y := (M:ℝ)*Real.exp (8*Real.exp 1-L)
+  have mr : (0:ℝ) < M := by exact_mod_cast mp
+  have yp : 0 < Y := mul_pos mr (Real.exp_pos _)
+  have lp : 0 ≤ L := div_nonneg (Real.log_nonneg (by exact_mod_cast mp)) (by linarith)
+  have cb : (C.card:ℝ) ≤ Y := by
+    refine le_trans (Nat.cast_le.mpr (card_le_card ?_)) (slow_large_smooth_count U M mp up vl)
+    intro a ha
+    exact mem_filter.mpr ⟨bank (mem_filter.mp ha).1,(mem_filter.mp ha).2⟩
+  change (∑ a ∈ C, cappedLoad P w a) ≤ Y*(L+1)
+  rcases C.eq_empty_or_nonempty with ce|cn
+  · rw [ce,sum_empty]
+    positivity
+  have ent := (capped_mean_and_entropy M M r A P w mp le_rfl primes size zero mono
+    cap bank half good).2 C ((filter_subset _ _).trans bank) cn
+  have cr : (0:ℝ) < C.card := by exact_mod_cast card_pos.mpr cn
+  have err := mul_le_mul_of_nonneg_right
+    (Real.log_le_sub_one_of_pos (div_pos yp cr)) cr.le
+  rw [sub_mul, div_mul_cancel₀ _ cr.ne'] at err
+  have eq : Real.log (Real.exp (Real.exp 1*8)*M/C.card) = L + Real.log (Y/C.card) := by
+    rw [Real.log_div (by positivity) cr.ne', Real.log_mul (Real.exp_pos _).ne' mr.ne',
+      Real.log_exp, Real.log_div yp.ne' cr.ne']
+    dsimp only [Y]
+    rw [Real.log_mul mr.ne' (Real.exp_pos _).ne',Real.log_exp]
+    ring
+  rw [eq] at ent
+  linarith only [ent,err,mul_le_mul_of_nonneg_right cb lp,cr]
 
 end
 end Erdos708

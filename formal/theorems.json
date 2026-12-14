@@ -11742,5 +11742,17 @@
       "Erdos708.slow_smooth_moment"
     ],
     "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_large_smooth_price",
+    "lean_file": "Erdos708/AnalyticFiniteInputs.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§3, full price lost on the large smooth-part exception",
+    "statement": "theorem slow_large_smooth_price (M U r : ℕ) (A P : Finset ℕ) (w : ℕ → ℕ → ℝ)\n    (up : 0 < U) (mp : 0 < M) (vl : 20 ≤ Real.log U)\n    (primes : ∀ p ∈ P, p.Prime) (size : P.card ≤ M)\n    (zero : ∀ p ∈ P, w p 0 = 0) (mono : ∀ p ∈ P, Monotone (w p))\n    (cap : ∀ p ∈ P, ∀ j, w p j ≤ 1) (bank : A ⊆ window 0 M)\n    (half : 2*A.card ≤ M) (good : 0 ≤ objective A (window r M) (cappedLoad P w)) :\n    let h := fun b : ℕ => ∏ p ∈ primesTo U, p^b.factorization p\n    let L := Real.log M/(2*Real.log U)\n    (∑ a ∈ A.filter (fun b => M < (h b)^2), cappedLoad P w a) ≤\n      (M:ℝ)*Real.exp (8*Real.exp 1-L)*(L+1)",
+    "dependencies": [
+      "Erdos708.slow_large_smooth_count",
+      "Erdos708.capped_mean_and_entropy"
+    ],
+    "status": "PENDING CI"
   }
 ]
