@@ -1,6 +1,8 @@
 import Erdos708.RareRepeatBudget
 import Erdos708.IndependentListLLL
 import Erdos708.Factors
+import Mathlib.Data.Fintype.EquivFin
+import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
 
 namespace Erdos708
 open Finset
@@ -228,5 +230,129 @@ theorem tau_le_rare_repeat_cover {ι : Type*} [Fintype ι] [LinearOrder ι]
   · exact source
   · simpa using budget
   · exact primeP
+
+/-- The indexed blocks retain both occurrences even when their values
+coincide, and exclude the reserved source modulus. -/
+def splitLabel (u v : ℕ → ℕ) (i : ℕ × Bool) : ℕ :=
+  if i.2 then u i.1 else v i.1
+
+def compositeOccurrences (A : Finset ℕ) (a₀ : ℕ) (u v : ℕ → ℕ) :
+    Finset (ℕ × Bool) :=
+  ((A.erase a₀) ×ˢ (univ : Finset Bool)).filter
+    (fun i => 1 < splitLabel u v i ∧ ¬ (splitLabel u v i).Prime)
+
+/-- Theorem 4.1 on the actual indexed two-block split of the source.
+The two-block property is precisely Lemma 1.1; unit and prime blocks
+are handled separately. M ≥ 64 is an explicit sufficient size threshold. -/
+theorem tau_le_rare_repeat_split (A : Finset ℕ) (s M a₀ : ℕ) (u v : ℕ→ℕ) (K : ℝ)
+    (ha₀ : a₀∈A) (large : 64≤M) (kn : 0≤K)
+    (bounds : ∀ a∈A,2≤a ∧ a≤M)
+    (split : ∀ a∈A,a=u a*v a)
+    (greedy : ∀ a∈A,∀ h∈[u a,v a],∀ p,p.Prime→p∣h→h^2≤a*p)
+    (mult : ∀ h : ℕ,(h:ℝ)*((compositeOccurrences A a₀ u v).filter
+      (fun i=>splitLabel u v i=h)).card≤K)
+    (small : ∀ i∈compositeOccurrences A a₀ u v,
+      K*((splitLabel u v i).divisors.card:ℝ)*(1+Real.log M)≤(M:ℝ)/64) :
+    tau A (window s M) ≤ 2*A.card-1 := by
+  classical
+  let S := (A.erase a₀) ×ˢ (univ : Finset Bool)
+  let h := splitLabel u v
+  let C := compositeOccurrences A a₀ u v
+  let R := S.filter (fun i=>(h i).Prime)
+  let P := R.toList.map h
+  have ac (i : ℕ×Bool) (hi : i∈S) : i.1∈A :=
+    mem_of_mem_erase (mem_product.mp hi).1
+  have hb (i : ℕ×Bool) (hi : i∈S) : h i∈[u i.1,v i.1] := by
+    cases e : i.2 <;> simp [h,splitLabel,e]
+  have hpos (i : ℕ×Bool) (hi : i∈S) : 0<h i := by
+    have hp : 0<u i.1*v i.1 := by
+      rw [← split i.1 (ac i hi)]
+      exact lt_of_lt_of_le (by decide : 0<2) (bounds i.1 (ac i hi)).1
+    cases e : i.2
+    · simpa [h,splitLabel,e] using Nat.pos_of_mul_pos_left hp
+    · simpa [h,splitLabel,e] using Nat.pos_of_mul_pos_right hp
+  have cg (i : ℕ×Bool) (hi : i∈C) (p : ℕ) (hp : p.Prime) (hd : p∣h i) :
+      (h i)^2≤M*p := by
+    have hs : i∈S := (mem_filter.mp hi).1
+    exact (greedy i.1 (ac i hs) (h i) (hb i hs) p hp hd).trans
+      (Nat.mul_le_mul_right p (bounds i.1 (ac i hs)).2)
+  have space (i : ℕ×Bool) (hi : i∈C) : 4*h i≤M := by
+    have data := (mem_filter.mp hi).2
+    have cube := composite_label_cube data.1 data.2 (cg i hi)
+    by_contra! bad
+    have strict : M^3 < (4*h i)^3 := Nat.pow_lt_pow_left bad (by decide)
+    have le : 64*M^2≤M^3 := by
+      calc
+        _ ≤ M*M^2 := Nat.mul_le_mul_right _ large
+        _ = _ := by ring
+    nlinarith only [cube,strict,le]
+  have dis : Disjoint C R := disjoint_left.mpr (fun i hi hr=>
+    (mem_filter.mp hi).2.2 (mem_filter.mp hr).2)
+  have cs : C⊆S := filter_subset _ _
+  have rs : R⊆S := filter_subset _ _
+  have count : C.card+R.card≤S.card := by
+    rw [← card_union_of_disjoint dis]
+    exact card_le_card (union_subset cs rs)
+  have total : S.card+1=2*A.card-1 := by
+    have ap := card_pos.mpr (show A.Nonempty from ⟨a₀,ha₀⟩)
+    simp [S,card_erase_of_mem ha₀]
+    omega
+  have prodCR : C.prod h * R.prod h = S.prod h := by
+    rw [← prod_union dis]
+    apply prod_subset (union_subset cs rs)
+    intro i hi hn
+    have pos := hpos i hi
+    by_contra! no
+    have gt : 1<h i := by omega
+    by_cases prime : (h i).Prime
+    · exact hn (mem_union_right _ (mem_filter.mpr ⟨hi,prime⟩))
+    · exact hn (mem_union_left _ (mem_filter.mpr ⟨hi,gt,prime⟩))
+  have prodS : S.prod h = (A.erase a₀).prod id := by
+    unfold S
+    rw [prod_product]
+    apply prod_congr rfl
+    intro a ha
+    simp [h,splitLabel,split a (mem_of_mem_erase ha)]
+  have source : A.prod id = a₀*(C.prod h)*P.prod := by
+    rw [show P.prod=R.prod h by exact prod_map_toList R h, mul_assoc,prodCR,prodS]
+    exact (mul_prod_erase A id ha₀).symm
+  have primeP : ∀ p∈P,p.Prime := by
+    intro p hp
+    obtain ⟨i,hi,rfl⟩ := List.mem_map.mp hp
+    exact (mem_filter.mp (mem_toList.mp hi)).2
+  have plen : P.length=R.card := by simp [P]
+  letI : LinearOrder C := LinearOrder.lift' (Fintype.equivFin C) (Fintype.equivFin C).injective
+  let label : C→ℕ := fun i=>h i.val
+  have countEq (k : ℕ) :
+      ((univ : Finset C).filter (fun i=>label i=k)).card =
+        (C.filter (fun i=>h i=k)).card := by
+    apply card_bij (fun i _=>i.val)
+    · intro i hi
+      exact mem_filter.mpr ⟨i.property,(mem_filter.mp hi).2⟩
+    · intro i hi j hj eq
+      exact Subtype.ext eq
+    · intro i hi
+      exact ⟨⟨i,(mem_filter.mp hi).1⟩,mem_filter.mpr
+        ⟨mem_univ _,(mem_filter.mp hi).2⟩,rfl⟩
+  obtain ⟨b₀,hb₀⟩ := card_pos.mp (interval_multiple_capacity s M a₀ 1
+    (lt_of_lt_of_le (by decide : 0<2) (bounds a₀ ha₀).1) (by simpa using (bounds a₀ ha₀).2))
+  have mp : 0<M := by omega
+  apply tau_le_rare_repeat_cover A label s M b₀ a₀ K P mp kn
+    (fun a ha=>⟨lt_of_lt_of_le (by decide : 0<2) (bounds a ha).1,(bounds a ha).2⟩)
+    (mem_filter.mp hb₀).1 (mem_filter.mp hb₀).2
+  · rw [show (∏ i : C,label i)=C.prod h by exact prod_coe_sort C h]
+    exact source.dvd
+  · rw [Fintype.card_coe C,plen]
+    omega
+  · exact primeP
+  · intro i
+    exact ⟨hpos i.val (cs i.property),space i.val i.property⟩
+  · intro i p hp hd
+    exact cg i.val i.property p hp hd
+  · intro k
+    rw [countEq k]
+    exact mult k
+  · intro i
+    exact small i.val i.property
 
 end Erdos708
