@@ -244,4 +244,85 @@ theorem independent_list_expected_loss {ι β : Type*} [Fintype ι] [DecidableEq
   rw [← exp] at h
   simpa only [card_univ] using h
 
+/-- The actual group correction of §2, summed over occupied points.
+Each level is counted by its multiplicity of source occurrences. -/
+noncomputable def assignmentCorrection {ι β : Type*} [Fintype ι] [DecidableEq ι]
+    [DecidableEq β] (a : ι → β) (L : Finset ℕ) (hasLevel : ι → ℕ → Bool) : ℝ :=
+  ∑ b ∈ (univ : Finset ι).image a,
+    ((∑ q ∈ L, max (((univ : Finset ι).filter
+      (fun i => a i = b ∧ hasLevel i q = true)).card - (1:ℝ)) 0) -
+      (((univ : Finset ι).filter (fun i => a i = b)).card - (1:ℝ)))
+
+private theorem correction_common_levels {ι β : Type*} [Fintype ι] [DecidableEq ι]
+    [DecidableEq β] (a : ι → β) (L C : Finset ℕ) (hasLevel : ι → ℕ → Bool)
+    (inc : C ⊆ L) (common : ∀ q ∈ C, ∀ i, hasLevel i q = true) :
+    ((C.card:ℝ)-1)*((Fintype.card ι:ℝ)-((univ : Finset ι).image a).card) ≤
+      assignmentCorrection a L hasLevel := by
+  classical
+  let Z := (univ : Finset ι).image a
+  let S := fun b => (univ : Finset ι).filter (fun i => a i = b)
+  have fibre : (∑ b∈Z, ((S b).card:ℝ)) = Fintype.card ι := by
+    have h := (card_eq_sum_card_image a (univ : Finset ι)).symm
+    exact_mod_cast (by simpa [Z,S] using h :
+      (∑ b∈Z,(S b).card) = Fintype.card ι)
+  have eq : (∑ b∈Z, ((S b).card:ℝ)-1) = (Fintype.card ι:ℝ)-Z.card := by
+    rw [sum_sub_distrib,fibre]
+    simp
+  rw [← eq,mul_sum]
+  unfold assignmentCorrection
+  apply sum_le_sum
+  intro b hb
+  have nonempty : (S b).Nonempty := by
+    obtain ⟨i,hi,e⟩ := mem_image.mp hb
+    exact ⟨i,mem_filter.mpr ⟨hi,e⟩⟩
+  have one : (1:ℝ)≤(S b).card := by exact_mod_cast card_pos.mpr nonempty
+  let f := fun q : ℕ => max (((univ : Finset ι).filter
+    (fun i=>a i=b ∧ hasLevel i q=true)).card - (1:ℝ)) 0
+  have each (q : ℕ) (hq : q∈C) : f q = (S b).card - (1:ℝ) := by
+    have e : (univ : Finset ι).filter (fun i=>a i=b ∧ hasLevel i q=true) = S b := by
+      ext i
+      simp [S,common q hq i]
+    simp only [f,e,max_eq_left (sub_nonneg.mpr one)]
+  have h : (C.card:ℝ)*((S b).card-1) ≤ ∑ q∈L,f q := by
+    calc
+      _ = ∑ q∈C,f q := by rw [sum_congr rfl each]; simp [nsmul_eq_mul]
+      _ ≤ _ := sum_le_sum_of_subset_of_nonneg inc (fun q _ _=>le_max_right _ _)
+  change ((C.card:ℝ)-1)*((S b).card-1) ≤
+    (∑ q∈L,f q)-((S b).card-1)
+  linarith only [h]
+
+/-- The finite expectation lower bound of §3 for actual group
+corrections, including the savings in the number of occupied points. -/
+theorem independent_group_correction_lower {ι β : Type*} [Fintype ι] [DecidableEq ι]
+    [DecidableEq β] (V : ι → Finset β) (B : Finset β) (η : ℝ)
+    (L C : Finset ℕ) (hasLevel : ι → ℕ → Bool)
+    (en : 0≤η) (bn : B.Nonempty) (ne : ∀ i,(V i).Nonempty)
+    (sub : ∀ i,V i⊆B) (atom : ∀ i,1/((V i).card:ℝ)≤η)
+    (cn : C.Nonempty) (inc : C⊆L) (common : ∀ q∈C,∀ i,hasLevel i q=true) :
+    let Ω := Fintype.piFinset V
+    ((C.card:ℝ)-1)*
+      ((Fintype.card ι:ℝ)^2/(2*((B.card:ℝ)+Fintype.card ι)) -
+        η*Fintype.card ι/2) ≤
+      (∑ a∈Ω,assignmentCorrection a L hasLevel)/Ω.card := by
+  classical
+  let Ω := Fintype.piFinset V
+  let c := (C.card:ℝ)-1
+  have nonneg : 0≤c := sub_nonneg.mpr (by exact_mod_cast card_pos.mpr cn)
+  have op : (0:ℝ)<Ω.card := by
+    exact_mod_cast card_pos.mpr (Fintype.piFinset_nonempty.mpr ne)
+  have h := independent_list_expected_loss V B η en bn ne sub atom
+  dsimp only at h
+  change c * _ ≤ _
+  apply (mul_le_mul_of_nonneg_left h nonneg).trans
+  have total := sum_le_sum (s:=Ω) (fun a _=>correction_common_levels a L C hasLevel inc common)
+  have e : (∑ a∈Ω,c*((Fintype.card ι:ℝ)-((univ : Finset ι).image a).card)) =
+      c*((Ω.card:ℝ)*Fintype.card ι -
+        ∑ a∈Ω,(((univ : Finset ι).image a).card:ℝ)) := by
+    rw [← mul_sum,sum_sub_distrib]
+    simp [nsmul_eq_mul]
+  have q := div_le_div_of_nonneg_right total op.le
+  change (∑ a∈Ω,c*((Fintype.card ι:ℝ)-((univ : Finset ι).image a).card))/Ω.card ≤ _ at q
+  rw [e,mul_div_assoc,sub_div,mul_div_cancel_left₀ _ op.ne'] at q
+  exact q
+
 end Erdos708
