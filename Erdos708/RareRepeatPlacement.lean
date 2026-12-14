@@ -303,13 +303,14 @@ theorem tau_le_rare_repeat_split (A : Finset ℕ) (s M a₀ : ℕ) (u v : ℕ→
     rw [← prod_union dis]
     apply prod_subset (union_subset cs rs)
     intro i hi hn
-    have pos := hpos i hi
-    apply Classical.byContradiction
-    intro no
-    have gt : 1<h i := by omega
-    by_cases prime : (h i).Prime
-    · exact hn (mem_union_right _ (mem_filter.mpr ⟨hi,prime⟩))
-    · exact hn (mem_union_left _ (mem_filter.mpr ⟨hi,gt,prime⟩))
+    change h i = 1
+    by_cases le : h i ≤ 1
+    · exact Nat.le_antisymm le (Nat.succ_le_of_lt (hpos i hi))
+    · have gt : 1 < h i := lt_of_not_ge le
+      exfalso
+      by_cases prime : (h i).Prime
+      · exact hn (mem_union_right _ (mem_filter.mpr ⟨hi,prime⟩))
+      · exact hn (mem_union_left _ (mem_filter.mpr ⟨hi,gt,prime⟩))
   have prodS : S.prod h = (A.erase a₀).prod id := by
     unfold S
     rw [prod_product]
