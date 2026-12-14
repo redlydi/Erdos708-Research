@@ -107,7 +107,7 @@ theorem prime_power_band_mass_limit (a b : ℝ) (ap : 0<a) (ab : a≤b) (ε : �
   refine (prime_power_band_mass_error a b t ap ab atwo).trans_lt ?_
   apply (div_lt_iff₀ lp).mpr
   have e := mul_le_mul_of_nonneg_left h ep.le
-  have eq : ε*(2+12/ε)=2*ε+12 := by field_simp [ep.ne']; ring
+  have eq : ε*(2+12/ε)=2*ε+12 := by field_simp [ep.ne'] <;> ring
   rw [eq] at e
   nlinarith only [e,ep]
 
