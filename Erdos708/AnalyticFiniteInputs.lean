@@ -442,5 +442,117 @@ theorem joint_heavy_light_dual (P Q : Finset ℕ) (r : ℕ → ℝ) (s : ℝ)
       simp only [div_eq_mul_inv,← sum_mul,mean]
     _ ≤ _ := add_le_add_right nh _
 
+/-- §6, sum short intersections over the larger anchor.
+H u v denotes the quotient length, A u = C N/d and K is the
+reciprocal-prime estimate's coefficient. -/
+theorem slow_ordered_short_intersections (U : Finset ℕ) (V : ℕ → Finset ℕ)
+    (H I : ℕ → ℕ → ℝ) (A R : ℕ → ℝ) (K : ℝ)
+    (ka : 0 ≤ K) (aa : ∀ u ∈ U, 0 ≤ A u)
+    (ratio : ∀ u ∈ U, 1 ≤ R u)
+    (length : ∀ u ∈ U, ∀ v ∈ V u, R u ≤ H u v)
+    (sieve : ∀ u ∈ U, ∀ v ∈ V u, I u v ≤ A u * (1/(v:ℝ)) / Real.log (2*H u v))
+    (recip : ∀ u ∈ U, ∑ v ∈ V u, 1/(v:ℝ) ≤ K * (1 + Real.log (R u))) :
+    (∑ u ∈ U, ∑ v ∈ V u, I u v) ≤
+      (∑ u ∈ U, A u) * (K * (1 + 1/Real.log 2)) := by
+  rw [sum_mul]
+  apply sum_le_sum
+  intro u hu
+  have rp : 0 < R u := lt_of_lt_of_le zero_lt_one (ratio u hu)
+  have lp : 0 < Real.log (2*R u) := Real.log_pos (by linarith [ratio u hu])
+  have l2 : 0 < Real.log 2 := Real.log_pos (by norm_num)
+  have cancel : 1 + Real.log (R u) ≤ (1 + 1/Real.log 2) * Real.log (2*R u) := by
+    rw [Real.log_mul (by norm_num) rp.ne', add_mul, one_mul, div_mul_eq_mul_div]
+    have h : 1 ≤ 1 * (Real.log 2 + Real.log (R u)) / Real.log 2 :=
+      (le_div_iff₀ l2).mpr (by linarith [Real.log_nonneg (ratio u hu)])
+    linarith
+  calc
+    _ ≤ ∑ v ∈ V u, A u * (1/(v:ℝ)) / Real.log (2*R u) := by
+      apply sum_le_sum
+      intro v hv
+      apply (sieve u hu v hv).trans
+      exact div_le_div_of_nonneg_left (mul_nonneg (aa u hu) (by positivity)) lp
+        (Real.log_le_log (by positivity) (by linarith [length u hu v hv]))
+    _ = A u * (∑ v ∈ V u, 1/(v:ℝ)) / Real.log (2*R u) := by
+      rw [← sum_div, ← mul_sum]
+    _ ≤ _ := by
+      apply (div_le_iff₀ lp).mpr
+      rw [mul_assoc (A u), mul_assoc K]
+      exact mul_le_mul_of_nonneg_left
+        ((recip u hu).trans (mul_le_mul_of_nonneg_left cancel ka)) (aa u hu)
+
+open Filter Topology
+/-- §3, independent marked Laplace limit. The limit of the intensity
+integrals and the vanishing diagonal mass are separate arithmetic inputs. -/
+theorem joint_independent_laplace_limit (P : ℕ → Finset ℕ) (w : ℕ → ℕ → ℝ)
+    (s L : ℝ) (hs : 0 ≤ s)
+    (hp : ∀ n, ∀ p ∈ P n, 1 ≤ (p : ℝ))
+    (hw : ∀ n, ∀ p ∈ P n, 0 ≤ w n p)
+    (mass : Tendsto (fun n => ∑ p ∈ P n, (1/(p:ℝ))^2) atTop (𝓝 0))
+    (intensity : Tendsto (fun n => ∑ p ∈ P n,
+      (1/(p:ℝ)) * (Real.exp (-s*w n p) - 1)) atTop (𝓝 L)) :
+    Tendsto (fun n => ∑ B ∈ (P n).powerset, (∏ p ∈ B, 1/(p:ℝ)) *
+      (∏ p ∈ P n \ B, (1-1/(p:ℝ))) * Real.exp (-s*∑ p ∈ B, w n p))
+      atTop (𝓝 (Real.exp L)) := by
+  let r := fun p : ℕ => 1/(p:ℝ)
+  let x := fun n p => r p * (1 - Real.exp (-s*w n p))
+  have est (n : ℕ) (S : Finset ℕ) (sub : S ⊆ P n) :
+      0 ≤ (∏ p ∈ S, (1-x n p)) ∧ (∏ p ∈ S, (1-x n p)) ≤ 1 ∧
+      (∏ p ∈ S, (1-x n p)) ≤ Real.exp (∑ p ∈ S, -x n p) ∧
+      Real.exp (∑ p ∈ S, -x n p) ≤ (∏ p ∈ S, (1-x n p)) + ∑ p ∈ S, (r p)^2 := by
+    induction S using Finset.induction_on with
+    | empty => simp
+    | @insert p S h ih =>
+      obtain ⟨a,b,c,d⟩ := ih (fun q hq => sub (mem_insert_of_mem hq))
+      have pp := sub (mem_insert_self p S)
+      have hr : 0 ≤ r p := by unfold r; positivity
+      have hr' : r p ≤ 1 := (div_le_one (by linarith [hp n p pp] : (0:ℝ) < p)).mpr (hp n p pp)
+      have hx : 0 ≤ x n p := mul_nonneg hr (sub_nonneg.mpr
+        (Real.exp_le_one_iff.mpr (mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr hs) (hw n p pp))))
+      have xr : x n p ≤ r p := mul_le_of_le_one_right hr
+        (sub_le_self _ (Real.exp_pos _).le)
+      have y := sub_nonneg.mpr (xr.trans hr')
+      have lo : 1-x n p ≤ Real.exp (-x n p) := by linarith [Real.add_one_le_exp (-x n p)]
+      have hi : Real.exp (-x n p) ≤ 1-x n p + (r p)^2 := by
+        rw [Real.exp_neg, inv_le_iff_one_le_mul₀ (Real.exp_pos _)]
+        have hh : 0 ≤ 1-x n p + (r p)^2 := add_nonneg y (sq_nonneg _)
+        nlinarith [mul_le_mul_of_nonneg_right (Real.add_one_le_exp (x n p)) hh,
+          mul_nonneg (sub_nonneg.mpr xr) (add_nonneg hr hx), mul_nonneg hx (sq_nonneg (r p))]
+      rw [prod_insert h, sum_insert h, sum_insert h, Real.exp_add]
+      refine ⟨mul_nonneg y a, mul_le_one₀ (sub_le_self _ hx) a b,
+        mul_le_mul lo c a (Real.exp_pos _).le, ?_⟩
+      have z : 0 ≤ ∑ q ∈ S, (r q)^2 := sum_nonneg fun _ _ => sq_nonneg _
+      have e := Real.exp_le_one_iff.mpr (neg_nonpos.mpr hx)
+      nlinarith only [mul_le_mul_of_nonneg_left d (Real.exp_pos (-x n p)).le,
+        mul_le_mul_of_nonneg_right hi a, mul_le_mul_of_nonneg_right e z,
+        mul_le_mul_of_nonneg_left b (sq_nonneg (r p))]
+  have eq (n : ℕ) : (∑ p ∈ P n, (1/(p:ℝ)) * (Real.exp (-s*w n p) - 1)) =
+      ∑ p ∈ P n, -x n p := by
+    apply sum_congr rfl
+    intro p _
+    unfold x r
+    ring
+  simp_rw [eq] at intensity
+  have lower := intensity.rexp.sub mass
+  rw [sub_zero] at lower
+  apply tendsto_of_tendsto_of_tendsto_of_le_of_le lower intensity.rexp
+  · intro n
+    change _ ≤ ∑ B ∈ (P n).powerset, (∏ p ∈ B, r p) *
+      (∏ p ∈ P n \ B, (1-r p)) * Real.exp (-s*∑ p ∈ B, w n p)
+    rw [joint_independent_laplace_product]
+    refine (sub_le_iff_le_add.mpr (est n (P n) (Finset.Subset.refl _)).2.2.2).trans_eq ?_
+    apply prod_congr rfl
+    intro p _
+    unfold x
+    ring
+  · intro n
+    change (∑ B ∈ (P n).powerset, (∏ p ∈ B, r p) *
+      (∏ p ∈ P n \ B, (1-r p)) * Real.exp (-s*∑ p ∈ B, w n p)) ≤ _
+    rw [joint_independent_laplace_product]
+    refine le_trans (le_of_eq ?_) (est n (P n) (Finset.Subset.refl _)).2.2.1
+    apply prod_congr rfl
+    intro p _
+    unfold x
+    ring
+
 end
 end Erdos708

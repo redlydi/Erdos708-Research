@@ -11142,5 +11142,25 @@
     ],
     "commit": "856d8c82a58e01db364bf291bd561985fad61f75",
     "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49328414050"
+  },
+  {
+    "id": "Erdos708.slow_ordered_short_intersections",
+    "lean_file": "Erdos708/AnalyticFiniteInputs.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§6, ordered short intersections after the reciprocal prime bound",
+    "statement": "theorem slow_ordered_short_intersections (U : Finset ℕ) (V : ℕ → Finset ℕ)\n    (H I : ℕ → ℕ → ℝ) (A R : ℕ → ℝ) (K : ℝ)\n    (ka : 0 ≤ K) (aa : ∀ u ∈ U, 0 ≤ A u)\n    (ratio : ∀ u ∈ U, 1 ≤ R u)\n    (length : ∀ u ∈ U, ∀ v ∈ V u, R u ≤ H u v)\n    (sieve : ∀ u ∈ U, ∀ v ∈ V u, I u v ≤ A u * (1/(v:ℝ)) / Real.log (2*H u v))\n    (recip : ∀ u ∈ U, ∑ v ∈ V u, 1/(v:ℝ) ≤ K * (1 + Real.log (R u))) :\n    (∑ u ∈ U, ∑ v ∈ V u, I u v) ≤\n      (∑ u ∈ U, A u) * (K * (1 + 1/Real.log 2))",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_independent_laplace_limit",
+    "lean_file": "Erdos708/AnalyticFiniteInputs.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3, Laplace convergence given intensity convergence and negligible diagonal mass",
+    "statement": "theorem joint_independent_laplace_limit (P : ℕ → Finset ℕ) (w : ℕ → ℕ → ℝ)\n    (s L : ℝ) (hs : 0 ≤ s)\n    (hp : ∀ n, ∀ p ∈ P n, 1 ≤ (p : ℝ))\n    (hw : ∀ n, ∀ p ∈ P n, 0 ≤ w n p)\n    (mass : Tendsto (fun n => ∑ p ∈ P n, (1/(p:ℝ))^2) atTop (𝓝 0))\n    (intensity : Tendsto (fun n => ∑ p ∈ P n,\n      (1/(p:ℝ)) * (Real.exp (-s*w n p) - 1)) atTop (𝓝 L)) :\n    Tendsto (fun n => ∑ B ∈ (P n).powerset, (∏ p ∈ B, 1/(p:ℝ)) *\n      (∏ p ∈ P n \\ B, (1-1/(p:ℝ))) * Real.exp (-s*∑ p ∈ B, w n p))\n      atTop (𝓝 (Real.exp L))",
+    "dependencies": [
+      "Erdos708.joint_independent_laplace_product"
+    ],
+    "status": "PENDING CI"
   }
 ]
