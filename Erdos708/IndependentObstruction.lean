@@ -125,4 +125,44 @@ theorem obstruction_row_split (P : Finset ℕ) (T d : ℕ)
   exact ⟨ip,dvd_mul_right _ _,small,mem_image.mpr ⟨i,hi,by ring⟩,
     by simpa [Nat.mul_assoc] using lo,by simpa [Nat.mul_assoc] using up⟩
 
+private theorem large_prime_in_first {p c h k : ℕ} (pp : p.Prime)
+    (cp : 0<c) (small : c<p) (eq : p*c=h*k) (ph : p∣h)
+    (bound : ∀ q,q.Prime→q∣h→h^2≤p*c*q) :
+    h=p ∧ k=c := by
+  obtain ⟨m,rfl⟩ := ph
+  have em : c=m*k := Nat.eq_of_mul_eq_mul_left pp.pos (by simpa [Nat.mul_assoc] using eq)
+  have mk : 0<m*k := by rw [← em]; exact cp
+  have mp := Nat.pos_of_mul_pos_right mk
+  have kp := Nat.pos_of_mul_pos_left mk
+  have kc : k≤c := Nat.le_of_dvd cp (by rw [em]; exact dvd_mul_left _ _)
+  have m1 : m=1 := by
+    apply Classical.byContradiction
+    intro ne
+    have mgt : 1<m := by omega
+    let q := m.minFac
+    have qp : q.Prime := Nat.minFac_prime (by omega : m≠1)
+    have qm : q≤m := Nat.le_of_dvd mp (Nat.minFac_dvd m)
+    have qh : q∣p*m := (Nat.minFac_dvd m).trans (dvd_mul_left _ _)
+    have b := bound q qp qh
+    have hh : p*m≤k*q := by
+      apply Nat.le_of_mul_le_mul_left (c:=p*m) _ (Nat.mul_pos pp.pos mp)
+      simpa [pow_two,eq,Nat.mul_assoc] using b
+    have pk : p≤k :=
+      Nat.le_of_mul_le_mul_right (hh.trans (Nat.mul_le_mul_left k qm)) mp
+    exact (not_le_of_gt small) (pk.trans kc)
+  exact ⟨by simp [m1],by simpa [m1] using em.symm⟩
+
+/-- In the arithmetic obstruction of §3, the unique balanced two-block
+split (up to order) isolates the large prime. This applies in particular
+to the split produced by the descending greedy algorithm of Lemma 1.1. -/
+theorem obstruction_balanced_split (p c h k : ℕ) (pp : p.Prime)
+    (cp : 0<c) (small : c<p) (eq : p*c=h*k)
+    (greedy : ∀ t∈[h,k],∀ q,q.Prime→q∣t→t^2≤p*c*q) :
+    (h=p ∧ k=c) ∨ (k=p ∧ h=c) := by
+  have phk : p∣h*k := by rw [← eq]; exact dvd_mul_right _ _
+  rcases pp.dvd_mul.mp phk with ph|pk
+  · exact Or.inl (large_prime_in_first pp cp small eq ph (greedy h (by simp)))
+  · exact Or.inr (large_prime_in_first pp cp small (eq.trans (Nat.mul_comm h k))
+      pk (greedy k (by simp)))
+
 end Erdos708
