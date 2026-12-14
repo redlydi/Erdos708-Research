@@ -11252,7 +11252,14 @@
     "dependencies": [
       "Erdos708.prime_reciprocal_band_estimate"
     ],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "20eb8b1376b0d02d6556c7e5618dd712e9575876",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49343062821/job/151843380016"
   },
   {
     "id": "Erdos708.slow_ordered_reciprocal_complements",
@@ -11264,7 +11271,14 @@
       "Erdos708.slow_prime_interval_reciprocal",
       "Erdos708.subproduct_reciprocal_weight_le"
     ],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "20eb8b1376b0d02d6556c7e5618dd712e9575876",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49343062821/job/151843380016"
   },
   {
     "id": "Erdos708.slow_entropy_penalty_budget",
@@ -11275,7 +11289,14 @@
     "dependencies": [
       "Erdos708.capped_mean_and_entropy"
     ],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "20eb8b1376b0d02d6556c7e5618dd712e9575876",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49343062821/job/151843380016"
   },
   {
     "id": "Erdos708.slow_root_family_comparison",
@@ -11287,7 +11308,14 @@
       "Erdos708.adaptive_family_support_bound",
       "Erdos708.anchor_rooted_family_payment"
     ],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "20eb8b1376b0d02d6556c7e5618dd712e9575876",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49343062821/job/151843380016"
   },
   {
     "id": "Erdos708.slow_relative_sieve_pass",
@@ -11318,6 +11346,27 @@
     "location": "§3 (3), per-band depth budget for the B^-90 relative error at slow deficit scale",
     "statement": "theorem slow_sieve_relative_contraction (ell r μ δ : ℝ) (k : ℕ)\n    (el : 0≤ell) (rp : 0≤r) (mass : μ≤10)\n    (incoming : δ≤exp (-90*ell-32*(r+1)))\n    (depth : 64*ell+24*r+100≤k) :\n    δ*exp (3*μ)+exp (10*μ)/(8:ℝ)^k≤exp (-90*ell-32*r)",
     "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_sieve_floor_budget",
+    "lean_file": "Erdos708/SieveRelative.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§3 (3), absolute floor error budget for dyadically decreasing logarithmic prime bands",
+    "statement": "theorem slow_sieve_floor_budget (P : ℕ → Finset ℕ) (k : ℕ → ℕ)\n    (m : ℕ) (V ell : ℝ) (vp : 0≤V) (el : 20≤ell)\n    (depth : ∀ i<m, (k i:ℝ)≤64*ell+24*(i:ℝ)+101)\n    (size : ∀ i<m, log (((P i).card:ℝ)+1)≤(5/4)*V/(2:ℝ)^i) :\n    (∏ i∈range m,(((P i).card:ℝ)+1)^k i)≤exp (180*ell*V)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_sieve_block_relative_error",
+    "lean_file": "Erdos708/AnalyticFiniteInputs.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§3 (3), finite assembly of the slow-scale relative sieve error from the band and floor budgets",
+    "statement": "theorem slow_sieve_block_relative_error\n    (S Q P : ℕ → Finset ℕ) (k : ℕ → ℕ) (H E δ : ℕ → ℝ)\n    (m d : ℕ) (ell : ℝ) (el : 0≤ell)\n    (hp : ∀ i,0≤H i) (ep : ∀ i,0≤E i) (dn : ∀ i,0≤δ i)\n    (pr : ∀ i,∀ p∈P i,p.Prime)\n    (sep : ∀ i,∀ p∈P i,∀ q∈Q i,Nat.Coprime p q)\n    (ss : ∀ i,S (i+1)=siftRows (S i) (P i))\n    (qs : ∀ i,Q (i+1)=Q i ∪ P i)\n    (hs : ∀ i,H (i+1)=H i*sieveProd (P i) (-1))\n    (es : ∀ i,E (i+1)=E i*(((P i).card:ℝ)+1)^k i)\n    (ds : ∀ i,δ (i+1)=δ i*Real.exp (3*reciprocalMass (P i))+\n      Real.exp (10*reciprocalMass (P i))/(8:ℝ)^k i)\n    (base : ∀ d : ℕ,0<d → (∀ q∈Q 0,Nat.Coprime d q) →\n      |(countLevel (S 0) d:ℝ)-H 0/d|≤E 0+H 0*δ 0/d)\n    (dz : δ 0=0) (mass : ∀ i<m, reciprocalMass (P i)≤10)\n    (depth : ∀ i<m,64*ell+24*((m-(i+1):ℕ):ℝ)+100≤k i)\n    (dp : 0<d) (free : ∀ q∈Q m,Nat.Coprime d q)\n    (rounding : E m≤Real.exp (-90*ell)*(H m/d)) :\n    |(countLevel (S m) d:ℝ)-H m/d|≤\n      2*Real.exp (-90*ell)*(H m/d)",
+    "dependencies": [
+      "Erdos708.slow_relative_sieve_iteration",
+      "Erdos708.slow_sieve_relative_contraction"
+    ],
     "status": "PENDING CI"
   }
 ]

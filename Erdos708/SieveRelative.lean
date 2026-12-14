@@ -176,4 +176,57 @@ theorem slow_sieve_relative_contraction (ell r μ δ : ℝ) (k : ℕ)
       ring
     _ ≤ _ := mul_le_of_le_one_right (exp_pos _).le half
 
+
+private theorem slow_geom_affine_sum (a b : ℝ) (m : ℕ) :
+    (∑ i∈range m,(a+b*(i:ℝ))/(2:ℝ)^i)+
+      (2*a+2*b*((m:ℝ)+1))/(2:ℝ)^m=2*a+2*b := by
+  induction m with
+  | zero => simp
+  | succ m ih =>
+    rw [sum_range_succ,Nat.cast_succ,pow_succ]
+    have e : (a+b*(m:ℝ))/(2:ℝ)^m+
+        (2*a+2*b*((m:ℝ)+1+1))/((2:ℝ)^m*2)=
+          (2*a+2*b*((m:ℝ)+1))/(2:ℝ)^m := by
+      field_simp <;> ring
+    linarith only [ih,e]
+
+/-- §3 (3), absolute floor error budget for dyadically decreasing logarithmic prime bands. -/
+theorem slow_sieve_floor_budget (P : ℕ → Finset ℕ) (k : ℕ → ℕ)
+    (m : ℕ) (V ell : ℝ) (vp : 0≤V) (el : 20≤ell)
+    (depth : ∀ i<m, (k i:ℝ)≤64*ell+24*(i:ℝ)+101)
+    (size : ∀ i<m, log (((P i).card:ℝ)+1)≤(5/4)*V/(2:ℝ)^i) :
+    (∏ i∈range m,(((P i).card:ℝ)+1)^k i)≤exp (180*ell*V) := by
+  let a := 64*ell+101
+  have ep : 0≤ell := by linarith
+  have ap : 0≤a := by unfold a; positivity
+  have geom := slow_geom_affine_sum a 24 m
+  have tail : 0≤(2*a+2*(24:ℝ)*((m:ℝ)+1))/(2:ℝ)^m := by positivity
+  have sumBound : (∑ i∈range m,(a+24*(i:ℝ))/(2:ℝ)^i)≤2*a+48 := by
+    linarith only [geom,tail]
+  have budget : (∑ i∈range m,(k i:ℝ)*log (((P i).card:ℝ)+1))≤180*ell*V := by
+    calc
+      _ ≤ ∑ i∈range m,((5/4:ℝ)*V)*((a+24*(i:ℝ))/(2:ℝ)^i) := by
+        apply sum_le_sum
+        intro i hi
+        have h := mem_range.mp hi
+        have nn : 0≤log (((P i).card:ℝ)+1) :=
+          log_nonneg (by linarith [Nat.cast_nonneg (α := ℝ) (P i).card])
+        have d : (k i:ℝ)≤a+24*(i:ℝ) := by unfold a; linarith [depth i h]
+        calc
+          _ ≤ (a+24*(i:ℝ))*((5/4)*V/(2:ℝ)^i) :=
+            mul_le_mul d (size i h) nn (by positivity)
+          _ = _ := by ring
+      _ = ((5/4:ℝ)*V)*(∑ i∈range m,(a+24*(i:ℝ))/(2:ℝ)^i) := by rw [mul_sum]
+      _ ≤ ((5/4:ℝ)*V)*(2*a+48) := mul_le_mul_of_nonneg_left sumBound (by positivity)
+      _ ≤ _ := by
+        have h : (5/4:ℝ)*(2*a+48)≤180*ell := by unfold a; linarith
+        nlinarith only [mul_le_mul_of_nonneg_right h vp]
+  calc
+    _ = exp (∑ i∈range m,(k i:ℝ)*log (((P i).card:ℝ)+1)) := by
+      rw [exp_sum]
+      apply prod_congr rfl
+      intro i _
+      rw [exp_nat_mul,exp_log (by positivity)]
+    _ ≤ _ := exp_le_exp.mpr budget
+
 end Erdos708

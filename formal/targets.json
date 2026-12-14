@@ -288,12 +288,16 @@
       "Erdos708.slow_ordered_short_intersections",
       "Erdos708.slow_relative_count_comparison",
       "Erdos708.slow_saturated_profile_sum",
-      "Erdos708.slow_small_rare_quotient"
+      "Erdos708.slow_small_rare_quotient",
+      "Erdos708.slow_prime_interval_reciprocal",
+      "Erdos708.slow_ordered_reciprocal_complements",
+      "Erdos708.slow_entropy_penalty_budget",
+      "Erdos708.slow_root_family_comparison"
     ],
-    "next_goal": "§3 relative count comparison and entropy summation across profiles are checked given uniform relative counts and penalty budget. §8 small-rare quotient geometry is checked. Derive uniform O(B^-90) counts, instantiate entropy and exact profile partitions, prove ordered reciprocal estimate, rare separation, rank pruning and full boundary assembly. For §11 rounding, the capped theorem handles the shifted endpoint. Denis is only needed in the broader sparse synthesis.",
+    "next_goal": "§2 entropy penalty bound, §3 relative count comparison and entropy summation, §5 finite rooted family comparison, §6 reciprocal prime interval and squarefree complement sum, and §8 small-rare quotient geometry are checked. Remaining: actual uniform sieve scale O(B^-90), instantiate ordered reciprocal intervals and exact profile partitions, rare separation, rank pruning and full boundary assembly. For §11 rounding, the capped theorem handles the shifted endpoint. Denis is only needed in the broader sparse synthesis.",
     "required_inputs": [],
-    "commit": "7270225f65e416c59ddfff9336741acb55c3ad07",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49341484801/job/151837686225",
+    "commit": "20eb8b1376b0d02d6556c7e5618dd712e9575876",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49343062821/job/151843380016",
     "scope": "Section 2 mean, exponential moment and subset entropy estimates for any finite common layer cutoff at least M."
   },
   {

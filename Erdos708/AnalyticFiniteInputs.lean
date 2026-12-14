@@ -1,6 +1,7 @@
 import Erdos708.ArithmeticMoments
 import Erdos708.PrimeLog
 import Erdos708.CappedMoments
+import Erdos708.SieveRelative
 import Erdos708.RemainingFiniteTransfer
 
 namespace Erdos708
@@ -829,6 +830,57 @@ theorem slow_root_family_comparison
   calc
     _ = (σ/(1+σ)*R)*(θ*(∑ e∈F, ((E e).card:ℝ))) := by unfold R; ring
     _ ≤ _ := (mul_le_mul_of_nonneg_left weighted scale).trans paid
+
+
+/-- §3 (3), finite assembly of the slow-scale relative sieve error from the band and floor budgets. -/
+theorem slow_sieve_block_relative_error
+    (S Q P : ℕ → Finset ℕ) (k : ℕ → ℕ) (H E δ : ℕ → ℝ)
+    (m d : ℕ) (ell : ℝ) (el : 0≤ell)
+    (hp : ∀ i,0≤H i) (ep : ∀ i,0≤E i) (dn : ∀ i,0≤δ i)
+    (pr : ∀ i,∀ p∈P i,p.Prime)
+    (sep : ∀ i,∀ p∈P i,∀ q∈Q i,Nat.Coprime p q)
+    (ss : ∀ i,S (i+1)=siftRows (S i) (P i))
+    (qs : ∀ i,Q (i+1)=Q i ∪ P i)
+    (hs : ∀ i,H (i+1)=H i*sieveProd (P i) (-1))
+    (es : ∀ i,E (i+1)=E i*(((P i).card:ℝ)+1)^k i)
+    (ds : ∀ i,δ (i+1)=δ i*Real.exp (3*reciprocalMass (P i))+
+      Real.exp (10*reciprocalMass (P i))/(8:ℝ)^k i)
+    (base : ∀ d : ℕ,0<d → (∀ q∈Q 0,Nat.Coprime d q) →
+      |(countLevel (S 0) d:ℝ)-H 0/d|≤E 0+H 0*δ 0/d)
+    (dz : δ 0=0) (mass : ∀ i<m, reciprocalMass (P i)≤10)
+    (depth : ∀ i<m,64*ell+24*((m-(i+1):ℕ):ℝ)+100≤k i)
+    (dp : 0<d) (free : ∀ q∈Q m,Nat.Coprime d q)
+    (rounding : E m≤Real.exp (-90*ell)*(H m/d)) :
+    |(countLevel (S m) d:ℝ)-H m/d|≤
+      2*Real.exp (-90*ell)*(H m/d) := by
+  have delta : ∀ i≤m, δ i≤Real.exp (-90*ell-32*((m-i:ℕ):ℝ)) := by
+    intro i
+    induction i with
+    | zero =>
+      intro _
+      rw [dz]
+      positivity
+    | succ i ih =>
+      intro hi
+      have im : i<m := by omega
+      have eq : m-i=(m-(i+1))+1 := by omega
+      have prev := ih (by omega)
+      rw [eq,Nat.cast_add,Nat.cast_one] at prev
+      rw [ds i]
+      exact slow_sieve_relative_contraction ell ((m-(i+1):ℕ):ℝ)
+        (reciprocalMass (P i)) (δ i) (k i) el (by positivity) (mass i im)
+        prev (depth i im)
+  have rec := slow_relative_sieve_iteration S Q P k H E δ (fun _=>8)
+    hp ep dn (fun _=>by norm_num) pr sep ss qs hs es
+    (fun i=>by simpa using ds i) base m d dp free
+  have bound : δ m≤Real.exp (-90*ell) := by simpa using delta m le_rfl
+  have a := mul_le_mul_of_nonneg_left bound (hp m)
+  have b := div_le_div_of_nonneg_right a (Nat.cast_nonneg (α := ℝ) d)
+  calc
+    _ ≤ _ := rec
+    _ ≤ Real.exp (-90*ell)*(H m/d)+H m*Real.exp (-90*ell)/d :=
+      add_le_add rounding b
+    _ = _ := by ring
 
 end
 end Erdos708
