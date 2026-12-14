@@ -11288,5 +11288,36 @@
       "Erdos708.anchor_rooted_family_payment"
     ],
     "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_relative_sieve_pass",
+    "lean_file": "Erdos708/SieveRelative.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§3 (3), relative truncation with the incoming proportional error preserved",
+    "statement": "theorem slow_relative_sieve_pass (S Q P : Finset ℕ) (d k : ℕ)\n    (H E δ t : ℝ) (hp : 0≤H) (ep : 0≤E) (dn : 0≤δ) (tp : 0<t)\n    (base : ∀ r : ℕ, 0<r → (∀ q∈Q, Nat.Coprime r q) →\n      |(countLevel S r:ℝ)-H/r|≤E+H*δ/r)\n    (pr : ∀ p∈P,p.Prime) (sep : ∀ p∈P,∀ q∈Q,Nat.Coprime p q)\n    (dp : 0<d) (dq : ∀ q∈Q,Nat.Coprime d q) (cd : ∀ p∈P,Nat.Coprime d p) :\n    |(countLevel (siftRows S P) d:ℝ)-H*sieveProd P (-1)/d|≤\n      E*((P.card:ℝ)+1)^k +\n        H*sieveProd P (-1)*(δ*exp (3*reciprocalMass P)+\n          exp ((t+2)*reciprocalMass P)/t^k)/d",
+    "dependencies": [
+      "Erdos708.sieve_pass"
+    ],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_relative_sieve_iteration",
+    "lean_file": "Erdos708/SieveRelative.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§3 (3), iteration of the existing finite sieve over disjoint prime bands",
+    "statement": "theorem slow_relative_sieve_iteration\n    (S Q P : ℕ → Finset ℕ) (k : ℕ → ℕ) (H E δ t : ℕ → ℝ)\n    (hp : ∀ i,0≤H i) (ep : ∀ i,0≤E i) (dn : ∀ i,0≤δ i) (tp : ∀ i,0<t i)\n    (pr : ∀ i,∀ p∈P i,p.Prime)\n    (sep : ∀ i,∀ p∈P i,∀ q∈Q i,Nat.Coprime p q)\n    (ss : ∀ i,S (i+1)=siftRows (S i) (P i))\n    (qs : ∀ i,Q (i+1)=Q i ∪ P i)\n    (hs : ∀ i,H (i+1)=H i*sieveProd (P i) (-1))\n    (es : ∀ i,E (i+1)=E i*(((P i).card:ℝ)+1)^k i)\n    (ds : ∀ i,δ (i+1)=δ i*exp (3*reciprocalMass (P i))+\n      exp ((t i+2)*reciprocalMass (P i))/(t i)^k i)\n    (base : ∀ d : ℕ,0<d → (∀ q∈Q 0,Nat.Coprime d q) →\n      |(countLevel (S 0) d:ℝ)-H 0/d|≤E 0+H 0*δ 0/d) :\n    ∀ i d : ℕ,0<d → (∀ q∈Q i,Nat.Coprime d q) →\n      |(countLevel (S i) d:ℝ)-H i/d|≤E i+H i*δ i/d",
+    "dependencies": [
+      "Erdos708.slow_relative_sieve_pass"
+    ],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_sieve_relative_contraction",
+    "lean_file": "Erdos708/SieveRelative.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§3 (3), per-band depth budget for the B^-90 relative error at slow deficit scale",
+    "statement": "theorem slow_sieve_relative_contraction (ell r μ δ : ℝ) (k : ℕ)\n    (el : 0≤ell) (rp : 0≤r) (mass : μ≤10)\n    (incoming : δ≤exp (-90*ell-32*(r+1)))\n    (depth : 64*ell+24*r+100≤k) :\n    δ*exp (3*μ)+exp (10*μ)/(8:ℝ)^k≤exp (-90*ell-32*r)",
+    "dependencies": [],
+    "status": "PENDING CI"
   }
 ]
