@@ -55,7 +55,8 @@ theorem signedTau_le_growing_rank_exceptions :
   intro A G x sub gne bounds rank large small
   let D := exceptionalRankD M (3*A.card)
   let k := Nat.floor ((12/25:ℝ)*log (log (M:ℝ)))
-  obtain ⟨a,ha⟩ := gne
+  have gne' := gne
+  obtain ⟨a,ha⟩ := gne'
   have nn : 0≤(12/25:ℝ)*log (log (M:ℝ)) :=
     (Nat.cast_nonneg a.primeFactorsList.length).trans (rank a ha)
   have kr : (k:ℝ)≤(12/25:ℝ)*log (log (M:ℝ)) := Nat.floor_le nn

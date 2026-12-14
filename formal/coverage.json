@@ -286,9 +286,14 @@
       "Erdos708.exceptional_rank_block_family",
       "Erdos708.tau_le_exceptional_rank_repair",
       "Erdos708.exceptional_rank_ceiling_power",
-      "Erdos708.tau_le_exceptional_rank_ceiling"
+      "Erdos708.tau_le_exceptional_rank_ceiling",
+      "Erdos708.growing_rank_weighted_row",
+      "Erdos708.growing_rank_gcd_row_budget",
+      "Erdos708.signedTau_le_growing_prime_factors",
+      "Erdos708.growing_rank_constant_certificate",
+      "Erdos708.signedTau_le_growing_prime_factors_048"
     ],
-    "limitations": "Uniform lower-tail estimate and exceptional block partition, logarithmic ceiling, and positive-window repair are kernel checked. Remaining: growing-rank covering theorem, signed exceptional-row assembly and asymptotic corollary, and forest compensation. Block partition uses minimal admissible blocks rather than the written greedy order."
+    "limitations": "Theorem 1 (including the explicit 0.48 constant and strict parameter range) is kernel checked for signed intervals; uniform lower-tail estimate in the range used by the proof, exceptional block partition, ceiling and positive-window repair are checked. Remaining: signed Theorem 2, asymptotic and polynomial-range corollaries, and forest compensation (§6). Block partition uses minimal admissible blocks rather than the written greedy order."
   },
   {
     "id": "Erdos708-report-2026-11-26-1",

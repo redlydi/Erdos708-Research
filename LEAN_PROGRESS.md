@@ -631,3 +631,5 @@ Growing-rank shared inputs: multiplicativity of z^Omega, weighted divisor produc
 - Original 46-report scope frozen; original-result completion is the metric. Remaining work is formalization only. Technical repairs to existing pending proofs do not count as new mathematical results.
 
 CI #754: five exceptional-rank declarations passed the independent kernel and axiom audit. Remaining growing-rank failure is a single algebraic cancellation, replaced by direct positive division. No new mathematical statements.
+
+CI #758 independently confirms the five remaining original checkpoint declarations, including Theorem 1 for growing prime-factor rank with the exact 0.48 constant. New Theorem 2 assembly had a consumed nonempty hypothesis; retain a copy. No changes to source reports or theorem statements.
