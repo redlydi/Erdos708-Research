@@ -724,9 +724,12 @@
       "Erdos708.exact_moment_certificate",
       "Erdos708.indexed_unboxed_farkas",
       "Erdos708.finite_unboxed_farkas",
-      "Erdos708.ordered_stopping_parity"
+      "Erdos708.ordered_stopping_parity",
+      "Erdos708.ordered_mixed_certificate",
+      "Erdos708.ordered_fractional_mass_certificate",
+      "Erdos708.minorant_moment_duality"
     ],
-    "limitations": "The exact unboxed moment/certificate converse and finite Farkas alternatives, seven-label threshold and fourth-difference obstructions, and the full arbitrary-rank ordered stopping parity theorem are checked. The mixed certificate, its signed deficit and core-normalized assembly remain pending."
+    "limitations": "Exact unboxed moment duality, arbitrary-rank ordered stopping parity, the mixed signed-deficit certificate and the fractional-mass certificate are kernel-checked, as is the general boxed minorant duality. Core normalization and probability-law assembly await evidence."
   },
   {
     "id": "erdos708-global-high-moment-cone-1",

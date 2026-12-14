@@ -8848,10 +8848,14 @@
     "dependencies": [
       "Erdos708.ordered_stopping_parity"
     ],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "0c9ceb7d81f7dd5a6094ddde9f6f2fd061a6515b",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49211875103/job/151393221781"
   },
   {
     "id": "Erdos708.ordered_fractional_mass_certificate",
@@ -8862,10 +8866,14 @@
     "dependencies": [
       "Erdos708.ordered_mixed_certificate"
     ],
-    "status": "UNVERIFIED",
-    "axioms": [],
-    "commit": null,
-    "ci_run": null
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "0c9ceb7d81f7dd5a6094ddde9f6f2fd061a6515b",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49211875103/job/151393221781"
   },
   {
     "id": "Erdos708.arbitrary_order_moment_obstruction",

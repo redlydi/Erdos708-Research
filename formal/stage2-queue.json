@@ -554,7 +554,10 @@
         "Erdos708.exact_moment_certificate",
         "Erdos708.indexed_unboxed_farkas",
         "Erdos708.finite_unboxed_farkas",
-        "Erdos708.ordered_stopping_parity"
+        "Erdos708.ordered_stopping_parity",
+        "Erdos708.ordered_mixed_certificate",
+        "Erdos708.ordered_fractional_mass_certificate",
+        "Erdos708.minorant_moment_duality"
       ],
       "verified_cross_module_dependencies": [],
       "kernel_transitive_node_count": 9,
@@ -564,18 +567,18 @@
         "Erdos708.finite_unboxed_farkas",
         "Erdos708.indexed_unboxed_farkas"
       ],
-      "remaining": "The exact unboxed moment/certificate converse and finite Farkas alternatives, seven-label threshold and fourth-difference obstructions, and the full arbitrary-rank ordered stopping parity theorem are checked. The mixed certificate, its signed deficit and core-normalized assembly remain pending.",
+      "remaining": "Exact unboxed moment duality, arbitrary-rank ordered stopping parity, the mixed signed-deficit certificate and the fractional-mass certificate are kernel-checked, as is the general boxed minorant duality. Core normalization and probability-law assembly await evidence.",
       "remaining_obligation_count_rough": 1,
       "candidate_declarations": [
-        "Erdos708.ordered_mixed_certificate",
-        "Erdos708.ordered_fractional_mass_certificate"
+        "Erdos708.feasible_core_normalization",
+        "Erdos708.feasible_probability_duality"
       ],
       "shared_blockers": [
         "finite_polynomial_certificate",
         "source_obstruction"
       ],
       "without_new_research": "Original proof or existing finite reduction to be formalized; semantic audit not yet complete.",
-      "scoped_evidence": "https://github.com/redlydi/Erdos708-Research/actions/runs/49211387580/job/151391681753"
+      "scoped_evidence": "https://github.com/redlydi/Erdos708-Research/actions/runs/49211875103/job/151393221781"
     },
     {
       "id": "erdos708-interaction-repair-and-canonical-obstruction-1",
@@ -1836,9 +1839,9 @@
     }
   ],
   "latest_full_evidence": {
-    "run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49210775746",
-    "artifact_id": 16716887567,
-    "checked_commit": "c558d14eeef4dff529d48bb77c257a80077450c9",
-    "public_declarations": 510
+    "run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49211880026",
+    "artifact_id": 16716987977,
+    "checked_commit": "0c9ceb7d81f7dd5a6094ddde9f6f2fd061a6515b",
+    "public_declarations": 513
   }
 }
