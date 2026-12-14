@@ -1,4 +1,5 @@
-import Erdos708.IndependentOccupancy
+import Erdos708.GroupCompositeRepair
+import Mathlib.Tactic
 
 namespace Erdos708
 open Finset
