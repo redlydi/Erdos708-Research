@@ -9701,5 +9701,20 @@
     "axioms": [],
     "commit": null,
     "ci_run": null
+  },
+  {
+    "id": "Erdos708.tau_le_four_prime_core_assignment",
+    "lean_file": "Erdos708/FourPrimeCores.lean",
+    "source": "reports/01-coverings/four-prime-lll.md",
+    "location": "§1, Theorem A final exact distinct-point accounting from actual conflict-free core assignment",
+    "statement": "theorem tau_le_four_prime_core_assignment (A : Finset ℕ) (s M a₀ b₀ : ℕ)\n    (p q r t point : ℕ→ℕ) (ha₀ : a₀∈A)\n    (bounds : ∀ a∈A,0<a ∧ a≤M)\n    (factors : ∀ a∈A,a=(p a*(q a*r a))*t a)\n    (primes : ∀ a∈A,(p a).Prime ∧ (q a).Prime ∧ (r a).Prime ∧ (t a).Prime)\n    (order : ∀ a∈A,p a<q a ∧ q a<r a ∧ r a<t a)\n    (reserve : b₀∈window s M) (rdvd : a₀∣b₀)\n    (place : ∀ a∈A.erase a₀,point a∈window s M ∧ point a≠b₀ ∧\n      p a*(q a*r a)∣point a)\n    (cp : ∀ a∈A.erase a₀,∀ b∈A.erase a₀,a≠b→point a=point b→\n      (q a*r a).Coprime (q b*r b)) :\n    tau A (window s M) ≤ 2*A.card-1",
+    "dependencies": [
+      "Erdos708.coprime_fibre_product_dvd",
+      "Erdos708.tau_le_group_composite_repair"
+    ],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
   }
 ]
