@@ -283,12 +283,14 @@
       "Erdos708.capped_moments",
       "Erdos708.capped_mean_and_entropy",
       "Erdos708.slow_short_pair_coprime",
-      "Erdos708.slow_relative_forbidden_bank"
+      "Erdos708.slow_relative_forbidden_bank",
+      "Erdos708.slow_saturated_profile",
+      "Erdos708.slow_ordered_short_intersections"
     ],
-    "next_goal": "The short common-root intersection coprimality and relative bank deletion estimate conditional on sieve counts are checked. Need distinct uniform sieve error O(B^-90), saturated profiles, rare pools, rank pruning, ordered pair counts and boundary assembly.",
+    "next_goal": "§3 (4) is checked per saturated profile given count comparisons. §6 sums ordered short intersections given the upper sieve and reciprocal estimate. Derive the uniform O(B^-90) count errors, sum profile errors using entropy, prove the ordered reciprocal estimate, rare separation, rank pruning and boundary assembly. For §11 rounding, the capped theorem handles the shifted endpoint. Denis is only needed in the broader sparse synthesis.",
     "required_inputs": [],
-    "commit": "c90f894ca174e1a933f61382caba81716605bcec",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49007003215",
+    "commit": "35527b5d6cd568d32197fbaac8256556d3d38015",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49336562059/job/151819888620",
     "scope": "Section 2 mean, exponential moment and subset entropy estimates for any finite common layer cutoff at least M."
   },
   {
@@ -344,15 +346,16 @@
       "Erdos708.lower_hinge_transfer_uniform",
       "Erdos708.joint_independent_laplace_product",
       "Erdos708.joint_independent_exponential_moment",
-      "Erdos708.joint_hinge_exponential_tail"
+      "Erdos708.joint_hinge_exponential_tail",
+      "Erdos708.joint_independent_laplace_limit"
     ],
-    "next_goal": "The finite marked independent Laplace product, uniform exponential-moment bound and weighted hinge-tail inequality are verified. Still need convergence of marked factorial measures, Mertens input, the ABT Poisson spacing law, common marking and limit passage.",
+    "next_goal": "§3 independent Laplace convergence is checked given convergence of marked intensity integrals, bounded reciprocal mass and a vanishing reciprocal cutoff. Apply prime_power_band_mass_limit to obtain the projection, construct marked subsequential limits and factorial law (4), establish the Poisson law and hinge convergence, ABT Lemma 7.1 for all positive-axis spacings, common marking and final uniform comparison.",
     "required_inputs": [
       "arithmetic-moment-transfer",
       "Arratia–Barbour–Tavaré spacing lemma"
     ],
-    "commit": "3437ea6a9acc76c03f1944e7b65b70ff16eda2f5",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49003377035"
+    "commit": "35527b5d6cd568d32197fbaac8256556d3d38015",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49336562059/job/151819888620"
   },
   {
     "id": "global-minimax",

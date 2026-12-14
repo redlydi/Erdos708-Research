@@ -11150,7 +11150,14 @@
     "location": "§3 (4), saturated profile comparison from size and divisibility counts",
     "statement": "theorem slow_saturated_profile (A I P : Finset ℕ) (Z z : ℕ → ℝ) (s e : ℝ)\n    (sat : 1 ≤ s) (ep : 0 ≤ e) (zp : ∀ p ∈ P, 0 ≤ z p)\n    (src : ∀ a ∈ A, Z a ≤ s + (∑ p ∈ P, if p ∣ a then z p else 0) + 1)\n    (tgt : ∀ b ∈ I, s + (∑ p ∈ P, if p ∣ b then z p else 0) ≤ Z b)\n    (size : (A.card:ℝ) ≤ (1+e)*I.card)\n    (counts : ∀ p ∈ P, ((A.filter (p ∣ ·)).card:ℝ) ≤\n      (1+e)*((I.filter (p ∣ ·)).card:ℝ)) :\n    (∑ a ∈ A, Z a) - (∑ b ∈ I, max (Z b-1) 0) ≤\n      2*(A.card:ℝ) + e*(∑ b ∈ I, max (Z b-1) 0)",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "35527b5d6cd568d32197fbaac8256556d3d38015",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49336562059/job/151819888620"
   },
   {
     "id": "Erdos708.slow_ordered_short_intersections",
@@ -11159,7 +11166,14 @@
     "location": "§6, ordered short intersections after the reciprocal prime bound",
     "statement": "theorem slow_ordered_short_intersections (U : Finset ℕ) (V : ℕ → Finset ℕ)\n    (H I : ℕ → ℕ → ℝ) (A R : ℕ → ℝ) (K : ℝ)\n    (ka : 0 ≤ K) (aa : ∀ u ∈ U, 0 ≤ A u)\n    (ratio : ∀ u ∈ U, 1 ≤ R u)\n    (length : ∀ u ∈ U, ∀ v ∈ V u, R u ≤ H u v)\n    (sieve : ∀ u ∈ U, ∀ v ∈ V u, I u v ≤ A u * (1/(v:ℝ)) / Real.log (2*H u v))\n    (recip : ∀ u ∈ U, ∑ v ∈ V u, 1/(v:ℝ) ≤ K * (1 + Real.log (R u))) :\n    (∑ u ∈ U, ∑ v ∈ V u, I u v) ≤\n      (∑ u ∈ U, A u) * (K * (1 + 1/Real.log 2))",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "35527b5d6cd568d32197fbaac8256556d3d38015",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49336562059/job/151819888620"
   },
   {
     "id": "Erdos708.joint_independent_laplace_limit",
@@ -11170,6 +11184,13 @@
     "dependencies": [
       "Erdos708.joint_independent_laplace_product"
     ],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "35527b5d6cd568d32197fbaac8256556d3d38015",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49336562059/job/151819888620"
   }
 ]
