@@ -375,7 +375,7 @@ theorem profile_truncated_comparison (S : Finset ℕ) (M s : ℕ)
   have source (b : ℕ) (hb : b∈window 0 M) : f (g b)=L b := by
     have bp := (mem_Ioc.mp hb).1
     have bm := (mem_Ioc.mp hb).2
-    exact exactSmall (g b) (gp b bp) ((Nat.le_of_dvd bp (gd b)).trans bm) (gs b)
+    exact exactSmall (g b) (gp b bp) ((Nat.le_of_dvd bp (gd b)).trans (by simpa using bm)) (gs b)
   have err (b : ℕ) (bp : 0<b) :
       |L b-f (g b)|≤∑ m∈B, if m∣b then C m else 0 := by
     by_cases small : g b≤M
@@ -383,11 +383,11 @@ theorem profile_truncated_comparison (S : Finset ℕ) (M s : ℕ)
       exact sum_nonneg fun m _ => by split <;> first | exact C0 m | exact le_rfl
     have large : M<g b := lt_of_not_ge small
     obtain ⟨m,hm,_,mv⟩ := profile_boundary_extension S M (g b) 1
-      (gp b bp) (gs b) (one_dvd _) mp.le large
+      (gp b bp) (gs b) (one_dvd _) (by omega) large
     have one : (1:ℝ)≤∑ m∈B, if m∣b then 1 else 0 := by
       have h := single_le_sum
         (f:=fun m : ℕ => if m∣b then (1:ℝ) else 0)
-        (fun m _ => by split <;> norm_num) hm
+        (fun m _ => by change (0:ℝ) ≤ (if m∣b then 1 else 0); split <;> norm_num) hm
       simpa only [if_pos (mv.trans (gd b))] using h
     let W := fun m d : ℕ => if m∣b ∧ d∣m then |coeff d| else 0
     have point (d : ℕ) (hd : d∈D) :
@@ -398,7 +398,8 @@ theorem profile_truncated_comparison (S : Finset ℕ) (M s : ℕ)
         rw [if_pos dv]
         have h := single_le_sum (f:=fun m=>W m d)
           (fun m _ => by dsimp [W]; split <;> positivity) hm
-        simpa only [W,if_pos ⟨mv.trans (gd b),dm⟩] using h
+        have md : m∣b ∧ d∣m := ⟨mv.trans (gd b),dm⟩
+        simpa only [W,if_pos md] using h
       · rw [if_neg dv]
         exact sum_nonneg fun m _ => by dsimp [W]; split <;> positivity
     have h := sum_le_sum point
@@ -432,12 +433,20 @@ theorem profile_truncated_comparison (S : Finset ℕ) (M s : ℕ)
     rw [sum_comm]
     apply sum_congr rfl
     intro d hd
-    rw [sum_congr rfl (fun b hb => by rw [equiv b d (pos b hb) hd]),← sum_filter]
+    have eq : (∑ b∈J, if d∣g b then coeff d else 0) =
+        ∑ b∈J, if d∣b then coeff d else 0 := by
+      apply sum_congr rfl
+      intro b hb
+      by_cases dv : d∣b
+      · simp [dv,(equiv b d (pos b hb) hd).mpr dv]
+      · have nd : ¬d∣g b := fun h=>dv ((equiv b d (pos b hb) hd).mp h)
+        simp [dv,nd]
+    rw [eq,← sum_filter]
     simp [countLevel,mul_comm]
   have drift : |(∑ b∈window 0 M,L b)-(∑ b∈window s M,L b)| ≤
       ∑ d∈D, |coeff d| := by
-    rw [expand _ (fun b hb=>(mem_Ioc.mp hb).1),
-      expand _ (fun b hb=>Nat.zero_lt_of_lt (mem_Ioc.mp hb).1),← sum_sub_distrib]
+    rw [expand (window 0 M) (fun b hb=>(mem_Ioc.mp hb).1),
+      expand (window s M) (fun b hb=>Nat.zero_lt_of_lt (mem_Ioc.mp hb).1),← sum_sub_distrib]
     refine (abs_sum_le_sum_abs _ _).trans (sum_le_sum ?_)
     intro d hd
     have dp : 0<d := (mem_Icc.mp (mem_filter.mp hd).1).1
@@ -609,14 +618,14 @@ theorem profile_mobius_coefficients (S : Finset ℕ) (M : ℕ)
     ext d
     constructor
     · intro hd
-      exact Nat.mem_divisors.mpr ⟨(mem_filter.mp hd).2,vp.ne'⟩
-    · intro hd
       have dvd := Nat.dvd_of_mem_divisors hd
       refine mem_filter.mpr ⟨mem_filter.mpr ⟨mem_Icc.mpr
         ⟨Nat.pos_of_dvd_of_pos dvd vp,(Nat.le_of_dvd vp dvd).trans vm⟩,?_⟩,dvd⟩
       intro p hp
       obtain ⟨pp,pd,_⟩ := Nat.mem_primeFactors.mp hp
       exact vs (Nat.mem_primeFactors.mpr ⟨pp,pd.trans dvd,vp.ne'⟩)
+    · intro hd
+      exact Nat.mem_divisors.mpr ⟨(mem_filter.mp hd).2,vp.ne'⟩
 
 /-- Uniform finite discrepancy for any bounded observable of the actual
 prime-exponent profiles. The right side depends on smooth divisors and
