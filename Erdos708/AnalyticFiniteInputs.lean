@@ -1746,5 +1746,85 @@ theorem slow_retained_saturation (A D F : Finset ℕ) (r M U : ℕ) (ell : ℝ) 
     · exact (cost p pq).1
     · exact le_rfl
 
+/-- §3, the discarded external-square rows in the canonical source. -/
+theorem slow_external_square_count (U M : ℕ) (up : 0 < U) :
+    (((window 0 M).filter (fun a => ∃ p ∈ primesTo M, U < p ∧ p^2 ∣ a)).card:ℝ)
+      ≤ (M:ℝ)/U := by
+  classical
+  let D := fun i : ℕ => (window 0 M).filter (fun a => (U+i+1)^2 ∣ a)
+  have sub : (window 0 M).filter (fun a => ∃ p ∈ primesTo M, U < p ∧ p^2 ∣ a) ⊆
+      (range M).biUnion D := by
+    intro a ha
+    obtain ⟨aw,p,pm,pu,pd⟩ := mem_filter.mp ha
+    have le := Nat.le_of_lt_succ (mem_range.mp (mem_filter.mp pm).1)
+    refine mem_biUnion.mpr ⟨p-U-1,mem_range.mpr (by omega),mem_filter.mpr ⟨aw,?_⟩⟩
+    rwa [show U+(p-U-1)+1 = p by omega]
+  let f := fun i : ℕ => (M:ℝ)/↑(U+i)
+  have bound (i : ℕ) : ((D i).card:ℝ) ≤ f i - f (i+1) := by
+    have pos : 0 < U+i+1 := by omega
+    have c : (D i).card = M/(U+i+1)^2 := by
+      change countLevel (window 0 M) ((U+i+1)^2) = _
+      rw [countLevel_window _ _ _ (pow_pos pos 2)]
+      simp
+    rw [c]
+    have h : (0:ℝ) < ↑(U+i) := by exact_mod_cast (show 0 < U+i by omega)
+    have b : ((M/(U+i+1)^2:ℕ):ℝ) ≤ (M:ℝ)/↑((U+i+1)^2) := by
+      apply (le_div_iff₀ (by positivity)).mpr
+      exact_mod_cast Nat.div_mul_le_self M ((U+i+1)^2)
+    refine b.trans ?_
+    dsimp only [f]
+    rw [← Nat.add_assoc U i 1, Nat.cast_pow, Nat.cast_add (U+i) 1, Nat.cast_one]
+    have g : (0:ℝ) < ↑(U+i)+1 := by linarith
+    field_simp <;> nlinarith [Nat.cast_nonneg (α:=ℝ) M]
+  calc
+    _ ≤ (((range M).biUnion D).card:ℝ) := Nat.cast_le.mpr (card_le_card sub)
+    _ ≤ ∑ i ∈ range M, ((D i).card:ℝ) := by
+      exact_mod_cast (card_biUnion_le : ((range M).biUnion D).card ≤ ∑ i ∈ range M, (D i).card)
+    _ ≤ ∑ i ∈ range M, (f i - f (i+1)) := sum_le_sum (fun i _ => bound i)
+    _ = f 0 - f M := by
+      rw [sum_sub_distrib]
+      have e := Finset.sum_range_sub f M
+      rw [sum_sub_distrib] at e
+      linarith
+    _ ≤ (M:ℝ)/U := by
+      have fm : 0 ≤ f M := by dsimp [f]; positivity
+      simpa [f] using sub_le_self (f 0) fm
+
+/-- §3, full price lost on the external-square exception, by subset entropy. -/
+theorem slow_external_square_price (M U r : ℕ) (A P : Finset ℕ) (w : ℕ → ℕ → ℝ)
+    (up : 0 < U) (mp : 0 < M) (primes : ∀ p ∈ P, p.Prime)
+    (size : P.card ≤ M) (zero : ∀ p ∈ P, w p 0 = 0)
+    (mono : ∀ p ∈ P, Monotone (w p)) (cap : ∀ p ∈ P, ∀ j, w p j ≤ 1)
+    (bank : A ⊆ window 0 M) (half : 2*A.card ≤ M)
+    (good : 0 ≤ objective A (window r M) (cappedLoad P w)) :
+    (∑ a ∈ A.filter (fun a => ∃ p ∈ primesTo M, U < p ∧ p^2 ∣ a), cappedLoad P w a) ≤
+      (M:ℝ)/U * (Real.exp 1*8 + Real.log U + 1) := by
+  let C := A.filter (fun a => ∃ p ∈ primesTo M, U < p ∧ p^2 ∣ a)
+  have ur : (0:ℝ) < U := by exact_mod_cast up
+  have mr : (0:ℝ) < M := by exact_mod_cast mp
+  have lu : 0 ≤ Real.log U := Real.log_nonneg (by exact_mod_cast up)
+  have cb : (C.card:ℝ) ≤ (M:ℝ)/U := by
+    refine le_trans (Nat.cast_le.mpr (card_le_card ?_)) (slow_external_square_count U M up)
+    intro a ha
+    exact mem_filter.mpr ⟨bank (mem_filter.mp ha).1,(mem_filter.mp ha).2⟩
+  change (∑ a ∈ C, cappedLoad P w a) ≤ _
+  rcases C.eq_empty_or_nonempty with ce|cn
+  · rw [ce,sum_empty]
+    positivity
+  have ent := (capped_mean_and_entropy M M r A P w mp le_rfl primes size zero mono
+    cap bank half good).2 C ((filter_subset _ _).trans bank) cn
+  have cr : (0:ℝ) < C.card := by exact_mod_cast card_pos.mpr cn
+  have err := mul_le_mul_of_nonneg_right
+    (Real.log_le_sub_one_of_pos (div_pos (div_pos mr ur) cr)) cr.le
+  rw [sub_mul, div_mul_cancel₀ _ cr.ne'] at err
+  have eq : Real.log (Real.exp (Real.exp 1*8)*M/C.card) =
+      Real.exp 1*8 + Real.log U + Real.log ((M:ℝ)/U/C.card) := by
+    rw [Real.log_div (by positivity) cr.ne', Real.log_mul (Real.exp_pos _).ne' mr.ne',
+      Real.log_exp, Real.log_div (by positivity) cr.ne', Real.log_div mr.ne' ur.ne']
+    ring
+  rw [eq] at ent
+  have cost := mul_le_mul_of_nonneg_right cb (show 0 ≤ Real.exp 1*8 + Real.log U by positivity)
+  linarith only [ent,err,cost,cr]
+
 end
 end Erdos708

@@ -11623,5 +11623,28 @@
       "Erdos708.slow_entropy_penalty_budget"
     ],
     "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_external_square_count",
+    "lean_file": "Erdos708/AnalyticFiniteInputs.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§3, external-square exceptional set in the source",
+    "statement": "theorem slow_external_square_count (U M : ℕ) (up : 0 < U) :\n    (((window 0 M).filter (fun a => ∃ p ∈ primesTo M, U < p ∧ p^2 ∣ a)).card:ℝ)\n      ≤ (M:ℝ)/U",
+    "dependencies": [
+      "Erdos708.countLevel_window"
+    ],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_external_square_price",
+    "lean_file": "Erdos708/AnalyticFiniteInputs.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§3, total discarded price for external squares",
+    "statement": "theorem slow_external_square_price (M U r : ℕ) (A P : Finset ℕ) (w : ℕ → ℕ → ℝ)\n    (up : 0 < U) (mp : 0 < M) (primes : ∀ p ∈ P, p.Prime)\n    (size : P.card ≤ M) (zero : ∀ p ∈ P, w p 0 = 0)\n    (mono : ∀ p ∈ P, Monotone (w p)) (cap : ∀ p ∈ P, ∀ j, w p j ≤ 1)\n    (bank : A ⊆ window 0 M) (half : 2*A.card ≤ M)\n    (good : 0 ≤ objective A (window r M) (cappedLoad P w)) :\n    (∑ a ∈ A.filter (fun a => ∃ p ∈ primesTo M, U < p ∧ p^2 ∣ a), cappedLoad P w a) ≤\n      (M:ℝ)/U * (Real.exp 1*8 + Real.log U + 1)",
+    "dependencies": [
+      "Erdos708.slow_external_square_count",
+      "Erdos708.capped_mean_and_entropy"
+    ],
+    "status": "PENDING CI"
   }
 ]
