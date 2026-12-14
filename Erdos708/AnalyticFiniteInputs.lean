@@ -2183,5 +2183,124 @@ theorem slow_small_pool_hinge (s M k : ℕ) (Q P : Finset ℕ) (z : ℕ → ℝ)
   change F s k - F s (k+1) ≤ _ at tot
   linarith only [a,(div_le_iff₀ mr).mp u,(shift k).1,(shift (k+1)).2,tot]
 
+/-- §4. Stop a price band at its first reciprocal-mass crossing.
+Every unselected prime is larger than every member of the pool. -/
+theorem slow_initial_prime_pool (P : Finset ℕ) (X t : ℝ)
+    (xp : 0 < X) (tp : 0 < t) (above : ∀ p ∈ P, X < (p:ℝ)) :
+    ∃ Q : Finset ℕ, Q ⊆ P ∧ reciprocalMass Q ≤ t + 1/X ∧
+      (t ≤ reciprocalMass P → t ≤ reciprocalMass Q) ∧
+      (∀ p ∈ P, p ∉ Q → t ≤ reciprocalMass Q ∧ ∀ q ∈ Q, q < p) := by
+  classical
+  by_cases hit : t ≤ reciprocalMass P
+  · have ne : P.Nonempty := by
+      by_contra h
+      rw [not_nonempty_iff_eq_empty.mp h] at hit
+      simp [reciprocalMass] at hit
+      exact (not_le_of_gt tp) hit
+    let B := fun n : ℕ => P.filter (fun p => p ≤ n)
+    have ex : ∃ n : ℕ, t ≤ reciprocalMass (B n) := by
+      refine ⟨P.max' ne,?_⟩
+      have eq : B (P.max' ne) = P := by
+        ext p
+        exact ⟨fun h => (mem_filter.mp h).1,fun hp => mem_filter.mpr ⟨hp,le_max' P p hp⟩⟩
+      rwa [eq]
+    let n := Nat.find ex
+    have crosses : t ≤ reciprocalMass (B n) := Nat.find_spec ex
+    let A := P.filter (fun p => p < n)
+    have below : reciprocalMass A < t := by
+      by_cases nz : n = 0
+      · have ae : A = ∅ := by ext p; simp [A,nz]
+        rw [ae]; simpa [reciprocalMass] using tp
+      have eq : B (n-1) = A := by
+        ext p
+        simp only [A,B,mem_filter]
+        exact and_congr_right (fun _ => by omega)
+      by_contra! h
+      have impossible : n ≤ n-1 := Nat.find_min' ex (show t ≤ reciprocalMass (B (n-1)) by rwa [eq])
+      omega
+    refine ⟨B n, filter_subset _ _, ?_, fun _ => crosses, ?_⟩
+    · by_cases hn : n ∈ P
+      · have eq : B n = insert n A := by
+          ext p
+          simp only [B,A,mem_filter,mem_insert]
+          constructor
+          · rintro ⟨hp,le⟩
+            rcases lt_or_eq_of_le le with lt|eq
+            · exact Or.inr ⟨hp,lt⟩
+            · exact Or.inl eq
+          · rintro (rfl|⟨hp,lt⟩)
+            · exact ⟨hn,le_rfl⟩
+            · exact ⟨hp,lt.le⟩
+        have no : n ∉ A := by simp [A]
+        have e : reciprocalMass (B n) = 1/(n:ℝ) + reciprocalMass A := by
+          simp only [eq,reciprocalMass,sum_insert no]
+        rw [e,add_comm (1/(n:ℝ))]
+        exact add_le_add below.le (one_div_le_one_div_of_le xp (above n hn).le)
+      · have eq : B n = A := by
+          ext p
+          simp only [B,A,mem_filter]
+          constructor
+          · rintro ⟨hp,le⟩
+            exact ⟨hp,lt_of_le_of_ne le (fun e => hn (e ▸ hp))⟩
+          · exact fun h => ⟨h.1,h.2.le⟩
+        rw [eq]
+        exact below.le.trans (le_add_of_nonneg_right (by positivity))
+    · intro p hp out
+      have np : n < p := lt_of_not_ge (fun le => out (mem_filter.mpr ⟨hp,le⟩))
+      exact ⟨crosses,fun q hq => lt_of_le_of_lt (mem_filter.mp hq).2 np⟩
+  · exact ⟨P,(fun _ hp => hp),(le_of_not_ge hit).trans (le_add_of_nonneg_right (by positivity)),
+      fun h => h,fun p hp out => (out hp).elim⟩
+
+/-- §4. If the small significant part reaches the proposed mass t, the
+actual target penalty forces this numerical inequality. The source bank
+is the full A, without a separate assumption on the target penalty. -/
+theorem slow_small_pool_entropy (s M k : ℕ) (A : Finset ℕ) (z : ℕ → ℝ)
+    (U P₀ κ t : ℝ) (mp : 0 < M) (up : 0 < U) (p0 : 0 ≤ P₀) (tp : 0 < t)
+    (price : ∀ p ∈ primesTo M, 0 ≤ z p ∧ z p ≤ 1)
+    (bank : A ⊆ window 0 M) (half : 2*A.card ≤ M) (ne : A.Nonempty)
+    (high : 2 ≤ (k:ℝ)*κ) (room : (k:ℝ)*(1/U) ≤ t)
+    (good : 0 ≤ objective A (window s M) (cappedLoad (primesTo M)
+      (fun p j => min (z p * (j:ℝ)) 1)))
+    (hit : t ≤ reciprocalMass ((primesTo M).filter
+      (fun p : ℕ => U < (p:ℝ) ∧ (p:ℝ) ≤ P₀ ∧ κ < z p))) :
+    (M:ℝ)*((t-k*(1/U))^k - (t+1/U)^(k+1)) - P₀^k - P₀^(k+1) ≤
+      (k.factorial:ℝ)*((A.card:ℝ)*(Real.exp 1*8+Real.log ((M:ℝ)/A.card))) := by
+  let S := (primesTo M).filter (fun p : ℕ => U < (p:ℝ) ∧ (p:ℝ) ≤ P₀ ∧ κ < z p)
+  obtain ⟨Q,sub,upper,lower,_⟩ := slow_initial_prime_pool S U t up tp
+    (fun p hp => (mem_filter.mp hp).2.1)
+  have incl : Q ⊆ primesTo M := sub.trans (filter_subset _ _)
+  have pr : ∀ p ∈ primesTo M, p.Prime := fun p hp => (mem_filter.mp hp).2
+  have card : (Q.card:ℝ) ≤ P₀ := by
+    have inc : Q ⊆ Icc 1 ⌊P₀⌋₊ := by
+      intro p hp
+      exact mem_Icc.mpr ⟨(pr p (incl hp)).pos,Nat.le_floor (mem_filter.mp (sub hp)).2.2.1⟩
+    have c := card_le_card inc
+    simp at c
+    exact (Nat.cast_le.mpr c).trans (Nat.floor_le p0)
+  have step := slow_small_pool_hinge s M k Q (primesTo M) z κ (t-k*(1/U)) (1/U)
+    mp (fun p hp => pr p (incl hp)) incl price
+    (fun p hp => (mem_filter.mp (sub hp)).2.2.2.le) high (sub_nonneg.mpr room)
+    (by positivity) (fun p hp => one_div_le_one_div_of_le up (mem_filter.mp (sub hp)).2.1.le)
+    (by rw [sub_add_cancel]; exact lower hit)
+  dsimp only at step
+  have size : (primesTo M).card ≤ M := by
+    have inc : primesTo M ⊆ Icc 1 M := by
+      intro p hp
+      exact mem_Icc.mpr ⟨(pr p hp).pos,Nat.le_of_lt_succ (mem_range.mp (mem_filter.mp hp).1)⟩
+    simpa using card_le_card inc
+  have ent := slow_entropy_penalty_budget M M s A (primesTo M)
+    (fun p j => min (z p * (j:ℝ)) 1) mp le_rfl pr size (by intro p _; simp)
+    (by
+      intro p hp i j ij
+      exact min_le_min (mul_le_mul_of_nonneg_left (Nat.cast_le.mpr ij) (price p hp).1) le_rfl)
+    (fun _ _ _ => min_le_right _ _) bank half ne good
+  have mass : 0 ≤ reciprocalMass Q := sum_nonneg (fun _ _ => by positivity)
+  have loss := pow_le_pow_left₀ mass upper (k+1)
+  refine le_trans ?_ (step.trans (mul_le_mul_of_nonneg_left ent (Nat.cast_nonneg _)))
+  exact sub_le_sub (sub_le_sub
+    (mul_le_mul_of_nonneg_left (sub_le_sub_left loss _) (Nat.cast_nonneg _))
+    (pow_le_pow_left₀ (Nat.cast_nonneg _) card k))
+    (pow_le_pow_left₀ (Nat.cast_nonneg _) card (k+1))
+
 end
 end Erdos708

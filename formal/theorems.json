@@ -11917,5 +11917,27 @@
     ],
     "commit": "4895dd7f2f705362c1b7727c49783252b0c986d6",
     "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49384070841"
+  },
+  {
+    "id": "Erdos708.slow_initial_prime_pool",
+    "lean_file": "Erdos708/AnalyticFiniteInputs.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§4, first reciprocal-mass crossing in increasing prime order",
+    "statement": "theorem slow_initial_prime_pool (P : Finset ℕ) (X t : ℝ)\n    (xp : 0 < X) (tp : 0 < t) (above : ∀ p ∈ P, X < (p:ℝ)) :\n    ∃ Q : Finset ℕ, Q ⊆ P ∧ reciprocalMass Q ≤ t + 1/X ∧\n      (t ≤ reciprocalMass P → t ≤ reciprocalMass Q) ∧\n      (∀ p ∈ P, p ∉ Q → t ≤ reciprocalMass Q ∧ ∀ q ∈ Q, q < p)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_small_pool_entropy",
+    "lean_file": "Erdos708/AnalyticFiniteInputs.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§4, actual small significant pool against full-source entropy",
+    "statement": "theorem slow_small_pool_entropy (s M k : ℕ) (A : Finset ℕ) (z : ℕ → ℝ)\n    (U P₀ κ t : ℝ) (mp : 0 < M) (up : 0 < U) (p0 : 0 ≤ P₀) (tp : 0 < t)\n    (price : ∀ p ∈ primesTo M, 0 ≤ z p ∧ z p ≤ 1)\n    (bank : A ⊆ window 0 M) (half : 2*A.card ≤ M) (ne : A.Nonempty)\n    (high : 2 ≤ (k:ℝ)*κ) (room : (k:ℝ)*(1/U) ≤ t)\n    (good : 0 ≤ objective A (window s M) (cappedLoad (primesTo M)\n      (fun p j => min (z p * (j:ℝ)) 1)))\n    (hit : t ≤ reciprocalMass ((primesTo M).filter\n      (fun p : ℕ => U < (p:ℝ) ∧ (p:ℝ) ≤ P₀ ∧ κ < z p))) :\n    (M:ℝ)*((t-k*(1/U))^k - (t+1/U)^(k+1)) - P₀^k - P₀^(k+1) ≤\n      (k.factorial:ℝ)*((A.card:ℝ)*(Real.exp 1*8+Real.log ((M:ℝ)/A.card)))",
+    "dependencies": [
+      "Erdos708.slow_initial_prime_pool",
+      "Erdos708.slow_small_pool_hinge",
+      "Erdos708.slow_entropy_penalty_budget"
+    ],
+    "status": "PENDING CI"
   }
 ]
