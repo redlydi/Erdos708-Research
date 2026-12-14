@@ -49,7 +49,7 @@ private theorem avoidance_union_bound {E Ω : Type*} [DecidableEq Ω]
       · exact False.elim ((mem_filter.mp hw).2 j hu bj)
       · exact mem_biUnion.mpr ⟨j,hv,mem_filter.mpr ⟨hw,bj⟩⟩
   exact (card_le_card sub).trans ((card_union_le _ _).trans
-    (Nat.add_le_add_left (card_biUnion_le _ _) _))
+    (Nat.add_le_add_left card_biUnion_le _))
 
 set_option maxHeartbeats 800000 in
 /-- Finite asymmetric local lemma, with the sum-of-neighbor-risks
