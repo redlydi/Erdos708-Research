@@ -315,8 +315,7 @@ theorem independent_assignment_obstruction :
     dsimp [T]
     rw [de]
     push_cast
-    field_simp [xr.ne']
-    ring
+    field_simp [xr.ne'] <;> ring
   have x15 : (1:ℝ)≤(x:ℝ)^15 := one_le_pow₀ x1
   have x3 : (x:ℝ)≤(x:ℝ)^3 := by
     simpa using pow_le_pow_right₀ x1 (by decide : 1≤3)
@@ -376,7 +375,7 @@ theorem independent_assignment_obstruction :
     have den : (0:ℝ)<2*((M:ℝ)/d+1+N) := by positivity
     have denb : 2*((M:ℝ)/d+1+N)≤2*D*N := by dsimp [D]; nlinarith only [bank]
     have first := div_le_div_of_nonneg_left (sq_nonneg (N:ℝ)) den denb
-    have eq : (N:ℝ)^2/(2*D*N)=N/(2*D) := by field_simp [np.ne',Dp.ne']
+    have eq : (N:ℝ)^2/(2*D*N)=N/(2*D) := by field_simp [np.ne',Dp.ne'] <;> ring
     rw [eq] at first
     have x13 : (x:ℝ)≤(x:ℝ)^13 := by simpa using pow_le_pow_right₀ x1 (by decide : 1≤13)
     have h : (4:ℝ)*D*(H:ℝ)≤M := by
@@ -411,7 +410,8 @@ theorem independent_assignment_obstruction :
   have logn : 0≤Real.log M := Real.log_nonneg (by exact_mod_cast (show 1≤M by omega))
   have bbig : Real.log M/(20*Real.log 2)≤(B:ℝ)-1 := by
     apply (div_le_iff₀ (by positivity : 0<20*Real.log 2)).mpr
-    have kk : (k:ℝ)≤(B:ℝ)-1 := by dsimp [B]; push_cast; exact_mod_cast (show k≤2*k-1 by omega)
+    have be : (B:ℝ)=2*(k:ℝ) := by dsimp [B]; push_cast; ring
+    have kk : (k:ℝ)≤(B:ℝ)-1 := by linarith only [be,k2r]
     exact logM.trans (by nlinarith only [mul_le_mul_of_nonneg_right kk l2.le])
   have sparsity : (A.card:ℝ)≤ε*M := by
     have dge : (x:ℝ)≤d := by rw [de]; exact_mod_cast (Nat.le_pow (by decide : 0<2) : x≤x^2)
@@ -427,7 +427,8 @@ theorem independent_assignment_obstruction :
     calc
       _ ≤ (1/(160*D*Real.log 2))*(2*N)*Real.log M :=
         mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left an (by positivity)) logn
-      _ = (Real.log M/(20*Real.log 2))*(N/(4*D)) := by ring
+      _ = (Real.log M/(20*Real.log 2))*(N/(4*D)) := by
+        field_simp [Dp.ne',l2.ne'] <;> ring
       _ ≤ ((B:ℝ)-1)*(N/(4*D)) := mul_le_mul_of_nonneg_right bbig (by positivity)
       _ ≤ _ := er
   refine ⟨k,?_⟩
