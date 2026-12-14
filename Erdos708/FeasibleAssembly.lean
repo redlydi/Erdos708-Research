@@ -48,11 +48,13 @@ theorem feasible_core_normalization (P : Finset ℕ) (x w : ℕ → ℝ) (s : �
     have bp : 0≤B.sum b := sum_nonneg fun i _=>bn i
     by_cases h : B.sum b=0
     · rw [decomp,h,zero_add,show s+d*B.sum v-1=d*(B.sum v-1) by dsimp [d]; ring]
-      exact (mul_max_of_nonneg _ _ dp.le).symm.trans (by simp)
+      by_cases h : 0≤B.sum v-1
+      · rw [max_eq_left h,max_eq_left (mul_nonneg dp.le h)]
+      · have h' : B.sum v-1≤0 := le_of_not_ge h
+        rw [max_eq_right h',max_eq_right (mul_nonpos_of_nonneg_of_nonpos dp.le h'),mul_zero]
     · obtain ⟨i,hi,ne⟩ := exists_ne_zero_of_sum_ne_zero h
       have iw : d<w i := by
-        by_contra! e
-        exact ne (max_eq_right (sub_nonpos.mpr e))
+        exact lt_of_not_ge (fun e=>ne (max_eq_right (sub_nonpos.mpr e)))
       have iv : v i=1 := min_eq_right ((le_div_iff₀ dp).mpr (by linarith))
       have vs : 1≤B.sum v := by
         rw [← iv]
@@ -91,7 +93,7 @@ theorem feasible_core_normalization (P : Finset ℕ) (x w : ℕ → ℝ) (s : �
     · exact supp D h
     · have jn : j D≠0 := by simpa [g,not_not.mp h] using nz
       obtain ⟨i,hi,ne⟩ := exists_ne_zero_of_sum_ne_zero jn
-      have e : D={i} := by by_contra h; exact ne (if_neg h)
+      have e : D={i} := Classical.byContradiction fun e=>ne (if_neg e)
       rw [e]
       exact ⟨by simp,singleton_subset_iff.mpr hi,by simpa using (xp i hi).2⟩
   have gu (B : Finset ℕ) (hb : B⊆P) : booleanValue g B≤max (s+B.sum w-1) 0 := by
@@ -185,17 +187,17 @@ theorem feasible_probability_duality (P : Finset ℕ) (K : Finset (Finset ℕ))
         · have ne : B≠∅ := fun h=>dn.ne_empty (subset_empty.mp (h ▸ sub))
           simp [n,sub,ne]
         · simp [sub]
-      exact (sum_congr rfl fun B _=>h B).trans (by simp [div_eq_mul_inv,← sum_mul])
+      exact (sum_congr rfl fun B _=>h B).trans (by rw [Finset.sum_div])
     · intro f f0
       have h (B : Finset ℕ) : n B*f B=(m B*f B)/T := by
         by_cases e : B=∅ <;> simp [n,e,f0,div_eq_mul_inv,mul_assoc,mul_left_comm,mul_comm]
       exact (sum_congr rfl fun B _=>h B).trans (by simp [div_eq_mul_inv,← sum_mul])
   constructor
-  · intro h μ ν mp np mt nt match
+  · intro h μ ν mp np mt nt mom
     apply h μ ν mp np
     intro D hd
-    simpa [M,mul_ite,mul_one,mul_zero] using match D (mem_filter.mp hd).1 (mem_filter.mp hd).2
-  · intro h μ ν mp np match
+    simpa [M,mul_ite,mul_one,mul_zero] using mom D (mem_filter.mp hd).1 (mem_filter.mp hd).2
+  · intro h μ ν mp np mom
     let A := ∑ B∈K,μ B
     let B := ∑ B∈P.powerset,ν B
     let T := 1+A+B
@@ -220,7 +222,7 @@ theorem feasible_probability_duality (P : Finset ℕ) (K : Finset (Finset ℕ))
       rw [show (∑ X∈K,if D⊆X then m X else 0)=(∑ X∈K,if D⊆X then μ X else 0)/T from mm D dn,
         show (∑ X∈P.powerset,if D⊆X then n X else 0)=(∑ X∈P.powerset,if D⊆X then ν X else 0)/T from nm D dn]
       congr 1
-      simpa [M,mul_ite,mul_one,mul_zero] using match D (mem_filter.mpr ⟨hd,dn⟩)
+      simpa [M,mul_ite,mul_one,mul_zero] using mom D (mem_filter.mpr ⟨hd,dn⟩)
     have e := h m n mn nn mt nt eq
     rw [show (∑ X∈K,m X*L X)=(∑ X∈K,μ X*L X)/T from ml L l0,
       show (∑ X∈P.powerset,n X*U X)=(∑ X∈P.powerset,ν X*U X)/T from nu U u0] at e

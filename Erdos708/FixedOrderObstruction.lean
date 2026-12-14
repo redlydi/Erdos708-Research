@@ -36,7 +36,7 @@ private theorem bernoulli_cap_one (P : Finset ℕ) (u : ℝ) :
       1-(1-u)^P.card := by
   classical
   let f := fun B : Finset ℕ=>jointBernoulliMass P (fun _=>u) B
-  have e (B : Finset ℕ) : f B*min (B.card:ℝ) 1=if B=∅ then 0 else f B := by
+  have e (B : Finset ℕ) : f B*min (B.card:ℝ) 1=if B≠∅ then f B else 0 := by
     by_cases h : B=∅
     · simp [h]
     · have n : (1:ℝ)≤B.card := by
@@ -198,7 +198,8 @@ theorem arbitrary_order_moment_obstruction (k : ℕ) (kp : 1≤k) :
           rw [Real.exp_neg,← one_div]
           exact one_div_le_one_div_of_le (by norm_num) (by linarith only [Real.add_one_le_exp (1:ℝ)])
     have bd := bernoulli_cap_one P t
-    change (∑ B∈P.powerset,law t B*min (B.card:ℝ) 1)=1-(1-t)^N at bd
+    have pc : P.card=N := card_range N
+    rw [pc] at bd
     have le : (∑ B∈P.powerset,law t B*min (B.card:ℝ) 1)≤
         ∑ B∈P.powerset,n B*min (B.card:ℝ) 1 := by
       apply sum_le_sum
@@ -220,7 +221,12 @@ theorem arbitrary_order_moment_obstruction (k : ℕ) (kp : 1≤k) :
   · simp only [ν,div_eq_mul_inv,← sum_mul]
     exact mul_inv_cancel₀ zp.ne'
   · intro D ds dc
-    simp only [μ,ν,div_eq_mul_inv,← ite_mul_zero,← sum_mul,inc D ds dc]
+    have eq (g : Finset ℕ→ℝ) (B : Finset ℕ) :
+        (if D⊆B then g B/z else 0)=(if D⊆B then g B else 0)/z := by
+      by_cases h : D⊆B <;> simp [h]
+    change (∑ B∈P.powerset,if D⊆B then m B/z else 0)=
+      ∑ B∈P.powerset,if D⊆B then n B/z else 0
+    simp_rw [eq,Finset.sum_div,inc D ds dc]
   · intro B bs
     have h : (B.card:ℝ)≤P.card := Nat.cast_le.mpr (card_le_card bs)
     have pn : (0:ℝ)<P.card := by simpa [P] using (show (0:ℝ)<N by exact_mod_cast Np)
@@ -229,7 +235,15 @@ theorem arbitrary_order_moment_obstruction (k : ℕ) (kp : 1≤k) :
   · have h : (∑ B∈P.powerset,m B*min (B.card:ℝ) 2)<
         ∑ B∈P.powerset,n B*min (B.card:ℝ) 1 := by linarith only [smallCap,bigCap]
     have e := div_lt_div_of_pos_right h zp
-    simpa only [μ,ν,div_eq_mul_inv,sum_mul,mul_assoc,mul_left_comm,mul_comm] using e
+    have eq (g : Finset ℕ→ℝ) (c : ℝ) :
+        (∑ B∈P.powerset,g B/z*min (B.card:ℝ) c)=
+          (∑ B∈P.powerset,g B*min (B.card:ℝ) c)/z := by
+      rw [← Finset.sum_div]
+      exact sum_congr rfl fun B _=>by ring
+    change (∑ B∈P.powerset,m B/z*min (B.card:ℝ) 2)<
+      ∑ B∈P.powerset,n B/z*min (B.card:ℝ) 1
+    rw [eq,eq]
+    exact e
 
 end
 end Erdos708
