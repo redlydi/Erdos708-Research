@@ -641,3 +641,18 @@ CI #772 (49322765805) passed the full build and both forest correction roots wit
 CI #776 independent module audit confirms the original real lower-tail and polynomial-range consequences. Fix signed forest transfer errors in union coercions, explicit rank unfolding and integer cast injectivity. No statement changes.
 
 Growing Prime Factors §§2–6 is fully verified. CI #774 (49323077583) passed 635 roots; scoped forest CI (49324938061) passed the final signed-interval root with the permitted three axioms. 636/636 roots confirmed; 42 full, 38 partial, 3 conditional, 2 open groups. The two open research problems remain untouched. Full CI remains mandatory.
+
+## Anchor family transfer, §4 (8) and §§5–6
+
+Full Lean CI #49328414050 (https://github.com/redlydi/Erdos708-Research/actions/runs/49328414050) checked the three new roots on 856d8c82a58e01db364bf291bd561985fad61f75. CI #786 (49326311641) checked the original rooted payment. Each uses only propext, Classical.choice and Quot.sound.
+
+The previously conditional finite transfer row overlaps Theorem 4. The proof of anchor_exact_family_transfer supplies oneBank and longPair for the exact profile banks from the §3 witnesses. For a source row the witness is its quotient by hqd, with the active residual primes as T. The argument retains actual short intersections. The second version, anchor_family_floor_transfer, bounds each such intersection by the count of window multiples of hq times the lcm, including moduli larger than M. Integer division gives the floor in (8). Both versions clear the positive denominator and use arbitrary relative loss δ in (0,1), hence the squared factor (1−δ)². With no short pairs the error sum vanishes as in (7). This closes one coverage row without counting another independent theorem.
+
+For (10), saturation makes the actual hinge increment equal to the residual load. Profile uniqueness prevents duplicate charges. For (17), summing over eligible profile-root pairs counts each source incidence once. Both applications still need the expansion in Corollary 5, so §§3,5–9 remain partial.
+
+### Source review of the next groups
+
+* Moment projection §6 (18)–(19). The inverse estimate takes a transferred inequality as input. For (18), both signed certificates need the uniform two-sided rough count, the rank tail followed by the small-cutoff and large-M limits, and the separate saturated-profile transfer. The two alternatives use the same target hinge. They cannot be added.
+* REPORT §§2–4. The threshold N in semiprime_reserved_expansion only covers sufficiently long quotient windows. Theorem 2 calls the all-length G3 certificate described in §5, including the small cases below one million. The reported Python check cannot discharge this Lean obligation. Cycle deletion accounting, the repeated-factor family and composite-letter placement in §4 are also required.
+* Stage4 signed transfer §§2–5. After the finite comparison, Theorem 2 needs the exclusion of large primes in the pair count, the second moment and the negligible square contribution on the specified band. Theorem 3 uses a mixed two-heavy/one-light count with light mass 1/100 and a uniform bound over admissible projections.
+* Joint threshold duality §§4.1–4.2. The canonical fourth-order limit uses distinct divisors. Higher powers and the independent hinge limit remain separate. The mixed count here has light mass 1/100000, so the signed-transfer instance cannot simply be substituted. The strict comparison must still be assembled on the arithmetic bands.

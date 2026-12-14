@@ -345,11 +345,14 @@
       "id": "erdos708-anchor-family-transfer-3",
       "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
       "location": "§4 (8)",
-      "status": "CONDITIONALLY VERIFIED",
+      "status": "FORMALLY VERIFIED",
       "verified_declarations": [
-        "Erdos708.anchor_family_transfer_of_bank_bounds"
+        "Erdos708.anchor_family_transfer_of_bank_bounds",
+        "Erdos708.anchor_exact_family_transfer",
+        "Erdos708.countLevel_window_error",
+        "Erdos708.anchor_family_floor_transfer"
       ],
-      "remaining": "Assumes the single-bank lower bound and long-pair upper bound for the actual banks.",
+      "remaining": "",
       "blocker_families": []
     },
     {
@@ -382,7 +385,8 @@
         "Erdos708.selberg_real_short_window",
         "Erdos708.selberg_short_window_mertens",
         "Erdos708.anchor_conditional_sifted_tail",
-        "Erdos708.anchor_exact_family_transfer"
+        "Erdos708.anchor_exact_family_transfer",
+        "Erdos708.anchor_family_floor_transfer"
       ],
       "remaining": "",
       "blocker_families": []
@@ -402,9 +406,11 @@
         "Erdos708.anchor_sieve_asymptotic",
         "Erdos708.selberg_short_window_mertens",
         "Erdos708.anchor_rooted_family_payment",
-        "Erdos708.full_atom_common_root_lcm"
+        "Erdos708.full_atom_common_root_lcm",
+        "Erdos708.anchor_increment_family_payment",
+        "Erdos708.anchor_rooted_row_payment"
       ],
-      "remaining": "The exact conditional tail (5), short and long sieve estimates, actual family bank inequality, finite hypergraph capacity and bank-sum payment, convex split and pointwise residual bound are checked. Theorem 7 (15) is checked from (9), with the common-root size criterion (16). The growing-parameter asymptotic tail, full rooted-bank application and two-prime obstruction remain.",
+      "remaining": "Checked (5) up to the factorial bound, both sieve estimates, (8), the incremental payment (10) and rooted payments (15), (17) from expansion (9), criterion (16), finite hypergraph payments, convex split and residual bound. The growing-parameter tail, derivation of (9), arithmetic applications, localization and two-prime obstruction remain.",
       "blocker_families": [
         "short_uniform_sieve",
         "arithmetic_transport",
@@ -1220,9 +1226,27 @@
         "Erdos708.anchor_exact_profile_quotient",
         "Erdos708.selberg_pair_diagonal",
         "Erdos708.selberg_quadratic_diagonal",
-        "Erdos708.selberg_normalized_diagonal_value"
+        "Erdos708.selberg_normalized_diagonal_value",
+        "Erdos708.selberg_mobius_divisor_sum",
+        "Erdos708.selberg_mobius_interval_sum",
+        "Erdos708.selbergG_pos",
+        "Erdos708.selbergWeight_one",
+        "Erdos708.selbergWeight_abs_le",
+        "Erdos708.selbergWeight_inversion",
+        "Erdos708.selberg_explicit_quadratic_value",
+        "Erdos708.selberg_explicit_upper",
+        "Erdos708.selbergG_log_lower",
+        "Erdos708.selberg_uniform_short_window",
+        "Erdos708.prime_reciprocal_loglog_upper",
+        "Erdos708.prime_mertens_product_lower",
+        "Erdos708.selberg_real_short_window",
+        "Erdos708.selberg_short_window_mertens",
+        "Erdos708.anchor_conditional_sifted_tail",
+        "Erdos708.anchor_exact_family_transfer",
+        "Erdos708.anchor_family_floor_transfer",
+        "Erdos708.countLevel_window_error"
       ],
-      "next_goal": "Exact arithmetic profile quotient, pair-bank lcm identity, uniform floor error, finite Selberg square upper bound and full quadratic diagonalization with normalized value verified. Explicit Möbius inversion of the weights and logarithmic lower bound for the normalizer remain, then upper sieve (2) and Theorem 4."
+      "next_goal": "Theorem 4 is checked. Corollary 5 (9) in the separate localization group still requires the growing-parameter tail."
     },
     {
       "id": "slow-density",

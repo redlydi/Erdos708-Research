@@ -510,11 +510,14 @@
     "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
     "location": "§4 (8)",
     "result": "Finite transfer from single and pair counts",
-    "status": "CONDITIONALLY VERIFIED",
+    "status": "FORMALLY VERIFIED",
     "declarations": [
-      "Erdos708.anchor_family_transfer_of_bank_bounds"
+      "Erdos708.anchor_family_transfer_of_bank_bounds",
+      "Erdos708.anchor_exact_family_transfer",
+      "Erdos708.countLevel_window_error",
+      "Erdos708.anchor_family_floor_transfer"
     ],
-    "limitations": "Assumes the single-bank lower bound and long-pair upper bound for the actual banks."
+    "limitations": ""
   },
   {
     "id": "erdos708-anchor-family-transfer-4",
@@ -547,7 +550,8 @@
       "Erdos708.selberg_real_short_window",
       "Erdos708.selberg_short_window_mertens",
       "Erdos708.anchor_conditional_sifted_tail",
-      "Erdos708.anchor_exact_family_transfer"
+      "Erdos708.anchor_exact_family_transfer",
+      "Erdos708.anchor_family_floor_transfer"
     ],
     "limitations": ""
   },
@@ -567,9 +571,11 @@
       "Erdos708.anchor_sieve_asymptotic",
       "Erdos708.selberg_short_window_mertens",
       "Erdos708.anchor_rooted_family_payment",
-      "Erdos708.full_atom_common_root_lcm"
+      "Erdos708.full_atom_common_root_lcm",
+      "Erdos708.anchor_increment_family_payment",
+      "Erdos708.anchor_rooted_row_payment"
     ],
-    "limitations": "The exact conditional tail (5), short and long sieve estimates, actual family bank inequality, finite hypergraph capacity and bank-sum payment, convex split and pointwise residual bound are checked. Theorem 7 (15) is checked from (9), with the common-root size criterion (16). The growing-parameter asymptotic tail, full rooted-bank application and two-prime obstruction remain."
+    "limitations": "Checked (5) up to the factorial bound, both sieve estimates, (8), the incremental payment (10) and rooted payments (15), (17) from expansion (9), criterion (16), finite hypergraph payments, convex split and residual bound. The growing-parameter tail, derivation of (9), arithmetic applications, localization and two-prime obstruction remain."
   },
   {
     "id": "erdos708-capped-prime-power-atoms-1",
