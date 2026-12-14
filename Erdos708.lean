@@ -166,3 +166,4 @@ import Erdos708.PrimeRankCover
 import Erdos708.GrowingRankCover
 
 import Erdos708.RankWeightedSums
+import Erdos708.GrowingRankExceptions

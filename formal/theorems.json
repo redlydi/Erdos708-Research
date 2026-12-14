@@ -10916,5 +10916,17 @@
     ],
     "commit": "884bceac30df024b4ac964e94db83dfdce019de7",
     "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49311285408"
+  },
+  {
+    "id": "Erdos708.signedTau_le_growing_rank_exceptions",
+    "lean_file": "Erdos708/GrowingRankExceptions.lean",
+    "source": "reports/01-coverings/growing-prime-factors.md",
+    "location": "§5 Theorem 2, signed exact finite exceptional-row bound",
+    "statement": "theorem signedTau_le_growing_rank_exceptions :\n    ∀ᶠ M : ℕ in atTop, ∀ (A G : Finset ℕ) (x : ℤ),\n      G⊆A → G.Nonempty →\n      (∀ a∈A,2≤a ∧ a≤M) →\n      (∀ a∈G,(a.primeFactorsList.length:ℝ)≤(12/25:ℝ)*log (log (M:ℝ))) →\n      3*A.card<M →\n      2*exceptionalRankD M (3*A.card)*(A\\G).card≤A.card →\n      signedTau A (signedWindow x M)≤\n        2*G.card-1+(2*exceptionalRankD M (3*A.card)-1)*(A\\G).card",
+    "dependencies": [],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
   }
 ]
