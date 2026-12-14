@@ -10238,5 +10238,45 @@
     "axioms": [],
     "commit": null,
     "ci_run": null
+  },
+  {
+    "id": "Erdos708.profile_euler_subpower",
+    "lean_file": "Erdos708/ProfileGrowth.lean",
+    "source": "reports/01-coverings/erdos708-interval-transport.md",
+    "location": "§5 Theorem 5, uniform subpower estimates",
+    "statement": "theorem profile_euler_subpower (B σ δ : ℝ)\n    (Bp : 0<B) (sp : 0<σ) (s1 : σ<1) (gap : B*(1-σ)<1) (dp : 0<δ) :\n    ∀ᶠ M : ℕ in atTop, ∀ S : Finset ℕ, (∀ p∈S,p.Prime) →\n      (S.card:ℝ)≤(log (M:ℝ))^B →\n      (∏ p∈S,(1-(p:ℝ)^(-σ))⁻¹)≤(M:ℝ)^δ",
+    "dependencies": [
+      "Erdos708.prime_log_estimate"
+    ],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
+  },
+  {
+    "id": "Erdos708.profile_divisor_subpower",
+    "lean_file": "Erdos708/ProfileGrowth.lean",
+    "source": "reports/01-coverings/erdos708-interval-transport.md",
+    "location": "§5 Theorem 5, uniform subpower estimates",
+    "statement": "theorem profile_divisor_subpower (ε : ℝ) (ep : 0<ε) :\n    ∀ᶠ M : ℕ in atTop, ∀ d : ℕ, 0<d → d≤M →\n      (d.divisors.card:ℝ)≤(M:ℝ)^ε",
+    "dependencies": [
+      "Erdos708.divisor_count_power_bound"
+    ],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
+  },
+  {
+    "id": "Erdos708.profile_log_subpower",
+    "lean_file": "Erdos708/ProfileGrowth.lean",
+    "source": "reports/01-coverings/erdos708-interval-transport.md",
+    "location": "§5 Theorem 5, uniform subpower estimates",
+    "statement": "theorem profile_log_subpower (B ε : ℝ) (ep : 0<ε) :\n    ∀ᶠ M : ℕ in atTop, (log (M:ℝ))^B≤(M:ℝ)^ε",
+    "dependencies": [],
+    "status": "UNVERIFIED",
+    "axioms": [],
+    "commit": null,
+    "ci_run": null
   }
 ]

@@ -861,7 +861,10 @@
         "Erdos708.profile_mobius_coefficients",
         "Erdos708.profile_observable_discrepancy",
         "Erdos708.interval_profile_histogram_bound",
-        "Erdos708.interval_profile_loss_smooth_bound"
+        "Erdos708.interval_profile_loss_smooth_bound",
+        "Erdos708.profile_euler_subpower",
+        "Erdos708.profile_divisor_subpower",
+        "Erdos708.profile_log_subpower"
       ],
       "shared_blockers": [
         "finite_combinatorial_assembly"

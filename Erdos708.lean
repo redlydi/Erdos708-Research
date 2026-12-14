@@ -155,3 +155,5 @@ import Erdos708.CofactorBound
 import Erdos708.ProgressionCover
 import Erdos708.ProfileMatching
 import Erdos708.ObstructionTransport
+
+import Erdos708.ProfileGrowth
