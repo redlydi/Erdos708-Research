@@ -14,7 +14,8 @@ theorem prime_square_clusters (ell : ℕ) :
     ∃ P : Finset ℕ, P.card = ell ∧ (∀ p ∈ P, p.Prime) ∧
       ∀ p ∈ P, ∀ q ∈ P, q^2 < 2*p^2 := by
   classical
-  by_contra! no
+  apply Classical.byContradiction
+  intro no
   let key := fun p : Nat.Primes => Nat.log 2 ((p.val)^3)
   let dyad := fun p : Nat.Primes => Nat.log 2 p.val
   have keyRange (p : Nat.Primes) : 3*dyad p ≤ key p ∧ key p < 3*dyad p+3 := by
@@ -64,7 +65,7 @@ theorem prime_square_clusters (ell : ℕ) :
       have eq : 2*a.val^2*a.val=2*a.val^3 := by ring
       rw [eq] at prod
       omega
-    exact no P pc pp close
+    exact no ⟨P,pc,pp,close⟩
   have dyadCard (S : Finset Nat.Primes) (k : ℕ) :
       (S.filter (fun p => dyad p=k)).card ≤ 3*ell := by
     let T := S.filter (fun p => dyad p=k)
