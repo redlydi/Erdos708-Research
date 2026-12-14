@@ -1,5 +1,6 @@
 import Erdos708.ArithmeticMoments
 import Erdos708.PrimeLog
+import Erdos708.CappedMoments
 import Erdos708.RemainingFiniteTransfer
 
 namespace Erdos708
@@ -683,8 +684,9 @@ theorem slow_prime_interval_reciprocal (P : Finset ℕ) (L M : ℕ)
   have a := sum_le_sum_of_subset_of_nonneg sub
     (fun p _ _ => by positivity : ∀ p ∈ primesTo M \ primesTo L,
       p ∉ P → 0 ≤ (1:ℝ)/p)
-  have b := sum_sdiff (s := primesTo M) (t := primesTo L)
-    (f := fun p : ℕ => 1/(p:ℝ)) inc
+  have b : (∑ p ∈ primesTo M \ primesTo L, 1/(p:ℝ)) +
+      (∑ p ∈ primesTo L, 1/(p:ℝ)) = ∑ p ∈ primesTo M, 1/(p:ℝ) :=
+    sum_sdiff inc
   have c := (abs_le.mp (prime_reciprocal_band_estimate L M hl hm)).2
   have lp : 0 < Real.log (L:ℝ) := Real.log_pos (by exact_mod_cast (show 1<L by omega))
   have mp : 0 < Real.log (M:ℝ) := Real.log_pos (by exact_mod_cast (show 1<M by omega))
@@ -693,8 +695,9 @@ theorem slow_prime_interval_reciprocal (P : Finset ℕ) (L M : ℕ)
   have e : (∑ p ∈ P, 1/(p:ℝ)) ≤
       10/Real.log (L:ℝ) + (Real.log (M:ℝ)/Real.log (L:ℝ)-1) := by
     linarith only [a,b,c,d]
-  convert e using 1
-  field_simp [lp.ne'] <;> ring
+  calc
+    _ ≤ _ := e
+    _ = _ := by ring
 
 /-- §6, largest-prime marking and reciprocal summation over squarefree complementary products. -/
 theorem slow_ordered_reciprocal_complements (P : Finset ℕ)
@@ -723,7 +726,7 @@ theorem slow_ordered_reciprocal_complements (P : Finset ℕ)
     obtain ⟨D,hD,rfl⟩ := mem_image.mp ha
     have e := (erase_subset (mark D) D).trans (sub D hD)
     refine mem_sigma.mpr ⟨mem_powerset.mpr e,mem_filter.mpr ⟨sub D hD (chosen D hD),?_⟩⟩
-    simpa only [mark,dif_pos (ne D hD)] using markBound D hD (ne D hD)
+    simpa only [splitD,mark,dif_pos (ne D hD)] using markBound D hD (ne D hD)
   have inj : Set.InjOn splitD (↑V : Set (Finset ℕ)) := by
     intro D hD E hE eq
     have same := congrArg (fun a : Σ _ : Finset ℕ, ℕ => insert a.2 a.1) eq
@@ -734,7 +737,9 @@ theorem slow_ordered_reciprocal_complements (P : Finset ℕ)
     intro D hD
     change 1/((D.prod id : ℕ):ℝ) =
       (1/(((D.erase (mark D)).prod id : ℕ):ℝ))*(1/(mark D:ℝ))
-    rw [div_mul_div_comm,one_mul,← Nat.cast_mul,prod_erase_mul D id (chosen D hD)]
+    have eq : (D.erase (mark D)).prod id * mark D = D.prod id := by
+      simpa only [id_eq] using prod_erase_mul D id (chosen D hD)
+    rw [div_mul_div_comm,one_mul,← Nat.cast_mul,eq]
   rw [sumImage]
   refine (sum_le_sum_of_subset_of_nonneg into (fun a _ _ => by unfold wt; positivity)).trans ?_
   rw [sum_sigma]
@@ -751,6 +756,79 @@ theorem slow_ordered_reciprocal_complements (P : Finset ℕ)
       rw [← sum_mul,mul_comm K]
       apply mul_le_mul_of_nonneg_right _ kp
       simpa only [one_pow,one_mul] using subproduct_reciprocal_weight_le P 1 zero_le_one
+
+
+/-- §2–3, global hinge penalty bound directly from the capped mean and subset entropy. -/
+theorem slow_entropy_penalty_budget (M J s : ℕ) (A P : Finset ℕ)
+    (w : ℕ → ℕ → ℝ)
+    (mp : 0 < M) (mj : M ≤ J) (primes : ∀ p ∈ P, p.Prime)
+    (size : P.card ≤ M) (zero : ∀ p ∈ P, w p 0 = 0)
+    (mono : ∀ p ∈ P, Monotone (w p))
+    (cap : ∀ p ∈ P, ∀ j, w p j ≤ 1) (bank : A ⊆ window 0 M)
+    (half : 2*A.card ≤ M) (ne : A.Nonempty)
+    (good : 0 ≤ objective A (window s M) (cappedLoad P w)) :
+    (∑ b ∈ window s M, max (cappedLoad P w b-1) 0) ≤
+      (A.card:ℝ)*(Real.exp 1*8+Real.log ((M:ℝ)/A.card)) := by
+  have ep := (capped_mean_and_entropy M J s A P w mp mj primes size
+    zero mono cap bank half good).2 A bank ne
+  have hp : (0:ℝ) < M := by exact_mod_cast mp
+  have ha : (0:ℝ) < A.card := by exact_mod_cast card_pos.mpr ne
+  have eq : Real.log (Real.exp (Real.exp 1*8)*M/A.card) =
+      Real.exp 1*8+Real.log ((M:ℝ)/A.card) := by
+    rw [mul_div_assoc,Real.log_mul (Real.exp_pos _).ne' (div_pos hp ha).ne',Real.log_exp]
+  rw [eq] at ep
+  unfold objective at good
+  linarith only [good,ep]
+
+/-- §5 (7), finite rooted family comparison from the first and second bank moments. -/
+theorem slow_root_family_comparison
+    (F : Finset (ℕ×ℕ)) (I : Finset ℕ) (D : ℕ×ℕ → Finset ℕ)
+    (C : ℕ×ℕ → ℕ → Finset ℕ) (E : ℕ×ℕ → Finset ℕ)
+    (profile : ℕ → ℕ) (P : ℕ → Finset ℕ) (w Z : ℕ → ℝ)
+    (S : ℕ×ℕ → ℝ) (σ θ c K b0 : ℝ)
+    (sp : 0<σ) (tp : 0<θ) (cp : 0<c) (kp : 0<K) (bp : 0<b0)
+    (wp : ∀ p, 0≤w p) (root : ∀ e∈F, θ≤w e.2)
+    (sn : ∀ e∈F, 0≤S e)
+    (inside : ∀ e∈F, (D e).biUnion (C e) ⊆ I)
+    (bank : ∀ e∈F, ∀ b∈(D e).biUnion (C e),
+      profile b=e.1 ∧ e.2∈P b ∧ 1+σ≤Z b)
+    (load : ∀ b∈I, (P b).sum w≤Z b)
+    (single : ∀ e∈F, c*S e≤∑ d∈D e, ((C e d).card:ℝ))
+    (pair : ∀ e∈F, (∑ d∈D e, ∑ f∈D e, ((C e d ∩ C e f).card:ℝ))≤K*S e)
+    (multiplicity : ∀ e∈F, ((E e).card:ℝ)≤b0*S e) :
+    (σ/(1+σ))*(c^2/(K*b0))*θ*(∑ e∈F, ((E e).card:ℝ))≤
+      ∑ b∈I, max (Z b-1) 0 := by
+  classical
+  let R := c^2/(K*b0)
+  have rp : 0≤R := by unfold R; positivity
+  have expand : ∀ e∈F, R*((E e).card:ℝ)≤((D e).biUnion (C e)).card := by
+    intro e he
+    by_cases h : S e=0
+    · have eq : ((E e).card:ℝ)=0 := by
+        have m := multiplicity e he
+        rw [h,mul_zero] at m
+        exact le_antisymm m (Nat.cast_nonneg _)
+      rw [eq,mul_zero]
+      positivity
+    · have so : 0<S e := lt_of_le_of_ne (sn e he) (Ne.symm h)
+      have support := adaptive_family_support_bound (D e) (C e) (S e) c K
+        so cp.le kp (single e he) (pair e he)
+      calc
+        _ ≤ R*(b0*S e) := mul_le_mul_of_nonneg_left (multiplicity e he) rp
+        _ = c^2*S e/K := by
+          unfold R
+          field_simp [kp.ne',bp.ne'] <;> ring
+        _ ≤ _ := support
+  have paid := anchor_rooted_family_payment F I (fun e => (D e).biUnion (C e)) E
+    profile P w Z σ R sp rp wp inside bank load expand
+  have weighted : θ*(∑ e∈F, ((E e).card:ℝ))≤
+      ∑ e∈F, w e.2*((E e).card:ℝ) := by
+    rw [mul_sum]
+    exact sum_le_sum fun e he => mul_le_mul_of_nonneg_right (root e he) (Nat.cast_nonneg _)
+  have scale : 0≤σ/(1+σ)*R := mul_nonneg (div_nonneg sp.le (by linarith)) rp
+  calc
+    _ = (σ/(1+σ)*R)*(θ*(∑ e∈F, ((E e).card:ℝ))) := by unfold R; ring
+    _ ≤ _ := (mul_le_mul_of_nonneg_left weighted scale).trans paid
 
 end
 end Erdos708

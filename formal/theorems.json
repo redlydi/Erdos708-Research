@@ -11200,7 +11200,14 @@
     "location": "§3 (3)–(4), common main term implies relative comparison of actual source and target counts",
     "statement": "theorem slow_relative_count_comparison (S T M e : ℝ)\n    (ep : 0 ≤ e) (es : e ≤ 1/2) (mp : 0 ≤ M)\n    (src : S ≤ (1+e)*M) (tgt : (1-e)*M ≤ T) :\n    S ≤ (1+4*e)*T",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "7270225f65e416c59ddfff9336741acb55c3ad07",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49341484801/job/151837686225"
   },
   {
     "id": "Erdos708.slow_saturated_profile_sum",
@@ -11211,7 +11218,14 @@
     "dependencies": [
       "Erdos708.slow_saturated_profile"
     ],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "7270225f65e416c59ddfff9336741acb55c3ad07",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49341484801/job/151837686225"
   },
   {
     "id": "Erdos708.slow_small_rare_quotient",
@@ -11220,7 +11234,14 @@
     "location": "§8 (10), small rare cutoff forces the long forbidden-prime quotient",
     "statement": "theorem slow_small_rare_quotient (N e U H : ℝ)\n    (ep : 0 < e) (up : 0 < U) (hp : 0 < H)\n    (cut : e^3*U^2 ≤ N) (long : N/e ≤ H^2)\n    (r : ℝ) (re : r ≤ e) :\n    r ≤ H/U",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "7270225f65e416c59ddfff9336741acb55c3ad07",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49341484801/job/151837686225"
   },
   {
     "id": "Erdos708.slow_prime_interval_reciprocal",
@@ -11242,6 +11263,29 @@
     "dependencies": [
       "Erdos708.slow_prime_interval_reciprocal",
       "Erdos708.subproduct_reciprocal_weight_le"
+    ],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_entropy_penalty_budget",
+    "lean_file": "Erdos708/AnalyticFiniteInputs.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§2–3, global hinge penalty bound directly from the capped mean and subset entropy",
+    "statement": "theorem slow_entropy_penalty_budget (M J s : ℕ) (A P : Finset ℕ)\n    (w : ℕ → ℕ → ℝ)\n    (mp : 0 < M) (mj : M ≤ J) (primes : ∀ p ∈ P, p.Prime)\n    (size : P.card ≤ M) (zero : ∀ p ∈ P, w p 0 = 0)\n    (mono : ∀ p ∈ P, Monotone (w p))\n    (cap : ∀ p ∈ P, ∀ j, w p j ≤ 1) (bank : A ⊆ window 0 M)\n    (half : 2*A.card ≤ M) (ne : A.Nonempty)\n    (good : 0 ≤ objective A (window s M) (cappedLoad P w)) :\n    (∑ b ∈ window s M, max (cappedLoad P w b-1) 0) ≤\n      (A.card:ℝ)*(Real.exp 1*8+Real.log ((M:ℝ)/A.card))",
+    "dependencies": [
+      "Erdos708.capped_mean_and_entropy"
+    ],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_root_family_comparison",
+    "lean_file": "Erdos708/AnalyticFiniteInputs.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§5 (7), finite rooted family comparison from the first and second bank moments",
+    "statement": "theorem slow_root_family_comparison\n    (F : Finset (ℕ×ℕ)) (I : Finset ℕ) (D : ℕ×ℕ → Finset ℕ)\n    (C : ℕ×ℕ → ℕ → Finset ℕ) (E : ℕ×ℕ → Finset ℕ)\n    (profile : ℕ → ℕ) (P : ℕ → Finset ℕ) (w Z : ℕ → ℝ)\n    (S : ℕ×ℕ → ℝ) (σ θ c K b0 : ℝ)\n    (sp : 0<σ) (tp : 0<θ) (cp : 0<c) (kp : 0<K) (bp : 0<b0)\n    (wp : ∀ p, 0≤w p) (root : ∀ e∈F, θ≤w e.2)\n    (sn : ∀ e∈F, 0≤S e)\n    (inside : ∀ e∈F, (D e).biUnion (C e) ⊆ I)\n    (bank : ∀ e∈F, ∀ b∈(D e).biUnion (C e),\n      profile b=e.1 ∧ e.2∈P b ∧ 1+σ≤Z b)\n    (load : ∀ b∈I, (P b).sum w≤Z b)\n    (single : ∀ e∈F, c*S e≤∑ d∈D e, ((C e d).card:ℝ))\n    (pair : ∀ e∈F, (∑ d∈D e, ∑ f∈D e, ((C e d ∩ C e f).card:ℝ))≤K*S e)\n    (multiplicity : ∀ e∈F, ((E e).card:ℝ)≤b0*S e) :\n    (σ/(1+σ))*(c^2/(K*b0))*θ*(∑ e∈F, ((E e).card:ℝ))≤\n      ∑ b∈I, max (Z b-1) 0",
+    "dependencies": [
+      "Erdos708.adaptive_family_support_bound",
+      "Erdos708.anchor_rooted_family_payment"
     ],
     "status": "PENDING CI"
   }
