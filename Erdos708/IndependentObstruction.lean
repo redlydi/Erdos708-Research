@@ -25,7 +25,7 @@ private theorem obstruction_row_bounds {P : Finset ℕ} {T d : ℕ}
   have lower := (Nat.div_lt_iff_lt_mul qp).mp lo
   have upper := (Nat.le_div_iff_mul_le qp).mp up
   rw [Nat.mul_comm i.2] at lower upper
-  have small : d*i.2<i.1 := by
+  have small : d * i.2 < i.1 := by
     by_contra no
     have l : i.1≤d*i.2 := by omega
     have h := Nat.mul_le_mul_left i.1 l

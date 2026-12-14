@@ -79,7 +79,7 @@ theorem independent_list_local_lemma {ι β : Type*} [Fintype ι] [DecidableEq �
       · have h := congrFun h1 e.2
         simpa [f] using h
     have le := card_le_card_of_injOn f hin inj
-    rw [card_product,card_product] at le
+    rw [card_product D C,card_product X (V e.1∩V e.2)] at le
     have cc : C.card=(V e.1).card*(V e.2).card := by
       simp [C,card_product,Fintype.card_coe]
     rw [cc] at le
