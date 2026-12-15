@@ -13235,5 +13235,14 @@
     "statement": "theorem slow_insignificant_reserve\n    (Q P : Finset ℕ) (U c r R : ℕ)\n    (sub : P ⊆ Q) (up : 0 < U) (rough : ∀ q ∈ Q, U < q)\n    (rank : r < Q.card) (sigRank : P.card ≤ R) (cut : R+c ≤ r) :\n    U^c ≤ (Q \\ P).prod id",
     "dependencies": [],
     "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_low_rank_error_envelope",
+    "lean_file": "Erdos708/SlowParameterBudgets.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§6, normalized low-rank error and second-moment envelope",
+    "statement": "theorem slow_low_rank_error_envelope\n    (B L V Z μP μQ C D : ℝ) (R r : ℕ)\n    (b1 : 1 ≤ B) (lp : 0 < L) (vp : 0 < V)\n    (zp : 0 < Real.log Z) (mp : 0 ≤ μP) (mq : 0 ≤ μQ)\n    (cp : 0 ≤ C) (dp : 0 ≤ D) (rp : 0 < R) (rr : 0 < r)\n    (mertens : 1/V ≤ D*L/B^3)\n    (logZ : L/(24*(r:ℝ)) ≤ Real.log Z) :\n    let K := 14/(L/(26*(R:ℝ)))*Real.exp μP\n    let J := C*(2:ℝ)^R*Real.exp μP+288*K*(1+1/Real.log 2)/V\n    let η := (Real.exp (-L/12)+(1+μQ)^r*Real.log 4/Real.log Z*Real.exp 1)/V\n    J ≤ Real.exp μP*(C*(2:ℝ)^R+288*(1+1/Real.log 2)*364*(R:ℝ)*D) ∧\n    η ≤ D*(12+24*(r:ℝ)*(1+μQ)^r*Real.log 4*Real.exp 1)/B^3",
+    "dependencies": [],
+    "status": "PENDING CI"
   }
 ]

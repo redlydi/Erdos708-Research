@@ -852,5 +852,60 @@ theorem slow_low_rank_cube_quotient
     rw [div_div]
   rw [eqH,← Real.exp_log (div_pos np dr)]
   exact Real.exp_le_exp.mpr qbound
+
+/-- §6: explicit Mertens-normalized cofactor error and ordered-bank second-moment envelope. -/
+theorem slow_low_rank_error_envelope
+    (B L V Z μP μQ C D : ℝ) (R r : ℕ)
+    (b1 : 1 ≤ B) (lp : 0 < L) (vp : 0 < V)
+    (zp : 0 < Real.log Z) (mp : 0 ≤ μP) (mq : 0 ≤ μQ)
+    (cp : 0 ≤ C) (dp : 0 ≤ D) (rp : 0 < R) (rr : 0 < r)
+    (mertens : 1/V ≤ D*L/B^3)
+    (logZ : L/(24*(r:ℝ)) ≤ Real.log Z) :
+    let K := 14/(L/(26*(R:ℝ)))*Real.exp μP
+    let J := C*(2:ℝ)^R*Real.exp μP+288*K*(1+1/Real.log 2)/V
+    let η := (Real.exp (-L/12)+(1+μQ)^r*Real.log 4/Real.log Z*Real.exp 1)/V
+    J ≤ Real.exp μP*(C*(2:ℝ)^R+288*(1+1/Real.log 2)*364*(R:ℝ)*D) ∧
+    η ≤ D*(12+24*(r:ℝ)*(1+μQ)^r*Real.log 4*Real.exp 1)/B^3 := by
+  intro K J η
+  have bp : 0 < B := by linarith
+  have rR : 0 < (R:ℝ) := by exact_mod_cast rp
+  have rrR : 0 < (r:ℝ) := by exact_mod_cast rr
+  have log2p : 0 < Real.log 2 := Real.log_pos (by norm_num)
+  have log4p : 0 < Real.log 4 := Real.log_pos (by norm_num)
+  have b3 : 1 ≤ B^3 := one_le_pow₀ b1
+  have lZ : L/Real.log Z ≤ 24*(r:ℝ) := by
+    have hh := (div_le_iff₀ (show 0 < 24*(r:ℝ) by positivity)).mp logZ
+    exact (div_le_iff₀ zp).mpr (by simpa only [mul_comm] using hh)
+  have lBeta : L*Real.exp (-L/12) ≤ 12 := by
+    rw [show -L/12= -(L/12) by ring,Real.exp_neg,← div_eq_mul_inv]
+    apply (div_le_iff₀ (Real.exp_pos _)).mpr
+    linarith only [Real.add_one_le_exp (L/12)]
+  have kV : K/V ≤ 364*(R:ℝ)*Real.exp μP*D := by
+    calc
+      _ = (364*(R:ℝ)*Real.exp μP/L)*(1/V) := by dsimp [K]; ring
+      _ ≤ (364*(R:ℝ)*Real.exp μP/L)*(D*L/B^3) :=
+        mul_le_mul_of_nonneg_left mertens (by positivity)
+      _ = (364*(R:ℝ)*Real.exp μP*D)/B^3 := by
+        field_simp [lp.ne'] <;> ring
+      _ ≤ _ := div_le_self (by positivity) b3
+  constructor
+  · calc
+      J = C*(2:ℝ)^R*Real.exp μP+288*(1+1/Real.log 2)*(K/V) := by dsimp [J]; ring
+      _ ≤ C*(2:ℝ)^R*Real.exp μP+
+          288*(1+1/Real.log 2)*(364*(R:ℝ)*Real.exp μP*D) :=
+        add_le_add_left (mul_le_mul_of_nonneg_left kV (by positivity)) _
+      _ = _ := by ring
+  · let W := (1+μQ)^r*Real.log 4*Real.exp 1
+    have wn : 0 ≤ W := by dsimp [W]; positivity
+    calc
+      η = (Real.exp (-L/12)+W/Real.log Z)*(1/V) := by dsimp [η,W]; ring
+      _ ≤ (Real.exp (-L/12)+W/Real.log Z)*(D*L/B^3) :=
+        mul_le_mul_of_nonneg_left mertens (by positivity)
+      _ = D*(L*Real.exp (-L/12)+(L/Real.log Z)*W)/B^3 := by ring
+      _ ≤ D*(12+(24*(r:ℝ))*W)/B^3 :=
+        div_le_div_of_nonneg_right
+          (mul_le_mul_of_nonneg_left
+            (add_le_add lBeta (mul_le_mul_of_nonneg_right lZ wn)) dp) (by positivity)
+      _ = _ := by dsimp [W]; ring
 end
 end Erdos708
