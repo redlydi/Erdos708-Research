@@ -688,3 +688,8 @@ For (10), saturation makes the actual hinge increment equal to the residual load
 ## Boundary geometry full audit (15 December 2026)
 
 [Lean CI #993](https://github.com/redlydi/Erdos708-Research/actions/runs/49555352171) verified all eleven declarations pending at b8feb253 after the source-class row transport syntax repair. [Lean CI #995](https://github.com/redlydi/Erdos708-Research/actions/runs/49555762296) additionally verified the actual first-rare threshold and boundary payment from label geometry. These thirteen declarations are now recorded with full kernel, axiom and dependency evidence at `d7b6977b50fa97c5ab644e5615bbe7733fd29dee`. The register currently has 746 verified declarations and 5 pending. The ordered dual-limit lemma is checked as an implication; its fixed-margin hypothesis is still to be discharged. The slow-density target stays partially verified.
+
+
+## Arithmetic scale and low-rank payment audit (15 December 2026)
+
+[Lean CI #997](https://github.com/redlydi/Erdos708-Research/actions/runs/49556034617) and [Lean CI #999](https://github.com/redlydi/Erdos708-Research/actions/runs/49556369711) verify `slow_eventual_boundary_cutoff_scales` and `slow_low_rank_actual_payment`. Registry: 748 verified, 4 pending. The low-rank source anchor choice, quotient scales and cofactor cutoffs and actual rare-source count are still pending. No new target completion is claimed.

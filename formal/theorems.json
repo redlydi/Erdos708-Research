@@ -13097,7 +13097,14 @@
     "dependencies": [
       "Erdos708.slow_eventual_parameter_budgets"
     ],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "a551160a5943a529aa6d6cc2d0d73564c258d4e9",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49556369711"
   },
   {
     "id": "Erdos708.slow_low_rank_actual_payment",
@@ -13109,7 +13116,14 @@
       "Erdos708.slow_low_rank_actual_expansion",
       "Erdos708.anchor_rooted_family_payment"
     ],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "a551160a5943a529aa6d6cc2d0d73564c258d4e9",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49556369711"
   },
   {
     "id": "Erdos708.slow_low_rank_quotient_scales",
