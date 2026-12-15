@@ -13217,5 +13217,23 @@
       "Erdos708.slow_exact_profile_partition"
     ],
     "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_retained_external_factorization",
+    "lean_file": "Erdos708/AnalyticFiniteInputs.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§3, exact squarefree external cofactor",
+    "statement": "theorem slow_retained_external_factorization\n    (M U a h : ℕ) (aw : a ∈ window 0 M) (hp : 0 < h) (hd : h ∣ a)\n    (clean : ∀ p ∈ primesTo U, ¬p ∣ a/h)\n    (sqfree : ∀ p ∈ primesTo M, U < p → ¬p^2 ∣ a) :\n    let Q := (primesTo M).filter (fun p => U < p)\n    (Q.filter (· ∣ a/h)).prod id = a/h",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_insignificant_reserve",
+    "lean_file": "Erdos708/AnalyticFiniteInputs.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§6 (9), actual insignificant reserve from rank gap",
+    "statement": "theorem slow_insignificant_reserve\n    (Q P : Finset ℕ) (U c r R : ℕ)\n    (sub : P ⊆ Q) (up : 0 < U) (rough : ∀ q ∈ Q, U < q)\n    (rank : r < Q.card) (sigRank : P.card ≤ R) (cut : R+c ≤ r) :\n    U^c ≤ (Q \\ P).prod id",
+    "dependencies": [],
+    "status": "PENDING CI"
   }
 ]

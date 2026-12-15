@@ -3621,5 +3621,67 @@ theorem slow_regular_second_maximum (s M k : ℕ) (A : Finset ℕ) (z : ℕ → 
           ∑ q ∈ Q, ∑ D ∈ F q, 1/((q:ℝ)*((D.prod id:ℕ):ℝ)))) := by ring
     _ ≤ _ := mul_le_mul_of_nonneg_left bound (Nat.cast_nonneg _)
 
+
+/-- §3: removal of external prime squares gives the exact canonical squarefree cofactor. -/
+theorem slow_retained_external_factorization
+    (M U a h : ℕ) (aw : a ∈ window 0 M) (hp : 0 < h) (hd : h ∣ a)
+    (clean : ∀ p ∈ primesTo U, ¬p ∣ a/h)
+    (sqfree : ∀ p ∈ primesTo M, U < p → ¬p^2 ∣ a) :
+    let Q := (primesTo M).filter (fun p => U < p)
+    (Q.filter (· ∣ a/h)).prod id = a/h := by
+  classical
+  intro Q
+  have ab : 0 < a ∧ a ≤ M := by simpa [window] using aw
+  have ap : 0 < a/h := Nat.div_pos (Nat.le_of_dvd ab.1 hd) hp
+  have leM : a/h ≤ M := (Nat.div_le_self _ _).trans ab.2
+  have divA : a/h ∣ a := ⟨h,(Nat.div_mul_cancel hd).symm⟩
+  have eq : Q.filter (· ∣ a/h) = (a/h).primeFactors := by
+    ext p
+    simp only [mem_filter,Nat.mem_primeFactors,Q]
+    constructor
+    · rintro ⟨⟨pm,pu⟩,pd⟩
+      exact ⟨(mem_filter.mp pm).2,pd,ap.ne'⟩
+    · rintro ⟨pp,pd,_⟩
+      have pm : p ≤ M := (Nat.le_of_dvd ap pd).trans leM
+      have pu : U < p := by
+        by_contra! h
+        have pu' : p ∈ primesTo U := mem_filter.mpr ⟨mem_range.mpr (by omega),pp⟩
+        exact clean p pu' pd
+      exact ⟨⟨mem_filter.mpr ⟨mem_range.mpr (by omega),pp⟩,pu⟩,pd⟩
+  rw [eq,← Nat.factorization_prod_pow_eq_self ap.ne']
+  apply prod_congr rfl
+  intro p hq
+  obtain ⟨pp,pd,_⟩ := Nat.mem_primeFactors.mp hq
+  have pm : p ≤ M := (Nat.le_of_dvd ap pd).trans leM
+  have pu : U < p := by
+    by_contra! h
+    exact clean p (mem_filter.mpr ⟨mem_range.mpr (by omega),pp⟩) pd
+  have lower : 1 ≤ (a/h).factorization p :=
+    (pp.pow_dvd_iff_le_factorization ap.ne').mp (by simpa using pd)
+  have upper : (a/h).factorization p < 2 := by
+    by_contra! h
+    exact sqfree p (mem_filter.mpr ⟨mem_range.mpr (by omega),pp⟩) pu
+      (((pp.pow_dvd_iff_le_factorization ap.ne').mpr h).trans divA)
+  rw [show (a/h).factorization p = 1 by omega,pow_one,id_eq]
+
+/-- §6 (9): the rank gap gives the reserved insignificant product, without imposing a rank condition on the target. -/
+theorem slow_insignificant_reserve
+    (Q P : Finset ℕ) (U c r R : ℕ)
+    (sub : P ⊆ Q) (up : 0 < U) (rough : ∀ q ∈ Q, U < q)
+    (rank : r < Q.card) (sigRank : P.card ≤ R) (cut : R+c ≤ r) :
+    U^c ≤ (Q \ P).prod id := by
+  classical
+  have card : c ≤ (Q \ P).card := by
+    rw [card_sdiff sub]
+    omega
+  calc
+    U^c ≤ U^(Q \ P).card := Nat.pow_le_pow_right up card
+    _ = ∏ q ∈ Q \ P, U := by rw [prod_const]
+    _ ≤ _ := by
+      apply Finset.prod_le_prod
+      · intro q hq
+        exact Nat.zero_le _
+      · intro q hq
+        exact (rough q (mem_sdiff.mp hq).1).le
 end
 end Erdos708
