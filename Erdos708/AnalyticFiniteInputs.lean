@@ -2911,5 +2911,74 @@ theorem slow_rank_strip_anchor (δ A : ℝ) (dp : 0 < δ) (du : δ ≤ 1) (ap : 
   have ds : D ⊆ S := fun p hp => (mem_sdiff.mp (sub hp)).1
   exact ⟨gain,O,os,om.trans oe.ge,D,sub,ne,(card_le_card ds).trans_lt sm,sat,root⟩
 
+theorem slow_significant_prime_pools (s M k : ℕ) (A : Finset ℕ) (z : ℕ → ℝ)
+    (U P₀ κ t lam : ℝ) (mp : 0 < M) (up : 0 < U) (pp : 0 < P₀)
+    (kp : 0 < κ) (tp : 0 < t) (lp : 0 < lam)
+    (price : ∀ p ∈ primesTo M, 0 ≤ z p ∧ z p ≤ 1)
+    (bank : A ⊆ window 0 M) (half : 2*A.card ≤ M) (ne : A.Nonempty)
+    (high : 2 ≤ (k:ℝ)*κ) (room : ((k:ℝ)+1)*(1/U) ≤ t)
+    (tail : (3:ℝ)^(k+1)*t ≤ 1/2)
+    (budget : (k.factorial:ℝ)*((A.card:ℝ)*(Real.exp 1*8+Real.log ((M:ℝ)/A.card))) +
+      P₀^k + P₀^(k+1) < (M:ℝ)*t^k/2)
+    (good : 0 ≤ objective A (window s M) (cappedLoad (primesTo M)
+      (fun p j => min (z p * (j:ℝ)) 1))) :
+    let S := (primesTo M).filter (fun p : ℕ => U < (p:ℝ) ∧ κ < z p)
+    ∃ E ⊆ S, reciprocalMass E < 2*t + (⌊1/κ^2⌋₊+1 : ℕ)*(lam+1/P₀) ∧
+      ∀ p ∈ S \ E, P₀ < (p:ℝ) ∧ ∀ D : Finset ℕ,
+        ∃ Q ⊆ E \ D, lam - (D.card:ℝ)*(1/P₀) ≤ reciprocalMass Q ∧
+          reciprocalMass Q ≤ lam+1/P₀ ∧
+          ∀ q ∈ Q, P₀ < (q:ℝ) ∧ q < p ∧ |z q-z p| ≤ κ^2 := by
+  intro S
+  have small : reciprocalMass (S.filter (fun p => (p:ℝ) ≤ P₀)) < 2*t := by
+    by_contra! h
+    have r : (k:ℝ)*(1/U) ≤ t := by linarith [one_div_pos.mpr up]
+    have u : 1/U ≤ t := by linarith [mul_nonneg (Nat.cast_nonneg (α := ℝ) k) (one_div_pos.mpr up).le]
+    have eq : S.filter (fun p => (p:ℝ) ≤ P₀) = (primesTo M).filter
+        (fun p : ℕ => U < (p:ℝ) ∧ (p:ℝ) ≤ P₀ ∧ κ < z p) := by
+      ext p
+      simp only [S,mem_filter]
+      tauto
+    rw [eq] at h
+    have bound := slow_small_pool_entropy s M k A z U P₀ κ (2*t) mp up pp.le
+      (by positivity) price bank half ne high (by linarith) good h
+    have lo := pow_le_pow_left₀ tp.le (show t ≤ 2*t-k*(1/U) by linarith) k
+    have hi : (2*t+1/U)^(k+1) ≤ t^k/2 := by
+      calc
+        _ ≤ (3*t)^(k+1) := pow_le_pow_left₀ (by positivity) (by linarith) _
+        _ = (3^(k+1)*t)*t^k := by rw [mul_pow,pow_succ t]; ring
+        _ ≤ _ := by linarith [mul_le_mul_of_nonneg_right tail (pow_nonneg tp.le k)]
+    have diff : t^k/2 ≤ (2*t-k*(1/U))^k - (2*t+1/U)^(k+1) := by linarith
+    linarith only [budget,bound,mul_le_mul_of_nonneg_left diff (Nat.cast_nonneg (α := ℝ) M)]
+  obtain ⟨E,es,mass,pools⟩ := slow_rare_regular_split S z P₀ lam (κ^2) pp lp
+    (by positivity) (fun p hp => price p (mem_filter.mp hp).1)
+  refine ⟨E,es,by linarith only [mass,small],?_⟩
+  intro p hp
+  obtain ⟨big,Q,qe,lo,hi,prop⟩ := pools p hp
+  refine ⟨big,?_⟩
+  intro D
+  refine ⟨Q \ D,fun _ h => mem_sdiff.mpr ⟨qe (mem_sdiff.mp h).1,(mem_sdiff.mp h).2⟩,?_,?_,
+    fun q hq => prop q (mem_sdiff.mp hq).1⟩
+  · have lost : reciprocalMass (Q ∩ D) ≤ (D.card:ℝ)*(1/P₀) := by
+      unfold reciprocalMass
+      calc
+        _ ≤ ∑ _q ∈ Q ∩ D, 1/P₀ := sum_le_sum fun q hq =>
+          by simpa [one_div] using one_div_le_one_div_of_le pp (prop q (mem_inter.mp hq).1).1.le
+        _ ≤ _ := by
+          rw [sum_const,nsmul_eq_mul]
+          exact mul_le_mul_of_nonneg_right (Nat.cast_le.mpr (card_le_card (show Q ∩ D ⊆ D from fun _ h => (mem_inter.mp h).2))) (by positivity)
+    have split : reciprocalMass (Q \ D) + reciprocalMass (Q ∩ D) = reciprocalMass Q := by
+      unfold reciprocalMass
+      have dis : Disjoint (Q \ D) (Q ∩ D) := disjoint_left.mpr fun _ a b =>
+        (mem_sdiff.mp a).2 (mem_inter.mp b).2
+      have eq : (Q \ D) ∪ (Q ∩ D) = Q := by
+        ext q
+        simp only [mem_union,mem_sdiff,mem_inter]
+        tauto
+      rw [← sum_union dis,eq]
+    linarith
+  · apply le_trans _ hi
+    unfold reciprocalMass
+    exact sum_le_sum_of_subset_of_nonneg (fun _ h => (mem_sdiff.mp h).1) (fun _ _ _ => by positivity)
+
 end
 end Erdos708

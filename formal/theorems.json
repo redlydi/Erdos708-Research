@@ -11963,7 +11963,14 @@
     "dependencies": [
       "Erdos708.slow_initial_prime_pool"
     ],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "b18a5ee6eff484e9d68abea05ab99bdc427e19c3",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49396118347"
   },
   {
     "id": "Erdos708.slow_cheapest_factors",
@@ -11972,7 +11979,14 @@
     "location": "§5, remove the cheapest factors at proportional price",
     "statement": "theorem slow_cheapest_factors (S : Finset ℕ) (z : ℕ → ℝ) (k : ℕ) (hk : k ≤ S.card) :\n    ∃ C ⊆ S, C.card = k ∧ (S.card:ℝ)*C.sum z ≤ (k:ℝ)*S.sum z",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "b18a5ee6eff484e9d68abea05ab99bdc427e19c3",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49396118347"
   },
   {
     "id": "Erdos708.slow_pruned_anchor",
@@ -11984,7 +11998,14 @@
       "Erdos708.slow_cheapest_factors",
       "Erdos708.atom_partition"
     ],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "b18a5ee6eff484e9d68abea05ab99bdc427e19c3",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49396118347"
   },
   {
     "id": "Erdos708.slow_strip_factorial_gain",
@@ -11993,7 +12014,14 @@
     "location": "§5, factorial gain for the two strip scales B and log B",
     "statement": "theorem slow_strip_factorial_gain (m k : ℕ) (μ B C : ℝ)\n    (mn : 0 ≤ μ) (bp : 0 < B)\n    (rank : μ * Real.exp (C+1) ≤ k)\n    (scale : 2*m + μ + 12*Real.log B ≤ k*C) :\n    (2:ℝ)^(2*m) * Real.exp μ * B^12 * μ^k ≤ k.factorial",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "b18a5ee6eff484e9d68abea05ab99bdc427e19c3",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49396118347"
   },
   {
     "id": "Erdos708.slow_short_pair_arithmetic",
@@ -12002,7 +12030,14 @@
     "location": "§6, coprimality and lower cutoff for short ordered intersections",
     "statement": "theorem slow_short_pair_arithmetic (u v : ℕ) (T U L : ℝ)\n    (up : 0 < u) (vp : 0 < v) (ut : (u:ℝ) ≤ T) (vt : (v:ℝ) ≤ T)\n    (wp : 0 < U) (scale : Real.exp (L/13)*U ≤ T)\n    (rough : ∀ p : ℕ, p.Prime → p ∣ u → U < (p:ℝ))\n    (short : T^2*(u.gcd v:ℝ)/u/v < U) :\n    u.Coprime v ∧ Real.exp (L/13) ≤ (v:ℝ) ∧ T^2/u/v ≤ U",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "b18a5ee6eff484e9d68abea05ab99bdc427e19c3",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49396118347"
   },
   {
     "id": "Erdos708.slow_large_rare_boundary",
@@ -12011,7 +12046,14 @@
     "location": "§8, large rare prime and second maximum after the §7 exclusion",
     "statement": "theorem slow_large_rare_boundary (N e d p U : ℝ)\n    (ep : 0 < e) (pp : 1 ≤ p) (up : 1 ≤ U)\n    (space : e*d*U^2 ≤ N) (large : N < e^3*U^2)\n    (escape : e*p < d) :\n    p < e ∧ e^2 < N ∧ d*p ≤ N",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "b18a5ee6eff484e9d68abea05ab99bdc427e19c3",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49396118347"
   },
   {
     "id": "Erdos708.slow_no_rare_boundary",
@@ -12020,7 +12062,14 @@
     "location": "§8, forbidden primes on the no-rare profile",
     "statement": "theorem slow_no_rare_boundary (N K U H r : ℝ)\n    (up : 0 < U) (kp : 0 ≤ K) (hp : 0 < H)\n    (cut : K^3*U^2 ≤ N) (scale : U^2 ≤ N) (long : N ≤ H^2)\n    (rk : r ≤ K) : r ≤ H/U",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "b18a5ee6eff484e9d68abea05ab99bdc427e19c3",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49396118347"
   },
   {
     "id": "Erdos708.slow_forbidden_bank_transfer",
@@ -12035,7 +12084,14 @@
       "Erdos708.slow_profile_window",
       "Erdos708.slow_relative_count_comparison"
     ],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "b18a5ee6eff484e9d68abea05ab99bdc427e19c3",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49396118347"
   },
   {
     "id": "Erdos708.slow_retained_rounding",
@@ -12048,7 +12104,14 @@
       "Erdos708.round_nonnegative_box",
       "Erdos708.tau_le_valuation_repair"
     ],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "b18a5ee6eff484e9d68abea05ab99bdc427e19c3",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49396118347"
   },
   {
     "id": "Erdos708.slow_restore_one",
@@ -12062,7 +12125,14 @@
       "Erdos708.interval_multiple_capacity",
       "Erdos708.tau_le_valuation_repair"
     ],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "b18a5ee6eff484e9d68abea05ab99bdc427e19c3",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49396118347"
   },
   {
     "id": "Erdos708.slow_restore_rows",
@@ -12073,7 +12143,14 @@
     "dependencies": [
       "Erdos708.slow_restore_one"
     ],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "b18a5ee6eff484e9d68abea05ab99bdc427e19c3",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49396118347"
   },
   {
     "id": "Erdos708.slow_integer_reduction",
@@ -12087,7 +12164,14 @@
       "Erdos708.product_lp_duality",
       "Erdos708.slow_restore_rows"
     ],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "b18a5ee6eff484e9d68abea05ab99bdc427e19c3",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49396118347"
   },
   {
     "id": "Erdos708.slow_rank_cutoff",
@@ -12098,7 +12182,14 @@
     "dependencies": [
       "Erdos708.slow_strip_factorial_gain"
     ],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "b18a5ee6eff484e9d68abea05ab99bdc427e19c3",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49396118347"
   },
   {
     "id": "Erdos708.slow_rank_strip_anchor",
@@ -12109,6 +12200,25 @@
     "dependencies": [
       "Erdos708.slow_rank_cutoff",
       "Erdos708.slow_pruned_anchor"
+    ],
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "b18a5ee6eff484e9d68abea05ab99bdc427e19c3",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49396118347"
+  },
+  {
+    "id": "Erdos708.slow_significant_prime_pools",
+    "lean_file": "Erdos708/AnalyticFiniteInputs.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§4, significant primes and replacement pools after exclusions",
+    "statement": "theorem slow_significant_prime_pools (s M k : ℕ) (A : Finset ℕ) (z : ℕ → ℝ)\n    (U P₀ κ t lam : ℝ) (mp : 0 < M) (up : 0 < U) (pp : 0 < P₀)\n    (kp : 0 < κ) (tp : 0 < t) (lp : 0 < lam)\n    (price : ∀ p ∈ primesTo M, 0 ≤ z p ∧ z p ≤ 1)\n    (bank : A ⊆ window 0 M) (half : 2*A.card ≤ M) (ne : A.Nonempty)\n    (high : 2 ≤ (k:ℝ)*κ) (room : ((k:ℝ)+1)*(1/U) ≤ t)\n    (tail : (3:ℝ)^(k+1)*t ≤ 1/2)\n    (budget : (k.factorial:ℝ)*((A.card:ℝ)*(Real.exp 1*8+Real.log ((M:ℝ)/A.card))) +\n      P₀^k + P₀^(k+1) < (M:ℝ)*t^k/2)\n    (good : 0 ≤ objective A (window s M) (cappedLoad (primesTo M)\n      (fun p j => min (z p * (j:ℝ)) 1))) :\n    let S := (primesTo M).filter (fun p : ℕ => U < (p:ℝ) ∧ κ < z p)\n    ∃ E ⊆ S, reciprocalMass E < 2*t + (⌊1/κ^2⌋₊+1 : ℕ)*(lam+1/P₀) ∧\n      ∀ p ∈ S \\ E, P₀ < (p:ℝ) ∧ ∀ D : Finset ℕ,\n        ∃ Q ⊆ E \\ D, lam - (D.card:ℝ)*(1/P₀) ≤ reciprocalMass Q ∧\n          reciprocalMass Q ≤ lam+1/P₀ ∧\n          ∀ q ∈ Q, P₀ < (q:ℝ) ∧ q < p ∧ |z q-z p| ≤ κ^2",
+    "dependencies": [
+      "Erdos708.slow_small_pool_entropy",
+      "Erdos708.slow_rare_regular_split"
     ],
     "status": "PENDING CI"
   }
