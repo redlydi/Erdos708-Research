@@ -405,5 +405,136 @@ theorem slow_boundary_three_resource_assembly
       change G.sum w+∑ e ∈ F,(rows e).sum w ≤ _ at bd
       linarith only [bd,congrArg (fun x : ℝ => (1+4*ε)*x) hinge]
 
+
+/-- §8: the three boundary transfers on the arithmetic banks of one
+exact small-prime profile. The geometry and source load bounds remain
+explicit inputs, rather than assuming any of the payment inequalities. -/
+theorem slow_actual_profile_boundary_payment
+    (A E G Q : Finset ℕ) (rows P : ℕ → Finset ℕ)
+    (s M h U : ℕ) (ell c ξ : ℝ) (z Y Y₀ core : ℕ → ℝ)
+    (labelG : ℕ → ℕ) (label : ℕ → ℕ → ℕ)
+    (hp : 0 < h) (hu : 2 ≤ U) (vl : 20 ≤ Real.log (U:ℝ))
+    (el : 21 ≤ ell) (cn : 0 ≤ c) (cu : c ≤ 1) (xp : 0 ≤ ξ)
+    (pr : ∀ e ∈ E, e.Prime)
+    (copE : ∀ e ∈ insert 1 E, h.Coprime e)
+    (ep : ∀ e ∈ insert 1 E, 0 < e)
+    (zn : ∀ q, 0 ≤ z q)
+    (srcG : G ⊆ window 0 M)
+    (src : ∀ e ∈ insert 1 E, rows e ⊆ window 0 M)
+    (cover : A ⊆ G ∪ (insert 1 E).biUnion rows)
+    (assG : ∀ a ∈ G, labelG a ∈ Q ∧ h*labelG a ∣ a ∧
+      ∀ p ∈ primesTo U, ¬p ∣ a/h)
+    (freeG : ∀ q ∈ Q, ∀ p ∈ primesTo U, ¬p ∣ q)
+    (lenG : ∀ q ∈ Q, Real.exp (200*ell*Real.log (U:ℝ)) ≤ (M:ℝ)/↑(h*q))
+    (upperG : ∀ a ∈ G, Y a ≤ c+z (labelG a)+1+ξ)
+    (coreN : ∀ e ∈ insert 1 E, 0 ≤ core e)
+    (prof : ∀ e ∈ insert 1 E, ∀ a ∈ rows e,
+      h*e ∣ a ∧ ∀ p ∈ primesTo U, ¬p ∣ a/h)
+    (copP : ∀ e ∈ insert 1 E, ∀ q ∈ P e, (h*e).Coprime q)
+    (assU : ∀ e ∈ insert 1 E, core e < 1 → ∀ a ∈ rows e,
+      label e a ∈ P e ∧ h*(e*label e a) ∣ a)
+    (upperS : ∀ e ∈ insert 1 E, 1 ≤ core e → ∀ a ∈ rows e,
+      Y a ≤ core e+((P e).filter (· ∣ a)).sum z+1)
+    (upperU : ∀ e ∈ insert 1 E, core e < 1 → ∀ a ∈ rows e,
+      Y a ≤ core e+z (label e a)+1+ξ)
+    (free : ∀ e ∈ insert 1 E, ∀ d ∈ insert 1 (P e), ∀ p ∈ primesTo U, ¬p ∣ e*d)
+    (len : ∀ e ∈ insert 1 E, ∀ d ∈ insert 1 (P e),
+      Real.exp (200*ell*Real.log (U:ℝ)) ≤ (M:ℝ)/↑(h*(e*d)))
+    (avoid : ∀ e ∈ insert 1 E, ∀ d ∈ insert 1 (P e),
+      ∀ q ∈ E.filter (fun q => e=1 ∨ q<e),
+      q.Prime ∧ U < q ∧ ¬q ∣ h*(e*d) ∧ (q:ℝ) ≤ ((M:ℝ)/↑(h*(e*d)))/U) :
+    let I := (window s M).filter (fun b => h ∣ b ∧ ∀ p ∈ primesTo U, ¬p ∣ b/h)
+    let R := fun e : ℕ => E.filter (fun q => e=1 ∨ q<e)
+    let B := fun e : ℕ => I.filter (fun b => e ∣ b ∧ ∀ q ∈ R e, ¬q ∣ b)
+    let C := Real.exp (1+Real.log 4/Real.log 2-Real.log (Real.log 2)+2/Real.log 2)
+    let ε := 5*Real.exp (9/10)*Real.exp (-90*ell) + 72*C*reciprocalMass E
+    ε ≤ 1/2 →
+    (∀ b ∈ I, c ≤ Y₀ b ∧ Y₀ b+(Q.filter (· ∣ b)).sum z ≤ Y b) →
+    (∀ e ∈ insert 1 E, ∀ b ∈ B e, core e+((P e).filter (· ∣ b)).sum z ≤ Y₀ b) →
+    (∑ a ∈ A, max (Y a-2) 0) ≤
+      (1+4*ε)*(∑ b ∈ I, max (Y b-1) 0)+
+        ξ*((G.card:ℝ)+∑ e ∈ insert 1 E, ((rows e).card:ℝ)) := by
+  classical
+  intro I R B C ε small loadG load
+  let ε₀ := 5*Real.exp (9/10)*Real.exp (-90*ell)
+  let εe := fun e : ℕ => ε₀+72*C*reciprocalMass (R e)
+  have mn : 0 ≤ reciprocalMass E := sum_nonneg fun _ _ => by positivity
+  have en : 0 ≤ ε := by dsimp [ε,C]; positivity
+  have e0le : ε₀ ≤ ε := by
+    change ε₀ ≤ ε₀+72*C*reciprocalMass E
+    exact le_add_of_nonneg_right (by dsimp [C]; positivity)
+  have ele (e : ℕ) : εe e ≤ ε := by
+    have mass : reciprocalMass (R e) ≤ reciprocalMass E :=
+      sum_le_sum_of_subset_of_nonneg (filter_subset _ _) (fun _ _ _ => by positivity)
+    change ε₀+72*C*reciprocalMass (R e) ≤ ε₀+72*C*reciprocalMass E
+    exact add_le_add_left (mul_le_mul_of_nonneg_left mass (by dsimp [C]; positivity)) _
+  have bankEq (e : ℕ) (he : e ∈ insert 1 E) :
+      ((window s M).filter (fun b => h*e ∣ b ∧
+        ∀ p ∈ primesTo U, ¬p ∣ b/h)).filter (fun b => ∀ r ∈ R e, ¬r ∣ b) = B e := by
+    ext b
+    constructor
+    · intro hb
+      obtain ⟨hb,ban⟩ := mem_filter.mp hb
+      obtain ⟨bw,dvd,clean⟩ := mem_filter.mp hb
+      exact mem_filter.mpr ⟨mem_filter.mpr ⟨bw,(dvd_mul_right h e).trans dvd,clean⟩,
+        (dvd_mul_left e h).trans dvd,ban⟩
+    · intro hb
+      obtain ⟨hb,ed,ban⟩ := mem_filter.mp hb
+      obtain ⟨bw,hd,clean⟩ := mem_filter.mp hb
+      exact mem_filter.mpr ⟨mem_filter.mpr ⟨bw,(copE e he).mul_dvd_of_dvd_of_dvd hd ed,clean⟩,ban⟩
+  have mono : ∀ b ∈ I, Y₀ b ≤ Y b := by
+    intro b hb
+    have nn : 0 ≤ (Q.filter (· ∣ b)).sum z := sum_nonneg fun q _ => zn q
+    linarith [(loadG b hb).2]
+  have addError (S : Finset ℕ) (w : ℕ → ℝ)
+      (point : ∀ a ∈ S, Y a ≤ w a+1+ξ) :
+      (∑ a ∈ S, max (Y a-2) 0) ≤ (∑ a ∈ S, max (w a-1) 0)+ξ*S.card := by
+    calc
+      _ ≤ ∑ a ∈ S, (max (w a-1) 0+ξ) := by
+        apply sum_le_sum
+        intro a ha
+        apply max_le
+        · linarith [point a ha,le_max_left (w a-1) 0]
+        · linarith [le_max_right (w a-1) 0]
+      _ = _ := by rw [sum_add_distrib,sum_const,nsmul_eq_mul]; ring
+  have big := slow_large_rare_increment_payment G Q s M h U ell c z Y₀ Y labelG
+    hp hu vl el cn cu (fun q _ => zn q) srcG assG freeG lenG (e0le.trans small) loadG
+  have bigN : 0 ≤ ∑ b ∈ I, (max (Y b-1) 0-max (Y₀ b-1) 0) := by
+    apply sum_nonneg
+    intro b hb
+    exact sub_nonneg.mpr (max_le_max (sub_le_sub_right (mono b hb) 1) le_rfl)
+  have big' : (∑ a ∈ G, max (Y a-2) 0) ≤
+      (1+4*ε)*(∑ b ∈ I, (max (Y b-1) 0-max (Y₀ b-1) 0))+ξ*G.card := by
+    refine (addError G (fun a => c+z (labelG a)) upperG).trans ?_
+    change (∑ a ∈ G, max (c+z (labelG a)-1) 0) ≤
+      (1+4*ε₀)*(∑ b ∈ I, (max (Y b-1) 0-max (Y₀ b-1) 0)) at big
+    exact add_le_add_right (big.trans (mul_le_mul_of_nonneg_right (by linarith only [e0le]) bigN)) _
+  apply slow_boundary_three_resource_assembly A I E G rows Y Y₀ core ε ξ pr en xp mono cover big'
+  · intro e he sat
+    have pay := slow_expanded_saturated_boundary_payment (rows e) (P e) (R e) s M h e U
+      ell (core e) z Y Y₀ hp (ep e he) hu vl el sat (fun q _ => zn q)
+      (src e he) (prof e he) (copP e he) (free e he) (len e he) (avoid e he) (upperS e he sat)
+      ((ele e).trans small) (by rw [bankEq e he]; exact load e he)
+    rw [bankEq e he] at pay
+    change (∑ a ∈ rows e, max (Y a-2) 0) ≤
+      (1+4*εe e)*(∑ b ∈ B e, max (Y₀ b-1) 0) at pay
+    exact pay.trans (mul_le_mul_of_nonneg_right (by linarith only [ele e])
+      (sum_nonneg fun _ _ => le_max_right _ _))
+  · intro e he unsat
+    have pay := slow_unsaturated_boundary_payment (rows e) (P e) (R e) s M h e U
+      ell (core e) z Y₀ (label e) hp (ep e he) hu vl el (coreN e he) unsat.le
+      (fun q _ => zn q) (src e he)
+      (fun a ha => ⟨(assU e he unsat a ha).1,(assU e he unsat a ha).2,(prof e he a ha).2⟩)
+      (fun d hd => free e he d (mem_insert_of_mem hd))
+      (fun d hd => len e he d (mem_insert_of_mem hd))
+      (fun d hd => avoid e he d (mem_insert_of_mem hd))
+      ((ele e).trans small) (by rw [bankEq e he]; exact load e he)
+    rw [bankEq e he] at pay
+    change (∑ a ∈ rows e, max (core e+z (label e a)-1) 0) ≤
+      (1+4*εe e)*(∑ b ∈ B e, max (Y₀ b-1) 0) at pay
+    refine (addError (rows e) (fun a => core e+z (label e a)) (upperU e he unsat)).trans ?_
+    exact add_le_add_right (pay.trans (mul_le_mul_of_nonneg_right (by linarith only [ele e])
+      (sum_nonneg fun _ _ => le_max_right _ _))) _
+
 end
 end Erdos708
