@@ -13175,7 +13175,7 @@
     "lean_file": "Erdos708/SlowOrderedBanks.lean",
     "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
     "location": "§6, bounded-size saturated anchor selection",
-    "statement": "theorem slow_bounded_anchor_selection (S : Finset ℕ) (z : ℕ → ℝ)\n    (N : ℕ) (s σ : ℝ)\n    (pos : ∀ p ∈ S, 0 < p) (price : ∀ p ∈ S, z p ≤ 1)\n    (size : S.prod id ≤ N) (su : s < 1) (sp : 0 < σ)\n    (over : 2+2*σ < s+S.sum z) :\n    ∃ D ⊆ S, ∃ p ∈ D, 1+σ < s+D.sum z ∧\n      (D.prod id)^2 ≤ N*p ∧ (D.prod id)^3 ≤ N^2",
+    "statement": "theorem slow_bounded_anchor_selection (S : Finset ℕ) (z : ℕ → ℝ)\n    (N : ℕ) (s σ : ℝ)\n    (pos : ∀ p ∈ S, 0 < p) (price : ∀ p ∈ S, z p ≤ 1)\n    (size : S.prod id ≤ N) (sn : 0 ≤ s) (su : s < 1) (sp : 0 < σ)\n    (over : 2+2*σ < s+S.sum z) :\n    ∃ D ⊆ S, ∃ p ∈ D, 1+σ < s+D.sum z ∧\n      (D.prod id)^2 ≤ N*p ∧ (D.prod id)^3 ≤ N^2",
     "dependencies": [
       "Erdos708.atom_partition",
       "Erdos708.mixed_atom_cube"
@@ -13187,7 +13187,7 @@
     "lean_file": "Erdos708/SlowOrderedBanks.lean",
     "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
     "location": "§6, actual saturated source anchor and squarefree cofactor",
-    "statement": "theorem slow_low_rank_source_anchor\n    (P Q : Finset ℕ) (M a h R r : ℕ) (z : ℕ → ℝ) (s σ : ℝ)\n    (hp : 0 < h) (hd : h ∣ a) (aw : a ∈ window 0 M)\n    (pq : P ⊆ Q) (pr : ∀ p ∈ Q, p.Prime)\n    (price : ∀ p ∈ P, z p ≤ 1) (su : s < 1) (sp : 0 < σ)\n    (whole : (Q.filter (· ∣ a/h)).prod id = a/h)\n    (rank : (Q.filter (· ∣ a/h)).card ≤ r)\n    (sigRank : (P.filter (· ∣ a/h)).card ≤ R)\n    (over : 2+2*σ < s+(P.filter (· ∣ a/h)).sum z) :\n    ∃ D ⊆ P.filter (· ∣ a/h), ∃ p ∈ D,\n      1+σ < s+D.sum z ∧ D.card ≤ R ∧\n      (D.prod id)^2 ≤ (M/h)*p ∧ (D.prod id)^3 ≤ (M/h)^2 ∧\n      h*D.prod id ∣ a ∧\n      ∃ E ⊆ Q, E.card ≤ r ∧ E.prod id = a/(h*D.prod id)",
+    "statement": "theorem slow_low_rank_source_anchor\n    (P Q : Finset ℕ) (M a h R r : ℕ) (z : ℕ → ℝ) (s σ : ℝ)\n    (hp : 0 < h) (hd : h ∣ a) (aw : a ∈ window 0 M)\n    (pq : P ⊆ Q) (pr : ∀ p ∈ Q, p.Prime)\n    (price : ∀ p ∈ P, z p ≤ 1) (sn : 0 ≤ s) (su : s < 1) (sp : 0 < σ)\n    (whole : (Q.filter (· ∣ a/h)).prod id = a/h)\n    (rank : (Q.filter (· ∣ a/h)).card ≤ r)\n    (sigRank : (P.filter (· ∣ a/h)).card ≤ R)\n    (over : 2+2*σ < s+(P.filter (· ∣ a/h)).sum z) :\n    ∃ D ⊆ P.filter (· ∣ a/h), ∃ p ∈ D,\n      1+σ < s+D.sum z ∧ D.card ≤ R ∧\n      (D.prod id)^2 ≤ (M/h)*p ∧ (D.prod id)^3 ≤ (M/h)^2 ∧\n      h*D.prod id ∣ a ∧\n      ∃ E ⊆ Q, E.card ≤ r ∧ E.prod id = a/(h*D.prod id)",
     "dependencies": [
       "Erdos708.slow_bounded_anchor_selection"
     ],

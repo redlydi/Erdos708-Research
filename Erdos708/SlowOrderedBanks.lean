@@ -498,7 +498,7 @@ both the rooted-square and cubic size constraints, including singleton escape. -
 theorem slow_bounded_anchor_selection (S : Finset ℕ) (z : ℕ → ℝ)
     (N : ℕ) (s σ : ℝ)
     (pos : ∀ p ∈ S, 0 < p) (price : ∀ p ∈ S, z p ≤ 1)
-    (size : S.prod id ≤ N) (su : s < 1) (sp : 0 < σ)
+    (size : S.prod id ≤ N) (sn : 0 ≤ s) (su : s < 1) (sp : 0 < σ)
     (over : 2+2*σ < s+S.sum z) :
     ∃ D ⊆ S, ∃ p ∈ D, 1+σ < s+D.sum z ∧
       (D.prod id)^2 ≤ N*p ∧ (D.prod id)^3 ≤ N^2 := by
@@ -555,7 +555,7 @@ theorem slow_bounded_anchor_selection (S : Finset ℕ) (z : ℕ → ℝ)
         by_contra! h
         have tl := smallLoad T ts tbound (not_le.mpr h)
         linarith only [gsat,tl,over,split,sp]
-      exact chooseD T ts tbound tc (by linarith only [gsat,split,over,su])
+      exact chooseD T ts tbound tc (by linarith only [gsat,split,over,sn])
   · have gl := smallLoad G gs gbound gc
     exact chooseD T ts tbound (oneCube gc) (by linarith only [gl,split,over,sp])
 
@@ -564,7 +564,7 @@ theorem slow_low_rank_source_anchor
     (P Q : Finset ℕ) (M a h R r : ℕ) (z : ℕ → ℝ) (s σ : ℝ)
     (hp : 0 < h) (hd : h ∣ a) (aw : a ∈ window 0 M)
     (pq : P ⊆ Q) (pr : ∀ p ∈ Q, p.Prime)
-    (price : ∀ p ∈ P, z p ≤ 1) (su : s < 1) (sp : 0 < σ)
+    (price : ∀ p ∈ P, z p ≤ 1) (sn : 0 ≤ s) (su : s < 1) (sp : 0 < σ)
     (whole : (Q.filter (· ∣ a/h)).prod id = a/h)
     (rank : (Q.filter (· ∣ a/h)).card ≤ r)
     (sigRank : (P.filter (· ∣ a/h)).card ≤ R)
@@ -590,7 +590,7 @@ theorem slow_low_rank_source_anchor
       _ = a/h := whole
       _ ≤ M/h := Nat.div_le_div_right ab.2
   obtain ⟨D,ds,p,pd,sat,sq,cube⟩ := slow_bounded_anchor_selection S z (M/h) s σ
-    sp' (fun q hq => price q (mem_filter.mp hq).1) size su sp over
+    sp' (fun q hq => price q (mem_filter.mp hq).1) size sn su sp over
   have dw : D ⊆ W := ds.trans sw
   let E := W \ D
   have eqprod : E.prod id * D.prod id = a/h := by
@@ -660,7 +660,7 @@ theorem slow_actual_low_rank_source_count :
     obtain ⟨hs,su,whole,rank,sigRank,over⟩ := bad a ha
     exact slow_low_rank_source_anchor P Q M a (profile a) R r z (core (profile a)) σ
       (prof a (pos a ha)).1 (prof a (pos a ha)).2.1 (src ha) pq qr
-      (fun p hp => (price p hp).2) su sp whole rank sigRank over
+      (fun p hp => (price p hp).2) (cn _) su sp whole rank sigRank over
   let anchor := fun a : ℕ => if ha : a ∈ A then Classical.choose (witness a ha) else ∅
   let root := fun a : ℕ => if ha : a ∈ A then
     Classical.choose (Classical.choose_spec (witness a ha)).2 else 0
