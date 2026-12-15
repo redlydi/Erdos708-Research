@@ -12577,7 +12577,14 @@
       "Erdos708.slow_boundary_label_payment",
       "Erdos708.rare_hinge_sum"
     ],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "5e96fa578a5dcf33e60f6930430a53dea5ba1113",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49480868823"
   },
   {
     "id": "Erdos708.slow_low_rank_marked_weight",
@@ -12645,7 +12652,14 @@
     "dependencies": [
       "Erdos708.slow_forbidden_bank_transfer"
     ],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "5e96fa578a5dcf33e60f6930430a53dea5ba1113",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49480868823"
   },
   {
     "id": "Erdos708.slow_large_rare_increment_payment",
@@ -12657,7 +12671,14 @@
       "Erdos708.slow_boundary_label_payment",
       "Erdos708.rare_increment_payment"
     ],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "5e96fa578a5dcf33e60f6930430a53dea5ba1113",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49480868823"
   },
   {
     "id": "Erdos708.slow_rare_anchor_expansion",
@@ -12707,7 +12728,14 @@
     "dependencies": [
       "Erdos708.slow_forbidden_bank_transfer"
     ],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "5e96fa578a5dcf33e60f6930430a53dea5ba1113",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49480868823"
   },
   {
     "id": "Erdos708.slow_actual_low_rank_cofactor_count",
@@ -12718,7 +12746,14 @@
     "dependencies": [
       "Erdos708.slow_low_rank_marked_count"
     ],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "5e96fa578a5dcf33e60f6930430a53dea5ba1113",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49480868823"
   },
   {
     "id": "Erdos708.slow_low_rank_bank_moments",
@@ -12733,7 +12768,14 @@
       "Erdos708.selberg_short_window_mertens",
       "Erdos708.prime_mertens_product_lower"
     ],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "5e96fa578a5dcf33e60f6930430a53dea5ba1113",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49480868823"
   },
   {
     "id": "Erdos708.slow_first_rare_profile_partition",
@@ -12742,7 +12784,14 @@
     "location": "§8, actual disjoint target classification by first small rare prime",
     "statement": "theorem slow_first_rare_profile_partition\n    (I E : Finset ℕ) (pr : ∀ p ∈ E, p.Prime) :\n    let F := insert 1 E\n    let R := fun e : ℕ => E.filter (fun q => e=1 ∨ q<e)\n    let B := fun e : ℕ => I.filter (fun b => e ∣ b ∧ ∀ q ∈ R e, ¬q ∣ b)\n    Set.PairwiseDisjoint (↑F : Set ℕ) B ∧ F.biUnion B=I",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "5e96fa578a5dcf33e60f6930430a53dea5ba1113",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49480868823"
   },
   {
     "id": "Erdos708.slow_low_rank_actual_expansion",
@@ -12755,7 +12804,14 @@
       "Erdos708.slow_actual_low_rank_cofactor_count",
       "Erdos708.adaptive_family_support_bound"
     ],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "5e96fa578a5dcf33e60f6930430a53dea5ba1113",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49480868823"
   },
   {
     "id": "Erdos708.slow_boundary_three_resource_assembly",
@@ -12766,7 +12822,14 @@
     "dependencies": [
       "Erdos708.slow_first_rare_profile_partition"
     ],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "5e96fa578a5dcf33e60f6930430a53dea5ba1113",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49480868823"
   },
   {
     "id": "Erdos708.slow_actual_profile_boundary_payment",
@@ -12780,6 +12843,13 @@
       "Erdos708.slow_unsaturated_boundary_payment",
       "Erdos708.slow_large_rare_increment_payment"
     ],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "5e96fa578a5dcf33e60f6930430a53dea5ba1113",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49480868823"
   }
 ]
