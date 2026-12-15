@@ -3652,10 +3652,10 @@ theorem slow_eventual_parameter_budgets :
   filter_upwards [grow, Filter.eventually_ge_atTop (10:ℝ)] with x hx x10
   intro L Lp range B t κ k U P₀ lam a M n
   have xp : 0 < x := by linarith
-  have x2 : 1 ≤ x^2 := by nlinarith
-  have x4 : x^2 ≤ x^4 := by nlinarith [sq_nonneg (x^2-1)]
+  have x2 : 1 ≤ x^2 := by nlinarith only [mul_nonneg (show 0 ≤ x-1 by linarith) (show 0 ≤ x+1 by linarith)]
+  have x4 : x^2 ≤ x^4 := by nlinarith only [x2,sq_nonneg (x^2-1)]
   have x6 : x^4 ≤ x^6 := by nlinarith [mul_nonneg (sub_nonneg.mpr x2) (sq_nonneg (x^2))]
-  have xx : x ≤ x^2 := by nlinarith
+  have xx : x ≤ x^2 := by nlinarith only [mul_nonneg (show 0 ≤ x-1 by linarith) xp.le]
   have Bp : 0 < B := Real.exp_pos _
   have Bbig : 10000*x^6 ≤ B := by
     rw [show (6:ℝ) = (6:ℕ) by norm_num, Real.rpow_natCast] at hx
@@ -3685,8 +3685,7 @@ theorem slow_eventual_parameter_budgets :
     calc
       B^8 = Real.exp (8*x) := by dsimp [B]; rw [← Real.exp_nat_mul]; norm_num
       _ ≤ L := by rw [← Real.exp_log Lp]; exact Real.exp_le_exp.mpr h
-  have Bsq : 1 ≤ B^2 := by nlinarith
-  have Bcube : 1 ≤ B^3 := by nlinarith [mul_nonneg (sub_nonneg.mpr (show 1 ≤ B by linarith)) (sq_nonneg B)]
+  have Btwo : 2*B ≤ B^2 := by nlinarith only [mul_nonneg (show 0 ≤ B-2 by linarith) Bp.le]
   have BL : B ≤ L := by
     have h : B ≤ B^8 := by
       calc
@@ -3726,7 +3725,7 @@ theorem slow_eventual_parameter_budgets :
     have tt : 2000*x^4 ≤ t := by
       change 2000*x^4 ≤ B-1
       nlinarith only [Bbig,x6,x4,x2]
-    nlinarith only [h,tt]
+    nlinarith only [h,tt,sq_nonneg (x^2)]
   have aSmall : a ≤ Real.exp (- (6*x+2)) := by
     apply Real.exp_le_exp.mpr
     nlinarith only [aExp,xx,x2,x10]
@@ -3737,7 +3736,7 @@ theorem slow_eventual_parameter_budgets :
       _ = lam := by dsimp [lam,B]; rw [Real.exp_neg]; rfl
   have invP : 1/P₀ ≤ 1/B := by
     apply one_div_le_one_div_of_le Bp
-    exact (show B ≤ B^2 by nlinarith).trans Pbig
+    exact (show B ≤ B^2 by linarith only [Btwo,Bp]).trans Pbig
   have room : ((k:ℝ)+1)*(1/U) ≤ a := by
     have h₁ : (k:ℝ)+1 ≤ Real.exp ((k:ℝ)+1) := by linarith [Real.add_one_le_exp ((k:ℝ)+1)]
     have h₂ : (k:ℝ)+1+t/(4*(k:ℝ)) ≤ L/B^3 := by
@@ -3749,7 +3748,7 @@ theorem slow_eventual_parameter_budgets :
         change 1000*x^4 ≤ B-1 at tbig
         nlinarith only [khi,tbig,x4,x2]
       have htB : t ≤ B := by change B-1 ≤ B; linarith
-      nlinarith only [ht,kb,htB,Lstrong,B100]
+      linarith only [ht,kb,htB,Lstrong,Btwo]
     calc
       _ ≤ Real.exp ((k:ℝ)+1)*(1/U) := mul_le_mul_of_nonneg_right h₁ (by positivity)
       _ = Real.exp ((k:ℝ)+1-L/B^3) := by
@@ -3763,7 +3762,10 @@ theorem slow_eventual_parameter_budgets :
       _ = Real.exp (3*((k:ℝ)+1)-t/(4*(k:ℝ))) := by
         dsimp [a]; rw [← Real.exp_nat_mul, ← Real.exp_add]; push_cast; ring_nf
       _ ≤ Real.exp (-1) := Real.exp_le_exp.mpr (by nlinarith only [aExp,khi,x2])
-      _ ≤ 1/2 := by rw [Real.exp_neg]; exact (inv_le_inv₀ (by positivity) (by norm_num)).mpr (by linarith [Real.add_one_le_exp (1:ℝ)])
+      _ ≤ 1/2 := by
+        rw [Real.exp_neg]
+        change 1/Real.exp 1 ≤ 1/(2:ℝ)
+        exact one_div_le_one_div_of_le (by norm_num) (by linarith [Real.add_one_le_exp (1:ℝ)])
   have fact : (k.factorial:ℝ) ≤ Real.exp ((k:ℝ)^2) := by
     have h : (k.factorial:ℝ) ≤ (k:ℝ)^k := by exact_mod_cast Nat.factorial_le_pow k
     calc
@@ -3786,17 +3788,21 @@ theorem slow_eventual_parameter_budgets :
       _ ≤ Real.exp ((k:ℝ)^2)*(n*Real.exp (2*x)) := by
         apply mul_le_mul fact (mul_le_mul_of_nonneg_left hcost' (by positivity)) (by positivity) (by positivity)
       _ = M*Real.exp ((k:ℝ)^2-t+2*x) := by
-        dsimp [n]; rw [Real.exp_add, Real.exp_sub, div_eq_mul_inv, ← Real.exp_neg]; ring
+        change Real.exp ((k:ℝ)^2)*(M*Real.exp (-t)*Real.exp (2*x)) = _
+        rw [show (k:ℝ)^2-t+2*x = (k:ℝ)^2+(-t)+2*x by ring, Real.exp_add, Real.exp_add]
+        ring
       _ ≤ _ := mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr (by nlinarith only [ksq,tbig,x4,xx])) Mp.le
   have floorTerm (j : ℕ) (hj : (j:ℝ) ≤ 3*x^2) : P₀^j ≤ M*Real.exp (-t/2) := by
     have h : (j:ℝ)*(L*κ/4) ≤ 3*L/4 := by
       change (j:ℝ)*(L*(1/x^2)/4) ≤ 3*L/4
       have h' := mul_le_mul_of_nonneg_right hj (show 0 ≤ L by positivity)
-      field_simp [ne_of_gt xp] <;> nlinarith only [h']
+      rw [mul_one_div, div_div, ← mul_div_assoc]
+      apply (div_le_div_iff₀ (show 0 < x^2*4 by positivity) (by norm_num : (0:ℝ) < 4)).2
+      nlinarith only [h']
     have hL : 2*t ≤ L := by
       have hh : B^2 ≤ L := (pow_le_pow_right₀ (by linarith : 1 ≤ B) (by norm_num : (2:ℕ) ≤ 8)).trans Lbig
       change 2*(B-1) ≤ L
-      nlinarith only [hh,B100]
+      linarith only [hh,Btwo]
     calc
       _ = Real.exp ((j:ℝ)*(L*κ/4)) := by dsimp [P₀]; rw [← Real.exp_nat_mul]
       _ ≤ Real.exp (L-t/2) := Real.exp_le_exp.mpr (by linarith)
@@ -3815,15 +3821,16 @@ theorem slow_eventual_parameter_budgets :
     linarith only [source,j₁,j₂,mul_lt_mul_of_pos_left h Mp]
   have floorκ : (⌊1/κ^2⌋₊:ℝ) ≤ x^4 := by
     apply (Nat.floor_le (by positivity : 0 ≤ 1/κ^2)).trans
-    change 1/(1/x^2)^2 ≤ x^4
-    field_simp [ne_of_gt xp] <;> ring_nf <;> norm_num
+    have eq : 1/κ^2 = x^4 := by dsimp [κ]; field_simp [ne_of_gt xp] <;> ring
+    exact eq.le
   have sparse : 2*a+(⌊1/κ^2⌋₊+1 : ℕ)*(lam+1/P₀) ≤ 1/8 := by
     have h := mul_le_mul (show (⌊1/κ^2⌋₊:ℝ)+1 ≤ x^4+1 by linarith)
       (show lam+1/P₀ ≤ 2/B by dsimp [lam]; linarith only [invP]) (by positivity) (by positivity)
     push_cast
     have hh : 2/B+(x^4+1)*(2/B) ≤ 1/8 := by
-      field_simp [ne_of_gt Bp]
-      nlinarith only [Bbig,x6,x4,x2]
+      calc
+        _ = (2+2*(x^4+1))/B := by ring
+        _ ≤ 1/8 := (div_le_iff₀ Bp).2 (by nlinarith only [Bbig,x6,x4,x2])
     linarith only [h,hh,aLam]
   have loss : (k:ℝ)*(1/P₀) ≤ lam/2 := by
     have h := one_div_le_one_div_of_le (show 0 < B^2 by positivity) Pbig
@@ -3831,11 +3838,14 @@ theorem slow_eventual_parameter_budgets :
       _ ≤ (k:ℝ)*(1/B^2) := mul_le_mul_of_nonneg_left h kp.le
       _ ≤ lam/2 := by
         change (k:ℝ)*(1/B^2) ≤ (1/B)/2
-        field_simp [ne_of_gt Bp]
-        nlinarith only [khi,Bbig,x6,x4,x2]
+        rw [mul_one_div, div_div]
+        apply (div_le_div_iff₀ (show 0 < B^2 by positivity) (show 0 < B*2 by positivity)).2
+        have hkB : 2*(k:ℝ) ≤ B := by nlinarith only [khi,Bbig,x6,x4,x2]
+        nlinarith only [mul_le_mul_of_nonneg_right hkB Bp.le]
   have unit : lam/2 ≤ 1 := by
     change (1/B)/2 ≤ 1
-    field_simp [ne_of_gt Bp]
+    rw [div_div]
+    apply (div_le_iff₀ (show 0 < B*2 by positivity)).2
     linarith
   have scale : a ≤ (lam/2)^2*κ^2 := by
     have ex : x ≤ Real.exp x := by linarith [Real.add_one_le_exp x]
@@ -3852,13 +3862,17 @@ theorem slow_eventual_parameter_budgets :
         _ = _ := by dsimp [B]; rw [← Real.exp_nat_mul, ← Real.exp_nat_mul, ← Real.exp_add, ← Real.exp_add]; congr 1; norm_num; ring
     calc
       a ≤ Real.exp (-(6*x+2)) := aSmall
-      _ ≤ 1/(4*B^2*x^4) := by rw [Real.exp_neg, one_div]; exact (inv_le_inv₀ (by positivity) (by positivity)).mpr den
+      _ ≤ 1/(4*B^2*x^4) := by
+        rw [Real.exp_neg]
+        change 1/Real.exp (6*x+2) ≤ 1/(4*B^2*x^4)
+        exact one_div_le_one_div_of_le (by positivity) den
       _ = (lam/2)^2*κ^2 := by dsimp [lam,κ]; field_simp [ne_of_gt Bp,ne_of_gt xp] <;> ring
   have small : 2*((k:ℝ)+1)*κ^2 ≤ 1 := by
     change 2*((k:ℝ)+1)*(1/x^2)^2 ≤ 1
     have xx6 : 6*x^2 ≤ x^4 := by
       nlinarith [mul_nonneg (show 0 ≤ x^2-6 by nlinarith) (sq_nonneg x)]
-    field_simp [ne_of_gt xp]
+    rw [div_pow, one_pow, mul_one_div]
+    apply (div_le_iff₀ (show 0 < (x^2)^2 by positivity)).2
     nlinarith only [khi,xx6]
   have Hfit : Real.exp (200*x*(L/B^3)) < P₀ := by
     apply Real.exp_lt_exp.mpr
