@@ -13239,7 +13239,14 @@
     "location": "§3, exact squarefree external cofactor",
     "statement": "theorem slow_retained_external_factorization\n    (M U a h : ℕ) (aw : a ∈ window 0 M) (hp : 0 < h) (hd : h ∣ a)\n    (clean : ∀ p ∈ primesTo U, ¬p ∣ a/h)\n    (sqfree : ∀ p ∈ primesTo M, U < p → ¬p^2 ∣ a) :\n    let Q := (primesTo M).filter (fun p => U < p)\n    (Q.filter (· ∣ a/h)).prod id = a/h",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "4fc29403799799abfc0a81cbbfafe3d9950e7271",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49561099598"
   },
   {
     "id": "Erdos708.slow_insignificant_reserve",
@@ -13248,7 +13255,14 @@
     "location": "§6 (9), actual insignificant reserve from rank gap",
     "statement": "theorem slow_insignificant_reserve\n    (Q P : Finset ℕ) (U c r R : ℕ)\n    (sub : P ⊆ Q) (up : 0 < U) (rough : ∀ q ∈ Q, U < q)\n    (rank : r < Q.card) (sigRank : P.card ≤ R) (cut : R+c ≤ r) :\n    U^c ≤ (Q \\ P).prod id",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "4fc29403799799abfc0a81cbbfafe3d9950e7271",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49561099598"
   },
   {
     "id": "Erdos708.slow_low_rank_error_envelope",
