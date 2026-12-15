@@ -3423,17 +3423,51 @@ theorem slow_regular_second_maximum (s M k : ℕ) (A : Finset ℕ) (z : ℕ → 
     ∃ E ⊆ S, reciprocalMass E < 2*t + (⌊1/κ^2⌋₊+1 : ℕ)*(lam+1/P₀) ∧
       ∀ (p r : ℕ) (L : List ℕ) (σ : ℝ), p ∈ S \ E →
       (∀ a ∈ L, a ∈ S \ E ∧ a ≤ r) → 4 ≤ r → p*L.prod*r ≤ M →
-      (L.length:ℝ)*(1/P₀) ≤ lam/2 → 0 < σ → ((L.length:ℝ)+1)*κ^2 ≤ σ/2 →
-      (L.length.factorial:ℝ)*((σ+2)*((A.card:ℝ)*(Real.exp 1*8+Real.log ((M:ℝ)/A.card)))) <
-        σ*κ*((M:ℝ)/2)*(lam/2)^(L.length+1) →
+      (k:ℝ)*(1/P₀) ≤ lam/2 → lam/2 ≤ 1 → 0 < σ → σ ≤ 1 → ((k:ℝ)+1)*κ^2 ≤ σ/2 →
+      (k.factorial:ℝ)*((σ+2)*((A.card:ℝ)*(Real.exp 1*8+Real.log ((M:ℝ)/A.card)))) <
+        σ*κ*((M:ℝ)/2)*(lam/2)^(k+1) →
       z p + (L.map z).sum ≤ 1+σ := by
   classical
   intro S
   obtain ⟨E,es,rare,pools⟩ := slow_significant_prime_pools s M k A z U P₀ κ t lam
     mp up pp kp tp lp price bank half ne high room tail budget good
   refine ⟨E,es,rare,?_⟩
-  intro p r L σ root rows large fit loss sp rounding gap
-  by_contra! over
+  intro p r J σ root src large sizeJ lossK unit sp su roundK gapK
+  by_contra! bad
+  have sig (a : ℕ) (ha : a ∈ S \ E) : κ < z a := (mem_filter.mp (mem_sdiff.mp ha).1).2.2
+  have pos (a : ℕ) (ha : a ∈ S \ E) : 0 < a :=
+    (show Nat.Prime a from (mem_filter.mp (mem_filter.mp (mem_sdiff.mp ha).1).1).2).pos
+  have many (T : List ℕ) (ok : ∀ a ∈ T, a ∈ S \ E ∧ a ≤ r) :
+      (T.length:ℝ)*κ ≤ (T.map z).sum := by
+    induction T with
+    | nil => simp
+    | cons a t ih =>
+      rw [List.length_cons,List.map_cons,List.sum_cons]
+      push_cast
+      linarith only [sig a (ok a (by simp)).1,ih (fun b hb => ok b (by simp [hb]))]
+  have trim : ∃ L : List ℕ, (∀ a ∈ L, a ∈ S \ E ∧ a ≤ r) ∧ p*L.prod*r ≤ M ∧
+      1+σ < z p + (L.map z).sum ∧ L.length ≤ k := by
+    induction J with
+    | nil => exact ⟨[],src,sizeJ,bad,Nat.zero_le _⟩
+    | cons a t ih =>
+      by_cases short : (a::t).length ≤ k
+      · exact ⟨a::t,src,sizeJ,bad,short⟩
+      have tk : k ≤ t.length := by simp only [List.length_cons] at short; omega
+      have ok : ∀ b ∈ t, b ∈ S \ E ∧ b ≤ r := fun b hb => src b (by simp [hb])
+      have fits : p*t.prod*r ≤ M := by
+        rw [List.prod_cons] at sizeJ
+        have h : t.prod ≤ a*t.prod := by
+          simpa using Nat.mul_le_mul_right t.prod (show 1 ≤ a from pos a (src a (by simp)).1)
+        exact (Nat.mul_le_mul_right r (Nat.mul_le_mul_left p h)).trans sizeJ
+      have big : 1+σ < z p + (t.map z).sum := by
+        linarith only [su,high,many t ok,sig p root,kp,
+          mul_le_mul_of_nonneg_right (show (k:ℝ) ≤ t.length by exact_mod_cast tk) kp.le]
+      exact ih ok fits big
+  obtain ⟨L,rows,fit,over,len⟩ := trim
+  have lc : (L.length:ℝ) ≤ k := by exact_mod_cast len
+  have loss := (mul_le_mul_of_nonneg_right lc (one_div_pos.mpr pp).le).trans lossK
+  have rounding : ((L.length:ℝ)+1)*κ^2 ≤ σ/2 :=
+    (mul_le_mul_of_nonneg_right (add_le_add lc le_rfl) (sq_nonneg κ)).trans roundK
   obtain ⟨Q,qe,F,data,mass⟩ := slow_second_maximum_replacements (S \ E) E z κ lam P₀ σ
     M p r L lp pp root rows (fun a ha => (pools a ha).2) loss fit rounding over
   have ep : E ⊆ primesTo M := fun _ h => (mem_filter.mp (es h)).1
@@ -3528,6 +3562,14 @@ theorem slow_regular_second_maximum (s M k : ℕ) (A : Finset ℕ) (z : ℕ → 
   rw [← mul_sum] at boxes
   have bound := (mul_le_mul_of_nonneg_left boxes (mul_pos sp kp).le).trans
     (paid.trans (mul_le_mul_of_nonneg_left ent (by positivity)))
+  have fn : (L.length.factorial:ℝ) ≤ k.factorial := by
+    exact_mod_cast Nat.factorial_le len
+  have pn : (lam/2)^(k+1) ≤ (lam/2)^(L.length+1) :=
+    pow_le_pow_of_le_one (by positivity) unit (Nat.succ_le_succ len)
+  have nn := le_trans (sum_nonneg (fun b _ => le_max_right (Z b-1) (0:ℝ))) ent
+  have gap := lt_of_le_of_lt (mul_le_mul_of_nonneg_right fn
+    (mul_nonneg (by positivity : 0 ≤ σ+2) nn)) (gapK.trans_le
+      (mul_le_mul_of_nonneg_left pn (by positivity)))
   refine (not_lt_of_ge ?_) gap
   calc
     _ ≤ σ*κ*((M:ℝ)/2)*((L.length.factorial:ℝ) *
