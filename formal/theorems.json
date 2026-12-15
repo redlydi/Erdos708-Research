@@ -12358,5 +12358,31 @@
       "Erdos708.slow_regular_second_maximum"
     ],
     "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_anchor_actual_multiplicity",
+    "lean_file": "Erdos708/SlowAnchorBanks.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§5 (7), actual source multiplicity after dividing by h*d",
+    "statement": "theorem slow_anchor_actual_multiplicity :\n    ∃ C : ℝ, 0 < C ∧ ∀ (M U h d k : ℕ) (T Q : Finset ℕ),\n      2 ≤ U → 0 < h → 0 < d →\n      (∀ q ∈ Q, q.Prime ∧ U < q) →\n      (∀ a ∈ T, a ∈ window 0 M ∧ h*d ∣ a ∧\n        (∀ p ∈ primesTo U, ¬p ∣ a/h) ∧\n        k+1 ≤ (Q.filter (· ∣ a/(h*d))).card) →\n      (T.card:ℝ) ≤ C*((M:ℝ)/(h*d:ℕ))*\n        (∏ p ∈ primesTo U, (1-1/(p:ℝ)))*\n        (reciprocalMass Q)^k/(k.factorial:ℝ)",
+    "dependencies": [
+      "Erdos708.anchor_conditional_sifted_tail"
+    ],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_anchor_actual_moments",
+    "lean_file": "Erdos708/SlowAnchorBanks.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§5 (7), actual shifted banks and their common-root intersection second moment",
+    "statement": "theorem slow_anchor_actual_moments :\n    ∃ C : ℝ, 0 < C ∧ ∀ (s M h U G N p R : ℕ)\n      (P : Finset ℕ) (F : Finset (Finset ℕ)),\n      0 < h → 0 < p → 2 ≤ U → 20 ≤ Real.log (U:ℝ) →\n      Real.exp (4200*Real.log (U:ℝ)) ≤ G → h*G*N ≤ M →\n      (∀ q ∈ P, q.Prime ∧ U < q) →\n      (∀ D ∈ F, D ⊆ P ∧ D.card ≤ R ∧ p ∈ D ∧ (D.prod id)^2 ≤ N*p) →\n      let V := ∏ q ∈ primesTo U, (1-1/(q:ℝ))\n      let H := (M:ℝ)/h\n      let S := H*V*∑ D ∈ F, 1/((D.prod id:ℕ):ℝ)\n      let banks := fun D : Finset ℕ => (window s M).filter\n        (fun b => h*D.prod id ∣ b ∧ ∀ q ∈ primesTo U, ¬q ∣ b/h)\n      S/2 ≤ ∑ D ∈ F, ((banks D).card:ℝ) ∧\n      (∑ D ∈ F, ∑ E ∈ F, ((banks D ∩ banks E).card:ℝ)) ≤\n        C*(2:ℝ)^R*Real.exp (reciprocalMass P)*S",
+    "dependencies": [
+      "Erdos708.anchor_exact_profile_quotient",
+      "Erdos708.slow_sieve_fixed_lower",
+      "Erdos708.selberg_short_window_mertens",
+      "Erdos708.full_atom_common_root_lcm",
+      "Erdos708.anchor_reciprocal_lcm_sum"
+    ],
+    "status": "PENDING CI"
   }
 ]
