@@ -240,7 +240,7 @@ theorem slow_low_rank_bank_moments :
         exact sum_congr rfl fun v vf => by rw [(spec v vf).2.2]
       rw [eq] at ar
       refine ar.trans ?_
-      gcongr <;> first | exact (spec u uf).2.1 | norm_num | simp [reciprocalMass,one_div]
+      gcongr <;> first | exact (spec u uf).2.1 | (simp [reciprocalMass, one_div]; done) | (norm_num; done)
     calc
       _ ≤ ∑ v ∈ F.filter (fun v => (U:ℝ) ≤ H u v),
           C*(T^2*V)/((u.lcm v:ℕ):ℝ) := by
@@ -374,7 +374,8 @@ theorem slow_low_rank_actual_expansion :
       _ = _ := by
         rw [len]
         change β*(T^2/u)+W*(T^2/u) = (β+W)/V*(T^2*V/u)
-        field_simp [vp.ne'] <;> ring
+        have upR : (0 : ℝ) < u := by exact_mod_cast (us u uf).1
+        field_simp [vp.ne', upR.ne'] <;> ring
   have total : (A.card:ℝ) ≤ η*S := by
     have ca : (A.card:ℝ) ≤ ∑ u ∈ F, ((rows u).card:ℝ) := by
       exact_mod_cast (card_le_card cover).trans (Finset.card_biUnion_le (s := F) (t := rows))
