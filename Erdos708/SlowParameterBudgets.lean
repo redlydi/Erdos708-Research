@@ -686,5 +686,84 @@ theorem slow_eventual_boundary_cutoff_scales :
     exact star.le
   refine ⟨usq.trans SN,psq.trans SN,?_⟩
   exact (Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left lu (by positivity))).trans star'
+
+/-- §6: the original retained profile and anchor size bounds give both
+long-bank scales, uniformly without a factor log log M. -/
+theorem slow_low_rank_quotient_scales
+    (M h U p d : ℕ) (x T : ℝ)
+    (mp : 1 < M) (hp : 0 < h) (up : 0 < U)
+    (pp : 0 < p) (pd : p ≤ d) (hs : h^2 ≤ M)
+    (x31 : 31 ≤ x) (tp : 0 < T)
+    (upper : (U:ℝ) ≤ Real.exp (Real.log (M:ℝ)/(Real.exp x)^3))
+    (dc : (d:ℝ)^3 ≤ ((M:ℝ)/h)^2)
+    (sqT : T^2 = (M:ℝ)/(h*p:ℕ)) :
+    Real.exp (Real.log (M:ℝ)/13)*(U:ℝ) ≤ T ∧
+      Real.exp (4200*Real.log (U:ℝ)) ≤ (M:ℝ)/(h*d:ℕ) := by
+  let L := Real.log (M:ℝ)
+  let N := (M:ℝ)/h
+  let B := Real.exp x
+  have mr : (1:ℝ) < M := by exact_mod_cast mp
+  have hr : (0:ℝ) < h := by exact_mod_cast hp
+  have ur : (0:ℝ) < U := by exact_mod_cast up
+  have pr : (0:ℝ) < p := by exact_mod_cast pp
+  have pdr : (p:ℝ) ≤ d := by exact_mod_cast pd
+  have dr : (0:ℝ) < d := pr.trans_le pdr
+  have mp' : (0:ℝ) < M := lt_trans zero_lt_one mr
+  have np : 0 < N := by dsimp [N]; positivity
+  have Lp : 0 < L := Real.log_pos mr
+  have hs' : (h:ℝ)^2 ≤ (M:ℝ) := by exact_mod_cast hs
+  have hl := Real.log_le_log (show 0 < (h:ℝ)^2 by positivity) hs'
+  rw [Real.log_pow] at hl
+  push_cast at hl
+  have nl : L/2 ≤ Real.log N := by
+    dsimp [N]
+    rw [Real.log_div mp'.ne' hr.ne']
+    change 2*Real.log (h:ℝ) ≤ L at hl
+    linarith only [hl]
+  have dl := Real.log_le_log (show 0 < (d:ℝ)^3 by positivity) dc
+  change Real.log ((d:ℝ)^3) ≤ Real.log (N^2) at dl
+  rw [Real.log_pow,Real.log_pow] at dl
+  push_cast at dl
+  have pl := Real.log_le_log pr pdr
+  have eqT : T^2 = N/(p:ℝ) := by
+    rw [sqT]
+    dsimp [N]
+    push_cast
+    rw [div_div]
+  have tl : 2*Real.log T = Real.log N-Real.log (p:ℝ) := by
+    have eq := congrArg Real.log eqT
+    rw [Real.log_pow,Real.log_div np.ne' pr.ne'] at eq
+    exact_mod_cast eq
+  have tbound : L/12 ≤ Real.log T := by linarith only [nl,dl,pl,tl]
+  have qbound : L/6 ≤ Real.log (N/(d:ℝ)) := by
+    rw [Real.log_div np.ne' dr.ne']
+    linarith only [nl,dl]
+  have B32 : 32 ≤ B := by
+    dsimp [B]
+    linarith only [x31,Real.add_one_le_exp x]
+  have Bbig : 25200 ≤ B^3 := by
+    have hh := pow_le_pow_left₀ (by norm_num : 0 ≤ (32:ℝ)) B32 3
+    norm_num at hh
+    linarith only [hh]
+  have small : L/B^3 ≤ L/25200 :=
+    div_le_div_of_nonneg_left Lp.le (by norm_num) Bbig
+  have ul : Real.log (U:ℝ) ≤ L/B^3 := by
+    calc
+      _ ≤ Real.log (Real.exp (L/B^3)) := Real.log_le_log ur upper
+      _ = _ := Real.log_exp _
+  have eqH : (M:ℝ)/(h*d:ℕ) = N/(d:ℝ) := by
+    dsimp [N]
+    push_cast
+    rw [div_div]
+  constructor
+  · change Real.exp (L/13)*(U:ℝ) ≤ T
+    rw [← Real.exp_log ur,← Real.exp_add,← Real.exp_log tp]
+    exact Real.exp_le_exp.mpr (by linarith only [tbound,ul,small,Lp])
+  · rw [eqH]
+    calc
+      _ ≤ Real.exp (L/6) := Real.exp_le_exp.mpr (by linarith only [ul,small])
+      _ ≤ _ := by
+        rw [← Real.exp_log (div_pos np dr)]
+        exact Real.exp_le_exp.mpr qbound
 end
 end Erdos708
