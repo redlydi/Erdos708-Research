@@ -3421,18 +3421,53 @@ theorem slow_regular_second_maximum (s M k : ℕ) (A : Finset ℕ) (z : ℕ → 
       (fun p j => min (z p * (j:ℝ)) 1))) :
     let S := (primesTo M).filter (fun p : ℕ => U < (p:ℝ) ∧ κ < z p)
     ∃ E ⊆ S, reciprocalMass E < 2*t + (⌊1/κ^2⌋₊+1 : ℕ)*(lam+1/P₀) ∧
-      ∀ (p r : ℕ) (L : List ℕ) (σ : ℝ), p ∈ S \ E →
+      (k:ℝ)*(1/P₀) ≤ lam/2 → lam/2 ≤ 1 → t ≤ (lam/2)^2*κ^2 →
+      2*((k:ℝ)+1)*κ^2 ≤ 1 →
+      ∀ (p r : ℕ) (L : List ℕ), p ∈ S \ E →
       (∀ a ∈ L, a ∈ S \ E ∧ a ≤ r) → 4 ≤ r → p*L.prod*r ≤ M →
-      (k:ℝ)*(1/P₀) ≤ lam/2 → lam/2 ≤ 1 → 0 < σ → σ ≤ 1 → ((k:ℝ)+1)*κ^2 ≤ σ/2 →
-      (k.factorial:ℝ)*((σ+2)*((A.card:ℝ)*(Real.exp 1*8+Real.log ((M:ℝ)/A.card)))) <
-        σ*κ*((M:ℝ)/2)*(lam/2)^(k+1) →
-      z p + (L.map z).sum ≤ 1+σ := by
+      z p + (L.map z).sum ≤ 1+2*((k:ℝ)+1)*κ^2 := by
   classical
   intro S
   obtain ⟨E,es,rare,pools⟩ := slow_significant_prime_pools s M k A z U P₀ κ t lam
     mp up pp kp tp lp price bank half ne high room tail budget good
   refine ⟨E,es,rare,?_⟩
-  intro p r J σ root src large sizeJ lossK unit sp su roundK gapK
+  intro lossK unit scale small p r J root src large sizeJ
+  let σ := 2*((k:ℝ)+1)*κ^2
+  have sp : 0 < σ := by unfold σ; positivity
+  have su : σ ≤ 1 := small
+  have roundK : ((k:ℝ)+1)*κ^2 ≤ σ/2 := by unfold σ; linarith
+  have gapK : (k.factorial:ℝ)*((σ+2)*((A.card:ℝ)*(Real.exp 1*8+Real.log ((M:ℝ)/A.card)))) <
+      σ*κ*((M:ℝ)/2)*(lam/2)^(k+1) := by
+    have kn : 1 ≤ k := by
+      by_contra! h
+      have e : k = 0 := by omega
+      simp [e] at high
+    have ku : κ^2 ≤ 1 := by
+      linarith only [small,sq_nonneg κ,mul_nonneg (Nat.cast_nonneg (α := ℝ) k) (sq_nonneg κ)]
+    have scaled : t^k ≤ (lam/2)^(k+1)*κ^2 := by
+      apply le_trans (pow_le_pow_left₀ tp.le scale k)
+      rw [mul_pow,← pow_mul]
+      exact mul_le_mul (pow_le_pow_of_le_one (by positivity) unit (by omega))
+        (by simpa using pow_le_pow_of_le_one (sq_nonneg κ) ku kn)
+        (by positivity) (by positivity)
+    have factor : (σ+2)*κ^2 ≤ σ*κ := by
+      have h := mul_le_mul_of_nonneg_right high kp.le
+      have b : 4*κ ≤ σ := by unfold σ; linarith only [h,sq_nonneg κ]
+      linarith only [mul_le_mul_of_nonneg_right b kp.le,
+        mul_le_mul_of_nonneg_right su (sq_nonneg κ),sq_nonneg κ]
+    have cheap : (k.factorial:ℝ)*((A.card:ℝ)*(Real.exp 1*8+Real.log ((M:ℝ)/A.card))) <
+        (M:ℝ)*t^k/2 := by
+      linarith only [budget,pow_pos pp k,pow_pos pp (k+1)]
+    calc
+      _ = (σ+2)*((k.factorial:ℝ)*((A.card:ℝ)*(Real.exp 1*8+Real.log ((M:ℝ)/A.card)))) := by ring
+      _ < (σ+2)*((M:ℝ)*t^k/2) := mul_lt_mul_of_pos_left cheap (by positivity)
+      _ = ((σ+2)*((M:ℝ)/2))*t^k := by ring
+      _ ≤ ((σ+2)*((M:ℝ)/2))*((lam/2)^(k+1)*κ^2) :=
+        mul_le_mul_of_nonneg_left scaled (by positivity)
+      _ = ((σ+2)*κ^2)*(((M:ℝ)/2)*(lam/2)^(k+1)) := by ring
+      _ ≤ σ*κ*(((M:ℝ)/2)*(lam/2)^(k+1)) := mul_le_mul_of_nonneg_right factor (by positivity)
+      _ = _ := by ring
+  change z p + (J.map z).sum ≤ 1+σ
   by_contra! bad
   have sig (a : ℕ) (ha : a ∈ S \ E) : κ < z a := (mem_filter.mp (mem_sdiff.mp ha).1).2.2
   have pos (a : ℕ) (ha : a ∈ S \ E) : 0 < a :=
