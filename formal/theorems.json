@@ -12552,5 +12552,18 @@
       "Erdos708.slow_low_rank_marked_weight"
     ],
     "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_actual_ordered_short_banks",
+    "lean_file": "Erdos708/SlowOrderedBanks.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§6, actual ordered short common-root intersections as sifted quotient windows",
+    "statement": "theorem slow_actual_ordered_short_banks (s M h U p : ℕ) (P F : Finset ℕ)\n    (T L r : ℝ) (hp : 0 < h) (pp : p.Prime) (pu : U < p) (hu : 2 ≤ U)\n    (rp : 0 < r) (room : 3 ≤ L/(26*r))\n    (sqT : T^2 = (M:ℝ)/(h*p:ℕ))\n    (scale : Real.exp (L/13)*(U:ℝ) ≤ T)\n    (pr : ∀ q ∈ P, q.Prime)\n    (us : ∀ u ∈ F, 0 < u ∧ (u:ℝ) ≤ T)\n    (rough : ∀ u ∈ F, ∀ q : ℕ, q.Prime → q ∣ u → U < q)\n    (fac : ∀ u ∈ F, ∃ D : Finset ℕ, D ⊆ P ∧ (D.card:ℝ) ≤ r ∧ D.prod id=u) :\n    let V := fun u => F.filter (fun v => u ≤ v ∧ T^2*(u.gcd v:ℝ)/u/v < U)\n    let banks := fun u : ℕ => (window s M).filter (fun b =>\n      h*(p*u) ∣ b ∧ ∀ q ∈ primesTo U, ¬q ∣ b/h)\n    let K := 14/(L/(26*r))*Real.exp (reciprocalMass P)\n    (∑ u ∈ F, ∑ v ∈ V u, ((banks u ∩ banks v).card:ℝ)) ≤\n      (∑ u ∈ F, 144*(T^2/u))*(K*(1+1/Real.log 2))",
+    "dependencies": [
+      "Erdos708.slow_short_pair_arithmetic",
+      "Erdos708.anchor_exact_profile_quotient",
+      "Erdos708.slow_ordered_quotient_windows"
+    ],
+    "status": "PENDING CI"
   }
 ]
