@@ -1,4 +1,5 @@
 import Erdos708.AnalyticFiniteInputs
+import Erdos708.AnchorFamilies
 
 namespace Erdos708
 open Finset
@@ -100,6 +101,204 @@ theorem slow_actual_ordered_short_banks (s M h U p : ℕ) (P F : Finset ℕ)
       intro u uf
       exact sum_congr rfl (fun v vf => windowEq u uf v vf)
     _ ≤ _ := by simpa only [Nat.floor_natCast,K,reciprocalMass] using bd
+
+
+/-- §6: actual first and full second moments, including the ordered
+short intersections, for bounded significant-rank common-root banks. -/
+theorem slow_low_rank_bank_moments :
+    ∃ C : ℝ, 0 < C ∧ ∀ (s M h U p R : ℕ) (P F : Finset ℕ) (T L : ℝ),
+      0 < h → p.Prime → U < p → 2 ≤ U → 20 ≤ Real.log (U:ℝ) →
+      0 < R → 3 ≤ L/(26*(R:ℝ)) →
+      T^2 = (M:ℝ)/(h*p:ℕ) → Real.exp (L/13)*(U:ℝ) ≤ T →
+      (∀ q ∈ P, q.Prime ∧ U < q) →
+      (∀ u ∈ F, 0 < u ∧ (u:ℝ) ≤ T) →
+      (∀ u ∈ F, ∃ D : Finset ℕ, D ⊆ P ∧ D.card ≤ R ∧ D.prod id=u) →
+      (∀ u ∈ F, Real.exp (4200*Real.log (U:ℝ)) ≤ (M:ℝ)/(h*(p*u):ℕ)) →
+      let V := ∏ q ∈ primesTo U, (1-1/(q:ℝ))
+      let S := T^2*V*∑ u ∈ F, 1/(u:ℝ)
+      let banks := fun u : ℕ => (window s M).filter (fun b =>
+        h*(p*u) ∣ b ∧ ∀ q ∈ primesTo U, ¬q ∣ b/h)
+      let K := 14/(L/(26*(R:ℝ)))*Real.exp (reciprocalMass P)
+      S/2 ≤ ∑ u ∈ F, ((banks u).card:ℝ) ∧
+      (∑ u ∈ F, ∑ v ∈ F, ((banks u ∩ banks v).card:ℝ)) ≤
+        (C*(2:ℝ)^R*Real.exp (reciprocalMass P)+
+          288*K*(1+1/Real.log 2)/V)*S := by
+  classical
+  obtain ⟨C,cp,upper⟩ := selberg_short_window_mertens
+  refine ⟨C,cp,?_⟩
+  intro s M h U p R P F T L hp pp pu hu ul rp room sqT scale pr us fac singleLength V S banks K
+  let D := fun u : ℕ => if uf : u ∈ F then (fac u uf).choose else ∅
+  have spec (u : ℕ) (uf : u ∈ F) : D u ⊆ P ∧ (D u).card ≤ R ∧ (D u).prod id=u := by
+    simpa only [D,dif_pos uf] using (fac u uf).choose_spec
+  have inj : Set.InjOn D (↑F : Set ℕ) := by
+    intro u uf v vf eq
+    exact (spec u uf).2.2.symm.trans ((congrArg (fun E : Finset ℕ => E.prod id) eq).trans (spec v vf).2.2)
+  have vn : 0 ≤ V := by
+    apply prod_nonneg
+    intro q hq
+    have q2 : (2:ℝ) ≤ q := by exact_mod_cast (mem_filter.mp hq).2.two_le
+    exact sub_nonneg.mpr ((div_le_one (by linarith)).mpr (by linarith))
+  have vp : 0 < V := by
+    have m := prime_mertens_product_lower U hu
+    change 1/Real.log (U:ℝ) ≤ _*V at m
+    by_contra! hV
+    have eq : V=0 := le_antisymm hV vn
+    rw [eq,mul_zero] at m
+    exact (not_le_of_gt (by positivity : 0 < 1/Real.log (U:ℝ))) m
+  have rough (u : ℕ) (uf : u ∈ F) (q : ℕ) (qp : q.Prime) (qd : q ∣ u) : U < q := by
+    have aux (E : Finset ℕ) (sub : E ⊆ P) (qd : q ∣ E.prod id) : U < q := by
+      induction E using Finset.induction_on with
+      | empty => exact False.elim (qp.not_dvd_one (by simpa using qd))
+      | @insert a E ha ih =>
+        rw [prod_insert ha] at qd
+        rcases qp.dvd_mul.mp qd with qa|qe
+        · have ap := pr a (sub (mem_insert_self _ _))
+          have eq := (Nat.prime_dvd_prime_iff_eq qp ap.1).mp qa
+          simpa only [eq] using ap.2
+        · exact ih (fun a ha => sub (mem_insert_of_mem ha)) qe
+    rw [← (spec u uf).2.2] at qd
+    exact aux _ (spec u uf).1 qd
+  have free (u : ℕ) (uq : ∀ q : ℕ, q.Prime → q ∣ u → U < q)
+      (q : ℕ) (hq : q ∈ primesTo U) : ¬q ∣ p*u := by
+    have qp := (mem_filter.mp hq).2
+    have qu : q ≤ U := Nat.le_of_lt_succ (mem_range.mp (mem_filter.mp hq).1)
+    intro qd
+    rcases qp.dvd_mul.mp qd with qd|qd
+    · have eq := (Nat.prime_dvd_prime_iff_eq qp pp).mp qd
+      omega
+    · exact (not_lt_of_ge qu) (uq q qp qd)
+  have quot (u : ℕ) (up : 0 < u) (uq : ∀ q : ℕ, q.Prime → q ∣ u → U < q) :
+      (banks u).card = (siftRows
+        (Ioc ⌊(s:ℝ)/(h*(p*u):ℕ)⌋₊
+          ⌊(s:ℝ)/(h*(p*u):ℕ)+(M:ℝ)/(h*(p*u):ℕ)⌋₊) (primesTo U)).card := by
+    have e := anchor_exact_profile_quotient s M h (p*u) (primesTo U) hp (Nat.mul_pos pp.pos up)
+      (fun q hq => (mem_filter.mp hq).2) (free u uq)
+    rw [Nat.floor_div_eq_div,← add_div,← Nat.cast_add,Nat.floor_div_eq_div]
+    exact e
+  have scaleEq (u : ℕ) : (M:ℝ)/(h*(p*u):ℕ) = T^2/u := by
+    rw [sqT]
+    push_cast
+    simp only [div_div,mul_assoc]
+  have first (u : ℕ) (uf : u ∈ F) :
+      (1/2:ℝ)*(T^2*V/(u:ℝ)) ≤ (banks u).card := by
+    have e := slow_sieve_fixed_lower U ((s:ℝ)/(h*(p*u):ℕ)) ((M:ℝ)/(h*(p*u):ℕ))
+      hu ul (by positivity) (singleLength u uf)
+    rw [← quot u (us u uf).1 (rough u uf),scaleEq] at e
+    convert e using 1 <;> ring
+  let H := fun u v : ℕ => T^2*(u.gcd v:ℝ)/u/v
+  have symH (u v : ℕ) : H u v=H v u := by
+    dsimp [H]
+    rw [Nat.gcd_comm u v]
+    ring
+  have longPair (u v : ℕ) (uf : u ∈ F) (vf : v ∈ F) (long : (U:ℝ) ≤ H u v) :
+      ((banks u∩banks v).card:ℝ) ≤ C*(T^2*V)/((u.lcm v:ℕ):ℝ) := by
+    have up := (us u uf).1
+    have vp' := (us v vf).1
+    have lp : 0 < u.lcm v := by
+      have eq := Nat.gcd_mul_lcm u v
+      by_contra! no
+      have zero : u.lcm v=0 := by omega
+      rw [zero,mul_zero] at eq
+      exact (Nat.ne_of_gt (Nat.mul_pos up vp')) eq.symm
+    have lrough (q : ℕ) (qp : q.Prime) (qd : q ∣ u.lcm v) : U < q := by
+      have dd : u.lcm v ∣ u*v := Nat.lcm_dvd (dvd_mul_right _ _) (dvd_mul_left _ _)
+      rcases qp.dvd_mul.mp (qd.trans dd) with qd|qd
+      · exact rough u uf q qp qd
+      · exact rough v vf q qp qd
+    have inter : banks u ∩ banks v=banks (u.lcm v) := by
+      ext b
+      simp only [banks,mem_filter,mem_inter]
+      rw [← Nat.lcm_mul_left,← Nat.lcm_mul_left,Nat.lcm_dvd_iff]
+      tauto
+    have len : H u v=T^2/(u.lcm v:ℕ) := by
+      have eq : (u.gcd v:ℝ)*(u.lcm v:ℝ)=(u:ℝ)*(v:ℝ) := by
+        exact_mod_cast Nat.gcd_mul_lcm u v
+      have upR : (0:ℝ)<u := by exact_mod_cast up
+      have vpR : (0:ℝ)<v := by exact_mod_cast vp'
+      have lpR : (0:ℝ)<u.lcm v := by exact_mod_cast lp
+      dsimp [H]
+      field_simp [upR.ne',vpR.ne',lpR.ne']
+      nlinarith only [congrArg (fun x : ℝ => T^2*x) eq]
+    have e := upper ((s:ℝ)/(h*(p*(u.lcm v)):ℕ)) ((M:ℝ)/(h*(p*(u.lcm v)):ℕ))
+      U (by positivity) (by exact_mod_cast hu) (by rw [scaleEq,← len]; exact long)
+    rw [Nat.floor_natCast,← quot _ lp lrough] at e
+    rw [inter]
+    refine e.trans_eq ?_
+    rw [scaleEq]
+    ring
+  have longRow (u : ℕ) (uf : u ∈ F) :
+      (∑ v ∈ F.filter (fun v => (U:ℝ) ≤ H u v), ((banks u∩banks v).card:ℝ)) ≤
+        C*(2:ℝ)^R*Real.exp (reciprocalMass P)*(T^2*V/(u:ℝ)) := by
+    have ar := anchor_reciprocal_lcm_sum P (D u) (F.image D) (fun q hq => (pr q hq).1)
+      (spec u uf).1 (by intro E he; obtain ⟨v,hv,rfl⟩ := mem_image.mp he; exact (spec v hv).1)
+    rw [sum_image inj,(spec u uf).2.2] at ar
+    have ar' : (∑ v ∈ F, 1/((u.lcm v:ℕ):ℝ)) ≤
+        (2:ℝ)^R*Real.exp (reciprocalMass P)/(u:ℝ) := by
+      have eq : (∑ v ∈ F, 1/((u.lcm ((D v).prod id):ℕ):ℝ)) =
+          ∑ v ∈ F, 1/((u.lcm v:ℕ):ℝ) := by
+        exact sum_congr rfl fun v vf => by rw [(spec v vf).2.2]
+      rw [eq] at ar
+      refine ar.trans ?_
+      gcongr <;> first | exact (spec u uf).2.1 | norm_num
+    calc
+      _ ≤ ∑ v ∈ F.filter (fun v => (U:ℝ) ≤ H u v),
+          C*(T^2*V)/((u.lcm v:ℕ):ℝ) := by
+        exact sum_le_sum fun v hv => longPair u v uf (mem_filter.mp hv).1 (mem_filter.mp hv).2
+      _ ≤ ∑ v ∈ F, C*(T^2*V)/((u.lcm v:ℕ):ℝ) :=
+        sum_le_sum_of_subset_of_nonneg (filter_subset _ _) (fun _ _ _ => by positivity)
+      _ ≤ _ := by
+        simp only [div_eq_mul_inv,← mul_sum,one_mul] at ar' ⊢
+        convert mul_le_mul_of_nonneg_left ar' (by positivity : 0 ≤ C*(T^2*V)) using 1 <;> ring
+  let short := fun u v : ℕ => if H u v < U then ((banks u∩banks v).card:ℝ) else 0
+  let ordered := fun u v : ℕ => if u ≤ v then short u v else 0
+  have symShort (u v : ℕ) : short u v=short v u := by
+    simp only [short,symH u v,inter_comm (banks u) (banks v)]
+  have splitShort (u v : ℕ) : short u v ≤ ordered u v+ordered v u := by
+    have nn : 0 ≤ short u v := by dsimp [short]; split_ifs <;> positivity
+    rcases le_total u v with uv|vu
+    · simp only [ordered,if_pos uv]
+      exact le_add_of_nonneg_right (by split_ifs <;> rw [← symShort u v] <;> positivity)
+    · simp only [ordered,if_pos vu,← symShort u v]
+      exact le_add_of_nonneg_left (by split_ifs <;> positivity)
+  have ord := slow_actual_ordered_short_banks s M h U p P F T L (R:ℝ) hp pp pu hu
+    (by exact_mod_cast rp) room sqT scale (fun q hq => (pr q hq).1) us rough
+    (by intro u uf; obtain ⟨E,es,er,eq⟩ := fac u uf; exact ⟨E,es,by exact_mod_cast er,eq⟩)
+  have ord' : (∑ u ∈ F, ∑ v ∈ F, ordered u v) ≤
+      (∑ u ∈ F, 144*(T^2/u))*(K*(1+1/Real.log 2)) := by
+    simpa only [ordered,short,H,K,sum_filter,ite_and] using ord
+  have shortBound : (∑ u ∈ F, ∑ v ∈ F, short u v) ≤
+      2*((∑ u ∈ F, 144*(T^2/u))*(K*(1+1/Real.log 2))) := by
+    have bd := sum_le_sum (fun u (_ : u ∈ F) =>
+      sum_le_sum (fun v (_ : v ∈ F) => splitShort u v))
+    simp only [sum_add_distrib] at bd
+    rw [sum_comm (s := F) (t := F) (f := fun u v => ordered v u)] at bd
+    linarith only [bd,ord']
+  constructor
+  · have e := sum_le_sum first
+    dsimp [S]
+    rw [show (T^2*V*∑ u∈F,1/(u:ℝ))/2 =
+        ∑ u∈F,(1/2:ℝ)*(T^2*V/(u:ℝ)) by
+      rw [mul_sum]; simp only [div_eq_mul_inv,one_mul,← sum_mul,← mul_sum]; ring]
+    exact e
+  · have sumSplit : (∑ u ∈ F, ∑ v ∈ F, ((banks u∩banks v).card:ℝ)) =
+        (∑ u ∈ F, ∑ v ∈ F.filter (fun v => (U:ℝ) ≤ H u v), ((banks u∩banks v).card:ℝ))+
+        (∑ u ∈ F, ∑ v ∈ F, short u v) := by
+      rw [← sum_add_distrib]
+      apply sum_congr rfl
+      intro u _
+      rw [sum_filter,← sum_add_distrib]
+      apply sum_congr rfl
+      intro v _
+      dsimp [short]
+      by_cases hh : (U:ℝ) ≤ H u v
+      · simp [hh,not_lt.mpr hh]
+      · simp [hh,lt_of_not_ge hh]
+    have longBound := sum_le_sum longRow
+    rw [sumSplit]
+    refine (add_le_add longBound shortBound).trans_eq ?_
+    dsimp [S]
+    simp only [div_eq_mul_inv,one_mul,← sum_mul,← mul_sum]
+    field_simp [vp.ne'] <;> ring
 
 end
 end Erdos708

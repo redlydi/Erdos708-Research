@@ -12698,5 +12698,20 @@
       "Erdos708.slow_low_rank_marked_count"
     ],
     "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_low_rank_bank_moments",
+    "lean_file": "Erdos708/SlowOrderedBanks.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§6, actual individual bank sizes and both long and ordered short intersection moments",
+    "statement": "theorem slow_low_rank_bank_moments :\n    ∃ C : ℝ, 0 < C ∧ ∀ (s M h U p R : ℕ) (P F : Finset ℕ) (T L : ℝ),\n      0 < h → p.Prime → U < p → 2 ≤ U → 20 ≤ Real.log (U:ℝ) →\n      0 < R → 3 ≤ L/(26*(R:ℝ)) →\n      T^2 = (M:ℝ)/(h*p:ℕ) → Real.exp (L/13)*(U:ℝ) ≤ T →\n      (∀ q ∈ P, q.Prime ∧ U < q) →\n      (∀ u ∈ F, 0 < u ∧ (u:ℝ) ≤ T) →\n      (∀ u ∈ F, ∃ D : Finset ℕ, D ⊆ P ∧ D.card ≤ R ∧ D.prod id=u) →\n      (∀ u ∈ F, Real.exp (4200*Real.log (U:ℝ)) ≤ (M:ℝ)/(h*(p*u):ℕ)) →\n      let V := ∏ q ∈ primesTo U, (1-1/(q:ℝ))\n      let S := T^2*V*∑ u ∈ F, 1/(u:ℝ)\n      let banks := fun u : ℕ => (window s M).filter (fun b =>\n        h*(p*u) ∣ b ∧ ∀ q ∈ primesTo U, ¬q ∣ b/h)\n      let K := 14/(L/(26*(R:ℝ)))*Real.exp (reciprocalMass P)\n      S/2 ≤ ∑ u ∈ F, ((banks u).card:ℝ) ∧\n      (∑ u ∈ F, ∑ v ∈ F, ((banks u ∩ banks v).card:ℝ)) ≤\n        (C*(2:ℝ)^R*Real.exp (reciprocalMass P)+\n          288*K*(1+1/Real.log 2)/V)*S",
+    "dependencies": [
+      "Erdos708.slow_actual_ordered_short_banks",
+      "Erdos708.anchor_reciprocal_lcm_sum",
+      "Erdos708.slow_sieve_fixed_lower",
+      "Erdos708.selberg_short_window_mertens",
+      "Erdos708.prime_mertens_product_lower"
+    ],
+    "status": "PENDING CI"
   }
 ]
