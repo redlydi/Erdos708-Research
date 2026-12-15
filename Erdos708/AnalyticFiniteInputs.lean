@@ -3407,5 +3407,135 @@ theorem slow_second_maximum_banks (s M q r : ℕ) (E : Finset ℕ) (F : Finset (
   rw [eq]
   linarith only [four,low,loss,mul_le_mul_of_nonneg_left small (by linarith : 0 ≤ H)]
 
+theorem slow_regular_second_maximum (s M k : ℕ) (A : Finset ℕ) (z : ℕ → ℝ)
+    (U P₀ κ t lam : ℝ) (mp : 0 < M) (up : 0 < U) (pp : 0 < P₀)
+    (kp : 0 < κ) (tp : 0 < t) (lp : 0 < lam)
+    (price : ∀ p ∈ primesTo M, 0 ≤ z p ∧ z p ≤ 1)
+    (bank : A ⊆ window 0 M) (half : 2*A.card ≤ M) (ne : A.Nonempty)
+    (high : 2 ≤ (k:ℝ)*κ) (room : ((k:ℝ)+1)*(1/U) ≤ t)
+    (tail : (3:ℝ)^(k+1)*t ≤ 1/2)
+    (budget : (k.factorial:ℝ)*((A.card:ℝ)*(Real.exp 1*8+Real.log ((M:ℝ)/A.card))) +
+      P₀^k + P₀^(k+1) < (M:ℝ)*t^k/2)
+    (sparse : 2*t + (⌊1/κ^2⌋₊+1 : ℕ)*(lam+1/P₀) ≤ 1/8)
+    (good : 0 ≤ objective A (window s M) (cappedLoad (primesTo M)
+      (fun p j => min (z p * (j:ℝ)) 1))) :
+    let S := (primesTo M).filter (fun p : ℕ => U < (p:ℝ) ∧ κ < z p)
+    ∃ E ⊆ S, reciprocalMass E < 2*t + (⌊1/κ^2⌋₊+1 : ℕ)*(lam+1/P₀) ∧
+      ∀ (p r : ℕ) (L : List ℕ) (σ : ℝ), p ∈ S \ E →
+      (∀ a ∈ L, a ∈ S \ E ∧ a ≤ r) → 4 ≤ r → p*L.prod*r ≤ M →
+      (L.length:ℝ)*(1/P₀) ≤ lam/2 → 0 < σ → ((L.length:ℝ)+1)*κ^2 ≤ σ/2 →
+      (L.length.factorial:ℝ)*((σ+2)*((A.card:ℝ)*(Real.exp 1*8+Real.log ((M:ℝ)/A.card)))) <
+        σ*κ*((M:ℝ)/2)*(lam/2)^(L.length+1) →
+      z p + (L.map z).sum ≤ 1+σ := by
+  classical
+  intro S
+  obtain ⟨E,es,rare,pools⟩ := slow_significant_prime_pools s M k A z U P₀ κ t lam
+    mp up pp kp tp lp price bank half ne high room tail budget good
+  refine ⟨E,es,rare,?_⟩
+  intro p r L σ root rows large fit loss sp rounding gap
+  by_contra! over
+  obtain ⟨Q,qe,F,data,mass⟩ := slow_second_maximum_replacements (S \ E) E z κ lam P₀ σ
+    M p r L lp pp root rows (fun a ha => (pools a ha).2) loss fit rounding over
+  have ep : E ⊆ primesTo M := fun _ h => (mem_filter.mp (es h)).1
+  have pr : ∀ a ∈ primesTo M, a.Prime := fun _ h => (mem_filter.mp h).2
+  let C := fun (q : ℕ) (D : Finset ℕ) => (window s M).filter fun b =>
+    q*D.prod id ∣ b ∧ ((E.erase q).filter fun a => a < r ∧ a ∣ b) = D
+  let B := fun q => (F q).biUnion (C q)
+  have lower (q : ℕ) (hq : q ∈ Q) :
+      (M:ℝ)/2 * (∑ D ∈ F q, 1/((q:ℝ)*((D.prod id:ℕ):ℝ))) ≤ (B q).card := by
+    obtain ⟨dis,cnt⟩ := slow_second_maximum_banks s M q r E (F q)
+      (fun a ha => pr a (ep ha)) (qe hq) large (rare.le.trans sparse) (by
+        intro D hd
+        obtain ⟨de,_,lim,ok,_⟩ := (data q hq).2.2 D hd
+        exact ⟨de,fun b hb => (lim b hb).2,ok⟩)
+    unfold B
+    rw [card_biUnion dis,Nat.cast_sum,mul_sum]
+    exact sum_le_sum cnt
+  let Z := cappedLoad (primesTo M) (fun p j => min (z p * (j:ℝ)) 1)
+  have loadBound (b : ℕ) (hb : b ∈ window s M) (T : Finset ℕ)
+      (te : T ⊆ E) (dv : ∀ a ∈ T, a ∣ b) : T.sum z ≤ Z b := by
+    have bp : 0 < b := lt_of_le_of_lt (Nat.zero_le s) (mem_Ioc.mp hb).1
+    calc
+      _ ≤ ∑ a ∈ T, min (z a * (b.factorization a:ℝ)) 1 := by
+        apply sum_le_sum
+        intro a ha
+        have h := ep (te ha)
+        have v : 1 ≤ b.factorization a :=
+          ((pr a h).pow_dvd_iff_le_factorization bp.ne').mp (by simpa using dv a ha)
+        exact le_min (le_mul_of_one_le_right (price a h).1 (by exact_mod_cast v)) (price a h).2
+      _ ≤ Z b := by
+        unfold Z cappedLoad
+        apply sum_le_sum_of_subset_of_nonneg (te.trans ep)
+        exact fun a h _ => le_min (mul_nonneg (price a h).1 (Nat.cast_nonneg _)) zero_le_one
+  have point (b : ℕ) (hb : b ∈ window s M) :
+      σ*κ*(∑ q ∈ Q, if b ∈ B q then (1:ℝ) else 0) ≤ (σ+2)*max (Z b-1) 0 := by
+    let T := Q.filter (fun q => b ∈ B q)
+    have te : T ⊆ E := (filter_subset _ _).trans qe
+    have dv : ∀ q ∈ T, q ∣ b := by
+      intro q hq
+      obtain ⟨D,_,h⟩ := mem_biUnion.mp (mem_filter.mp hq).2
+      exact (dvd_mul_right q (D.prod id)).trans (mem_filter.mp h).2.1
+    rw [sum_boole]
+    change σ*κ*(T.card:ℝ) ≤ _
+    by_cases empty : T = ∅
+    · rw [empty,card_empty,Nat.cast_zero,mul_zero]
+      exact mul_nonneg (by positivity) (le_max_right _ _)
+    obtain ⟨q,hq⟩ := nonempty_iff_ne_empty.mpr empty
+    obtain ⟨qq,hbq⟩ := mem_filter.mp hq
+    obtain ⟨D,hd,h⟩ := mem_biUnion.mp hbq
+    obtain ⟨de,_,_,_,sat⟩ := (data q qq).2.2 D hd
+    have no : q ∉ D := fun h => (mem_sdiff.mp (de h)).2 (mem_singleton_self _)
+    have pay := loadBound b hb (insert q D)
+      (insert_subset (qe qq) (fun _ h => (mem_sdiff.mp (de h)).1)) (by
+        intro a ha
+        rcases mem_insert.mp ha with e|ad
+        · subst a; exact dv q hq
+        have dd : a ∣ D.prod id := Finset.dvd_prod_of_mem id ad
+        exact dd.trans ((dvd_mul_left _ q).trans (mem_filter.mp h).2.1))
+    rw [sum_insert no] at pay
+    have roots : κ*T.card ≤ Z b := by
+      apply le_trans _ (loadBound b hb T te dv)
+      calc
+        _ = ∑ _a ∈ T, κ := by rw [sum_const,nsmul_eq_mul,mul_comm]
+        _ ≤ _ := sum_le_sum fun a ha => (mem_filter.mp (es (te ha))).2.2.le
+    have eq : max (Z b-1) 0 = Z b-1 := max_eq_left (by linarith)
+    rw [eq]
+    linarith only [mul_le_mul_of_nonneg_left roots sp.le,pay,sat]
+  have sub (q : ℕ) : B q ⊆ window s M := by
+    intro b hb
+    obtain ⟨D,_,h⟩ := mem_biUnion.mp hb
+    exact (mem_filter.mp h).1
+  have paid := sum_le_sum point
+  rw [← mul_sum,← mul_sum,sum_comm] at paid
+  have eq (q : ℕ) : (∑ b ∈ window s M, if b ∈ B q then (1:ℝ) else 0) = (B q).card := by
+    rw [sum_boole,show (window s M).filter (fun b => b ∈ B q) = B q by
+      ext b
+      exact ⟨fun h => (mem_filter.mp h).2,fun h => mem_filter.mpr ⟨sub q h,h⟩⟩]
+  simp_rw [eq] at paid
+  have size : (primesTo M).card ≤ M := by
+    have inc : primesTo M ⊆ Icc 1 M := by
+      intro p hp
+      exact mem_Icc.mpr ⟨(pr p hp).pos,Nat.le_of_lt_succ (mem_range.mp (mem_filter.mp hp).1)⟩
+    simpa using card_le_card inc
+  have ent := slow_entropy_penalty_budget M M s A (primesTo M)
+    (fun p j => min (z p * (j:ℝ)) 1) mp le_rfl pr size (by intro p _; simp)
+    (by
+      intro p hp i j ij
+      exact min_le_min (mul_le_mul_of_nonneg_left (Nat.cast_le.mpr ij) (price p hp).1) le_rfl)
+    (fun _ _ _ => min_le_right _ _) bank half ne good
+  change (∑ b ∈ window s M, max (Z b-1) 0) ≤ _ at ent
+  have boxes := sum_le_sum lower
+  rw [← mul_sum] at boxes
+  have bound := (mul_le_mul_of_nonneg_left boxes (mul_pos sp kp).le).trans
+    (paid.trans (mul_le_mul_of_nonneg_left ent (by positivity)))
+  refine (not_lt_of_ge ?_) gap
+  calc
+    _ ≤ σ*κ*((M:ℝ)/2)*((L.length.factorial:ℝ) *
+          ∑ q ∈ Q, ∑ D ∈ F q, 1/((q:ℝ)*((D.prod id:ℕ):ℝ))) :=
+      mul_le_mul_of_nonneg_left mass (by positivity)
+    _ = (L.length.factorial:ℝ)*(σ*κ*((M:ℝ)/2 *
+          ∑ q ∈ Q, ∑ D ∈ F q, 1/((q:ℝ)*((D.prod id:ℕ):ℝ)))) := by ring
+    _ ≤ _ := mul_le_mul_of_nonneg_left bound (Nat.cast_nonneg _)
+
 end
 end Erdos708

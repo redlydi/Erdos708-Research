@@ -12290,5 +12290,19 @@
       "Erdos708.countLevel_window_error"
     ],
     "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_regular_second_maximum",
+    "lean_file": "Erdos708/AnalyticFiniteInputs.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§4 (6), finite second-maximum bound for arbitrary regular tuples with repetitions",
+    "statement": "theorem slow_regular_second_maximum (s M k : ℕ) (A : Finset ℕ) (z : ℕ → ℝ)\n    (U P₀ κ t lam : ℝ) (mp : 0 < M) (up : 0 < U) (pp : 0 < P₀)\n    (kp : 0 < κ) (tp : 0 < t) (lp : 0 < lam)\n    (price : ∀ p ∈ primesTo M, 0 ≤ z p ∧ z p ≤ 1)\n    (bank : A ⊆ window 0 M) (half : 2*A.card ≤ M) (ne : A.Nonempty)\n    (high : 2 ≤ (k:ℝ)*κ) (room : ((k:ℝ)+1)*(1/U) ≤ t)\n    (tail : (3:ℝ)^(k+1)*t ≤ 1/2)\n    (budget : (k.factorial:ℝ)*((A.card:ℝ)*(Real.exp 1*8+Real.log ((M:ℝ)/A.card))) +\n      P₀^k + P₀^(k+1) < (M:ℝ)*t^k/2)\n    (sparse : 2*t + (⌊1/κ^2⌋₊+1 : ℕ)*(lam+1/P₀) ≤ 1/8)\n    (good : 0 ≤ objective A (window s M) (cappedLoad (primesTo M)\n      (fun p j => min (z p * (j:ℝ)) 1))) :\n    let S := (primesTo M).filter (fun p : ℕ => U < (p:ℝ) ∧ κ < z p)\n    ∃ E ⊆ S, reciprocalMass E < 2*t + (⌊1/κ^2⌋₊+1 : ℕ)*(lam+1/P₀) ∧\n      ∀ (p r : ℕ) (L : List ℕ) (σ : ℝ), p ∈ S \\ E →\n      (∀ a ∈ L, a ∈ S \\ E ∧ a ≤ r) → 4 ≤ r → p*L.prod*r ≤ M →\n      (L.length:ℝ)*(1/P₀) ≤ lam/2 → 0 < σ → ((L.length:ℝ)+1)*κ^2 ≤ σ/2 →\n      (L.length.factorial:ℝ)*((σ+2)*((A.card:ℝ)*(Real.exp 1*8+Real.log ((M:ℝ)/A.card)))) <\n        σ*κ*((M:ℝ)/2)*(lam/2)^(L.length+1) →\n      z p + (L.map z).sum ≤ 1+σ",
+    "dependencies": [
+      "Erdos708.slow_significant_prime_pools",
+      "Erdos708.slow_second_maximum_replacements",
+      "Erdos708.slow_second_maximum_banks",
+      "Erdos708.slow_entropy_penalty_budget"
+    ],
+    "status": "PENDING CI"
   }
 ]
