@@ -1033,7 +1033,7 @@ theorem slow_eventual_low_rank_error
     _ = K₁*K₂*(E^4*x^m/B^3) := by ring
     _ ≤ K₁*K₂*(E^4*x^m/B) := mul_le_mul_of_nonneg_left
       (div_le_div_of_nonneg_left (by positivity) (by positivity) Bcube) (by positivity)
-    _ = K₁*K₂*(Real.exp (4*(A+1)^2*(Real.log x)^2)*x^m/Real.exp x) := by rw [efour]; rfl
+    _ = K₁*K₂*(Real.exp (4*(A+1)^2*(Real.log x)^2)*x^m/Real.exp x) := by rw [efour]
     _ ≤ K₁*K₂*(ε/(K₁*K₂)) := mul_le_mul_of_nonneg_left hx (by positivity)
     _ = ε := by field_simp [k₁p.ne',k₂p.ne']
 
