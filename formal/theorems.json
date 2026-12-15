@@ -12483,5 +12483,18 @@
       "Erdos708.selberg_short_window_mertens"
     ],
     "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_actual_rank_strip_count",
+    "lean_file": "Erdos708/SlowRankAssembly.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§5 (7), actual source-row selection, root grouping and total strip count against the unsaturated hinge",
+    "statement": "theorem slow_actual_rank_strip_count (δ A : ℝ) (dp : 0 < δ) (du : δ ≤ 1) (ap : 0 ≤ A) :\n    ∃ C K : ℝ, 0 < C ∧ 0 < K ∧\n      ∀ (X θ : ℝ) (s M U m : ℕ) (P T : Finset ℕ)\n        (z core : ℕ → ℝ) (profile : ℕ → ℕ),\n      0 < X → 1 ≤ Real.log X → 0 < θ →\n      reciprocalMass P ≤ A*Real.log X → C*Real.log X ≤ m →\n      2 ≤ U → 20 ≤ Real.log (U:ℝ) →\n      (∀ q ∈ P, q.Prime ∧ U < q) → (∀ q, 0 ≤ z q) →\n      (∀ h, 0 ≤ core h) →\n      (∀ v, 0 < v → 0 < profile v ∧ profile v ∣ v ∧\n        (∀ p : ℕ, p.Prime → p ∣ profile v → p ∈ primesTo U) ∧\n        (∀ p ∈ primesTo U, ¬p ∣ v/profile v)) →\n      T ⊆ window 0 M →\n      (∀ a ∈ T, let S := P.filter (· ∣ a/profile a)\n        core (profile a) < 1 ∧ m ≤ S.card ∧ S.card < 2*m ∧\n        2+δ < core (profile a)+S.sum z ∧\n        (θ*S.card ≤ δ/64 ∨ ∀ q ∈ S, θ ≤ z q)) →\n      let I := (window s M).filter (fun b => core (profile b) < 1)\n      let Z := fun b => core (profile b)+(P.filter (· ∣ b)).sum z\n      (δ/4/(1+δ/4))*(X^12/K)*θ*(T.card:ℝ) ≤\n        ∑ b ∈ I, max (Z b-1) 0",
+    "dependencies": [
+      "Erdos708.slow_rank_strip_actual_anchor",
+      "Erdos708.slow_anchor_strip_payment",
+      "Erdos708.slow_exact_profile_partition"
+    ],
+    "status": "PENDING CI"
   }
 ]

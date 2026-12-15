@@ -172,3 +172,4 @@ import Erdos708.GrowingRankExceptions
 import Erdos708.ForestConflictCover
 import Erdos708.SlowAnchorBanks
 import Erdos708.SlowRareSeparation
+import Erdos708.SlowRankAssembly
