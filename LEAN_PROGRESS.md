@@ -683,3 +683,8 @@ For (10), saturation makes the actual hinge increment equal to the residual load
 ## Partial evidence recovery (15 December 2026)
 
 [Lean CI #991](https://github.com/redlydi/Erdos708-Research/actions/runs/49550265070) at `b8feb25347dc13fb38b15ef18a469607967b8dcf` failed in SlowBoundaryPayment.lean, but independently built modules yielded scoped kernel, axiom and dependency audit evidence for `slow_eventual_weighted_rare_errors`, `slow_eventual_log_square_error`, and `slow_actual_prime_pool_masses`. All three list only propext, Classical.choice and Quot.sound. These entries are promoted, not the failed module or the original slow-density target. Five newly written declarations are still pending. Full build and final assembly remain open.
+
+
+## Boundary geometry full audit (15 December 2026)
+
+[Lean CI #993](https://github.com/redlydi/Erdos708-Research/actions/runs/49555352171) verified all eleven declarations pending at b8feb253 after the source-class row transport syntax repair. [Lean CI #995](https://github.com/redlydi/Erdos708-Research/actions/runs/49555762296) additionally verified the actual first-rare threshold and boundary payment from label geometry. These thirteen declarations are now recorded with full kernel, axiom and dependency evidence at `d7b6977b50fa97c5ab644e5615bbe7733fd29dee`. The register currently has 746 verified declarations and 5 pending. The ordered dual-limit lemma is checked as an implication; its fixed-margin hypothesis is still to be discharged. The slow-density target stays partially verified.

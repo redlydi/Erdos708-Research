@@ -12861,7 +12861,14 @@
     "dependencies": [
       "Erdos708.slow_first_rare_profile_partition"
     ],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "d7b6977b50fa97c5ab644e5615bbe7733fd29dee",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49555762296"
   },
   {
     "id": "Erdos708.slow_boundary_sum_exact_profiles",
@@ -12873,7 +12880,14 @@
       "Erdos708.slow_exact_profile_partition",
       "Erdos708.slow_actual_profile_boundary_payment"
     ],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "d7b6977b50fa97c5ab644e5615bbe7733fd29dee",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49555762296"
   },
   {
     "id": "Erdos708.slow_density_restore_boundary",
@@ -12884,7 +12898,14 @@
     "dependencies": [
       "Erdos708.objective_le_objective_add_deleted"
     ],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "d7b6977b50fa97c5ab644e5615bbe7733fd29dee",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49555762296"
   },
   {
     "id": "Erdos708.slow_boundary_actual_forbidden_geometry",
@@ -12896,7 +12917,14 @@
       "Erdos708.slow_no_rare_boundary",
       "Erdos708.slow_small_rare_quotient"
     ],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "d7b6977b50fa97c5ab644e5615bbe7733fd29dee",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49555762296"
   },
   {
     "id": "Erdos708.slow_eventual_weighted_rare_errors",
@@ -12913,8 +12941,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "b8feb25347dc13fb38b15ef18a469607967b8dcf",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49550265070"
+    "commit": "d7b6977b50fa97c5ab644e5615bbe7733fd29dee",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49555762296"
   },
   {
     "id": "Erdos708.slow_actual_profile_boundary_partition",
@@ -12927,7 +12955,14 @@
       "Erdos708.slow_boundary_source_class_card",
       "Erdos708.slow_boundary_actual_forbidden_geometry"
     ],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "d7b6977b50fa97c5ab644e5615bbe7733fd29dee",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49555762296"
   },
   {
     "id": "Erdos708.slow_ordered_dual_limit",
@@ -12938,7 +12973,14 @@
     "dependencies": [
       "Erdos708.objective_le_capped"
     ],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "d7b6977b50fa97c5ab644e5615bbe7733fd29dee",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49555762296"
   },
   {
     "id": "Erdos708.slow_eventual_log_square_error",
@@ -12953,8 +12995,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "b8feb25347dc13fb38b15ef18a469607967b8dcf",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49550265070"
+    "commit": "d7b6977b50fa97c5ab644e5615bbe7733fd29dee",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49555762296"
   },
   {
     "id": "Erdos708.slow_actual_prime_pool_masses",
@@ -12971,8 +13013,8 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "commit": "b8feb25347dc13fb38b15ef18a469607967b8dcf",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49550265070"
+    "commit": "d7b6977b50fa97c5ab644e5615bbe7733fd29dee",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49555762296"
   },
   {
     "id": "Erdos708.slow_boundary_second_label_quotient",
@@ -12981,7 +13023,14 @@
     "location": "§8, derive actual second-label quotient and sieve length from integer product bound",
     "statement": "theorem slow_boundary_second_label_quotient\n    (M h e d : ℕ) (T : ℝ)\n    (hp : 0 < h) (ep : 0 < e) (dp : 0 < d)\n    (prod : h*e*d^2 ≤ M) (tn : 0 ≤ T)\n    (threshold : T^2 ≤ (M:ℝ)/↑(h*e)) :\n    (M:ℝ)/↑(h*e) ≤ ((M:ℝ)/↑(h*(e*d)))^2 ∧\n      T ≤ (M:ℝ)/↑(h*(e*d))",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "d7b6977b50fa97c5ab644e5615bbe7733fd29dee",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49555762296"
   },
   {
     "id": "Erdos708.slow_boundary_label_bank_geometry",
@@ -12993,7 +13042,14 @@
       "Erdos708.slow_boundary_second_label_quotient",
       "Erdos708.slow_boundary_actual_forbidden_geometry"
     ],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "d7b6977b50fa97c5ab644e5615bbe7733fd29dee",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49555762296"
   },
   {
     "id": "Erdos708.slow_boundary_profile_threshold",
@@ -13002,7 +13058,14 @@
     "location": "§8 (10), actual profile threshold and square-root room",
     "statement": "theorem slow_boundary_profile_threshold\n    (E : Finset ℕ) (M h U e : ℕ) (K P₀ : ℝ)\n    (ep : 0 < e) (up : 0 < U) (pn : 0 ≤ P₀)\n    (em : e ∈ insert 1 E)\n    (rare : ∀ q ∈ E, (q:ℝ) ≤ K)\n    (cut : K^3*(U:ℝ)^2 ≤ (M:ℝ)/h)\n    (scale : (U:ℝ)^2 ≤ (M:ℝ)/h)\n    (pcut : P₀^3 ≤ (M:ℝ)/h) :\n    (max P₀ ((e:ℝ)*U))^2 ≤ (M:ℝ)/↑(h*e)",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "d7b6977b50fa97c5ab644e5615bbe7733fd29dee",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49555762296"
   },
   {
     "id": "Erdos708.slow_actual_profile_boundary_from_labels",
@@ -13016,7 +13079,14 @@
       "Erdos708.slow_boundary_second_label_quotient",
       "Erdos708.slow_actual_profile_boundary_partition"
     ],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "d7b6977b50fa97c5ab644e5615bbe7733fd29dee",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49555762296"
   },
   {
     "id": "Erdos708.slow_eventual_boundary_cutoff_scales",
