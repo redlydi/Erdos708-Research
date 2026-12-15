@@ -215,5 +215,81 @@ theorem slow_anchor_actual_moments :
     dsimp [S]
     simp only [div_eq_mul_inv,one_mul,mul_assoc,← mul_sum]
 
+/-- §5 rank pruning with the fixed sieve reserve made explicit.
+The same discarded cheapest factors provide both k+1 unused primes for
+the multiplicity estimate and an arbitrarily large fixed power of U for
+all common-root intersections. The cutoff constant is enlarged, not the
+rank strip or price threshold weakened. -/
+theorem slow_rank_strip_reserved_anchor (δ A : ℝ) (dp : 0 < δ) (du : δ ≤ 1) (ap : 0 ≤ A)
+    (j : ℕ) :
+    ∃ C : ℝ, 0 < C ∧ ∀ (X μ θ s : ℝ) (m U N : ℕ) (S : Finset ℕ) (z : ℕ → ℝ),
+      0 < X → 1 ≤ Real.log X → 0 ≤ μ → μ ≤ A*Real.log X →
+      C*Real.log X ≤ m → m ≤ S.card → S.card < 2*m →
+      2 ≤ U → (∀ p ∈ S, p.Prime ∧ U < p) → S.prod id ≤ N →
+      (∀ p ∈ S, 0 ≤ z p) → 0 ≤ s → s < 1 →
+      2+δ < s+S.sum z → 0 ≤ θ →
+      (θ*S.card ≤ δ/64 ∨ ∀ p ∈ S, θ ≤ z p) →
+      let k := ⌊δ/64*m/2⌋₊
+      (2:ℝ)^(2*m)*Real.exp μ*X^12*μ^k ≤ k.factorial ∧
+      ∃ O ⊆ S, k+j+1 ≤ O.card ∧ ∃ D ⊆ S \ O, D.Nonempty ∧ D.card < 2*m ∧
+        1+δ/4 < s+D.sum z ∧ ∀ p ∈ D, θ ≤ z p ∧ (D.prod id)^2 ≤ (N/U^j)*p := by
+  classical
+  obtain ⟨C,cp,cut⟩ := slow_rank_cutoff (δ/64) A (by positivity) ap
+  let C' := max C (2*((j:ℝ)+2)/(δ/64))
+  have C'p : 0 < C' := cp.trans_le (le_max_left _ _)
+  refine ⟨C',C'p,?_⟩
+  intro X μ θ s m U N S z xp xl mn ma cm ms sm hu pr size pos sp su over tp test k
+  have cm' : C*Real.log X ≤ m :=
+    (mul_le_mul_of_nonneg_right (le_max_left _ _) (by linarith)).trans cm
+  obtain ⟨_,_,gain⟩ := cut X μ m xp xl mn ma cm'
+  have large : 2*((j:ℝ)+2) ≤ δ/64*m := by
+    have d : 2*((j:ℝ)+2)/(δ/64) ≤ C' := le_max_right _ _
+    have c := (div_le_iff₀ (by positivity : 0 < δ/64)).mp d
+    have e : C' ≤ (m:ℝ) := by
+      exact (le_mul_of_one_le_right C'p.le xl).trans cm
+    exact c.trans (by nlinarith only [mul_le_mul_of_nonneg_right e (show 0 ≤ δ/64 by positivity)])
+  have ku : (k:ℝ) ≤ δ/64*m/2 := Nat.floor_le (by positivity)
+  have quota : (⌊δ/64*m⌋₊:ℝ) ≤ δ/64*S.card :=
+    (Nat.floor_le (by positivity : 0 ≤ δ/64*m)).trans
+      (mul_le_mul_of_nonneg_left (Nat.cast_le.mpr ms) (by positivity))
+  have count : k+j+1 ≤ ⌊δ/64*m⌋₊ := by
+    apply Nat.le_floor
+    push_cast
+    linarith only [large,ku]
+  have light (T : Finset ℕ) (ts : T ⊆ S) :
+      (T.filter (fun p => z p < θ)).sum z ≤ δ/64 := by
+    rcases test with cheap | allHigh
+    · let L := T.filter (fun p => z p < θ)
+      have ls : L ⊆ S := (filter_subset _ _).trans ts
+      calc
+        _ ≤ ∑ _p ∈ L, θ := sum_le_sum fun p hp => (mem_filter.mp hp).2.le
+        _ = θ*L.card := by rw [sum_const,nsmul_eq_mul,mul_comm]
+        _ ≤ θ*S.card := mul_le_mul_of_nonneg_left (Nat.cast_le.mpr (card_le_card ls)) tp
+        _ ≤ _ := cheap
+    · have e : T.filter (fun p => z p < θ) = ∅ := by
+        apply not_nonempty_iff_eq_empty.mp
+        rintro ⟨p,hp⟩
+        exact (not_lt_of_ge (allHigh p (ts (mem_filter.mp hp).1))) (mem_filter.mp hp).2
+      rw [e,sum_empty]
+      positivity
+  obtain ⟨O,os,oe,D,sub,ne,sat,root⟩ :=
+    slow_pruned_anchor S z s δ θ _ (fun p hp => (pr p hp).1) pos sp su dp du over quota light
+  have oc : k+j+1 ≤ O.card := count.trans oe.ge
+  have ds : D ⊆ S := fun p hp => (mem_sdiff.mp (sub hp)).1
+  have prodO : U^j ≤ O.prod id := by
+    calc
+      U^j ≤ U^O.card := Nat.pow_le_pow_right (by omega : 0 < U) (by omega)
+      _ = ∏ _p ∈ O, U := by simp
+      _ ≤ O.prod id := Finset.prod_le_prod' (fun p hp => (pr p (os hp)).2.le)
+  have prodLeft : (S \ O).prod id ≤ N/U^j := by
+    apply (Nat.le_div_iff_mul_le (by positivity : 0 < U^j)).mpr
+    calc
+      _ ≤ (S \ O).prod id * O.prod id := Nat.mul_le_mul_left _ prodO
+      _ = S.prod id := prod_sdiff os
+      _ ≤ N := size
+  refine ⟨gain,O,os,oc,D,sub,ne,(card_le_card ds).trans_lt sm,sat,?_⟩
+  intro p hp
+  exact ⟨(root p hp).1,(root p hp).2.trans (Nat.mul_le_mul_right p prodLeft)⟩
+
 end
 end Erdos708

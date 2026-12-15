@@ -12384,5 +12384,17 @@
       "Erdos708.anchor_reciprocal_lcm_sum"
     ],
     "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_rank_strip_reserved_anchor",
+    "lean_file": "Erdos708/SlowAnchorBanks.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§5, reserve of fixed arbitrary power of U from omitted primes and factorial strip gain",
+    "statement": "theorem slow_rank_strip_reserved_anchor (δ A : ℝ) (dp : 0 < δ) (du : δ ≤ 1) (ap : 0 ≤ A)\n    (j : ℕ) :\n    ∃ C : ℝ, 0 < C ∧ ∀ (X μ θ s : ℝ) (m U N : ℕ) (S : Finset ℕ) (z : ℕ → ℝ),\n      0 < X → 1 ≤ Real.log X → 0 ≤ μ → μ ≤ A*Real.log X →\n      C*Real.log X ≤ m → m ≤ S.card → S.card < 2*m →\n      2 ≤ U → (∀ p ∈ S, p.Prime ∧ U < p) → S.prod id ≤ N →\n      (∀ p ∈ S, 0 ≤ z p) → 0 ≤ s → s < 1 →\n      2+δ < s+S.sum z → 0 ≤ θ →\n      (θ*S.card ≤ δ/64 ∨ ∀ p ∈ S, θ ≤ z p) →\n      let k := ⌊δ/64*m/2⌋₊\n      (2:ℝ)^(2*m)*Real.exp μ*X^12*μ^k ≤ k.factorial ∧\n      ∃ O ⊆ S, k+j+1 ≤ O.card ∧ ∃ D ⊆ S \\ O, D.Nonempty ∧ D.card < 2*m ∧\n        1+δ/4 < s+D.sum z ∧ ∀ p ∈ D, θ ≤ z p ∧ (D.prod id)^2 ≤ (N/U^j)*p",
+    "dependencies": [
+      "Erdos708.slow_rank_cutoff",
+      "Erdos708.slow_pruned_anchor"
+    ],
+    "status": "PENDING CI"
   }
 ]
