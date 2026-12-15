@@ -1,6 +1,7 @@
 import Erdos708.AnalyticFiniteInputs
 import Erdos708.AnchorFamilies
 import Erdos708.SlowLowRank
+import Erdos708.Atoms
 
 namespace Erdos708
 open Finset
@@ -489,5 +490,71 @@ theorem slow_low_rank_actual_payment :
   calc
     _ = (σ/(1+σ)*(1/(4*J*η)))*(θ*(∑ e ∈ G, ((A e).card:ℝ))) := by ring
     _ ≤ _ := (mul_le_mul_of_nonneg_left weight (by positivity)).trans paid
+
+/-- §6: decreasing-size atom balancing gives a saturated anchor satisfying
+both the rooted-square and cubic size constraints, including singleton escape. -/
+theorem slow_bounded_anchor_selection (S : Finset ℕ) (z : ℕ → ℝ)
+    (N : ℕ) (s σ : ℝ)
+    (pos : ∀ p ∈ S, 0 < p) (price : ∀ p ∈ S, z p ≤ 1)
+    (size : S.prod id ≤ N) (su : s < 1) (sp : 0 < σ)
+    (over : 2+2*σ < s+S.sum z) :
+    ∃ D ⊆ S, ∃ p ∈ D, 1+σ < s+D.sum z ∧
+      (D.prod id)^2 ≤ N*p ∧ (D.prod id)^3 ≤ N^2 := by
+  classical
+  obtain ⟨G,T,dis,un,gb,tb⟩ := atom_partition id S pos
+  have gs : G ⊆ S := un ▸ subset_union_left
+  have ts : T ⊆ S := un ▸ subset_union_right
+  have gbound (p : ℕ) (hp : p ∈ G) : (G.prod id)^2 ≤ N*p :=
+    (gb p hp).trans (Nat.mul_le_mul_right p size)
+  have tbound (p : ℕ) (hp : p ∈ T) : (T.prod id)^2 ≤ N*p :=
+    (tb p hp).trans (Nat.mul_le_mul_right p size)
+  have split : G.sum z+T.sum z = S.sum z := by rw [← sum_union dis,un]
+  have np : 0 < N := (prod_pos pos).trans_le size
+  have smallLoad (D : Finset ℕ) (ds : D ⊆ S)
+      (bound : ∀ p ∈ D, (D.prod id)^2 ≤ N*p)
+      (bad : ¬ (D.prod id)^3 ≤ N^2) : D.sum z ≤ 1 := by
+    have hc : D.card ≤ 1 := by
+      by_contra! h
+      exact bad (mixed_atom_cube id D N (fun p hp => pos p (ds hp)) (by omega) bound)
+    calc
+      _ ≤ ∑ _p ∈ D, (1:ℝ) := sum_le_sum (fun p hp => price p (ds hp))
+      _ = (D.card:ℝ) := by simp
+      _ ≤ 1 := by exact_mod_cast hc
+  have oneCube (bad : ¬ (G.prod id)^3 ≤ N^2) : (T.prod id)^3 ≤ N^2 := by
+    by_contra! tbad
+    have gbad : N^2 < (G.prod id)^3 := lt_of_not_ge bad
+    have large : N^2*N^2 < (G.prod id)^3*(T.prod id)^3 :=
+      (mul_lt_mul_of_pos_right gbad (pow_pos np 2)).trans_le
+        (Nat.mul_le_mul_left _ tbad.le)
+    have prodle : G.prod id*T.prod id ≤ N := by rw [← prod_union dis,un]; exact size
+    have small : (G.prod id)^3*(T.prod id)^3 ≤ N^2*N^2 := by
+      calc
+        _ = (G.prod id*T.prod id)^3 := by ring
+        _ ≤ N^3 := pow_le_pow_left₀ (Nat.zero_le _) prodle 3
+        _ ≤ N^4 := Nat.pow_le_pow_right np (by norm_num)
+        _ = _ := by ring
+    exact (not_lt_of_ge small) large
+  have chooseD (D : Finset ℕ) (ds : D ⊆ S)
+      (bound : ∀ p ∈ D, (D.prod id)^2 ≤ N*p)
+      (cube : (D.prod id)^3 ≤ N^2) (sat : 1+σ < s+D.sum z) :
+      ∃ D ⊆ S, ∃ p ∈ D, 1+σ < s+D.sum z ∧
+        (D.prod id)^2 ≤ N*p ∧ (D.prod id)^3 ≤ N^2 := by
+    have dne : D.Nonempty := by
+      rcases D.eq_empty_or_nonempty with h|h
+      · rw [h,sum_empty] at sat
+        linarith
+      · exact h
+    obtain ⟨p,hp⟩ := dne
+    exact ⟨D,ds,p,hp,sat,bound p hp,cube⟩
+  by_cases gc : (G.prod id)^3 ≤ N^2
+  · by_cases gsat : 1+σ < s+G.sum z
+    · exact chooseD G gs gbound gc gsat
+    · have tc : (T.prod id)^3 ≤ N^2 := by
+        by_contra! h
+        have tl := smallLoad T ts tbound (not_le.mpr h)
+        linarith only [gsat,tl,over,split,sp]
+      exact chooseD T ts tbound tc (by linarith only [gsat,split,over,su])
+  · have gl := smallLoad G gs gbound gc
+    exact chooseD T ts tbound (oneCube gc) (by linarith only [gl,split,over,sp])
 end
 end Erdos708

@@ -13141,5 +13141,17 @@
       "Erdos708.slow_exact_profile_partition"
     ],
     "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_bounded_anchor_selection",
+    "lean_file": "Erdos708/SlowOrderedBanks.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§6, bounded-size saturated anchor selection",
+    "statement": "theorem slow_bounded_anchor_selection (S : Finset ℕ) (z : ℕ → ℝ)\n    (N : ℕ) (s σ : ℝ)\n    (pos : ∀ p ∈ S, 0 < p) (price : ∀ p ∈ S, z p ≤ 1)\n    (size : S.prod id ≤ N) (su : s < 1) (sp : 0 < σ)\n    (over : 2+2*σ < s+S.sum z) :\n    ∃ D ⊆ S, ∃ p ∈ D, 1+σ < s+D.sum z ∧\n      (D.prod id)^2 ≤ N*p ∧ (D.prod id)^3 ≤ N^2",
+    "dependencies": [
+      "Erdos708.atom_partition",
+      "Erdos708.mixed_atom_cube"
+    ],
+    "status": "PENDING CI"
   }
 ]
