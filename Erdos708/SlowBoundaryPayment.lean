@@ -1192,56 +1192,17 @@ theorem slow_boundary_actual_second_label
     by_contra! h
     have hc : (D.card:ℝ) ≤ 1 := by exact_mod_cast (show D.card ≤ 1 by omega)
     linarith
-  have dne : D.Nonempty := card_pos.mp (by omega)
-  let p := D.max' dne
-  have pm : p ∈ D := max'_mem D dne
-  let F := D.erase p
-  have fne : F.Nonempty := by
-    apply card_pos.mp
-    dsimp [F]
-    rw [card_erase_of_mem pm]
-    omega
-  let q := F.max' fne
-  have qm : q ∈ F := max'_mem F fne
-  have qD : q ∈ D := mem_of_mem_erase qm
-  have qp : q ≤ p := le_max' D q qD
-  let K := F.erase q
-  let J := K.toList
-  have pf : K.prod id*q = F.prod id := by
-    simpa only [K,id_eq] using prod_erase_mul F id qm
-  have pd : F.prod id*p = D.prod id := by
-    simpa only [F,id_eq] using prod_erase_mul D id pm
-  have sf : K.sum z+z q = F.sum z := sum_erase_add F z qm
-  have sd : F.sum z+z p = D.sum z := sum_erase_add D z pm
-  have jp : J.prod = K.prod id := Finset.prod_toList K
-  have js : (J.map z).sum = K.sum z := Finset.sum_map_toList K z
-  have fit : p*J.prod*q = D.prod id := by
-    rw [jp,← pd,← pf]
-    ac_rfl
   have size := (Nat.le_of_dvd ap div).trans ab
   have he : 1 ≤ h*e := Nat.mul_pos hp ep
   have dsize : D.prod id ≤ M := by
     have hh := Nat.mul_le_mul_right (D.prod id) he
     exact (by simpa only [one_mul] using hh : D.prod id ≤ h*e*D.prod id).trans size
-  have reg : z p+(J.map z).sum ≤ 1+ξ := by
-    apply second p q J (sub pm) _ (by rwa [fit])
-    intro v hv
-    have hk : v ∈ K := by simpa only [J,mem_toList] using hv
-    have hf : v ∈ F := mem_of_mem_erase hk
-    exact ⟨sub (mem_of_mem_erase hf),le_max' F v hf⟩
-  have kpos : 0 < K.prod id := prod_pos fun v hv =>
-    (pr v (sub (mem_of_mem_erase (mem_of_mem_erase hv)))).pos
-  have qsq : q^2 ≤ D.prod id := by
-    calc
-      q^2 ≤ q*p := by simpa only [pow_two] using Nat.mul_le_mul_left q qp
-      _ ≤ K.prod id*q*p := by
-        have h := Nat.mul_le_mul_right (q*p) (show 1 ≤ K.prod id by omega)
-        simpa only [one_mul,mul_assoc] using h
-      _ = _ := by rw [pf,pd]
+  obtain ⟨q,qD,qsq,load⟩ := slow_regular_second_label_selection D G M z ξ sub
+    (fun p pp => (pr p (sub pp)).pos) cards dsize second
   have dvdq : h*(e*q) ∣ a := by
     simpa only [mul_assoc] using
       (Nat.mul_dvd_mul_left (h*e) (dvd_prod_of_mem id qD)).trans div
   refine ⟨q,qD,dvdq,(Nat.mul_le_mul_left (h*e) qsq).trans size,?_⟩
-  linarith only [sf,sd,js,reg]
+  linarith only [load]
 end
 end Erdos708

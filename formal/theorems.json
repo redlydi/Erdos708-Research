@@ -13326,7 +13326,9 @@
     "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
     "location": "§8, actual second-largest regular dividing label and overload bound",
     "statement": "theorem slow_boundary_actual_second_label\n    (D G : Finset ℕ) (M a h e : ℕ) (z : ℕ → ℝ) (c ξ : ℝ)\n    (hp : 0 < h) (ep : 0 < e) (ap : 0 < a) (ab : a ≤ M)\n    (sub : D ⊆ G) (pr : ∀ p ∈ G, p.Prime)\n    (price : ∀ p ∈ G, z p ≤ 1) (cu : c < 1)\n    (over : 2 < c+D.sum z)\n    (div : h*e*D.prod id ∣ a)\n    (second : ∀ (p r : ℕ) (J : List ℕ), p ∈ G →\n      (∀ q ∈ J, q ∈ G ∧ q ≤ r) → p*J.prod*r ≤ M →\n      z p+(J.map z).sum ≤ 1+ξ) :\n    ∃ q ∈ D, h*(e*q) ∣ a ∧ h*e*q^2 ≤ M ∧\n      c+D.sum z ≤ c+z q+1+ξ",
-    "dependencies": [],
+    "dependencies": [
+      "Erdos708.slow_regular_second_label_selection"
+    ],
     "status": "PENDING CI"
   }
 ]
