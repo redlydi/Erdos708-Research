@@ -3085,5 +3085,71 @@ theorem slow_integer_obstruction (ε : ℝ) (ep : 0 < ε) (eu : ε ≤ 1) :
   change (2+ε)*n < (tau A I:ℝ) at bad
   linarith only [a,core,count,bad]
 
+theorem slow_two_rank_strips (δ A : ℝ) (dp : 0 < δ) (du : δ ≤ 1) (ap : 0 ≤ A) :
+    ∃ C : ℝ, 0 < C ∧ ∀ (B X μ θ s : ℝ) (m U N : ℕ) (S : Finset ℕ) (z : ℕ → ℝ),
+      0 < B → 1 ≤ Real.log B → 1 ≤ Real.log X → 0 ≤ μ → μ ≤ A*Real.log X →
+      C*Real.log X ≤ m → m ≤ S.card → S.card < 2*m →
+      (∀ p ∈ S, p.Prime ∧ U < p) → S.prod id ≤ N →
+      (∀ p ∈ S, 0 ≤ z p) → 0 ≤ s → s < 1 → 2+δ/2 < s+S.sum z →
+      ((X = B ∧ θ = δ/(128*B^3) ∧ (S.card:ℝ) ≤ B^3) ∨
+       (X = Real.log B ∧ θ = 1/X^2 ∧ ∀ p ∈ S, θ ≤ z p)) →
+      let k := ⌊δ/2/64*m/2⌋₊
+      (2:ℝ)^(2*m) * Real.exp μ * X^12 * μ^k ≤ k.factorial ∧
+      ∃ D ⊆ S, D.Nonempty ∧ D.card < 2*m ∧ 1+δ/8 < s+D.sum z ∧
+        (∀ p ∈ D, θ ≤ z p ∧ U*(D.prod id)^2 ≤ N*p) ∧
+        ∃ V ⊆ S \ D, V.card = k ∧ U*D.prod id*V.prod id ≤ N := by
+  obtain ⟨C,cp,cut⟩ := slow_rank_strip_anchor (δ/2) A (by positivity) (by linarith) ap
+  refine ⟨C,cp,?_⟩
+  intro B X μ θ s m U N S z bp bl xl mn ma cm ms sm pr size pos sp su over test k
+  have xp : 0 < X := by
+    rcases test with ⟨e,_,_⟩ | ⟨e,_,_⟩ <;> rw [e] <;> linarith
+  have threshold : 0 ≤ θ ∧ (θ*S.card ≤ δ/2/64 ∨ ∀ p ∈ S, θ ≤ z p) := by
+    rcases test with ⟨e,rfl,card⟩ | ⟨_,rfl,allHigh⟩
+    · refine ⟨by positivity,Or.inl ?_⟩
+      rw [div_mul_eq_mul_div]
+      apply (div_le_iff₀ (by positivity : 0 < 128*B^3)).mpr
+      linarith only [mul_le_mul_of_nonneg_left card dp.le]
+    · exact ⟨by positivity,Or.inr allHigh⟩
+  obtain ⟨gain,O,os,oc,D,ds,ne,dc,sat,root⟩ := cut X μ θ s m S z xp xl mn ma cm ms sm
+    (fun p hp => (pr p hp).1) pos sp su over threshold.1 threshold.2
+  change k+1 ≤ O.card at oc
+  obtain ⟨V,vo,vc,_⟩ := slow_cheapest_factors O z k (by omega)
+  have room : U ≤ (O \ V).prod id := by
+    have nonempty : (O \ V).Nonempty := card_pos.mp (by rw [card_sdiff vo]; omega)
+    obtain ⟨q,hq⟩ := nonempty
+    have a : 1 ≤ ((O \ V).erase q).prod id := prod_pos fun p hp =>
+      (pr p (os (mem_sdiff.mp (mem_erase.mp hp).2).1)).1.pos
+    calc
+      U ≤ q := (pr q (os (mem_sdiff.mp hq).1)).2.le
+      _ ≤ ((O \ V).erase q).prod id * q := by simpa using Nat.mul_le_mul_right q a
+      _ = _ := prod_erase_mul _ id hq
+  have one : 1 ≤ V.prod id := prod_pos fun p hp => (pr p (os (vo hp))).1.pos
+  have whole : U*(S \ O).prod id*V.prod id ≤ N := by
+    calc
+      _ = (S \ O).prod id*(U*V.prod id) := by ring
+      _ ≤ (S \ O).prod id*((O \ V).prod id*V.prod id) :=
+        Nat.mul_le_mul_left _ (Nat.mul_le_mul_right _ room)
+      _ = S.prod id := by rw [prod_sdiff vo,prod_sdiff os]
+      _ ≤ N := size
+  have base : U*(S \ O).prod id ≤ N := by
+    apply le_trans _ whole
+    simpa only [mul_one] using Nat.mul_le_mul_left (U*(S \ O).prod id) one
+  refine ⟨gain,D,fun _ h => (mem_sdiff.mp (ds h)).1,ne,dc,by linarith only [sat],?_,
+    V,?_,vc,?_⟩
+  · intro p hp
+    refine ⟨(root p hp).1,?_⟩
+    calc
+      _ ≤ U*((S \ O).prod id*p) := Nat.mul_le_mul_left _ (root p hp).2
+      _ = U*(S \ O).prod id*p := by ring
+      _ ≤ _ := Nat.mul_le_mul_right _ base
+  · intro p hp
+    exact mem_sdiff.mpr ⟨os (vo hp),fun hd => (mem_sdiff.mp (ds hd)).2 (vo hp)⟩
+  · have one' : 1 ≤ ((S \ O) \ D).prod id := prod_pos fun p hp =>
+      (pr p (mem_sdiff.mp (mem_sdiff.mp hp).1).1).1.pos
+    have le : D.prod id ≤ (S \ O).prod id := by
+      have h := Nat.mul_le_mul_right (D.prod id) one'
+      rwa [one_mul,prod_sdiff ds] at h
+    exact le_trans (Nat.mul_le_mul_right _ (Nat.mul_le_mul_left _ le)) whole
+
 end
 end Erdos708
