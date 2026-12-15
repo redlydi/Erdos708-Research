@@ -3441,7 +3441,7 @@ theorem slow_regular_second_maximum (s M k : ℕ) (A : Finset ℕ) (z : ℕ → 
     have kn : 1 ≤ k := by
       by_contra! h
       have e : k = 0 := by omega
-      simp [e] at high
+      norm_num [e] at high
     have ku : κ^2 ≤ 1 := by
       linarith only [small,sq_nonneg κ,mul_nonneg (Nat.cast_nonneg (α := ℝ) k) (sq_nonneg κ)]
     have scaled : t^k ≤ (lam/2)^(k+1)*κ^2 := by
@@ -3468,7 +3468,8 @@ theorem slow_regular_second_maximum (s M k : ℕ) (A : Finset ℕ) (z : ℕ → 
       _ ≤ σ*κ*(((M:ℝ)/2)*(lam/2)^(k+1)) := mul_le_mul_of_nonneg_right factor (by positivity)
       _ = _ := by ring
   change z p + (J.map z).sum ≤ 1+σ
-  by_contra! bad
+  apply le_of_not_gt
+  intro bad
   have sig (a : ℕ) (ha : a ∈ S \ E) : κ < z a := (mem_filter.mp (mem_sdiff.mp ha).1).2.2
   have pos (a : ℕ) (ha : a ∈ S \ E) : 0 < a :=
     (show Nat.Prime a from (mem_filter.mp (mem_filter.mp (mem_sdiff.mp ha).1).1).2).pos
@@ -3480,11 +3481,17 @@ theorem slow_regular_second_maximum (s M k : ℕ) (A : Finset ℕ) (z : ℕ → 
       rw [List.length_cons,List.map_cons,List.sum_cons]
       push_cast
       linarith only [sig a (ok a (by simp)).1,ih (fun b hb => ok b (by simp [hb]))]
-  have trim : ∃ L : List ℕ, (∀ a ∈ L, a ∈ S \ E ∧ a ≤ r) ∧ p*L.prod*r ≤ M ∧
-      1+σ < z p + (L.map z).sum ∧ L.length ≤ k := by
-    induction J with
-    | nil => exact ⟨[],src,sizeJ,bad,Nat.zero_le _⟩
+  have trimAll : ∀ T : List ℕ, (∀ a ∈ T, a ∈ S \ E ∧ a ≤ r) →
+      p*T.prod*r ≤ M → 1+σ < z p + (T.map z).sum →
+      ∃ L : List ℕ, (∀ a ∈ L, a ∈ S \ E ∧ a ≤ r) ∧ p*L.prod*r ≤ M ∧
+        1+σ < z p + (L.map z).sum ∧ L.length ≤ k := by
+    intro T
+    induction T with
+    | nil =>
+      intro src₀ size₀ bad₀
+      exact ⟨[],src₀,size₀,bad₀,Nat.zero_le _⟩
     | cons a t ih =>
+      intro src sizeJ bad
       by_cases short : (a::t).length ≤ k
       · exact ⟨a::t,src,sizeJ,bad,short⟩
       have tk : k ≤ t.length := by simp only [List.length_cons] at short; omega
@@ -3498,7 +3505,7 @@ theorem slow_regular_second_maximum (s M k : ℕ) (A : Finset ℕ) (z : ℕ → 
         linarith only [su,high,many t ok,sig p root,kp,
           mul_le_mul_of_nonneg_right (show (k:ℝ) ≤ t.length by exact_mod_cast tk) kp.le]
       exact ih ok fits big
-  obtain ⟨L,rows,fit,over,len⟩ := trim
+  obtain ⟨L,rows,fit,over,len⟩ := trimAll J src sizeJ bad
   have lc : (L.length:ℝ) ≤ k := by exact_mod_cast len
   have loss := (mul_le_mul_of_nonneg_right lc (one_div_pos.mpr pp).le).trans lossK
   have rounding : ((L.length:ℝ)+1)*κ^2 ≤ σ/2 :=
@@ -3746,7 +3753,7 @@ theorem slow_eventual_parameter_budgets :
     calc
       _ ≤ Real.exp ((k:ℝ)+1)*(1/U) := mul_le_mul_of_nonneg_right h₁ (by positivity)
       _ = Real.exp ((k:ℝ)+1-L/B^3) := by
-        dsimp [U]; rw [one_div, ← Real.exp_neg, ← Real.exp_add]; ring_nf
+        dsimp [U]; rw [one_div, ← Real.exp_neg, ← Real.exp_add]; congr 1; ring
       _ ≤ a := Real.exp_le_exp.mpr (by linarith)
   have tail : (3:ℝ)^(k+1)*a ≤ 1/2 := by
     have h₁ : (3:ℝ) ≤ Real.exp 3 := by linarith [Real.add_one_le_exp (3:ℝ)]
@@ -3767,8 +3774,8 @@ theorem slow_eventual_parameter_budgets :
   have source : (k.factorial:ℝ)*(n*(Real.exp 1*8+t)) ≤ M*Real.exp (-t/2) := by
     have e1 : Real.exp 1 ≤ B := Real.exp_le_exp.mpr (by linarith)
     have hcost : Real.exp 1*8+t ≤ B^2 := by
-      change B-1 ≤ B^2-Real.exp 1*8
-      nlinarith only [e1,B100, mul_nonneg (show 0 ≤ B-10 by linarith) Bp.le]
+      have htB : t ≤ B := by change B-1 ≤ B; linarith
+      nlinarith only [e1,htB, mul_nonneg (show 0 ≤ B-10 by linarith) Bp.le]
     have hcost' : Real.exp 1*8+t ≤ Real.exp (2*x) := by
       calc
         _ ≤ B^2 := hcost
@@ -3787,7 +3794,7 @@ theorem slow_eventual_parameter_budgets :
       have h' := mul_le_mul_of_nonneg_right hj (show 0 ≤ L by positivity)
       field_simp [ne_of_gt xp] <;> nlinarith only [h']
     have hL : 2*t ≤ L := by
-      have hh : B^2 ≤ L := (pow_le_pow_right₀ (by linarith : 1 ≤ B) (by norm_num : 2 ≤ 8)).trans Lbig
+      have hh : B^2 ≤ L := (pow_le_pow_right₀ (by linarith : 1 ≤ B) (by norm_num : (2:ℕ) ≤ 8)).trans Lbig
       change 2*(B-1) ≤ L
       nlinarith only [hh,B100]
     calc
