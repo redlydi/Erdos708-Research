@@ -12220,7 +12220,14 @@
       "Erdos708.slow_small_pool_entropy",
       "Erdos708.slow_rare_regular_split"
     ],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "436a0f8097c3f682ac83d087478d67569657db05",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49463337672"
   },
   {
     "id": "Erdos708.slow_integer_obstruction",
@@ -12236,7 +12243,14 @@
       "Erdos708.prime_count_sublinear",
       "Erdos708.slow_restore_rows"
     ],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "436a0f8097c3f682ac83d087478d67569657db05",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49463337672"
   },
   {
     "id": "Erdos708.slow_two_rank_strips",
@@ -12248,6 +12262,13 @@
       "Erdos708.slow_rank_strip_anchor",
       "Erdos708.slow_cheapest_factors"
     ],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "436a0f8097c3f682ac83d087478d67569657db05",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49463337672"
   }
 ]

@@ -341,13 +341,16 @@
       "Erdos708.slow_restore_rows",
       "Erdos708.slow_integer_reduction",
       "Erdos708.slow_rank_cutoff",
-      "Erdos708.slow_rank_strip_anchor"
+      "Erdos708.slow_rank_strip_anchor",
+      "Erdos708.slow_significant_prime_pools",
+      "Erdos708.slow_integer_obstruction",
+      "Erdos708.slow_two_rank_strips"
     ],
-    "next_goal": "Discharge the scale bounds, prove the regular-prime second-maximum inequality, apply rank pruning to both strips, sum the arithmetic root and boundary estimates, and pass to the ordered limits. Section 11 still needs both retained-set estimates.",
+    "next_goal": "Prove the eventual parameter budgets and the regular-prime second-maximum inequality. Bound actual anchor multiplicities and intersections, sum both rank strips, and complete rare-profile separation and boundary transfer. Take the ordered limits for (1) and handle the upper endpoint for padded subsets in §11.",
     "required_inputs": [],
-    "commit": "b18a5ee6eff484e9d68abea05ab99bdc427e19c3",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49396118347",
-    "scope": "Lean verifies all three §3 sieve estimates, including the shift-uniform relative error 5 exp(9/10) B^(-90). It bounds both discarded source prices, sums saturated retained profiles against the full entropy budget and bounds the ordered short quotient windows in §6. Section 4 now has a shifted factorial count and a lower bound for the actual hinge at exact rank. CI #883 verifies the small-pool entropy estimate, rare/regular partition, rank and anchor bounds, boundary lemmas, retained rounding, row restoration and the integer reduction with two outstanding hypotheses."
+    "commit": "436a0f8097c3f682ac83d087478d67569657db05",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49463337672",
+    "scope": "Lean verifies all three §3 sieve estimates, including the shift-uniform relative error 5 exp(9/10) B^(-90). It bounds both discarded source prices, sums saturated retained profiles against the full entropy budget and bounds the ordered short quotient windows in §6. Section 4 now has a shifted factorial count and a lower bound for the actual hinge at exact rank. Section 4 bounds rare mass under explicit finite budgets and retains replacement mass after arbitrary exclusions. Section 5 supplies both rank scales with a disjoint omitted k-set and arithmetic room for the sieve. Section 11 proves that any integer gap for sufficiently large n with 4n ≤ M gives a capped dual gap on at least εn/16 rows, using padding, rounding and restoration."
   },
   {
     "id": "arithmetic-moment-transfer",
