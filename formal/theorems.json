@@ -13168,7 +13168,14 @@
       "Erdos708.slow_rare_anchor_payment",
       "Erdos708.slow_exact_profile_partition"
     ],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "40115ed47fb563f458a53da46f5bc19bd13b5eae",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49557753665"
   },
   {
     "id": "Erdos708.slow_bounded_anchor_selection",
@@ -13200,7 +13207,14 @@
     "location": "§6, actual long quotient from cube bound",
     "statement": "theorem slow_low_rank_cube_quotient\n    (M h d : ℕ) (mp : 1 < M) (hp : 0 < h) (dp : 0 < d)\n    (hs : h^2 ≤ M) (dc : (d:ℝ)^3 ≤ ((M:ℝ)/h)^2) :\n    Real.exp (Real.log (M:ℝ)/6) ≤ (M:ℝ)/(h*d:ℕ)",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "4ebd6a8bca4704cdf5877668ce534df4e94eb8ee",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49558874849"
   },
   {
     "id": "Erdos708.slow_actual_low_rank_source_count",

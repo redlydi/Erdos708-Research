@@ -698,3 +698,8 @@ For (10), saturation makes the actual hinge increment equal to the residual load
 ## Low-rank quotient and integer cutoff audit (15 December 2026)
 
 [Lean CI #1005](https://github.com/redlydi/Erdos708-Research/actions/runs/49557316979) verifies `slow_low_rank_quotient_scales` and `slow_low_rank_integer_cutoffs` at `46d8c0f6d6ebcc7f9aa6f6266b19d6a4d828c538`. Registry: 750 verified, 5 pending. The actual source count and rare-source anchor selection remain pending; the asymptotic fixed-margin assembly is not yet a theorem.
+
+
+## Rare-source count and cube quotient evidence (15 December 2026)
+
+[Lean CI #1007](https://github.com/redlydi/Erdos708-Research/actions/runs/49557753665) fully verifies `slow_actual_rare_source_count`. [Lean CI #1015](https://github.com/redlydi/Erdos708-Research/actions/runs/49558874849) independently audits `slow_low_rank_cube_quotient`; full CI failed because nonnegativity of the profile core was omitted from the bounded-anchor helper. That premise is now explicit, as it is in the source proof. Registry: 752 verified, 7 pending. Full slow-density assembly remains open.
