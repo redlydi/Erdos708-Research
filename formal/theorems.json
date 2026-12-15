@@ -12574,7 +12574,7 @@
     "location": "§8, actual expanded unsaturated first-rare/no-rare profile label payment",
     "statement": "theorem slow_unsaturated_boundary_payment (A Q R : Finset ℕ) (s M h e U : ℕ)\n    (ell c : ℝ) (z Y : ℕ → ℝ) (label : ℕ → ℕ)\n    (hp : 0 < h) (ep : 0 < e) (hu : 2 ≤ U) (vl : 20 ≤ Real.log (U:ℝ))\n    (el : 21 ≤ ell) (cn : 0 ≤ c) (cu : c ≤ 1) (zn : ∀ q ∈ Q, 0 ≤ z q)\n    (src : A ⊆ window 0 M)\n    (assigned : ∀ a ∈ A, label a ∈ Q ∧ h*(e*label a) ∣ a ∧\n      ∀ p ∈ primesTo U, ¬p ∣ a/h)\n    (free : ∀ q ∈ Q, ∀ p ∈ primesTo U, ¬p ∣ e*q)\n    (length : ∀ q ∈ Q, Real.exp (200*ell*Real.log (U:ℝ)) ≤ (M:ℝ)/↑(h*(e*q)))\n    (avoid : ∀ q ∈ Q, ∀ r ∈ R,\n      r.Prime ∧ U < r ∧ ¬r ∣ h*(e*q) ∧ (r:ℝ) ≤ ((M:ℝ)/↑(h*(e*q)))/U) :\n    let I := ((window s M).filter (fun b => h*e ∣ b ∧\n      ∀ p ∈ primesTo U, ¬p ∣ b/h)).filter (fun b => ∀ r ∈ R, ¬r ∣ b)\n    let C := Real.exp (1+Real.log 4/Real.log 2-Real.log (Real.log 2)+2/Real.log 2)\n    let ε := 5*Real.exp (9/10)*Real.exp (-90*ell) + 72*C*reciprocalMass R\n    ε ≤ 1/2 →\n    (∀ b ∈ I, c+(Q.filter (· ∣ b)).sum z ≤ Y b) →\n    (∑ a ∈ A, max (c+z (label a)-1) 0) ≤\n      (1+4*ε)*(∑ b ∈ I, max (Y b-1) 0)",
     "dependencies": [
-      "Erdos708.slow_forbidden_bank_transfer",
+      "Erdos708.slow_boundary_label_payment",
       "Erdos708.rare_hinge_sum"
     ],
     "status": "PENDING CI"
@@ -12626,6 +12626,29 @@
       "Erdos708.slow_short_pair_arithmetic",
       "Erdos708.anchor_exact_profile_quotient",
       "Erdos708.slow_ordered_quotient_windows"
+    ],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_boundary_label_payment",
+    "lean_file": "Erdos708/SlowBoundaryPayment.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§8, common actual multiplicity transfer with arbitrary pointwise resource",
+    "statement": "theorem slow_boundary_label_payment (A Q R : Finset ℕ) (s M h e U : ℕ)\n    (ell : ℝ) (w resource : ℕ → ℝ) (label : ℕ → ℕ)\n    (hp : 0 < h) (ep : 0 < e) (hu : 2 ≤ U) (vl : 20 ≤ Real.log (U:ℝ))\n    (el : 21 ≤ ell) (wn : ∀ q ∈ Q, 0 ≤ w q)\n    (src : A ⊆ window 0 M)\n    (assigned : ∀ a ∈ A, label a ∈ Q ∧ h*(e*label a) ∣ a ∧\n      ∀ p ∈ primesTo U, ¬p ∣ a/h)\n    (free : ∀ q ∈ Q, ∀ p ∈ primesTo U, ¬p ∣ e*q)\n    (length : ∀ q ∈ Q, Real.exp (200*ell*Real.log (U:ℝ)) ≤ (M:ℝ)/↑(h*(e*q)))\n    (avoid : ∀ q ∈ Q, ∀ r ∈ R,\n      r.Prime ∧ U < r ∧ ¬r ∣ h*(e*q) ∧ (r:ℝ) ≤ ((M:ℝ)/↑(h*(e*q)))/U) :\n    let I := ((window s M).filter (fun b => h*e ∣ b ∧\n      ∀ p ∈ primesTo U, ¬p ∣ b/h)).filter (fun b => ∀ r ∈ R, ¬r ∣ b)\n    let C := Real.exp (1+Real.log 4/Real.log 2-Real.log (Real.log 2)+2/Real.log 2)\n    let ε := 5*Real.exp (9/10)*Real.exp (-90*ell) + 72*C*reciprocalMass R\n    ε ≤ 1/2 →\n    (∀ b ∈ I, (Q.filter (· ∣ b)).sum w ≤ resource b) →\n    (∑ a ∈ A, w (label a)) ≤ (1+4*ε)*(∑ b ∈ I, resource b)",
+    "dependencies": [
+      "Erdos708.slow_forbidden_bank_transfer"
+    ],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_large_rare_increment_payment",
+    "lean_file": "Erdos708/SlowBoundaryPayment.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§8, large rare charges paid only by the actual increment",
+    "statement": "theorem slow_large_rare_increment_payment (A Q : Finset ℕ) (s M h U : ℕ)\n    (ell c : ℝ) (z Y₀ Y : ℕ → ℝ) (label : ℕ → ℕ)\n    (hp : 0 < h) (hu : 2 ≤ U) (vl : 20 ≤ Real.log (U:ℝ))\n    (el : 21 ≤ ell) (cn : 0 ≤ c) (cu : c ≤ 1) (zn : ∀ q ∈ Q, 0 ≤ z q)\n    (src : A ⊆ window 0 M)\n    (assigned : ∀ a ∈ A, label a ∈ Q ∧ h*label a ∣ a ∧\n      ∀ p ∈ primesTo U, ¬p ∣ a/h)\n    (free : ∀ q ∈ Q, ∀ p ∈ primesTo U, ¬p ∣ q)\n    (length : ∀ q ∈ Q, Real.exp (200*ell*Real.log (U:ℝ)) ≤ (M:ℝ)/↑(h*q)) :\n    let I := (window s M).filter (fun b => h ∣ b ∧ ∀ p ∈ primesTo U, ¬p ∣ b/h)\n    let ε := 5*Real.exp (9/10)*Real.exp (-90*ell)\n    ε ≤ 1/2 →\n    (∀ b ∈ I, c ≤ Y₀ b ∧ Y₀ b+(Q.filter (· ∣ b)).sum z ≤ Y b) →\n    (∑ a ∈ A, max (c+z (label a)-1) 0) ≤\n      (1+4*ε)*(∑ b ∈ I, (max (Y b-1) 0-max (Y₀ b-1) 0))",
+    "dependencies": [
+      "Erdos708.slow_boundary_label_payment",
+      "Erdos708.rare_increment_payment"
     ],
     "status": "PENDING CI"
   }
