@@ -494,5 +494,73 @@ theorem slow_two_rank_price_sums
       _ ≤ W*((C₂*n*ell^3)*J₂.card) := mul_le_mul_of_nonneg_left count₂ wp
       _ = _ := by ring
 
+
+/-- §5: obtain an actual anchor of a retained source row. The omitted
+prime witnesses survive division by the anchor and its exact profile,
+and the reserved common-root bank fits the original interval length. -/
+theorem slow_rank_strip_actual_anchor (δ A : ℝ) (dp : 0 < δ) (du : δ ≤ 1) (ap : 0 ≤ A)
+    (j : ℕ) :
+    ∃ C : ℝ, 0 < C ∧ ∀ (X θ s : ℝ) (M a h m U : ℕ) (P : Finset ℕ) (z : ℕ → ℝ),
+      0 < X → 1 ≤ Real.log X → reciprocalMass P ≤ A*Real.log X →
+      C*Real.log X ≤ m → 2 ≤ U → 0 < h → a ∈ window 0 M → h ∣ a →
+      (∀ q ∈ P, q.Prime ∧ U < q) → (∀ q ∈ P, 0 ≤ z q) →
+      0 ≤ s → s < 1 → 0 ≤ θ →
+      let S := P.filter (· ∣ a/h)
+      m ≤ S.card → S.card < 2*m → 2+δ < s+S.sum z →
+      (θ*S.card ≤ δ/64 ∨ ∀ q ∈ S, θ ≤ z q) →
+      let k := ⌊δ/64*m/2⌋₊
+      let N := M/h/U^j
+      (2:ℝ)^(2*m)*Real.exp (reciprocalMass P)*X^12*(reciprocalMass P)^k ≤ k.factorial ∧
+      h*U^j*N ≤ M ∧ ∃ D ⊆ S, D.Nonempty ∧ D.card < 2*m ∧
+        1+δ/4 < s+D.sum z ∧ h*D.prod id ∣ a ∧
+        k+1 ≤ (P.filter (· ∣ a/(h*D.prod id))).card ∧
+        ∀ p ∈ D, θ ≤ z p ∧ (D.prod id)^2 ≤ N*p := by
+  classical
+  obtain ⟨C,cp,cut⟩ := slow_rank_strip_reserved_anchor δ A dp du ap j
+  refine ⟨C,cp,?_⟩
+  intro X θ s M a h m U P z xp xl mu cm hu hp aw hd pr zn sp su tn S ms sm over test k N
+  have ab : 0 < a ∧ a ≤ M := by simpa [window] using aw
+  have aq : 0 < a/h := Nat.div_pos (Nat.le_of_dvd ab.1 hd) hp
+  have mn : 0 ≤ reciprocalMass P := sum_nonneg fun _ _ => by positivity
+  have ss : S ⊆ P := filter_subset _ _
+  have prodDvd (J : Finset ℕ) (js : J ⊆ S) : J.prod id ∣ a/h := by
+    apply prod_primes_dvd _ (fun q hq => (pr q (ss (js hq))).1.prime)
+    intro q hq
+    exact (mem_filter.mp (js hq)).2
+  have size : S.prod id ≤ M/h :=
+    (Nat.le_of_dvd aq (prodDvd S (fun _ hx => hx))).trans (Nat.div_le_div_right ab.2)
+  obtain ⟨gain,O,os,oc,D,ds,ne,dc,sat,root⟩ :=
+    cut X (reciprocalMass P) θ s m U (M/h) S z xp xl mn mu cm ms sm hu
+      (fun q hq => pr q (ss hq)) size (fun q hq => zn q (ss hq)) sp su over tn test
+  have sub : D ⊆ S := fun q hq => (mem_sdiff.mp (ds hq)).1
+  have dis : Disjoint D O := Finset.disjoint_left.mpr fun q hq ho =>
+    (mem_sdiff.mp (ds hq)).2 ho
+  have combined : D.prod id * O.prod id ∣ a/h := by
+    rw [← prod_union dis]
+    exact prodDvd _ (union_subset sub os)
+  obtain ⟨v,hv⟩ := combined
+  have pos : 0 < D.prod id := prod_pos fun q hq => (pr q (ss (sub hq))).1.pos
+  have eq : a = (O.prod id*v)*(h*D.prod id) := by
+    calc
+      a = (a/h)*h := (Nat.div_mul_cancel hd).symm
+      _ = _ := by rw [hv]; ring
+  have ad : h*D.prod id ∣ a := by
+    refine ⟨O.prod id*v,?_⟩
+    rw [eq,mul_comm]
+  have quo : a/(h*D.prod id) = O.prod id*v := by
+    rw [eq,Nat.mul_div_cancel _ (Nat.mul_pos hp pos)]
+  have inc : O ⊆ P.filter (· ∣ a/(h*D.prod id)) := by
+    intro q hq
+    refine mem_filter.mpr ⟨ss (os hq),?_⟩
+    rw [quo]
+    exact (dvd_prod_of_mem id hq).trans (dvd_mul_right _ _)
+  have capacity : h*U^j*N ≤ M := by
+    calc
+      _ = (M/h/U^j*U^j)*h := by dsimp [N]; ring
+      _ ≤ (M/h)*h := Nat.mul_le_mul_right _ (Nat.div_mul_le_self _ _)
+      _ ≤ M := Nat.div_mul_le_self _ _
+  exact ⟨gain,capacity,D,sub,ne,dc,sat,ad,(by omega : k+1 ≤ O.card).trans
+    (card_le_card inc),root⟩
+
 end
 end Erdos708

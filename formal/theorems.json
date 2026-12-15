@@ -12451,5 +12451,16 @@
     "statement": "theorem slow_two_rank_price_sums\n    (J₁ J₂ A₁ A₂ : Finset ℕ) (T₁ T₂ : ℕ → Finset ℕ) (Z : ℕ → ℝ)\n    (B ell n C₁ C₂ W : ℝ)\n    (bp : 1 ≤ B) (ep : 0 < ell) (np : 0 ≤ n)\n    (c₁ : 0 ≤ C₁) (c₂ : 0 ≤ C₂) (wp : 0 ≤ W)\n    (cover₁ : A₁ ⊆ J₁.biUnion T₁) (cover₂ : A₂ ⊆ J₂.biUnion T₂)\n    (rank₁ : ∀ i ∈ J₁, B^12*((T₁ i).card:ℝ) ≤ C₁*n*B^4)\n    (rank₂ : ∀ i ∈ J₂, ell^12*((T₂ i).card:ℝ) ≤ C₂*n*ell^3)\n    (price₁ : ∀ a ∈ A₁, Z a ≤ 1+B^3)\n    (price₂ : ∀ a ∈ A₂, Z a ≤ W*ell) :\n    B^5*(A₁.sum Z) ≤ 2*C₁*n*J₁.card ∧\n    ell^8*(A₂.sum Z) ≤ W*C₂*n*J₂.card",
     "dependencies": [],
     "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_rank_strip_actual_anchor",
+    "lean_file": "Erdos708/SlowAnchorBanks.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§5, actual row anchor, cofactor rank witnesses and simultaneous sieve capacity",
+    "statement": "theorem slow_rank_strip_actual_anchor (δ A : ℝ) (dp : 0 < δ) (du : δ ≤ 1) (ap : 0 ≤ A)\n    (j : ℕ) :\n    ∃ C : ℝ, 0 < C ∧ ∀ (X θ s : ℝ) (M a h m U : ℕ) (P : Finset ℕ) (z : ℕ → ℝ),\n      0 < X → 1 ≤ Real.log X → reciprocalMass P ≤ A*Real.log X →\n      C*Real.log X ≤ m → 2 ≤ U → 0 < h → a ∈ window 0 M → h ∣ a →\n      (∀ q ∈ P, q.Prime ∧ U < q) → (∀ q ∈ P, 0 ≤ z q) →\n      0 ≤ s → s < 1 → 0 ≤ θ →\n      let S := P.filter (· ∣ a/h)\n      m ≤ S.card → S.card < 2*m → 2+δ < s+S.sum z →\n      (θ*S.card ≤ δ/64 ∨ ∀ q ∈ S, θ ≤ z q) →\n      let k := ⌊δ/64*m/2⌋₊\n      let N := M/h/U^j\n      (2:ℝ)^(2*m)*Real.exp (reciprocalMass P)*X^12*(reciprocalMass P)^k ≤ k.factorial ∧\n      h*U^j*N ≤ M ∧ ∃ D ⊆ S, D.Nonempty ∧ D.card < 2*m ∧\n        1+δ/4 < s+D.sum z ∧ h*D.prod id ∣ a ∧\n        k+1 ≤ (P.filter (· ∣ a/(h*D.prod id))).card ∧\n        ∀ p ∈ D, θ ≤ z p ∧ (D.prod id)^2 ≤ N*p",
+    "dependencies": [
+      "Erdos708.slow_rank_strip_reserved_anchor"
+    ],
+    "status": "PENDING CI"
   }
 ]
