@@ -13058,5 +13058,18 @@
     "statement": "theorem slow_low_rank_integer_cutoffs (L H : ℝ) (r : ℕ)\n    (rp : 0 < r) (room : 2 ≤ L/(12*(r:ℝ)))\n    (length : Real.exp (L/6) ≤ H) :\n    let B := ⌊Real.exp (L/12)⌋₊\n    let Z := ⌊Real.exp (L/(12*(r:ℝ)))⌋₊\n    1 < Z ∧ Z^r ≤ B ∧ L/(24*(r:ℝ)) ≤ Real.log (Z:ℝ) ∧\n      (B:ℝ) ≤ Real.exp (-L/12)*H",
     "dependencies": [],
     "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_actual_rare_source_count",
+    "lean_file": "Erdos708/SlowRareSeparation.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§7, actual rare-source count",
+    "statement": "theorem slow_actual_rare_source_count :\n    ∃ C : ℝ, 0 < C ∧ ∀ (s M U R : ℕ) (η σ θ : ℝ)\n      (P E T : Finset ℕ) (z core : ℕ → ℝ) (profile : ℕ → ℕ),\n      2 ≤ U → 20 ≤ Real.log (U:ℝ) →\n      0 < η → reciprocalMass E ≤ η → 0 < σ → 0 < θ →\n      (∀ q ∈ P, q.Prime ∧ U < q) → (∀ q ∈ E, q.Prime ∧ U < q) →\n      (∀ q, 0 ≤ z q) → (∀ q ∈ P, θ ≤ z q) → (∀ h, 0 ≤ core h) →\n      (∀ v, 0 < v → 0 < profile v ∧ profile v ∣ v ∧\n        (∀ p : ℕ, p.Prime → p ∣ profile v → p ∈ primesTo U) ∧\n        (∀ p ∈ primesTo U, ¬p ∣ v/profile v)) →\n      T ⊆ window 0 M →\n      (∀ a ∈ T, let S := P.filter (· ∣ a/profile a)\n        core (profile a) < 1 ∧ S.card ≤ R ∧\n        S.prod id ≤ M/profile a/U^4200 ∧\n        ((2+2*σ < core (profile a)+S.sum z ∧\n          ∃ p ∈ S, p ∈ E ∧ ∃ q ∈ S, q ∈ E ∧ p ≠ q) ∨\n         ∃ D ⊆ S, ∃ p ∈ D, ∃ e ∈ E, e ∈ S \\ D ∧\n           1+σ < core (profile a)+D.sum z ∧\n           (D.prod id)^2 ≤ (M/profile a/U^4200)*p)) →\n      let I := (window s M).filter (fun b => core (profile b) < 1)\n      let Z := fun b => core (profile b)+(P.filter (· ∣ b)).sum z\n      (σ/(1+σ))*(1/(C*((2:ℝ)^R*Real.exp (reciprocalMass P))*η))*θ*(T.card:ℝ) ≤\n        ∑ b ∈ I, max (Z b-1) 0",
+    "dependencies": [
+      "Erdos708.slow_rare_seeded_anchor",
+      "Erdos708.slow_rare_anchor_payment",
+      "Erdos708.slow_exact_profile_partition"
+    ],
+    "status": "PENDING CI"
   }
 ]
