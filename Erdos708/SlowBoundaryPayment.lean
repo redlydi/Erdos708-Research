@@ -1204,5 +1204,78 @@ theorem slow_boundary_actual_second_label
       (Nat.mul_dvd_mul_left (h*e) (dvd_prod_of_mem id qD)).trans div
   refine ⟨q,qD,dvdq,(Nat.mul_le_mul_left (h*e) qsq).trans size,?_⟩
   linarith only [load]
+
+/-- §8: after rare-anchor exclusion the actual large rare divisor has a long
+bank and the regular load is at most one plus the regular-bound error. -/
+theorem slow_boundary_actual_large_label
+    (D G : Finset ℕ) (M a h e U : ℕ) (z : ℕ → ℝ)
+    (c ξ R T : ℝ)
+    (hp : 0 < h) (ep : 0 < e) (ap : 0 < a) (ab : a ≤ M)
+    (up : 1 ≤ U) (xn : 0 ≤ ξ) (tn : 0 ≤ T)
+    (sub : D ⊆ G) (pr : ∀ p ∈ G, p.Prime)
+    (cu : c < 1) (ze : z e ≤ 1) (over : 2 < c+z e+D.sum z)
+    (div : h*e*D.prod id ∣ a)
+    (reserve : (U:ℝ)^2 ≤ R)
+    (space : (e:ℝ)*(D.prod id:ℝ)*R ≤ (M:ℝ)/h)
+    (large : (M:ℝ)/h < (e:ℝ)^3*(U:ℝ)^2)
+    (excluded : ∀ p ∈ D,
+      ((M:ℝ)/h)*(p:ℝ) < (D.prod id:ℝ)^2*R)
+    (threshold : T^2 ≤ (M:ℝ)/h)
+    (second : ∀ (p r : ℕ) (J : List ℕ), p ∈ G →
+      (∀ q ∈ J, q ∈ G ∧ q ≤ r) → p*J.prod*r ≤ M →
+      z p+(J.map z).sum ≤ 1+ξ) :
+    h*e ∣ a ∧ T ≤ (M:ℝ)/↑(h*e) ∧ c+z e+D.sum z ≤ c+z e+1+ξ := by
+  classical
+  have ne : D.Nonempty := by
+    by_contra hn
+    have eq : D = ∅ := Finset.not_nonempty_iff_eq_empty.mp hn
+    rw [eq,sum_empty] at over
+    linarith
+  let p := D.max' ne
+  have pm : p ∈ D := max'_mem D ne
+  let d : ℝ := (D.prod id:ℕ)
+  let N := (M:ℝ)/h
+  have dp : 0 < d := by
+    exact_mod_cast (prod_pos (fun q hq => (pr q (sub hq)).pos) : 0 < D.prod id)
+  have er : (0:ℝ) < e := by exact_mod_cast ep
+  have ur : (1:ℝ) ≤ U := by exact_mod_cast up
+  have pp : (1:ℝ) ≤ p := by exact_mod_cast (pr p (sub pm)).one_le
+  have rn : 0 ≤ R := (sq_nonneg _).trans reserve
+  have escape : (e:ℝ)*p < d := by
+    by_contra! bad
+    have mul := mul_le_mul_of_nonneg_right space (show (0:ℝ) ≤ p by linarith)
+    have bd := mul_le_mul_of_nonneg_right
+      (mul_le_mul_of_nonneg_right bad dp.le) rn
+    have ex := excluded p pm
+    change (e:ℝ)*d*R ≤ N at space
+    change N*(p:ℝ) < d^2*R at ex
+    change (e:ℝ)*d*R*(p:ℝ) ≤ N*(p:ℝ) at mul
+    nlinarith only [mul,bd,ex]
+  have sp : (e:ℝ)*d*(U:ℝ)^2 ≤ N :=
+    (mul_le_mul_of_nonneg_left reserve (mul_pos er dp).le).trans space
+  have geo := slow_large_rare_boundary N (e:ℝ) d (p:ℝ) (U:ℝ)
+    er pp ur sp large escape
+  have below : ∀ q ∈ D, q ≤ e := by
+    intro q hq
+    have qp : (q:ℝ) ≤ p := by exact_mod_cast le_max' D q hq
+    exact_mod_cast (qp.trans geo.1.le)
+  have size := (Nat.le_of_dvd ap div).trans ab
+  have fit : e*D.prod id ≤ M := by
+    calc
+      _ = 1*(e*D.prod id) := by simp
+      _ ≤ h*(e*D.prod id) := Nat.mul_le_mul_right _ hp
+      _ = h*e*D.prod id := by ring
+      _ ≤ M := size
+  have load := slow_regular_load_with_reserved_prime D G M e z ξ sub xn below fit second
+  have prod : h*1*e^2 ≤ M := by
+    have hr : (0:ℝ) < h := by exact_mod_cast hp
+    have b := (lt_div_iff₀ hr).mp geo.2.1
+    have b' : (h:ℝ)*1*(e:ℝ)^2 ≤ M := by nlinarith only [b]
+    exact_mod_cast b'
+  have len := slow_boundary_second_label_quotient M h 1 e T hp (by decide) ep
+    prod tn (by simpa using threshold)
+  refine ⟨(dvd_mul_right (h*e) (D.prod id)).trans div,?_,?_⟩
+  · simpa using len.2
+  · linarith only [load]
 end
 end Erdos708

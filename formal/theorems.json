@@ -13330,5 +13330,18 @@
       "Erdos708.slow_regular_second_label_selection"
     ],
     "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_boundary_actual_large_label",
+    "lean_file": "Erdos708/SlowBoundaryPayment.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§8, actual large rare label after §7 exclusion",
+    "statement": "theorem slow_boundary_actual_large_label\n    (D G : Finset ℕ) (M a h e U : ℕ) (z : ℕ → ℝ)\n    (c ξ R T : ℝ)\n    (hp : 0 < h) (ep : 0 < e) (ap : 0 < a) (ab : a ≤ M)\n    (up : 1 ≤ U) (xn : 0 ≤ ξ) (tn : 0 ≤ T)\n    (sub : D ⊆ G) (pr : ∀ p ∈ G, p.Prime)\n    (cu : c < 1) (ze : z e ≤ 1) (over : 2 < c+z e+D.sum z)\n    (div : h*e*D.prod id ∣ a)\n    (reserve : (U:ℝ)^2 ≤ R)\n    (space : (e:ℝ)*(D.prod id:ℝ)*R ≤ (M:ℝ)/h)\n    (large : (M:ℝ)/h < (e:ℝ)^3*(U:ℝ)^2)\n    (excluded : ∀ p ∈ D,\n      ((M:ℝ)/h)*(p:ℝ) < (D.prod id:ℝ)^2*R)\n    (threshold : T^2 ≤ (M:ℝ)/h)\n    (second : ∀ (p r : ℕ) (J : List ℕ), p ∈ G →\n      (∀ q ∈ J, q ∈ G ∧ q ≤ r) → p*J.prod*r ≤ M →\n      z p+(J.map z).sum ≤ 1+ξ) :\n    h*e ∣ a ∧ T ≤ (M:ℝ)/↑(h*e) ∧ c+z e+D.sum z ≤ c+z e+1+ξ",
+    "dependencies": [
+      "Erdos708.slow_large_rare_boundary",
+      "Erdos708.slow_regular_load_with_reserved_prime",
+      "Erdos708.slow_boundary_second_label_quotient"
+    ],
+    "status": "PENDING CI"
   }
 ]
