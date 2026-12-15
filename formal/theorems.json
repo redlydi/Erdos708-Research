@@ -12333,7 +12333,14 @@
     "location": "§§3–4, simultaneous eventual parameter budgets for the second-maximum argument, uniform in L",
     "statement": "theorem slow_eventual_parameter_budgets :\n    ∀ᶠ x : ℝ in Filter.atTop, ∀ L : ℝ, 0 < L →\n      Real.exp x-1 ≤ 2*Real.log L →\n      let B := Real.exp x\n      let t := B-1\n      let κ := 1/x^2\n      let k := ⌈2*x^2⌉₊\n      let U := Real.exp (L/B^3)\n      let P₀ := Real.exp (L*κ/4)\n      let lam := 1/B\n      let a := Real.exp (-t/(4*(k:ℝ)))\n      let M := Real.exp L\n      let n := M*Real.exp (-t)\n      2 ≤ (k:ℝ)*κ ∧\n      ((k:ℝ)+1)*(1/U) ≤ a ∧\n      (3:ℝ)^(k+1)*a ≤ 1/2 ∧\n      (k.factorial:ℝ)*(n*(Real.exp 1*8+t))+P₀^k+P₀^(k+1) < M*a^k/2 ∧\n      2*a+(⌊1/κ^2⌋₊+1 : ℕ)*(lam+1/P₀) ≤ 1/8 ∧\n      (k:ℝ)*(1/P₀) ≤ lam/2 ∧ lam/2 ≤ 1 ∧\n      a ≤ (lam/2)^2*κ^2 ∧ 2*((k:ℝ)+1)*κ^2 ≤ 1 ∧\n      Real.exp (200*x*(L/B^3)) < P₀",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "7dee3fefba8bfa54d30d3a7d2119bb632e8b232f",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49473110766"
   },
   {
     "id": "Erdos708.slow_eventual_parameter_limits",
@@ -12344,7 +12351,14 @@
     "dependencies": [
       "Erdos708.slow_eventual_parameter_budgets"
     ],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "7dee3fefba8bfa54d30d3a7d2119bb632e8b232f",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49473110766"
   },
   {
     "id": "Erdos708.slow_eventual_regular_second_maximum",
@@ -12357,7 +12371,14 @@
       "Erdos708.slow_eventual_parameter_limits",
       "Erdos708.slow_regular_second_maximum"
     ],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "7dee3fefba8bfa54d30d3a7d2119bb632e8b232f",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49473110766"
   },
   {
     "id": "Erdos708.slow_anchor_actual_multiplicity",
