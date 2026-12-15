@@ -3300,5 +3300,112 @@ theorem slow_second_maximum_replacements (G E : Finset ℕ) (z : ℕ → ℝ)
     rw [eq,← mul_assoc]
     exact h
 
+theorem slow_second_maximum_banks (s M q r : ℕ) (E : Finset ℕ) (F : Finset (Finset ℕ))
+    (pr : ∀ a ∈ E, Nat.Prime a) (qe : q ∈ E) (large : 4 ≤ r)
+    (rare : reciprocalMass E ≤ 1/8)
+    (data : ∀ D ∈ F, D ⊆ E \ {q} ∧ (∀ b ∈ D, b < r) ∧ q*D.prod id*r ≤ M) :
+    let C := fun D : Finset ℕ => (window s M).filter fun b =>
+      q*D.prod id ∣ b ∧ ((E.erase q).filter fun a => a < r ∧ a ∣ b) = D
+    Set.PairwiseDisjoint (↑F : Set (Finset ℕ)) C ∧
+    ∀ D ∈ F, (M:ℝ)/2 * (1/((q:ℝ)*((D.prod id:ℕ):ℝ))) ≤ (C D).card := by
+  classical
+  intro C
+  constructor
+  · intro D _ T _ ne
+    exact disjoint_left.mpr fun b h k =>
+      ne ((mem_filter.mp h).2.2.symm.trans (mem_filter.mp k).2.2)
+  intro D hd
+  obtain ⟨de,cut,fit⟩ := data D hd
+  let d := q*D.prod id
+  let H := (M:ℝ)/d
+  let R := (E.erase q \ D).filter (fun a => a < r)
+  let W := fun n : ℕ => (window s M).filter (fun b => n ∣ b)
+  have dp : 0 < d := Nat.mul_pos (pr q qe).pos
+    (prod_pos fun a ha => (pr a (mem_sdiff.mp (de ha)).1).pos)
+  have dr : (0:ℝ) < d := by exact_mod_cast dp
+  have hr : (r:ℝ) ≤ H := by
+    apply (le_div_iff₀ dr).mpr
+    rw [mul_comm]
+    exact_mod_cast fit
+  have four : 4 ≤ H := (show (4:ℝ) ≤ r by exact_mod_cast large).trans hr
+  have rs : R ⊆ E := fun a ha => (mem_erase.mp (mem_sdiff.mp (mem_filter.mp ha).1).1).2
+  have cop (a : ℕ) (ha : a ∈ R) : d.Coprime a := by
+    have pa := pr a (rs ha)
+    obtain ⟨aq,ad⟩ := mem_sdiff.mp (mem_filter.mp ha).1
+    have aux (T : Finset ℕ) (ts : T ⊆ D) : ¬ a ∣ T.prod id := by
+      induction T using Finset.induction_on with
+      | empty => simpa using pa.not_dvd_one
+      | @insert b T h ih =>
+        rw [prod_insert h]
+        intro div
+        rcases pa.dvd_mul.mp div with ab|at'
+        · have bd := ts (mem_insert_self b T)
+          have eq : a = b := (Nat.prime_dvd_prime_iff_eq pa (pr b (mem_sdiff.mp (de bd)).1)).mp ab
+          exact ad (eq.symm ▸ bd)
+        · exact ih ((subset_insert _ _).trans ts) at'
+    refine (pa.coprime_iff_not_dvd.mpr ?_).symm
+    intro div
+    rcases pa.dvd_mul.mp div with h|h
+    · exact (mem_erase.mp aq).1 ((Nat.prime_dvd_prime_iff_eq pa (pr q qe)).mp h)
+    · exact aux D (by exact fun _ h => h) h
+  have sub : W d ⊆ C D ∪ R.biUnion (fun a => W (d*a)) := by
+    intro b hb
+    obtain ⟨bw,db⟩ := mem_filter.mp hb
+    by_cases hit : ∃ a ∈ R, a ∣ b
+    · obtain ⟨a,ha,ab⟩ := hit
+      exact mem_union.mpr (Or.inr (mem_biUnion.mpr ⟨a,ha,mem_filter.mpr
+        ⟨bw,(cop a ha).mul_dvd_of_dvd_of_dvd db ab⟩⟩))
+    refine mem_union.mpr (Or.inl (mem_filter.mpr ⟨bw,db,?_⟩))
+    ext a
+    constructor
+    · intro h
+      obtain ⟨ae,ar,ab⟩ := mem_filter.mp h
+      exact Classical.byContradiction fun no => hit ⟨a,mem_filter.mpr ⟨mem_sdiff.mpr ⟨ae,no⟩,ar⟩,ab⟩
+    · intro h
+      obtain ⟨ae,an⟩ := mem_sdiff.mp (de h)
+      have dv : a ∣ D.prod id := Finset.dvd_prod_of_mem id h
+      exact mem_filter.mpr ⟨mem_erase.mpr ⟨by simpa using an,ae⟩,cut a h,
+        dv.trans ((dvd_mul_left _ q).trans db)⟩
+  have each (a : ℕ) (ha : a ∈ R) : ((W (d*a)).card:ℝ) ≤ 2*H*(1/(a:ℝ)) := by
+    have ap := (pr a (rs ha)).pos
+    have ar : (0:ℝ) < a := by exact_mod_cast ap
+    have al : (a:ℝ) ≤ H := (show (a:ℝ) ≤ r by exact_mod_cast (mem_filter.mp ha).2.le).trans hr
+    have b := (countLevel_window_error s M (d*a) (Nat.mul_pos dp ap)).2
+    have c : ((W (d*a)).card:ℝ) ≤ ((M/(d*a):ℕ):ℝ)+1 := by
+      change (countLevel (window s M) (d*a):ℝ) ≤ _
+      exact_mod_cast b
+    have e : ((M/(d*a):ℕ):ℝ) ≤ H/a := by
+      unfold H
+      rw [div_div,← Nat.cast_mul]
+      apply (le_div_iff₀ (by positivity)).mpr
+      exact_mod_cast Nat.div_mul_le_self M (d*a)
+    rw [← mul_div_assoc, mul_one]
+    linarith [show 1 ≤ H/a from (one_le_div ar).mpr al,
+      show 2*H/(a:ℝ) = 2*(H/a) by ring]
+  have low : H ≤ ((W d).card:ℝ)+1 := by
+    have a := (countLevel_window_error s M d dp).1
+    have x : ((M/d:ℕ):ℝ) ≤ ((W d).card:ℝ) := by
+      change _ ≤ (countLevel (window s M) d:ℝ)
+      exact_mod_cast a
+    apply le_trans _ (add_le_add x le_rfl)
+    rw [show H = (M:ℝ)/d from rfl,div_le_iff₀ dr]
+    exact_mod_cast (Nat.lt_mul_div_succ M dp).le.trans_eq (Nat.mul_comm _ _)
+  have loss : ((W d).card:ℝ) ≤ (C D).card + 2*H*reciprocalMass R := by
+    have c := (card_le_card sub).trans ((card_union_le _ _).trans
+      (add_le_add le_rfl card_biUnion_le))
+    apply le_trans (Nat.cast_le.mpr c)
+    rw [Nat.cast_add,Nat.cast_sum,reciprocalMass,mul_sum]
+    exact add_le_add le_rfl (sum_le_sum each)
+  have small : reciprocalMass R ≤ 1/8 := by
+    apply le_trans _ rare
+    unfold reciprocalMass
+    exact sum_le_sum_of_subset_of_nonneg rs (fun _ _ _ => by positivity)
+  have eq : (M:ℝ)/2 * (1/((q:ℝ)*((D.prod id:ℕ):ℝ))) = H/2 := by
+    unfold H d
+    rw [Nat.cast_mul]
+    ring
+  rw [eq]
+  linarith only [four,low,loss,mul_le_mul_of_nonneg_left small (by linarith : 0 ≤ H)]
+
 end
 end Erdos708
