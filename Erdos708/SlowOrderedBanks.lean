@@ -611,6 +611,7 @@ theorem slow_low_rank_source_anchor
 
 /-- §6 (9): choose the actual saturated bounded anchors, form the exact
 cofactor fibres, instantiate the ordered banks, and pay the actual low-rank source count. -/
+set_option maxHeartbeats 3000000 in
 theorem slow_actual_low_rank_source_count :
     ∃ C : ℝ, 0 < C ∧ ∀ (s M U R r : ℕ) (x σ θ : ℝ)
       (P Q A : Finset ℕ) (z core : ℕ → ℝ) (profile : ℕ → ℕ),
@@ -673,8 +674,8 @@ theorem slow_actual_low_rank_source_count :
       ∃ E ⊆ Q, E.card ≤ r ∧ E.prod id = a/(profile a*(anchor a).prod id) := by
     have d := Classical.choose_spec (witness a ha)
     have e := Classical.choose_spec d.2
-    simpa only [anchor,root,dif_pos ha] using
-      (show _ ∧ _ from ⟨d.1,e⟩)
+    simp only [anchor,root,dif_pos ha]
+    exact ⟨d.1,e⟩
   let tail := fun a => (anchor a).erase (root a)
   let u := fun a => (tail a).prod id
   let key := fun a => (profile a,root a)
@@ -686,7 +687,9 @@ theorem slow_actual_low_rank_source_count :
   have prodEq (a : ℕ) (ha : a ∈ A) :
       (anchor a).prod id = root a*u a := by
     have e := prod_erase_mul (anchor a) id (data a ha).2.1
-    simpa only [id_eq,u,tail,mul_comm] using e.symm
+    change (anchor a).prod id = root a*((anchor a).erase (root a)).prod id
+    rw [mul_comm]
+    exact e.symm
   have upos (a : ℕ) (ha : a ∈ A) : 0 < u a :=
     prod_pos fun p hp => (qr p (pq (asub a ha (mem_of_mem_erase hp)))).pos
   have tsq (a : ℕ) (ha : a ∈ A) : (T (key a))^2 = (M:ℝ)/(profile a*root a:ℕ) := by
