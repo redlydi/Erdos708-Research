@@ -12756,5 +12756,16 @@
       "Erdos708.adaptive_family_support_bound"
     ],
     "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_boundary_three_resource_assembly",
+    "lean_file": "Erdos708/SlowBoundaryPayment.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§8, sum the three resources on disjoint first-rare target profiles",
+    "statement": "theorem slow_boundary_three_resource_assembly\n    (A I E G : Finset ℕ) (rows : ℕ → Finset ℕ)\n    (Y Y₀ c : ℕ → ℝ) (ε ξ : ℝ)\n    (pr : ∀ p ∈ E, p.Prime) (ep : 0 ≤ ε) (xp : 0 ≤ ξ)\n    (mono : ∀ b ∈ I, Y₀ b ≤ Y b) :\n    let F := insert 1 E\n    let R := fun e : ℕ => E.filter (fun q => e=1 ∨ q<e)\n    let B := fun e : ℕ => I.filter (fun b => e ∣ b ∧ ∀ q ∈ R e, ¬q ∣ b)\n    A ⊆ G ∪ F.biUnion rows →\n    (∑ a ∈ G, max (Y a-2) 0) ≤\n      (1+4*ε)*(∑ b ∈ I, (max (Y b-1) 0-max (Y₀ b-1) 0))+ξ*G.card →\n    (∀ e ∈ F, 1 ≤ c e →\n      (∑ a ∈ rows e, max (Y a-2) 0) ≤ (1+4*ε)*(∑ b ∈ B e, max (Y₀ b-1) 0)) →\n    (∀ e ∈ F, c e < 1 →\n      (∑ a ∈ rows e, max (Y a-2) 0) ≤ (1+4*ε)*(∑ b ∈ B e, max (Y₀ b-1) 0)+ξ*(rows e).card) →\n    (∑ a ∈ A, max (Y a-2) 0) ≤\n      (1+4*ε)*(∑ b ∈ I, max (Y b-1) 0)+\n        ξ*((G.card:ℝ)+∑ e ∈ F, ((rows e).card:ℝ))",
+    "dependencies": [
+      "Erdos708.slow_first_rare_profile_partition"
+    ],
+    "status": "PENDING CI"
   }
 ]

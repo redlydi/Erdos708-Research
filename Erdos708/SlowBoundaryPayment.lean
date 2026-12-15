@@ -340,5 +340,70 @@ theorem slow_first_rare_profile_partition
         intro q hq qd
         exact ne ⟨q,mem_filter.mpr ⟨(mem_filter.mp hq).1,qd⟩⟩
 
+
+/-- §8: combine the large-rare increment and the two expanded profile
+payments using the actual first-rare disjoint partition. This assembly
+does not assert that the arithmetic hypotheses for every profile hold. -/
+theorem slow_boundary_three_resource_assembly
+    (A I E G : Finset ℕ) (rows : ℕ → Finset ℕ)
+    (Y Y₀ c : ℕ → ℝ) (ε ξ : ℝ)
+    (pr : ∀ p ∈ E, p.Prime) (ep : 0 ≤ ε) (xp : 0 ≤ ξ)
+    (mono : ∀ b ∈ I, Y₀ b ≤ Y b) :
+    let F := insert 1 E
+    let R := fun e : ℕ => E.filter (fun q => e=1 ∨ q<e)
+    let B := fun e : ℕ => I.filter (fun b => e ∣ b ∧ ∀ q ∈ R e, ¬q ∣ b)
+    A ⊆ G ∪ F.biUnion rows →
+    (∑ a ∈ G, max (Y a-2) 0) ≤
+      (1+4*ε)*(∑ b ∈ I, (max (Y b-1) 0-max (Y₀ b-1) 0))+ξ*G.card →
+    (∀ e ∈ F, 1 ≤ c e →
+      (∑ a ∈ rows e, max (Y a-2) 0) ≤ (1+4*ε)*(∑ b ∈ B e, max (Y₀ b-1) 0)) →
+    (∀ e ∈ F, c e < 1 →
+      (∑ a ∈ rows e, max (Y a-2) 0) ≤ (1+4*ε)*(∑ b ∈ B e, max (Y₀ b-1) 0)+ξ*(rows e).card) →
+    (∑ a ∈ A, max (Y a-2) 0) ≤
+      (1+4*ε)*(∑ b ∈ I, max (Y b-1) 0)+
+        ξ*((G.card:ℝ)+∑ e ∈ F, ((rows e).card:ℝ)) := by
+  classical
+  intro F R B cover big sat unsat
+  have partition := slow_first_rare_profile_partition I E pr
+  change Set.PairwiseDisjoint (↑F : Set ℕ) B ∧ F.biUnion B=I at partition
+  let w := fun a : ℕ => max (Y a-2) 0
+  let v := fun b : ℕ => max (Y₀ b-1) 0
+  have wn : ∀ a, 0 ≤ w a := fun _ => le_max_right _ _
+  have union_le (S T : Finset ℕ) : (S∪T).sum w ≤ S.sum w+T.sum w := by
+    have eq : (S∪T).sum w = S.sum w+(T\S).sum w := by
+      rw [← sum_union (disjoint_sdiff : Disjoint S (T\S)),union_sdiff_self_eq_union]
+    rw [eq]
+    exact add_le_add_left (sum_le_sum_of_subset_of_nonneg sdiff_subset (fun a _ _ => wn a)) _
+  have rows_le : (F.biUnion rows).sum w ≤ ∑ e ∈ F, (rows e).sum w := by
+    induction F using Finset.induction_on with
+    | empty => simp
+    | @insert e F he ih =>
+      rw [biUnion_insert,sum_insert he]
+      exact (union_le (rows e) (F.biUnion rows)).trans (add_le_add_left ih _)
+  have src : A.sum w ≤ G.sum w+∑ e ∈ F,(rows e).sum w :=
+    (sum_le_sum_of_subset_of_nonneg cover (fun a _ _ => wn a)).trans
+      ((union_le G (F.biUnion rows)).trans (add_le_add_left rows_le _))
+  have each (e : ℕ) (he : e ∈ F) :
+      (rows e).sum w ≤ (1+4*ε)*(B e).sum v+ξ*(rows e).card := by
+    by_cases h : 1 ≤ c e
+    · exact (sat e he h).trans (le_add_of_nonneg_right (by positivity))
+    · exact unsat e he (lt_of_not_ge h)
+  have paid := sum_le_sum each
+  rw [sum_add_distrib,← mul_sum,← mul_sum,← sum_biUnion partition.1,partition.2] at paid
+  have hinge : (∑ b ∈ I, (max (Y b-1) 0-max (Y₀ b-1) 0))+I.sum v =
+      ∑ b ∈ I, max (Y b-1) 0 := by
+    rw [← sum_add_distrib]
+    apply sum_congr rfl
+    intro b _
+    dsimp [v]
+    ring
+  change A.sum w ≤ _
+  calc
+    _ ≤ G.sum w+∑ e ∈ F,(rows e).sum w := src
+    _ ≤ _ := by
+      have bd := add_le_add big paid
+      change G.sum w+∑ e ∈ F,(rows e).sum w ≤ _ at bd
+      linarith only [bd,congrArg (fun x : ℝ => (1+4*ε)*x) hinge]
+
 end
 end Erdos708
