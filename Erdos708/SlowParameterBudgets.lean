@@ -8,6 +8,18 @@ namespace Erdos708
 open Filter
 noncomputable section
 
+private theorem slow_budget_source_exponent (x t j : ℝ)
+    (hj : j^2 ≤ 9*x^4) (ht : 1000*x^4 ≤ t)
+    (h4 : x^2 ≤ x^4) (hx : x ≤ x^2) (h2 : 1 ≤ x^2) :
+    j^2-t+2*x ≤ -t/2 := by
+  linarith
+
+private theorem slow_budget_floor_exponent (L t : ℝ) (h : 2*t ≤ L) :
+    3*L/4 ≤ L-t/2 := by linarith
+
+private theorem slow_budget_exp_margin (t y : ℝ) (ht : 1000*y ≤ t)
+    (hy : 1 ≤ y) : 6 < t/4+1 := by linarith
+
 set_option maxHeartbeats 2000000 in
 /-- Uniform parameter budgets for the second-maximum argument, §§3–4.
 The independent variable x is log (1+t); L is allowed to vary over the
@@ -181,7 +193,7 @@ theorem slow_eventual_parameter_budgets :
         change Real.exp ((k:ℝ)^2)*(M*Real.exp (-t)*Real.exp (2*x)) = _
         rw [show (k:ℝ)^2-t+2*x = (k:ℝ)^2+(-t)+2*x by ring, Real.exp_add, Real.exp_add]
         ring
-      _ ≤ _ := mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr (by rw [neg_div]; linarith only [ksq,tbig,x4,xx,x2])) Mp.le
+      _ ≤ _ := mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr (slow_budget_source_exponent x t (k:ℝ) ksq tbig x4 xx x2)) Mp.le
   have floorTerm (j : ℕ) (hj : (j:ℝ) ≤ 3*x^2) : P₀^j ≤ M*Real.exp (-t/2) := by
     have h : (j:ℝ)*(L*κ/4) ≤ 3*L/4 := by
       change (j:ℝ)*(L*(1/x^2)/4) ≤ 3*L/4
@@ -195,7 +207,7 @@ theorem slow_eventual_parameter_budgets :
       linarith only [hh,Btwo]
     calc
       _ = Real.exp ((j:ℝ)*(L*κ/4)) := by dsimp [P₀]; rw [← Real.exp_nat_mul]
-      _ ≤ Real.exp (L-t/2) := Real.exp_le_exp.mpr (h.trans (by linarith only [hL]))
+      _ ≤ Real.exp (L-t/2) := Real.exp_le_exp.mpr (h.trans (slow_budget_floor_exponent L t hL))
       _ = _ := by dsimp [M]; rw [← Real.exp_add]; congr 1; ring
   have aPower : a^k = Real.exp (-t/4) := by
     dsimp [a]; rw [← Real.exp_nat_mul]; congr 1; field_simp [ne_of_gt kp] <;> ring
@@ -205,7 +217,7 @@ theorem slow_eventual_parameter_budgets :
     have h : 6*Real.exp (-t/2) < Real.exp (-t/4) := by
       have h₁ : 6 < Real.exp (t/4) := by
         calc
-          6 < t/4+1 := by linarith only [tbig,x4,x2]
+          6 < t/4+1 := slow_budget_exp_margin t (x^4) tbig (x2.trans x4)
           _ ≤ Real.exp (t/4) := by linarith only [Real.add_one_le_exp (t/4)]
       calc
         _ < Real.exp (t/4)*Real.exp (-t/2) := mul_lt_mul_of_pos_right h₁ (Real.exp_pos _)
@@ -248,7 +260,8 @@ theorem slow_eventual_parameter_budgets :
       have h : 2 ≤ Real.exp 1 := by linarith [Real.add_one_le_exp (1:ℝ)]
       have hh := pow_le_pow_left₀ (by norm_num : (0:ℝ) ≤ 2) h 2
       rw [← Real.exp_nat_mul] at hh
-      simpa using hh
+      norm_num at hh
+      exact hh
     have den : 4*B^2*x^4 ≤ Real.exp (6*x+2) := by
       calc
         _ ≤ Real.exp 2*B^2*B^4 := by gcongr
