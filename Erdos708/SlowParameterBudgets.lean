@@ -910,8 +910,8 @@ theorem slow_low_rank_error_envelope
             (add_le_add lBeta (mul_le_mul_of_nonneg_right lZ wn)) dp) (by positivity)
       _ = _ := by dsimp [W]; ring
 
-/-- §6: every fixed polynomially weighted actual low-rank source error vanishes, uniformly in the logarithmic ambient length. -/
 set_option maxHeartbeats 3000000 in
+/-- §6: every fixed polynomially weighted actual low-rank source error vanishes, uniformly in the logarithmic ambient length. -/
 theorem slow_eventual_low_rank_error
     (A C D ε : ℝ) (m : ℕ) (a1 : 1 ≤ A) (cp : 0 ≤ C) (dp : 0 < D) (ep : 0 < ε) :
     ∀ᶠ x : ℝ in Filter.atTop, ∀ (L V Z μP μQ : ℝ) (R r : ℕ),
