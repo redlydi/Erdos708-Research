@@ -12687,5 +12687,16 @@
       "Erdos708.slow_forbidden_bank_transfer"
     ],
     "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_actual_low_rank_cofactor_count",
+    "lean_file": "Erdos708/SlowLowRank.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§6, actual assigned low-rank multiplicity via largest-prime counting",
+    "statement": "theorem slow_actual_low_rank_cofactor_count\n    (A P : Finset ℕ) (M h d B Z r : ℕ)\n    (hp : 0 < h) (dp : 0 < d) (zp : 1 < Z) (cut : Z^r ≤ B)\n    (pr : ∀ p ∈ P, p.Prime)\n    (src : A ⊆ window 0 M)\n    (fac : ∀ a ∈ A, h*d ∣ a ∧ ∃ D : Finset ℕ,\n      D ⊆ P ∧ D.card ≤ r ∧ D.prod id = a/(h*d)) :\n    (A.card:ℝ) ≤ B +\n      (1+reciprocalMass P)^r*(((M/(h*d):ℕ):ℝ)*Real.log 4/Real.log Z)*Real.exp 1",
+    "dependencies": [
+      "Erdos708.slow_low_rank_marked_count"
+    ],
+    "status": "PENDING CI"
   }
 ]

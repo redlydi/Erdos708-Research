@@ -122,5 +122,103 @@ theorem slow_low_rank_marked_count (P : Finset ℕ) (Z N r : ℕ) (z : 1 < Z)
       have hh := mul_le_mul_of_nonneg_right (lower.trans hi) (by positivity : 0 ≤ (1+μ)^r)
       convert hh using 1 <;> ring
 
+
+/-- §6: actual assigned source rows inject into low-rank squarefree
+cofactors; small cofactors are counted directly and large ones by their
+largest prime. No cofactor-count estimate is assumed. -/
+theorem slow_actual_low_rank_cofactor_count
+    (A P : Finset ℕ) (M h d B Z r : ℕ)
+    (hp : 0 < h) (dp : 0 < d) (zp : 1 < Z) (cut : Z^r ≤ B)
+    (pr : ∀ p ∈ P, p.Prime)
+    (src : A ⊆ window 0 M)
+    (fac : ∀ a ∈ A, h*d ∣ a ∧ ∃ D : Finset ℕ,
+      D ⊆ P ∧ D.card ≤ r ∧ D.prod id = a/(h*d)) :
+    (A.card:ℝ) ≤ B +
+      (1+reciprocalMass P)^r*(((M/(h*d):ℕ):ℝ)*Real.log 4/Real.log Z)*Real.exp 1 := by
+  classical
+  let j := h*d
+  let S := A.filter (fun a => a/j ≤ B)
+  let T := A.filter (fun a => B < a/j)
+  have jp : 0 < j := Nat.mul_pos hp dp
+  have divs (a : ℕ) (ha : a ∈ A) : j ∣ a := (fac a ha).1
+  have inj : Set.InjOn (fun a : ℕ => a/j) (↑A : Set ℕ) := by
+    intro a ha b hb eq
+    have ea := Nat.div_mul_cancel (divs a ha)
+    have eb := Nat.div_mul_cancel (divs b hb)
+    change a/j=b/j at eq
+    rw [eq,eb] at ea
+    exact ea.symm
+  have pos (a : ℕ) (ha : a ∈ A) : 0 < a/j := by
+    have ap : 0 < a := (mem_Ioc.mp (src ha)).1
+    exact Nat.div_pos (Nat.le_of_dvd ap (divs a ha)) jp
+  have small : S.card ≤ B := by
+    have inc : S.image (· / j) ⊆ window 0 B := by
+      intro v hv
+      obtain ⟨a,ha,rfl⟩ := mem_image.mp hv
+      obtain ⟨aa,ab⟩ := mem_filter.mp ha
+      exact mem_Ioc.mpr ⟨pos a aa,ab⟩
+    have hc := card_le_card inc
+    rw [card_image_of_injOn (fun a ha b hb eq =>
+      inj (mem_filter.mp ha).1 (mem_filter.mp hb).1 eq)] at hc
+    simpa [window,Nat.card_Ioc] using hc
+  let D := fun a : ℕ => if ha : a ∈ A then Classical.choose (fac a ha).2 else ∅
+  have spec (a : ℕ) (ha : a ∈ A) :
+      D a ⊆ P ∧ (D a).card ≤ r ∧ (D a).prod id = a/j := by
+    simpa only [D,dif_pos ha,j] using Classical.choose_spec (fac a ha).2
+  have large (a : ℕ) (ha : a ∈ T) :
+      (D a).Nonempty ∧ ∀ ne : (D a).Nonempty, Z ≤ (D a).max' ne := by
+    obtain ⟨aa,ab⟩ := mem_filter.mp ha
+    have dat := spec a aa
+    have b1 : 1 ≤ B := (Nat.one_le_pow _ _ (by omega : 0 < Z)).trans cut
+    have ne : (D a).Nonempty := by
+      by_contra! empty
+      have eq := not_nonempty_iff_eq_empty.mp empty
+      rw [eq,prod_empty] at dat
+      omega
+    refine ⟨ne,?_⟩
+    intro hn
+    by_contra! small
+    have le : (D a).prod id ≤ Z^(D a).card := by
+      rw [← prod_const]
+      exact prod_le_prod (fun _ _ => Nat.zero_le _) (fun q hq =>
+        (le_max' _ q hq).trans small.le)
+    have bound := le.trans ((Nat.pow_le_pow_right (by omega : 0 < Z) dat.2.1).trans cut)
+    rw [dat.2.2] at bound
+    omega
+  let F := T.image D
+  have card : F.card=T.card := by
+    apply card_image_of_injOn
+    intro a ha b hb eq
+    have aa := (mem_filter.mp ha).1
+    have bb := (mem_filter.mp hb).1
+    apply inj aa bb
+    rw [← (spec a aa).2.2,← (spec b bb).2.2,eq]
+  have bd := slow_low_rank_marked_count P Z (M/j) r zp pr F
+    (by
+      intro E he
+      obtain ⟨a,ha,rfl⟩ := mem_image.mp he
+      have aa := (mem_filter.mp ha).1
+      have dat := spec a aa
+      refine ⟨dat.1,(large a ha).1,?_⟩
+      rw [dat.2.2]
+      exact Nat.div_le_div_right (mem_Ioc.mp (src aa)).2)
+    (by
+      intro E he hn
+      obtain ⟨a,ha,rfl⟩ := mem_image.mp he
+      exact (large a ha).2 hn)
+    (by
+      intro E he
+      obtain ⟨a,ha,rfl⟩ := mem_image.mp he
+      exact (spec a (mem_filter.mp ha).1).2.1)
+  rw [card] at bd
+  have cover : A ⊆ S ∪ T := by
+    intro a ha
+    by_cases small : a/j ≤ B
+    · exact mem_union_left _ (mem_filter.mpr ⟨ha,small⟩)
+    · exact mem_union_right _ (mem_filter.mpr ⟨ha,lt_of_not_ge small⟩)
+  have total : (A.card:ℝ) ≤ (S.card:ℝ)+T.card := by
+    exact_mod_cast (card_le_card cover).trans (card_union_le S T)
+  exact total.trans (add_le_add (Nat.cast_le.mpr small) bd)
+
 end
 end Erdos708
