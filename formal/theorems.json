@@ -12345,5 +12345,18 @@
       "Erdos708.slow_eventual_parameter_budgets"
     ],
     "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_eventual_regular_second_maximum",
+    "lean_file": "Erdos708/SlowSecondMaximumAsymptotic.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§4 (6), uniform second-maximum application to t=log(M/n) with t≤2 log log M",
+    "statement": "theorem slow_eventual_regular_second_maximum (ε : ℝ) (ep : 0 < ε) :\n    ∀ᶠ t : ℝ in Filter.atTop, ∀ (s M : ℕ) (A : Finset ℕ) (z : ℕ → ℝ),\n      A ⊆ window 0 M → 2*A.card ≤ M → A.Nonempty →\n      t = Real.log ((M:ℝ)/A.card) → t ≤ 2*Real.log (Real.log M) →\n      (∀ p ∈ primesTo M, 0 ≤ z p ∧ z p ≤ 1) →\n      0 ≤ objective A (window s M) (cappedLoad (primesTo M)\n        (fun p j => min (z p * (j:ℝ)) 1)) →\n      let B := 1+t\n      let x := Real.log B\n      let κ := 1/x^2\n      let k := ⌈2*x^2⌉₊\n      let U := Real.exp (Real.log M/B^3)\n      let P₀ := Real.exp (Real.log M*κ/4)\n      let lam := 1/B\n      let a := Real.exp (-t/(4*(k:ℝ)))\n      let S := (primesTo M).filter (fun p : ℕ => U < (p:ℝ) ∧ κ < z p)\n      ∃ E ⊆ S, reciprocalMass E < 2*a+(⌊1/κ^2⌋₊+1 : ℕ)*(lam+1/P₀) ∧\n        reciprocalMass E ≤ ε ∧\n        ∀ (p r : ℕ) (J : List ℕ), p ∈ S \\ E →\n          (∀ q ∈ J, q ∈ S \\ E ∧ q ≤ r) → p*J.prod*r ≤ M →\n          z p + (J.map z).sum ≤ 1+2*((k:ℝ)+1)*κ^2 ∧\n          z p + (J.map z).sum ≤ 1+ε",
+    "dependencies": [
+      "Erdos708.slow_eventual_parameter_budgets",
+      "Erdos708.slow_eventual_parameter_limits",
+      "Erdos708.slow_regular_second_maximum"
+    ],
+    "status": "PENDING CI"
   }
 ]
