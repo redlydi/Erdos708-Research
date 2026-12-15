@@ -747,5 +747,148 @@ theorem slow_boundary_actual_forbidden_geometry
         rw [div_div]
       exact slow_small_rare_quotient N e U H er ur Hp ecut (eq.symm ▸ long) q qr
 
+
+/-- §8: instantiate the arithmetic boundary payment with actual disjoint
+first-rare source classes and the derived forbidden-prime geometry. -/
+theorem slow_actual_profile_boundary_partition
+    (A E G Q : Finset ℕ) (rows P : ℕ → Finset ℕ)
+    (s M h U : ℕ) (ell c ξ : ℝ) (z Y Y₀ core : ℕ → ℝ)
+    (labelG : ℕ → ℕ) (label : ℕ → ℕ → ℕ)
+    (hp : 0 < h) (hu : 2 ≤ U) (vl : 20 ≤ Real.log (U:ℝ))
+    (el : 21 ≤ ell) (cn : 0 ≤ c) (cu : c ≤ 1) (xp : 0 ≤ ξ)
+    (pr : ∀ e ∈ E, e.Prime)
+    (copE : ∀ e ∈ insert 1 E, h.Coprime e)
+    (ep : ∀ e ∈ insert 1 E, 0 < e)
+    (zn : ∀ q, 0 ≤ z q)
+    (srcG : G ⊆ window 0 M)
+    (src : ∀ e ∈ insert 1 E, rows e ⊆ window 0 M)
+    (subG : G ⊆ A)
+    (rowEq : ∀ e ∈ insert 1 E, rows e =
+      (A \ G).filter (fun a => e ∣ a ∧
+        ∀ q ∈ E.filter (fun q => e=1 ∨ q<e), ¬q ∣ a))
+    (assG : ∀ a ∈ G, labelG a ∈ Q ∧ h*labelG a ∣ a ∧
+      ∀ p ∈ primesTo U, ¬p ∣ a/h)
+    (freeG : ∀ q ∈ Q, ∀ p ∈ primesTo U, ¬p ∣ q)
+    (lenG : ∀ q ∈ Q, Real.exp (200*ell*Real.log (U:ℝ)) ≤ (M:ℝ)/↑(h*q))
+    (upperG : ∀ a ∈ G, Y a ≤ c+z (labelG a)+1+ξ)
+    (coreN : ∀ e ∈ insert 1 E, 0 ≤ core e)
+    (prof : ∀ e ∈ insert 1 E, ∀ a ∈ rows e,
+      h*e ∣ a ∧ ∀ p ∈ primesTo U, ¬p ∣ a/h)
+    (copP : ∀ e ∈ insert 1 E, ∀ q ∈ P e, (h*e).Coprime q)
+    (assU : ∀ e ∈ insert 1 E, core e < 1 → ∀ a ∈ rows e,
+      label e a ∈ P e ∧ h*(e*label e a) ∣ a)
+    (upperS : ∀ e ∈ insert 1 E, 1 ≤ core e → ∀ a ∈ rows e,
+      Y a ≤ core e+((P e).filter (· ∣ a)).sum z+1)
+    (upperU : ∀ e ∈ insert 1 E, core e < 1 → ∀ a ∈ rows e,
+      Y a ≤ core e+z (label e a)+1+ξ)
+    (free : ∀ e ∈ insert 1 E, ∀ d ∈ insert 1 (P e), ∀ p ∈ primesTo U, ¬p ∣ e*d)
+    (len : ∀ e ∈ insert 1 E, ∀ d ∈ insert 1 (P e),
+      Real.exp (200*ell*Real.log (U:ℝ)) ≤ (M:ℝ)/↑(h*(e*d)))
+    (K : ℝ) (mp : 0 < M) (kp : 0 ≤ K)
+    (rare : ∀ q ∈ E, q.Prime ∧ U < q ∧ (q:ℝ) ≤ K ∧ ¬q ∣ h)
+    (regular : ∀ e ∈ insert 1 E, ∀ d ∈ P e, d.Prime ∧ d ∉ E)
+    (cut : K^3*(U:ℝ)^2 ≤ (M:ℝ)/h)
+    (scale : (U:ℝ)^2 ≤ (M:ℝ)/h)
+    (long0 : ∀ e ∈ insert 1 E, ∀ d ∈ insert 1 (P e), e=1 →
+      (M:ℝ)/h ≤ ((M:ℝ)/↑(h*(e*d)))^2)
+    (long1 : ∀ e ∈ insert 1 E, ∀ d ∈ insert 1 (P e), e≠1 →
+      (e:ℝ)*U ≤ (M:ℝ)/↑(h*(e*d)) ∨
+      (M:ℝ)/↑(h*e) ≤ ((M:ℝ)/↑(h*(e*d)))^2) :
+    let I := (window s M).filter (fun b => h ∣ b ∧ ∀ p ∈ primesTo U, ¬p ∣ b/h)
+    let R := fun e : ℕ => E.filter (fun q => e=1 ∨ q<e)
+    let B := fun e : ℕ => I.filter (fun b => e ∣ b ∧ ∀ q ∈ R e, ¬q ∣ b)
+    let C := Real.exp (1+Real.log 4/Real.log 2-Real.log (Real.log 2)+2/Real.log 2)
+    let ε := 5*Real.exp (9/10)*Real.exp (-90*ell) + 72*C*reciprocalMass E
+    ε ≤ 1/2 →
+    (∀ b ∈ I, c ≤ Y₀ b ∧ Y₀ b+(Q.filter (· ∣ b)).sum z ≤ Y b) →
+    (∀ e ∈ insert 1 E, ∀ b ∈ B e, core e+((P e).filter (· ∣ b)).sum z ≤ Y₀ b) →
+    (∑ a ∈ A, max (Y a-2) 0) ≤
+      (1+4*ε)*(∑ b ∈ I, max (Y b-1) 0)+
+        ξ*(A.card:ℝ) := by
+  classical
+  intro I R B C ε small loadG load
+  let F := insert 1 E
+  let rows' := fun e : ℕ => (A \ G).filter
+    (fun a => e ∣ a ∧ ∀ q ∈ R e, ¬q ∣ a)
+  have part := slow_boundary_source_class_card A E G pr subG
+  change A = G ∪ F.biUnion rows' ∧
+    (G.card:ℝ)+(∑ e ∈ F, ((rows' e).card:ℝ)) = A.card at part
+  have equal : F.biUnion rows = F.biUnion rows' := by
+    ext a
+    simp only [mem_biUnion]
+    constructor
+    · rintro ⟨e,he,ha⟩
+      exact ⟨e,he,(rowEq e he) ▸ ha⟩
+    · rintro ⟨e,he,ha⟩
+      exact ⟨e,he,(rowEq e he).symm ▸ ha⟩
+  have cover : A ⊆ G ∪ (insert 1 E).biUnion rows := by
+    change A ⊆ G ∪ F.biUnion rows
+    rw [equal,← part.1]
+  have cnt : (G.card:ℝ)+(∑ e ∈ F, ((rows e).card:ℝ)) = A.card := by
+    have eq : (∑ e ∈ F, ((rows e).card:ℝ)) =
+        ∑ e ∈ F, ((rows' e).card:ℝ) := by
+      apply sum_congr rfl
+      intro e he
+      rw [rowEq e he]
+    rw [eq]
+    exact part.2
+  have avoid : ∀ e ∈ insert 1 E, ∀ d ∈ insert 1 (P e),
+      ∀ q ∈ R e, q.Prime ∧ U < q ∧ ¬q ∣ h*(e*d) ∧
+        (q:ℝ) ≤ ((M:ℝ)/↑(h*(e*d)))/U := by
+    intro e he d hd
+    exact slow_boundary_actual_forbidden_geometry E (P e) M h U e d K
+      mp hp (by omega) kp he hd rare (regular e he) cut scale
+      (long0 e he d hd) (long1 e he d hd)
+  have pay := slow_actual_profile_boundary_payment A E G Q rows P s M h U
+    ell c ξ z Y Y₀ core labelG label hp hu vl el cn cu xp pr copE ep zn
+    srcG src cover assG freeG lenG upperG coreN prof copP assU upperS upperU
+    free len avoid small loadG load
+  change (∑ a ∈ A, max (Y a-2) 0) ≤
+    (1+4*ε)*(∑ b ∈ I, max (Y b-1) 0)+
+      ξ*((G.card:ℝ)+∑ e ∈ F, ((rows e).card:ℝ)) at pay
+  rwa [cnt] at pay
+
+
+/-- §8, equation (1): the ordered limiting argument and exact cap.
+The fixed-margin bound must hold uniformly for the original arithmetic
+objects; the margin is chosen before taking the eventual density limit. -/
+theorem slow_ordered_dual_limit
+    (fixed : ∀ δ η : ℝ, 0 < δ → δ ≤ 1 → 0 < η →
+      ∀ᶠ t : ℝ in Filter.atTop, ∀ (s M : ℕ) (A : Finset ℕ) (z : ℕ → ℝ),
+        A ⊆ window 0 M → 2*A.card ≤ M → A.Nonempty →
+        t = Real.log ((M:ℝ)/A.card) → t ≤ 2*Real.log (Real.log M) →
+        (∀ p ∈ primesTo M, 0 ≤ z p ∧ z p ≤ 1) →
+        0 ≤ objective A (window s M)
+          (fun b => ∑ p ∈ primesTo M, min (z p*(b.factorization p:ℝ)) 1) →
+        objective A (window s M)
+          (fun b => ∑ p ∈ primesTo M, min (z p*(b.factorization p:ℝ)) 1) ≤
+            (2+δ+η)*(A.card:ℝ)) :
+    ∀ ε : ℝ, 0 < ε →
+      ∀ᶠ t : ℝ in Filter.atTop, ∀ (s M : ℕ) (A : Finset ℕ) (z : ℕ → ℝ),
+        A ⊆ window 0 M → 2*A.card ≤ M → A.Nonempty →
+        t = Real.log ((M:ℝ)/A.card) → t ≤ 2*Real.log (Real.log M) →
+        (∀ p ∈ primesTo M, 0 ≤ z p ∧ z p ≤ 1) →
+        objective A (window s M)
+          (fun b => ∑ p ∈ primesTo M, z p*(b.factorization p:ℝ)) ≤
+            (2+ε)*(A.card:ℝ) := by
+  intro ε ep
+  let δ := min (ε/2) 1
+  have dp : 0 < δ := lt_min (by linarith) zero_lt_one
+  have du : δ ≤ 1 := min_le_right _ _
+  have de : δ ≤ ε/2 := min_le_left _ _
+  filter_upwards [fixed δ (ε/2) dp du (by linarith)] with t h
+  intro s M A z bank half ne te range price
+  have cap := objective_le_capped A M s (primesTo M) z
+    (fun a ha => by
+      obtain ⟨lo,hi⟩ := mem_Ioc.mp (bank ha)
+      exact ⟨lo,by simpa using hi⟩)
+    (fun p hp => (mem_filter.mp hp).2) (fun p hp => (price p hp).1)
+  apply cap.trans
+  by_cases good : 0 ≤ objective A (window s M)
+      (fun b => ∑ p ∈ primesTo M, min (z p*(b.factorization p:ℝ)) 1)
+  · exact (h s M A z bank half ne te range price good).trans
+      (mul_le_mul_of_nonneg_right (by linarith only [de]) (by positivity))
+  · exact (le_of_not_ge good).trans (by positivity)
+
 end
 end Erdos708

@@ -12908,5 +12908,29 @@
       "Erdos708.slow_eventual_parameter_budgets"
     ],
     "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_actual_profile_boundary_partition",
+    "lean_file": "Erdos708/SlowBoundaryPayment.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§8, instantiate arithmetic boundary transfer with disjoint source rows and derived forbidden geometry",
+    "statement": "theorem slow_actual_profile_boundary_partition\n    (A E G Q : Finset ℕ) (rows P : ℕ → Finset ℕ)\n    (s M h U : ℕ) (ell c ξ : ℝ) (z Y Y₀ core : ℕ → ℝ)\n    (labelG : ℕ → ℕ) (label : ℕ → ℕ → ℕ)\n    (hp : 0 < h) (hu : 2 ≤ U) (vl : 20 ≤ Real.log (U:ℝ))\n    (el : 21 ≤ ell) (cn : 0 ≤ c) (cu : c ≤ 1) (xp : 0 ≤ ξ)\n    (pr : ∀ e ∈ E, e.Prime)\n    (copE : ∀ e ∈ insert 1 E, h.Coprime e)\n    (ep : ∀ e ∈ insert 1 E, 0 < e)\n    (zn : ∀ q, 0 ≤ z q)\n    (srcG : G ⊆ window 0 M)\n    (src : ∀ e ∈ insert 1 E, rows e ⊆ window 0 M)\n    (subG : G ⊆ A)\n    (rowEq : ∀ e ∈ insert 1 E, rows e =\n      (A \\ G).filter (fun a => e ∣ a ∧\n        ∀ q ∈ E.filter (fun q => e=1 ∨ q<e), ¬q ∣ a))\n    (assG : ∀ a ∈ G, labelG a ∈ Q ∧ h*labelG a ∣ a ∧\n      ∀ p ∈ primesTo U, ¬p ∣ a/h)\n    (freeG : ∀ q ∈ Q, ∀ p ∈ primesTo U, ¬p ∣ q)\n    (lenG : ∀ q ∈ Q, Real.exp (200*ell*Real.log (U:ℝ)) ≤ (M:ℝ)/↑(h*q))\n    (upperG : ∀ a ∈ G, Y a ≤ c+z (labelG a)+1+ξ)\n    (coreN : ∀ e ∈ insert 1 E, 0 ≤ core e)\n    (prof : ∀ e ∈ insert 1 E, ∀ a ∈ rows e,\n      h*e ∣ a ∧ ∀ p ∈ primesTo U, ¬p ∣ a/h)\n    (copP : ∀ e ∈ insert 1 E, ∀ q ∈ P e, (h*e).Coprime q)\n    (assU : ∀ e ∈ insert 1 E, core e < 1 → ∀ a ∈ rows e,\n      label e a ∈ P e ∧ h*(e*label e a) ∣ a)\n    (upperS : ∀ e ∈ insert 1 E, 1 ≤ core e → ∀ a ∈ rows e,\n      Y a ≤ core e+((P e).filter (· ∣ a)).sum z+1)\n    (upperU : ∀ e ∈ insert 1 E, core e < 1 → ∀ a ∈ rows e,\n      Y a ≤ core e+z (label e a)+1+ξ)\n    (free : ∀ e ∈ insert 1 E, ∀ d ∈ insert 1 (P e), ∀ p ∈ primesTo U, ¬p ∣ e*d)\n    (len : ∀ e ∈ insert 1 E, ∀ d ∈ insert 1 (P e),\n      Real.exp (200*ell*Real.log (U:ℝ)) ≤ (M:ℝ)/↑(h*(e*d)))\n    (K : ℝ) (mp : 0 < M) (kp : 0 ≤ K)\n    (rare : ∀ q ∈ E, q.Prime ∧ U < q ∧ (q:ℝ) ≤ K ∧ ¬q ∣ h)\n    (regular : ∀ e ∈ insert 1 E, ∀ d ∈ P e, d.Prime ∧ d ∉ E)\n    (cut : K^3*(U:ℝ)^2 ≤ (M:ℝ)/h)\n    (scale : (U:ℝ)^2 ≤ (M:ℝ)/h)\n    (long0 : ∀ e ∈ insert 1 E, ∀ d ∈ insert 1 (P e), e=1 →\n      (M:ℝ)/h ≤ ((M:ℝ)/↑(h*(e*d)))^2)\n    (long1 : ∀ e ∈ insert 1 E, ∀ d ∈ insert 1 (P e), e≠1 →\n      (e:ℝ)*U ≤ (M:ℝ)/↑(h*(e*d)) ∨\n      (M:ℝ)/↑(h*e) ≤ ((M:ℝ)/↑(h*(e*d)))^2) :\n    let I := (window s M).filter (fun b => h ∣ b ∧ ∀ p ∈ primesTo U, ¬p ∣ b/h)\n    let R := fun e : ℕ => E.filter (fun q => e=1 ∨ q<e)\n    let B := fun e : ℕ => I.filter (fun b => e ∣ b ∧ ∀ q ∈ R e, ¬q ∣ b)\n    let C := Real.exp (1+Real.log 4/Real.log 2-Real.log (Real.log 2)+2/Real.log 2)\n    let ε := 5*Real.exp (9/10)*Real.exp (-90*ell) + 72*C*reciprocalMass E\n    ε ≤ 1/2 →\n    (∀ b ∈ I, c ≤ Y₀ b ∧ Y₀ b+(Q.filter (· ∣ b)).sum z ≤ Y b) →\n    (∀ e ∈ insert 1 E, ∀ b ∈ B e, core e+((P e).filter (· ∣ b)).sum z ≤ Y₀ b) →\n    (∑ a ∈ A, max (Y a-2) 0) ≤\n      (1+4*ε)*(∑ b ∈ I, max (Y b-1) 0)+\n        ξ*(A.card:ℝ)",
+    "dependencies": [
+      "Erdos708.slow_actual_profile_boundary_payment",
+      "Erdos708.slow_boundary_source_class_card",
+      "Erdos708.slow_boundary_actual_forbidden_geometry"
+    ],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_ordered_dual_limit",
+    "lean_file": "Erdos708/SlowBoundaryPayment.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§8 (1), ordered fixed-margin limits and full-base cap",
+    "statement": "theorem slow_ordered_dual_limit\n    (fixed : ∀ δ η : ℝ, 0 < δ → δ ≤ 1 → 0 < η →\n      ∀ᶠ t : ℝ in Filter.atTop, ∀ (s M : ℕ) (A : Finset ℕ) (z : ℕ → ℝ),\n        A ⊆ window 0 M → 2*A.card ≤ M → A.Nonempty →\n        t = Real.log ((M:ℝ)/A.card) → t ≤ 2*Real.log (Real.log M) →\n        (∀ p ∈ primesTo M, 0 ≤ z p ∧ z p ≤ 1) →\n        0 ≤ objective A (window s M)\n          (fun b => ∑ p ∈ primesTo M, min (z p*(b.factorization p:ℝ)) 1) →\n        objective A (window s M)\n          (fun b => ∑ p ∈ primesTo M, min (z p*(b.factorization p:ℝ)) 1) ≤\n            (2+δ+η)*(A.card:ℝ)) :\n    ∀ ε : ℝ, 0 < ε →\n      ∀ᶠ t : ℝ in Filter.atTop, ∀ (s M : ℕ) (A : Finset ℕ) (z : ℕ → ℝ),\n        A ⊆ window 0 M → 2*A.card ≤ M → A.Nonempty →\n        t = Real.log ((M:ℝ)/A.card) → t ≤ 2*Real.log (Real.log M) →\n        (∀ p ∈ primesTo M, 0 ≤ z p ∧ z p ≤ 1) →\n        objective A (window s M)\n          (fun b => ∑ p ∈ primesTo M, z p*(b.factorization p:ℝ)) ≤\n            (2+ε)*(A.card:ℝ)",
+    "dependencies": [
+      "Erdos708.objective_le_capped"
+    ],
+    "status": "PENDING CI"
   }
 ]
