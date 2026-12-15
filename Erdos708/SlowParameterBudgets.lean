@@ -139,7 +139,7 @@ theorem slow_eventual_parameter_budgets :
     calc
       _ ≤ Real.exp ((k:ℝ)+1)*(1/U) := mul_le_mul_of_nonneg_right h₁ (by positivity)
       _ = Real.exp ((k:ℝ)+1-L/B^3) := by
-        dsimp [U]; rw [one_div, ← Real.exp_neg, ← Real.exp_add]; congr 1; ring
+        dsimp [U]; rw [one_div, ← Real.exp_neg, ← Real.exp_add] <;> congr 1 <;> ring
       _ ≤ a := by
         apply Real.exp_le_exp.mpr
         rw [neg_div]
@@ -281,6 +281,168 @@ theorem slow_eventual_parameter_budgets :
     apply (div_lt_div_iff₀ (show 0 < B^3 by positivity) (show 0 < x^2*4 by positivity)).2
     nlinarith only [h']
   exact ⟨high,room,tail,budget,sparse,loss,unit,scale,small,Hfit⟩
+
+
+set_option maxHeartbeats 2000000 in
+/-- Uniform vanishing of the normalized parameter errors. The constant C is
+arbitrary, so the sieve cutoff dominates every fixed power of log M. -/
+theorem slow_eventual_parameter_limits (ε C : ℝ) (ep : 0 < ε) (Cp : 0 ≤ C) :
+    ∀ᶠ x : ℝ in Filter.atTop, ∀ L : ℝ, 0 < L →
+      Real.exp x-1 ≤ 2*Real.log L →
+      let B := Real.exp x
+      let t := B-1
+      let κ := 1/x^2
+      let k := ⌈2*x^2⌉₊
+      let V := L/B^3
+      let P₀ := Real.exp (L*κ/4)
+      let lam := 1/B
+      let a := Real.exp (-t/(4*(k:ℝ)))
+      κ*x ≤ ε ∧ x^3 ≤ ε*t ∧ C*Real.log L ≤ V ∧
+      200*x/B^3 ≤ ε ∧ 1/B^3 ≤ ε ∧ B*a ≤ ε ∧
+      2*a+(⌊1/κ^2⌋₊+1 : ℕ)*(lam+1/P₀) ≤ ε ∧
+      2*((k:ℝ)+1)*κ^2 ≤ ε := by
+  let K : ℝ := max 10000 (max (2*C) (1000/ε))
+  have Kbase : 10000 ≤ K := le_max_left _ _
+  have Kc : 2*C ≤ K := (le_max_left _ _).trans (le_max_right _ _)
+  have Ke : 1000/ε ≤ K := (le_max_right _ _).trans (le_max_right _ _)
+  have Kp : 0 ≤ K := by linarith only [Kbase]
+  have grow : ∀ᶠ x : ℝ in Filter.atTop, K ≤ Real.exp x / x ^ (6:ℕ) :=
+    (Real.tendsto_exp_div_pow_atTop 6).eventually (Filter.eventually_ge_atTop K)
+  filter_upwards [slow_eventual_parameter_budgets,grow,
+    Filter.eventually_ge_atTop (10:ℝ),Filter.eventually_ge_atTop (10/ε)] with x budget hx x10 xe
+  intro L Lp range B t κ k V P₀ lam a
+  have xp : 0 < x := by linarith only [x10]
+  have x1 : 1 ≤ x := by linarith only [x10]
+  have x2 : 1 ≤ x^2 := by nlinarith only [mul_nonneg (show 0 ≤ x-1 by linarith only [x1]) (show 0 ≤ x+1 by linarith only [xp])]
+  have x4 : x^2 ≤ x^4 := by nlinarith only [x2,sq_nonneg (x^2-1)]
+  have x6 : x^4 ≤ x^6 := by nlinarith only [mul_nonneg (sub_nonneg.mpr x2) (sq_nonneg (x^2))]
+  have xx : x ≤ x^2 := by nlinarith only [mul_nonneg (sub_nonneg.mpr x1) xp.le]
+  have Bp : 0 < B := Real.exp_pos _
+  have Bbig : K*x^6 ≤ B := (le_div_iff₀ (by positivity)).mp hx
+  have Bbase : 10000*x^6 ≤ B := (mul_le_mul_of_nonneg_right Kbase (by positivity)).trans Bbig
+  have B100 : 100 ≤ B := by linarith only [Bbase,x2,x4,x6]
+  have B1 : 1 ≤ B := by linarith only [B100]
+  have Bc : 2*C ≤ B := Kc.trans ((le_mul_of_one_le_right Kp (by linarith only [x2,x4,x6])).trans Bbig)
+  have be : (1000/ε)*x^6 ≤ B := (mul_le_mul_of_nonneg_right Ke (by positivity)).trans Bbig
+  have epsB : 1000*x^6 ≤ ε*B := by
+    have h := mul_le_mul_of_nonneg_left be ep.le
+    have eq : ε*((1000/ε)*x^6) = 1000*x^6 := by field_simp [ep.ne'] <;> ring
+    rwa [eq] at h
+  have epsB0 : 1000 ≤ ε*B := by linarith only [epsB,x2,x4,x6]
+  have epsx : 10 ≤ ε*x := by
+    have h := (div_le_iff₀ ep).mp xe
+    linarith only [h]
+  have tbig : 1000*x^4 ≤ t := by
+    change 1000*x^4 ≤ B-1
+    linarith only [Bbase,x6,x4,x2]
+  have kap : 0 < κ := by positivity
+  have kap1 : κ ≤ 1 := by
+    change 1/x^2 ≤ 1
+    exact (div_le_iff₀ (by positivity)).2 (by simpa using x2)
+  have k1 : (1:ℝ) ≤ k := by
+    have h : 2*x^2 ≤ (k:ℝ) := Nat.le_ceil _
+    linarith only [h,x2]
+  have khi : (k:ℝ)+1 ≤ 3*x^2 := by
+    have h : (k:ℝ) < 2*x^2+1 := Nat.ceil_lt_add_one (by positivity)
+    have h2 : 2 ≤ x^2 := by nlinarith only [mul_nonneg (show 0 ≤ x-2 by linarith only [x10]) (show 0 ≤ x+2 by linarith only [xp])]
+    linarith only [h,h2]
+  have lp : 0 < lam := by positivity
+  have l1 : lam ≤ 1 := by
+    change 1/B ≤ 1
+    exact (div_le_iff₀ Bp).2 (by simpa using B1)
+  have leps : lam ≤ ε := by
+    change 1/B ≤ ε
+    exact (div_le_iff₀ Bp).2 (by linarith only [epsB0])
+  obtain ⟨_,_,_,_,_,loss,_,scale,_,_⟩ := budget L Lp range
+  have a2 : a ≤ lam^2 := by
+    apply scale.trans
+    have h : (lam/2)^2 ≤ lam^2 :=
+      pow_le_pow_left₀ (by positivity) (by linarith only [lp]) 2
+    have hκ : κ^2 ≤ 1 := by simpa using pow_le_pow_left₀ kap.le kap1 2
+    calc
+      _ ≤ lam^2*1 := mul_le_mul h hκ (by positivity) (by positivity)
+      _ = _ := by ring
+  have a1 : a ≤ lam := a2.trans (by nlinarith only [mul_nonneg lp.le (sub_nonneg.mpr l1)])
+  have invP : 1/P₀ ≤ lam := by
+    calc
+      _ ≤ (k:ℝ)*(1/P₀) := le_mul_of_one_le_left (by positivity) k1
+      _ ≤ lam/2 := loss
+      _ ≤ lam := by linarith only [lp]
+  have core : κ*x ≤ ε := by
+    calc
+      κ*x = 1/x := by dsimp [κ]; field_simp [xp.ne'] <;> ring
+      _ ≤ ε := (div_le_iff₀ xp).2 (by linarith only [epsx])
+  have cub : x^3 ≤ ε*t := by
+    have h := mul_le_mul_of_nonneg_right (show 1 ≤ ε*x by linarith only [epsx]) (show 0 ≤ x^3 by positivity)
+    have ht : x^4 ≤ t := by linarith only [tbig,x2,x4]
+    nlinarith only [h,mul_le_mul_of_nonneg_left ht ep.le]
+  have cutoff : C*Real.log L ≤ V := by
+    have D : 8*x ≤ Real.log L := by
+      change t ≤ 2*Real.log L at range
+      linarith only [range,tbig,xx,x4,x2]
+    let R := Real.exp (Real.log L/2)
+    have Rp : 0 < R := Real.exp_pos _
+    have R2 : R*R = L := by
+      dsimp [R]; rw [← Real.exp_add,show Real.log L/2+Real.log L/2 = Real.log L by ring,Real.exp_log Lp]
+    have R4 : B^4 ≤ R := by
+      calc
+        B^4 = Real.exp (4*x) := by dsimp [B]; rw [← Real.exp_nat_mul]; norm_num
+        _ ≤ R := Real.exp_le_exp.mpr (by linarith only [D])
+    have logR : Real.log L ≤ 2*R := by
+      dsimp [R]; linarith only [Real.add_one_le_exp (Real.log L/2)]
+    have fit : B*R ≤ V := by
+      change B*R ≤ L/B^3
+      apply (le_div_iff₀ (by positivity)).2
+      calc
+        B*R*B^3 = B^4*R := by ring
+        _ ≤ R*R := mul_le_mul_of_nonneg_right R4 Rp.le
+        _ = L := R2
+    calc
+      _ ≤ C*(2*R) := mul_le_mul_of_nonneg_left logR Cp
+      _ = (2*C)*R := by ring
+      _ ≤ B*R := mul_le_mul_of_nonneg_right Bc Rp.le
+      _ ≤ V := fit
+  have expx : x ≤ B := by
+    change x ≤ Real.exp x
+    linarith only [Real.add_one_le_exp x]
+  have BB : B ≤ B^2 := by nlinarith only [mul_nonneg Bp.le (sub_nonneg.mpr B1)]
+  have epscube : 1000*B^2 ≤ ε*B^3 := by
+    have h := mul_le_mul_of_nonneg_right epsB0 (sq_nonneg B)
+    nlinarith only [h]
+  have H : 200*x/B^3 ≤ ε := by
+    apply (div_le_iff₀ (by positivity)).2
+    linarith only [expx,BB,epscube,Bp]
+  have Vfrac : 1/B^3 ≤ ε := by
+    apply (div_le_iff₀ (by positivity)).2
+    linarith only [epscube,BB,B100]
+  have rarity : B*a ≤ ε := by
+    calc
+      _ ≤ B*lam^2 := mul_le_mul_of_nonneg_left a2 Bp.le
+      _ = lam := by dsimp [lam]; field_simp [Bp.ne'] <;> ring
+      _ ≤ ε := leps
+  have floorκ : (⌊1/κ^2⌋₊:ℝ) ≤ x^4 := by
+    apply (Nat.floor_le (by positivity : 0 ≤ 1/κ^2)).trans
+    have eq : 1/κ^2 = x^4 := by dsimp [κ]; field_simp [xp.ne'] <;> ring
+    exact eq.le
+  have rare : 2*a+(⌊1/κ^2⌋₊+1 : ℕ)*(lam+1/P₀) ≤ ε := by
+    push_cast
+    have h := mul_le_mul (show (⌊1/κ^2⌋₊:ℝ)+1 ≤ x^4+1 by linarith only [floorκ])
+      (show lam+1/P₀ ≤ 2*lam by linarith only [invP]) (by positivity) (by positivity)
+    have h' : 2*lam+(x^4+1)*(2*lam) ≤ ε := by
+      change 2*(1/B)+(x^4+1)*(2*(1/B)) ≤ ε
+      calc
+        _ = (2+2*(x^4+1))/B := by ring
+        _ ≤ ε := (div_le_iff₀ Bp).2 (by linarith only [epsB,x2,x4,x6])
+    linarith only [a1,h,h']
+  have err : 2*((k:ℝ)+1)*κ^2 ≤ ε := by
+    change 2*((k:ℝ)+1)*(1/x^2)^2 ≤ ε
+    rw [div_pow,one_pow,mul_one_div]
+    apply (div_le_iff₀ (show 0 < (x^2)^2 by positivity)).2
+    have h := mul_le_mul_of_nonneg_right epsx xp.le
+    have h2 : 6 ≤ ε*x^2 := by nlinarith only [h,x1]
+    have h3 := mul_le_mul_of_nonneg_right h2 (sq_nonneg x)
+    nlinarith only [h3,khi]
+  exact ⟨core,cub,cutoff,H,Vfrac,rarity,rare,err⟩
 
 end
 end Erdos708
