@@ -693,3 +693,8 @@ For (10), saturation makes the actual hinge increment equal to the residual load
 ## Arithmetic scale and low-rank payment audit (15 December 2026)
 
 [Lean CI #997](https://github.com/redlydi/Erdos708-Research/actions/runs/49556034617) and [Lean CI #999](https://github.com/redlydi/Erdos708-Research/actions/runs/49556369711) verify `slow_eventual_boundary_cutoff_scales` and `slow_low_rank_actual_payment`. Registry: 748 verified, 4 pending. The low-rank source anchor choice, quotient scales and cofactor cutoffs and actual rare-source count are still pending. No new target completion is claimed.
+
+
+## Low-rank quotient and integer cutoff audit (15 December 2026)
+
+[Lean CI #1005](https://github.com/redlydi/Erdos708-Research/actions/runs/49557316979) verifies `slow_low_rank_quotient_scales` and `slow_low_rank_integer_cutoffs` at `46d8c0f6d6ebcc7f9aa6f6266b19d6a4d828c538`. Registry: 750 verified, 5 pending. The actual source count and rare-source anchor selection remain pending; the asymptotic fixed-margin assembly is not yet a theorem.

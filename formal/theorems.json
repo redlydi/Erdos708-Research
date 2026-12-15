@@ -13132,7 +13132,14 @@
     "location": "§6, actual ordered-anchor and cofactor quotient lengths at the original logarithmic scales",
     "statement": "theorem slow_low_rank_quotient_scales\n    (M h U p d : ℕ) (x T : ℝ)\n    (mp : 1 < M) (hp : 0 < h) (up : 0 < U)\n    (pp : 0 < p) (pd : p ≤ d) (hs : h^2 ≤ M)\n    (x31 : 31 ≤ x) (tp : 0 < T)\n    (upper : (U:ℝ) ≤ Real.exp (Real.log (M:ℝ)/(Real.exp x)^3))\n    (dc : (d:ℝ)^3 ≤ ((M:ℝ)/h)^2)\n    (sqT : T^2 = (M:ℝ)/(h*p:ℕ)) :\n    Real.exp (Real.log (M:ℝ)/13)*(U:ℝ) ≤ T ∧\n      Real.exp (4200*Real.log (U:ℝ)) ≤ (M:ℝ)/(h*d:ℕ)",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "46d8c0f6d6ebcc7f9aa6f6266b19d6a4d828c538",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49557316979"
   },
   {
     "id": "Erdos708.slow_low_rank_integer_cutoffs",
@@ -13141,7 +13148,14 @@
     "location": "§6, arithmetic cofactor cutoffs",
     "statement": "theorem slow_low_rank_integer_cutoffs (L H : ℝ) (r : ℕ)\n    (rp : 0 < r) (room : 2 ≤ L/(12*(r:ℝ)))\n    (length : Real.exp (L/6) ≤ H) :\n    let B := ⌊Real.exp (L/12)⌋₊\n    let Z := ⌊Real.exp (L/(12*(r:ℝ)))⌋₊\n    1 < Z ∧ Z^r ≤ B ∧ L/(24*(r:ℝ)) ≤ Real.log (Z:ℝ) ∧\n      (B:ℝ) ≤ Real.exp (-L/12)*H",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "46d8c0f6d6ebcc7f9aa6f6266b19d6a4d828c538",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49557316979"
   },
   {
     "id": "Erdos708.slow_actual_rare_source_count",
