@@ -12651,5 +12651,30 @@
       "Erdos708.rare_increment_payment"
     ],
     "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_rare_anchor_expansion",
+    "lean_file": "Erdos708/SlowRareSeparation.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§7, actual rare-omission expansion using source multiplicity and moments",
+    "statement": "theorem slow_rare_anchor_expansion :\n    ∃ C : ℝ, 0 < C ∧ ∀ (s M h U G N p R : ℕ) (η : ℝ)\n      (P E : Finset ℕ) (F : Finset (Finset ℕ))\n      (T : Finset ℕ) (rows : Finset ℕ → Finset ℕ),\n      0 < h → 0 < p → 2 ≤ U → 20 ≤ Real.log (U:ℝ) →\n      Real.exp (4200*Real.log (U:ℝ)) ≤ G → h*G*N ≤ M →\n      0 < η → reciprocalMass E ≤ η → (∀ q ∈ P, q.Prime ∧ U < q) →\n      (∀ q ∈ E, q.Prime ∧ U < q) →\n      (∀ D ∈ F, D ⊆ P ∧ D.card ≤ R ∧ p ∈ D ∧ (D.prod id)^2 ≤ N*p) →\n      T ⊆ F.biUnion rows →\n      (∀ D ∈ F, ∀ a ∈ rows D, a ∈ window 0 M ∧ (∀ q ∈ primesTo U, ¬q ∣ a/h) ∧\n        ∃ e ∈ E, h*(D.prod id*e) ∣ a ∧ U*(h*(D.prod id*e)) ≤ M) →\n      let banks := fun D : Finset ℕ => (window s M).filter\n        (fun v => h*D.prod id ∣ v ∧ ∀ q ∈ primesTo U, ¬q ∣ v/h)\n      1/(C*((2:ℝ)^R*Real.exp (reciprocalMass P))*η)*(T.card:ℝ) ≤ ((F.biUnion banks).card:ℝ)",
+    "dependencies": [
+      "Erdos708.slow_rare_actual_multiplicity",
+      "Erdos708.slow_anchor_actual_moments",
+      "Erdos708.adaptive_family_support_bound"
+    ],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_rare_anchor_payment",
+    "lean_file": "Erdos708/SlowRareSeparation.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§7, actual root family rare-omission payment",
+    "statement": "theorem slow_rare_anchor_payment :\n    ∃ C : ℝ, 0 < C ∧ ∀ (s M U G R : ℕ) (η σ θ : ℝ)\n      (P E I : Finset ℕ) (F : Finset (ℕ×ℕ))\n      (D : ℕ×ℕ → Finset (Finset ℕ)) (T : ℕ×ℕ → Finset ℕ)\n      (rows : ℕ×ℕ → Finset ℕ → Finset ℕ) (N profile : ℕ → ℕ)\n      (Q : ℕ → Finset ℕ) (z Z : ℕ → ℝ),\n      2 ≤ U → 20 ≤ Real.log (U:ℝ) →\n      Real.exp (4200*Real.log (U:ℝ)) ≤ G →\n      0 < η → reciprocalMass E ≤ η → 0 < σ → 0 < θ →\n      (∀ q ∈ P, q.Prime ∧ U < q) → (∀ q ∈ E, q.Prime ∧ U < q) →\n      (∀ e ∈ F, 0 < e.1 ∧ 0 < e.2 ∧ e.1*G*N e.1 ≤ M ∧ θ ≤ z e.2) →\n      (∀ e ∈ F, ∀ A ∈ D e, A ⊆ P ∧ A.card ≤ R ∧ e.2 ∈ A ∧\n        (A.prod id)^2 ≤ N e.1*e.2) →\n      (∀ e ∈ F, T e ⊆ (D e).biUnion (rows e)) →\n      (∀ e ∈ F, ∀ A ∈ D e, ∀ a ∈ rows e A,\n        a ∈ window 0 M ∧ (∀ q ∈ primesTo U, ¬q ∣ a/e.1) ∧\n        ∃ f ∈ E, e.1*(A.prod id*f) ∣ a ∧ U*(e.1*(A.prod id*f)) ≤ M) →\n      (∀ q, 0 ≤ z q) →\n      (∀ v ∈ I, (Q v).sum z ≤ Z v) →\n      (∀ e ∈ F, ∀ A ∈ D e, ∀ v ∈ window s M,\n        e.1*A.prod id ∣ v → (∀ q ∈ primesTo U, ¬q ∣ v/e.1) →\n        v ∈ I ∧ profile v = e.1 ∧ e.2 ∈ Q v ∧ 1+σ ≤ Z v) →\n      (σ/(1+σ))*(1/(C*((2:ℝ)^R*Real.exp (reciprocalMass P))*η))*θ*(∑ e ∈ F, ((T e).card:ℝ)) ≤\n        ∑ v ∈ I, max (Z v-1) 0",
+    "dependencies": [
+      "Erdos708.slow_rare_anchor_expansion",
+      "Erdos708.anchor_rooted_family_payment"
+    ],
+    "status": "PENDING CI"
   }
 ]

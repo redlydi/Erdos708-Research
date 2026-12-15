@@ -1,4 +1,5 @@
 import Erdos708.AnalyticFiniteInputs
+import Erdos708.SlowAnchorBanks
 
 namespace Erdos708
 open Finset
@@ -156,6 +157,153 @@ theorem slow_rare_actual_multiplicity :
     _ ≤ _ := mul_le_mul_of_nonneg_left
       (sum_le_sum_of_subset_of_nonneg (filter_subset _ _) (fun _ _ _ => by positivity))
       (by positivity)
+
+
+/-- §7: actual rare-omission expansion with long common-root banks. -/
+theorem slow_rare_anchor_expansion :
+    ∃ C : ℝ, 0 < C ∧ ∀ (s M h U G N p R : ℕ) (η : ℝ)
+      (P E : Finset ℕ) (F : Finset (Finset ℕ))
+      (T : Finset ℕ) (rows : Finset ℕ → Finset ℕ),
+      0 < h → 0 < p → 2 ≤ U → 20 ≤ Real.log (U:ℝ) →
+      Real.exp (4200*Real.log (U:ℝ)) ≤ G → h*G*N ≤ M →
+      0 < η → reciprocalMass E ≤ η → (∀ q ∈ P, q.Prime ∧ U < q) →
+      (∀ q ∈ E, q.Prime ∧ U < q) →
+      (∀ D ∈ F, D ⊆ P ∧ D.card ≤ R ∧ p ∈ D ∧ (D.prod id)^2 ≤ N*p) →
+      T ⊆ F.biUnion rows →
+      (∀ D ∈ F, ∀ a ∈ rows D, a ∈ window 0 M ∧ (∀ q ∈ primesTo U, ¬q ∣ a/h) ∧
+        ∃ e ∈ E, h*(D.prod id*e) ∣ a ∧ U*(h*(D.prod id*e)) ≤ M) →
+      let banks := fun D : Finset ℕ => (window s M).filter
+        (fun v => h*D.prod id ∣ v ∧ ∀ q ∈ primesTo U, ¬q ∣ v/h)
+      1/(C*((2:ℝ)^R*Real.exp (reciprocalMass P))*η)*(T.card:ℝ) ≤ ((F.biUnion banks).card:ℝ) := by
+  classical
+  obtain ⟨C₁,c₁,mult⟩ := slow_rare_actual_multiplicity
+  obtain ⟨C₂,c₂,moment⟩ := slow_anchor_actual_moments
+  refine ⟨4*C₁*C₂,by positivity,?_⟩
+  intro s M h U G N p R η P E F T rows hp pp hu ul reserve capacity ep em pr er fam cover assigned banks
+  let V := ∏ q ∈ primesTo U, (1-1/(q:ℝ))
+  let H := (M:ℝ)/h
+  let μ := reciprocalMass P
+  let S := H*V*∑ D ∈ F, 1/((D.prod id:ℕ):ℝ)
+  let g := (2:ℝ)^R*Real.exp μ
+  let b := η
+  let K := C₂*g
+  have vn : 0 ≤ V := by
+    apply prod_nonneg
+    intro q hq
+    have r : (2:ℝ) ≤ q := by exact_mod_cast (mem_filter.mp hq).2.two_le
+    exact sub_nonneg.mpr ((div_le_one (by linarith)).mpr (by linarith))
+  have mn : 0 ≤ μ := sum_nonneg fun _ _ => by positivity
+  have sn : 0 ≤ S := mul_nonneg (mul_nonneg (by dsimp [H]; positivity) vn)
+    (sum_nonneg fun _ _ => by positivity)
+  have bn : 0 ≤ b := by dsimp [b]; positivity
+  have kp : 0 < K := by dsimp [K,g]; positivity
+  have each (D : Finset ℕ) (hd : D ∈ F) :
+      ((rows D).card:ℝ) ≤ C₁*(H*V*(1/((D.prod id:ℕ):ℝ)))*b := by
+    have dp : 0 < D.prod id := prod_pos fun q hq => (pr q ((fam D hd).1 hq)).1.pos
+    have free (q : ℕ) (hq : q ∈ primesTo U) : ¬q ∣ D.prod id := by
+      have qp := (mem_filter.mp hq).2
+      have qu : q ≤ U := Nat.le_of_lt_succ (mem_range.mp (mem_filter.mp hq).1)
+      have aux (J : Finset ℕ) (js : J ⊆ D) : ¬q ∣ J.prod id := by
+        induction J using Finset.induction_on with
+        | empty => simpa using qp.not_dvd_one
+        | @insert j J hj ih =>
+          rw [prod_insert hj]
+          intro dv
+          rcases qp.dvd_mul.mp dv with dv|dv
+          · have eq := (Nat.prime_dvd_prime_iff_eq qp (pr j ((fam D hd).1 (js (mem_insert_self _ _)))).1).mp dv
+            have ju := (pr j ((fam D hd).1 (js (mem_insert_self _ _)))).2
+            rw [← eq] at ju
+            exact (not_lt_of_ge qu) ju
+          · exact ih (fun x hx => js (mem_insert_of_mem hx)) dv
+      exact aux D (fun _ hx => hx)
+    have e := mult M U h (D.prod id) E (rows D) hu hp dp free er (assigned D hd)
+    refine e.trans ((mul_le_mul_of_nonneg_left em (by positivity)).trans_eq ?_)
+    dsimp [H,V,b]
+    push_cast
+    ring
+  have tc : (T.card:ℝ) ≤ ∑ D ∈ F, ((rows D).card:ℝ) := by
+    exact_mod_cast (card_le_card cover).trans (Finset.card_biUnion_le (s := F) (t := rows))
+  have mass : (T.card:ℝ) ≤ C₁*S*b := by
+    refine tc.trans ((sum_le_sum each).trans_eq ?_)
+    simp only [S,mul_sum,sum_mul]
+  have moments : S/2 ≤ ∑ D ∈ F, ((banks D).card:ℝ) ∧
+      (∑ D ∈ F, ∑ E ∈ F, ((banks D ∩ banks E).card:ℝ)) ≤ K*S := by
+    have e := moment s M h U G N p R P F hp pp hu ul reserve capacity pr fam
+    simpa only [K,g,S,H,V,μ,banks,mul_assoc] using e
+  by_cases sz : S = 0
+  · have zero : (T.card:ℝ) = 0 := by
+      rw [sz,mul_zero,zero_mul] at mass
+      exact le_antisymm mass (Nat.cast_nonneg _)
+    rw [zero,mul_zero]
+    positivity
+  · have spos : 0 < S := lt_of_le_of_ne sn (Ne.symm sz)
+    have support := adaptive_family_support_bound F banks S (1/2) K
+      spos (by norm_num) kp (by simpa only [div_eq_mul_inv,mul_comm,one_mul] using moments.1) moments.2
+    refine le_trans ?_ support
+    apply (le_div_iff₀ kp).mpr
+    have gp : 0 < g := by dsimp [g]; positivity
+    have eq : 1/(4*C₁*C₂*g*η)*(T.card:ℝ)*K = (T.card:ℝ)/(4*C₁*η) := by
+      dsimp [K]
+      field_simp [c₁.ne',c₂.ne',gp.ne',ep.ne'] <;> ring
+    change 1/(4*C₁*C₂*g*η)*(T.card:ℝ)*K ≤ _
+    rw [eq]
+    apply (div_le_iff₀ (by positivity : 0 < 4*C₁*η)).mpr
+    convert mass using 1 <;> dsimp [b] <;> ring
+
+
+/-- §7: sum rare-omission families against the actual hinge, once per root. -/
+theorem slow_rare_anchor_payment :
+    ∃ C : ℝ, 0 < C ∧ ∀ (s M U G R : ℕ) (η σ θ : ℝ)
+      (P E I : Finset ℕ) (F : Finset (ℕ×ℕ))
+      (D : ℕ×ℕ → Finset (Finset ℕ)) (T : ℕ×ℕ → Finset ℕ)
+      (rows : ℕ×ℕ → Finset ℕ → Finset ℕ) (N profile : ℕ → ℕ)
+      (Q : ℕ → Finset ℕ) (z Z : ℕ → ℝ),
+      2 ≤ U → 20 ≤ Real.log (U:ℝ) →
+      Real.exp (4200*Real.log (U:ℝ)) ≤ G →
+      0 < η → reciprocalMass E ≤ η → 0 < σ → 0 < θ →
+      (∀ q ∈ P, q.Prime ∧ U < q) → (∀ q ∈ E, q.Prime ∧ U < q) →
+      (∀ e ∈ F, 0 < e.1 ∧ 0 < e.2 ∧ e.1*G*N e.1 ≤ M ∧ θ ≤ z e.2) →
+      (∀ e ∈ F, ∀ A ∈ D e, A ⊆ P ∧ A.card ≤ R ∧ e.2 ∈ A ∧
+        (A.prod id)^2 ≤ N e.1*e.2) →
+      (∀ e ∈ F, T e ⊆ (D e).biUnion (rows e)) →
+      (∀ e ∈ F, ∀ A ∈ D e, ∀ a ∈ rows e A,
+        a ∈ window 0 M ∧ (∀ q ∈ primesTo U, ¬q ∣ a/e.1) ∧
+        ∃ f ∈ E, e.1*(A.prod id*f) ∣ a ∧ U*(e.1*(A.prod id*f)) ≤ M) →
+      (∀ q, 0 ≤ z q) →
+      (∀ v ∈ I, (Q v).sum z ≤ Z v) →
+      (∀ e ∈ F, ∀ A ∈ D e, ∀ v ∈ window s M,
+        e.1*A.prod id ∣ v → (∀ q ∈ primesTo U, ¬q ∣ v/e.1) →
+        v ∈ I ∧ profile v = e.1 ∧ e.2 ∈ Q v ∧ 1+σ ≤ Z v) →
+      (σ/(1+σ))*(1/(C*((2:ℝ)^R*Real.exp (reciprocalMass P))*η))*θ*(∑ e ∈ F, ((T e).card:ℝ)) ≤
+        ∑ v ∈ I, max (Z v-1) 0 := by
+  classical
+  obtain ⟨C,cp,expand⟩ := slow_rare_anchor_expansion
+  refine ⟨C,cp,?_⟩
+  intro s M U G R η σ θ P E I F D T rows N profile Q z Z hu ul reserve ep em sp tp pr er
+    roots fam cover assigned zn load bank
+  let banks := fun (e : ℕ×ℕ) (A : Finset ℕ) => (window s M).filter
+    (fun v => e.1*A.prod id ∣ v ∧ ∀ q ∈ primesTo U, ¬q ∣ v/e.1)
+  let Cbank := fun e => (D e).biUnion (banks e)
+  have expansion (e : ℕ×ℕ) (he : e ∈ F) :
+      (1/(C*((2:ℝ)^R*Real.exp (reciprocalMass P))*η))*((T e).card:ℝ) ≤ ((Cbank e).card:ℝ) :=
+    expand s M e.1 U G (N e.1) e.2 R η P E (D e) (T e) (rows e)
+      (roots e he).1 (roots e he).2.1 hu ul reserve (roots e he).2.2.1
+      ep em pr er (fam e he) (cover e he) (assigned e he)
+  have info (e : ℕ×ℕ) (he : e ∈ F) (v : ℕ) (hv : v ∈ Cbank e) :
+      v ∈ I ∧ profile v = e.1 ∧ e.2 ∈ Q v ∧ 1+σ ≤ Z v := by
+    obtain ⟨A,hA,hv⟩ := mem_biUnion.mp hv
+    obtain ⟨hw,hd,hq⟩ := mem_filter.mp hv
+    exact bank e he A hA v hw hd hq
+  have paid := anchor_rooted_family_payment F I Cbank T profile Q z Z σ (1/(C*((2:ℝ)^R*Real.exp (reciprocalMass P))*η))
+    sp (by positivity) zn (fun e he v hv => (info e he v hv).1)
+    (fun e he v hv => (info e he v hv).2) load expansion
+  have w : θ*(∑ e ∈ F, ((T e).card:ℝ)) ≤
+      ∑ e ∈ F, z e.2*((T e).card:ℝ) := by
+    rw [mul_sum]
+    exact sum_le_sum fun e he => mul_le_mul_of_nonneg_right (roots e he).2.2.2 (Nat.cast_nonneg _)
+  calc
+    _ = (σ/(1+σ)*(1/(C*((2:ℝ)^R*Real.exp (reciprocalMass P))*η)))*(θ*(∑ e ∈ F, ((T e).card:ℝ))) := by ring
+    _ ≤ _ := (mul_le_mul_of_nonneg_left w (by positivity)).trans paid
 
 end
 end Erdos708
