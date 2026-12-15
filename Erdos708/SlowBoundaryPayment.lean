@@ -536,5 +536,148 @@ theorem slow_actual_profile_boundary_payment
     exact add_le_add_right (pay.trans (mul_le_mul_of_nonneg_right (by linarith only [ele e])
       (sum_nonneg fun _ _ => le_max_right _ _))) _
 
+
+/-- §8: after removing the large-rare class, first-rare classification
+on the remaining source is disjoint and the additive error is charged
+once to each actual source row. -/
+theorem slow_boundary_source_class_card
+    (A E G : Finset ℕ) (pr : ∀ p ∈ E, p.Prime) (sub : G ⊆ A) :
+    let F := insert 1 E
+    let R := fun e : ℕ => E.filter (fun q => e=1 ∨ q<e)
+    let rows := fun e : ℕ => (A \ G).filter (fun a =>
+      e ∣ a ∧ ∀ q ∈ R e, ¬q ∣ a)
+    A = G ∪ F.biUnion rows ∧
+      (G.card:ℝ) + (∑ e ∈ F, ((rows e).card:ℝ)) = A.card := by
+  classical
+  intro F R rows
+  have part := slow_first_rare_profile_partition (A \ G) E pr
+  change Set.PairwiseDisjoint (↑F : Set ℕ) rows ∧ F.biUnion rows = A \ G at part
+  have eq : G ∪ (A \ G) = A := by
+    ext a
+    simp only [mem_union,mem_sdiff]
+    constructor
+    · rintro (ha|ha)
+      · exact sub ha
+      · exact ha.1
+    · intro ha
+      by_cases hg : a ∈ G
+      · exact Or.inl hg
+      · exact Or.inr ⟨ha,hg⟩
+  have cnt : (∑ e ∈ F, ((rows e).card:ℝ)) = ((A \ G).card:ℝ) := by
+    calc
+      _ = ∑ e ∈ F, ∑ _a ∈ rows e, (1:ℝ) := by simp [nsmul_eq_mul]
+      _ = _ := by
+        rw [← sum_biUnion part.1,part.2]
+        simp [nsmul_eq_mul]
+  constructor
+  · rw [part.2,eq]
+  · rw [cnt]
+    exact_mod_cast (show G.card + (A \ G).card = A.card by
+      rw [← card_union_of_disjoint (disjoint_sdiff : Disjoint G (A \ G)),eq])
+
+/-- §8: sum the actual fixed-profile payments across smooth exact profiles.
+Both source and target are partitioned by their exact small-prime part;
+the target need not be exhausted, and no hinge is charged twice. -/
+theorem slow_boundary_sum_exact_profiles
+    (A I F : Finset ℕ) (U : ℕ) (Y Z : ℕ → ℝ) (ε ξ : ℝ)
+    (apos : ∀ a ∈ A, 0 < a) (ipos : ∀ b ∈ I, 0 < b)
+    (hp : ∀ h ∈ F, 0 < h)
+    (smooth : ∀ h ∈ F, ∀ p : ℕ, p.Prime → p ∣ h → p ∈ primesTo U)
+    (en : 0 ≤ ε) :
+    let S := fun (X : Finset ℕ) (h : ℕ) =>
+      X.filter (fun b => h ∣ b ∧ ∀ p ∈ primesTo U, ¬p ∣ b/h)
+    A ⊆ F.biUnion (S A) →
+    (∀ h ∈ F, (∑ a ∈ S A h, max (Y a-2) 0) ≤
+      (1+4*ε)*(∑ b ∈ S I h, max (Z b-1) 0)+ξ*((S A h).card:ℝ)) →
+    (∑ a ∈ A, max (Y a-2) 0) ≤
+      (1+4*ε)*(∑ b ∈ I, max (Z b-1) 0)+ξ*(A.card:ℝ) := by
+  classical
+  intro S cover pay
+  have dis (X : Finset ℕ) (pos : ∀ b ∈ X, 0 < b) :
+      Set.PairwiseDisjoint (↑F : Set ℕ) (S X) := by
+    intro h hh k hk ne
+    apply disjoint_left.mpr
+    intro b bh bk
+    obtain ⟨bx,hd,hc⟩ := mem_filter.mp bh
+    obtain ⟨_,kd,kc⟩ := mem_filter.mp bk
+    exact ne ((slow_exact_profile_partition U b (pos b bx)).unique
+      ⟨hp h hh,hd,smooth h hh,hc⟩ ⟨hp k hk,kd,smooth k hk,kc⟩)
+  have incl (X : Finset ℕ) : F.biUnion (S X) ⊆ X := by
+    intro b hb
+    obtain ⟨h,_,bh⟩ := mem_biUnion.mp hb
+    exact (mem_filter.mp bh).1
+  have eqA : F.biUnion (S A) = A := Subset.antisymm (incl A) cover
+  have cnt : (∑ h ∈ F, ((S A h).card:ℝ)) = (A.card:ℝ) := by
+    calc
+      _ = ∑ h ∈ F, ∑ _a ∈ S A h, (1:ℝ) := by simp [nsmul_eq_mul]
+      _ = _ := by rw [← sum_biUnion (dis A apos),eqA]; simp [nsmul_eq_mul]
+  have target : (∑ h ∈ F, ∑ b ∈ S I h, max (Z b-1) 0) ≤
+      ∑ b ∈ I, max (Z b-1) 0 := by
+    rw [← sum_biUnion (dis I ipos)]
+    exact sum_le_sum_of_subset_of_nonneg (incl I) (fun _ _ _ => le_max_right _ _)
+  have paid := sum_le_sum pay
+  rw [sum_add_distrib,← mul_sum,← mul_sum,cnt] at paid
+  calc
+    _ = ∑ h ∈ F, ∑ a ∈ S A h, max (Y a-2) 0 := by
+      rw [← sum_biUnion (dis A apos),eqA]
+    _ ≤ _ := paid.trans (add_le_add_right
+      (mul_le_mul_of_nonneg_left target (by linarith)) _)
+
+/-- §8: the final finite dual bookkeeping, restoring discarded source
+prices, using separate saturated and unsaturated target resources and
+the full entropy budget. The remaining analytic estimates are explicit. -/
+theorem slow_density_restore_boundary
+    (A D S T I Is Iu : Finset ℕ) (Z Y : ℕ → ℝ)
+    (ε ξ δ satErr P loss : ℝ)
+    (en : 0 ≤ ε) (xn : 0 ≤ ξ) (dn : 0 ≤ δ)
+    (sub : D ⊆ A) (src : S ∪ T = D) (srcDis : Disjoint S T)
+    (tgt : Is ∪ Iu ⊆ I) (tgtDis : Disjoint Is Iu)
+    (nonneg : ∀ a ∈ D, 0 ≤ Z a)
+    (sat : (∑ a ∈ S, Z a) - (∑ b ∈ Is, max (Z b-1) 0) ≤
+      2*(S.card:ℝ)+satErr)
+    (unsat : (∑ a ∈ T, max (Y a-2) 0) ≤
+      (1+4*ε)*(∑ b ∈ Iu, max (Y b-1) 0)+ξ*(T.card:ℝ))
+    (approx : ∀ a ∈ T, Z a ≤ Y a+δ)
+    (lower : ∀ b ∈ Iu, Y b ≤ Z b)
+    (entropy : (∑ b ∈ I, max (Z b-1) 0) ≤ P)
+    (deleted : (∑ a ∈ A \ D, Z a) ≤ loss) :
+    objective A I Z ≤ 2*(A.card:ℝ)+satErr+4*ε*P+(ξ+δ)*(A.card:ℝ)+loss := by
+  classical
+  have rows : (∑ a ∈ T, Z a) ≤
+      (2+δ)*(T.card:ℝ)+(∑ a ∈ T, max (Y a-2) 0) := by
+    calc
+      _ ≤ ∑ a ∈ T, (2+δ+max (Y a-2) 0) := by
+        apply sum_le_sum
+        intro a ha
+        linarith only [approx a ha,le_max_left (Y a-2) (0:ℝ)]
+      _ = _ := by rw [sum_add_distrib,sum_const,nsmul_eq_mul]; ring
+  have lo : (∑ b ∈ Iu, max (Y b-1) 0) ≤
+      ∑ b ∈ Iu, max (Z b-1) 0 :=
+    sum_le_sum fun b hb => max_le_max (sub_le_sub_right (lower b hb) 1) le_rfl
+  have target : (∑ b ∈ Is, max (Z b-1) 0)+(∑ b ∈ Iu, max (Z b-1) 0) ≤
+      ∑ b ∈ I, max (Z b-1) 0 := by
+    rw [← sum_union tgtDis]
+    exact sum_le_sum_of_subset_of_nonneg tgt (fun _ _ _ => le_max_right _ _)
+  have pen : (∑ b ∈ Iu, max (Y b-1) 0) ≤ P := by
+    have sn : 0 ≤ ∑ b ∈ Is, max (Z b-1) 0 := sum_nonneg fun _ _ => le_max_right _ _
+    linarith only [lo,target,entropy,sn]
+  have err := mul_le_mul_of_nonneg_left pen (show 0 ≤ 4*ε by positivity)
+  have pay : (∑ a ∈ T, Z a)-(∑ b ∈ Iu, max (Z b-1) 0) ≤
+      2*(T.card:ℝ)+(ξ+δ)*(T.card:ℝ)+4*ε*P := by
+    linarith only [rows,unsat,lo,err]
+  have cnt : (S.card:ℝ)+T.card ≤ A.card := by
+    have c := card_le_card sub
+    rw [← src,card_union_of_disjoint srcDis] at c
+    exact_mod_cast c
+  have tc : (T.card:ℝ) ≤ A.card := by
+    have c : 0 ≤ (S.card:ℝ) := by positivity
+    linarith
+  have cc := mul_le_mul_of_nonneg_left cnt (show (0:ℝ) ≤ 2 by norm_num)
+  have ee := mul_le_mul_of_nonneg_left tc (show 0 ≤ ξ+δ by linarith)
+  have restored := objective_le_objective_add_deleted A D I Z nonneg
+  unfold objective at restored ⊢
+  rw [← src,sum_union srcDis] at restored
+  linarith only [restored,deleted,sat,pay,target,cc,ee]
+
 end
 end Erdos708
