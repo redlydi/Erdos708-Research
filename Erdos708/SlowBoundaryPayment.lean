@@ -975,5 +975,148 @@ theorem slow_boundary_label_bank_geometry
     · intro _
       exact Or.inl ((le_max_right _ _).trans room.2)
 
+
+/-- §8: the profile-dependent threshold is bounded by the square root of the actual quotient. -/
+theorem slow_boundary_profile_threshold
+    (E : Finset ℕ) (M h U e : ℕ) (K P₀ : ℝ)
+    (ep : 0 < e) (up : 0 < U) (pn : 0 ≤ P₀)
+    (em : e ∈ insert 1 E)
+    (rare : ∀ q ∈ E, (q:ℝ) ≤ K)
+    (cut : K^3*(U:ℝ)^2 ≤ (M:ℝ)/h)
+    (scale : (U:ℝ)^2 ≤ (M:ℝ)/h)
+    (pcut : P₀^3 ≤ (M:ℝ)/h) :
+    (max P₀ ((e:ℝ)*U))^2 ≤ (M:ℝ)/↑(h*e) := by
+  let N := (M:ℝ)/h
+  have er : (0:ℝ) < e := by exact_mod_cast ep
+  have ur : (1:ℝ) ≤ U := by exact_mod_cast (show 1 ≤ U by omega)
+  have eu : (e:ℝ)^3*(U:ℝ)^2 ≤ N := by
+    rcases mem_insert.mp em with one|ee
+    · simpa [one,N] using scale
+    · exact (mul_le_mul_of_nonneg_right
+        (pow_le_pow_left₀ er.le (rare e ee) 3) (by positivity)).trans cut
+  have e3 : (e:ℝ)^3 ≤ N := by
+    have u2 : 1 ≤ (U:ℝ)^2 := by
+      nlinarith only [ur,sq_nonneg ((U:ℝ)-1)]
+    exact (le_mul_of_one_le_right (by positivity) u2).trans eu
+  have p2 : P₀^2*(e:ℝ) ≤ N := by
+    by_cases le : (e:ℝ) ≤ P₀
+    · calc
+        _ ≤ P₀^2*P₀ := mul_le_mul_of_nonneg_left le (sq_nonneg _)
+        _ = P₀^3 := by ring
+        _ ≤ N := pcut
+    · calc
+        _ ≤ (e:ℝ)^2*e := mul_le_mul_of_nonneg_right
+          (pow_le_pow_left₀ pn (le_of_not_ge le) 2) er.le
+        _ = (e:ℝ)^3 := by ring
+        _ ≤ N := e3
+  have eq : (M:ℝ)/↑(h*e) = N/(e:ℝ) := by
+    dsimp [N]
+    push_cast
+    rw [div_div]
+  rw [eq]
+  rcases le_total P₀ ((e:ℝ)*U) with le|le
+  · rw [max_eq_right le]
+    apply (le_div_iff₀ er).mpr
+    convert eu using 1 <;> ring
+  · rw [max_eq_left le]
+    exact (le_div_iff₀ er).mpr p2
+
+/-- §8: actual first-rare payment from product-bounded second labels or long saturated labels. -/
+theorem slow_actual_profile_boundary_from_labels
+    (A E G Q : Finset ℕ) (rows P : ℕ → Finset ℕ)
+    (s M h U : ℕ) (ell c ξ : ℝ) (z Y Y₀ core : ℕ → ℝ)
+    (labelG : ℕ → ℕ) (label : ℕ → ℕ → ℕ)
+    (hp : 0 < h) (hu : 2 ≤ U) (vl : 20 ≤ Real.log (U:ℝ))
+    (el : 21 ≤ ell) (cn : 0 ≤ c) (cu : c ≤ 1) (xp : 0 ≤ ξ)
+    (pr : ∀ e ∈ E, e.Prime)
+    (copE : ∀ e ∈ insert 1 E, h.Coprime e)
+    (ep : ∀ e ∈ insert 1 E, 0 < e)
+    (zn : ∀ q, 0 ≤ z q)
+    (srcG : G ⊆ window 0 M)
+    (src : ∀ e ∈ insert 1 E, rows e ⊆ window 0 M)
+    (subG : G ⊆ A)
+    (rowEq : ∀ e ∈ insert 1 E, rows e =
+      (A \ G).filter (fun a => e ∣ a ∧
+        ∀ q ∈ E.filter (fun q => e=1 ∨ q<e), ¬q ∣ a))
+    (assG : ∀ a ∈ G, labelG a ∈ Q ∧ h*labelG a ∣ a ∧
+      ∀ p ∈ primesTo U, ¬p ∣ a/h)
+    (freeG : ∀ q ∈ Q, ∀ p ∈ primesTo U, ¬p ∣ q)
+    (lenG : ∀ q ∈ Q, Real.exp (200*ell*Real.log (U:ℝ)) ≤ (M:ℝ)/↑(h*q))
+    (upperG : ∀ a ∈ G, Y a ≤ c+z (labelG a)+1+ξ)
+    (coreN : ∀ e ∈ insert 1 E, 0 ≤ core e)
+    (prof : ∀ e ∈ insert 1 E, ∀ a ∈ rows e,
+      h*e ∣ a ∧ ∀ p ∈ primesTo U, ¬p ∣ a/h)
+    (copP : ∀ e ∈ insert 1 E, ∀ q ∈ P e, (h*e).Coprime q)
+    (assU : ∀ e ∈ insert 1 E, core e < 1 → ∀ a ∈ rows e,
+      label e a ∈ P e ∧ h*(e*label e a) ∣ a)
+    (upperS : ∀ e ∈ insert 1 E, 1 ≤ core e → ∀ a ∈ rows e,
+      Y a ≤ core e+((P e).filter (· ∣ a)).sum z+1)
+    (upperU : ∀ e ∈ insert 1 E, core e < 1 → ∀ a ∈ rows e,
+      Y a ≤ core e+z (label e a)+1+ξ)
+    (free : ∀ e ∈ insert 1 E, ∀ d ∈ insert 1 (P e), ∀ p ∈ primesTo U, ¬p ∣ e*d)
+    (K P₀ : ℝ) (mp : 0 < M) (kp : 0 ≤ K) (pn : 0 ≤ P₀)
+    (rare : ∀ q ∈ E, q.Prime ∧ U < q ∧ (q:ℝ) ≤ K ∧ ¬q ∣ h)
+    (regular : ∀ e ∈ insert 1 E, ∀ d ∈ P e, d.Prime ∧ d ∉ E)
+    (cut : K^3*(U:ℝ)^2 ≤ (M:ℝ)/h)
+    (scale : (U:ℝ)^2 ≤ (M:ℝ)/h)
+    (pcut : P₀^3 ≤ (M:ℝ)/h)
+    (sieve : Real.exp (200*ell*Real.log (U:ℝ)) ≤ P₀)
+    (labels : ∀ e ∈ insert 1 E, ∀ d ∈ insert 1 (P e),
+      h*e*d^2 ≤ M ∨
+        (e≠1 ∧ max P₀ ((e:ℝ)*U) ≤ (M:ℝ)/↑(h*(e*d)))) :
+    let I := (window s M).filter (fun b => h ∣ b ∧ ∀ p ∈ primesTo U, ¬p ∣ b/h)
+    let R := fun e : ℕ => E.filter (fun q => e=1 ∨ q<e)
+    let B := fun e : ℕ => I.filter (fun b => e ∣ b ∧ ∀ q ∈ R e, ¬q ∣ b)
+    let C := Real.exp (1+Real.log 4/Real.log 2-Real.log (Real.log 2)+2/Real.log 2)
+    let ε := 5*Real.exp (9/10)*Real.exp (-90*ell) + 72*C*reciprocalMass E
+    ε ≤ 1/2 →
+    (∀ b ∈ I, c ≤ Y₀ b ∧ Y₀ b+(Q.filter (· ∣ b)).sum z ≤ Y b) →
+    (∀ e ∈ insert 1 E, ∀ b ∈ B e, core e+((P e).filter (· ∣ b)).sum z ≤ Y₀ b) →
+    (∑ a ∈ A, max (Y a-2) 0) ≤
+      (1+4*ε)*(∑ b ∈ I, max (Y b-1) 0)+
+        ξ*(A.card:ℝ) := by
+  classical
+  have up : 0 < U := by omega
+  have dp (e : ℕ) (he : e ∈ insert 1 E) (d : ℕ) (hd : d ∈ insert 1 (P e)) :
+      0 < d := by
+    rcases mem_insert.mp hd with one|dd
+    · simp [one]
+    · exact (regular e he d dd).1.pos
+  have threshold (e : ℕ) (he : e ∈ insert 1 E) :
+      (max P₀ ((e:ℝ)*U))^2 ≤ (M:ℝ)/↑(h*e) :=
+    slow_boundary_profile_threshold E M h U e K P₀ (ep e he) up pn he
+      (fun q hq => (rare q hq).2.2.1) cut scale pcut
+  have len : ∀ e ∈ insert 1 E, ∀ d ∈ insert 1 (P e),
+      Real.exp (200*ell*Real.log (U:ℝ)) ≤ (M:ℝ)/↑(h*(e*d)) := by
+    intro e he d hd
+    have geo := slow_boundary_label_bank_geometry E (P e) M h U e d K
+      (max P₀ ((e:ℝ)*U)) mp hp up kp (le_trans pn (le_max_left _ _))
+      he hd rare (regular e he) cut scale (threshold e he) (by
+        rcases labels e he d hd with prod|room
+        · exact Or.inl prod
+        · exact Or.inr ⟨room.1,by simpa only [max_assoc,max_self] using room.2⟩)
+    exact sieve.trans ((le_max_left _ _).trans geo.1)
+  have long0 : ∀ e ∈ insert 1 E, ∀ d ∈ insert 1 (P e), e=1 →
+      (M:ℝ)/h ≤ ((M:ℝ)/↑(h*(e*d)))^2 := by
+    intro e he d hd one
+    rcases labels e he d hd with prod|room
+    · have geo := slow_boundary_second_label_quotient M h e d
+        (max P₀ ((e:ℝ)*U)) hp (ep e he) (dp e he d hd) prod
+        (le_trans pn (le_max_left _ _)) (threshold e he)
+      simpa [one] using geo.1
+    · exact (room.1 one).elim
+  have long1 : ∀ e ∈ insert 1 E, ∀ d ∈ insert 1 (P e), e≠1 →
+      (e:ℝ)*U ≤ (M:ℝ)/↑(h*(e*d)) ∨
+      (M:ℝ)/↑(h*e) ≤ ((M:ℝ)/↑(h*(e*d)))^2 := by
+    intro e he d hd _
+    rcases labels e he d hd with prod|room
+    · exact Or.inr (slow_boundary_second_label_quotient M h e d
+        (max P₀ ((e:ℝ)*U)) hp (ep e he) (dp e he d hd) prod
+        (le_trans pn (le_max_left _ _)) (threshold e he)).1
+    · exact Or.inl ((le_max_right _ _).trans room.2)
+  exact slow_actual_profile_boundary_partition A E G Q rows P s M h U
+    ell c ξ z Y Y₀ core labelG label hp hu vl el cn cu xp pr copE ep zn
+    srcG src subG rowEq assG freeG lenG upperG coreN prof copP assU upperS upperU
+    free len K mp kp rare regular cut scale long0 long1
 end
 end Erdos708
