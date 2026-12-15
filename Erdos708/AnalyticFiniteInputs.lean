@@ -3171,7 +3171,7 @@ theorem slow_second_maximum_replacements (G E : Finset ℕ) (z : ℕ → ℝ)
   classical
   let w := fun D : Finset ℕ => 1/((D.prod id:ℕ):ℝ)
   let F := fun (q : ℕ) (l : List ℕ) => (E.erase q).powerset.filter fun D =>
-    D.card = l.length ∧ (∀ b ∈ D, P₀ < (b:ℝ) ∧ b < r) ∧ D.prod id ≤ l.prod ∧
+    D.card = l.length ∧ (∀ b : ℕ, b ∈ D → P₀ < (b:ℝ) ∧ b < r) ∧ D.prod id ≤ l.prod ∧
       (l.map z).sum ≤ D.sum z + (l.length:ℝ)*κ^2
   have inside (q : ℕ) (l : List ℕ) (D : Finset ℕ) (h : D ∈ F q l) :
       D ⊆ E.erase q := mem_powerset.mp (mem_filter.mp h).1
