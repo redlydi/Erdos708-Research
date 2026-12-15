@@ -896,5 +896,86 @@ theorem slow_ordered_dual_limit
       (mul_le_mul_of_nonneg_right (by linarith only [de]) (by positivity))
   · exact (le_of_not_ge good).trans (by positivity)
 
+
+/-- §8: the actual second-largest label has enough quotient room.
+The integer product constraint supplies the square-root inequality, and
+the profile lower bound supplies the sieve threshold. -/
+theorem slow_boundary_second_label_quotient
+    (M h e d : ℕ) (T : ℝ)
+    (hp : 0 < h) (ep : 0 < e) (dp : 0 < d)
+    (prod : h*e*d^2 ≤ M) (tn : 0 ≤ T)
+    (threshold : T^2 ≤ (M:ℝ)/↑(h*e)) :
+    (M:ℝ)/↑(h*e) ≤ ((M:ℝ)/↑(h*(e*d)))^2 ∧
+      T ≤ (M:ℝ)/↑(h*(e*d)) := by
+  let N := (M:ℝ)/↑(h*e)
+  let H := (M:ℝ)/↑(h*(e*d))
+  have hd : (0:ℝ) < d := by exact_mod_cast dp
+  have he : (0:ℝ) < (h*e:ℕ) := by exact_mod_cast Nat.mul_pos hp ep
+  have eq : H = N/(d:ℝ) := by
+    dsimp [H,N]
+    rw [div_div]
+    push_cast
+    ring
+  have base : (d:ℝ)^2 ≤ N := by
+    apply (le_div_iff₀ he).mpr
+    have hc : ((h:ℝ)*e)*((d:ℝ)^2) ≤ (M:ℝ) := by exact_mod_cast prod
+    push_cast
+    linarith only [hc]
+  have hn : 0 ≤ N := by dsimp [N]; positivity
+  have hh : 0 ≤ H := by rw [eq]; positivity
+  have sq : N ≤ H^2 := by
+    rw [eq,div_pow]
+    apply (le_div_iff₀ (show 0 < (d:ℝ)^2 by positivity)).mpr
+    have hb := mul_le_mul_of_nonneg_left base hn
+    nlinarith only [hb]
+  refine ⟨sq,?_⟩
+  by_cases le : T ≤ H
+  · exact le
+  · have lt : H < T := lt_of_not_ge le
+    have pos := mul_pos (sub_pos.mpr lt) (show 0 < T+H by linarith)
+    nlinarith only [threshold,sq,pos]
+
+/-- §8: the two actual label alternatives supply both the sieve
+length and every earlier-rare forbidden-prime bound. -/
+theorem slow_boundary_label_bank_geometry
+    (E P : Finset ℕ) (M h U e d : ℕ) (K T : ℝ)
+    (mp : 0 < M) (hp : 0 < h) (up : 0 < U) (kp : 0 ≤ K) (tn : 0 ≤ T)
+    (em : e ∈ insert 1 E) (dm : d ∈ insert 1 P)
+    (pr : ∀ q ∈ E, q.Prime ∧ U < q ∧ (q:ℝ) ≤ K ∧ ¬q ∣ h)
+    (reg : ∀ q ∈ P, q.Prime ∧ q ∉ E)
+    (cut : K^3*(U:ℝ)^2 ≤ (M:ℝ)/h)
+    (scale : (U:ℝ)^2 ≤ (M:ℝ)/h)
+    (threshold : T^2 ≤ (M:ℝ)/↑(h*e))
+    (labels : h*e*d^2 ≤ M ∨
+      (e≠1 ∧ max T ((e:ℝ)*U) ≤ (M:ℝ)/↑(h*(e*d)))) :
+    T ≤ (M:ℝ)/↑(h*(e*d)) ∧
+      ∀ q ∈ E.filter (fun q => e=1 ∨ q<e),
+        q.Prime ∧ U < q ∧ ¬q ∣ h*(e*d) ∧
+          (q:ℝ) ≤ ((M:ℝ)/↑(h*(e*d)))/U := by
+  classical
+  have ep : 0 < e := by
+    rcases mem_insert.mp em with rfl|ee
+    · norm_num
+    · exact (pr e ee).1.pos
+  have dp : 0 < d := by
+    rcases mem_insert.mp dm with rfl|dd
+    · norm_num
+    · exact (reg d dd).1.pos
+  rcases labels with prod|room
+  · have geo := slow_boundary_second_label_quotient M h e d T hp ep dp prod tn threshold
+    refine ⟨geo.2,slow_boundary_actual_forbidden_geometry E P M h U e d K
+      mp hp up kp em dm pr reg cut scale ?_ ?_⟩
+    · intro one
+      simpa [one] using geo.1
+    · intro _
+      exact Or.inr geo.1
+  · refine ⟨(le_max_left _ _).trans room.2,
+      slow_boundary_actual_forbidden_geometry E P M h U e d K
+        mp hp up kp em dm pr reg cut scale ?_ ?_⟩
+    · intro one
+      exact (room.1 one).elim
+    · intro _
+      exact Or.inl ((le_max_right _ _).trans room.2)
+
 end
 end Erdos708

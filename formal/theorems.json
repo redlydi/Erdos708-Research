@@ -12952,5 +12952,26 @@
       "Erdos708.sieve_band_mass"
     ],
     "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_boundary_second_label_quotient",
+    "lean_file": "Erdos708/SlowBoundaryPayment.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§8, derive actual second-label quotient and sieve length from integer product bound",
+    "statement": "theorem slow_boundary_second_label_quotient\n    (M h e d : ℕ) (T : ℝ)\n    (hp : 0 < h) (ep : 0 < e) (dp : 0 < d)\n    (prod : h*e*d^2 ≤ M) (tn : 0 ≤ T)\n    (threshold : T^2 ≤ (M:ℝ)/↑(h*e)) :\n    (M:ℝ)/↑(h*e) ≤ ((M:ℝ)/↑(h*(e*d)))^2 ∧\n      T ≤ (M:ℝ)/↑(h*(e*d))",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_boundary_label_bank_geometry",
+    "lean_file": "Erdos708/SlowBoundaryPayment.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§8, actual second-label or saturated-label geometry supplies forbidden-prime and sieve bounds",
+    "statement": "theorem slow_boundary_label_bank_geometry\n    (E P : Finset ℕ) (M h U e d : ℕ) (K T : ℝ)\n    (mp : 0 < M) (hp : 0 < h) (up : 0 < U) (kp : 0 ≤ K) (tn : 0 ≤ T)\n    (em : e ∈ insert 1 E) (dm : d ∈ insert 1 P)\n    (pr : ∀ q ∈ E, q.Prime ∧ U < q ∧ (q:ℝ) ≤ K ∧ ¬q ∣ h)\n    (reg : ∀ q ∈ P, q.Prime ∧ q ∉ E)\n    (cut : K^3*(U:ℝ)^2 ≤ (M:ℝ)/h)\n    (scale : (U:ℝ)^2 ≤ (M:ℝ)/h)\n    (threshold : T^2 ≤ (M:ℝ)/↑(h*e))\n    (labels : h*e*d^2 ≤ M ∨\n      (e≠1 ∧ max T ((e:ℝ)*U) ≤ (M:ℝ)/↑(h*(e*d)))) :\n    T ≤ (M:ℝ)/↑(h*(e*d)) ∧\n      ∀ q ∈ E.filter (fun q => e=1 ∨ q<e),\n        q.Prime ∧ U < q ∧ ¬q ∣ h*(e*d) ∧\n          (q:ℝ) ≤ ((M:ℝ)/↑(h*(e*d)))/U",
+    "dependencies": [
+      "Erdos708.slow_boundary_second_label_quotient",
+      "Erdos708.slow_boundary_actual_forbidden_geometry"
+    ],
+    "status": "PENDING CI"
   }
 ]
