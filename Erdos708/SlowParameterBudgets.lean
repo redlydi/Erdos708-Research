@@ -591,15 +591,17 @@ theorem slow_eventual_log_square_error (C : ℝ) (m : ℕ) (ε : ℝ)
   have expSq : (Real.exp (x/2))^2 = Real.exp x := by
     rw [← Real.exp_nat_mul]
     congr 1
-    norm_num
+    norm_num <;> ring
   have square : (x^m)^2 ≤ (ε*Real.exp (x/2))^2 := by
     rw [← pow_mul,mul_comm m 2,mul_pow,expSq]
     exact power'
   have root : x^m ≤ ε*Real.exp (x/2) := by
-    by_contra! no
-    have h := mul_pos (sub_pos.mpr no)
-      (show 0 < x^m+ε*Real.exp (x/2) by positivity)
-    nlinarith only [square,h]
+    by_cases hle : x^m ≤ ε*Real.exp (x/2)
+    · exact hle
+    · have hlt : ε*Real.exp (x/2) < x^m := lt_of_not_ge hle
+      have hh := mul_pos (sub_pos.mpr hlt)
+        (show 0 < x^m+ε*Real.exp (x/2) by positivity)
+      nlinarith only [square,hh]
   calc
     _ ≤ Real.exp (x/2)*x^m/Real.exp x :=
       div_le_div_of_nonneg_right

@@ -733,7 +733,7 @@ theorem slow_boundary_actual_forbidden_geometry
     · exact (qp.dvd_mul.mp b).elim qne qnd
   change (q:ℝ) ≤ H/U
   by_cases e1 : e=1
-  · exact slow_no_rare_boundary N K U H ur kp Hp cut scale (long0 e1) qk
+  · exact slow_no_rare_boundary N K U H q ur kp Hp cut scale (long0 e1) qk
   · have ee : e ∈ E := (mem_insert.mp em).resolve_left e1
     have qr : (q:ℝ) ≤ e := by exact_mod_cast (earlier.resolve_left e1).le
     rcases long1 e1 with room|long
@@ -819,9 +819,14 @@ theorem slow_actual_profile_boundary_partition
     simp only [mem_biUnion]
     constructor
     · rintro ⟨e,he,ha⟩
-      exact ⟨e,he,(rowEq e he) ▸ ha⟩
+      refine ⟨e,he,?_⟩
+      change a ∈ (A \\ G).filter (fun a => e ∣ a ∧ ∀ q ∈ E.filter (fun q => e=1 ∨ q<e), ¬q ∣ a)
+      rw [← rowEq e he]
+      exact ha
     · rintro ⟨e,he,ha⟩
-      exact ⟨e,he,(rowEq e he).symm ▸ ha⟩
+      refine ⟨e,he,?_⟩
+      rw [rowEq e he]
+      exact ha
   have cover : A ⊆ G ∪ (insert 1 E).biUnion rows := by
     change A ⊆ G ∪ F.biUnion rows
     rw [equal,← part.1]
