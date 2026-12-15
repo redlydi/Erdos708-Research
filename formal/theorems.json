@@ -12221,5 +12221,21 @@
       "Erdos708.slow_rare_regular_split"
     ],
     "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_integer_obstruction",
+    "lean_file": "Erdos708/AnalyticFiniteInputs.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§11, padding a retained set and extracting a full-base capped witness",
+    "statement": "theorem slow_integer_obstruction (ε : ℝ) (ep : 0 < ε) (eu : ε ≤ 1) :\n    ∀ᶠ n : ℕ in atTop, ∀ (A : Finset ℕ) (M s : ℕ), A.card = n → 4*n ≤ M →\n      (∀ a ∈ A, 0 < a ∧ a ≤ M) →\n      (2+ε)*n < (tau A (window s M):ℝ) →\n      ∃ B ⊆ A, ε*n/16 ≤ (B.card:ℝ) ∧ ∃ z : ℕ → ℝ,\n        (∀ p ∈ primesTo M, 0 ≤ z p ∧ z p ≤ 1) ∧\n        (2+ε/4)*B.card < objective B (window s M) (cappedLoad (primesTo M)\n          (fun p j => min (z p * (j:ℝ)) 1))",
+    "dependencies": [
+      "Erdos708.slow_cheapest_factors",
+      "Erdos708.slow_retained_rounding",
+      "Erdos708.product_lp_duality",
+      "Erdos708.objective_le_capped",
+      "Erdos708.prime_count_sublinear",
+      "Erdos708.slow_restore_rows"
+    ],
+    "status": "PENDING CI"
   }
 ]

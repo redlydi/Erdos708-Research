@@ -2933,7 +2933,7 @@ theorem slow_significant_prime_pools (s M k : ℕ) (A : Finset ℕ) (z : ℕ →
     by_contra! h
     have r : (k:ℝ)*(1/U) ≤ t := by linarith [one_div_pos.mpr up]
     have u : 1/U ≤ t := by linarith [mul_nonneg (Nat.cast_nonneg (α := ℝ) k) (one_div_pos.mpr up).le]
-    have eq : S.filter (fun p => (p:ℝ) ≤ P₀) = (primesTo M).filter
+    have eq : S.filter (fun p : ℕ => (p:ℝ) ≤ P₀) = (primesTo M).filter
         (fun p : ℕ => U < (p:ℝ) ∧ (p:ℝ) ≤ P₀ ∧ κ < z p) := by
       ext p
       simp only [S,mem_filter]
@@ -2979,6 +2979,111 @@ theorem slow_significant_prime_pools (s M k : ℕ) (A : Finset ℕ) (z : ℕ →
   · apply le_trans _ hi
     unfold reciprocalMass
     exact sum_le_sum_of_subset_of_nonneg (fun _ h => (mem_sdiff.mp h).1) (fun _ _ _ => by positivity)
+
+theorem slow_integer_obstruction (ε : ℝ) (ep : 0 < ε) (eu : ε ≤ 1) :
+    ∀ᶠ n : ℕ in atTop, ∀ (A : Finset ℕ) (M s : ℕ), A.card = n → 4*n ≤ M →
+      (∀ a ∈ A, 0 < a ∧ a ≤ M) →
+      (2+ε)*n < (tau A (window s M):ℝ) →
+      ∃ B ⊆ A, ε*n/16 ≤ (B.card:ℝ) ∧ ∃ z : ℕ → ℝ,
+        (∀ p ∈ primesTo M, 0 ≤ z p ∧ z p ≤ 1) ∧
+        (2+ε/4)*B.card < objective B (window s M) (cappedLoad (primesTo M)
+          (fun p j => min (z p * (j:ℝ)) 1)) := by
+  obtain ⟨N,hN⟩ := eventually_atTop.1 (prime_count_sublinear (ε/8) (by positivity))
+  filter_upwards [eventually_ge_atTop N,eventually_gt_atTop 0,
+    eventually_ge_atTop ⌈16/ε⌉₊] with n hn np large
+  intro A M s size wide bounds bad
+  let R := A.filter (fun a => ∀ p ∈ a.primeFactors, p ≤ 4*n)
+  let D := A \ R
+  let I := window s M
+  have sub : R ⊆ A := filter_subset _ _
+  have un : R ∪ D = A := union_sdiff_of_subset sub
+  have dis : Disjoint R D := disjoint_left.mpr fun _ hr hd => (mem_sdiff.mp hd).2 hr
+  have total : R.card + D.card = n := by rw [← card_union_of_disjoint dis,un,size]
+  have peel : ∀ a ∈ D, ∃ p : ℕ, p.Prime ∧ p ∣ a ∧ 4*n < p := by
+    intro a ha
+    obtain ⟨aa,nr⟩ := mem_sdiff.mp ha
+    have bad : ¬∀ p ∈ a.primeFactors, p ≤ 4*n := fun h => nr (mem_filter.mpr ⟨aa,h⟩)
+    simp only [not_forall,not_le] at bad
+    obtain ⟨p,hp,gt⟩ := bad
+    have pr := Nat.mem_primeFactors.mp hp
+    exact ⟨p,pr.1,pr.2.1,gt⟩
+  have en : 16 ≤ ε*n := by
+    have h : 16/ε ≤ (n:ℝ) := (Nat.le_ceil _).trans (Nat.cast_le.mpr large)
+    linarith [(div_le_iff₀ ep).mp h]
+  have en' := mul_le_mul_of_nonneg_right eu (Nat.cast_nonneg (α := ℝ) n)
+  let k := ⌊ε*n/8⌋₊
+  have ku : (k:ℝ) ≤ ε*n/8 := Nat.floor_le (by positivity)
+  have kl : ε*n/16 ≤ (k:ℝ) := by
+    have h : ε*n/8 < (k:ℝ)+1 := Nat.lt_floor_add_one _
+    linarith
+  have kn : k ≤ A.card := by
+    rw [size]
+    exact Nat.cast_le.mp (show (k:ℝ) ≤ n by linarith)
+  obtain ⟨T,ts,tc,_⟩ := slow_cheapest_factors A (fun _ => 0) k kn
+  let B := R ∪ T
+  have bs : B ⊆ A := union_subset sub ts
+  have rb : R ⊆ B := subset_union_left
+  have low : ε*n/16 ≤ (B.card:ℝ) := by
+    apply kl.trans
+    rw [← tc]
+    exact Nat.cast_le.mpr (card_le_card (show T ⊆ B from subset_union_right))
+  have bu : (B.card:ℝ) ≤ R.card + (k:ℝ) := by
+    rw [← tc]
+    exact_mod_cast card_union_le R T
+  have bn : B.card ≤ n := by rw [← size]; exact card_le_card bs
+  have round := slow_retained_rounding R M s n (fun a ha => bounds a (sub ha))
+    (fun a ha p pp pd => (mem_filter.mp ha).2 p
+      (Nat.mem_primeFactors.mpr ⟨pp,pd,(bounds a (sub ha)).1.ne'⟩))
+  obtain ⟨w,box,eq⟩ := (product_lp_duality R I (primesTo (4*n))).1
+  have primes := (div_le_iff₀ (by positivity : (0:ℝ) < ((4*n:ℕ):ℝ))).mp
+    (hN (4*n) (by omega))
+  push_cast at primes
+  change (tau R I:ℝ) ≤ weightedOptimum R I (primesTo (4*n)) + _ at round
+  rw [eq] at round
+  let P := primesTo (4*n)
+  let z := fun p => if p ∈ P then w p else 0
+  have box' : ∀ p ∈ primesTo M, 0 ≤ z p ∧ z p ≤ 1 := by
+    intro p _
+    by_cases h : p ∈ P
+    · simpa only [z,if_pos h] using box p h
+    · simp [z,h]
+  refine ⟨B,bs,low,z,box',?_⟩
+  have inc : P ⊆ primesTo M := by
+    intro p hp
+    obtain ⟨h,pr⟩ := mem_filter.mp hp
+    exact mem_filter.mpr ⟨mem_range.mpr ((mem_range.mp h).trans_le (Nat.succ_le_succ wide)),pr⟩
+  have same : load P (fun b p => (b.factorization p : ℝ)) w =
+      (fun b : ℕ => ∑ p ∈ primesTo M, z p * (b.factorization p : ℝ)) := by
+    funext b
+    unfold load
+    calc
+      _ = ∑ p ∈ P, z p * (b.factorization p : ℝ) := sum_congr rfl fun p hp => by simp [z,hp]
+      _ = _ := sum_subset inc (fun p _ h => by simp [z,h])
+  have cap := objective_le_capped B M s (primesTo M) z (fun a ha => bounds a (bs ha))
+    (fun p hp => (mem_filter.mp hp).2) (fun p hp => (box' p hp).1)
+  refine lt_of_lt_of_le ?_ cap
+  rw [← same]
+  by_contra! h
+  have mono : objective R I (load P (fun b p => (b.factorization p : ℝ)) w) ≤
+      objective B I (load P (fun b p => (b.factorization p : ℝ)) w) := by
+    unfold objective load
+    exact sub_le_sub (sum_le_sum_of_subset_of_nonneg rb (fun a _ _ =>
+      sum_nonneg fun p hp => mul_nonneg (box p hp).1 (by positivity))) le_rfl
+  have core : (tau R I:ℝ) ≤ 2*R.card + ε*n := by
+    have bb := mul_le_mul_of_nonneg_left (show (B.card:ℝ) ≤ n by exact_mod_cast bn) ep.le
+    change objective B I (load P (fun b p => (b.factorization p : ℝ)) w) ≤ _ at h
+    change (tau R I:ℝ) ≤ objective R I (load P (fun b p => (b.factorization p : ℝ)) w) + _ at round
+    linarith only [round,mono,h,primes,bu,ku,bb]
+  have count : (R.card:ℝ) + D.card = n := by exact_mod_cast total
+  have room : tau R I + 2*D.card ≤ 4*n := by
+    have a : (tau R I:ℝ) + 2*D.card ≤ 4*n := by
+      nlinarith [Nat.cast_nonneg (α:=ℝ) n]
+    exact_mod_cast a
+  have restore := slow_restore_rows R D M s n (by rwa [un]) dis peel room
+  rw [un] at restore
+  have a : (tau A I:ℝ) ≤ tau R I + 2*D.card := by exact_mod_cast restore
+  change (2+ε)*n < (tau A I:ℝ) at bad
+  linarith only [a,core,count,bad]
 
 end
 end Erdos708
