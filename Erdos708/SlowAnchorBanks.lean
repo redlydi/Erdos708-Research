@@ -33,10 +33,10 @@ theorem slow_anchor_actual_multiplicity :
     have ab : 0 < a ∧ a ≤ M := by simpa [window] using aw
     have eq : a/j*j=a := Nat.div_mul_cancel (divs a ha)
     have ap : 0 < a/j := by
-      by_contra! hzero
-      have ez : a/j=0 := by omega
+      by_contra hn
+      have ez : a/j=0 := Nat.eq_zero_of_not_pos hn
       rw [ez,zero_mul] at eq
-      omega
+      exact (Nat.ne_of_gt ab.1) eq.symm
     refine mem_filter.mpr ⟨mem_filter.mpr ⟨?_,?_⟩,rank⟩
     · simp only [window,zero_add,mem_Ioc]
       exact ⟨ap,Nat.div_le_div_right ab.2⟩
@@ -51,6 +51,7 @@ theorem slow_anchor_actual_multiplicity :
     intro a ha b hb eq
     have ea := Nat.div_mul_cancel (divs a ha)
     have eb := Nat.div_mul_cancel (divs b hb)
+    change a/j=b/j at eq
     rw [eq,eb] at ea
     exact ea.symm
   have card : T.card ≤ E.card := by
@@ -115,7 +116,7 @@ theorem slow_anchor_actual_moments :
     apply Nat.dvd_antisymm
     · exact Nat.lcm_dvd (prod_dvd_prod_of_subset D (D∪E) id subset_union_left)
         (prod_dvd_prod_of_subset E (D∪E) id subset_union_right)
-    · apply prod_primes_dvd _ (fun q hq => (pr q ((union_subset hd he) hq)).1)
+    · apply prod_primes_dvd _ (fun q hq => (pr q ((union_subset hd he) hq)).1.prime)
       intro q hq
       rcases mem_union.mp hq with hq|hq
       · exact (dvd_prod_of_mem id hq).trans (Nat.dvd_lcm_left _ _)
@@ -208,8 +209,7 @@ theorem slow_anchor_actual_moments :
         _ ≤ _ := by
           rw [show C*(H*V)*((2:ℝ)^D.card*Real.exp (reciprocalMass P)/(D.prod id:ℕ)) =
             C*(2:ℝ)^D.card*Real.exp (reciprocalMass P)*(H*V/(D.prod id:ℕ)) by ring]
-          gcongr
-          exact (fam D hd).2.1
+          gcongr <;> first | exact (fam D hd).2.1 | norm_num
     have e := sum_le_sum bd
     refine e.trans_eq ?_
     dsimp [S]
