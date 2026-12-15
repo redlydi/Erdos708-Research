@@ -173,3 +173,4 @@ import Erdos708.ForestConflictCover
 import Erdos708.SlowAnchorBanks
 import Erdos708.SlowRareSeparation
 import Erdos708.SlowRankAssembly
+import Erdos708.SlowBoundaryPayment
