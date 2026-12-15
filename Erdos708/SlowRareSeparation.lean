@@ -92,5 +92,70 @@ theorem slow_rare_seeded_anchor (S E : Finset ℕ) (z : ℕ → ℝ)
   · have sat' : 1+σ < s+T.sum z := by linarith
     exact ⟨T,ts,j,jt,p,pe,mem_sdiff.mpr ⟨ps,fun h => Finset.disjoint_left.mp dis pg h⟩,sat',tt⟩
 
+
+/-- §7: actual source multiplicity when at least one omitted rare prime
+has quotient length at least U. Summing the upper sieve bounds costs
+the reciprocal mass of the rare pool, not its cardinality. -/
+theorem slow_rare_actual_multiplicity :
+    ∃ C : ℝ, 0 < C ∧ ∀ (M U h d : ℕ) (E T : Finset ℕ),
+      2 ≤ U → 0 < h → 0 < d →
+      (∀ q ∈ primesTo U, ¬q ∣ d) →
+      (∀ e ∈ E, e.Prime ∧ U < e) →
+      (∀ a ∈ T, a ∈ window 0 M ∧ (∀ q ∈ primesTo U, ¬q ∣ a/h) ∧
+        ∃ e ∈ E, h*(d*e) ∣ a ∧ U*(h*(d*e)) ≤ M) →
+      (T.card:ℝ) ≤ C*((M:ℝ)/(h*d:ℕ))*
+        (∏ q ∈ primesTo U, (1-1/(q:ℝ)))*reciprocalMass E := by
+  classical
+  obtain ⟨C,cp,upper⟩ := selberg_short_window_mertens
+  refine ⟨C,cp,?_⟩
+  intro M U h d E T hu hp dp free pr assigned
+  let V := ∏ q ∈ primesTo U, (1-1/(q:ℝ))
+  let F := E.filter (fun e => U*(h*(d*e)) ≤ M)
+  let banks := fun e => (window 0 M).filter
+    (fun a => h*(d*e) ∣ a ∧ ∀ q ∈ primesTo U, ¬q ∣ a/h)
+  have vn : 0 ≤ V := by
+    apply prod_nonneg
+    intro q hq
+    have r : (2:ℝ) ≤ q := by exact_mod_cast (mem_filter.mp hq).2.two_le
+    exact sub_nonneg.mpr ((div_le_one (by linarith)).mpr (by linarith))
+  have cover : T ⊆ F.biUnion banks := by
+    intro a ha
+    obtain ⟨aw,clean,e,he,ed,room⟩ := assigned a ha
+    exact mem_biUnion.mpr ⟨e,mem_filter.mpr ⟨he,room⟩,mem_filter.mpr ⟨aw,ed,clean⟩⟩
+  have each (e : ℕ) (he : e ∈ F) :
+      ((banks e).card:ℝ) ≤ C*((M:ℝ)/(h*d:ℕ))*V*(1/(e:ℝ)) := by
+    obtain ⟨ee,room⟩ := mem_filter.mp he
+    obtain ⟨ep,eu⟩ := pr e ee
+    have de : 0 < d*e := Nat.mul_pos dp ep.pos
+    have no (q : ℕ) (hq : q ∈ primesTo U) : ¬q ∣ d*e := by
+      intro qde
+      have qp := (mem_filter.mp hq).2
+      have qu : q ≤ U := Nat.le_of_lt_succ (mem_range.mp (mem_filter.mp hq).1)
+      rcases qp.dvd_mul.mp qde with qd|qe
+      · exact free q hq qd
+      · have eq := (Nat.prime_dvd_prime_iff_eq qp ep).mp qe
+        exact (not_lt_of_ge qu) (eq ▸ eu)
+    have len : (U:ℝ) ≤ (M:ℝ)/(h*(d*e):ℕ) := by
+      apply (le_div_iff₀ (by exact_mod_cast Nat.mul_pos hp de : (0:ℝ)<(h*(d*e):ℕ))).mpr
+      exact_mod_cast room
+    have q := anchor_exact_profile_quotient 0 M h (d*e) (primesTo U) hp de
+      (fun p hq => (mem_filter.mp hq).2) no
+    simp only [Nat.zero_div,zero_add] at q
+    have a := upper 0 ((M:ℝ)/(h*(d*e):ℕ)) (U:ℝ) (by norm_num) (by exact_mod_cast hu) len
+    simp only [Nat.floor_zero,zero_add,Nat.floor_div_eq_div,Nat.floor_natCast] at a
+    rw [← q] at a
+    refine a.trans_eq ?_
+    dsimp [V]
+    push_cast
+    ring
+  have card : (T.card:ℝ) ≤ ∑ e ∈ F, ((banks e).card:ℝ) := by
+    exact_mod_cast (card_le_card cover).trans (Finset.card_biUnion_le (s := F) (t := banks))
+  calc
+    _ ≤ ∑ e ∈ F, C*((M:ℝ)/(h*d:ℕ))*V*(1/(e:ℝ)) := card.trans (sum_le_sum each)
+    _ = C*((M:ℝ)/(h*d:ℕ))*V*∑ e ∈ F, 1/(e:ℝ) := (mul_sum _ _ _).symm
+    _ ≤ _ := mul_le_mul_of_nonneg_left
+      (sum_le_sum_of_subset_of_nonneg (filter_subset _ _) (fun _ _ _ => by positivity))
+      (by positivity)
+
 end
 end Erdos708

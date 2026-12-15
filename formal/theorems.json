@@ -12471,5 +12471,17 @@
     "statement": "theorem slow_rare_seeded_anchor (S E : Finset ℕ) (z : ℕ → ℝ)\n    (p q N : ℕ) (s σ : ℝ)\n    (ps : p ∈ S) (qs : q ∈ S) (pe : p ∈ E) (qe : q ∈ E) (ne : p ≠ q)\n    (pos : ∀ i ∈ S, 0 < i) (size : S.prod id ≤ N)\n    (su : s < 1) (sp : 0 < σ) (over : 2+2*σ < s+S.sum z) :\n    ∃ D ⊆ S, ∃ r ∈ D, ∃ e ∈ E, e ∈ S \\ D ∧\n      1+σ < s+D.sum z ∧ (D.prod id)^2 ≤ N*r",
     "dependencies": [],
     "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_rare_actual_multiplicity",
+    "lean_file": "Erdos708/SlowRareSeparation.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§7, actual assigned multiplicity from an omitted rare prime and long quotient",
+    "statement": "theorem slow_rare_actual_multiplicity :\n    ∃ C : ℝ, 0 < C ∧ ∀ (M U h d : ℕ) (E T : Finset ℕ),\n      2 ≤ U → 0 < h → 0 < d →\n      (∀ q ∈ primesTo U, ¬q ∣ d) →\n      (∀ e ∈ E, e.Prime ∧ U < e) →\n      (∀ a ∈ T, a ∈ window 0 M ∧ (∀ q ∈ primesTo U, ¬q ∣ a/h) ∧\n        ∃ e ∈ E, h*(d*e) ∣ a ∧ U*(h*(d*e)) ≤ M) →\n      (T.card:ℝ) ≤ C*((M:ℝ)/(h*d:ℕ))*\n        (∏ q ∈ primesTo U, (1-1/(q:ℝ)))*reciprocalMass E",
+    "dependencies": [
+      "Erdos708.anchor_exact_profile_quotient",
+      "Erdos708.selberg_short_window_mertens"
+    ],
+    "status": "PENDING CI"
   }
 ]
