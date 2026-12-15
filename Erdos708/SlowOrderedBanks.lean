@@ -1,5 +1,6 @@
 import Erdos708.AnalyticFiniteInputs
 import Erdos708.AnchorFamilies
+import Erdos708.SlowLowRank
 
 namespace Erdos708
 open Finset
@@ -299,6 +300,106 @@ theorem slow_low_rank_bank_moments :
     dsimp [S]
     simp only [div_eq_mul_inv,one_mul,← sum_mul,← mul_sum]
     field_simp [vp.ne'] <;> ring
+
+
+/-- §6: combine the actual cofactor count with both intersection moments
+and Cauchy, with the explicit remaining parameter ratio η. -/
+theorem slow_low_rank_actual_expansion :
+    ∃ C : ℝ, 0 < C ∧ ∀ (s M h U p R r B Z : ℕ)
+      (P Q F A : Finset ℕ) (rows : ℕ → Finset ℕ) (T L β : ℝ),
+      0 < h → p.Prime → U < p → 2 ≤ U → 20 ≤ Real.log (U:ℝ) →
+      0 < R → 3 ≤ L/(26*(R:ℝ)) →
+      T^2 = (M:ℝ)/(h*p:ℕ) → Real.exp (L/13)*(U:ℝ) ≤ T →
+      (∀ q ∈ P, q.Prime ∧ U < q) → (∀ q ∈ Q, q.Prime) →
+      (∀ u ∈ F, 0 < u ∧ (u:ℝ) ≤ T) →
+      (∀ u ∈ F, ∃ D : Finset ℕ, D ⊆ P ∧ D.card ≤ R ∧ D.prod id=u) →
+      (∀ u ∈ F, Real.exp (4200*Real.log (U:ℝ)) ≤ (M:ℝ)/(h*(p*u):ℕ)) →
+      1 < Z → Z^r ≤ B → 0 < β →
+      (∀ u ∈ F, (B:ℝ) ≤ β*((M:ℝ)/(h*(p*u):ℕ))) →
+      A ⊆ F.biUnion rows →
+      (∀ u ∈ F, rows u ⊆ window 0 M) →
+      (∀ u ∈ F, ∀ a ∈ rows u, h*(p*u) ∣ a ∧ ∃ D : Finset ℕ,
+        D ⊆ Q ∧ D.card ≤ r ∧ D.prod id = a/(h*(p*u))) →
+      let V := ∏ q ∈ primesTo U, (1-1/(q:ℝ))
+      let K := 14/(L/(26*(R:ℝ)))*Real.exp (reciprocalMass P)
+      let J := C*(2:ℝ)^R*Real.exp (reciprocalMass P)+288*K*(1+1/Real.log 2)/V
+      let η := (β+(1+reciprocalMass Q)^r*Real.log 4/Real.log Z*Real.exp 1)/V
+      let banks := fun u : ℕ => (window s M).filter (fun b =>
+        h*(p*u) ∣ b ∧ ∀ q ∈ primesTo U, ¬q ∣ b/h)
+      (A.card:ℝ)/(4*J*η) ≤ ((F.biUnion banks).card:ℝ) := by
+  classical
+  obtain ⟨C,cp,mom⟩ := slow_low_rank_bank_moments
+  refine ⟨C,cp,?_⟩
+  intro s M h U p R r B Z P Q F A rows T L β hp pp pu hu ul rp room sqT scale
+    pr qr us fac lengths zp cut bp cutoff cover src assigned V K J η banks
+  let S := T^2*V*∑ u ∈ F, 1/(u:ℝ)
+  let W := (1+reciprocalMass Q)^r*Real.log 4/Real.log Z*Real.exp 1
+  have vp : 0 < V := by
+    apply prod_pos
+    intro q hq
+    have q2 : (2:ℝ) ≤ q := by exact_mod_cast (mem_filter.mp hq).2.two_le
+    exact sub_pos.mpr ((div_lt_one (by linarith)).mpr (by linarith))
+  have mn : 0 ≤ reciprocalMass Q := sum_nonneg fun _ _ => by positivity
+  have wp : 0 < W := by
+    dsimp [W]
+    have lz : 0 < Real.log (Z:ℝ) := Real.log_pos (by exact_mod_cast zp)
+    positivity
+  have kp : 0 < K := by
+    have t : 0 < L/(26*(R:ℝ)) := by linarith
+    dsimp [K]
+    positivity
+  have jp : 0 < J := by dsimp [J]; positivity
+  have ep : 0 < η := by change 0 < (β+W)/V; positivity
+  have sn : 0 ≤ S := mul_nonneg (mul_nonneg (sq_nonneg T) vp.le)
+    (sum_nonneg fun _ _ => by positivity)
+  have size (u : ℕ) (uf : u ∈ F) :
+      ((rows u).card:ℝ) ≤ η*(T^2*V/(u:ℝ)) := by
+    have dpos := Nat.mul_pos pp.pos (us u uf).1
+    have hp' : (0:ℝ) < (h*(p*u):ℕ) := by exact_mod_cast Nat.mul_pos hp dpos
+    have bd := slow_actual_low_rank_cofactor_count (rows u) Q M h (p*u) B Z r
+      hp dpos zp cut qr (src u uf) (assigned u uf)
+    have fl : ((M/(h*(p*u)):ℕ):ℝ) ≤ (M:ℝ)/(h*(p*u):ℕ) := by
+      apply (le_div_iff₀ hp').mpr
+      exact_mod_cast Nat.div_mul_le_self M (h*(p*u))
+    have len : (M:ℝ)/(h*(p*u):ℕ) = T^2/u := by
+      rw [sqT]
+      push_cast
+      simp only [div_div,mul_assoc]
+    have bd' : ((rows u).card:ℝ) ≤ (B:ℝ)+W*((M/(h*(p*u)):ℕ):ℝ) := by
+      convert bd using 1 <;> dsimp [W] <;> ring
+    calc
+      _ ≤ (B:ℝ)+W*((M/(h*(p*u)):ℕ):ℝ) := bd'
+      _ ≤ β*((M:ℝ)/(h*(p*u):ℕ))+W*((M:ℝ)/(h*(p*u):ℕ)) :=
+        add_le_add (cutoff u uf) (mul_le_mul_of_nonneg_left fl wp.le)
+      _ = _ := by
+        rw [len]
+        change β*(T^2/u)+W*(T^2/u) = (β+W)/V*(T^2*V/u)
+        field_simp [vp.ne'] <;> ring
+  have total : (A.card:ℝ) ≤ η*S := by
+    have ca : (A.card:ℝ) ≤ ∑ u ∈ F, ((rows u).card:ℝ) := by
+      exact_mod_cast (card_le_card cover).trans (Finset.card_biUnion_le (s := F) (t := rows))
+    refine ca.trans ((sum_le_sum size).trans_eq ?_)
+    dsimp [S]
+    simp only [div_eq_mul_inv,one_mul,mul_sum,mul_assoc]
+  have mm : S/2 ≤ ∑ u ∈ F, ((banks u).card:ℝ) ∧
+      (∑ u ∈ F, ∑ v ∈ F, ((banks u∩banks v).card:ℝ)) ≤ J*S := by
+    exact mom s M h U p R P F T L hp pp pu hu ul rp room sqT scale pr us fac lengths
+  by_cases zero : S=0
+  · have az : (A.card:ℝ)=0 := by
+      rw [zero,mul_zero] at total
+      exact le_antisymm total (Nat.cast_nonneg _)
+    rw [az,zero_div]
+    positivity
+  · have pos := lt_of_le_of_ne sn (Ne.symm zero)
+    have expand := adaptive_family_support_bound F banks S (1/2) J pos
+      (by norm_num) jp (by simpa only [div_eq_mul_inv,mul_comm,one_mul] using mm.1) mm.2
+    refine le_trans ?_ expand
+    apply (le_div_iff₀ jp).mpr
+    have eq : (A.card:ℝ)/(4*J*η)*J=(A.card:ℝ)/(4*η) := by
+      field_simp [jp.ne',ep.ne'] <;> ring
+    rw [eq]
+    apply (div_le_iff₀ (by positivity : 0 < 4*η)).mpr
+    convert total using 1 <;> ring
 
 end
 end Erdos708

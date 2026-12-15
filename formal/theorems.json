@@ -12743,5 +12743,18 @@
     "statement": "theorem slow_first_rare_profile_partition\n    (I E : Finset ℕ) (pr : ∀ p ∈ E, p.Prime) :\n    let F := insert 1 E\n    let R := fun e : ℕ => E.filter (fun q => e=1 ∨ q<e)\n    let B := fun e : ℕ => I.filter (fun b => e ∣ b ∧ ∀ q ∈ R e, ¬q ∣ b)\n    Set.PairwiseDisjoint (↑F : Set ℕ) B ∧ F.biUnion B=I",
     "dependencies": [],
     "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_low_rank_actual_expansion",
+    "lean_file": "Erdos708/SlowOrderedBanks.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§6, actual low-total-rank family expansion",
+    "statement": "theorem slow_low_rank_actual_expansion :\n    ∃ C : ℝ, 0 < C ∧ ∀ (s M h U p R r B Z : ℕ)\n      (P Q F A : Finset ℕ) (rows : ℕ → Finset ℕ) (T L β : ℝ),\n      0 < h → p.Prime → U < p → 2 ≤ U → 20 ≤ Real.log (U:ℝ) →\n      0 < R → 3 ≤ L/(26*(R:ℝ)) →\n      T^2 = (M:ℝ)/(h*p:ℕ) → Real.exp (L/13)*(U:ℝ) ≤ T →\n      (∀ q ∈ P, q.Prime ∧ U < q) → (∀ q ∈ Q, q.Prime) →\n      (∀ u ∈ F, 0 < u ∧ (u:ℝ) ≤ T) →\n      (∀ u ∈ F, ∃ D : Finset ℕ, D ⊆ P ∧ D.card ≤ R ∧ D.prod id=u) →\n      (∀ u ∈ F, Real.exp (4200*Real.log (U:ℝ)) ≤ (M:ℝ)/(h*(p*u):ℕ)) →\n      1 < Z → Z^r ≤ B → 0 < β →\n      (∀ u ∈ F, (B:ℝ) ≤ β*((M:ℝ)/(h*(p*u):ℕ))) →\n      A ⊆ F.biUnion rows →\n      (∀ u ∈ F, rows u ⊆ window 0 M) →\n      (∀ u ∈ F, ∀ a ∈ rows u, h*(p*u) ∣ a ∧ ∃ D : Finset ℕ,\n        D ⊆ Q ∧ D.card ≤ r ∧ D.prod id = a/(h*(p*u))) →\n      let V := ∏ q ∈ primesTo U, (1-1/(q:ℝ))\n      let K := 14/(L/(26*(R:ℝ)))*Real.exp (reciprocalMass P)\n      let J := C*(2:ℝ)^R*Real.exp (reciprocalMass P)+288*K*(1+1/Real.log 2)/V\n      let η := (β+(1+reciprocalMass Q)^r*Real.log 4/Real.log Z*Real.exp 1)/V\n      let banks := fun u : ℕ => (window s M).filter (fun b =>\n        h*(p*u) ∣ b ∧ ∀ q ∈ primesTo U, ¬q ∣ b/h)\n      (A.card:ℝ)/(4*J*η) ≤ ((F.biUnion banks).card:ℝ)",
+    "dependencies": [
+      "Erdos708.slow_low_rank_bank_moments",
+      "Erdos708.slow_actual_low_rank_cofactor_count",
+      "Erdos708.adaptive_family_support_bound"
+    ],
+    "status": "PENDING CI"
   }
 ]
