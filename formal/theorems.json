@@ -13281,5 +13281,16 @@
       "Erdos708.slow_eventual_weighted_rare_errors"
     ],
     "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_integer_of_capped_extended_range",
+    "lean_file": "Erdos708/SlowBoundaryPayment.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§11, residual deficit endpoint and integer obstruction transfer",
+    "statement": "theorem slow_integer_of_capped_extended_range (ε : ℝ) (ep : 0 < ε) (eu : ε ≤ 1)\n    (dual : ∀ᶠ t : ℝ in Filter.atTop, ∀ (s M : ℕ) (B : Finset ℕ) (z : ℕ → ℝ),\n      B ⊆ window 0 M → 2*B.card ≤ M → B.Nonempty →\n      t = Real.log ((M:ℝ)/B.card) →\n      t ≤ 2*Real.log (Real.log M)+Real.log (16/ε) →\n      (∀ p ∈ primesTo M, 0 ≤ z p ∧ z p ≤ 1) →\n      objective B (window s M) (cappedLoad (primesTo M)\n        (fun p j => min (z p*(j:ℝ)) 1)) ≤ (2+ε/4)*B.card) :\n    ∀ᶠ n : ℕ in Filter.atTop, ∀ᶠ t : ℝ in Filter.atTop,\n      ∀ (s M : ℕ) (A : Finset ℕ), A.card = n → 4*n ≤ M →\n      A ⊆ window 0 M → t = Real.log ((M:ℝ)/n) →\n      t ≤ 2*Real.log (Real.log M) →\n      (tau A (window s M):ℝ) ≤ (2+ε)*n",
+    "dependencies": [
+      "Erdos708.slow_integer_obstruction"
+    ],
+    "status": "PENDING CI"
   }
 ]

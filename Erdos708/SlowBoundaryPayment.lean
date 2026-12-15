@@ -1118,5 +1118,54 @@ theorem slow_actual_profile_boundary_from_labels
     ell c ξ z Y Y₀ core labelG label hp hu vl el cn cu xp pr copE ep zn
     srcG src subG rowEq assG freeG lenG upperG coreN prof copP assU upperS upperU
     free len K mp kp rare regular cut scale long0 long1
+
+/-- §11: turn an integer counterexample into a capped dual witness whose
+actual deficit grows and is at most the original endpoint plus log(16/ε).
+The extended-range dual input is still required; this is not the final theorem. -/
+theorem slow_integer_of_capped_extended_range (ε : ℝ) (ep : 0 < ε) (eu : ε ≤ 1)
+    (dual : ∀ᶠ t : ℝ in Filter.atTop, ∀ (s M : ℕ) (B : Finset ℕ) (z : ℕ → ℝ),
+      B ⊆ window 0 M → 2*B.card ≤ M → B.Nonempty →
+      t = Real.log ((M:ℝ)/B.card) →
+      t ≤ 2*Real.log (Real.log M)+Real.log (16/ε) →
+      (∀ p ∈ primesTo M, 0 ≤ z p ∧ z p ≤ 1) →
+      objective B (window s M) (cappedLoad (primesTo M)
+        (fun p j => min (z p*(j:ℝ)) 1)) ≤ (2+ε/4)*B.card) :
+    ∀ᶠ n : ℕ in Filter.atTop, ∀ᶠ t : ℝ in Filter.atTop,
+      ∀ (s M : ℕ) (A : Finset ℕ), A.card = n → 4*n ≤ M →
+      A ⊆ window 0 M → t = Real.log ((M:ℝ)/n) →
+      t ≤ 2*Real.log (Real.log M) →
+      (tau A (window s M):ℝ) ≤ (2+ε)*n := by
+  obtain ⟨T,hT⟩ := Filter.eventually_atTop.1 dual
+  filter_upwards [slow_integer_obstruction ε ep eu, eventually_gt_atTop 0] with n hn np
+  filter_upwards [eventually_ge_atTop T] with t ht
+  intro s M A size wide src te range
+  by_contra! bad
+  have bounds : ∀ a ∈ A, 0 < a ∧ a ≤ M := by
+    intro a ha
+    obtain ⟨lo,hi⟩ := mem_Ioc.mp (src ha)
+    exact ⟨lo,by simpa using hi⟩
+  obtain ⟨B,bs,low,z,price,gap⟩ := hn A M s size wide bounds bad
+  have bn : B.card ≤ n := by rw [← size]; exact card_le_card bs
+  have nr : (0:ℝ) < n := by exact_mod_cast np
+  have mr : (0:ℝ) < M := by exact_mod_cast (show 0 < M by omega)
+  have br : (0:ℝ) < B.card := lt_of_lt_of_le (by positivity : 0 < ε*(n:ℝ)/16) low
+  have bp : 0 < B.card := by exact_mod_cast br
+  have bn' : (B.card:ℝ) ≤ n := by exact_mod_cast bn
+  have logUpper := Real.log_le_log br bn'
+  have logLower := Real.log_le_log (show 0 < ε*(n:ℝ)/16 by positivity) low
+  rw [Real.log_div (mul_ne_zero ep.ne' nr.ne') (by norm_num : (16:ℝ) ≠ 0),
+    Real.log_mul ep.ne' nr.ne'] at logLower
+  have eqB : Real.log ((M:ℝ)/B.card) = Real.log (M:ℝ)-Real.log (B.card:ℝ) :=
+    Real.log_div mr.ne' br.ne'
+  have eqN : t = Real.log (M:ℝ)-Real.log (n:ℝ) := te.trans (Real.log_div mr.ne' nr.ne')
+  have eqC : Real.log (16/ε) = Real.log 16-Real.log ε :=
+    Real.log_div (by norm_num) ep.ne'
+  have lower : T ≤ Real.log ((M:ℝ)/B.card) := by
+    linarith only [ht,eqB,eqN,logUpper]
+  have upper : Real.log ((M:ℝ)/B.card) ≤
+      2*Real.log (Real.log M)+Real.log (16/ε) := by
+    linarith only [range,eqB,eqN,eqC,logLower]
+  exact (not_lt_of_ge (hT _ lower s M B z (bs.trans src) (by omega)
+    (card_pos.mp bp) rfl upper price)) gap
 end
 end Erdos708
