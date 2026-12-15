@@ -814,19 +814,17 @@ theorem slow_actual_profile_boundary_partition
   have part := slow_boundary_source_class_card A E G pr subG
   change A = G ∪ F.biUnion rows' ∧
     (G.card:ℝ)+(∑ e ∈ F, ((rows' e).card:ℝ)) = A.card at part
+  have rowSame : ∀ e ∈ F, rows e = rows' e := by
+    intro e he
+    exact rowEq e he
   have equal : F.biUnion rows = F.biUnion rows' := by
     ext a
     simp only [mem_biUnion]
     constructor
     · rintro ⟨e,he,ha⟩
-      refine ⟨e,he,?_⟩
-      change a ∈ (A \\ G).filter (fun a => e ∣ a ∧ ∀ q ∈ E.filter (fun q => e=1 ∨ q<e), ¬q ∣ a)
-      rw [← rowEq e he]
-      exact ha
+      exact ⟨e,he,(rowSame e he) ▸ ha⟩
     · rintro ⟨e,he,ha⟩
-      refine ⟨e,he,?_⟩
-      rw [rowEq e he]
-      exact ha
+      exact ⟨e,he,(rowSame e he).symm ▸ ha⟩
   have cover : A ⊆ G ∪ (insert 1 E).biUnion rows := by
     change A ⊆ G ∪ F.biUnion rows
     rw [equal,← part.1]
@@ -835,7 +833,7 @@ theorem slow_actual_profile_boundary_partition
         ∑ e ∈ F, ((rows' e).card:ℝ) := by
       apply sum_congr rfl
       intro e he
-      rw [rowEq e he]
+      rw [rowSame e he]
     rw [eq]
     exact part.2
   have avoid : ∀ e ∈ insert 1 E, ∀ d ∈ insert 1 (P e),
