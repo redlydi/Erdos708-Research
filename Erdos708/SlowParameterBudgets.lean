@@ -1034,5 +1034,72 @@ theorem slow_eventual_low_rank_error
     _ = K₁*K₂*(Real.exp (4*(A+1)^2*(Real.log x)^2)*x^m/Real.exp x) := by rw [efour]; rfl
     _ ≤ K₁*K₂*(ε/(K₁*K₂)) := mul_le_mul_of_nonneg_left hx (by positivity)
     _ = ε := by field_simp [k₁p.ne',k₂p.ne']
+
+/-- §§7–8: polynomially weighted rare-source charges and boundary relative errors vanish with the actual reciprocal-mass budget. -/
+theorem slow_eventual_rare_boundary_error
+    (A C D ε : ℝ) (m : ℕ) (an : 0 ≤ A) (cn : 0 ≤ C) (dn : 0 ≤ D) (ep : 0 < ε) :
+    ∀ᶠ x : ℝ in Filter.atTop, ∀ (L μ : ℝ) (R : ℕ), 0 < L →
+      Real.exp x-1 ≤ 2*Real.log L → (R:ℝ) ≤ A*Real.log x → μ ≤ A*Real.log x →
+      let B := Real.exp x
+      let t := B-1
+      let κ := 1/x^2
+      let k := ⌈2*x^2⌉₊
+      let P₀ := Real.exp (L*κ/4)
+      let lam := 1/B
+      let a := Real.exp (-t/(4*(k:ℝ)))
+      let η := 2*a+(⌊1/κ^2⌋₊+1 : ℕ)*(lam+1/P₀)
+      x^m*(C*(2:ℝ)^R*Real.exp μ*η) ≤ ε ∧
+      x^m*(5*Real.exp (9/10)*Real.exp (-90*x)+72*D*η) ≤ ε := by
+  let n := ⌈2*A⌉₊
+  let K := 1+C+5*Real.exp (9/10)+72*D
+  have kp : 0 < K := by dsimp [K]; positivity
+  have nA : 2*A ≤ (n:ℝ) := Nat.le_ceil _
+  have small := slow_eventual_weighted_rare_errors (m+n) (ε/K) (by positivity)
+  filter_upwards [small,Filter.eventually_ge_atTop (Real.exp 1)] with x hx xbig
+  intro L μ R lp range Rb mb B t κ k P₀ lam a η
+  have xp : 0 < x := (Real.exp_pos _).trans_le xbig
+  have x1 : 1 ≤ x := by linarith only [xbig,Real.add_one_le_exp (1:ℝ)]
+  have l1 : 1 ≤ Real.log x := by
+    have h := Real.log_le_log (Real.exp_pos 1) xbig
+    simpa only [Real.log_exp] using h
+  have h := hx L lp range
+  change x^(m+n)*η ≤ ε/K ∧ x^(m+n)*Real.exp (-90*x) ≤ ε/K ∧ _ at h
+  have en : 0 ≤ η := by dsimp [η,lam,B,a,P₀]; positivity
+  have gain : (2:ℝ)^R*Real.exp μ ≤ x^n := by
+    calc
+      _ ≤ (Real.exp 1)^R*Real.exp μ :=
+        mul_le_mul_of_nonneg_right
+          (pow_le_pow_left₀ (by norm_num) (by linarith only [Real.add_one_le_exp (1:ℝ)]) R)
+          (Real.exp_pos _).le
+      _ = Real.exp ((R:ℝ)+μ) := by rw [← Real.exp_nat_mul,mul_one,← Real.exp_add]
+      _ ≤ Real.exp ((n:ℝ)*Real.log x) := by
+        apply Real.exp_le_exp.mpr
+        exact (show (R:ℝ)+μ ≤ (2*A)*Real.log x by linarith only [Rb,mb]).trans
+          (mul_le_mul_of_nonneg_right nA (by linarith))
+      _ = x^n := by rw [Real.exp_nat_mul,Real.exp_log xp]
+  have xpow : x^m ≤ x^(m+n) := pow_le_pow_right₀ x1 (by omega)
+  have rare : x^m*η ≤ ε/K := (mul_le_mul_of_nonneg_right xpow en).trans h.1
+  have sieve : x^m*Real.exp (-90*x) ≤ ε/K :=
+    (mul_le_mul_of_nonneg_right xpow (Real.exp_pos _).le).trans h.2.1
+  have Kc : C ≤ K := by dsimp [K]; linarith only [Real.exp_pos (9/10:ℝ),dn]
+  have Kd : 5*Real.exp (9/10)+72*D ≤ K := by dsimp [K]; linarith only [cn]
+  have epsn : 0 ≤ ε/K := by positivity
+  constructor
+  · calc
+      _ = C*(x^m*((2:ℝ)^R*Real.exp μ)*η) := by ring
+      _ ≤ C*(x^m*x^n*η) := mul_le_mul_of_nonneg_left
+        (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left gain (by positivity)) en) cn
+      _ = C*(x^(m+n)*η) := by rw [pow_add]
+      _ ≤ C*(ε/K) := mul_le_mul_of_nonneg_left h.1 cn
+      _ ≤ K*(ε/K) := mul_le_mul_of_nonneg_right Kc epsn
+      _ = ε := by field_simp [kp.ne']
+  · calc
+      _ = (5*Real.exp (9/10))*(x^m*Real.exp (-90*x))+72*D*(x^m*η) := by ring
+      _ ≤ (5*Real.exp (9/10))*(ε/K)+72*D*(ε/K) :=
+        add_le_add (mul_le_mul_of_nonneg_left sieve (by positivity))
+          (mul_le_mul_of_nonneg_left rare (by positivity))
+      _ = (5*Real.exp (9/10)+72*D)*(ε/K) := by ring
+      _ ≤ K*(ε/K) := mul_le_mul_of_nonneg_right Kd epsn
+      _ = ε := by field_simp [kp.ne']
 end
 end Erdos708

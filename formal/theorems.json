@@ -13270,5 +13270,16 @@
       "Erdos708.slow_eventual_log_square_error"
     ],
     "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_eventual_rare_boundary_error",
+    "lean_file": "Erdos708/SlowParameterBudgets.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§§7–8, actual rare-source and boundary relative error decay",
+    "statement": "theorem slow_eventual_rare_boundary_error\n    (A C D ε : ℝ) (m : ℕ) (an : 0 ≤ A) (cn : 0 ≤ C) (dn : 0 ≤ D) (ep : 0 < ε) :\n    ∀ᶠ x : ℝ in Filter.atTop, ∀ (L μ : ℝ) (R : ℕ), 0 < L →\n      Real.exp x-1 ≤ 2*Real.log L → (R:ℝ) ≤ A*Real.log x → μ ≤ A*Real.log x →\n      let B := Real.exp x\n      let t := B-1\n      let κ := 1/x^2\n      let k := ⌈2*x^2⌉₊\n      let P₀ := Real.exp (L*κ/4)\n      let lam := 1/B\n      let a := Real.exp (-t/(4*(k:ℝ)))\n      let η := 2*a+(⌊1/κ^2⌋₊+1 : ℕ)*(lam+1/P₀)\n      x^m*(C*(2:ℝ)^R*Real.exp μ*η) ≤ ε ∧\n      x^m*(5*Real.exp (9/10)*Real.exp (-90*x)+72*D*η) ≤ ε",
+    "dependencies": [
+      "Erdos708.slow_eventual_weighted_rare_errors"
+    ],
+    "status": "PENDING CI"
   }
 ]
