@@ -12907,7 +12907,14 @@
     "dependencies": [
       "Erdos708.slow_eventual_parameter_budgets"
     ],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "b8feb25347dc13fb38b15ef18a469607967b8dcf",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49550265070"
   },
   {
     "id": "Erdos708.slow_actual_profile_boundary_partition",
@@ -12940,7 +12947,14 @@
     "location": "§6, exp(O((log ell)^2)) times polynomial losses absorbed by B",
     "statement": "theorem slow_eventual_log_square_error (C : ℝ) (m : ℕ) (ε : ℝ)\n    (cn : 0 ≤ C) (ep : 0 < ε) :\n    ∀ᶠ x : ℝ in Filter.atTop,\n      Real.exp (C*(Real.log x)^2)*x^m/Real.exp x ≤ ε",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "b8feb25347dc13fb38b15ef18a469607967b8dcf",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49550265070"
   },
   {
     "id": "Erdos708.slow_actual_prime_pool_masses",
@@ -12951,7 +12965,14 @@
     "dependencies": [
       "Erdos708.sieve_band_mass"
     ],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "b8feb25347dc13fb38b15ef18a469607967b8dcf",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49550265070"
   },
   {
     "id": "Erdos708.slow_boundary_second_label_quotient",
