@@ -12713,5 +12713,14 @@
       "Erdos708.prime_mertens_product_lower"
     ],
     "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_first_rare_profile_partition",
+    "lean_file": "Erdos708/SlowBoundaryPayment.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§8, actual disjoint target classification by first small rare prime",
+    "statement": "theorem slow_first_rare_profile_partition\n    (I E : Finset ℕ) (pr : ∀ p ∈ E, p.Prime) :\n    let F := insert 1 E\n    let R := fun e : ℕ => E.filter (fun q => e=1 ∨ q<e)\n    let B := fun e : ℕ => I.filter (fun b => e ∣ b ∧ ∀ q ∈ R e, ¬q ∣ b)\n    Set.PairwiseDisjoint (↑F : Set ℕ) B ∧ F.biUnion B=I",
+    "dependencies": [],
+    "status": "PENDING CI"
   }
 ]

@@ -291,5 +291,54 @@ theorem slow_expanded_saturated_boundary_payment
       linarith
   exact bound.trans (pay.trans (mul_le_mul_of_nonneg_left lower factor))
 
+
+/-- §8: first-small-rare labels, including 1 for no rare prime, give
+an actual disjoint partition of the target profile. -/
+theorem slow_first_rare_profile_partition
+    (I E : Finset ℕ) (pr : ∀ p ∈ E, p.Prime) :
+    let F := insert 1 E
+    let R := fun e : ℕ => E.filter (fun q => e=1 ∨ q<e)
+    let B := fun e : ℕ => I.filter (fun b => e ∣ b ∧ ∀ q ∈ R e, ¬q ∣ b)
+    Set.PairwiseDisjoint (↑F : Set ℕ) B ∧ F.biUnion B=I := by
+  classical
+  intro F R B
+  have unique (e f b : ℕ) (ee : e ∈ F) (ff : f ∈ F)
+      (eb : b ∈ B e) (fb : b ∈ B f) : e=f := by
+    obtain ⟨_,ed,ef⟩ := mem_filter.mp eb
+    obtain ⟨_,fd,fg⟩ := mem_filter.mp fb
+    by_contra ne
+    have eE : e=1 ∨ e ∈ E := mem_insert.mp ee
+    have fE : f=1 ∨ f ∈ E := mem_insert.mp ff
+    rcases eE with e1|eE
+    · have fE : f ∈ E := fE.resolve_left (by omega)
+      exact ef f (mem_filter.mpr ⟨fE,Or.inl e1⟩) fd
+    · rcases fE with f1|fE
+      · exact fg e (mem_filter.mpr ⟨eE,Or.inl f1⟩) ed
+      · rcases lt_or_gt_of_ne ne with lt|lt
+        · exact fg e (mem_filter.mpr ⟨eE,Or.inr lt⟩) ed
+        · exact ef f (mem_filter.mpr ⟨fE,Or.inr lt⟩) fd
+  constructor
+  · intro e ee f ff ne
+    exact Finset.disjoint_left.mpr fun b eb fb => ne (unique e f b ee ff eb fb)
+  · apply Subset.antisymm
+    · intro b hb
+      obtain ⟨e,he,hb⟩ := mem_biUnion.mp hb
+      exact (mem_filter.mp hb).1
+    · intro b hb
+      let S := E.filter (· ∣ b)
+      by_cases ne : S.Nonempty
+      · let e := S.min' ne
+        have em : e ∈ S := min'_mem S ne
+        obtain ⟨ee,ed⟩ := mem_filter.mp em
+        have e1 : e ≠ 1 := (pr e ee).ne_one
+        refine mem_biUnion.mpr ⟨e,mem_insert_of_mem ee,mem_filter.mpr ⟨hb,ed,?_⟩⟩
+        intro q hq qd
+        obtain ⟨qe,lt⟩ := mem_filter.mp hq
+        have qm : q ∈ S := mem_filter.mpr ⟨qe,qd⟩
+        exact (not_lt_of_ge (min'_le S q qm)) (lt.resolve_left e1)
+      · refine mem_biUnion.mpr ⟨1,mem_insert_self _ _,mem_filter.mpr ⟨hb,one_dvd b,?_⟩⟩
+        intro q hq qd
+        exact ne ⟨q,mem_filter.mpr ⟨(mem_filter.mp hq).1,qd⟩⟩
+
 end
 end Erdos708
