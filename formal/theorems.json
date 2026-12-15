@@ -12932,5 +12932,25 @@
       "Erdos708.objective_le_capped"
     ],
     "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_eventual_log_square_error",
+    "lean_file": "Erdos708/SlowParameterBudgets.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§6, exp(O((log ell)^2)) times polynomial losses absorbed by B",
+    "statement": "theorem slow_eventual_log_square_error (C : ℝ) (m : ℕ) (ε : ℝ)\n    (cn : 0 ≤ C) (ep : 0 < ε) :\n    ∀ᶠ x : ℝ in Filter.atTop,\n      Real.exp (C*(Real.log x)^2)*x^m/Real.exp x ≤ ε",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_actual_prime_pool_masses",
+    "lean_file": "Erdos708/PrimeBand.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§4 (5), actual external and significant logarithmic prime pool masses",
+    "statement": "theorem slow_actual_prime_pool_masses (M : ℕ) (x : ℝ) (z : ℕ → ℝ)\n    (E : Finset ℕ) (x1 : 1 ≤ x)\n    (v : 10000 ≤ Real.log (M:ℝ)/(Real.exp x)^3)\n    (v₀ : 10000 ≤ Real.log (M:ℝ)/(4*x^2)) :\n    let L := Real.log (M:ℝ)\n    let B := Real.exp x\n    let U := Real.exp (L/B^3)\n    let P₀ := Real.exp (L/(4*x^2))\n    let P := (primesTo M).filter (fun p : ℕ => U < (p:ℝ))\n    let S := (primesTo M).filter (fun p : ℕ => U < (p:ℝ) ∧ 1/x^2 < z p)\n    E ⊆ S → reciprocalMass E ≤ 1 →\n    (∀ p ∈ S \\ E, P₀ < (p:ℝ)) →\n    reciprocalMass P ≤ (9/2)*x ∧\n      reciprocalMass S ≤ 1+3*(1+Real.log x)",
+    "dependencies": [
+      "Erdos708.sieve_band_mass"
+    ],
+    "status": "PENDING CI"
   }
 ]

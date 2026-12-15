@@ -271,4 +271,79 @@ theorem slow_dyadic_log_band_mass (P : Finset ℕ) (a : ℝ)
       log_le_sub_one_of_pos (by norm_num : (0:ℝ)<4)]
 
 
+
+/-- §§4–6 (5): logarithmic reciprocal mass bounds for the actual
+external and significant prime pools. The regular pool starts above P₀;
+the exceptional pool is counted separately. -/
+theorem slow_actual_prime_pool_masses (M : ℕ) (x : ℝ) (z : ℕ → ℝ)
+    (E : Finset ℕ) (x1 : 1 ≤ x)
+    (v : 10000 ≤ Real.log (M:ℝ)/(Real.exp x)^3)
+    (v₀ : 10000 ≤ Real.log (M:ℝ)/(4*x^2)) :
+    let L := Real.log (M:ℝ)
+    let B := Real.exp x
+    let U := Real.exp (L/B^3)
+    let P₀ := Real.exp (L/(4*x^2))
+    let P := (primesTo M).filter (fun p : ℕ => U < (p:ℝ))
+    let S := (primesTo M).filter (fun p : ℕ => U < (p:ℝ) ∧ 1/x^2 < z p)
+    E ⊆ S → reciprocalMass E ≤ 1 →
+    (∀ p ∈ S \ E, P₀ < (p:ℝ)) →
+    reciprocalMass P ≤ (9/2)*x ∧
+      reciprocalMass S ≤ 1+3*(1+Real.log x) := by
+  classical
+  intro L B U P₀ P S sub rare regular
+  have xp : 0 < x := by linarith
+  have Bp : 0 < B := Real.exp_pos _
+  have logn : 0 ≤ Real.log x := Real.log_nonneg x1
+  have Ln : 0 ≤ L := log_natCast_nonneg _
+  have pTop (p : ℕ) (hp : p ∈ primesTo M) : p.Prime ∧ Real.log (p:ℝ) ≤ L := by
+    obtain ⟨pr,pp⟩ := mem_filter.mp hp
+    have pm : p ≤ M := Nat.le_of_lt_succ (mem_range.mp pr)
+    exact ⟨pp,Real.log_le_log (by exact_mod_cast pp.pos) (by exact_mod_cast pm)⟩
+  have ex : Real.exp (2*(3*x/2)) = B^3 := by
+    dsimp [B]
+    rw [← Real.exp_nat_mul]
+    congr 1
+    norm_num
+    ring
+  have scale : (L/B^3)*Real.exp (2*(3*x/2))=L := by
+    rw [ex]
+    field_simp [Bp.ne']
+  have all := sieve_band_mass P (L/B^3) (3*x/2) v (by linarith)
+    (by
+      intro p hp
+      obtain ⟨hm,hu⟩ := mem_filter.mp hp
+      obtain ⟨pp,pl⟩ := pTop p hm
+      have low := Real.log_lt_log (Real.exp_pos _) hu
+      change Real.log (Real.exp (L/B^3)) < Real.log (p:ℝ) at low
+      rw [Real.log_exp] at low
+      exact ⟨pp,low,pl.trans_eq scale.symm⟩)
+  have ex2 : Real.exp (2*Real.log x)=x^2 := by
+    rw [show (2:ℝ)*Real.log x = ((2:ℕ):ℝ)*Real.log x by norm_num,
+      Real.exp_nat_mul,Real.exp_log xp]
+  have four : (4:ℝ) ≤ Real.exp 2 := by
+    have h : 2 ≤ Real.exp 1 := by linarith [Real.add_one_le_exp (1:ℝ)]
+    have hh := pow_le_pow_left₀ (by norm_num : (0:ℝ) ≤ 2) h 2
+    rw [← Real.exp_nat_mul] at hh
+    norm_num at hh
+    exact hh
+  have stretch : 4*x^2 ≤ Real.exp (2*(1+Real.log x)) := by
+    rw [show 2*(1+Real.log x)=2+2*Real.log x by ring,Real.exp_add,ex2]
+    exact mul_le_mul_of_nonneg_right four (by positivity)
+  have scale₀ : L ≤ (L/(4*x^2))*Real.exp (2*(1+Real.log x)) := by
+    calc
+      L = (L/(4*x^2))*(4*x^2) := by field_simp [xp.ne'] <;> ring
+      _ ≤ _ := mul_le_mul_of_nonneg_left stretch (by positivity)
+  have reg := sieve_band_mass (S \ E) (L/(4*x^2)) (1+Real.log x)
+    v₀ (by linarith)
+    (by
+      intro p hp
+      obtain ⟨pp,pl⟩ := pTop p (mem_filter.mp (mem_sdiff.mp hp).1).1
+      have low := Real.log_lt_log (Real.exp_pos _) (regular p hp)
+      change Real.log (Real.exp (L/(4*x^2))) < Real.log (p:ℝ) at low
+      rw [Real.log_exp] at low
+      exact ⟨pp,low,pl.trans scale₀⟩)
+  have eq : reciprocalMass (S \ E)+reciprocalMass E=reciprocalMass S :=
+    sum_sdiff (f := fun p : ℕ => (1:ℝ)/p) sub
+  exact ⟨by linarith only [all],by linarith only [eq,reg,rare]⟩
+
 end Erdos708

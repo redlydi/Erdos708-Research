@@ -2,7 +2,7 @@ import Erdos708.AnalyticFiniteInputs
 import Erdos708.DenseAndRarePayments
 
 namespace Erdos708
-open Finset
+open Finset Filter
 noncomputable section
 
 /-- §8: actual assigned source multiplicity for a first-rare or no-rare
@@ -676,6 +676,7 @@ theorem slow_density_restore_boundary
   have restored := objective_le_objective_add_deleted A D I Z nonneg
   unfold objective at restored ⊢
   rw [← src,sum_union srcDis] at restored
+  rw [← src] at deleted
   linarith only [restored,deleted,sat,pay,target,cc,ee]
 
 

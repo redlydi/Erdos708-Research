@@ -481,13 +481,16 @@ theorem slow_eventual_weighted_rare_errors (m : ℕ) (ε : ℝ) (ep : 0 < ε) :
   intro L Lp range B t κ k P₀ lam a
   have xp : 0 < x := by linarith
   have x1 : 1 ≤ x := by linarith
-  have x4 : 1 ≤ x^4 := one_le_pow₀ x1
+  have x4 : 1 ≤ x^4 := by
+    simpa using pow_le_pow_left₀ (by norm_num : (0:ℝ) ≤ 1) x1 4
   have Bp : 0 < B := Real.exp_pos _
   have B1 : 1 ≤ B := by
     change 1 ≤ Real.exp x
     linarith only [Real.add_one_le_exp x,xp]
   have lp : 0 < lam := by positivity
-  have lu : lam ≤ 1 := (div_le_iff₀ Bp).mpr (by simpa using B1)
+  have lu : lam ≤ 1 := by
+    change 1/B ≤ 1
+    exact (div_le_iff₀ Bp).mpr (by simpa using B1)
   have kap : 0 < κ := by positivity
   have kap1 : κ ≤ 1 := by
     change 1/x^2 ≤ 1
@@ -522,8 +525,7 @@ theorem slow_eventual_weighted_rare_errors (m : ℕ) (ε : ℝ) (ep : 0 < ε) :
       _ ≤ 2*lam+(x^4+1)*(2*lam) := by linarith only [a1,h]
       _ = (2+2*(x^4+1))/B := by dsimp [lam]; ring
       _ ≤ 6*x^4/B := by
-        apply (div_le_div_iff_of_pos_right Bp).mpr
-        linarith only [x4]
+        exact div_le_div_of_nonneg_right (by linarith only [x4]) Bp.le
   have bound : 6*x^(m+4)/B ≤ ε := by
     have h := (le_div_iff₀ (show 0 < x^(m+4) by positivity)).mp hx
     apply (div_le_iff₀ Bp).mpr
@@ -534,7 +536,7 @@ theorem slow_eventual_weighted_rare_errors (m : ℕ) (ε : ℝ) (ep : 0 < ε) :
   have small : x^m/B ≤ ε := by
     apply le_trans _ bound
     rw [pow_add]
-    apply (div_le_div_iff_of_pos_right Bp).mpr
+    apply div_le_div_of_nonneg_right _ Bp.le
     have h := mul_le_mul_of_nonneg_left x4 (show 0 ≤ x^m by positivity)
     nlinarith only [h,show 0 ≤ x^m by positivity]
   refine ⟨?_,?_,?_⟩
@@ -555,6 +557,57 @@ theorem slow_eventual_weighted_rare_errors (m : ℕ) (ε : ℝ) (ep : 0 < ε) :
         B = B^1 := by ring
         _ ≤ B^3 := pow_le_pow_right₀ B1 (by norm_num)
     exact (div_le_div_of_nonneg_left (by positivity) Bp B3).trans small
+
+
+/-- §6: subexponential cofactor growth and every fixed logarithmic
+power are absorbed by the available exponential density saving. -/
+theorem slow_eventual_log_square_error (C : ℝ) (m : ℕ) (ε : ℝ)
+    (cn : 0 ≤ C) (ep : 0 < ε) :
+    ∀ᶠ x : ℝ in Filter.atTop,
+      Real.exp (C*(Real.log x)^2)*x^m/Real.exp x ≤ ε := by
+  obtain ⟨Y,hY⟩ := eventually_atTop.mp
+    ((Real.tendsto_exp_div_pow_atTop 2).eventually
+      (Filter.eventually_ge_atTop (4*(C+1))))
+  have grow : ∀ᶠ x : ℝ in Filter.atTop, 1/ε^2 ≤ Real.exp x/x^(2*m) :=
+    (Real.tendsto_exp_div_pow_atTop (2*m)).eventually
+      (Filter.eventually_ge_atTop (1/ε^2))
+  filter_upwards [grow,Filter.eventually_ge_atTop (Real.exp (max Y 1))] with x hx hge
+  have xp : 0 < x := (Real.exp_pos _).trans_le hge
+  have yge : max Y 1 ≤ Real.log x := by
+    apply Real.exp_le_exp.mp
+    rwa [Real.exp_log xp]
+  have yp : 0 < Real.log x := by linarith only [(le_max_right Y 1).trans yge]
+  have h := hY (Real.log x) ((le_max_left Y 1).trans yge)
+  change 4*(C+1) ≤ Real.exp (Real.log x)/(Real.log x)^2 at h
+  rw [Real.exp_log xp] at h
+  have logBound := (le_div_iff₀ (show 0 < (Real.log x)^2 by positivity)).mp h
+  have half : C*(Real.log x)^2 ≤ x/2 := by
+    nlinarith only [logBound,sq_nonneg (Real.log x),xp]
+  have power := (le_div_iff₀ (show 0 < x^(2*m) by positivity)).mp hx
+  have power' : x^(2*m) ≤ ε^2*Real.exp x := by
+    have hh := mul_le_mul_of_nonneg_left power (sq_nonneg ε)
+    have eq : ε^2*((1/ε^2)*x^(2*m))=x^(2*m) := by field_simp [ep.ne'] <;> ring
+    rwa [eq] at hh
+  have expSq : (Real.exp (x/2))^2 = Real.exp x := by
+    rw [← Real.exp_nat_mul]
+    congr 1
+    norm_num
+  have square : (x^m)^2 ≤ (ε*Real.exp (x/2))^2 := by
+    rw [← pow_mul,mul_comm m 2,mul_pow,expSq]
+    exact power'
+  have root : x^m ≤ ε*Real.exp (x/2) := by
+    by_contra! no
+    have h := mul_pos (sub_pos.mpr no)
+      (show 0 < x^m+ε*Real.exp (x/2) by positivity)
+    nlinarith only [square,h]
+  calc
+    _ ≤ Real.exp (x/2)*x^m/Real.exp x :=
+      div_le_div_of_nonneg_right
+        (mul_le_mul_of_nonneg_right (Real.exp_le_exp.mpr half) (by positivity)) (by positivity)
+    _ = x^m/Real.exp (x/2) := by
+      rw [← expSq]
+      field_simp [Real.exp_ne_zero (x/2)] <;> ring
+    _ ≤ ε := (div_le_iff₀ (Real.exp_pos _)).mpr root
 
 end
 end Erdos708
