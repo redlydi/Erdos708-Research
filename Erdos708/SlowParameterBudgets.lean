@@ -907,5 +907,131 @@ theorem slow_low_rank_error_envelope
           (mul_le_mul_of_nonneg_left
             (add_le_add lBeta (mul_le_mul_of_nonneg_right lZ wn)) dp) (by positivity)
       _ = _ := by dsimp [W]; ring
+
+/-- §6: every fixed polynomially weighted actual low-rank source error vanishes, uniformly in the logarithmic ambient length. -/
+theorem slow_eventual_low_rank_error
+    (A C D ε : ℝ) (m : ℕ) (a1 : 1 ≤ A) (cp : 0 ≤ C) (dp : 0 < D) (ep : 0 < ε) :
+    ∀ᶠ x : ℝ in Filter.atTop, ∀ (L V Z μP μQ : ℝ) (R r : ℕ),
+      0 < L → 0 < V → 0 < Real.log Z → 0 ≤ μP → 0 ≤ μQ →
+      0 < R → 0 < r → (R:ℝ) ≤ A*Real.log x → (r:ℝ) ≤ A*Real.log x →
+      μP ≤ A*Real.log x → μQ ≤ A*x →
+      1/V ≤ D*L/(Real.exp x)^3 →
+      L/(24*(r:ℝ)) ≤ Real.log Z →
+      let K := 14/(L/(26*(R:ℝ)))*Real.exp μP
+      let J := C*(2:ℝ)^R*Real.exp μP+288*K*(1+1/Real.log 2)/V
+      let η := (Real.exp (-L/12)+(1+μQ)^r*Real.log 4/Real.log Z*Real.exp 1)/V
+      x^m*J*η ≤ ε := by
+  let k := 288*(1+1/Real.log 2)*364*D
+  let K₁ := C+k*A+1
+  let K₂ := D*(12+24*A*Real.log 4*Real.exp 1)+1
+  have log2p : 0 < Real.log 2 := Real.log_pos (by norm_num)
+  have log4p : 0 < Real.log 4 := Real.log_pos (by norm_num)
+  have ap : 0 < A := by linarith
+  have kn : 0 ≤ k := by dsimp [k]; positivity
+  have k₁p : 0 < K₁ := by dsimp [K₁]; positivity
+  have k₂p : 0 < K₂ := by dsimp [K₂]; positivity
+  have small := slow_eventual_log_square_error (4*(A+1)^2) m (ε/(K₁*K₂))
+    (by positivity) (by positivity)
+  filter_upwards [small,Filter.eventually_ge_atTop (Real.exp 1)] with x hx xbig
+  intro L V Z μP μQ R r lp vp zp mp mq rp rr Rb rb mub muq mertens logZ K J η
+  let l := Real.log x
+  let E := Real.exp ((A+1)^2*l^2)
+  let B := Real.exp x
+  have xp : 0 < x := (Real.exp_pos _).trans_le xbig
+  have x1 : 1 ≤ x := by linarith only [xbig,Real.add_one_le_exp (1:ℝ)]
+  have l1 : 1 ≤ l := by
+    have h := Real.log_le_log (Real.exp_pos 1) xbig
+    simpa only [Real.log_exp,l] using h
+  have l2 : l ≤ l^2 := by nlinarith only [mul_nonneg (show 0 ≤ l-1 by linarith) (show 0 ≤ l by linarith)]
+  have ec : 1 ≤ (A+1)^2 := by nlinarith only [sq_nonneg A,a1]
+  have e1 : 1 ≤ E := by dsimp [E]; exact Real.one_le_exp (by positivity)
+  have leE : l ≤ E := by
+    calc
+      l ≤ l^2 := l2
+      _ ≤ (A+1)^2*l^2 := le_mul_of_one_le_left (sq_nonneg _) ec
+      _ ≤ E := by dsimp [E]; linarith only [Real.add_one_le_exp ((A+1)^2*l^2)]
+  have al : A*l ≤ (A+1)^2*l^2 := by
+    calc
+      _ ≤ A*l^2 := mul_le_mul_of_nonneg_left l2 ap.le
+      _ ≤ _ := mul_le_mul_of_nonneg_right (by nlinarith only [sq_nonneg A,a1]) (sq_nonneg _)
+  have Rle : (R:ℝ) ≤ A*E := Rb.trans (mul_le_mul_of_nonneg_left leE ap.le)
+  have rle : (r:ℝ) ≤ A*E := rb.trans (mul_le_mul_of_nonneg_left leE ap.le)
+  have expP : Real.exp μP ≤ E := Real.exp_le_exp.mpr (mub.trans al)
+  have twoR : (2:ℝ)^R ≤ E := by
+    calc
+      _ ≤ (Real.exp 1)^R := pow_le_pow_left₀ (by norm_num) (by linarith only [Real.add_one_le_exp (1:ℝ)]) R
+      _ = Real.exp (R:ℝ) := by rw [← Real.exp_nat_mul,mul_one]
+      _ ≤ E := Real.exp_le_exp.mpr (Rb.trans al)
+  have qbound : 1+μQ ≤ Real.exp ((A+1)*l) := by
+    calc
+      _ ≤ (A+1)*x := by nlinarith only [muq,x1]
+      _ ≤ Real.exp A*x := mul_le_mul_of_nonneg_right
+        (by linarith only [Real.add_one_le_exp A]) xp.le
+      _ = Real.exp (A+l) := by rw [Real.exp_add]; dsimp [l]; rw [Real.exp_log xp]
+      _ ≤ _ := Real.exp_le_exp.mpr (by nlinarith only [mul_nonneg ap.le (show 0 ≤ l-1 by linarith)])
+  have powQ : (1+μQ)^r ≤ E := by
+    calc
+      _ ≤ (Real.exp ((A+1)*l))^r := pow_le_pow_left₀ (by linarith) qbound r
+      _ = Real.exp ((r:ℝ)*((A+1)*l)) := by rw [← Real.exp_nat_mul]
+      _ ≤ E := by
+        apply Real.exp_le_exp.mpr
+        calc
+          _ ≤ (A*l)*((A+1)*l) := mul_le_mul_of_nonneg_right rb (by positivity)
+          _ = A*(A+1)*l^2 := by ring
+          _ ≤ (A+1)^2*l^2 := mul_le_mul_of_nonneg_right (by nlinarith only [a1]) (sq_nonneg _)
+  have B1 : 1 ≤ B := by dsimp [B]; exact Real.one_le_exp xp.le
+  have env := slow_low_rank_error_envelope B L V Z μP μQ C D R r B1 lp vp zp mp mq cp dp.le rp rr mertens logZ
+  have jn : 0 ≤ J := by dsimp [J,K]; positivity
+  have en : 0 ≤ η := by dsimp [η]; positivity
+  have jBound : J ≤ K₁*E^2 := by
+    calc
+      _ ≤ Real.exp μP*(C*(2:ℝ)^R+k*(R:ℝ)) := by
+        convert env.1 using 1 <;> dsimp [k] <;> ring
+      _ ≤ E*(C*E+k*(A*E)) :=
+        mul_le_mul expP (add_le_add (mul_le_mul_of_nonneg_left twoR cp)
+          (mul_le_mul_of_nonneg_left Rle kn)) (by positivity) (by positivity)
+      _ = (C+k*A)*E^2 := by ring
+      _ ≤ K₁*E^2 := mul_le_mul_of_nonneg_right (by dsimp [K₁]; linarith) (sq_nonneg _)
+  have etaBound : η ≤ K₂*E^2/B^3 := by
+    have term : (r:ℝ)*(1+μQ)^r ≤ A*E^2 := by
+      calc
+        _ ≤ (A*E)*E := mul_le_mul rle powQ (by positivity) (by positivity)
+        _ = _ := by ring
+    have t : 24*(r:ℝ)*(1+μQ)^r*Real.log 4*Real.exp 1 ≤
+        (24*A*Real.log 4*Real.exp 1)*E^2 := by
+      have hh := mul_le_mul_of_nonneg_left term (show 0 ≤ 24*Real.log 4*Real.exp 1 by positivity)
+      convert hh using 1 <;> ring
+    have const : (12:ℝ) ≤ 12*E^2 := by
+      exact (le_mul_iff_one_le_right (by norm_num : (0:ℝ)<12)).mpr (one_le_pow₀ e1)
+    calc
+      _ ≤ D*(12+24*(r:ℝ)*(1+μQ)^r*Real.log 4*Real.exp 1)/B^3 := env.2
+      _ ≤ D*(12*E^2+(24*A*Real.log 4*Real.exp 1)*E^2)/B^3 :=
+        div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left (add_le_add const t) dp.le) (by positivity)
+      _ = (D*(12+24*A*Real.log 4*Real.exp 1))*E^2/B^3 := by ring
+      _ ≤ _ := div_le_div_of_nonneg_right
+        (mul_le_mul_of_nonneg_right (by dsimp [K₂]; linarith) (sq_nonneg _)) (by positivity)
+  have prodBound : J*η ≤ K₁*K₂*E^4/B^3 := by
+    calc
+      _ ≤ (K₁*E^2)*(K₂*E^2/B^3) := mul_le_mul jBound etaBound en (by positivity)
+      _ = _ := by ring
+  have Bcube : B ≤ B^3 := by
+    calc
+      B = B^1 := by ring
+      _ ≤ B^3 := pow_le_pow_right₀ B1 (by norm_num)
+  have efour : E^4 = Real.exp (4*(A+1)^2*(Real.log x)^2) := by
+    dsimp [E,l]
+    rw [← Real.exp_nat_mul]
+    congr 1
+    push_cast
+    ring
+  calc
+    x^m*J*η = x^m*(J*η) := by ring
+    _ ≤ x^m*(K₁*K₂*E^4/B^3) := mul_le_mul_of_nonneg_left prodBound (by positivity)
+    _ = K₁*K₂*(E^4*x^m/B^3) := by ring
+    _ ≤ K₁*K₂*(E^4*x^m/B) := mul_le_mul_of_nonneg_left
+      (div_le_div_of_nonneg_left (by positivity) (by positivity) Bcube) (by positivity)
+    _ = K₁*K₂*(Real.exp (4*(A+1)^2*(Real.log x)^2)*x^m/Real.exp x) := by rw [efour]; rfl
+    _ ≤ K₁*K₂*(ε/(K₁*K₂)) := mul_le_mul_of_nonneg_left hx (by positivity)
+    _ = ε := by field_simp [k₁p.ne',k₂p.ne']
 end
 end Erdos708
