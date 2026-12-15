@@ -402,5 +402,92 @@ theorem slow_low_rank_actual_expansion :
     apply (div_le_iff₀ (by positivity : 0 < 4*η)).mpr
     convert total using 1 <;> ring
 
+
+/-- §6: aggregate the actual ordered low-rank expansions over distinct
+profile-root pairs, charging the target hinge only once per root. -/
+theorem slow_low_rank_actual_payment :
+    ∃ C : ℝ, 0 < C ∧ ∀ (s M U R r B Z : ℕ)
+      (P Q I : Finset ℕ) (G : Finset (ℕ×ℕ))
+      (F A : ℕ×ℕ → Finset ℕ) (rows : ℕ×ℕ → ℕ → Finset ℕ)
+      (T : ℕ×ℕ → ℝ) (L β σ θ : ℝ)
+      (profile : ℕ → ℕ) (active : ℕ → Finset ℕ) (z Y : ℕ → ℝ),
+      2 ≤ U → 20 ≤ Real.log (U:ℝ) →
+      0 < R → 3 ≤ L/(26*(R:ℝ)) →
+      (∀ q ∈ P, q.Prime ∧ U < q) → (∀ q ∈ Q, q.Prime) →
+      1 < Z → Z^r ≤ B → 0 < β → 0 < σ → 0 < θ →
+      (∀ e ∈ G, 0 < e.1 ∧ e.2.Prime ∧ U < e.2 ∧ θ ≤ z e.2 ∧
+        (T e)^2 = (M:ℝ)/(e.1*e.2:ℕ) ∧
+        Real.exp (L/13)*(U:ℝ) ≤ T e) →
+      (∀ e ∈ G, ∀ u ∈ F e, 0 < u ∧ (u:ℝ) ≤ T e) →
+      (∀ e ∈ G, ∀ u ∈ F e, ∃ D : Finset ℕ,
+        D ⊆ P ∧ D.card ≤ R ∧ D.prod id=u) →
+      (∀ e ∈ G, ∀ u ∈ F e,
+        Real.exp (4200*Real.log (U:ℝ)) ≤ (M:ℝ)/(e.1*(e.2*u):ℕ)) →
+      (∀ e ∈ G, ∀ u ∈ F e, (B:ℝ) ≤ β*((M:ℝ)/(e.1*(e.2*u):ℕ))) →
+      (∀ e ∈ G, A e ⊆ (F e).biUnion (rows e)) →
+      (∀ e ∈ G, ∀ u ∈ F e, rows e u ⊆ window 0 M) →
+      (∀ e ∈ G, ∀ u ∈ F e, ∀ a ∈ rows e u, e.1*(e.2*u) ∣ a ∧
+        ∃ D : Finset ℕ, D ⊆ Q ∧ D.card ≤ r ∧ D.prod id = a/(e.1*(e.2*u))) →
+      (∀ q, 0 ≤ z q) →
+      (∀ b ∈ I, (active b).sum z ≤ Y b) →
+      (∀ e ∈ G, ∀ u ∈ F e, ∀ b ∈ window s M,
+        e.1*(e.2*u) ∣ b → (∀ q ∈ primesTo U, ¬q ∣ b/e.1) →
+        b ∈ I ∧ profile b=e.1 ∧ e.2 ∈ active b ∧ 1+σ ≤ Y b) →
+      let V := ∏ q ∈ primesTo U, (1-1/(q:ℝ))
+      let K := 14/(L/(26*(R:ℝ)))*Real.exp (reciprocalMass P)
+      let J := C*(2:ℝ)^R*Real.exp (reciprocalMass P)+288*K*(1+1/Real.log 2)/V
+      let η := (β+(1+reciprocalMass Q)^r*Real.log 4/Real.log Z*Real.exp 1)/V
+      (σ/(1+σ))*(1/(4*J*η))*θ*(∑ e ∈ G, ((A e).card:ℝ)) ≤
+        ∑ b ∈ I, max (Y b-1) 0 := by
+  classical
+  obtain ⟨C,cp,expand⟩ := slow_low_rank_actual_expansion
+  refine ⟨C,cp,?_⟩
+  intro s M U R r B Z P Q I G F A rows T L β σ θ profile active z Y
+    hu ul rp room pr qr zp cut bp sp tp groups us fac lengths cutoff cover src assigned zn load bank
+    V K J η
+  let banks := fun (e : ℕ×ℕ) (u : ℕ) => (window s M).filter (fun b =>
+    e.1*(e.2*u) ∣ b ∧ ∀ q ∈ primesTo U, ¬q ∣ b/e.1)
+  let Cbank := fun e => (F e).biUnion (banks e)
+  have vp : 0 < V := by
+    apply prod_pos
+    intro q hq
+    have q2 : (2:ℝ) ≤ q := by exact_mod_cast (mem_filter.mp hq).2.two_le
+    exact sub_pos.mpr ((div_lt_one (by linarith)).mpr (by linarith))
+  have kp : 0 < K := by
+    have t : 0 < L/(26*(R:ℝ)) := by linarith
+    dsimp [K]
+    positivity
+  have jp : 0 < J := by dsimp [J]; positivity
+  have ep : 0 < η := by
+    have mn : 0 ≤ reciprocalMass Q := sum_nonneg fun _ _ => by positivity
+    have lz : 0 < Real.log (Z:ℝ) := Real.log_pos (by exact_mod_cast zp)
+    dsimp [η]
+    positivity
+  have expansion (e : ℕ×ℕ) (he : e ∈ G) :
+      (1/(4*J*η))*((A e).card:ℝ) ≤ ((Cbank e).card:ℝ) := by
+    obtain ⟨hp,pp,pu,_,sqT,scale⟩ := groups e he
+    have ex := expand s M e.1 U e.2 R r B Z P Q (F e) (A e) (rows e) (T e) L β
+      hp pp pu hu ul rp room sqT scale pr qr (us e he) (fac e he)
+      (lengths e he) zp cut bp (cutoff e he) (cover e he) (src e he) (assigned e he)
+    calc
+      _ = ((A e).card:ℝ)/(4*J*η) := by ring
+      _ ≤ _ := ex
+  have info (e : ℕ×ℕ) (he : e ∈ G) (b : ℕ) (hb : b ∈ Cbank e) :
+      b ∈ I ∧ profile b=e.1 ∧ e.2 ∈ active b ∧ 1+σ ≤ Y b := by
+    obtain ⟨u,hu',hb⟩ := mem_biUnion.mp hb
+    obtain ⟨hw,hd,hq⟩ := mem_filter.mp hb
+    exact bank e he u hu' b hw hd hq
+  have paid := anchor_rooted_family_payment G I Cbank A profile active z Y σ
+    (1/(4*J*η)) sp (by positivity) zn
+    (fun e he b hb => (info e he b hb).1)
+    (fun e he b hb => (info e he b hb).2) load expansion
+  have weight : θ*(∑ e ∈ G, ((A e).card:ℝ)) ≤
+      ∑ e ∈ G, z e.2*((A e).card:ℝ) := by
+    rw [mul_sum]
+    exact sum_le_sum fun e he =>
+      mul_le_mul_of_nonneg_right (groups e he).2.2.2.1 (Nat.cast_nonneg _)
+  calc
+    _ = (σ/(1+σ)*(1/(4*J*η)))*(θ*(∑ e ∈ G, ((A e).card:ℝ))) := by ring
+    _ ≤ _ := (mul_le_mul_of_nonneg_left weight (by positivity)).trans paid
 end
 end Erdos708

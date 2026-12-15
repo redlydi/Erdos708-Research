@@ -13007,5 +13007,17 @@
       "Erdos708.slow_eventual_parameter_budgets"
     ],
     "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_low_rank_actual_payment",
+    "lean_file": "Erdos708/SlowOrderedBanks.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§6 (9), sum actual short-bank low-rank families against one target hinge",
+    "statement": "theorem slow_low_rank_actual_payment :\n    ∃ C : ℝ, 0 < C ∧ ∀ (s M U R r B Z : ℕ)\n      (P Q I : Finset ℕ) (G : Finset (ℕ×ℕ))\n      (F A : ℕ×ℕ → Finset ℕ) (rows : ℕ×ℕ → ℕ → Finset ℕ)\n      (T : ℕ×ℕ → ℝ) (L β σ θ : ℝ)\n      (profile : ℕ → ℕ) (active : ℕ → Finset ℕ) (z Y : ℕ → ℝ),\n      2 ≤ U → 20 ≤ Real.log (U:ℝ) →\n      0 < R → 3 ≤ L/(26*(R:ℝ)) →\n      (∀ q ∈ P, q.Prime ∧ U < q) → (∀ q ∈ Q, q.Prime) →\n      1 < Z → Z^r ≤ B → 0 < β → 0 < σ → 0 < θ →\n      (∀ e ∈ G, 0 < e.1 ∧ e.2.Prime ∧ U < e.2 ∧ θ ≤ z e.2 ∧\n        (T e)^2 = (M:ℝ)/(e.1*e.2:ℕ) ∧\n        Real.exp (L/13)*(U:ℝ) ≤ T e) →\n      (∀ e ∈ G, ∀ u ∈ F e, 0 < u ∧ (u:ℝ) ≤ T e) →\n      (∀ e ∈ G, ∀ u ∈ F e, ∃ D : Finset ℕ,\n        D ⊆ P ∧ D.card ≤ R ∧ D.prod id=u) →\n      (∀ e ∈ G, ∀ u ∈ F e,\n        Real.exp (4200*Real.log (U:ℝ)) ≤ (M:ℝ)/(e.1*(e.2*u):ℕ)) →\n      (∀ e ∈ G, ∀ u ∈ F e, (B:ℝ) ≤ β*((M:ℝ)/(e.1*(e.2*u):ℕ))) →\n      (∀ e ∈ G, A e ⊆ (F e).biUnion (rows e)) →\n      (∀ e ∈ G, ∀ u ∈ F e, rows e u ⊆ window 0 M) →\n      (∀ e ∈ G, ∀ u ∈ F e, ∀ a ∈ rows e u, e.1*(e.2*u) ∣ a ∧\n        ∃ D : Finset ℕ, D ⊆ Q ∧ D.card ≤ r ∧ D.prod id = a/(e.1*(e.2*u))) →\n      (∀ q, 0 ≤ z q) →\n      (∀ b ∈ I, (active b).sum z ≤ Y b) →\n      (∀ e ∈ G, ∀ u ∈ F e, ∀ b ∈ window s M,\n        e.1*(e.2*u) ∣ b → (∀ q ∈ primesTo U, ¬q ∣ b/e.1) →\n        b ∈ I ∧ profile b=e.1 ∧ e.2 ∈ active b ∧ 1+σ ≤ Y b) →\n      let V := ∏ q ∈ primesTo U, (1-1/(q:ℝ))\n      let K := 14/(L/(26*(R:ℝ)))*Real.exp (reciprocalMass P)\n      let J := C*(2:ℝ)^R*Real.exp (reciprocalMass P)+288*K*(1+1/Real.log 2)/V\n      let η := (β+(1+reciprocalMass Q)^r*Real.log 4/Real.log Z*Real.exp 1)/V\n      (σ/(1+σ))*(1/(4*J*η))*θ*(∑ e ∈ G, ((A e).card:ℝ)) ≤\n        ∑ b ∈ I, max (Y b-1) 0",
+    "dependencies": [
+      "Erdos708.slow_low_rank_actual_expansion",
+      "Erdos708.anchor_rooted_family_payment"
+    ],
+    "status": "PENDING CI"
   }
 ]
