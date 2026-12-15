@@ -12450,7 +12450,14 @@
       "Erdos708.slow_anchor_actual_moments",
       "Erdos708.adaptive_family_support_bound"
     ],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "e9549ed4f433b0fca2ab65bbda41e5925426a75f",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49475748928"
   },
   {
     "id": "Erdos708.slow_anchor_strip_payment",
@@ -12462,7 +12469,14 @@
       "Erdos708.slow_anchor_strip_expansion",
       "Erdos708.anchor_rooted_family_payment"
     ],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "e9549ed4f433b0fca2ab65bbda41e5925426a75f",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49475748928"
   },
   {
     "id": "Erdos708.slow_two_rank_price_sums",
@@ -12471,7 +12485,14 @@
     "location": "§5, summing full discarded prices in both rank scales",
     "statement": "theorem slow_two_rank_price_sums\n    (J₁ J₂ A₁ A₂ : Finset ℕ) (T₁ T₂ : ℕ → Finset ℕ) (Z : ℕ → ℝ)\n    (B ell n C₁ C₂ W : ℝ)\n    (bp : 1 ≤ B) (ep : 0 < ell) (np : 0 ≤ n)\n    (c₁ : 0 ≤ C₁) (c₂ : 0 ≤ C₂) (wp : 0 ≤ W)\n    (cover₁ : A₁ ⊆ J₁.biUnion T₁) (cover₂ : A₂ ⊆ J₂.biUnion T₂)\n    (rank₁ : ∀ i ∈ J₁, B^12*((T₁ i).card:ℝ) ≤ C₁*n*B^4)\n    (rank₂ : ∀ i ∈ J₂, ell^12*((T₂ i).card:ℝ) ≤ C₂*n*ell^3)\n    (price₁ : ∀ a ∈ A₁, Z a ≤ 1+B^3)\n    (price₂ : ∀ a ∈ A₂, Z a ≤ W*ell) :\n    B^5*(A₁.sum Z) ≤ 2*C₁*n*J₁.card ∧\n    ell^8*(A₂.sum Z) ≤ W*C₂*n*J₂.card",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "e9549ed4f433b0fca2ab65bbda41e5925426a75f",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49475748928"
   },
   {
     "id": "Erdos708.slow_rank_strip_actual_anchor",
@@ -12482,7 +12503,14 @@
     "dependencies": [
       "Erdos708.slow_rank_strip_reserved_anchor"
     ],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "e9549ed4f433b0fca2ab65bbda41e5925426a75f",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49475748928"
   },
   {
     "id": "Erdos708.slow_rare_seeded_anchor",
@@ -12491,7 +12519,14 @@
     "location": "§7, two rare factors seeded into opposite blocks and a saturated anchor omitting a rare prime",
     "statement": "theorem slow_rare_seeded_anchor (S E : Finset ℕ) (z : ℕ → ℝ)\n    (p q N : ℕ) (s σ : ℝ)\n    (ps : p ∈ S) (qs : q ∈ S) (pe : p ∈ E) (qe : q ∈ E) (ne : p ≠ q)\n    (pos : ∀ i ∈ S, 0 < i) (size : S.prod id ≤ N)\n    (sn : 0 ≤ s) (su : s < 1) (sp : 0 < σ) (over : 2+2*σ < s+S.sum z) :\n    ∃ D ⊆ S, ∃ r ∈ D, ∃ e ∈ E, e ∈ S \\ D ∧\n      1+σ < s+D.sum z ∧ (D.prod id)^2 ≤ N*r",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "e9549ed4f433b0fca2ab65bbda41e5925426a75f",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49475748928"
   },
   {
     "id": "Erdos708.slow_rare_actual_multiplicity",
@@ -12503,7 +12538,14 @@
       "Erdos708.anchor_exact_profile_quotient",
       "Erdos708.selberg_short_window_mertens"
     ],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "e9549ed4f433b0fca2ab65bbda41e5925426a75f",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49475748928"
   },
   {
     "id": "Erdos708.slow_actual_rank_strip_count",
@@ -12516,7 +12558,14 @@
       "Erdos708.slow_anchor_strip_payment",
       "Erdos708.slow_exact_profile_partition"
     ],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "e9549ed4f433b0fca2ab65bbda41e5925426a75f",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49475748928"
   },
   {
     "id": "Erdos708.slow_unsaturated_boundary_payment",
@@ -12540,7 +12589,14 @@
       "Erdos708.large_prime_count_log_le",
       "Erdos708.subproduct_reciprocal_weight_le"
     ],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "e9549ed4f433b0fca2ab65bbda41e5925426a75f",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49475748928"
   },
   {
     "id": "Erdos708.slow_low_rank_marked_count",
@@ -12551,14 +12607,21 @@
     "dependencies": [
       "Erdos708.slow_low_rank_marked_weight"
     ],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "e9549ed4f433b0fca2ab65bbda41e5925426a75f",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49475748928"
   },
   {
     "id": "Erdos708.slow_actual_ordered_short_banks",
     "lean_file": "Erdos708/SlowOrderedBanks.lean",
     "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
     "location": "§6, actual ordered short common-root intersections as sifted quotient windows",
-    "statement": "theorem slow_actual_ordered_short_banks (s M h U p : ℕ) (P F : Finset ℕ)\n    (T L r : ℝ) (hp : 0 < h) (pp : p.Prime) (pu : U < p) (hu : 2 ≤ U)\n    (rp : 0 < r) (room : 3 ≤ L/(26*r))\n    (sqT : T^2 = (M:ℝ)/(h*p:ℕ))\n    (scale : Real.exp (L/13)*(U:ℝ) ≤ T)\n    (pr : ∀ q ∈ P, q.Prime)\n    (us : ∀ u ∈ F, 0 < u ∧ (u:ℝ) ≤ T)\n    (rough : ∀ u ∈ F, ∀ q : ℕ, q.Prime → q ∣ u → U < q)\n    (fac : ∀ u ∈ F, ∃ D : Finset ℕ, D ⊆ P ∧ (D.card:ℝ) ≤ r ∧ D.prod id=u) :\n    let V := fun u => F.filter (fun v => u ≤ v ∧ T^2*(u.gcd v:ℝ)/u/v < U)\n    let banks := fun u : ℕ => (window s M).filter (fun b =>\n      h*(p*u) ∣ b ∧ ∀ q ∈ primesTo U, ¬q ∣ b/h)\n    let K := 14/(L/(26*r))*Real.exp (reciprocalMass P)\n    (∑ u ∈ F, ∑ v ∈ V u, ((banks u ∩ banks v).card:ℝ)) ≤\n      (∑ u ∈ F, 144*(T^2/u))*(K*(1+1/Real.log 2))",
+    "statement": "theorem slow_actual_ordered_short_banks (s M h U p : ℕ) (P F : Finset ℕ)\n    (T L r : ℝ) (hp : 0 < h) (pp : p.Prime) (pu : U < p) (hu : 2 ≤ U)\n    (rp : 0 < r) (room : 3 ≤ L/(26*r))\n    (sqT : T^2 = (M:ℝ)/(h*p:ℕ))\n    (scale : Real.exp (L/13)*(U:ℝ) ≤ T)\n    (pr : ∀ q ∈ P, q.Prime)\n    (us : ∀ u ∈ F, 0 < u ∧ (u:ℝ) ≤ T)\n    (rough : ∀ u ∈ F, ∀ q : ℕ, q.Prime → q ∣ u → U < q)\n    (fac : ∀ u ∈ F, ∃ D : Finset ℕ, D ⊆ P ∧ (D.card:ℝ) ≤ r ∧ D.prod id=u) :\n    let V := fun (u : ℕ) => F.filter (fun (v : ℕ) => u ≤ v ∧ T^2*(u.gcd v:ℝ)/u/v < U)\n    let banks := fun u : ℕ => (window s M).filter (fun b =>\n      h*(p*u) ∣ b ∧ ∀ q ∈ primesTo U, ¬q ∣ b/h)\n    let K := 14/(L/(26*r))*Real.exp (reciprocalMass P)\n    (∑ u ∈ F, ∑ v ∈ V u, ((banks u ∩ banks v).card:ℝ)) ≤\n      (∑ u ∈ F, 144*(T^2/u))*(K*(1+1/Real.log 2))",
     "dependencies": [
       "Erdos708.slow_short_pair_arithmetic",
       "Erdos708.anchor_exact_profile_quotient",

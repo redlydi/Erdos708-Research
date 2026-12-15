@@ -15,7 +15,7 @@ theorem slow_actual_ordered_short_banks (s M h U p : ℕ) (P F : Finset ℕ)
     (us : ∀ u ∈ F, 0 < u ∧ (u:ℝ) ≤ T)
     (rough : ∀ u ∈ F, ∀ q : ℕ, q.Prime → q ∣ u → U < q)
     (fac : ∀ u ∈ F, ∃ D : Finset ℕ, D ⊆ P ∧ (D.card:ℝ) ≤ r ∧ D.prod id=u) :
-    let V := fun u => F.filter (fun v => u ≤ v ∧ T^2*(u.gcd v:ℝ)/u/v < U)
+    let V := fun (u : ℕ) => F.filter (fun (v : ℕ) => u ≤ v ∧ T^2*(u.gcd v:ℝ)/u/v < U)
     let banks := fun u : ℕ => (window s M).filter (fun b =>
       h*(p*u) ∣ b ∧ ∀ q ∈ primesTo U, ¬q ∣ b/h)
     let K := 14/(L/(26*r))*Real.exp (reciprocalMass P)

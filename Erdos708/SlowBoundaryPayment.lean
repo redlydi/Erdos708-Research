@@ -88,9 +88,13 @@ theorem slow_unsaturated_boundary_payment (A Q R : Finset ℕ) (s M h e U : ℕ)
         intro q hq
         exact mul_le_mul_of_nonneg_right (Nat.cast_le.mpr (card_le_card (sub q))) (le_max_right _ _)
       _ = ∑ b ∈ I, ∑ q ∈ Q.filter (· ∣ b), w q := by
-        simp only [← sum_const, nsmul_eq_mul]
-        simp_rw [sum_filter]
-        rw [sum_comm]
+        calc
+          _ = ∑ q ∈ Q, ∑ b ∈ I, if q ∣ b then w q else 0 := by
+            apply sum_congr rfl
+            intro q _
+            rw [← sum_filter, sum_const, nsmul_eq_mul]
+          _ = ∑ b ∈ I, ∑ q ∈ Q, if q ∣ b then w q else 0 := sum_comm
+          _ = _ := by simp_rw [sum_filter]
       _ ≤ _ := by
         apply sum_le_sum
         intro b hb
