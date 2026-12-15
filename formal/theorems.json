@@ -12389,7 +12389,14 @@
     "dependencies": [
       "Erdos708.anchor_conditional_sifted_tail"
     ],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "69b2cf3c3de9d433cf9104ffa261f32df93464fc",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49473921290"
   },
   {
     "id": "Erdos708.slow_anchor_actual_moments",
@@ -12404,7 +12411,14 @@
       "Erdos708.full_atom_common_root_lcm",
       "Erdos708.anchor_reciprocal_lcm_sum"
     ],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "69b2cf3c3de9d433cf9104ffa261f32df93464fc",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49473921290"
   },
   {
     "id": "Erdos708.slow_rank_strip_reserved_anchor",
@@ -12416,7 +12430,14 @@
       "Erdos708.slow_rank_cutoff",
       "Erdos708.slow_pruned_anchor"
     ],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "69b2cf3c3de9d433cf9104ffa261f32df93464fc",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49473921290"
   },
   {
     "id": "Erdos708.slow_anchor_strip_expansion",

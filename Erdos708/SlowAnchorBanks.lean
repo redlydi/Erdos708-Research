@@ -346,18 +346,15 @@ theorem slow_anchor_strip_expansion :
   have mass : (T.card:ℝ) ≤ C₁*S*b := by
     refine tc.trans ((sum_le_sum each).trans_eq ?_)
     simp only [S,mul_sum,sum_mul]
-    apply sum_congr rfl
-    intro D hd
-    ring
   have moments : S/2 ≤ ∑ D ∈ F, ((banks D).card:ℝ) ∧
       (∑ D ∈ F, ∑ E ∈ F, ((banks D ∩ banks E).card:ℝ)) ≤ K*S := by
     have e := moment s M h U G N p R P F hp pp hu ul reserve capacity pr fam
-    simpa only [K,g,mul_assoc] using e
+    simpa only [K,g,S,H,V,μ,banks,mul_assoc] using e
   have gg : X^12*g*b ≤ 1 := by
     dsimp [b]
     rw [← mul_div_assoc]
     apply (div_le_iff₀ (by positivity : 0 < (k.factorial:ℝ))).mpr
-    simpa only [one_mul,g,μ,mul_assoc,mul_left_comm,mul_comm] using gain
+    simpa only [one_mul,mul_one,g,μ,mul_assoc,mul_left_comm,mul_comm] using gain
   have bound : X^12*K*(T.card:ℝ) ≤ C₁*C₂*S := by
     calc
       _ ≤ X^12*K*(C₁*S*b) := mul_le_mul_of_nonneg_left mass (by positivity)
