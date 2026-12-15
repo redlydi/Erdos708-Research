@@ -794,9 +794,12 @@
       "Erdos708.slow_dyadic_log_band_mass",
       "Erdos708.slow_smooth_local_mass",
       "Erdos708.slow_smooth_moment",
-      "Erdos708.slow_large_smooth_count"
+      "Erdos708.slow_large_smooth_count",
+      "Erdos708.slow_second_maximum_replacements",
+      "Erdos708.slow_second_maximum_banks",
+      "Erdos708.slow_regular_second_maximum"
     ],
-    "limitations": "Lean verifies all three §3 sieve estimates, including the shift-uniform relative error 5 exp(9/10) B^(-90). It bounds both discarded source prices, sums saturated retained profiles against the full entropy budget and bounds the ordered short quotient windows in §6. Section 4 now has a shifted factorial count and a lower bound for the actual hinge at exact rank. Still needed are the eventual parameter bounds, the rare-pool and regular-prime estimates, both rank cutoffs, the arithmetic root and boundary applications, the ordered limits and §11 rounding. The independent sparse theorem enters only the wider synthesis."
+    "limitations": "Lean verifies all three §3 sieve estimates, including the shift-uniform relative error 5 exp(9/10) B^(-90). It bounds both discarded source prices, sums saturated retained profiles against the full entropy budget and bounds the ordered short quotient windows in §6. Section 4 now has a shifted factorial count and a lower bound for the actual hinge at exact rank. Still needed are the eventual parameter bounds, the application of the checked finite rare-pool and regular-prime estimates, both rank cutoffs, the arithmetic root and boundary applications, the ordered limits and §11 rounding. The independent sparse theorem enters only the wider synthesis. The finite second-maximum replacement, bank and payment proofs passed the scoped kernel and dependency audit."
   },
   {
     "id": "erdos708-slow-density-and-fixed-gap-3",

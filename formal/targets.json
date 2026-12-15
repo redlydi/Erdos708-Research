@@ -344,13 +344,16 @@
       "Erdos708.slow_rank_strip_anchor",
       "Erdos708.slow_significant_prime_pools",
       "Erdos708.slow_integer_obstruction",
-      "Erdos708.slow_two_rank_strips"
+      "Erdos708.slow_two_rank_strips",
+      "Erdos708.slow_second_maximum_replacements",
+      "Erdos708.slow_second_maximum_banks",
+      "Erdos708.slow_regular_second_maximum"
     ],
-    "next_goal": "Prove the eventual parameter budgets and the regular-prime second-maximum inequality. Bound actual anchor multiplicities and intersections, sum both rank strips, and complete rare-profile separation and boundary transfer. Take the ordered limits for (1) and handle the upper endpoint for padded subsets in §11.",
+    "next_goal": "Confirm the eventual parameter budgets and vanishing parameter errors; instantiate the checked finite regular-prime second-maximum inequality. Bound actual anchor multiplicities and intersections, sum both rank strips, and complete rare-profile separation and boundary transfer. Take the ordered limits for (1) and handle the upper endpoint for padded subsets in §11.",
     "required_inputs": [],
-    "commit": "436a0f8097c3f682ac83d087478d67569657db05",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49463337672",
-    "scope": "Lean verifies all three §3 sieve estimates, including the shift-uniform relative error 5 exp(9/10) B^(-90). It bounds both discarded source prices, sums saturated retained profiles against the full entropy budget and bounds the ordered short quotient windows in §6. Section 4 now has a shifted factorial count and a lower bound for the actual hinge at exact rank. Section 4 bounds rare mass under explicit finite budgets and retains replacement mass after arbitrary exclusions. Section 5 supplies both rank scales with a disjoint omitted k-set and arithmetic room for the sieve. Section 11 proves that any integer gap for sufficiently large n with 4n ≤ M gives a capped dual gap on at least εn/16 rows, using padding, rounding and restoration."
+    "commit": "d93eebebfce3094da3c73c7273ea88303613e448",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49469675167",
+    "scope": "Lean verifies all three §3 sieve estimates, including the shift-uniform relative error 5 exp(9/10) B^(-90). It bounds both discarded source prices, sums saturated retained profiles against the full entropy budget and bounds the ordered short quotient windows in §6. Section 4 now has a shifted factorial count and a lower bound for the actual hinge at exact rank. Section 4 bounds rare mass under explicit finite budgets and retains replacement mass after arbitrary exclusions. Section 5 supplies both rank scales with a disjoint omitted k-set and arithmetic room for the sieve. Section 11 proves that any integer gap for sufficiently large n with 4n ≤ M gives a capped dual gap on at least εn/16 rows, using padding, rounding and restoration. The three finite regular-prime second-maximum declarations in §4 (6) passed the scoped kernel, axiom and dependency audit at d93eebeb; the simultaneous eventual parameter budgets are still pending."
   },
   {
     "id": "arithmetic-moment-transfer",
