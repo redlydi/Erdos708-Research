@@ -3417,12 +3417,12 @@ theorem slow_regular_second_maximum (s M k : ℕ) (A : Finset ℕ) (z : ℕ → 
     (budget : (k.factorial:ℝ)*((A.card:ℝ)*(Real.exp 1*8+Real.log ((M:ℝ)/A.card))) +
       P₀^k + P₀^(k+1) < (M:ℝ)*t^k/2)
     (sparse : 2*t + (⌊1/κ^2⌋₊+1 : ℕ)*(lam+1/P₀) ≤ 1/8)
+    (lossK : (k:ℝ)*(1/P₀) ≤ lam/2) (unit : lam/2 ≤ 1) (scale : t ≤ (lam/2)^2*κ^2)
+    (small : 2*((k:ℝ)+1)*κ^2 ≤ 1)
     (good : 0 ≤ objective A (window s M) (cappedLoad (primesTo M)
       (fun p j => min (z p * (j:ℝ)) 1))) :
     let S := (primesTo M).filter (fun p : ℕ => U < (p:ℝ) ∧ κ < z p)
     ∃ E ⊆ S, reciprocalMass E < 2*t + (⌊1/κ^2⌋₊+1 : ℕ)*(lam+1/P₀) ∧
-      (k:ℝ)*(1/P₀) ≤ lam/2 → lam/2 ≤ 1 → t ≤ (lam/2)^2*κ^2 →
-      2*((k:ℝ)+1)*κ^2 ≤ 1 →
       ∀ (p r : ℕ) (L : List ℕ), p ∈ S \ E →
       (∀ a ∈ L, a ∈ S \ E ∧ a ≤ r) → 4 ≤ r → p*L.prod*r ≤ M →
       z p + (L.map z).sum ≤ 1+2*((k:ℝ)+1)*κ^2 := by
@@ -3431,7 +3431,7 @@ theorem slow_regular_second_maximum (s M k : ℕ) (A : Finset ℕ) (z : ℕ → 
   obtain ⟨E,es,rare,pools⟩ := slow_significant_prime_pools s M k A z U P₀ κ t lam
     mp up pp kp tp lp price bank half ne high room tail budget good
   refine ⟨E,es,rare,?_⟩
-  intro lossK unit scale small p r J root src large sizeJ
+  intro p r J root src large sizeJ
   let σ := 2*((k:ℝ)+1)*κ^2
   have sp : 0 < σ := by unfold σ; positivity
   have su : σ ≤ 1 := small
