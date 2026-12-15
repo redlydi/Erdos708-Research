@@ -13187,5 +13187,21 @@
     "statement": "theorem slow_low_rank_cube_quotient\n    (M h d : ℕ) (mp : 1 < M) (hp : 0 < h) (dp : 0 < d)\n    (hs : h^2 ≤ M) (dc : (d:ℝ)^3 ≤ ((M:ℝ)/h)^2) :\n    Real.exp (Real.log (M:ℝ)/6) ≤ (M:ℝ)/(h*d:ℕ)",
     "dependencies": [],
     "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_actual_low_rank_source_count",
+    "lean_file": "Erdos708/SlowOrderedBanks.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§6 (9), actual low-rank source count from arithmetic anchors and cofactors",
+    "statement": "theorem slow_actual_low_rank_source_count :\n    ∃ C : ℝ, 0 < C ∧ ∀ (s M U R r : ℕ) (x σ θ : ℝ)\n      (P Q A : Finset ℕ) (z core : ℕ → ℝ) (profile : ℕ → ℕ),\n      1 < M → 2 ≤ U → 20 ≤ Real.log (U:ℝ) →\n      31 ≤ x → (U:ℝ) ≤ Real.exp (Real.log (M:ℝ)/(Real.exp x)^3) →\n      0 < R → 0 < r → 3 ≤ Real.log (M:ℝ)/(26*(R:ℝ)) →\n      2 ≤ Real.log (M:ℝ)/(12*(r:ℝ)) → 0 < σ → 0 < θ →\n      P ⊆ Q → (∀ q ∈ Q, q.Prime) → (∀ q ∈ P, U < q) →\n      (∀ q ∈ P, θ ≤ z q ∧ z q ≤ 1) →\n      (∀ q, 0 ≤ z q) → (∀ h, 0 ≤ core h) →\n      (∀ v, 0 < v → 0 < profile v ∧ profile v ∣ v ∧\n        (∀ p : ℕ, p.Prime → p ∣ profile v → p ∈ primesTo U) ∧\n        (∀ p ∈ primesTo U, ¬p ∣ v/profile v)) →\n      A ⊆ window 0 M →\n      (∀ a ∈ A, (profile a)^2 ≤ M ∧ core (profile a) < 1 ∧\n        (Q.filter (· ∣ a/profile a)).prod id = a/profile a ∧\n        (Q.filter (· ∣ a/profile a)).card ≤ r ∧\n        (P.filter (· ∣ a/profile a)).card ≤ R ∧\n        2+2*σ < core (profile a)+(P.filter (· ∣ a/profile a)).sum z) →\n      let L := Real.log (M:ℝ)\n      let Z := ⌊Real.exp (L/(12*(r:ℝ)))⌋₊\n      let V := ∏ q ∈ primesTo U, (1-1/(q:ℝ))\n      let K := 14/(L/(26*(R:ℝ)))*Real.exp (reciprocalMass P)\n      let J := C*(2:ℝ)^R*Real.exp (reciprocalMass P)+288*K*(1+1/Real.log 2)/V\n      let η := (Real.exp (-L/12)+(1+reciprocalMass Q)^r*Real.log 4/Real.log Z*Real.exp 1)/V\n      let I := (window s M).filter (fun b => core (profile b) < 1)\n      let Y := fun b => core (profile b)+(P.filter (· ∣ b)).sum z\n      (σ/(1+σ))*(1/(4*J*η))*θ*(A.card:ℝ) ≤\n        ∑ b ∈ I, max (Y b-1) 0",
+    "dependencies": [
+      "Erdos708.slow_low_rank_actual_payment",
+      "Erdos708.slow_low_rank_source_anchor",
+      "Erdos708.slow_low_rank_quotient_scales",
+      "Erdos708.slow_low_rank_cube_quotient",
+      "Erdos708.slow_low_rank_integer_cutoffs",
+      "Erdos708.slow_exact_profile_partition"
+    ],
+    "status": "PENDING CI"
   }
 ]

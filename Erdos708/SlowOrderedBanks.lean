@@ -2,6 +2,8 @@ import Erdos708.AnalyticFiniteInputs
 import Erdos708.AnchorFamilies
 import Erdos708.SlowLowRank
 import Erdos708.Atoms
+import Erdos708.SlowParameterBudgets
+import Mathlib.Data.Real.Sqrt
 
 namespace Erdos708
 open Finset
@@ -606,5 +608,241 @@ theorem slow_low_rank_source_anchor
   exact ⟨D,ds,p,pd,sat,(card_le_card ds).trans sigRank,sq,cube,div,
     E,(sdiff_subset : E ⊆ W).trans (filter_subset _ _),
     (card_le_card (sdiff_subset : E ⊆ W)).trans rank,cofactor⟩
+
+/-- §6 (9): choose the actual saturated bounded anchors, form the exact
+cofactor fibres, instantiate the ordered banks, and pay the actual low-rank source count. -/
+theorem slow_actual_low_rank_source_count :
+    ∃ C : ℝ, 0 < C ∧ ∀ (s M U R r : ℕ) (x σ θ : ℝ)
+      (P Q A : Finset ℕ) (z core : ℕ → ℝ) (profile : ℕ → ℕ),
+      1 < M → 2 ≤ U → 20 ≤ Real.log (U:ℝ) →
+      31 ≤ x → (U:ℝ) ≤ Real.exp (Real.log (M:ℝ)/(Real.exp x)^3) →
+      0 < R → 0 < r → 3 ≤ Real.log (M:ℝ)/(26*(R:ℝ)) →
+      2 ≤ Real.log (M:ℝ)/(12*(r:ℝ)) → 0 < σ → 0 < θ →
+      P ⊆ Q → (∀ q ∈ Q, q.Prime) → (∀ q ∈ P, U < q) →
+      (∀ q ∈ P, θ ≤ z q ∧ z q ≤ 1) →
+      (∀ q, 0 ≤ z q) → (∀ h, 0 ≤ core h) →
+      (∀ v, 0 < v → 0 < profile v ∧ profile v ∣ v ∧
+        (∀ p : ℕ, p.Prime → p ∣ profile v → p ∈ primesTo U) ∧
+        (∀ p ∈ primesTo U, ¬p ∣ v/profile v)) →
+      A ⊆ window 0 M →
+      (∀ a ∈ A, (profile a)^2 ≤ M ∧ core (profile a) < 1 ∧
+        (Q.filter (· ∣ a/profile a)).prod id = a/profile a ∧
+        (Q.filter (· ∣ a/profile a)).card ≤ r ∧
+        (P.filter (· ∣ a/profile a)).card ≤ R ∧
+        2+2*σ < core (profile a)+(P.filter (· ∣ a/profile a)).sum z) →
+      let L := Real.log (M:ℝ)
+      let Z := ⌊Real.exp (L/(12*(r:ℝ)))⌋₊
+      let V := ∏ q ∈ primesTo U, (1-1/(q:ℝ))
+      let K := 14/(L/(26*(R:ℝ)))*Real.exp (reciprocalMass P)
+      let J := C*(2:ℝ)^R*Real.exp (reciprocalMass P)+288*K*(1+1/Real.log 2)/V
+      let η := (Real.exp (-L/12)+(1+reciprocalMass Q)^r*Real.log 4/Real.log Z*Real.exp 1)/V
+      let I := (window s M).filter (fun b => core (profile b) < 1)
+      let Y := fun b => core (profile b)+(P.filter (· ∣ b)).sum z
+      (σ/(1+σ))*(1/(4*J*η))*θ*(A.card:ℝ) ≤
+        ∑ b ∈ I, max (Y b-1) 0 := by
+  classical
+  obtain ⟨C,cp,pay⟩ := slow_low_rank_actual_payment
+  refine ⟨C,cp,?_⟩
+  intro s M U R r x σ θ P Q A z core profile mp hu ul x31 upper rp rr room roomr sp tp
+    pq qr pu price zn cn prof src bad L Z V K J η I Y
+  let B := ⌊Real.exp (L/12)⌋₊
+  let β := Real.exp (-L/12)
+  have cutData := slow_low_rank_integer_cutoffs L (Real.exp (L/6)) r rr roomr le_rfl
+  change 1 < Z ∧ Z^r ≤ B ∧ _ ∧ _ at cutData
+  have pos (a : ℕ) (ha : a ∈ A) : 0 < a := (mem_Ioc.mp (src ha)).1
+  have witness (a : ℕ) (ha : a ∈ A) :
+      ∃ D ⊆ P.filter (· ∣ a/profile a), ∃ p ∈ D,
+        1+σ < core (profile a)+D.sum z ∧ D.card ≤ R ∧
+        (D.prod id)^2 ≤ (M/profile a)*p ∧
+        (D.prod id)^3 ≤ (M/profile a)^2 ∧
+        profile a*D.prod id ∣ a ∧
+        ∃ E ⊆ Q, E.card ≤ r ∧ E.prod id = a/(profile a*D.prod id) := by
+    obtain ⟨hs,su,whole,rank,sigRank,over⟩ := bad a ha
+    exact slow_low_rank_source_anchor P Q M a (profile a) R r z (core (profile a)) σ
+      (prof a (pos a ha)).1 (prof a (pos a ha)).2.1 (src ha) pq qr
+      (fun p hp => (price p hp).2) su sp whole rank sigRank over
+  let anchor := fun a : ℕ => if ha : a ∈ A then Classical.choose (witness a ha) else ∅
+  let root := fun a : ℕ => if ha : a ∈ A then
+    Classical.choose (Classical.choose_spec (witness a ha)).2 else 0
+  have data (a : ℕ) (ha : a ∈ A) :
+      anchor a ⊆ P.filter (· ∣ a/profile a) ∧ root a ∈ anchor a ∧
+      1+σ < core (profile a)+(anchor a).sum z ∧ (anchor a).card ≤ R ∧
+      ((anchor a).prod id)^2 ≤ (M/profile a)*root a ∧
+      ((anchor a).prod id)^3 ≤ (M/profile a)^2 ∧
+      profile a*(anchor a).prod id ∣ a ∧
+      ∃ E ⊆ Q, E.card ≤ r ∧ E.prod id = a/(profile a*(anchor a).prod id) := by
+    have d := Classical.choose_spec (witness a ha)
+    have e := Classical.choose_spec d.2
+    simpa only [anchor,root,dif_pos ha] using
+      (show _ ∧ _ from ⟨d.1,e⟩)
+  let tail := fun a => (anchor a).erase (root a)
+  let u := fun a => (tail a).prod id
+  let key := fun a => (profile a,root a)
+  let T := fun e : ℕ×ℕ => Real.sqrt ((M:ℝ)/(e.1*e.2:ℕ))
+  have asub (a : ℕ) (ha : a ∈ A) : anchor a ⊆ P :=
+    (data a ha).1.trans (filter_subset _ _)
+  have rp' (a : ℕ) (ha : a ∈ A) : root a ∈ P :=
+    asub a ha (data a ha).2.1
+  have prodEq (a : ℕ) (ha : a ∈ A) :
+      (anchor a).prod id = root a*u a := by
+    have e := prod_erase_mul (anchor a) id (data a ha).2.1
+    simpa only [id_eq,u,tail,mul_comm] using e.symm
+  have upos (a : ℕ) (ha : a ∈ A) : 0 < u a :=
+    prod_pos fun p hp => (qr p (pq (asub a ha (mem_of_mem_erase hp)))).pos
+  have tsq (a : ℕ) (ha : a ∈ A) : (T (key a))^2 = (M:ℝ)/(profile a*root a:ℕ) := by
+    dsimp [T,key]
+    exact Real.sq_sqrt (by positivity)
+  have tpos (a : ℕ) (ha : a ∈ A) : 0 < T (key a) := by
+    dsimp [T,key]
+    apply Real.sqrt_pos.2
+    have hp : (0:ℝ) < profile a := by exact_mod_cast (prof a (pos a ha)).1
+    have pr : (0:ℝ) < root a := by exact_mod_cast (qr _ (pq (rp' a ha))).pos
+    have mr : (0:ℝ) < M := by exact_mod_cast (show 0 < M by omega)
+    positivity
+  have geom (a : ℕ) (ha : a ∈ A) :
+      (u a:ℝ) ≤ T (key a) ∧
+      Real.exp (L/13)*(U:ℝ) ≤ T (key a) ∧
+      Real.exp (4200*Real.log (U:ℝ)) ≤ (M:ℝ)/(profile a*(root a*u a):ℕ) ∧
+      Real.exp (L/6) ≤ (M:ℝ)/(profile a*(root a*u a):ℕ) := by
+    obtain ⟨ds,pd,sat,dc,sq,cube,div,cof⟩ := data a ha
+    have hp := (prof a (pos a ha)).1
+    have pr := (qr _ (pq (rp' a ha))).pos
+    have dp : 0 < (anchor a).prod id := prod_pos fun q hq => (qr q (pq (asub a ha hq))).pos
+    have pd' : root a ≤ (anchor a).prod id := Nat.le_of_dvd dp (dvd_prod_of_mem id pd)
+    have hr : (0:ℝ) < profile a := by exact_mod_cast hp
+    have prR : (0:ℝ) < root a := by exact_mod_cast pr
+    have ur : (0:ℝ) < u a := by exact_mod_cast upos a ha
+    have nl : ((M/profile a:ℕ):ℝ) ≤ (M:ℝ)/profile a := by
+      apply (le_div_iff₀ hr).mpr
+      exact_mod_cast Nat.div_mul_le_self M (profile a)
+    have cub : (((anchor a).prod id:ℕ):ℝ)^3 ≤ ((M:ℝ)/profile a)^2 := by
+      have h : (((anchor a).prod id:ℕ):ℝ)^3 ≤ ((M/profile a:ℕ):ℝ)^2 := by exact_mod_cast cube
+      exact h.trans (pow_le_pow_left₀ (by positivity) nl 2)
+    have sq' : (((anchor a).prod id:ℕ):ℝ)^2 ≤ ((M:ℝ)/profile a)*(root a:ℝ) := by
+      have h : (((anchor a).prod id:ℕ):ℝ)^2 ≤ ((M/profile a:ℕ):ℝ)*(root a:ℝ) := by exact_mod_cast sq
+      exact h.trans (mul_le_mul_of_nonneg_right nl prR.le)
+    have eqR : (((anchor a).prod id:ℕ):ℝ) = (root a:ℝ)*(u a:ℝ) := by exact_mod_cast prodEq a ha
+    have tEq : (T (key a))^2 = ((M:ℝ)/profile a)/(root a:ℝ) := by
+      rw [tsq a ha]
+      push_cast
+      rw [div_div]
+    have te := (eq_div_iff prR.ne').mp tEq
+    have sqU : (u a:ℝ)^2 ≤ (T (key a))^2 := by
+      apply (mul_le_mul_right (show 0 < (root a:ℝ)^2 by positivity)).mp
+      calc
+        _ = (((anchor a).prod id:ℕ):ℝ)^2 := by rw [eqR]; ring
+        _ ≤ ((M:ℝ)/profile a)*(root a:ℝ) := sq'
+        _ = _ := by rw [← te]; ring
+    have ub : (u a:ℝ) ≤ T (key a) := by
+      by_contra! h
+      have hh := mul_pos (sub_pos.mpr h) (add_pos ur (tpos a ha))
+      nlinarith only [sqU,hh]
+    have scale := slow_low_rank_quotient_scales M (profile a) U (root a) ((anchor a).prod id)
+      x (T (key a)) mp hp (by omega) pr pd' (bad a ha).1 x31 (tpos a ha)
+      upper cub (tsq a ha)
+    have len := slow_low_rank_cube_quotient M (profile a) ((anchor a).prod id) mp hp dp (bad a ha).1 cub
+    rw [prodEq a ha] at scale len
+    exact ⟨ub,scale.1,scale.2,len⟩
+  let G := A.image key
+  let rows := fun e => A.filter (fun a => key a=e)
+  let F := fun e => (rows e).image u
+  let cells := fun e v => (rows e).filter (fun a => u a=v)
+  let active := fun b => P.filter (· ∣ b)
+  have groups (e : ℕ×ℕ) (he : e ∈ G) :
+      0 < e.1 ∧ e.2.Prime ∧ U < e.2 ∧ θ ≤ z e.2 ∧
+      (T e)^2 = (M:ℝ)/(e.1*e.2:ℕ) ∧ Real.exp (L/13)*(U:ℝ) ≤ T e := by
+    obtain ⟨a,ha,rfl⟩ := mem_image.mp he
+    exact ⟨(prof a (pos a ha)).1,qr _ (pq (rp' a ha)),pu _ (rp' a ha),
+      (price _ (rp' a ha)).1,tsq a ha,(geom a ha).2.1⟩
+  have us (e : ℕ×ℕ) (he : e ∈ G) (v : ℕ) (hv : v ∈ F e) :
+      0 < v ∧ (v:ℝ) ≤ T e := by
+    obtain ⟨a,ha,rfl⟩ := mem_image.mp hv
+    obtain ⟨ha',eq⟩ := mem_filter.mp ha
+    rw [← eq]
+    exact ⟨upos a ha',(geom a ha').1⟩
+  have fac (e : ℕ×ℕ) (he : e ∈ G) (v : ℕ) (hv : v ∈ F e) :
+      ∃ D : Finset ℕ, D ⊆ P ∧ D.card ≤ R ∧ D.prod id=v := by
+    obtain ⟨a,ha,rfl⟩ := mem_image.mp hv
+    obtain ⟨ha',eq⟩ := mem_filter.mp ha
+    exact ⟨tail a,(erase_subset _ _).trans (asub a ha'),
+      (card_le_card (erase_subset _ _)).trans (data a ha').2.2.2.1,rfl⟩
+  have length (e : ℕ×ℕ) (he : e ∈ G) (v : ℕ) (hv : v ∈ F e) :
+      Real.exp (4200*Real.log (U:ℝ)) ≤ (M:ℝ)/(e.1*(e.2*v):ℕ) ∧
+      Real.exp (L/6) ≤ (M:ℝ)/(e.1*(e.2*v):ℕ) := by
+    obtain ⟨a,ha,rfl⟩ := mem_image.mp hv
+    obtain ⟨ha',eq⟩ := mem_filter.mp ha
+    rw [← eq]
+    exact (geom a ha').2.2
+  have cutoff (e : ℕ×ℕ) (he : e ∈ G) (v : ℕ) (hv : v ∈ F e) :
+      (B:ℝ) ≤ β*((M:ℝ)/(e.1*(e.2*v):ℕ)) :=
+    (slow_low_rank_integer_cutoffs L ((M:ℝ)/(e.1*(e.2*v):ℕ)) r rr roomr
+      (length e he v hv).2).2.2.2
+  have cover (e : ℕ×ℕ) (he : e ∈ G) : rows e ⊆ (F e).biUnion (cells e) := by
+    intro a ha
+    exact mem_biUnion.mpr ⟨u a,mem_image.mpr ⟨a,ha,rfl⟩,mem_filter.mpr ⟨ha,rfl⟩⟩
+  have assigned (e : ℕ×ℕ) (he : e ∈ G) (v : ℕ) (hv : v ∈ F e)
+      (a : ℕ) (ha : a ∈ cells e v) :
+      e.1*(e.2*v) ∣ a ∧ ∃ D : Finset ℕ,
+        D ⊆ Q ∧ D.card ≤ r ∧ D.prod id = a/(e.1*(e.2*v)) := by
+    obtain ⟨ha,eqv⟩ := mem_filter.mp ha
+    obtain ⟨ha',eqe⟩ := mem_filter.mp ha
+    rw [← eqe,← eqv]
+    change profile a*(root a*u a) ∣ a ∧ _
+    rw [← prodEq a ha']
+    exact (data a ha').2.2.2.2.2.2
+  have bank (e : ℕ×ℕ) (he : e ∈ G) (v : ℕ) (hv : v ∈ F e)
+      (b : ℕ) (hb : b ∈ window s M) (bd : e.1*(e.2*v) ∣ b)
+      (clean : ∀ q ∈ primesTo U, ¬q ∣ b/e.1) :
+      b ∈ I ∧ profile b=e.1 ∧ e.2 ∈ active b ∧ 1+σ ≤ Y b := by
+    obtain ⟨a,ha,rfl⟩ := mem_image.mp hv
+    obtain ⟨ha',eq⟩ := mem_filter.mp ha
+    rw [← eq] at bd clean ⊢
+    change profile a*(root a*u a) ∣ b at bd
+    rw [← prodEq a ha'] at bd
+    have bp : 0 < b := (Nat.zero_le s).trans_lt (mem_Ioc.mp hb).1
+    have hd : profile a ∣ b := (dvd_mul_right _ _).trans bd
+    obtain ⟨h,hprop,unique⟩ := slow_exact_profile_partition U b bp
+    have eqh : profile b=profile a :=
+      (unique _ (prof b bp)).trans (unique _
+        ⟨(prof a (pos a ha')).1,hd,(prof a (pos a ha')).2.2.1,clean⟩).symm
+    have incl : anchor a ⊆ active b := by
+      intro q hq
+      exact mem_filter.mpr ⟨asub a ha' hq,
+        (dvd_prod_of_mem id hq).trans ((dvd_mul_left _ _).trans bd)⟩
+    have le : (anchor a).sum z ≤ (active b).sum z :=
+      sum_le_sum_of_subset_of_nonneg incl (fun q _ _ => zn q)
+    refine ⟨mem_filter.mpr ⟨hb,?_⟩,eqh,incl (data a ha').2.1,?_⟩
+    · rw [eqh]
+      exact (bad a ha').2.1
+    · change 1+σ ≤ core (profile b)+(active b).sum z
+      rw [eqh]
+      linarith only [(data a ha').2.2.1,le]
+  have paid := pay s M U R r B Z P Q I G F rows cells T L β σ θ profile active z Y
+    hu ul rp room (fun q hq => ⟨qr q (pq hq),pu q hq⟩) qr
+    cutData.1 cutData.2.1 (Real.exp_pos _) sp tp groups us fac
+    (fun e he v hv => (length e he v hv).1) cutoff cover
+    (fun e he v hv a ha => src ((mem_filter.mp (mem_filter.mp ha).1).1))
+    assigned zn (fun b _ => le_add_of_nonneg_left (cn (profile b))) bank
+  have all : A ⊆ G.biUnion rows := by
+    intro a ha
+    exact mem_biUnion.mpr ⟨key a,mem_image.mpr ⟨a,ha,rfl⟩,mem_filter.mpr ⟨ha,rfl⟩⟩
+  have card : (A.card:ℝ) ≤ ∑ e ∈ G, ((rows e).card:ℝ) := by
+    exact_mod_cast (card_le_card all).trans (Finset.card_biUnion_le (s := G) (t := rows))
+  have vp : 0 < V := by
+    apply prod_pos
+    intro q hq
+    have q2 : (2:ℝ) ≤ q := by exact_mod_cast (mem_filter.mp hq).2.two_le
+    exact sub_pos.mpr ((div_lt_one (by linarith)).mpr (by linarith))
+  have kp : 0 < K := by
+    have h : 0 < L/(26*(R:ℝ)) := by linarith only [room]
+    dsimp [K]
+    positivity
+  have jp : 0 < J := by dsimp [J]; positivity
+  have ep : 0 < η := by
+    have mn : 0 ≤ reciprocalMass Q := sum_nonneg fun _ _ => by positivity
+    have lz : 0 < Real.log (Z:ℝ) := Real.log_pos (by exact_mod_cast cutData.1)
+    dsimp [η]
+    positivity
+  exact (mul_le_mul_of_nonneg_left card (by positivity)).trans paid
 end
 end Erdos708
