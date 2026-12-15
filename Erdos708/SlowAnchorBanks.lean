@@ -380,5 +380,119 @@ theorem slow_anchor_strip_expansion :
       _ ≤ (C₁*C₂*S)/(4*C₁*C₂) := div_le_div_of_nonneg_right bound (by positivity)
       _ = (1/2:ℝ)^2*S := by field_simp [c₁.ne',c₂.ne'] <;> ring
 
+
+/-- §5 (7): sum actual bank expansions over roots and disjoint profiles,
+charging each target root only once to the actual hinge penalty. -/
+theorem slow_anchor_strip_payment :
+    ∃ C : ℝ, 0 < C ∧ ∀ (s M U G R k : ℕ) (X σ θ : ℝ)
+      (P I : Finset ℕ) (F : Finset (ℕ×ℕ))
+      (D : ℕ×ℕ → Finset (Finset ℕ)) (T : ℕ×ℕ → Finset ℕ)
+      (rows : ℕ×ℕ → Finset ℕ → Finset ℕ) (N profile : ℕ → ℕ)
+      (Q : ℕ → Finset ℕ) (z Z : ℕ → ℝ),
+      2 ≤ U → 20 ≤ Real.log (U:ℝ) →
+      Real.exp (4200*Real.log (U:ℝ)) ≤ G →
+      0 < X → 0 < σ → 0 < θ →
+      (∀ q ∈ P, q.Prime ∧ U < q) →
+      (∀ e ∈ F, 0 < e.1 ∧ 0 < e.2 ∧ e.1*G*N e.1 ≤ M ∧ θ ≤ z e.2) →
+      (∀ e ∈ F, ∀ A ∈ D e, A ⊆ P ∧ A.card ≤ R ∧ e.2 ∈ A ∧
+        (A.prod id)^2 ≤ N e.1*e.2) →
+      (∀ e ∈ F, T e ⊆ (D e).biUnion (rows e)) →
+      (∀ e ∈ F, ∀ A ∈ D e, ∀ a ∈ rows e A,
+        a ∈ window 0 M ∧ e.1*A.prod id ∣ a ∧
+        (∀ q ∈ primesTo U, ¬q ∣ a/e.1) ∧
+        k+1 ≤ (P.filter (· ∣ a/(e.1*A.prod id))).card) →
+      (2:ℝ)^R*Real.exp (reciprocalMass P)*X^12*(reciprocalMass P)^k ≤ k.factorial →
+      (∀ q, 0 ≤ z q) →
+      (∀ v ∈ I, (Q v).sum z ≤ Z v) →
+      (∀ e ∈ F, ∀ A ∈ D e, ∀ v ∈ window s M,
+        e.1*A.prod id ∣ v → (∀ q ∈ primesTo U, ¬q ∣ v/e.1) →
+        v ∈ I ∧ profile v = e.1 ∧ e.2 ∈ Q v ∧ 1+σ ≤ Z v) →
+      (σ/(1+σ))*(X^12/C)*θ*(∑ e ∈ F, ((T e).card:ℝ)) ≤
+        ∑ v ∈ I, max (Z v-1) 0 := by
+  classical
+  obtain ⟨C,cp,expand⟩ := slow_anchor_strip_expansion
+  refine ⟨C,cp,?_⟩
+  intro s M U G R k X σ θ P I F D T rows N profile Q z Z hu ul reserve xp sp tp pr
+    roots fam cover assigned gain zn load bank
+  let banks := fun (e : ℕ×ℕ) (A : Finset ℕ) => (window s M).filter
+    (fun v => e.1*A.prod id ∣ v ∧ ∀ q ∈ primesTo U, ¬q ∣ v/e.1)
+  let Cbank := fun e => (D e).biUnion (banks e)
+  have expansion (e : ℕ×ℕ) (he : e ∈ F) :
+      (X^12/C)*((T e).card:ℝ) ≤ ((Cbank e).card:ℝ) :=
+    expand s M e.1 U G (N e.1) e.2 R k X P (D e) (T e) (rows e)
+      (roots e he).1 (roots e he).2.1 hu ul reserve (roots e he).2.2.1
+      xp pr (fam e he) (cover e he) (assigned e he) gain
+  have info (e : ℕ×ℕ) (he : e ∈ F) (v : ℕ) (hv : v ∈ Cbank e) :
+      v ∈ I ∧ profile v = e.1 ∧ e.2 ∈ Q v ∧ 1+σ ≤ Z v := by
+    obtain ⟨A,hA,hv⟩ := mem_biUnion.mp hv
+    obtain ⟨hw,hd,hq⟩ := mem_filter.mp hv
+    exact bank e he A hA v hw hd hq
+  have paid := anchor_rooted_family_payment F I Cbank T profile Q z Z σ (X^12/C)
+    sp (by positivity) zn (fun e he v hv => (info e he v hv).1)
+    (fun e he v hv => (info e he v hv).2) load expansion
+  have w : θ*(∑ e ∈ F, ((T e).card:ℝ)) ≤
+      ∑ e ∈ F, z e.2*((T e).card:ℝ) := by
+    rw [mul_sum]
+    exact sum_le_sum fun e he => mul_le_mul_of_nonneg_right (roots e he).2.2.2 (Nat.cast_nonneg _)
+  calc
+    _ = (σ/(1+σ)*(X^12/C))*(θ*(∑ e ∈ F, ((T e).card:ℝ))) := by ring
+    _ ≤ _ := (mul_le_mul_of_nonneg_left w (by positivity)).trans paid
+
+
+/-- §5: summation of the full discarded prices in the two dyadic rank
+bands, retaining the powers B^(-5) and ell^(-8) before the strip count. -/
+theorem slow_two_rank_price_sums
+    (J₁ J₂ A₁ A₂ : Finset ℕ) (T₁ T₂ : ℕ → Finset ℕ) (Z : ℕ → ℝ)
+    (B ell n C₁ C₂ W : ℝ)
+    (bp : 1 ≤ B) (ep : 0 < ell) (np : 0 ≤ n)
+    (c₁ : 0 ≤ C₁) (c₂ : 0 ≤ C₂) (wp : 0 ≤ W)
+    (cover₁ : A₁ ⊆ J₁.biUnion T₁) (cover₂ : A₂ ⊆ J₂.biUnion T₂)
+    (rank₁ : ∀ i ∈ J₁, B^12*((T₁ i).card:ℝ) ≤ C₁*n*B^4)
+    (rank₂ : ∀ i ∈ J₂, ell^12*((T₂ i).card:ℝ) ≤ C₂*n*ell^3)
+    (price₁ : ∀ a ∈ A₁, Z a ≤ 1+B^3)
+    (price₂ : ∀ a ∈ A₂, Z a ≤ W*ell) :
+    B^5*(A₁.sum Z) ≤ 2*C₁*n*J₁.card ∧
+    ell^8*(A₂.sum Z) ≤ W*C₂*n*J₂.card := by
+  classical
+  have total (J A : Finset ℕ) (T : ℕ → Finset ℕ) (X L : ℝ)
+      (xn : 0 ≤ X) (cov : A ⊆ J.biUnion T)
+      (rank : ∀ i ∈ J, X^12*((T i).card:ℝ) ≤ L) :
+      X^12*(A.card:ℝ) ≤ L*J.card := by
+    have hc : (A.card:ℝ) ≤ ∑ i ∈ J, ((T i).card:ℝ) := by
+      exact_mod_cast (card_le_card cov).trans (Finset.card_biUnion_le (s := J) (t := T))
+    calc
+      _ ≤ X^12*∑ i ∈ J, ((T i).card:ℝ) :=
+        mul_le_mul_of_nonneg_left hc (pow_nonneg xn _)
+      _ = ∑ i ∈ J, X^12*((T i).card:ℝ) := mul_sum _ _ _
+      _ ≤ ∑ _i ∈ J, L := sum_le_sum rank
+      _ = _ := by rw [sum_const,nsmul_eq_mul,mul_comm]
+  have bc : 0 < B := by linarith
+  have count₁ := total J₁ A₁ T₁ B (C₁*n*B^4) bc.le cover₁ rank₁
+  have count₂ := total J₂ A₂ T₂ ell (C₂*n*ell^3) ep.le cover₂ rank₂
+  have p₁ : A₁.sum Z ≤ 2*B^3*(A₁.card:ℝ) := by
+    have b3 : 1 ≤ B^3 := one_le_pow₀ bp
+    calc
+      _ ≤ ∑ _a ∈ A₁, 2*B^3 := sum_le_sum fun a ha => (price₁ a ha).trans (by linarith)
+      _ = _ := by rw [sum_const,nsmul_eq_mul,mul_comm]
+  have p₂ : A₂.sum Z ≤ W*ell*(A₂.card:ℝ) := by
+    calc
+      _ ≤ ∑ _a ∈ A₂, W*ell := sum_le_sum price₂
+      _ = _ := by rw [sum_const,nsmul_eq_mul,mul_comm]
+  constructor
+  · apply (mul_le_mul_right (by positivity : 0 < B^4)).mp
+    calc
+      _ ≤ (B^5*(2*B^3*(A₁.card:ℝ)))*B^4 :=
+        mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left p₁ (by positivity)) (by positivity)
+      _ = 2*(B^12*(A₁.card:ℝ)) := by ring
+      _ ≤ 2*((C₁*n*B^4)*J₁.card) := mul_le_mul_of_nonneg_left count₁ (by norm_num)
+      _ = _ := by ring
+  · apply (mul_le_mul_right (by positivity : 0 < ell^3)).mp
+    calc
+      _ ≤ (ell^8*(W*ell*(A₂.card:ℝ)))*ell^3 :=
+        mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left p₂ (by positivity)) (by positivity)
+      _ = W*(ell^12*(A₂.card:ℝ)) := by ring
+      _ ≤ W*((C₂*n*ell^3)*J₂.card) := mul_le_mul_of_nonneg_left count₂ wp
+      _ = _ := by ring
+
 end
 end Erdos708

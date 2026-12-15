@@ -12430,5 +12430,26 @@
       "Erdos708.adaptive_family_support_bound"
     ],
     "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_anchor_strip_payment",
+    "lean_file": "Erdos708/SlowAnchorBanks.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§5 (7), total actual hinge payment for a common-root rank strip",
+    "statement": "theorem slow_anchor_strip_payment :\n    ∃ C : ℝ, 0 < C ∧ ∀ (s M U G R k : ℕ) (X σ θ : ℝ)\n      (P I : Finset ℕ) (F : Finset (ℕ×ℕ))\n      (D : ℕ×ℕ → Finset (Finset ℕ)) (T : ℕ×ℕ → Finset ℕ)\n      (rows : ℕ×ℕ → Finset ℕ → Finset ℕ) (N profile : ℕ → ℕ)\n      (Q : ℕ → Finset ℕ) (z Z : ℕ → ℝ),\n      2 ≤ U → 20 ≤ Real.log (U:ℝ) →\n      Real.exp (4200*Real.log (U:ℝ)) ≤ G →\n      0 < X → 0 < σ → 0 < θ →\n      (∀ q ∈ P, q.Prime ∧ U < q) →\n      (∀ e ∈ F, 0 < e.1 ∧ 0 < e.2 ∧ e.1*G*N e.1 ≤ M ∧ θ ≤ z e.2) →\n      (∀ e ∈ F, ∀ A ∈ D e, A ⊆ P ∧ A.card ≤ R ∧ e.2 ∈ A ∧\n        (A.prod id)^2 ≤ N e.1*e.2) →\n      (∀ e ∈ F, T e ⊆ (D e).biUnion (rows e)) →\n      (∀ e ∈ F, ∀ A ∈ D e, ∀ a ∈ rows e A,\n        a ∈ window 0 M ∧ e.1*A.prod id ∣ a ∧\n        (∀ q ∈ primesTo U, ¬q ∣ a/e.1) ∧\n        k+1 ≤ (P.filter (· ∣ a/(e.1*A.prod id))).card) →\n      (2:ℝ)^R*Real.exp (reciprocalMass P)*X^12*(reciprocalMass P)^k ≤ k.factorial →\n      (∀ q, 0 ≤ z q) →\n      (∀ v ∈ I, (Q v).sum z ≤ Z v) →\n      (∀ e ∈ F, ∀ A ∈ D e, ∀ v ∈ window s M,\n        e.1*A.prod id ∣ v → (∀ q ∈ primesTo U, ¬q ∣ v/e.1) →\n        v ∈ I ∧ profile v = e.1 ∧ e.2 ∈ Q v ∧ 1+σ ≤ Z v) →\n      (σ/(1+σ))*(X^12/C)*θ*(∑ e ∈ F, ((T e).card:ℝ)) ≤\n        ∑ v ∈ I, max (Z v-1) 0",
+    "dependencies": [
+      "Erdos708.slow_anchor_strip_expansion",
+      "Erdos708.anchor_rooted_family_payment"
+    ],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_two_rank_price_sums",
+    "lean_file": "Erdos708/SlowAnchorBanks.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§5, summing full discarded prices in both rank scales",
+    "statement": "theorem slow_two_rank_price_sums\n    (J₁ J₂ A₁ A₂ : Finset ℕ) (T₁ T₂ : ℕ → Finset ℕ) (Z : ℕ → ℝ)\n    (B ell n C₁ C₂ W : ℝ)\n    (bp : 1 ≤ B) (ep : 0 < ell) (np : 0 ≤ n)\n    (c₁ : 0 ≤ C₁) (c₂ : 0 ≤ C₂) (wp : 0 ≤ W)\n    (cover₁ : A₁ ⊆ J₁.biUnion T₁) (cover₂ : A₂ ⊆ J₂.biUnion T₂)\n    (rank₁ : ∀ i ∈ J₁, B^12*((T₁ i).card:ℝ) ≤ C₁*n*B^4)\n    (rank₂ : ∀ i ∈ J₂, ell^12*((T₂ i).card:ℝ) ≤ C₂*n*ell^3)\n    (price₁ : ∀ a ∈ A₁, Z a ≤ 1+B^3)\n    (price₂ : ∀ a ∈ A₂, Z a ≤ W*ell) :\n    B^5*(A₁.sum Z) ≤ 2*C₁*n*J₁.card ∧\n    ell^8*(A₂.sum Z) ≤ W*C₂*n*J₂.card",
+    "dependencies": [],
+    "status": "PENDING CI"
   }
 ]
