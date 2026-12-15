@@ -8,6 +8,7 @@ namespace Erdos708
 open Filter
 noncomputable section
 
+set_option maxHeartbeats 2000000 in
 /-- Uniform parameter budgets for the second-maximum argument, §§3–4.
 The independent variable x is log (1+t); L is allowed to vary over the
 entire original range t ≤ 2 log L.  No lower bound on the rate of t is used. -/
@@ -32,8 +33,8 @@ theorem slow_eventual_parameter_budgets :
       (k:ℝ)*(1/P₀) ≤ lam/2 ∧ lam/2 ≤ 1 ∧
       a ≤ (lam/2)^2*κ^2 ∧ 2*((k:ℝ)+1)*κ^2 ≤ 1 ∧
       Real.exp (200*x*(L/B^3)) < P₀ := by
-  have grow : ∀ᶠ x : ℝ in Filter.atTop, (10000:ℝ) ≤ Real.exp x / x ^ (6:ℝ) :=
-    (Real.tendsto_exp_div_rpow_atTop 6).eventually
+  have grow : ∀ᶠ x : ℝ in Filter.atTop, (10000:ℝ) ≤ Real.exp x / x ^ (6:ℕ) :=
+    (Real.tendsto_exp_div_pow_atTop 6).eventually
       (Filter.eventually_ge_atTop (10000:ℝ))
   filter_upwards [grow, Filter.eventually_ge_atTop (10:ℝ)] with x hx x10
   intro L Lp range B t κ k U P₀ lam a M n
@@ -44,7 +45,6 @@ theorem slow_eventual_parameter_budgets :
   have xx : x ≤ x^2 := by nlinarith only [mul_nonneg (show 0 ≤ x-1 by linarith) xp.le]
   have Bp : 0 < B := Real.exp_pos _
   have Bbig : 10000*x^6 ≤ B := by
-    rw [show (6:ℝ) = (6:ℕ) by norm_num, Real.rpow_natCast] at hx
     exact (le_div_iff₀ (by positivity)).mp hx
   have tbig : 1000*x^4 ≤ t := by
     change 1000*x^4 ≤ B-1
@@ -114,12 +114,13 @@ theorem slow_eventual_parameter_budgets :
     nlinarith only [h,tt,sq_nonneg (x^2)]
   have aSmall : a ≤ Real.exp (- (6*x+2)) := by
     apply Real.exp_le_exp.mpr
-    nlinarith only [aExp,xx,x2,x10]
+    rw [neg_div]
+    linarith only [aExp,xx,x2,x10]
   have aLam : a ≤ lam := by
     calc
       a ≤ Real.exp (- (6*x+2)) := aSmall
       _ ≤ Real.exp (-x) := Real.exp_le_exp.mpr (by linarith)
-      _ = lam := by dsimp [lam,B]; rw [Real.exp_neg]; rfl
+      _ = lam := by dsimp [lam,B]; rw [Real.exp_neg,one_div]
   have invP : 1/P₀ ≤ 1/B := by
     apply one_div_le_one_div_of_le Bp
     exact (show B ≤ B^2 by linarith only [Btwo,Bp]).trans Pbig
@@ -139,25 +140,28 @@ theorem slow_eventual_parameter_budgets :
       _ ≤ Real.exp ((k:ℝ)+1)*(1/U) := mul_le_mul_of_nonneg_right h₁ (by positivity)
       _ = Real.exp ((k:ℝ)+1-L/B^3) := by
         dsimp [U]; rw [one_div, ← Real.exp_neg, ← Real.exp_add]; congr 1; ring
-      _ ≤ a := Real.exp_le_exp.mpr (by linarith)
+      _ ≤ a := by
+        apply Real.exp_le_exp.mpr
+        rw [neg_div]
+        linarith only [h₂]
   have tail : (3:ℝ)^(k+1)*a ≤ 1/2 := by
     have h₁ : (3:ℝ) ≤ Real.exp 3 := by linarith [Real.add_one_le_exp (3:ℝ)]
     calc
       _ ≤ (Real.exp 3)^(k+1)*a :=
-        mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (by norm_num) h₁ _) ap.le
+        mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (by norm_num : (0:ℝ) ≤ 3) h₁ (k+1)) ap.le
       _ = Real.exp (3*((k:ℝ)+1)-t/(4*(k:ℝ))) := by
         dsimp [a]; rw [← Real.exp_nat_mul, ← Real.exp_add]; push_cast; ring_nf
-      _ ≤ Real.exp (-1) := Real.exp_le_exp.mpr (by nlinarith only [aExp,khi,x2])
+      _ ≤ Real.exp (-1) := Real.exp_le_exp.mpr (by linarith only [aExp,khi,x2])
       _ ≤ 1/2 := by
         rw [Real.exp_neg]
         change 1/Real.exp 1 ≤ 1/(2:ℝ)
-        exact one_div_le_one_div_of_le (by norm_num) (by linarith [Real.add_one_le_exp (1:ℝ)])
+        exact one_div_le_one_div_of_le (by norm_num) (by linarith only [Real.add_one_le_exp (1:ℝ)])
   have fact : (k.factorial:ℝ) ≤ Real.exp ((k:ℝ)^2) := by
     have h : (k.factorial:ℝ) ≤ (k:ℝ)^k := by exact_mod_cast Nat.factorial_le_pow k
     calc
       _ ≤ (k:ℝ)^k := h
       _ ≤ (Real.exp (k:ℝ))^k :=
-        pow_le_pow_left₀ (by positivity) (by linarith [Real.add_one_le_exp (k:ℝ)]) _
+        pow_le_pow_left₀ kp.le (by linarith only [Real.add_one_le_exp (k:ℝ)]) k
       _ = _ := by rw [← Real.exp_nat_mul]; congr 1; ring
   have source : (k.factorial:ℝ)*(n*(Real.exp 1*8+t)) ≤ M*Real.exp (-t/2) := by
     have e1 : Real.exp 1 ≤ B := Real.exp_le_exp.mpr (by linarith)
@@ -177,7 +181,7 @@ theorem slow_eventual_parameter_budgets :
         change Real.exp ((k:ℝ)^2)*(M*Real.exp (-t)*Real.exp (2*x)) = _
         rw [show (k:ℝ)^2-t+2*x = (k:ℝ)^2+(-t)+2*x by ring, Real.exp_add, Real.exp_add]
         ring
-      _ ≤ _ := mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr (by nlinarith only [ksq,tbig,x4,xx])) Mp.le
+      _ ≤ _ := mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr (by linarith only [ksq,tbig,x4,xx,x2])) Mp.le
   have floorTerm (j : ℕ) (hj : (j:ℝ) ≤ 3*x^2) : P₀^j ≤ M*Real.exp (-t/2) := by
     have h : (j:ℝ)*(L*κ/4) ≤ 3*L/4 := by
       change (j:ℝ)*(L*(1/x^2)/4) ≤ 3*L/4
@@ -191,15 +195,18 @@ theorem slow_eventual_parameter_budgets :
       linarith only [hh,Btwo]
     calc
       _ = Real.exp ((j:ℝ)*(L*κ/4)) := by dsimp [P₀]; rw [← Real.exp_nat_mul]
-      _ ≤ Real.exp (L-t/2) := Real.exp_le_exp.mpr (by linarith)
+      _ ≤ Real.exp (L-t/2) := Real.exp_le_exp.mpr (h.trans (by linarith only [hL]))
       _ = _ := by dsimp [M]; rw [← Real.exp_add]; congr 1; ring
   have aPower : a^k = Real.exp (-t/4) := by
     dsimp [a]; rw [← Real.exp_nat_mul]; congr 1; field_simp [ne_of_gt kp] <;> ring
   have budget : (k.factorial:ℝ)*(n*(Real.exp 1*8+t))+P₀^k+P₀^(k+1) < M*a^k/2 := by
-    have j₁ := floorTerm k (by linarith)
+    have j₁ := floorTerm k (by linarith only [khi])
     have j₂ := floorTerm (k+1) (by push_cast; exact khi)
     have h : 6*Real.exp (-t/2) < Real.exp (-t/4) := by
-      have h₁ : 6 < Real.exp (t/4) := by nlinarith only [Real.add_one_le_exp (t/4),tbig,x4,x2]
+      have h₁ : 6 < Real.exp (t/4) := by
+        calc
+          6 < t/4+1 := by linarith only [tbig,x4,x2]
+          _ ≤ Real.exp (t/4) := by linarith only [Real.add_one_le_exp (t/4)]
       calc
         _ < Real.exp (t/4)*Real.exp (-t/2) := mul_lt_mul_of_pos_right h₁ (Real.exp_pos _)
         _ = _ := by rw [← Real.exp_add]; congr 1; ring
@@ -241,7 +248,6 @@ theorem slow_eventual_parameter_budgets :
       have h : 2 ≤ Real.exp 1 := by linarith [Real.add_one_le_exp (1:ℝ)]
       have hh := pow_le_pow_left₀ (by norm_num : (0:ℝ) ≤ 2) h 2
       rw [← Real.exp_nat_mul] at hh
-      norm_num at hh ⊢
       simpa using hh
     have den : 4*B^2*x^4 ≤ Real.exp (6*x+2) := by
       calc
