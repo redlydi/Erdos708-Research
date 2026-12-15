@@ -291,5 +291,94 @@ theorem slow_rank_strip_reserved_anchor (δ A : ℝ) (dp : 0 < δ) (du : δ ≤ 
   intro p hp
   exact ⟨(root p hp).1,(root p hp).2.trans (Nat.mul_le_mul_right p prodLeft)⟩
 
+
+/-- §5 (7): actual assigned rows in one common-root rank strip expand
+into the union of the exact-profile target banks by the factorial gain.
+No first/second moment or multiplicity estimate is assumed. -/
+theorem slow_anchor_strip_expansion :
+    ∃ C : ℝ, 0 < C ∧ ∀ (s M h U G N p R k : ℕ) (X : ℝ)
+      (P : Finset ℕ) (F : Finset (Finset ℕ))
+      (T : Finset ℕ) (rows : Finset ℕ → Finset ℕ),
+      0 < h → 0 < p → 2 ≤ U → 20 ≤ Real.log (U:ℝ) →
+      Real.exp (4200*Real.log (U:ℝ)) ≤ G → h*G*N ≤ M →
+      0 < X → (∀ q ∈ P, q.Prime ∧ U < q) →
+      (∀ D ∈ F, D ⊆ P ∧ D.card ≤ R ∧ p ∈ D ∧ (D.prod id)^2 ≤ N*p) →
+      T ⊆ F.biUnion rows →
+      (∀ D ∈ F, ∀ a ∈ rows D, a ∈ window 0 M ∧ h*D.prod id ∣ a ∧
+        (∀ q ∈ primesTo U, ¬q ∣ a/h) ∧
+        k+1 ≤ (P.filter (· ∣ a/(h*D.prod id))).card) →
+      (2:ℝ)^R*Real.exp (reciprocalMass P)*X^12*(reciprocalMass P)^k ≤ k.factorial →
+      let banks := fun D : Finset ℕ => (window s M).filter
+        (fun v => h*D.prod id ∣ v ∧ ∀ q ∈ primesTo U, ¬q ∣ v/h)
+      X^12/C*(T.card:ℝ) ≤ ((F.biUnion banks).card:ℝ) := by
+  classical
+  obtain ⟨C₁,c₁,mult⟩ := slow_anchor_actual_multiplicity
+  obtain ⟨C₂,c₂,moment⟩ := slow_anchor_actual_moments
+  refine ⟨4*C₁*C₂,by positivity,?_⟩
+  intro s M h U G N p R k X P F T rows hp pp hu ul reserve capacity xp pr fam cover assigned gain banks
+  let V := ∏ q ∈ primesTo U, (1-1/(q:ℝ))
+  let H := (M:ℝ)/h
+  let μ := reciprocalMass P
+  let S := H*V*∑ D ∈ F, 1/((D.prod id:ℕ):ℝ)
+  let g := (2:ℝ)^R*Real.exp μ
+  let b := μ^k/(k.factorial:ℝ)
+  let K := C₂*g
+  have vn : 0 ≤ V := by
+    apply prod_nonneg
+    intro q hq
+    have r : (2:ℝ) ≤ q := by exact_mod_cast (mem_filter.mp hq).2.two_le
+    exact sub_nonneg.mpr ((div_le_one (by linarith)).mpr (by linarith))
+  have mn : 0 ≤ μ := sum_nonneg fun _ _ => by positivity
+  have sn : 0 ≤ S := mul_nonneg (mul_nonneg (by dsimp [H]; positivity) vn)
+    (sum_nonneg fun _ _ => by positivity)
+  have bn : 0 ≤ b := by dsimp [b]; positivity
+  have kp : 0 < K := by dsimp [K,g]; positivity
+  have each (D : Finset ℕ) (hd : D ∈ F) :
+      ((rows D).card:ℝ) ≤ C₁*(H*V*(1/((D.prod id:ℕ):ℝ)))*b := by
+    have dp : 0 < D.prod id := prod_pos fun q hq => (pr q ((fam D hd).1 hq)).1.pos
+    have e := mult M U h (D.prod id) k (rows D) P hu hp dp pr (assigned D hd)
+    refine e.trans_eq ?_
+    dsimp [H,V,μ,b]
+    push_cast
+    ring
+  have tc : (T.card:ℝ) ≤ ∑ D ∈ F, ((rows D).card:ℝ) := by
+    exact_mod_cast (card_le_card cover).trans (Finset.card_biUnion_le (s := F) (t := rows))
+  have mass : (T.card:ℝ) ≤ C₁*S*b := by
+    refine tc.trans ((sum_le_sum each).trans_eq ?_)
+    simp only [S,mul_sum,sum_mul]
+    apply sum_congr rfl
+    intro D hd
+    ring
+  have moments : S/2 ≤ ∑ D ∈ F, ((banks D).card:ℝ) ∧
+      (∑ D ∈ F, ∑ E ∈ F, ((banks D ∩ banks E).card:ℝ)) ≤ K*S := by
+    have e := moment s M h U G N p R P F hp pp hu ul reserve capacity pr fam
+    simpa only [K,g,mul_assoc] using e
+  have gg : X^12*g*b ≤ 1 := by
+    dsimp [b]
+    rw [← mul_div_assoc]
+    apply (div_le_iff₀ (by positivity : 0 < (k.factorial:ℝ))).mpr
+    simpa only [one_mul,g,μ,mul_assoc,mul_left_comm,mul_comm] using gain
+  have bound : X^12*K*(T.card:ℝ) ≤ C₁*C₂*S := by
+    calc
+      _ ≤ X^12*K*(C₁*S*b) := mul_le_mul_of_nonneg_left mass (by positivity)
+      _ = (C₁*C₂*S)*(X^12*g*b) := by dsimp [K]; ring
+      _ ≤ (C₁*C₂*S)*1 := mul_le_mul_of_nonneg_left gg (by positivity)
+      _ = _ := mul_one _
+  by_cases sz : S = 0
+  · have zero : (T.card:ℝ) = 0 := by
+      rw [sz,mul_zero,zero_mul] at mass
+      exact le_antisymm mass (Nat.cast_nonneg _)
+    rw [zero,mul_zero]
+    positivity
+  · have spos : 0 < S := lt_of_le_of_ne sn (Ne.symm sz)
+    have support := adaptive_family_support_bound F banks S (1/2) K
+      spos (by norm_num) kp (by simpa only [div_eq_mul_inv,mul_comm,one_mul] using moments.1) moments.2
+    refine le_trans ?_ support
+    apply (le_div_iff₀ kp).mpr
+    calc
+      _ = (X^12*K*(T.card:ℝ))/(4*C₁*C₂) := by ring
+      _ ≤ (C₁*C₂*S)/(4*C₁*C₂) := div_le_div_of_nonneg_right bound (by positivity)
+      _ = (1/2:ℝ)^2*S := by field_simp [c₁.ne',c₂.ne'] <;> ring
+
 end
 end Erdos708

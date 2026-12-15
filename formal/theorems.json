@@ -12417,5 +12417,18 @@
       "Erdos708.slow_pruned_anchor"
     ],
     "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_anchor_strip_expansion",
+    "lean_file": "Erdos708/SlowAnchorBanks.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§5 (7), actual source multiplicity and target moment expansion in both factorial rank strips",
+    "statement": "theorem slow_anchor_strip_expansion :\n    ∃ C : ℝ, 0 < C ∧ ∀ (s M h U G N p R k : ℕ) (X : ℝ)\n      (P : Finset ℕ) (F : Finset (Finset ℕ))\n      (T : Finset ℕ) (rows : Finset ℕ → Finset ℕ),\n      0 < h → 0 < p → 2 ≤ U → 20 ≤ Real.log (U:ℝ) →\n      Real.exp (4200*Real.log (U:ℝ)) ≤ G → h*G*N ≤ M →\n      0 < X → (∀ q ∈ P, q.Prime ∧ U < q) →\n      (∀ D ∈ F, D ⊆ P ∧ D.card ≤ R ∧ p ∈ D ∧ (D.prod id)^2 ≤ N*p) →\n      T ⊆ F.biUnion rows →\n      (∀ D ∈ F, ∀ a ∈ rows D, a ∈ window 0 M ∧ h*D.prod id ∣ a ∧\n        (∀ q ∈ primesTo U, ¬q ∣ a/h) ∧\n        k+1 ≤ (P.filter (· ∣ a/(h*D.prod id))).card) →\n      (2:ℝ)^R*Real.exp (reciprocalMass P)*X^12*(reciprocalMass P)^k ≤ k.factorial →\n      let banks := fun D : Finset ℕ => (window s M).filter\n        (fun v => h*D.prod id ∣ v ∧ ∀ q ∈ primesTo U, ¬q ∣ v/h)\n      X^12/C*(T.card:ℝ) ≤ ((F.biUnion banks).card:ℝ)",
+    "dependencies": [
+      "Erdos708.slow_anchor_actual_multiplicity",
+      "Erdos708.slow_anchor_actual_moments",
+      "Erdos708.adaptive_family_support_bound"
+    ],
+    "status": "PENDING CI"
   }
 ]
