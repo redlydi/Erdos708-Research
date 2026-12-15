@@ -882,7 +882,9 @@ theorem slow_low_rank_error_envelope
     linarith only [Real.add_one_le_exp (L/12)]
   have kV : K/V ≤ 364*(R:ℝ)*Real.exp μP*D := by
     calc
-      _ = (364*(R:ℝ)*Real.exp μP/L)*(1/V) := by dsimp [K]; ring
+      _ = (364*(R:ℝ)*Real.exp μP/L)*(1/V) := by
+        dsimp [K]
+        field_simp [lp.ne',vp.ne',rR.ne'] <;> ring
       _ ≤ (364*(R:ℝ)*Real.exp μP/L)*(D*L/B^3) :=
         mul_le_mul_of_nonneg_left mertens (by positivity)
       _ = (364*(R:ℝ)*Real.exp μP*D)/B^3 := by

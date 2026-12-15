@@ -3648,21 +3648,24 @@ theorem slow_retained_external_factorization
         have pu' : p ∈ primesTo U := mem_filter.mpr ⟨mem_range.mpr (by omega),pp⟩
         exact clean p pu' pd
       exact ⟨⟨mem_filter.mpr ⟨mem_range.mpr (by omega),pp⟩,pu⟩,pd⟩
-  rw [eq,← Nat.factorization_prod_pow_eq_self ap.ne']
-  apply prod_congr rfl
-  intro p hq
-  obtain ⟨pp,pd,_⟩ := Nat.mem_primeFactors.mp hq
-  have pm : p ≤ M := (Nat.le_of_dvd ap pd).trans leM
-  have pu : U < p := by
-    by_contra! h
-    exact clean p (mem_filter.mpr ⟨mem_range.mpr (by omega),pp⟩) pd
-  have lower : 1 ≤ (a/h).factorization p :=
-    (pp.pow_dvd_iff_le_factorization ap.ne').mp (by simpa using pd)
-  have upper : (a/h).factorization p < 2 := by
-    by_contra! h
-    exact sqfree p (mem_filter.mpr ⟨mem_range.mpr (by omega),pp⟩) pu
-      (((pp.pow_dvd_iff_le_factorization ap.ne').mpr h).trans divA)
-  rw [show (a/h).factorization p = 1 by omega,pow_one,id_eq]
+  rw [eq]
+  calc
+    (a/h).primeFactors.prod id = (a/h).primeFactors.prod (fun p => p^(a/h).factorization p) := by
+      apply prod_congr rfl
+      intro p hq
+      obtain ⟨pp,pd,_⟩ := Nat.mem_primeFactors.mp hq
+      have pm : p ≤ M := (Nat.le_of_dvd ap pd).trans leM
+      have pu : U < p := by
+        by_contra! h
+        exact clean p (mem_filter.mpr ⟨mem_range.mpr (by omega),pp⟩) pd
+      have lower : 1 ≤ (a/h).factorization p :=
+        (pp.pow_dvd_iff_le_factorization ap.ne').mp (by simpa using pd)
+      have upper : (a/h).factorization p < 2 := by
+        by_contra! h
+        exact sqfree p (mem_filter.mpr ⟨mem_range.mpr (by omega),pp⟩) pu
+          (((pp.pow_dvd_iff_le_factorization ap.ne').mpr h).trans divA)
+      rw [show (a/h).factorization p = 1 by omega,pow_one,id_eq]
+    _ = a/h := Nat.factorization_prod_pow_eq_self ap.ne'
 
 /-- §6 (9): the rank gap gives the reserved insignificant product, without imposing a rank condition on the target. -/
 theorem slow_insignificant_reserve
