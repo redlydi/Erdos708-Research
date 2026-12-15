@@ -156,7 +156,7 @@ theorem slow_actual_low_rank_cofactor_count
       intro v hv
       obtain ⟨a,ha,rfl⟩ := mem_image.mp hv
       obtain ⟨aa,ab⟩ := mem_filter.mp ha
-      exact mem_Ioc.mpr ⟨pos a aa,ab⟩
+      exact mem_Ioc.mpr ⟨pos a aa,by simpa using ab⟩
     have hc := card_le_card inc
     rw [card_image_of_injOn (fun a ha b hb eq =>
       inj (mem_filter.mp ha).1 (mem_filter.mp hb).1 eq)] at hc
@@ -171,17 +171,17 @@ theorem slow_actual_low_rank_cofactor_count
     have dat := spec a aa
     have b1 : 1 ≤ B := (Nat.one_le_pow _ _ (by omega : 0 < Z)).trans cut
     have ne : (D a).Nonempty := by
-      by_contra! empty
-      have eq := not_nonempty_iff_eq_empty.mp empty
+      by_contra hn
+      have eq := not_nonempty_iff_eq_empty.mp hn
       rw [eq,prod_empty] at dat
       omega
     refine ⟨ne,?_⟩
     intro hn
-    by_contra! small
+    by_contra! hs
     have le : (D a).prod id ≤ Z^(D a).card := by
       rw [← prod_const]
       exact prod_le_prod (fun _ _ => Nat.zero_le _) (fun q hq =>
-        (le_max' _ q hq).trans small.le)
+        (le_max' _ q hq).trans hs.le)
     have bound := le.trans ((Nat.pow_le_pow_right (by omega : 0 < Z) dat.2.1).trans cut)
     rw [dat.2.2] at bound
     omega
@@ -192,6 +192,7 @@ theorem slow_actual_low_rank_cofactor_count
     have aa := (mem_filter.mp ha).1
     have bb := (mem_filter.mp hb).1
     apply inj aa bb
+    change a/j=b/j
     rw [← (spec a aa).2.2,← (spec b bb).2.2,eq]
   have bd := slow_low_rank_marked_count P Z (M/j) r zp pr F
     (by
@@ -201,7 +202,7 @@ theorem slow_actual_low_rank_cofactor_count
       have dat := spec a aa
       refine ⟨dat.1,(large a ha).1,?_⟩
       rw [dat.2.2]
-      exact Nat.div_le_div_right (mem_Ioc.mp (src aa)).2)
+      exact Nat.div_le_div_right (by simpa using (mem_Ioc.mp (src aa)).2 : a ≤ M))
     (by
       intro E he hn
       obtain ⟨a,ha,rfl⟩ := mem_image.mp he

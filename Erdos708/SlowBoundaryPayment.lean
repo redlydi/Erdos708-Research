@@ -170,7 +170,7 @@ theorem slow_large_rare_increment_payment (A Q : Finset ℕ) (s M h U : ℕ)
     (by simp)
   have es : 5*Real.exp (9/10)*Real.exp (-90*ell) +
       72*Real.exp (1+Real.log 4/Real.log 2-Real.log (Real.log 2)+2/Real.log 2)*reciprocalMass ∅ ≤ 1/2 := by
-    simpa [reciprocalMass] using small
+    simpa [ε,reciprocalMass] using small
   have pay := e es (by
     intro b hb
     have bi : b ∈ I := by simpa [I] using hb
@@ -240,7 +240,7 @@ theorem slow_expanded_saturated_boundary_payment
     simpa only [J,I,mul_one] using e
   have counts (p : ℕ) (hp' : p ∈ P) :
       ((A.filter (p ∣ ·)).card:ℝ) ≤ (1+4*ε)*((I.filter (p ∣ ·)).card:ℝ) := by
-    have e := cmp p (mem_insert_of_mem hp') (A.filter (p ∣ ·)) (filter_subset _ _)
+    have cmpP := cmp p (mem_insert_of_mem hp') (A.filter (p ∣ ·)) (filter_subset _ _)
       (by
         intro a ha
         obtain ⟨aa,pa⟩ := mem_filter.mp ha
@@ -251,10 +251,10 @@ theorem slow_expanded_saturated_boundary_payment
       obtain ⟨raw,forbid⟩ := mem_filter.mp hb
       obtain ⟨bw,dvd,clean⟩ := mem_filter.mp raw
       have d1 : h*e ∣ b := (show h*e ∣ h*(e*p) by
-        rw [← Nat.mul_assoc]; exact dvd_mul_right _ _).trans dvd
+        exact ⟨p, by ring⟩).trans dvd
       have d2 : p ∣ b := (dvd_mul_left p e).trans ((dvd_mul_left _ h).trans dvd)
       exact mem_filter.mpr ⟨mem_filter.mpr ⟨mem_filter.mpr ⟨bw,d1,clean⟩,forbid⟩,d2⟩
-    exact e.trans (mul_le_mul_of_nonneg_left (Nat.cast_le.mpr (card_le_card sub)) factor)
+    exact cmpP.trans (mul_le_mul_of_nonneg_left (Nat.cast_le.mpr (card_le_card sub)) factor)
   let W := fun a : ℕ => c-1+(P.filter (· ∣ a)).sum z
   have expand (S : Finset ℕ) : S.sum W = (S.card:ℝ)*(c-1) +
       ∑ p ∈ P, ((S.filter (p ∣ ·)).card:ℝ)*z p := by

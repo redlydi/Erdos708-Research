@@ -362,9 +362,12 @@
       "Erdos708.slow_rare_actual_multiplicity",
       "Erdos708.slow_actual_rank_strip_count",
       "Erdos708.slow_low_rank_marked_weight",
-      "Erdos708.slow_low_rank_marked_count"
+      "Erdos708.slow_low_rank_marked_count",
+      "Erdos708.slow_actual_ordered_short_banks",
+      "Erdos708.slow_rare_anchor_expansion",
+      "Erdos708.slow_rare_anchor_payment"
     ],
-    "next_goal": "Complete ordered short intersections and boundary label transfer, low-rank moment assembly, rare-profile payment, three-resource final transfer and ordered limits.",
+    "next_goal": "Repair full low-rank moment and cofactor estimates and boundary payment modules; assemble disjoint three-resource transfer and ordered limits.",
     "required_inputs": [],
     "commit": "e9549ed4f433b0fca2ab65bbda41e5925426a75f",
     "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49475748928",

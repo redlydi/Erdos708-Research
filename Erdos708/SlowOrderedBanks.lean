@@ -239,7 +239,7 @@ theorem slow_low_rank_bank_moments :
         exact sum_congr rfl fun v vf => by rw [(spec v vf).2.2]
       rw [eq] at ar
       refine ar.trans ?_
-      gcongr <;> first | exact (spec u uf).2.1 | norm_num
+      gcongr <;> first | exact (spec u uf).2.1 | norm_num | simp [reciprocalMass,one_div]
     calc
       _ ≤ ∑ v ∈ F.filter (fun v => (U:ℝ) ≤ H u v),
           C*(T^2*V)/((u.lcm v:ℕ):ℝ) := by
@@ -257,9 +257,9 @@ theorem slow_low_rank_bank_moments :
     have nn : 0 ≤ short u v := by dsimp [short]; split_ifs <;> positivity
     rcases le_total u v with uv|vu
     · simp only [ordered,if_pos uv]
-      exact le_add_of_nonneg_right (by split_ifs <;> rw [← symShort u v] <;> positivity)
+      exact le_add_of_nonneg_right (by split_ifs <;> first | exact le_rfl | exact (symShort u v) ▸ nn)
     · simp only [ordered,if_pos vu,← symShort u v]
-      exact le_add_of_nonneg_left (by split_ifs <;> positivity)
+      exact le_add_of_nonneg_left (by split_ifs <;> first | exact le_rfl | exact nn)
   have ord := slow_actual_ordered_short_banks s M h U p P F T L (R:ℝ) hp pp pu hu
     (by exact_mod_cast rp) room sqT scale (fun q hq => (pr q hq).1) us rough
     (by intro u uf; obtain ⟨E,es,er,eq⟩ := fac u uf; exact ⟨E,es,by exact_mod_cast er,eq⟩)

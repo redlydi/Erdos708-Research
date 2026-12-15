@@ -12627,7 +12627,14 @@
       "Erdos708.anchor_exact_profile_quotient",
       "Erdos708.slow_ordered_quotient_windows"
     ],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "2debe10d5228894fea128a71f65b03228fcf0df8",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49477150793"
   },
   {
     "id": "Erdos708.slow_boundary_label_payment",
@@ -12663,7 +12670,14 @@
       "Erdos708.slow_anchor_actual_moments",
       "Erdos708.adaptive_family_support_bound"
     ],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "b906eb73bc044eea7fb9e1fddf53d6c2a01b5397",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49478019108"
   },
   {
     "id": "Erdos708.slow_rare_anchor_payment",
@@ -12675,7 +12689,14 @@
       "Erdos708.slow_rare_anchor_expansion",
       "Erdos708.anchor_rooted_family_payment"
     ],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "b906eb73bc044eea7fb9e1fddf53d6c2a01b5397",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49478019108"
   },
   {
     "id": "Erdos708.slow_expanded_saturated_boundary_payment",
