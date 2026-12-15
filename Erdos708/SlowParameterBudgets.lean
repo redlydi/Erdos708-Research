@@ -456,5 +456,105 @@ theorem slow_eventual_parameter_limits (ε C : ℝ) (ep : 0 < ε) (Cp : 0 ≤ C)
     nlinarith only [h3,khi]
   exact ⟨core,cub,cutoff,H,Vfrac,rarity,rare,err⟩
 
+
+/-- §§4, 6, 8: the actual rare-pool and relative sieve errors remain
+vanishing after multiplication by any fixed power of ell = log (1+t).
+This is needed with the improved unsaturated penalty budget O(n ell),
+rather than the initial O(n B) budget. Uniform over the original range. -/
+theorem slow_eventual_weighted_rare_errors (m : ℕ) (ε : ℝ) (ep : 0 < ε) :
+    ∀ᶠ x : ℝ in Filter.atTop, ∀ L : ℝ, 0 < L →
+      Real.exp x-1 ≤ 2*Real.log L →
+      let B := Real.exp x
+      let t := B-1
+      let κ := 1/x^2
+      let k := ⌈2*x^2⌉₊
+      let P₀ := Real.exp (L*κ/4)
+      let lam := 1/B
+      let a := Real.exp (-t/(4*(k:ℝ)))
+      x^m*(2*a+(⌊1/κ^2⌋₊+1 : ℕ)*(lam+1/P₀)) ≤ ε ∧
+        x^m*Real.exp (-90*x) ≤ ε ∧ x^m/B^3 ≤ ε := by
+  have grow : ∀ᶠ x : ℝ in Filter.atTop, 6/ε ≤ Real.exp x/x^(m+4) :=
+    (Real.tendsto_exp_div_pow_atTop (m+4)).eventually
+      (Filter.eventually_ge_atTop (6/ε))
+  filter_upwards [slow_eventual_parameter_budgets,grow,
+    Filter.eventually_ge_atTop (10:ℝ)] with x budget hx x10
+  intro L Lp range B t κ k P₀ lam a
+  have xp : 0 < x := by linarith
+  have x1 : 1 ≤ x := by linarith
+  have x4 : 1 ≤ x^4 := one_le_pow₀ x1
+  have Bp : 0 < B := Real.exp_pos _
+  have B1 : 1 ≤ B := by
+    change 1 ≤ Real.exp x
+    linarith only [Real.add_one_le_exp x,xp]
+  have lp : 0 < lam := by positivity
+  have lu : lam ≤ 1 := (div_le_iff₀ Bp).mpr (by simpa using B1)
+  have kap : 0 < κ := by positivity
+  have kap1 : κ ≤ 1 := by
+    change 1/x^2 ≤ 1
+    exact (div_le_iff₀ (by positivity)).mpr (by nlinarith only [x10,sq_nonneg (x-10)])
+  have k1 : (1:ℝ) ≤ k := by
+    have h : 2*x^2 ≤ (k:ℝ) := Nat.le_ceil _
+    nlinarith only [h,x10,sq_nonneg (x-10)]
+  obtain ⟨_,_,_,_,_,loss,_,sc,_,_⟩ := budget L Lp range
+  have a2 : a ≤ lam^2 := by
+    apply sc.trans
+    have h : (lam/2)^2 ≤ lam^2 :=
+      pow_le_pow_left₀ (by positivity) (by linarith only [lp]) 2
+    have hκ : κ^2 ≤ 1 := by simpa using pow_le_pow_left₀ kap.le kap1 2
+    calc
+      _ ≤ lam^2*1 := mul_le_mul h hκ (by positivity) (by positivity)
+      _ = _ := by ring
+  have a1 : a ≤ lam := a2.trans (by nlinarith only [mul_nonneg lp.le (sub_nonneg.mpr lu)])
+  have invP : 1/P₀ ≤ lam := by
+    calc
+      _ ≤ (k:ℝ)*(1/P₀) := le_mul_of_one_le_left (by positivity) k1
+      _ ≤ lam/2 := loss
+      _ ≤ lam := by linarith only [lp]
+  have floorκ : (⌊1/κ^2⌋₊:ℝ) ≤ x^4 := by
+    apply (Nat.floor_le (by positivity : 0 ≤ 1/κ^2)).trans
+    have eq : 1/κ^2 = x^4 := by dsimp [κ]; field_simp [xp.ne'] <;> ring
+    exact eq.le
+  have rare : 2*a+(⌊1/κ^2⌋₊+1 : ℕ)*(lam+1/P₀) ≤ 6*x^4/B := by
+    push_cast
+    have h := mul_le_mul (show (⌊1/κ^2⌋₊:ℝ)+1 ≤ x^4+1 by linarith only [floorκ])
+      (show lam+1/P₀ ≤ 2*lam by linarith only [invP]) (by positivity) (by positivity)
+    calc
+      _ ≤ 2*lam+(x^4+1)*(2*lam) := by linarith only [a1,h]
+      _ = (2+2*(x^4+1))/B := by dsimp [lam]; ring
+      _ ≤ 6*x^4/B := by
+        apply (div_le_div_iff_of_pos_right Bp).mpr
+        linarith only [x4]
+  have bound : 6*x^(m+4)/B ≤ ε := by
+    have h := (le_div_iff₀ (show 0 < x^(m+4) by positivity)).mp hx
+    apply (div_le_iff₀ Bp).mpr
+    have h' := mul_le_mul_of_nonneg_left h ep.le
+    have eq : ε*((6/ε)*x^(m+4)) = 6*x^(m+4) := by field_simp [ep.ne'] <;> ring
+    rw [eq] at h'
+    exact h'
+  have small : x^m/B ≤ ε := by
+    apply le_trans _ bound
+    rw [pow_add]
+    apply (div_le_div_iff_of_pos_right Bp).mpr
+    have h := mul_le_mul_of_nonneg_left x4 (show 0 ≤ x^m by positivity)
+    nlinarith only [h,show 0 ≤ x^m by positivity]
+  refine ⟨?_,?_,?_⟩
+  · calc
+      _ ≤ x^m*(6*x^4/B) := mul_le_mul_of_nonneg_left rare (by positivity)
+      _ = 6*x^(m+4)/B := by rw [pow_add]; ring
+      _ ≤ ε := bound
+  · have h : Real.exp (-90*x) ≤ 1/B := by
+      change Real.exp (-90*x) ≤ 1/Real.exp x
+      rw [one_div,← Real.exp_neg]
+      exact Real.exp_le_exp.mpr (by linarith only [xp])
+    calc
+      _ ≤ x^m*(1/B) := mul_le_mul_of_nonneg_left h (by positivity)
+      _ = x^m/B := by ring
+      _ ≤ ε := small
+  · have B3 : B ≤ B^3 := by
+      calc
+        B = B^1 := by ring
+        _ ≤ B^3 := pow_le_pow_right₀ B1 (by norm_num)
+    exact (div_le_div_of_nonneg_left (by positivity) Bp B3).trans small
+
 end
 end Erdos708

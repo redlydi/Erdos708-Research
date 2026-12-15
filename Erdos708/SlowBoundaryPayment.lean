@@ -639,7 +639,7 @@ theorem slow_density_restore_boundary
       (1+4*ε)*(∑ b ∈ Iu, max (Y b-1) 0)+ξ*(T.card:ℝ))
     (approx : ∀ a ∈ T, Z a ≤ Y a+δ)
     (lower : ∀ b ∈ Iu, Y b ≤ Z b)
-    (entropy : (∑ b ∈ I, max (Z b-1) 0) ≤ P)
+    (entropy : (∑ b ∈ Iu, max (Z b-1) 0) ≤ P)
     (deleted : (∑ a ∈ A \ D, Z a) ≤ loss) :
     objective A I Z ≤ 2*(A.card:ℝ)+satErr+4*ε*P+(ξ+δ)*(A.card:ℝ)+loss := by
   classical
@@ -659,8 +659,7 @@ theorem slow_density_restore_boundary
     rw [← sum_union tgtDis]
     exact sum_le_sum_of_subset_of_nonneg tgt (fun _ _ _ => le_max_right _ _)
   have pen : (∑ b ∈ Iu, max (Y b-1) 0) ≤ P := by
-    have sn : 0 ≤ ∑ b ∈ Is, max (Z b-1) 0 := sum_nonneg fun _ _ => le_max_right _ _
-    linarith only [lo,target,entropy,sn]
+    exact lo.trans entropy
   have err := mul_le_mul_of_nonneg_left pen (show 0 ≤ 4*ε by positivity)
   have pay : (∑ a ∈ T, Z a)-(∑ b ∈ Iu, max (Z b-1) 0) ≤
       2*(T.card:ℝ)+(ξ+δ)*(T.card:ℝ)+4*ε*P := by
@@ -678,6 +677,75 @@ theorem slow_density_restore_boundary
   unfold objective at restored ⊢
   rw [← src,sum_union srcDis] at restored
   linarith only [restored,deleted,sat,pay,target,cc,ee]
+
+
+/-- §8 (10): all earlier small-rare primes are absent from the divided
+label and fall in the long forbidden-prime range. The label is either
+the base label or a regular prime. Both saturated and unsaturated bank
+length criteria are permitted. -/
+theorem slow_boundary_actual_forbidden_geometry
+    (E P : Finset ℕ) (M h U e d : ℕ) (K : ℝ)
+    (mp : 0 < M) (hp : 0 < h) (up : 0 < U) (kp : 0 ≤ K)
+    (em : e ∈ insert 1 E) (dm : d ∈ insert 1 P)
+    (pr : ∀ q ∈ E, q.Prime ∧ U < q ∧ (q:ℝ) ≤ K ∧ ¬q ∣ h)
+    (reg : ∀ q ∈ P, q.Prime ∧ q ∉ E)
+    (cut : K^3*(U:ℝ)^2 ≤ (M:ℝ)/h)
+    (scale : (U:ℝ)^2 ≤ (M:ℝ)/h)
+    (long0 : e=1 → (M:ℝ)/h ≤ ((M:ℝ)/↑(h*(e*d)))^2)
+    (long1 : e≠1 → (e:ℝ)*U ≤ (M:ℝ)/↑(h*(e*d)) ∨
+      (M:ℝ)/↑(h*e) ≤ ((M:ℝ)/↑(h*(e*d)))^2) :
+    ∀ q ∈ E.filter (fun q => e=1 ∨ q<e),
+      q.Prime ∧ U < q ∧ ¬q ∣ h*(e*d) ∧
+        (q:ℝ) ≤ ((M:ℝ)/↑(h*(e*d)))/U := by
+  classical
+  let N := (M:ℝ)/h
+  let H := (M:ℝ)/↑(h*(e*d))
+  have ep : 0 < e := by
+    rcases mem_insert.mp em with eq|he
+    · simp [eq]
+    · exact (pr e he).1.pos
+  have dp : 0 < d := by
+    rcases mem_insert.mp dm with eq|hd
+    · simp [eq]
+    · exact (reg d hd).1.pos
+  have Hp : 0 < H := by dsimp [H]; positivity
+  have ur : (0:ℝ) < U := by exact_mod_cast up
+  intro q hq
+  obtain ⟨qe,earlier⟩ := mem_filter.mp hq
+  obtain ⟨qp,qu,qk,qh⟩ := pr q qe
+  have qne : ¬q ∣ e := by
+    rcases mem_insert.mp em with eq|ee
+    · simpa only [eq] using qp.not_dvd_one
+    · intro dvd
+      exact (earlier.resolve_left (pr e ee).1.ne_one).ne
+        ((Nat.prime_dvd_prime_iff_eq qp (pr e ee).1).mp dvd)
+  have qnd : ¬q ∣ d := by
+    rcases mem_insert.mp dm with eq|dd
+    · simpa only [eq] using qp.not_dvd_one
+    · intro dvd
+      have eq := (Nat.prime_dvd_prime_iff_eq qp (reg d dd).1).mp dvd
+      exact (reg d dd).2 (eq ▸ qe)
+  refine ⟨qp,qu,?_,?_⟩
+  · intro dvd
+    rcases qp.dvd_mul.mp dvd with a|b
+    · exact qh a
+    · exact (qp.dvd_mul.mp b).elim qne qnd
+  change (q:ℝ) ≤ H/U
+  by_cases e1 : e=1
+  · exact slow_no_rare_boundary N K U H ur kp Hp cut scale (long0 e1) qk
+  · have ee : e ∈ E := (mem_insert.mp em).resolve_left e1
+    have qr : (q:ℝ) ≤ e := by exact_mod_cast (earlier.resolve_left e1).le
+    rcases long1 e1 with room|long
+    · exact (le_div_iff₀ ur).mpr ((mul_le_mul_of_nonneg_right qr ur.le).trans room)
+    · have er : (0:ℝ) < e := by exact_mod_cast ep
+      have ecut : (e:ℝ)^3*(U:ℝ)^2 ≤ N :=
+        (mul_le_mul_of_nonneg_right
+          (pow_le_pow_left₀ er.le (pr e ee).2.2.1 3) (by positivity)).trans cut
+      have eq : N/(e:ℝ) = (M:ℝ)/↑(h*e) := by
+        dsimp [N]
+        push_cast
+        rw [div_div]
+      exact slow_small_rare_quotient N e U H er ur Hp ecut (eq.symm ▸ long) q qr
 
 end
 end Erdos708

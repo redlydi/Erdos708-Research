@@ -12880,9 +12880,32 @@
     "lean_file": "Erdos708/SlowBoundaryPayment.lean",
     "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
     "location": "§8, finite dual assembly and restoration of all deleted source prices",
-    "statement": "theorem slow_density_restore_boundary\n    (A D S T I Is Iu : Finset ℕ) (Z Y : ℕ → ℝ)\n    (ε ξ δ satErr P loss : ℝ)\n    (en : 0 ≤ ε) (xn : 0 ≤ ξ) (dn : 0 ≤ δ)\n    (sub : D ⊆ A) (src : S ∪ T = D) (srcDis : Disjoint S T)\n    (tgt : Is ∪ Iu ⊆ I) (tgtDis : Disjoint Is Iu)\n    (nonneg : ∀ a ∈ D, 0 ≤ Z a)\n    (sat : (∑ a ∈ S, Z a) - (∑ b ∈ Is, max (Z b-1) 0) ≤\n      2*(S.card:ℝ)+satErr)\n    (unsat : (∑ a ∈ T, max (Y a-2) 0) ≤\n      (1+4*ε)*(∑ b ∈ Iu, max (Y b-1) 0)+ξ*(T.card:ℝ))\n    (approx : ∀ a ∈ T, Z a ≤ Y a+δ)\n    (lower : ∀ b ∈ Iu, Y b ≤ Z b)\n    (entropy : (∑ b ∈ I, max (Z b-1) 0) ≤ P)\n    (deleted : (∑ a ∈ A \\ D, Z a) ≤ loss) :\n    objective A I Z ≤ 2*(A.card:ℝ)+satErr+4*ε*P+(ξ+δ)*(A.card:ℝ)+loss",
+    "statement": "theorem slow_density_restore_boundary\n    (A D S T I Is Iu : Finset ℕ) (Z Y : ℕ → ℝ)\n    (ε ξ δ satErr P loss : ℝ)\n    (en : 0 ≤ ε) (xn : 0 ≤ ξ) (dn : 0 ≤ δ)\n    (sub : D ⊆ A) (src : S ∪ T = D) (srcDis : Disjoint S T)\n    (tgt : Is ∪ Iu ⊆ I) (tgtDis : Disjoint Is Iu)\n    (nonneg : ∀ a ∈ D, 0 ≤ Z a)\n    (sat : (∑ a ∈ S, Z a) - (∑ b ∈ Is, max (Z b-1) 0) ≤\n      2*(S.card:ℝ)+satErr)\n    (unsat : (∑ a ∈ T, max (Y a-2) 0) ≤\n      (1+4*ε)*(∑ b ∈ Iu, max (Y b-1) 0)+ξ*(T.card:ℝ))\n    (approx : ∀ a ∈ T, Z a ≤ Y a+δ)\n    (lower : ∀ b ∈ Iu, Y b ≤ Z b)\n    (entropy : (∑ b ∈ Iu, max (Z b-1) 0) ≤ P)\n    (deleted : (∑ a ∈ A \\ D, Z a) ≤ loss) :\n    objective A I Z ≤ 2*(A.card:ℝ)+satErr+4*ε*P+(ξ+δ)*(A.card:ℝ)+loss",
     "dependencies": [
       "Erdos708.objective_le_objective_add_deleted"
+    ],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_boundary_actual_forbidden_geometry",
+    "lean_file": "Erdos708/SlowBoundaryPayment.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§8 (10), actual earlier rare forbidden prime conditions on divided labels",
+    "statement": "theorem slow_boundary_actual_forbidden_geometry\n    (E P : Finset ℕ) (M h U e d : ℕ) (K : ℝ)\n    (mp : 0 < M) (hp : 0 < h) (up : 0 < U) (kp : 0 ≤ K)\n    (em : e ∈ insert 1 E) (dm : d ∈ insert 1 P)\n    (pr : ∀ q ∈ E, q.Prime ∧ U < q ∧ (q:ℝ) ≤ K ∧ ¬q ∣ h)\n    (reg : ∀ q ∈ P, q.Prime ∧ q ∉ E)\n    (cut : K^3*(U:ℝ)^2 ≤ (M:ℝ)/h)\n    (scale : (U:ℝ)^2 ≤ (M:ℝ)/h)\n    (long0 : e=1 → (M:ℝ)/h ≤ ((M:ℝ)/↑(h*(e*d)))^2)\n    (long1 : e≠1 → (e:ℝ)*U ≤ (M:ℝ)/↑(h*(e*d)) ∨\n      (M:ℝ)/↑(h*e) ≤ ((M:ℝ)/↑(h*(e*d)))^2) :\n    ∀ q ∈ E.filter (fun q => e=1 ∨ q<e),\n      q.Prime ∧ U < q ∧ ¬q ∣ h*(e*d) ∧\n        (q:ℝ) ≤ ((M:ℝ)/↑(h*(e*d)))/U",
+    "dependencies": [
+      "Erdos708.slow_no_rare_boundary",
+      "Erdos708.slow_small_rare_quotient"
+    ],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_eventual_weighted_rare_errors",
+    "lean_file": "Erdos708/SlowParameterBudgets.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§§4, 6, 8, uniform polynomially weighted rare and sieve error budgets",
+    "statement": "theorem slow_eventual_weighted_rare_errors (m : ℕ) (ε : ℝ) (ep : 0 < ε) :\n    ∀ᶠ x : ℝ in Filter.atTop, ∀ L : ℝ, 0 < L →\n      Real.exp x-1 ≤ 2*Real.log L →\n      let B := Real.exp x\n      let t := B-1\n      let κ := 1/x^2\n      let k := ⌈2*x^2⌉₊\n      let P₀ := Real.exp (L*κ/4)\n      let lam := 1/B\n      let a := Real.exp (-t/(4*(k:ℝ)))\n      x^m*(2*a+(⌊1/κ^2⌋₊+1 : ℕ)*(lam+1/P₀)) ≤ ε ∧\n        x^m*Real.exp (-90*x) ≤ ε ∧ x^m/B^3 ≤ ε",
+    "dependencies": [
+      "Erdos708.slow_eventual_parameter_budgets"
     ],
     "status": "PENDING CI"
   }
