@@ -765,5 +765,58 @@ theorem slow_low_rank_quotient_scales
       _ ≤ _ := by
         rw [← Real.exp_log (div_pos np dr)]
         exact Real.exp_le_exp.mpr qbound
+
+/-- §6: instantiate both integer cofactor cutoffs with the actual long quotient,
+including the logarithmic denominator and exponentially small floor error. -/
+theorem slow_low_rank_integer_cutoffs (L H : ℝ) (r : ℕ)
+    (rp : 0 < r) (room : 2 ≤ L/(12*(r:ℝ)))
+    (length : Real.exp (L/6) ≤ H) :
+    let B := ⌊Real.exp (L/12)⌋₊
+    let Z := ⌊Real.exp (L/(12*(r:ℝ)))⌋₊
+    1 < Z ∧ Z^r ≤ B ∧ L/(24*(r:ℝ)) ≤ Real.log (Z:ℝ) ∧
+      (B:ℝ) ≤ Real.exp (-L/12)*H := by
+  intro B Z
+  let a := L/(12*(r:ℝ))
+  have rr : 0 < (r:ℝ) := by exact_mod_cast rp
+  have ha : 2 ≤ a := room
+  have ae : Real.exp a = Real.exp (a/2)*Real.exp (a/2) := by
+    rw [← Real.exp_add,show a/2+a/2=a by ring]
+  have e2 : 2 ≤ Real.exp (a/2) := by
+    linarith only [Real.add_one_le_exp (a/2),ha]
+  have e3 : 3 ≤ Real.exp a := by
+    linarith only [Real.add_one_le_exp a,ha]
+  have Z2 : 2 ≤ Z := by
+    dsimp [Z]
+    apply Nat.le_floor
+    change (2:ℝ) ≤ Real.exp a
+    linarith only [e3]
+  have Zp : 0 < (Z:ℝ) := by exact_mod_cast (show 0 < Z by omega)
+  have Zlo : Real.exp (a/2) ≤ (Z:ℝ) := by
+    have hh : Real.exp a < (Z:ℝ)+1 := Nat.lt_floor_add_one _
+    have hprod := mul_le_mul_of_nonneg_right e2 (Real.exp_pos (a/2)).le
+    nlinarith only [hh,ae,hprod,e2]
+  have Zhi : (Z:ℝ) ≤ Real.exp a := Nat.floor_le (Real.exp_pos _).le
+  have ar : (r:ℝ)*a = L/12 := by
+    dsimp [a]
+    field_simp [rr.ne'] <;> ring
+  have powZ : Z^r ≤ B := by
+    dsimp [B]
+    apply Nat.le_floor
+    push_cast
+    calc
+      (Z:ℝ)^r ≤ (Real.exp a)^r := pow_le_pow_left₀ Zp.le Zhi r
+      _ = Real.exp ((r:ℝ)*a) := by rw [← Real.exp_nat_mul]
+      _ = _ := by rw [ar]
+  have logZ : a/2 ≤ Real.log (Z:ℝ) := by
+    have hh := Real.log_le_log (Real.exp_pos (a/2)) Zlo
+    simpa only [Real.log_exp] using hh
+  refine ⟨by omega,powZ,?_,?_⟩
+  · convert logZ using 1 <;> dsimp [a] <;> ring
+  · calc
+      (B:ℝ) ≤ Real.exp (L/12) := Nat.floor_le (Real.exp_pos _).le
+      _ = Real.exp (-L/12)*Real.exp (L/6) := by
+        rw [← Real.exp_add]
+        congr 1 <;> ring
+      _ ≤ _ := mul_le_mul_of_nonneg_left length (Real.exp_pos _).le
 end
 end Erdos708
