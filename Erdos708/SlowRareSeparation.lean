@@ -11,7 +11,7 @@ theorem slow_rare_seeded_anchor (S E : Finset ℕ) (z : ℕ → ℝ)
     (p q N : ℕ) (s σ : ℝ)
     (ps : p ∈ S) (qs : q ∈ S) (pe : p ∈ E) (qe : q ∈ E) (ne : p ≠ q)
     (pos : ∀ i ∈ S, 0 < i) (size : S.prod id ≤ N)
-    (su : s < 1) (sp : 0 < σ) (over : 2+2*σ < s+S.sum z) :
+    (sn : 0 ≤ s) (su : s < 1) (sp : 0 < σ) (over : 2+2*σ < s+S.sum z) :
     ∃ D ⊆ S, ∃ r ∈ D, ∃ e ∈ E, e ∈ S \ D ∧
       1+σ < s+D.sum z ∧ (D.prod id)^2 ≤ N*r := by
   classical
@@ -63,7 +63,7 @@ theorem slow_rare_seeded_anchor (S E : Finset ℕ) (z : ℕ → ℝ)
           · rintro (rfl|rfl)
             · exact ps
             · exact qs
-        refine ⟨{p},{q},by simp [ne],by simpa using eq.symm,by simp,by simp,?_⟩
+        refine ⟨{p},{q},by simp [ne,Ne.symm ne],by simpa using eq.symm,by simp,by simp,?_⟩
         constructor
         · refine ⟨p,by simp,?_⟩
           simp only [prod_singleton,id_eq]
