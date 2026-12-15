@@ -3151,5 +3151,154 @@ theorem slow_two_rank_strips (δ A : ℝ) (dp : 0 < δ) (du : δ ≤ 1) (ap : 0 
       rwa [one_mul,prod_sdiff ds] at h
     exact le_trans (Nat.mul_le_mul_right _ (Nat.mul_le_mul_left _ le)) whole
 
+theorem slow_second_maximum_replacements (G E : Finset ℕ) (z : ℕ → ℝ)
+    (κ lam P₀ σ : ℝ) (M p r : ℕ) (L : List ℕ)
+    (lp : 0 < lam) (pp : 0 < P₀) (root : p ∈ G)
+    (rows : ∀ a ∈ L, a ∈ G ∧ a ≤ r)
+    (pool : ∀ a ∈ G, ∀ D : Finset ℕ, ∃ Q ⊆ E \ D,
+      lam - (D.card:ℝ)*(1/P₀) ≤ reciprocalMass Q ∧
+      reciprocalMass Q ≤ lam+1/P₀ ∧ ∀ q ∈ Q, P₀ < (q:ℝ) ∧ q < a ∧ |z q-z a| ≤ κ^2)
+    (loss : (L.length:ℝ)*(1/P₀) ≤ lam/2)
+    (fit : p*L.prod*r ≤ M)
+    (rounding : ((L.length:ℝ)+1)*κ^2 ≤ σ/2)
+    (over : 1+σ < z p + (L.map z).sum) :
+    ∃ Q ⊆ E, ∃ F : ℕ → Finset (Finset ℕ),
+      (∀ q ∈ Q, P₀ < (q:ℝ) ∧ q < p ∧ ∀ D ∈ F q,
+        D ⊆ E \ {q} ∧ D.card = L.length ∧ (∀ b ∈ D, P₀ < (b:ℝ) ∧ b < r) ∧
+        q*D.prod id*r ≤ M ∧ 1+σ/2 < z q + D.sum z) ∧
+      (lam/2)^(L.length+1) ≤ (L.length.factorial:ℝ) *
+        ∑ q ∈ Q, ∑ D ∈ F q, 1/((q:ℝ)*((D.prod id:ℕ):ℝ)) := by
+  classical
+  let w := fun D : Finset ℕ => 1/((D.prod id:ℕ):ℝ)
+  let F := fun (q : ℕ) (l : List ℕ) => (E.erase q).powerset.filter fun D =>
+    D.card = l.length ∧ (∀ b ∈ D, P₀ < (b:ℝ) ∧ b < r) ∧ D.prod id ≤ l.prod ∧
+      (l.map z).sum ≤ D.sum z + (l.length:ℝ)*κ^2
+  have inside (q : ℕ) (l : List ℕ) (D : Finset ℕ) (h : D ∈ F q l) :
+      D ⊆ E.erase q := mem_powerset.mp (mem_filter.mp h).1
+  have mass (q : ℕ) (l : List ℕ) (len : l.length ≤ L.length)
+      (ok : ∀ a ∈ l, a ∈ G ∧ a ≤ r) :
+      (lam/2)^l.length ≤ (l.length.factorial:ℝ) * ∑ D ∈ F q l, w D := by
+    induction l with
+    | nil =>
+      have h : (∅ : Finset ℕ) ∈ F q [] := by simp [F]
+      have a := single_le_sum (f := w) (fun D _ => by unfold w; positivity) h
+      simpa [w] using a
+    | cons a l ih =>
+      have ha := ok a (by simp)
+      have recBound := ih (by simp at len; omega) (fun b hb => ok b (by simp [hb]))
+      let T := F q l
+      let S := F q (a::l)
+      have step (D : Finset ℕ) (hd : D ∈ T) :
+          lam/2*w D ≤ ∑ W ∈ S, if D ⊆ W then w W else 0 := by
+        obtain ⟨dc,lim,prod,price⟩ := (mem_filter.mp hd).2
+        obtain ⟨R,sub,lower,_,close⟩ := pool a ha.1 (insert q D)
+        have sz : (insert q D).card ≤ L.length := by
+          have b := card_insert_le q D
+          simp only [List.length_cons] at len
+          omega
+        have left : lam/2 ≤ reciprocalMass R := by
+          linarith only [lower,loss,mul_le_mul_of_nonneg_right
+            (show ((insert q D).card:ℝ) ≤ L.length by exact_mod_cast sz) (one_div_pos.mpr pp).le]
+        have fresh (b : ℕ) (hb : b ∈ R) : b ≠ q ∧ b ∉ D := by
+          simpa only [mem_insert,not_or] using (mem_sdiff.mp (sub hb)).2
+        have add (b : ℕ) (hb : b ∈ R) : insert b D ∈ S := by
+          obtain ⟨big,lt,near⟩ := close b hb
+          have bn := (fresh b hb).2
+          refine mem_filter.mpr ⟨mem_powerset.mpr (insert_subset
+            (mem_erase.mpr ⟨(fresh b hb).1,(mem_sdiff.mp (sub hb)).1⟩) (inside q l D hd)),?_,?_,?_,?_⟩
+          · rw [card_insert_of_not_mem bn,dc,List.length_cons]
+          · intro c hc
+            rcases mem_insert.mp hc with e|h
+            · subst c; exact ⟨big,lt.trans_le ha.2⟩
+            · exact lim c h
+          · rw [prod_insert bn,List.prod_cons]
+            exact Nat.mul_le_mul lt.le prod
+          · rw [sum_insert bn,List.map_cons,List.sum_cons,List.length_cons]
+            push_cast
+            linarith only [price,(abs_le.mp near).1]
+        have inj : Set.InjOn (fun b => insert b D) (↑R : Set ℕ) := by
+          intro b hb c _ e
+          change insert b D = insert c D at e
+          have h : b ∈ insert c D := by rw [← e]; exact mem_insert_self _ _
+          exact (mem_insert.mp h).resolve_right (fresh b hb).2
+        calc
+          _ ≤ reciprocalMass R * w D := mul_le_mul_of_nonneg_right left (by unfold w; positivity)
+          _ = ∑ W ∈ R.image (fun b => insert b D), if D ⊆ W then w W else 0 := by
+            unfold reciprocalMass
+            rw [sum_mul,sum_image inj]
+            refine sum_congr rfl fun b hb => ?_
+            rw [if_pos (subset_insert b D)]
+            unfold w
+            rw [prod_insert (fresh b hb).2,Nat.cast_mul]
+            simp only [id_eq,one_div,mul_inv_rev]
+            ring
+          _ ≤ _ := by
+            apply sum_le_sum_of_subset_of_nonneg
+            · intro W hw
+              obtain ⟨b,hb,rfl⟩ := mem_image.mp hw
+              exact add b hb
+            · intro W _ _
+              unfold w
+              split <;> positivity
+      have count (W : Finset ℕ) (hw : W ∈ S) :
+          (∑ D ∈ T, if D ⊆ W then w W else 0) ≤ ((l.length:ℝ)+1)*w W := by
+        have wc : W.card = l.length+1 := (mem_filter.mp hw).2.1
+        have inc : T.filter (fun D => D ⊆ W) ⊆ W.image (fun b => W.erase b) := by
+          intro D hd
+          obtain ⟨ht,dw⟩ := mem_filter.mp hd
+          have dc : D.card = l.length := (mem_filter.mp ht).2.1
+          have ne : (W \ D).Nonempty := card_pos.mp (by rw [card_sdiff dw]; omega)
+          obtain ⟨b,hb⟩ := ne
+          obtain ⟨bw,bd⟩ := mem_sdiff.mp hb
+          refine mem_image.mpr ⟨b,bw,Eq.symm (eq_of_subset_of_card_le ?_ ?_)⟩
+          · exact fun c hc => mem_erase.mpr ⟨fun e => bd (e ▸ hc),dw hc⟩
+          · rw [card_erase_of_mem bw]; omega
+        rw [← sum_filter,sum_const,nsmul_eq_mul]
+        apply mul_le_mul_of_nonneg_right _ (by unfold w; positivity)
+        have c := (card_le_card inc).trans card_image_le
+        rw [wc] at c
+        exact_mod_cast c
+      have total : lam/2 * (∑ D ∈ T, w D) ≤ ((l.length:ℝ)+1)*(∑ W ∈ S, w W) := by
+        rw [mul_sum,mul_sum]
+        apply le_trans (sum_le_sum step)
+        rw [sum_comm]
+        exact sum_le_sum count
+      rw [List.length_cons,pow_succ,Nat.factorial_succ]
+      push_cast
+      calc
+        _ ≤ ((l.length.factorial:ℝ)*(∑ D ∈ T, w D))*(lam/2) :=
+          mul_le_mul_of_nonneg_right recBound (by positivity)
+        _ = (l.length.factorial:ℝ)*(lam/2*(∑ D ∈ T, w D)) := by ring
+        _ ≤ _ := by
+          change _ ≤ _ * (∑ W ∈ S, w W)
+          linarith only [mul_le_mul_of_nonneg_left total (Nat.cast_nonneg (α := ℝ) l.length.factorial)]
+  obtain ⟨Q,sub,low,_,close⟩ := pool p root ∅
+  have qm : lam/2 ≤ reciprocalMass Q := by
+    simp only [card_empty,Nat.cast_zero,zero_mul,sub_zero] at low
+    linarith
+  refine ⟨Q,fun _ h => (mem_sdiff.mp (sub h)).1,fun q => F q L,?_,?_⟩
+  · intro q hq
+    obtain ⟨big,lt,near⟩ := close q hq
+    refine ⟨big,lt,?_⟩
+    intro D hd
+    obtain ⟨dc,lim,prod,price⟩ := (mem_filter.mp hd).2
+    refine ⟨?_,dc,lim,(Nat.mul_le_mul_right r (Nat.mul_le_mul lt.le prod)).trans fit,?_⟩
+    · intro b hb
+      obtain ⟨n,e⟩ := mem_erase.mp (inside q L D hd hb)
+      exact mem_sdiff.mpr ⟨e,by simpa using n⟩
+    · linarith only [over,price,rounding,(abs_le.mp near).1]
+  · rw [pow_succ]
+    apply le_trans (mul_le_mul_of_nonneg_left qm (pow_nonneg (by positivity) L.length))
+    unfold reciprocalMass
+    rw [mul_sum,mul_sum]
+    refine sum_le_sum fun q _ => ?_
+    have h := mul_le_mul_of_nonneg_right (mass q L le_rfl rows) (by positivity : 0 ≤ 1/(q:ℝ))
+    have eq : (∑ D ∈ F q L, 1/((q:ℝ)*((D.prod id:ℕ):ℝ))) =
+        (∑ D ∈ F q L, w D)*(1/(q:ℝ)) := by
+      rw [sum_mul]
+      exact sum_congr rfl fun D _ => by simp [w,one_div,mul_inv_rev]
+    rw [eq,← mul_assoc]
+    exact h
+
 end
 end Erdos708

@@ -12270,5 +12270,14 @@
     ],
     "commit": "436a0f8097c3f682ac83d087478d67569657db05",
     "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49463337672"
+  },
+  {
+    "id": "Erdos708.slow_second_maximum_replacements",
+    "lean_file": "Erdos708/AnalyticFiniteInputs.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§4 (6), distinct replacement sets with a distinguished root, factorial loss and second-maximum room",
+    "statement": "theorem slow_second_maximum_replacements (G E : Finset ℕ) (z : ℕ → ℝ)\n    (κ lam P₀ σ : ℝ) (M p r : ℕ) (L : List ℕ)\n    (lp : 0 < lam) (pp : 0 < P₀) (root : p ∈ G)\n    (rows : ∀ a ∈ L, a ∈ G ∧ a ≤ r)\n    (pool : ∀ a ∈ G, ∀ D : Finset ℕ, ∃ Q ⊆ E \\ D,\n      lam - (D.card:ℝ)*(1/P₀) ≤ reciprocalMass Q ∧\n      reciprocalMass Q ≤ lam+1/P₀ ∧ ∀ q ∈ Q, P₀ < (q:ℝ) ∧ q < a ∧ |z q-z a| ≤ κ^2)\n    (loss : (L.length:ℝ)*(1/P₀) ≤ lam/2)\n    (fit : p*L.prod*r ≤ M)\n    (rounding : ((L.length:ℝ)+1)*κ^2 ≤ σ/2)\n    (over : 1+σ < z p + (L.map z).sum) :\n    ∃ Q ⊆ E, ∃ F : ℕ → Finset (Finset ℕ),\n      (∀ q ∈ Q, P₀ < (q:ℝ) ∧ q < p ∧ ∀ D ∈ F q,\n        D ⊆ E \\ {q} ∧ D.card = L.length ∧ (∀ b ∈ D, P₀ < (b:ℝ) ∧ b < r) ∧\n        q*D.prod id*r ≤ M ∧ 1+σ/2 < z q + D.sum z) ∧\n      (lam/2)^(L.length+1) ≤ (L.length.factorial:ℝ) *\n        ∑ q ∈ Q, ∑ D ∈ F q, 1/((q:ℝ)*((D.prod id:ℕ):ℝ))",
+    "dependencies": [],
+    "status": "PENDING CI"
   }
 ]
