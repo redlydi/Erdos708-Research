@@ -13292,5 +13292,32 @@
       "Erdos708.slow_integer_obstruction"
     ],
     "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_regular_second_label_selection",
+    "lean_file": "Erdos708/AnalyticFiniteInputs.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§8, actual second-largest regular label",
+    "statement": "theorem slow_regular_second_label_selection\n    (R P : Finset ℕ) (M : ℕ) (z : ℕ → ℝ) (ξ : ℝ)\n    (sub : R ⊆ P) (pos : ∀ p ∈ R, 0 < p) (rank : 2 ≤ R.card)\n    (fit : R.prod id ≤ M)\n    (second : ∀ (p r : ℕ) (L : List ℕ), p ∈ P →\n      (∀ q ∈ L, q ∈ P ∧ q ≤ r) → p*L.prod*r ≤ M →\n      z p+(L.map z).sum ≤ 1+ξ) :\n    ∃ q ∈ R, q^2 ≤ R.prod id ∧ R.sum z ≤ 1+ξ+z q",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_regular_load_with_reserved_prime",
+    "lean_file": "Erdos708/AnalyticFiniteInputs.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§8, regular load with a large rare label",
+    "statement": "theorem slow_regular_load_with_reserved_prime\n    (R P : Finset ℕ) (M e : ℕ) (z : ℕ → ℝ) (ξ : ℝ)\n    (sub : R ⊆ P) (xn : 0 ≤ ξ)\n    (below : ∀ p ∈ R, p ≤ e) (fit : e*R.prod id ≤ M)\n    (second : ∀ (p r : ℕ) (L : List ℕ), p ∈ P →\n      (∀ q ∈ L, q ∈ P ∧ q ≤ r) → p*L.prod*r ≤ M →\n      z p+(L.map z).sum ≤ 1+ξ) :\n    R.sum z ≤ 1+ξ",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_saturated_label_selection",
+    "lean_file": "Erdos708/AnalyticFiniteInputs.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§8, saturated labels omit at most one regular prime",
+    "statement": "theorem slow_saturated_label_selection\n    (R : Finset ℕ) (N T : ℝ) (z : ℕ → ℝ)\n    (tp : 0 < T) (threshold : T^2 ≤ N)\n    (pos : ∀ p ∈ R, 0 < p) (price : ∀ p ∈ R, z p ≤ 1)\n    (fit : (R.prod id:ℝ) ≤ N) :\n    let P := R.filter (fun p => T ≤ N/(p:ℝ))\n    (R \\ P).card ≤ 1 ∧ R.sum z ≤ P.sum z+1",
+    "dependencies": [],
+    "status": "PENDING CI"
   }
 ]

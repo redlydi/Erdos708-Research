@@ -3686,5 +3686,136 @@ theorem slow_insignificant_reserve
         exact Nat.zero_le _
       · intro q hq
         exact (rough q (mem_sdiff.mp hq).1).le
+
+private theorem slow_finite_regular_list (S : Finset ℕ) (z : ℕ → ℝ) :
+    ∃ L : List ℕ, (∀ a ∈ L, a ∈ S) ∧ L.prod = S.prod id ∧
+      (L.map z).sum = S.sum z := by
+  classical
+  induction S using Finset.induction_on with
+  | empty => exact ⟨[],by simp,by simp,by simp⟩
+  | @insert p S hp ih =>
+    obtain ⟨L,mem,prod,sum⟩ := ih
+    refine ⟨p::L,?_,?_,?_⟩
+    · intro a ha
+      rcases List.mem_cons.mp ha with h|h
+      · exact h ▸ mem_insert_self _ _
+      · exact mem_insert_of_mem (mem a h)
+    · rw [List.prod_cons,prod,prod_insert hp,id_eq]
+    · rw [List.map_cons,List.sum_cons,sum,sum_insert hp]
+
+/-- §8: choose the actual second-largest regular prime and prove its square and source-load bounds. -/
+theorem slow_regular_second_label_selection
+    (R P : Finset ℕ) (M : ℕ) (z : ℕ → ℝ) (ξ : ℝ)
+    (sub : R ⊆ P) (pos : ∀ p ∈ R, 0 < p) (rank : 2 ≤ R.card)
+    (fit : R.prod id ≤ M)
+    (second : ∀ (p r : ℕ) (L : List ℕ), p ∈ P →
+      (∀ q ∈ L, q ∈ P ∧ q ≤ r) → p*L.prod*r ≤ M →
+      z p+(L.map z).sum ≤ 1+ξ) :
+    ∃ q ∈ R, q^2 ≤ R.prod id ∧ R.sum z ≤ 1+ξ+z q := by
+  classical
+  have rn : R.Nonempty := card_pos.mp (by omega)
+  let p := R.max' rn
+  have hp : p ∈ R := max'_mem _ _
+  let S := R.erase p
+  have sn : S.Nonempty := card_pos.mp (by dsimp [S]; rw [card_erase_of_mem hp]; omega)
+  let q := S.max' sn
+  have hq : q ∈ S := max'_mem _ _
+  have qr : q ∈ R := mem_of_mem_erase hq
+  let T := S.erase q
+  have ts : T ⊆ R := (erase_subset _ _).trans (erase_subset _ _)
+  have qp : q ≤ p := le_max' R _ qr
+  have prodEq : R.prod id = p*q*T.prod id := by
+    have e₁ : S.prod id*p = R.prod id := prod_erase_mul R id hp
+    have e₂ : T.prod id*q = S.prod id := prod_erase_mul S id hq
+    rw [← e₁,← e₂]
+    ring
+  have sumEq : R.sum z = z p+z q+T.sum z := by
+    have e₁ : S.sum z+z p = R.sum z := sum_erase_add R z hp
+    have e₂ : T.sum z+z q = S.sum z := sum_erase_add S z hq
+    linarith only [e₁,e₂]
+  have tpos : 0 < T.prod id := prod_pos fun a ha => pos a (ts ha)
+  have qsq : q^2 ≤ R.prod id := by
+    rw [prodEq,pow_two]
+    exact (Nat.mul_le_mul_right q qp).trans (Nat.le_mul_of_pos_right _ tpos)
+  obtain ⟨L,mem,prod,sum⟩ := slow_finite_regular_list T z
+  have bound := second p q L (sub hp)
+    (fun a ha => ⟨sub (ts (mem a ha)),le_max' S _ (mem_of_mem_erase (mem a ha))⟩)
+    (by rw [prod]; calc
+      p*T.prod id*q = R.prod id := by rw [prodEq]; ring
+      _ ≤ M := fit)
+  rw [sum] at bound
+  exact ⟨q,qr,qsq,by linarith only [sumEq,bound]⟩
+
+/-- §8: the actual large-rare label bounds the regular load. -/
+theorem slow_regular_load_with_reserved_prime
+    (R P : Finset ℕ) (M e : ℕ) (z : ℕ → ℝ) (ξ : ℝ)
+    (sub : R ⊆ P) (xn : 0 ≤ ξ)
+    (below : ∀ p ∈ R, p ≤ e) (fit : e*R.prod id ≤ M)
+    (second : ∀ (p r : ℕ) (L : List ℕ), p ∈ P →
+      (∀ q ∈ L, q ∈ P ∧ q ≤ r) → p*L.prod*r ≤ M →
+      z p+(L.map z).sum ≤ 1+ξ) :
+    R.sum z ≤ 1+ξ := by
+  classical
+  rcases R.eq_empty_or_nonempty with h|h
+  · rw [h,sum_empty]
+    linarith
+  · obtain ⟨p,hp⟩ := h
+    let T := R.erase p
+    have ts : T ⊆ R := erase_subset _ _
+    obtain ⟨L,mem,prod,sum⟩ := slow_finite_regular_list T z
+    have prodEq : T.prod id*p = R.prod id := prod_erase_mul R id hp
+    have sumEq : T.sum z+z p = R.sum z := sum_erase_add R z hp
+    have bound := second p e L (sub hp)
+      (fun a ha => ⟨sub (ts (mem a ha)),below a (ts (mem a ha))⟩)
+      (by rw [prod]; calc
+        p*T.prod id*e = e*R.prod id := by rw [← prodEq]; ring
+        _ ≤ M := fit)
+    rw [sum] at bound
+    linarith only [bound,sumEq]
+
+/-- §8: the long quotient threshold omits at most one regular prime from a saturated row. -/
+theorem slow_saturated_label_selection
+    (R : Finset ℕ) (N T : ℝ) (z : ℕ → ℝ)
+    (tp : 0 < T) (threshold : T^2 ≤ N)
+    (pos : ∀ p ∈ R, 0 < p) (price : ∀ p ∈ R, z p ≤ 1)
+    (fit : (R.prod id:ℝ) ≤ N) :
+    let P := R.filter (fun p => T ≤ N/(p:ℝ))
+    (R \ P).card ≤ 1 ∧ R.sum z ≤ P.sum z+1 := by
+  classical
+  intro P
+  have pr : P ⊆ R := filter_subset _ _
+  have card : (R \ P).card ≤ 1 := by
+    by_contra! h
+    have ne : (R \ P).Nonempty := card_pos.mp (by omega)
+    obtain ⟨p,hp⟩ := ne
+    have ne' : ((R \ P).erase p).Nonempty := card_pos.mp (by rw [card_erase_of_mem hp]; omega)
+    obtain ⟨q,hq⟩ := ne'
+    have hq' := mem_of_mem_erase hq
+    have pq : p ≠ q := Ne.symm (mem_erase.mp hq).1
+    have hpR := (mem_sdiff.mp hp).1
+    have hqR := (mem_sdiff.mp hq').1
+    have pp : (0:ℝ) < p := by exact_mod_cast pos p hpR
+    have qp : (0:ℝ) < q := by exact_mod_cast pos q hqR
+    have short (a : ℕ) (ha : a ∈ R \ P) (ap : (0:ℝ) < a) : N < T*(a:ℝ) := by
+      have hh : ¬T ≤ N/(a:ℝ) := fun hh =>
+        (mem_sdiff.mp ha).2 (mem_filter.mpr ⟨(mem_sdiff.mp ha).1,hh⟩)
+      exact (div_lt_iff₀ ap).mp (lt_of_not_ge hh)
+    have pt : T < (p:ℝ) := by
+      have hh := threshold.trans_lt (short p hp pp)
+      exact lt_of_mul_lt_mul_left (by simpa only [pow_two] using hh) tp.le
+    have over : N < (p:ℝ)*(q:ℝ) :=
+      (short q hq' qp).trans (mul_lt_mul_of_pos_right pt qp)
+    have sub : {p,q} ⊆ R := insert_subset hpR (singleton_subset_iff.mpr hqR)
+    have le : p*q ≤ R.prod id := by
+      have hh := Nat.le_of_dvd (prod_pos pos) (prod_dvd_prod_of_subset {p,q} R id sub)
+      simpa [prod_insert,pq] using hh
+    exact (not_lt_of_ge ((show (p:ℝ)*(q:ℝ) ≤ (R.prod id:ℝ) by exact_mod_cast le).trans fit)) over
+  have split : (R \ P).sum z+P.sum z = R.sum z := sum_sdiff pr
+  have lost : (R \ P).sum z ≤ 1 := by
+    calc
+      _ ≤ ∑ _p ∈ R \ P, (1:ℝ) := sum_le_sum fun p hp => price p (mem_sdiff.mp hp).1
+      _ = ((R \ P).card:ℝ) := by simp
+      _ ≤ 1 := by exact_mod_cast card
+  exact ⟨card,by linarith only [split,lost]⟩
 end
 end Erdos708
