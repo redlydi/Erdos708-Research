@@ -12676,5 +12676,16 @@
       "Erdos708.anchor_rooted_family_payment"
     ],
     "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_expanded_saturated_boundary_payment",
+    "lean_file": "Erdos708/SlowBoundaryPayment.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§8, saturated expanded first-rare profile paid by its own target hinge",
+    "statement": "theorem slow_expanded_saturated_boundary_payment\n    (A P R : Finset ℕ) (s M h e U : ℕ) (ell c : ℝ)\n    (z Y Y₀ : ℕ → ℝ)\n    (hp : 0 < h) (ep : 0 < e) (hu : 2 ≤ U) (vl : 20 ≤ Real.log (U:ℝ))\n    (el : 21 ≤ ell) (sat : 1 ≤ c) (zn : ∀ p ∈ P, 0 ≤ z p)\n    (src : A ⊆ window 0 M)\n    (profile : ∀ a ∈ A, h*e ∣ a ∧ ∀ q ∈ primesTo U, ¬q ∣ a/h)\n    (cop : ∀ p ∈ P, (h*e).Coprime p)\n    (free : ∀ d ∈ insert 1 P, ∀ q ∈ primesTo U, ¬q ∣ e*d)\n    (length : ∀ d ∈ insert 1 P, Real.exp (200*ell*Real.log (U:ℝ)) ≤ (M:ℝ)/↑(h*(e*d)))\n    (avoid : ∀ d ∈ insert 1 P, ∀ q ∈ R,\n      q.Prime ∧ U < q ∧ ¬q ∣ h*(e*d) ∧ (q:ℝ) ≤ ((M:ℝ)/↑(h*(e*d)))/U)\n    (upper : ∀ a ∈ A, Y a ≤ c+(P.filter (· ∣ a)).sum z+1) :\n    let I := ((window s M).filter (fun b => h*e ∣ b ∧\n      ∀ p ∈ primesTo U, ¬p ∣ b/h)).filter (fun b => ∀ r ∈ R, ¬r ∣ b)\n    let C := Real.exp (1+Real.log 4/Real.log 2-Real.log (Real.log 2)+2/Real.log 2)\n    let ε := 5*Real.exp (9/10)*Real.exp (-90*ell) + 72*C*reciprocalMass R\n    ε ≤ 1/2 →\n    (∀ b ∈ I, c+(P.filter (· ∣ b)).sum z ≤ Y₀ b) →\n    (∑ a ∈ A, max (Y a-2) 0) ≤ (1+4*ε)*(∑ b ∈ I, max (Y₀ b-1) 0)",
+    "dependencies": [
+      "Erdos708.slow_forbidden_bank_transfer"
+    ],
+    "status": "PENDING CI"
   }
 ]

@@ -186,5 +186,110 @@ theorem slow_large_rare_increment_payment (A Q : Finset ℕ) (s M h U : ℕ)
     convert r using 1 <;> ring)
   simpa [I,ε,reciprocalMass] using pay
 
+
+/-- §8: actual first-small-rare saturated profile transfer, with the
+base and all included regular labels avoiding earlier rare primes. -/
+theorem slow_expanded_saturated_boundary_payment
+    (A P R : Finset ℕ) (s M h e U : ℕ) (ell c : ℝ)
+    (z Y Y₀ : ℕ → ℝ)
+    (hp : 0 < h) (ep : 0 < e) (hu : 2 ≤ U) (vl : 20 ≤ Real.log (U:ℝ))
+    (el : 21 ≤ ell) (sat : 1 ≤ c) (zn : ∀ p ∈ P, 0 ≤ z p)
+    (src : A ⊆ window 0 M)
+    (profile : ∀ a ∈ A, h*e ∣ a ∧ ∀ q ∈ primesTo U, ¬q ∣ a/h)
+    (cop : ∀ p ∈ P, (h*e).Coprime p)
+    (free : ∀ d ∈ insert 1 P, ∀ q ∈ primesTo U, ¬q ∣ e*d)
+    (length : ∀ d ∈ insert 1 P, Real.exp (200*ell*Real.log (U:ℝ)) ≤ (M:ℝ)/↑(h*(e*d)))
+    (avoid : ∀ d ∈ insert 1 P, ∀ q ∈ R,
+      q.Prime ∧ U < q ∧ ¬q ∣ h*(e*d) ∧ (q:ℝ) ≤ ((M:ℝ)/↑(h*(e*d)))/U)
+    (upper : ∀ a ∈ A, Y a ≤ c+(P.filter (· ∣ a)).sum z+1) :
+    let I := ((window s M).filter (fun b => h*e ∣ b ∧
+      ∀ p ∈ primesTo U, ¬p ∣ b/h)).filter (fun b => ∀ r ∈ R, ¬r ∣ b)
+    let C := Real.exp (1+Real.log 4/Real.log 2-Real.log (Real.log 2)+2/Real.log 2)
+    let ε := 5*Real.exp (9/10)*Real.exp (-90*ell) + 72*C*reciprocalMass R
+    ε ≤ 1/2 →
+    (∀ b ∈ I, c+(P.filter (· ∣ b)).sum z ≤ Y₀ b) →
+    (∑ a ∈ A, max (Y a-2) 0) ≤ (1+4*ε)*(∑ b ∈ I, max (Y₀ b-1) 0) := by
+  classical
+  intro I C ε small load
+  let J := fun d : ℕ => ((window s M).filter (fun b =>
+      h*(e*d) ∣ b ∧ ∀ q ∈ primesTo U, ¬q ∣ b/h)).filter
+        (fun b => ∀ r ∈ R, ¬r ∣ b)
+  have factor : 0 ≤ 1+4*ε := by
+    have mass : 0 ≤ reciprocalMass R := sum_nonneg fun _ _ => by positivity
+    dsimp [ε,C]
+    positivity
+  have cmp (d : ℕ) (hd : d ∈ insert 1 P) (S : Finset ℕ)
+      (sub : S ⊆ A) (dvd : ∀ a ∈ S, h*(e*d) ∣ a) :
+      (S.card:ℝ) ≤ (1+4*ε)*(J d).card := by
+    have dp : 0 < e*d := by
+      by_contra! no
+      have zero : e*d=0 := by omega
+      have p2 : 2 ∈ primesTo U := mem_filter.mpr
+        ⟨mem_range.mpr (by omega),Nat.prime_two⟩
+      exact free d hd 2 p2 (zero ▸ dvd_zero 2)
+    have inc : S ⊆ (window 0 M).filter (fun a =>
+        h*(e*d) ∣ a ∧ ∀ q ∈ primesTo U, ¬q ∣ a/h) := by
+      intro a ha
+      exact mem_filter.mpr ⟨src (sub ha),dvd a ha,(profile a (sub ha)).2⟩
+    exact (Nat.cast_le.mpr (card_le_card inc)).trans
+      (slow_forbidden_bank_transfer s M h (e*d) U ell R hp dp
+        (free d hd) hu vl el (length d hd) (avoid d hd) small)
+  have size : (A.card:ℝ) ≤ (1+4*ε)*I.card := by
+    have e := cmp 1 (mem_insert_self _ _) A (fun _ hx => hx)
+      (fun a ha => by simpa only [one_mul,mul_one] using (profile a ha).1)
+    simpa only [J,I,mul_one] using e
+  have counts (p : ℕ) (hp' : p ∈ P) :
+      ((A.filter (p ∣ ·)).card:ℝ) ≤ (1+4*ε)*((I.filter (p ∣ ·)).card:ℝ) := by
+    have e := cmp p (mem_insert_of_mem hp') (A.filter (p ∣ ·)) (filter_subset _ _)
+      (by
+        intro a ha
+        obtain ⟨aa,pa⟩ := mem_filter.mp ha
+        rw [← Nat.mul_assoc]
+        exact (cop p hp').mul_dvd_of_dvd_of_dvd (profile a aa).1 pa)
+    have sub : J p ⊆ I.filter (p ∣ ·) := by
+      intro b hb
+      obtain ⟨raw,forbid⟩ := mem_filter.mp hb
+      obtain ⟨bw,dvd,clean⟩ := mem_filter.mp raw
+      have d1 : h*e ∣ b := (show h*e ∣ h*(e*p) by
+        rw [← Nat.mul_assoc]; exact dvd_mul_right _ _).trans dvd
+      have d2 : p ∣ b := (dvd_mul_left p e).trans ((dvd_mul_left _ h).trans dvd)
+      exact mem_filter.mpr ⟨mem_filter.mpr ⟨mem_filter.mpr ⟨bw,d1,clean⟩,forbid⟩,d2⟩
+    exact e.trans (mul_le_mul_of_nonneg_left (Nat.cast_le.mpr (card_le_card sub)) factor)
+  let W := fun a : ℕ => c-1+(P.filter (· ∣ a)).sum z
+  have expand (S : Finset ℕ) : S.sum W = (S.card:ℝ)*(c-1) +
+      ∑ p ∈ P, ((S.filter (p ∣ ·)).card:ℝ)*z p := by
+    unfold W
+    simp_rw [sum_filter]
+    rw [sum_add_distrib, sum_const, nsmul_eq_mul, sum_comm]
+    congr 1
+    apply sum_congr rfl
+    intro p _
+    rw [← sum_filter, sum_const, nsmul_eq_mul]
+  have pay : A.sum W ≤ (1+4*ε)*I.sum W := by
+    rw [expand, expand, mul_add, mul_sum]
+    apply add_le_add
+    · rw [← mul_assoc]
+      exact mul_le_mul_of_nonneg_right size (sub_nonneg.mpr sat)
+    · apply sum_le_sum
+      intro p hp'
+      rw [← mul_assoc]
+      exact mul_le_mul_of_nonneg_right (counts p hp') (zn p hp')
+  have lower : I.sum W ≤ ∑ b ∈ I, max (Y₀ b-1) 0 := by
+    apply sum_le_sum
+    intro b hb
+    apply le_max_of_le_left
+    dsimp [W]
+    linarith [load b hb]
+  have bound : (∑ a ∈ A, max (Y a-2) 0) ≤ A.sum W := by
+    apply sum_le_sum
+    intro a ha
+    apply max_le
+    · dsimp [W]
+      linarith [upper a ha]
+    · dsimp [W]
+      have nn : 0 ≤ (P.filter (· ∣ a)).sum z := sum_nonneg fun p hq => zn p (mem_filter.mp hq).1
+      linarith
+  exact bound.trans (pay.trans (mul_le_mul_of_nonneg_left lower factor))
+
 end
 end Erdos708
