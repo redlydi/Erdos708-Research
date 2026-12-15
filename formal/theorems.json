@@ -13167,5 +13167,25 @@
       "Erdos708.mixed_atom_cube"
     ],
     "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_low_rank_source_anchor",
+    "lean_file": "Erdos708/SlowOrderedBanks.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§6, actual saturated source anchor and squarefree cofactor",
+    "statement": "theorem slow_low_rank_source_anchor\n    (P Q : Finset ℕ) (M a h R r : ℕ) (z : ℕ → ℝ) (s σ : ℝ)\n    (hp : 0 < h) (hd : h ∣ a) (aw : a ∈ window 0 M)\n    (pq : P ⊆ Q) (pr : ∀ p ∈ Q, p.Prime)\n    (price : ∀ p ∈ P, z p ≤ 1) (su : s < 1) (sp : 0 < σ)\n    (whole : (Q.filter (· ∣ a/h)).prod id = a/h)\n    (rank : (Q.filter (· ∣ a/h)).card ≤ r)\n    (sigRank : (P.filter (· ∣ a/h)).card ≤ R)\n    (over : 2+2*σ < s+(P.filter (· ∣ a/h)).sum z) :\n    ∃ D ⊆ P.filter (· ∣ a/h), ∃ p ∈ D,\n      1+σ < s+D.sum z ∧ D.card ≤ R ∧\n      (D.prod id)^2 ≤ (M/h)*p ∧ (D.prod id)^3 ≤ (M/h)^2 ∧\n      h*D.prod id ∣ a ∧\n      ∃ E ⊆ Q, E.card ≤ r ∧ E.prod id = a/(h*D.prod id)",
+    "dependencies": [
+      "Erdos708.slow_bounded_anchor_selection"
+    ],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_low_rank_cube_quotient",
+    "lean_file": "Erdos708/SlowParameterBudgets.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§6, actual long quotient from cube bound",
+    "statement": "theorem slow_low_rank_cube_quotient\n    (M h d : ℕ) (mp : 1 < M) (hp : 0 < h) (dp : 0 < d)\n    (hs : h^2 ≤ M) (dc : (d:ℝ)^3 ≤ ((M:ℝ)/h)^2) :\n    Real.exp (Real.log (M:ℝ)/6) ≤ (M:ℝ)/(h*d:ℕ)",
+    "dependencies": [],
+    "status": "PENDING CI"
   }
 ]

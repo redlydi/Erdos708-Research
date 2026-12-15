@@ -818,5 +818,39 @@ theorem slow_low_rank_integer_cutoffs (L H : ℝ) (r : ℕ)
         rw [← Real.exp_add]
         congr 1 <;> ring
       _ ≤ _ := mul_le_mul_of_nonneg_left length (Real.exp_pos _).le
+
+/-- §6: cubic anchor size and the retained smooth-part bound imply the long quotient required for integer cofactor cutoffs. -/
+theorem slow_low_rank_cube_quotient
+    (M h d : ℕ) (mp : 1 < M) (hp : 0 < h) (dp : 0 < d)
+    (hs : h^2 ≤ M) (dc : (d:ℝ)^3 ≤ ((M:ℝ)/h)^2) :
+    Real.exp (Real.log (M:ℝ)/6) ≤ (M:ℝ)/(h*d:ℕ) := by
+  let L := Real.log (M:ℝ)
+  let N := (M:ℝ)/h
+  have mr : (0:ℝ) < M := by exact_mod_cast (show 0 < M by omega)
+  have hr : (0:ℝ) < h := by exact_mod_cast hp
+  have dr : (0:ℝ) < d := by exact_mod_cast dp
+  have np : 0 < N := by dsimp [N]; positivity
+  have hs' : (h:ℝ)^2 ≤ (M:ℝ) := by exact_mod_cast hs
+  have hl := Real.log_le_log (show 0 < (h:ℝ)^2 by positivity) hs'
+  rw [Real.log_pow] at hl
+  push_cast at hl
+  have nl : L/2 ≤ Real.log N := by
+    dsimp [N]
+    rw [Real.log_div mr.ne' hr.ne']
+    change 2*Real.log (h:ℝ) ≤ L at hl
+    linarith only [hl]
+  have dl := Real.log_le_log (show 0 < (d:ℝ)^3 by positivity) dc
+  change Real.log ((d:ℝ)^3) ≤ Real.log (N^2) at dl
+  rw [Real.log_pow,Real.log_pow] at dl
+  push_cast at dl
+  have qbound : L/6 ≤ Real.log (N/(d:ℝ)) := by
+    rw [Real.log_div np.ne' dr.ne']
+    linarith only [nl,dl]
+  have eqH : (M:ℝ)/(h*d:ℕ) = N/(d:ℝ) := by
+    dsimp [N]
+    push_cast
+    rw [div_div]
+  rw [eqH,← Real.exp_log (div_pos np dr)]
+  exact Real.exp_le_exp.mpr qbound
 end
 end Erdos708

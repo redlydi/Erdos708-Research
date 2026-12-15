@@ -556,5 +556,55 @@ theorem slow_bounded_anchor_selection (S : Finset ℕ) (z : ℕ → ℝ)
       exact chooseD T ts tbound tc (by linarith only [gsat,split,over,su])
   · have gl := smallLoad G gs gbound gc
     exact chooseD T ts tbound (oneCube gc) (by linarith only [gl,split,over,sp])
+
+/-- §6: choose a bounded saturated anchor on the actual source row and recover the exact squarefree cofactor. -/
+theorem slow_low_rank_source_anchor
+    (P Q : Finset ℕ) (M a h R r : ℕ) (z : ℕ → ℝ) (s σ : ℝ)
+    (hp : 0 < h) (hd : h ∣ a) (aw : a ∈ window 0 M)
+    (pq : P ⊆ Q) (pr : ∀ p ∈ Q, p.Prime)
+    (price : ∀ p ∈ P, z p ≤ 1) (su : s < 1) (sp : 0 < σ)
+    (whole : (Q.filter (· ∣ a/h)).prod id = a/h)
+    (rank : (Q.filter (· ∣ a/h)).card ≤ r)
+    (sigRank : (P.filter (· ∣ a/h)).card ≤ R)
+    (over : 2+2*σ < s+(P.filter (· ∣ a/h)).sum z) :
+    ∃ D ⊆ P.filter (· ∣ a/h), ∃ p ∈ D,
+      1+σ < s+D.sum z ∧ D.card ≤ R ∧
+      (D.prod id)^2 ≤ (M/h)*p ∧ (D.prod id)^3 ≤ (M/h)^2 ∧
+      h*D.prod id ∣ a ∧
+      ∃ E ⊆ Q, E.card ≤ r ∧ E.prod id = a/(h*D.prod id) := by
+  classical
+  let S := P.filter (· ∣ a/h)
+  let W := Q.filter (· ∣ a/h)
+  have sw : S ⊆ W := by
+    intro q hq
+    exact mem_filter.mpr ⟨pq (mem_filter.mp hq).1,(mem_filter.mp hq).2⟩
+  have sp' (q : ℕ) (hq : q ∈ S) : 0 < q := (pr q (pq (mem_filter.mp hq).1)).pos
+  have wp (q : ℕ) (hq : q ∈ W) : 0 < q := (pr q (mem_filter.mp hq).1).pos
+  have ab : 0 < a ∧ a ≤ M := by simpa [window] using aw
+  have size : S.prod id ≤ M/h := by
+    calc
+      _ ≤ W.prod id := Nat.le_of_dvd (prod_pos wp)
+        (prod_dvd_prod_of_subset S W id sw)
+      _ = a/h := whole
+      _ ≤ M/h := Nat.div_le_div_right ab.2
+  obtain ⟨D,ds,p,pd,sat,sq,cube⟩ := slow_bounded_anchor_selection S z (M/h) s σ
+    sp' (fun q hq => price q (mem_filter.mp hq).1) size su sp over
+  have dw : D ⊆ W := ds.trans sw
+  let E := W \ D
+  have eqprod : E.prod id * D.prod id = a/h := by
+    exact (prod_sdiff dw).trans whole
+  have eq : a = E.prod id*(h*D.prod id) := by
+    calc
+      a = (a/h)*h := (Nat.div_mul_cancel hd).symm
+      _ = _ := by rw [← eqprod]; ring
+  have div : h*D.prod id ∣ a := by
+    refine ⟨E.prod id,?_⟩
+    rw [eq,mul_comm]
+  have dp : 0 < D.prod id := prod_pos fun q hq => sp' q (ds hq)
+  have cofactor : E.prod id = a/(h*D.prod id) := by
+    rw [eq,Nat.mul_div_cancel _ (Nat.mul_pos hp dp)]
+  exact ⟨D,ds,p,pd,sat,(card_le_card ds).trans sigRank,sq,cube,div,
+    E,(sdiff_subset : E ⊆ W).trans (filter_subset _ _),
+    (card_le_card (sdiff_subset : E ⊆ W)).trans rank,cofactor⟩
 end
 end Erdos708
