@@ -1167,5 +1167,81 @@ theorem slow_integer_of_capped_extended_range (ε : ℝ) (ep : 0 < ε) (eu : ε 
     linarith only [range,eqB,eqN,eqC,logLower]
   exact (not_lt_of_ge (hT _ lower s M B z (bs.trans src) (by omega)
     (card_pos.mp bp) rfl upper price)) gap
+
+/-- §8: on an actually overloaded expanded unsaturated row, the second
+largest regular prime is a genuine dividing label, has the product-bounded
+quotient required by the sieve, and pays the excess after the regular bound. -/
+theorem slow_boundary_actual_second_label
+    (D G : Finset ℕ) (M a h e : ℕ) (z : ℕ → ℝ) (c ξ : ℝ)
+    (hp : 0 < h) (ep : 0 < e) (ap : 0 < a) (ab : a ≤ M)
+    (sub : D ⊆ G) (pr : ∀ p ∈ G, p.Prime)
+    (price : ∀ p ∈ G, z p ≤ 1) (cu : c < 1)
+    (over : 2 < c+D.sum z)
+    (div : h*e*D.prod id ∣ a)
+    (second : ∀ (p r : ℕ) (J : List ℕ), p ∈ G →
+      (∀ q ∈ J, q ∈ G ∧ q ≤ r) → p*J.prod*r ≤ M →
+      z p+(J.map z).sum ≤ 1+ξ) :
+    ∃ q ∈ D, h*(e*q) ∣ a ∧ h*e*q^2 ≤ M ∧
+      c+D.sum z ≤ c+z q+1+ξ := by
+  classical
+  have sm : D.sum z ≤ (D.card:ℝ) := by
+    calc
+      _ ≤ ∑ p ∈ D, (1:ℝ) := sum_le_sum fun p pp => price p (sub pp)
+      _ = _ := by simp
+  have cards : 2 ≤ D.card := by
+    by_contra! h
+    have hc : (D.card:ℝ) ≤ 1 := by exact_mod_cast (show D.card ≤ 1 by omega)
+    linarith
+  have dne : D.Nonempty := card_pos.mp (by omega)
+  let p := D.max' dne
+  have pm : p ∈ D := max'_mem D dne
+  let F := D.erase p
+  have fne : F.Nonempty := by
+    apply card_pos.mp
+    dsimp [F]
+    rw [card_erase_of_mem pm]
+    omega
+  let q := F.max' fne
+  have qm : q ∈ F := max'_mem F fne
+  have qD : q ∈ D := mem_of_mem_erase qm
+  have qp : q ≤ p := le_max' D q qD
+  let K := F.erase q
+  let J := K.toList
+  have pf : K.prod id*q = F.prod id := by
+    simpa only [K,id_eq] using prod_erase_mul F id qm
+  have pd : F.prod id*p = D.prod id := by
+    simpa only [F,id_eq] using prod_erase_mul D id pm
+  have sf : K.sum z+z q = F.sum z := sum_erase_add F z qm
+  have sd : F.sum z+z p = D.sum z := sum_erase_add D z pm
+  have jp : J.prod = K.prod id := Finset.prod_toList K
+  have js : (J.map z).sum = K.sum z := Finset.sum_map_toList K z
+  have fit : p*J.prod*q = D.prod id := by
+    rw [jp,← pd,← pf]
+    ac_rfl
+  have size := (Nat.le_of_dvd ap div).trans ab
+  have he : 1 ≤ h*e := Nat.mul_pos hp ep
+  have dsize : D.prod id ≤ M := by
+    have hh := Nat.mul_le_mul_right (D.prod id) he
+    exact (by simpa only [one_mul] using hh : D.prod id ≤ h*e*D.prod id).trans size
+  have reg : z p+(J.map z).sum ≤ 1+ξ := by
+    apply second p q J (sub pm) _ (by rwa [fit])
+    intro v hv
+    have hk : v ∈ K := by simpa only [J,mem_toList] using hv
+    have hf : v ∈ F := mem_of_mem_erase hk
+    exact ⟨sub (mem_of_mem_erase hf),le_max' F v hf⟩
+  have kpos : 0 < K.prod id := prod_pos fun v hv =>
+    (pr v (sub (mem_of_mem_erase (mem_of_mem_erase hv)))).pos
+  have qsq : q^2 ≤ D.prod id := by
+    calc
+      q^2 ≤ q*p := by simpa only [pow_two] using Nat.mul_le_mul_left q qp
+      _ ≤ K.prod id*q*p := by
+        have h := Nat.mul_le_mul_right (q*p) (show 1 ≤ K.prod id by omega)
+        simpa only [one_mul,mul_assoc] using h
+      _ = _ := by rw [pf,pd]
+  have dvdq : h*(e*q) ∣ a := by
+    simpa only [mul_assoc] using
+      (Nat.mul_dvd_mul_left (h*e) (dvd_prod_of_mem id qD)).trans div
+  refine ⟨q,qD,dvdq,(Nat.mul_le_mul_left (h*e) qsq).trans size,?_⟩
+  linarith only [sf,sd,js,reg]
 end
 end Erdos708
