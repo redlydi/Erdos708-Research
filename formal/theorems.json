@@ -12529,5 +12529,28 @@
       "Erdos708.rare_hinge_sum"
     ],
     "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_low_rank_marked_weight",
+    "lean_file": "Erdos708/SlowLowRank.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§6, largest-prime marked cofactor count with Chebyshev and weighted complement sum",
+    "statement": "theorem slow_low_rank_marked_weight (P : Finset ℕ) (Z N : ℕ) (z : 1 < Z) (C : ℝ)\n    (c : 0 ≤ C) (primes : ∀ p ∈ P, p.Prime) (S : Finset (Finset ℕ))\n    (subsets : ∀ D ∈ S, D ⊆ P ∧ D.Nonempty ∧ D.prod id ≤ N)\n    (marked : ∀ D ∈ S, ∀ h : D.Nonempty, Z ≤ D.max' h) :\n    (∑ D ∈ S, C^D.card) ≤\n      C*((N : ℝ)*Real.log 4/Real.log Z)*Real.exp (C*∑ p ∈ P, (1 : ℝ)/p)",
+    "dependencies": [
+      "Erdos708.large_prime_count_log_le",
+      "Erdos708.subproduct_reciprocal_weight_le"
+    ],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_low_rank_marked_count",
+    "lean_file": "Erdos708/SlowLowRank.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§6, rank-truncated cofactor count with polynomial reciprocal mass",
+    "statement": "theorem slow_low_rank_marked_count (P : Finset ℕ) (Z N r : ℕ) (z : 1 < Z)\n    (primes : ∀ p ∈ P, p.Prime) (S : Finset (Finset ℕ))\n    (subsets : ∀ D ∈ S, D ⊆ P ∧ D.Nonempty ∧ D.prod id ≤ N)\n    (marked : ∀ D ∈ S, ∀ h : D.Nonempty, Z ≤ D.max' h)\n    (rank : ∀ D ∈ S, D.card ≤ r) :\n    (S.card:ℝ) ≤\n      ((1+reciprocalMass P)^r)*((N:ℝ)*Real.log 4/Real.log Z)*Real.exp 1",
+    "dependencies": [
+      "Erdos708.slow_low_rank_marked_weight"
+    ],
+    "status": "PENDING CI"
   }
 ]

@@ -174,3 +174,4 @@ import Erdos708.SlowAnchorBanks
 import Erdos708.SlowRareSeparation
 import Erdos708.SlowRankAssembly
 import Erdos708.SlowBoundaryPayment
+import Erdos708.SlowLowRank
