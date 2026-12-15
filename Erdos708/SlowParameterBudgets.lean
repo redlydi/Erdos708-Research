@@ -611,5 +611,80 @@ theorem slow_eventual_log_square_error (C : ℝ) (m : ℕ) (ε : ℝ)
       field_simp [Real.exp_ne_zero (x/2)] <;> ring
     _ ≤ ε := (div_le_iff₀ (Real.exp_pos _)).mpr root
 
+
+/-- §§3, 8: actual retained smooth profiles satisfy the boundary sieve scales uniformly in the original density range. -/
+theorem slow_eventual_boundary_cutoff_scales :
+    ∀ᶠ x : ℝ in Filter.atTop, ∀ (M h U : ℕ),
+      1 < M → 0 < h → h^2 ≤ M → 0 < U →
+      Real.exp x-1 ≤ 2*Real.log (Real.log (M:ℝ)) →
+      (U:ℝ) ≤ Real.exp (Real.log (M:ℝ)/(Real.exp x)^3) →
+      let P₀ := Real.exp (Real.log (M:ℝ)*(1/x^2)/4)
+      (U:ℝ)^2 ≤ (M:ℝ)/h ∧
+        P₀^3 ≤ (M:ℝ)/h ∧
+        Real.exp (200*x*Real.log (U:ℝ)) ≤ P₀ := by
+  filter_upwards [slow_eventual_parameter_budgets,
+    Filter.eventually_ge_atTop (21:ℝ)] with x budget x21
+  intro M h U mp hp hs up range upper P₀
+  let L := Real.log (M:ℝ)
+  let B := Real.exp x
+  let S := Real.exp (L/2)
+  have mr : (1:ℝ) < M := by exact_mod_cast mp
+  have hr : (0:ℝ) < h := by exact_mod_cast hp
+  have ur : (0:ℝ) < U := by exact_mod_cast up
+  have Lp : 0 < L := Real.log_pos mr
+  have xp : 0 < x := by linarith
+  have sq : S^2 = (M:ℝ) := by
+    dsimp [S]
+    rw [← Real.exp_nat_mul]
+    have eq : ((2:ℕ):ℝ)*(L/2) = L := by push_cast; ring
+    rw [eq]
+    exact Real.exp_log (lt_trans zero_lt_one mr)
+  have hsq : (h:ℝ)^2 ≤ (M:ℝ) := by exact_mod_cast hs
+  have hS : (h:ℝ) ≤ S := by
+    by_contra! gt
+    have pos := mul_pos (sub_pos.mpr gt) (show 0 < (h:ℝ)+S by positivity)
+    nlinarith only [hsq,sq,pos]
+  have SN : S ≤ (M:ℝ)/h := by
+    apply (le_div_iff₀ hr).mpr
+    calc
+      _ ≤ S*S := mul_le_mul_of_nonneg_left hS (by positivity)
+      _ = (M:ℝ) := by nlinarith only [sq]
+  have B4 : 4 ≤ B^3 := by
+    have bb : 4 ≤ B := by
+      dsimp [B]
+      linarith only [x21,Real.add_one_le_exp x]
+    exact bb.trans (calc
+      B = B^1 := by ring
+      _ ≤ B^3 := pow_le_pow_right₀ (by linarith only [bb]) (by norm_num))
+  have expU : 2*(L/B^3) ≤ L/2 := by
+    calc
+      _ = (2*L)/B^3 := by ring
+      _ ≤ L/2 := (div_le_iff₀ (show 0 < B^3 by positivity)).mpr
+        (by nlinarith only [mul_le_mul_of_nonneg_left B4 (show 0 ≤ L/2 by positivity)])
+  have expP : 3*(L*(1/x^2)/4) ≤ L/2 := by
+    have x2 : 3 ≤ 2*x^2 := by
+      nlinarith only [x21,sq_nonneg (x-21)]
+    calc
+      _ = (3*L/4)/x^2 := by ring
+      _ ≤ L/2 := (div_le_iff₀ (show 0 < x^2 by positivity)).mpr
+        (by nlinarith only [mul_le_mul_of_nonneg_right x2 Lp.le])
+  have usq : (U:ℝ)^2 ≤ S := by
+    calc
+      _ ≤ (Real.exp (L/B^3))^2 := pow_le_pow_left₀ ur.le upper 2
+      _ = Real.exp (2*(L/B^3)) := by rw [← Real.exp_nat_mul]; norm_num
+      _ ≤ S := Real.exp_le_exp.mpr expU
+  have psq : P₀^3 ≤ S := by
+    change (Real.exp (L*(1/x^2)/4))^3 ≤ S
+    rw [← Real.exp_nat_mul]
+    exact Real.exp_le_exp.mpr (by push_cast; exact expP)
+  obtain ⟨_,_,_,_,_,_,_,_,_,star⟩ := budget L Lp range
+  have lu : Real.log (U:ℝ) ≤ L/B^3 := by
+    calc
+      _ ≤ Real.log (Real.exp (L/B^3)) := Real.log_le_log ur upper
+      _ = _ := Real.log_exp _
+  have star' : Real.exp (200*x*(L/B^3)) ≤ P₀ := by
+    exact star.le
+  refine ⟨usq.trans SN,psq.trans SN,?_⟩
+  exact (Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left lu (by positivity))).trans star'
 end
 end Erdos708

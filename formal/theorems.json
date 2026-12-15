@@ -12996,5 +12996,16 @@
       "Erdos708.slow_actual_profile_boundary_partition"
     ],
     "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_eventual_boundary_cutoff_scales",
+    "lean_file": "Erdos708/SlowParameterBudgets.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§§3, 8 (10), actual smooth-profile sieve scales from original logarithmic parameters",
+    "statement": "theorem slow_eventual_boundary_cutoff_scales :\n    ∀ᶠ x : ℝ in Filter.atTop, ∀ (M h U : ℕ),\n      1 < M → 0 < h → h^2 ≤ M → 0 < U →\n      Real.exp x-1 ≤ 2*Real.log (Real.log (M:ℝ)) →\n      (U:ℝ) ≤ Real.exp (Real.log (M:ℝ)/(Real.exp x)^3) →\n      let P₀ := Real.exp (Real.log (M:ℝ)*(1/x^2)/4)\n      (U:ℝ)^2 ≤ (M:ℝ)/h ∧\n        P₀^3 ≤ (M:ℝ)/h ∧\n        Real.exp (200*x*Real.log (U:ℝ)) ≤ P₀",
+    "dependencies": [
+      "Erdos708.slow_eventual_parameter_budgets"
+    ],
+    "status": "PENDING CI"
   }
 ]
