@@ -198,6 +198,7 @@ import Erdos708.SlowActualDiffuse
 import Erdos708.SlowActualFixedGap
 import Erdos708.SlowActualInverseBanks
 import Erdos708.SlowActualFixedCSieve
+import Erdos708.SlowActualIntegerUniform
 import Erdos708.JointActualZeroMarks
 import Erdos708.JointActualLimits
 import Erdos708.SlowActualBoundary

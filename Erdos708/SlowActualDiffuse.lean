@@ -37,10 +37,8 @@ def slowDiffuseError (M T : ℕ) (β : ℝ) : ℝ :=
     2*β*((10+Real.log (M:ℝ)-Real.log (T:ℝ))/Real.log (T:ℝ))
 
 private theorem fg_increment_sum (f : ℕ → ℝ) (K : ℕ) :
-    (∑ j ∈ range K, f (j+1)-f j) = f K-f 0 := by
-  induction K with
-  | zero => simp
-  | succ K ih => rw [sum_range_succ,ih]; ring
+    (∑ j ∈ range K, (f (j+1)-f j)) = f K-f 0 := by
+  exact Finset.sum_range_sub f K
 
 private theorem fg_telescoping (f : ℕ → ℝ) (n K : ℕ) (bound : n ≤ K) :
     f n-f 0 = ∑ j ∈ range K, if j < n then f (j+1)-f j else 0 := by
@@ -113,7 +111,8 @@ private theorem fg_reciprocal_range (p K : ℕ) (pp : p.Prime) :
         field_simp [p0.ne',pow_ne_zero K p0.ne',ne_of_gt (sub_pos.mpr p1)]
         <;> ring
       simpa only [Nat.succ_eq_add_one,add_assoc,step] using ih
-  have tail : 0 ≤ (1:ℝ)/((p:ℝ)^K*((p:ℝ)-1)) := by positivity
+  have tail : 0 ≤ (1:ℝ)/((p:ℝ)^K*((p:ℝ)-1)) :=
+    div_nonneg zero_le_one (mul_nonneg (pow_nonneg p0.le _) (sub_nonneg.mpr p1.le))
   linarith only [ident K,tail]
 
 private theorem fg_model_le (p K : ℕ) (pp : p.Prime) (z : ℝ) (zn : 0 ≤ z) :
@@ -143,12 +142,20 @@ private theorem fg_layer_mean (s M p K : ℕ) (pp : p.Prime)
   have dn (j : ℕ) : 0 ≤ d j := sub_nonneg.mpr (mono (Nat.le_succ j))
   have expand : (∑ b ∈ window s M, f (min (b.factorization p) K)) =
       ∑ j ∈ range K, d j*(countLevel (window s M) (p^(j+1)):ℝ) := by
-    rw [sum_congr rfl (fun b hb => fg_expand p b K pp (mem_Ioc.mp hb).1.ne' f zero),sum_comm]
-    apply sum_congr rfl
-    intro j _
-    rw [← sum_filter,sum_const,nsmul_eq_mul]
-    simp only [countLevel,d]
-    ring
+    calc
+      _ = ∑ b ∈ window s M, ∑ j ∈ range K,
+          if p^(j+1) ∣ b then d j else 0 := by
+        apply sum_congr rfl
+        intro b hb
+        exact fg_expand p b K pp
+          ((Nat.zero_le s).trans_lt (mem_Ioc.mp hb).1).ne' f zero
+      _ = _ := by
+        rw [sum_comm]
+        apply sum_congr rfl
+        intro j _
+        rw [← sum_filter,sum_const,nsmul_eq_mul]
+        simp only [countLevel,d]
+        ring
   have ident : (∑ b ∈ window s M, f (min (b.factorization p) K))-
       (M:ℝ)*(∑ j ∈ range K, (f (j+1)-f j)/(p:ℝ)^(j+1)) =
       ∑ j ∈ range K, d j*((countLevel (window s M) (p^(j+1)):ℝ)-
@@ -165,7 +172,10 @@ private theorem fg_layer_mean (s M p K : ℕ) (pp : p.Prime)
     have h := selberg_window_floor_error s M (p^(j+1)) (pow_pos pp.pos _)
     rw [Nat.cast_pow] at h
     simpa only [mul_one] using mul_le_mul_of_nonneg_left h (dn j)
-  · simpa only [d,fg_increment_sum,zero,sub_zero] using cap
+  · change (∑ j ∈ range K, d j) ≤ 1
+    change (∑ j ∈ range K, (f (j+1)-f j)) ≤ 1
+    rw [fg_increment_sum,zero,sub_zero]
+    exact cap
 
 private theorem fg_layer_pair (s M p q K L : ℕ) (pp : p.Prime) (qp : q.Prime)
     (ne : p ≠ q) (f g : ℕ → ℝ) (fz : f 0 = 0) (gz : g 0 = 0)
@@ -186,8 +196,9 @@ private theorem fg_layer_pair (s M p q K L : ℕ) (pp : p.Prime) (qp : q.Prime)
           (if p^(j+1) ∣ b then d j else 0)*(if q^(k+1) ∣ b then e k else 0) := by
         apply sum_congr rfl
         intro b hb
-        rw [fg_expand p b K pp (mem_Ioc.mp hb).1.ne' f fz,
-          fg_expand q b L qp (mem_Ioc.mp hb).1.ne' g gz,sum_mul_sum]
+        have bp : b ≠ 0 := ((Nat.zero_le s).trans_lt (mem_Ioc.mp hb).1).ne'
+        rw [fg_expand p b K pp bp f fz,
+          fg_expand q b L qp bp g gz,sum_mul_sum]
       _ = _ := by
         rw [sum_comm]
         apply sum_congr rfl
@@ -218,11 +229,15 @@ private theorem fg_layer_pair (s M p q K L : ℕ) (pp : p.Prime) (qp : q.Prime)
       d j*e k*((M:ℝ)/(p^(j+1)*q^(k+1):ℕ)+1)) =
       (M:ℝ)*(∑ j ∈ range K, d j/(p:ℝ)^(j+1))*
         (∑ k ∈ range L, e k/(q:ℝ)^(k+1))+f K*g L := by
-    have ds : ∑ j ∈ range K, d j = f K := by simp [d,fg_increment_sum,fz]
-    have es : ∑ k ∈ range L, e k = g L := by simp [e,fg_increment_sum,gz]
+    have ds : ∑ j ∈ range K, d j = f K := by
+      change (∑ j ∈ range K, (f (j+1)-f j)) = f K
+      rw [fg_increment_sum,fz,sub_zero]
+    have es : ∑ k ∈ range L, e k = g L := by
+      change (∑ k ∈ range L, (g (k+1)-g k)) = g L
+      rw [fg_increment_sum,gz,sub_zero]
     calc
       _ = ∑ j ∈ range K, ∑ k ∈ range L,
-          (M:ℝ)*(d j/(p:ℝ)^(j+1))*(e k/(q:ℝ)^(k+1))+d j*e k := by
+          ((M:ℝ)*(d j/(p:ℝ)^(j+1))*(e k/(q:ℝ)^(k+1))+d j*e k) := by
         apply sum_congr rfl
         intro j _
         apply sum_congr rfl
@@ -281,7 +296,7 @@ private theorem fg_square_increment (z : ℝ) (zn : 0 ≤ z) (j : ℕ) :
   · rw [min_eq_left h]
     have bd := pow_le_pow_left₀ (data.2.2 (j+1)).1
       (min_le_left (z*((j+1:ℕ):ℝ)) 1) 2
-    push_cast at bd
+    push_cast at bd ⊢
     nlinarith only [bd]
   · have h' : 1 ≤ z*((j+1:ℕ):ℝ) := by
       have := mul_nonneg zn (show (0:ℝ) ≤ 1 by norm_num)
@@ -336,7 +351,7 @@ theorem slow_actual_capped_reciprocal_price (A : Finset ℕ) (s M : ℕ)
     (f := fun j => priceLayer (w p) j/(p:ℝ)^j)
     (fun j _ => div_nonneg (layer j) (by positivity))
     (mem_range.mpr (show 1 < M+1 by omega))
-  simpa only [priceMass,priceLayer,w,Nat.cast_one,mul_one,min_eq_left (price p hp).2,
+  simpa only [priceMass,priceLayer,w,Nat.cast_add,Nat.cast_one,zero_add,mul_one,min_eq_left (price p hp).2,
     Nat.cast_zero,mul_zero,min_eq_left zero_le_one,sub_zero,pow_one] using one
 
 private theorem fg_retained_l1 (s M T : ℕ) (β : ℝ) (z : ℕ → ℝ)
@@ -362,7 +377,9 @@ private theorem fg_retained_l1 (s M T : ℕ) (β : ℝ) (z : ℕ → ℝ)
   have un (p : ℕ) (hp : p ∈ P) : 0 ≤ u p := by
     exact sum_nonneg fun j _ => div_nonneg
       (sub_nonneg.mpr ((wd p hp).2.1 (Nat.le_succ j))) (by positivity)
-  have nP : (P.card:ℝ) ≤ N := by exact_mod_cast card_le_card sub
+  have nP : (P.card:ℝ) ≤ N := by
+    dsimp only [N]
+    exact_mod_cast card_le_card sub
   have pn : (0:ℝ) ≤ P.card := Nat.cast_nonneg _
   have nn : 0 ≤ N := Nat.cast_nonneg _
   have smallmass : (∑ p ∈ P, z p/(p:ℝ)) ≤ 8 :=
@@ -380,7 +397,7 @@ private theorem fg_retained_l1 (s M T : ℕ) (β : ℝ) (z : ℕ → ℝ)
         _ ≤ 2*(z p/(p:ℝ)) := by convert b using 1 <;> ring
     have h := sum_le_sum per
     rw [← mul_sum] at h
-    change C ≤ 16
+    change C ≤ 2*(∑ p ∈ P, z p/(p:ℝ)) at h
     linarith only [h,smallmass]
   have first : |(∑ b ∈ window s M, V b)-(M:ℝ)*C| ≤ P.card := by
     have ident : (∑ b ∈ window s M, V b)-(M:ℝ)*C =
@@ -412,7 +429,7 @@ private theorem fg_retained_l1 (s M T : ℕ) (β : ℝ) (z : ℕ → ℝ)
         have diag := fg_diagonal_model p (K p) (pp p hp) (z p) β
           (price p (sub hp)).1 (mem_filter.mp hp).2
         have d := mul_le_mul_of_nonneg_left diag mr.le
-        simp only [if_pos rfl]
+        rw [if_pos rfl]
         change (∑ b ∈ window s M, X p b*X p b) ≤ _
         have extra : 0 ≤ (M:ℝ)*u p*u p := by
           simpa only [pow_two,mul_assoc] using mul_nonneg mr.le (sq_nonneg (u p))
@@ -440,14 +457,13 @@ private theorem fg_retained_l1 (s M T : ℕ) (β : ℝ) (z : ℕ → ℝ)
     simp only [sum_add_distrib] at h
     rw [sum_congr rfl diag] at h
     have form : (∑ p ∈ P, ∑ q ∈ P, (M:ℝ)*u p*u q) = (M:ℝ)*C^2 := by
-      change _ = (M:ℝ)*(∑ p ∈ P, u p)^2
-      rw [pow_two,sum_mul_sum,mul_sum]
-      apply sum_congr rfl
-      intro p _
-      rw [mul_sum]
-      apply sum_congr rfl
-      intro q _
-      ring
+      have mean : (∑ p ∈ P, u p) = C := rfl
+      calc
+        _ = (∑ p ∈ P, (M:ℝ)*u p)*(∑ q ∈ P, u q) :=
+          (sum_mul_sum _ _ _ _).symm
+        _ = (M:ℝ)*(∑ p ∈ P, u p)*(∑ q ∈ P, u q) := by
+          rw [← mul_sum]
+        _ = (M:ℝ)*C^2 := by simp only [mean,pow_two,mul_assoc]
     rw [form] at h
     simp only [sum_const,nsmul_eq_mul,mul_one,← mul_sum] at h
     have allocation := mul_le_mul_of_nonneg_left smallmass
@@ -458,7 +474,7 @@ private theorem fg_retained_l1 (s M T : ℕ) (β : ℝ) (z : ℕ → ℝ)
     have ident : (∑ b ∈ window s M, (V b-C)^2) =
         (∑ b ∈ window s M, (V b)^2)-2*C*(∑ b ∈ window s M, V b)+(M:ℝ)*C^2 := by
       simp_rw [sub_sq]
-      simp only [sum_add_distrib,sum_sub_distrib,sum_mul,sum_const,nsmul_eq_mul]
+      simp only [sum_add_distrib,sum_sub_distrib,← sum_mul,← mul_sum,sum_const,nsmul_eq_mul]
       have card : (window s M).card = M := by simp [window]
       rw [card]
       ring
@@ -495,8 +511,8 @@ private theorem fg_retained_l1 (s M T : ℕ) (β : ℝ) (z : ℕ → ℝ)
 private theorem fg_discarded_mean (s M T : ℕ) (β : ℝ) (z : ℕ → ℝ)
     (tp : 0 < T) (tm : T ≤ M) (bn : 0 ≤ β)
     (price : ∀ p ∈ primesTo M, 0 ≤ z p ∧ z p ≤ 1) (two : 2 ≤ T) :
-    0 ≤ (∑ b ∈ window s M, slowDiffuseLight M β z b-slowDiffuseRetained T β z b) ∧
-      (∑ b ∈ window s M, slowDiffuseLight M β z b-slowDiffuseRetained T β z b) ≤
+    0 ≤ (∑ b ∈ window s M, (slowDiffuseLight M β z b-slowDiffuseRetained T β z b)) ∧
+      (∑ b ∈ window s M, (slowDiffuseLight M β z b-slowDiffuseRetained T β z b)) ≤
         (M:ℝ)*(((primesTo T).card:ℝ)/T+((primesTo M).card:ℝ)/M+
           2*β*((10+Real.log (M:ℝ)-Real.log (T:ℝ))/Real.log (T:ℝ))) := by
   let P := (primesTo M).filter (fun p => z p ≤ β)
@@ -513,7 +529,7 @@ private theorem fg_discarded_mean (s M T : ℕ) (β : ℝ) (z : ℕ → ℝ)
   have pp (p : ℕ) (hp : p ∈ P) := (mem_filter.mp (mem_filter.mp hp).1).2
   have wd (p : ℕ) (hp : p ∈ P) := fg_weight_data (z p) (price p (mem_filter.mp hp).1).1
   have point (b : ℕ) : slowDiffuseLight M β z b-slowDiffuseRetained T β z b =
-      (∑ p ∈ S, w p (b.factorization p)-w p (min (b.factorization p) (Nat.log p T)))+
+      (∑ p ∈ S, (w p (b.factorization p)-w p (min (b.factorization p) (Nat.log p T))))+
         ∑ p ∈ P\S, w p (b.factorization p) := by
     have split := sum_sdiff (f := fun p => w p (b.factorization p)) sub
     change (∑ p ∈ P, w p (b.factorization p))-
@@ -526,7 +542,7 @@ private theorem fg_discarded_mean (s M T : ℕ) (β : ℝ) (z : ℕ → ℝ)
       ((wd p (sub hp)).2.1 (min_le_left _ _)))
       (sum_nonneg fun p hp => ((wd p (mem_sdiff.mp hp).1).2.2 _).1)
   have small (p : ℕ) (hp : p ∈ S) :
-      (∑ b ∈ window s M, w p (b.factorization p)-w p (min (b.factorization p) (Nat.log p T))) ≤
+      (∑ b ∈ window s M, (w p (b.factorization p)-w p (min (b.factorization p) (Nat.log p T)))) ≤
         (M:ℝ)/T+1 := by
     let K := Nat.log p T
     have pr := pp p (sub hp)
@@ -538,8 +554,10 @@ private theorem fg_discarded_mean (s M T : ℕ) (β : ℝ) (z : ℕ → ℝ)
         linarith only [((wd p (sub hp)).2.2 (b.factorization p)).2,
           ((wd p (sub hp)).2.2 (min (b.factorization p) K)).1]
       · have low : b.factorization p ≤ K := by
-          have := (pr.pow_dvd_iff_le_factorization (mem_Ioc.mp hb).1.ne')
-          omega
+          have bp : b ≠ 0 := ((Nat.zero_le s).trans_lt (mem_Ioc.mp hb).1).ne'
+          apply le_of_not_gt
+          intro high
+          exact dv ((pr.pow_dvd_iff_le_factorization bp).mpr (by omega))
         rw [if_neg dv,min_eq_left low,sub_self]
     have count := sum_le_sum each
     have ident : (∑ b ∈ window s M, if p^(K+1) ∣ b then (1:ℝ) else 0) =
@@ -550,13 +568,16 @@ private theorem fg_discarded_mean (s M T : ℕ) (β : ℝ) (z : ℕ → ℝ)
     have big : (T:ℝ) ≤ (p^(K+1):ℕ) := by
       exact_mod_cast (Nat.lt_pow_succ_log_self pr.one_lt T).le
     have recip := div_le_div_of_nonneg_left mr.le tr big
+    change (∑ b ∈ window s M,
+      (w p (b.factorization p)-w p (min (b.factorization p) K))) ≤ _
     linarith only [count,floor,recip]
   have large (p : ℕ) (hp : p ∈ P\S) :
       (∑ b ∈ window s M, w p (b.factorization p)) ≤
         (M:ℝ)*(2*β/(p:ℝ))+1 := by
     have mem := (mem_sdiff.mp hp).1
     let K := (window s M).sup (fun b => b.factorization p)
-    have cut (b : ℕ) (hb : b ∈ window s M) : b.factorization p ≤ K := le_sup hb
+    have cut (b : ℕ) (hb : b ∈ window s M) : b.factorization p ≤ K :=
+      le_sup (f := fun b => b.factorization p) hb
     have first := (abs_le.mp (fg_layer_mean s M p K (pp p mem) (w p)
       (wd p mem).1 (wd p mem).2.1 ((wd p mem).2.2 K).2)).2
     have model := fg_model_le p K (pp p mem) (z p) (price p (mem_filter.mp mem).1).1
@@ -583,8 +604,10 @@ private theorem fg_discarded_mean (s M T : ℕ) (β : ℝ) (z : ℕ → ℝ)
     have pr := pp p mem
     have upper : p ≤ M := Nat.lt_succ_iff.mp (mem_range.mp (mem_filter.mp (mem_filter.mp mem).1).1)
     have lower : T < p := by
-      by_contra h
-      have pT : p ∈ primesTo T := mem_filter.mpr ⟨mem_range.mpr (by omega),pr⟩
+      apply lt_of_not_ge
+      intro low
+      have pT : p ∈ primesTo T :=
+        mem_filter.mpr ⟨mem_range.mpr (Nat.lt_succ_of_le low),pr⟩
       exact (mem_sdiff.mp hp).2 (mem_filter.mpr ⟨pT,(mem_filter.mp mem).2⟩)
     exact ⟨pr,lower,upper⟩)
   have counts : (S.card:ℝ)+(P\S).card ≤ (primesTo M).card := by
@@ -594,9 +617,9 @@ private theorem fg_discarded_mean (s M T : ℕ) (β : ℝ) (z : ℕ → ℝ)
   have sc : (S.card:ℝ) ≤ (primesTo T).card := by
     exact_mod_cast card_le_card (show S ⊆ primesTo T from filter_subset _ _)
   have total := add_le_add (sum_le_sum small) (sum_le_sum large)
-  have ident : (∑ b ∈ window s M, slowDiffuseLight M β z b-slowDiffuseRetained T β z b) =
+  have ident : (∑ b ∈ window s M, (slowDiffuseLight M β z b-slowDiffuseRetained T β z b)) =
       (∑ p ∈ S, ∑ b ∈ window s M,
-        w p (b.factorization p)-w p (min (b.factorization p) (Nat.log p T)))+
+        (w p (b.factorization p)-w p (min (b.factorization p) (Nat.log p T))))+
       ∑ p ∈ P\S, ∑ b ∈ window s M, w p (b.factorization p) := by
     simp_rw [point]
     rw [sum_add_distrib,sum_comm, sum_comm (s := window s M)]
@@ -653,7 +676,7 @@ theorem slow_actual_diffuse_light_finite (A : Finset ℕ) (s M T : ℕ)
       refine (sum_le_sum ?_).trans (sum_le_sum_of_subset_of_nonneg sub ?_)
       · intro p hp
         exact (fg_weight_data (z p) (price p (inc (mem_filter.mp hp).1)).1).2.1
-          (by exact_mod_cast min_le_left (b.factorization p) (Nat.log p T))
+          (min_le_left (b.factorization p) (Nat.log p T))
       · intro p hp _
         exact (fg_weight_data (z p) (price p (mem_filter.mp hp).1).1).2.2 _ |>.1
     exact sub_nonneg.mpr h
@@ -722,6 +745,9 @@ private theorem fg_error_eventually (β η : ℝ) (bp : 0 < β) (bu : β ≤ 1) 
     logt.eventually (eventually_ge_atTop 1),
     small.eventually_lt_const (show 0 < η/8 by positivity),np,
     prime_count_sublinear (η/8) (by positivity)] with M two logone tail primesT primesM
+  change 2 ≤ T M at two
+  change 1 ≤ Real.log (T M:ℝ) at logone
+  change ((primesTo (T M)).card:ℝ)/(T M) ≤ η/8 at primesT
   have tp : 0 < T M := by omega
   have trp : (0:ℝ) < T M := by exact_mod_cast tp
   have t1 : (1:ℝ) ≤ T M := by exact_mod_cast (show 1 ≤ T M by omega)

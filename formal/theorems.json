@@ -15121,5 +15121,14 @@
     "statement": "theorem slow_fixed_c_quotient_level_remainder (s M k : ℕ) (kp : 0 < k) :\n    (∑ d ∈ Icc 1 ⌊slowFixedCSieveLevel M⌋₊,\n      |(countLevel (Ioc (s/k) ((s+M)/k)) d:ℝ)-((M:ℝ)/k)/d|) ≤\n      slowFixedCSieveLevel M",
     "dependencies": [],
     "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_integer_uniform_of_capped_extended_range",
+    "lean_file": "Erdos708/SlowActualIntegerUniform.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§11, independent size/deficit thresholds conditional on the required extended capped input",
+    "statement": "theorem slow_integer_uniform_of_capped_extended_range\n    (ε : ℝ) (ep : 0 < ε) (eu : ε ≤ 1)\n    (dual : ∀ᶠ t : ℝ in atTop, ∀ (s M : ℕ) (B : Finset ℕ) (z : ℕ → ℝ),\n      B ⊆ window 0 M → 2*B.card ≤ M → B.Nonempty →\n      t = Real.log ((M:ℝ)/B.card) →\n      t ≤ 2*Real.log (Real.log M)+Real.log (16/ε) →\n      (∀ p ∈ primesTo M, 0 ≤ z p ∧ z p ≤ 1) →\n      objective B (window s M) (cappedLoad (primesTo M)\n        (fun p j => min (z p*(j:ℝ)) 1)) ≤ (2+ε/4)*B.card) :\n    ∃ N : ℕ, ∃ T : ℝ, ∀ (n : ℕ) (t : ℝ), N ≤ n → T ≤ t →\n      ∀ (s M : ℕ) (A : Finset ℕ), A.card = n → 4*n ≤ M →\n      A ⊆ window 0 M → t = Real.log ((M:ℝ)/n) →\n      t ≤ 2*Real.log (Real.log M) →\n      (tau A (window s M):ℝ) ≤ (2+ε)*n",
+    "dependencies": [],
+    "status": "PENDING CI"
   }
 ]
