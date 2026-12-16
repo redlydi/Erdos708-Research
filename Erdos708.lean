@@ -178,3 +178,4 @@ import Erdos708.SlowLowRank
 import Erdos708.SlowOrderedBanks
 import Erdos708.SlowActualReserve
 import Erdos708.SlowActualBoundary
+import Erdos708.SlowActualRare
