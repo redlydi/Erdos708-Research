@@ -13761,8 +13761,19 @@
     "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
     "location": "§5 (8), actual margin-one rank-price bookkeeping",
     "statement": "theorem slow_actual_unsaturated_penalty_budget\n    (s M U : ℕ) (A D : Finset ℕ) (x R : ℝ) (z : ℕ → ℝ)\n    (src : A ⊆ window 0 M) (sub : D ⊆ A)\n    (half : 2*A.card ≤ M) (ne : A.Nonempty)\n    (hu : 2 ≤ U) (um : U ≤ M) (vl : 20 ≤ Real.log (U:ℝ)) (xl : 21 ≤ x)\n    (rn : 0 ≤ R) (price : ∀ p ∈ primesTo M, 0 ≤ z p ∧ z p ≤ 1)\n    (sf : ∀ a ∈ D, ∀ p ∈ primesTo M, U < p → ¬p^2 ∣ a)\n    (long : ∀ a ∈ D,\n      Real.exp (200*x*Real.log (U:ℝ))^2 ≤ (M:ℝ)/slowActualProfile U a)\n    (good : 0 ≤ objective A (window s M) (slowActualLoad M z)) :\n    let profile := slowActualProfile U\n    let core := slowActualLoad U z\n    let Z := slowActualLoad M z\n    let Q := (primesTo M).filter (fun p => U < p)\n    let T := D.filter (fun a => core (profile a) < 1)\n    let H := T.filter (fun a => 3 < Z a ∧ R < ((Q.filter (· ∣ a/profile a)).card:ℝ))\n    (∑ b ∈ (window s M).filter (fun b => core (profile b) < 1), max (Z b-1) 0) ≤\n      (5+R)*(A.card:ℝ)+\n        4*(5*Real.exp (9/10)*Real.exp (-90*x))*\n          ((A.card:ℝ)*(Real.exp 1*8+Real.log ((M:ℝ)/A.card)))+\n        (∑ a ∈ A\\D, Z a)+(∑ a ∈ H, Z a)",
-    "dependencies": [],
-    "status": "PENDING CI"
+    "dependencies": [
+      "Erdos708.slow_actual_profile_load",
+      "Erdos708.slow_actual_saturated_source_payment",
+      "Erdos708.slow_exact_profile_partition"
+    ],
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "731cb8a5238291f9e9c5db97f019b3b84a51917f",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49881316667"
   },
   {
     "id": "Erdos708.slow_eventual_actual_source_cutoff",
@@ -13851,6 +13862,213 @@
     "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
     "location": "§§2–3 actual source deletion limits and retained long-bank scales",
     "statement": "theorem slow_eventual_actual_source_retention (ε : ℝ) (ep : 0 < ε) :\n    ∀ᶠ x : ℝ in atTop, ∀ (s M : ℕ) (A : Finset ℕ) (z : ℕ → ℝ),\n      A ⊆ window 0 M → 2*A.card ≤ M → A.Nonempty →\n      Real.exp x-1 = Real.log ((M:ℝ)/A.card) →\n      Real.exp x-1 ≤ 2*Real.log (Real.log (M:ℝ)) →\n      (∀ p ∈ primesTo M, 0 ≤ z p ∧ z p ≤ 1) →\n      0 ≤ objective A (window s M) (slowActualLoad M z) →\n      let U := ⌊Real.exp (Real.log (M:ℝ)/(Real.exp x)^3)⌋₊\n      let D := A.filter (fun a => (slowActualProfile U a)^2 ≤ M ∧\n        ∀ p ∈ primesTo M, U < p → ¬p^2 ∣ a)\n      D ⊆ A ∧ (∑ a ∈ A\\D, slowActualLoad M z a) ≤ ε*(A.card:ℝ) ∧\n        ∀ a ∈ D, (slowActualProfile U a)^2 ≤ M ∧\n          (∀ p ∈ primesTo M, U < p → ¬p^2 ∣ a) ∧\n          Real.exp (200*x*Real.log (U:ℝ))^2 ≤ (M:ℝ)/slowActualProfile U a",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_actual_profile_rare_cutoff",
+    "lean_file": "Erdos708/SlowActualProfileAssembly.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§8 (10), exact-profile cutoff and telescoping three-resource assembly",
+    "statement": "theorem slow_actual_profile_rare_cutoff (M h U : ℕ)\n    (mp : 0 < M) (hp : 0 < h) (up : 0 < U) :\n    let N := (M:ℝ)/h\n    let Kh := Real.exp ((Real.log N-2*Real.log (U:ℝ))/3)\n    0 < Kh ∧ Kh^3*(U:ℝ)^2=N",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_actual_exact_profile_boundary_payment",
+    "lean_file": "Erdos708/SlowActualProfileAssembly.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§8 (10), exact-profile cutoff and telescoping three-resource assembly",
+    "statement": "theorem slow_actual_exact_profile_boundary_payment\n    (A E G : Finset ℕ) (s M h U : ℕ) (ell c ξ P₀ : ℝ) (z : ℕ → ℝ)\n    (hp : 0 < h) (hu : 4 ≤ U) (vl : 20 ≤ Real.log (U:ℝ))\n    (el : 21 ≤ ell) (cn : 0 ≤ c) (cu : c < 1) (xn : 0 ≤ ξ)\n    (zn : ∀ q, 0 ≤ z q)\n    (price : ∀ q ∈ primesTo M, 0 ≤ z q ∧ z q ≤ 1)\n    (es : E ⊆ primesTo M) (gs : G ⊆ primesTo M)\n    (rare : ∀ q ∈ E, U < q) (regular : ∀ q ∈ G, U < q)\n    (dis : Disjoint E G)\n    (smooth : ∀ q : ℕ, q.Prime → q ∣ h → q ∈ primesTo U)\n    (src : A ⊆ window 0 M)\n    (profile : ∀ a ∈ A, h ∣ a ∧ ∀ q ∈ primesTo U, ¬q ∣ a/h)\n    (single : ∀ a ∈ A, (E.filter (· ∣ a)).card ≤ 1)\n    (over : ∀ a ∈ A, 2 < c+((E∪G).filter (· ∣ a)).sum z)\n    (reserve : ∀ a ∈ A, ((E∪G).filter (· ∣ a)).prod id ≤ M/h/U^4200)\n    (excluded : ∀ a ∈ A, (∃ e ∈ E, e ∣ a) →\n      ∀ p ∈ G.filter (· ∣ a), (M/h/U^4200)*p < ((G.filter (· ∣ a)).prod id)^2)\n    (second : ∀ (p r : ℕ) (J : List ℕ), p ∈ G →\n      (∀ q ∈ J, q ∈ G ∧ q ≤ r) → 4 ≤ r → p*J.prod*r ≤ M →\n      z p+(J.map z).sum ≤ 1+ξ)\n    (mp : 0 < M) (scale : (U:ℝ)^2 ≤ (M:ℝ)/h)\n    (pcut : P₀^3 ≤ (M:ℝ)/h)\n    (sieve : Real.exp (200*ell*Real.log (U:ℝ)) ≤ P₀) :\n    let Y := fun b : ℕ => c+((E∪G).filter (· ∣ b)).sum z\n    let I := (window s M).filter (fun b => h ∣ b ∧\n      ∀ q ∈ primesTo U, ¬q ∣ b/h)\n    let D := Real.exp (1+Real.log 4/Real.log 2-Real.log (Real.log 2)+2/Real.log 2)\n    let α₀ := 5*Real.exp (9/10)*Real.exp (-90*ell)\n    let α := α₀+72*D*reciprocalMass E\n    α ≤ 1/2 →\n    (∑ a ∈ A, max (Y a-2) 0) ≤\n      (1+4*α)*(∑ b ∈ I, max (Y b-1) 0)+ξ*(A.card:ℝ)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_actual_prime_band_mem",
+    "lean_file": "Erdos708/JointActualArithmetic.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3, marked arithmetic bands and actual Laplace/interpolation inputs",
+    "statement": "theorem joint_actual_prime_band_mem (a b t : ℝ) (p : ℕ) :\n    p ∈ jointActualPrimeBand a b t ↔\n      p.Prime ∧ exp (a*t) ≤ (p:ℝ) ∧ (p:ℝ) ≤ exp (b*t)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_actual_prime_band_endpoint",
+    "lean_file": "Erdos708/JointActualArithmetic.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3, marked arithmetic bands and actual Laplace/interpolation inputs",
+    "statement": "theorem joint_actual_prime_band_endpoint (a b t : ℝ) :\n    let Q := primesTo ⌊exp (b*t)⌋₊ \\ primesTo ⌊exp (a*t)⌋₊\n    0 ≤ (∑ p ∈ jointActualPrimeBand a b t, 1/(p:ℝ)) -\n      (∑ p ∈ Q, 1/(p:ℝ)) ∧\n    (∑ p ∈ jointActualPrimeBand a b t, 1/(p:ℝ)) -\n      (∑ p ∈ Q, 1/(p:ℝ)) ≤ exp ((-a)*t)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_actual_prime_band_mass_limit",
+    "lean_file": "Erdos708/JointActualArithmetic.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3, marked arithmetic bands and actual Laplace/interpolation inputs",
+    "statement": "theorem joint_actual_prime_band_mass_limit (a b : ℝ) (ap : 0 < a) (ab : a ≤ b) :\n    Tendsto (fun t : ℝ => ∑ p ∈ jointActualPrimeBand a b t, 1/(p:ℝ))\n      atTop (𝓝 (log (b/a)))",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_actual_eventual_mass_bound",
+    "lean_file": "Erdos708/JointActualArithmetic.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3, marked arithmetic bands and actual Laplace/interpolation inputs",
+    "statement": "theorem joint_actual_eventual_mass_bound (c : ℝ) (cp : 0 < c) (cu : c < 1) :\n    ∀ᶠ t : ℝ in atTop, ∀ P ⊆ jointActualPrimeBand c 1 t,\n      (∑ p ∈ P, 1/(p:ℝ)) ≤ log (1/c)+1",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_actual_reciprocal_cutoff",
+    "lean_file": "Erdos708/JointActualArithmetic.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3, marked arithmetic bands and actual Laplace/interpolation inputs",
+    "statement": "theorem joint_actual_reciprocal_cutoff (c t : ℝ) (P : Finset ℕ)\n    (sub : P ⊆ jointActualPrimeBand c 1 t) (p : ℕ) (hp : p ∈ P) :\n    1/(p:ℝ) ≤ exp ((-c)*t)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_actual_reciprocal_square_limit",
+    "lean_file": "Erdos708/JointActualArithmetic.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3, marked arithmetic bands and actual Laplace/interpolation inputs",
+    "statement": "theorem joint_actual_reciprocal_square_limit (c : ℝ) (cp : 0 < c) (cu : c < 1)\n    (t : ℕ → ℝ) (grow : Tendsto t atTop atTop) (P : ℕ → Finset ℕ)\n    (sub : ∀ n, P n ⊆ jointActualPrimeBand c 1 (t n)) :\n    Tendsto (fun n => ∑ p ∈ P n, (1/(p:ℝ))^2) atTop (𝓝 0)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_actual_independent_laplace_limit",
+    "lean_file": "Erdos708/JointActualArithmetic.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3, marked arithmetic bands and actual Laplace/interpolation inputs",
+    "statement": "theorem joint_actual_independent_laplace_limit (c : ℝ) (cp : 0 < c) (cu : c < 1)\n    (t : ℕ → ℝ) (grow : Tendsto t atTop atTop) (P : ℕ → Finset ℕ)\n    (sub : ∀ n, P n ⊆ jointActualPrimeBand c 1 (t n))\n    (w : ℕ → ℕ → ℝ) (wp : ∀ n, ∀ p ∈ P n, 0 ≤ w n p)\n    (s L : ℝ) (sp : 0 ≤ s)\n    (intensity : Tendsto (fun n => ∑ p ∈ P n,\n      (1/(p:ℝ))*(exp (-s*w n p)-1)) atTop (𝓝 L)) :\n    Tendsto (fun n => ∑ B ∈ (P n).powerset,\n      jointBernoulliMass (P n) (fun p => 1/(p:ℝ)) B *\n        exp (-s*∑ p ∈ B, w n p)) atTop (𝓝 (exp L))",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_actual_lower_hinge_transfer",
+    "lean_file": "Erdos708/JointActualArithmetic.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3, marked arithmetic bands and actual Laplace/interpolation inputs",
+    "statement": "theorem joint_actual_lower_hinge_transfer (c : ℝ) (cp : 0 < c) (cu : c < 1)\n    (ε : ℝ) (ep : 0 < ε) :\n    ∀ᶠ t : ℝ in atTop, ∀ P ⊆ jointActualPrimeBand c 1 t,\n      ∀ w : ℕ → ℝ, (∀ p ∈ P, 0 ≤ w p ∧ w p ≤ 1) → ∀ d : ℝ,\n      let N := ⌊exp t⌋₊\n      let S := P.powerset.filter (fun D => D.prod id ≤ N)\n      let L := fun B : Finset ℕ => max (B.sum w-d-1) 0\n      |(∑ D ∈ S, maskDelta L D/((D.prod id:ℕ):ℝ)) -\n        (∑ b ∈ window 0 N, L (P.filter (· ∣ b)))/(N:ℝ)| < ε",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_actual_bernoulli_probability",
+    "lean_file": "Erdos708/JointActualHinges.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3, uniform hinge tails, threshold continuity and finite rank expansion",
+    "statement": "theorem joint_actual_bernoulli_probability (c t : ℝ) (P : Finset ℕ)\n    (sub : P ⊆ jointActualPrimeBand c 1 t) :\n    (∀ B ∈ P.powerset, 0 ≤ jointBernoulliMass P (fun p => 1/(p:ℝ)) B) ∧\n    (∑ B ∈ P.powerset, jointBernoulliMass P (fun p => 1/(p:ℝ)) B) = 1",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_actual_independent_exponential_bound",
+    "lean_file": "Erdos708/JointActualHinges.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3, uniform hinge tails, threshold continuity and finite rank expansion",
+    "statement": "theorem joint_actual_independent_exponential_bound (c : ℝ) (cp : 0 < c) (cu : c < 1) :\n    ∀ᶠ t : ℝ in atTop, ∀ P ⊆ jointActualPrimeBand c 1 t,\n      ∀ w : ℕ → ℝ, (∀ p ∈ P, 0 ≤ w p ∧ w p ≤ 1) →\n      (∑ B ∈ P.powerset, jointBernoulliMass P (fun p => 1/(p:ℝ)) B *\n        exp (B.sum w)) ≤ exp ((exp 1-1)*(log (1/c)+1))",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_actual_independent_hinge_tail",
+    "lean_file": "Erdos708/JointActualHinges.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3, uniform hinge tails, threshold continuity and finite rank expansion",
+    "statement": "theorem joint_actual_independent_hinge_tail (c : ℝ) (cp : 0 < c) (cu : c < 1) :\n    ∀ᶠ t : ℝ in atTop, ∀ P ⊆ jointActualPrimeBand c 1 t,\n      ∀ w : ℕ → ℝ, (∀ p ∈ P, 0 ≤ w p ∧ w p ≤ 1) →\n      ∀ d : ℝ, 0 ≤ d → ∀ K : ℝ,\n      (∑ B ∈ P.powerset.filter (fun B => K ≤ B.sum w),\n        jointBernoulliMass P (fun p => 1/(p:ℝ)) B * max (B.sum w-d) 0) ≤\n      (2*exp (-K/2))*exp ((exp 1-1)*(log (1/c)+1))",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_actual_independent_threshold_lipschitz",
+    "lean_file": "Erdos708/JointActualHinges.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3, uniform hinge tails, threshold continuity and finite rank expansion",
+    "statement": "theorem joint_actual_independent_threshold_lipschitz (c t : ℝ) (P : Finset ℕ)\n    (sub : P ⊆ jointActualPrimeBand c 1 t) (w : ℕ → ℝ) (d e : ℝ) :\n    |(∑ B ∈ P.powerset, jointBernoulliMass P (fun p => 1/(p:ℝ)) B *\n        max (B.sum w-d) 0) -\n      (∑ B ∈ P.powerset, jointBernoulliMass P (fun p => 1/(p:ℝ)) B *\n        max (B.sum w-e) 0)| ≤ |d-e|",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_actual_delta_threshold_lipschitz",
+    "lean_file": "Erdos708/JointActualHinges.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3, uniform hinge tails, threshold continuity and finite rank expansion",
+    "statement": "theorem joint_actual_delta_threshold_lipschitz (w : ℕ → ℝ) (D : Finset ℕ) (d e : ℝ) :\n    |maskDelta (fun B => max (B.sum w-d-1) 0) D -\n      maskDelta (fun B => max (B.sum w-e-1) 0) D| ≤ (2:ℝ)^D.card*|d-e|",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_actual_log_feasible",
+    "lean_file": "Erdos708/JointActualHinges.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3, uniform hinge tails, threshold continuity and finite rank expansion",
+    "statement": "theorem joint_actual_log_feasible (c t : ℝ) (tp : 0 < t) (P D : Finset ℕ)\n    (sub : P ⊆ jointActualPrimeBand c 1 t) (ds : D ⊆ P) :\n    (∑ p ∈ D, log (p:ℝ)/t) ≤ 1 ↔ D.prod id ≤ ⌊exp t⌋₊",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_actual_feasible_rank",
+    "lean_file": "Erdos708/JointActualHinges.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3, uniform hinge tails, threshold continuity and finite rank expansion",
+    "statement": "theorem joint_actual_feasible_rank (c t : ℝ) (cp : 0 < c) (tp : 0 < t)\n    (P D : Finset ℕ) (sub : P ⊆ jointActualPrimeBand c 1 t)\n    (ds : D ⊆ P) (feasible : D.prod id ≤ ⌊exp t⌋₊) : D.card ≤ ⌊1/c⌋₊",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_actual_inverse_by_rank",
+    "lean_file": "Erdos708/JointActualHinges.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3, uniform hinge tails, threshold continuity and finite rank expansion",
+    "statement": "theorem joint_actual_inverse_by_rank (c t : ℝ) (cp : 0 < c) (tp : 0 < t)\n    (P : Finset ℕ) (sub : P ⊆ jointActualPrimeBand c 1 t) (a : Finset ℕ → ℝ) :\n    (∑ D ∈ P.powerset.filter (fun D => D.prod id ≤ ⌊exp t⌋₊), a D) =\n      ∑ j ∈ range (⌊1/c⌋₊+1),\n        ∑ D ∈ (P.powersetCard j).filter (fun D => D.prod id ≤ ⌊exp t⌋₊), a D",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_actual_bernoulli_active_projection",
+    "lean_file": "Erdos708/JointActualZeroMarks.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3, zero marking of inactive primes on both actual functionals",
+    "statement": "theorem joint_actual_bernoulli_active_projection (P Q : Finset ℕ) (sub : P ⊆ Q)\n    (r : ℕ → ℝ) (f : Finset ℕ → ℝ) :\n    (∑ B ∈ Q.powerset, jointBernoulliMass Q r B*f (B ∩ P)) =\n      ∑ B ∈ P.powerset, jointBernoulliMass P r B*f B",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_actual_zero_mark_load",
+    "lean_file": "Erdos708/JointActualZeroMarks.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3, zero marking of inactive primes on both actual functionals",
+    "statement": "theorem joint_actual_zero_mark_load (P B : Finset ℕ) (w : ℕ → ℝ) :\n    (∑ p ∈ B, if p ∈ P then w p else 0) = (B ∩ P).sum w",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_actual_zero_mark_independent_hinge",
+    "lean_file": "Erdos708/JointActualZeroMarks.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3, zero marking of inactive primes on both actual functionals",
+    "statement": "theorem joint_actual_zero_mark_independent_hinge (P Q : Finset ℕ) (sub : P ⊆ Q)\n    (w r : ℕ → ℝ) (d : ℝ) :\n    (∑ B ∈ Q.powerset, jointBernoulliMass Q r B *\n      max ((∑ p ∈ B, if p ∈ P then w p else 0)-d) 0) =\n    (∑ B ∈ P.powerset, jointBernoulliMass P r B * max (B.sum w-d) 0)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_actual_zero_mark_delta",
+    "lean_file": "Erdos708/JointActualZeroMarks.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3, zero marking of inactive primes on both actual functionals",
+    "statement": "theorem joint_actual_zero_mark_delta (P D : Finset ℕ) (w : ℕ → ℝ) (d : ℝ)\n    (inactive : ¬D ⊆ P) :\n    maskDelta (fun B => max ((∑ p ∈ B, if p ∈ P then w p else 0)-d-1) 0) D = 0",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_actual_zero_mark_inverse_hinge",
+    "lean_file": "Erdos708/JointActualZeroMarks.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3, zero marking of inactive primes on both actual functionals",
+    "statement": "theorem joint_actual_zero_mark_inverse_hinge (P Q : Finset ℕ) (sub : P ⊆ Q)\n    (w : ℕ → ℝ) (d : ℝ) (N : ℕ) :\n    (∑ D ∈ Q.powerset.filter (fun D => D.prod id ≤ N),\n      maskDelta (fun B => max ((∑ p ∈ B, if p ∈ P then w p else 0)-d-1) 0) D /\n        ((D.prod id:ℕ):ℝ)) =\n    (∑ D ∈ P.powerset.filter (fun D => D.prod id ≤ N),\n      maskDelta (fun B => max (B.sum w-d-1) 0) D / ((D.prod id:ℕ):ℝ))",
     "dependencies": [],
     "status": "PENDING CI"
   }
