@@ -13658,8 +13658,20 @@
     "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
     "location": "§4 (5)–(6), retain the original regular cutoff",
     "statement": "theorem slow_regular_second_maximum_with_cutoff (s M k : ℕ) (A : Finset ℕ) (z : ℕ → ℝ)\n    (U P₀ κ t lam : ℝ) (mp : 0 < M) (up : 0 < U) (pp : 0 < P₀)\n    (kp : 0 < κ) (tp : 0 < t) (lp : 0 < lam)\n    (price : ∀ p ∈ primesTo M, 0 ≤ z p ∧ z p ≤ 1)\n    (bank : A ⊆ window 0 M) (half : 2*A.card ≤ M) (ne : A.Nonempty)\n    (high : 2 ≤ (k:ℝ)*κ) (room : ((k:ℝ)+1)*(1/U) ≤ t)\n    (tail : (3:ℝ)^(k+1)*t ≤ 1/2)\n    (budget : (k.factorial:ℝ)*((A.card:ℝ)*(Real.exp 1*8+Real.log ((M:ℝ)/A.card))) +\n      P₀^k + P₀^(k+1) < (M:ℝ)*t^k/2)\n    (sparse : 2*t + (⌊1/κ^2⌋₊+1 : ℕ)*(lam+1/P₀) ≤ 1/8)\n    (lossK : (k:ℝ)*(1/P₀) ≤ lam/2) (unit : lam/2 ≤ 1) (scale : t ≤ (lam/2)^2*κ^2)\n    (small : 2*((k:ℝ)+1)*κ^2 ≤ 1)\n    (good : 0 ≤ objective A (window s M) (cappedLoad (primesTo M)\n      (fun p j => min (z p * (j:ℝ)) 1))) :\n    let S := (primesTo M).filter (fun p : ℕ => U < (p:ℝ) ∧ κ < z p)\n    ∃ E ⊆ S, reciprocalMass E < 2*t + (⌊1/κ^2⌋₊+1 : ℕ)*(lam+1/P₀) ∧\n      (∀ p ∈ S \\ E, P₀ < (p:ℝ)) ∧\n      ∀ (p r : ℕ) (L : List ℕ), p ∈ S \\ E →\n      (∀ a ∈ L, a ∈ S \\ E ∧ a ≤ r) → 4 ≤ r → p*L.prod*r ≤ M →\n      z p + (L.map z).sum ≤ 1+2*((k:ℝ)+1)*κ^2",
-    "dependencies": [],
-    "status": "PENDING CI"
+    "dependencies": [
+      "Erdos708.slow_entropy_penalty_budget",
+      "Erdos708.slow_second_maximum_banks",
+      "Erdos708.slow_second_maximum_replacements",
+      "Erdos708.slow_significant_prime_pools"
+    ],
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "36d95b6584aec9bd7febde1770d280d3c72f4ab3",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49875321285"
   },
   {
     "id": "Erdos708.slow_eventual_actual_prime_pools",
@@ -13667,8 +13679,20 @@
     "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
     "location": "§4 (5)–(6), one actual pool at the natural cutoff",
     "statement": "theorem slow_eventual_actual_prime_pools (ε : ℝ) (ep : 0 < ε) :\n    ∀ᶠ x : ℝ in atTop, ∀ (s M : ℕ) (A : Finset ℕ) (z : ℕ → ℝ),\n      A ⊆ window 0 M → 2*A.card ≤ M → A.Nonempty →\n      Real.exp x-1 = Real.log ((M:ℝ)/A.card) →\n      Real.exp x-1 ≤ 2*Real.log (Real.log M) →\n      (∀ p ∈ primesTo M, 0 ≤ z p ∧ z p ≤ 1) →\n      0 ≤ objective A (window s M) (slowActualLoad M z) →\n      let L := Real.log (M:ℝ)\n      let B := Real.exp x\n      let U := ⌊Real.exp (L/B^3)⌋₊\n      let Q := (primesTo M).filter (fun p => U < p)\n      let P := Q.filter (fun p => 1/x^2 < z p)\n      let κ := 1/x^2\n      let k := ⌈2*x^2⌉₊\n      let P₀ := Real.exp (L*κ/4)\n      let η := 2*Real.exp (-(B-1)/(4*(k:ℝ)))+\n        (⌊1/κ^2⌋₊+1 : ℕ)*(1/B+1/P₀)\n      ∃ E ⊆ P, reciprocalMass E < η ∧ reciprocalMass E ≤ ε ∧\n        reciprocalMass Q ≤ (9/2)*x ∧\n        reciprocalMass P ≤ 1+3*(1+Real.log x) ∧\n        (∀ p ∈ P\\E, P₀ < (p:ℝ)) ∧\n        ∀ (p r : ℕ) (J : List ℕ), p ∈ P\\E →\n          (∀ q ∈ J, q ∈ P\\E ∧ q ≤ r) → 4 ≤ r → p*J.prod*r ≤ M →\n          z p+(J.map z).sum ≤ 1+ε",
-    "dependencies": [],
-    "status": "PENDING CI"
+    "dependencies": [
+      "Erdos708.slow_actual_prime_pool_masses",
+      "Erdos708.slow_eventual_parameter_budgets",
+      "Erdos708.slow_eventual_parameter_limits",
+      "Erdos708.slow_regular_second_maximum_with_cutoff"
+    ],
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "36d95b6584aec9bd7febde1770d280d3c72f4ab3",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49875321285"
   },
   {
     "id": "Erdos708.slow_actual_retained_external_data",
@@ -13694,6 +13718,15 @@
     "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
     "location": "§5 dyadic rank-strip summation at full source price",
     "statement": "theorem slow_actual_dyadic_rank_price (δ C₀ : ℝ)\n    (dp : 0 < δ) (du : δ ≤ 1) (cn : 0 ≤ C₀) :\n    ∃ C K : ℝ, 0 < C ∧ 0 < K ∧\n      ∀ (X θ W : ℝ) (s M U R : ℕ) (P T : Finset ℕ) (z : ℕ → ℝ),\n      0 < X → 1 ≤ Real.log X → 0 < θ → 0 ≤ W →\n      reciprocalMass P ≤ C₀*Real.log X →\n      2 ≤ U → U ≤ M → 20 ≤ Real.log (U:ℝ) →\n      P ⊆ (primesTo M).filter (fun p => U < p) →\n      (∀ q, 0 ≤ z q) → (∀ p ∈ primesTo M, 0 ≤ z p ∧ z p ≤ 1) →\n      T ⊆ window 0 M →\n      (∀ a ∈ T,\n        let h := slowActualProfile U a\n        let S := P.filter (· ∣ a/h)\n        slowActualLoad U z h < 1 ∧ 2*C*Real.log X ≤ S.card ∧ S.card ≤ R ∧\n        2+δ < slowActualLoad U z h+S.sum z ∧\n        (θ*S.card ≤ δ/64 ∨ ∀ q ∈ S, θ ≤ z q) ∧ slowActualLoad M z a ≤ W) →\n      (δ/4/(1+δ/4))*(X^12/K)*θ*(∑ a ∈ T, slowActualLoad M z a) ≤\n        W*(∑ b ∈ (window s M).filter\n          (fun b => slowActualLoad U z (slowActualProfile U b) < 1),\n            max (slowActualLoad M z b-1) 0)*((Nat.log 2 R:ℝ)+1)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_actual_unsaturated_penalty_budget",
+    "lean_file": "Erdos708/SlowActualBudgets.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§5 (8), actual margin-one rank-price bookkeeping",
+    "statement": "theorem slow_actual_unsaturated_penalty_budget\n    (s M U : ℕ) (A D : Finset ℕ) (x R : ℝ) (z : ℕ → ℝ)\n    (src : A ⊆ window 0 M) (sub : D ⊆ A)\n    (half : 2*A.card ≤ M) (ne : A.Nonempty)\n    (hu : 2 ≤ U) (um : U ≤ M) (vl : 20 ≤ Real.log (U:ℝ)) (xl : 21 ≤ x)\n    (rn : 0 ≤ R) (price : ∀ p ∈ primesTo M, 0 ≤ z p ∧ z p ≤ 1)\n    (sf : ∀ a ∈ D, ∀ p ∈ primesTo M, U < p → ¬p^2 ∣ a)\n    (long : ∀ a ∈ D,\n      Real.exp (200*x*Real.log (U:ℝ))^2 ≤ (M:ℝ)/slowActualProfile U a)\n    (good : 0 ≤ objective A (window s M) (slowActualLoad M z)) :\n    let profile := slowActualProfile U\n    let core := slowActualLoad U z\n    let Z := slowActualLoad M z\n    let Q := (primesTo M).filter (fun p => U < p)\n    let T := D.filter (fun a => core (profile a) < 1)\n    let H := T.filter (fun a => 3 < Z a ∧ R < ((Q.filter (· ∣ a/profile a)).card:ℝ))\n    (∑ b ∈ (window s M).filter (fun b => core (profile b) < 1), max (Z b-1) 0) ≤\n      (5+R)*(A.card:ℝ)+\n        4*(5*Real.exp (9/10)*Real.exp (-90*x))*\n          ((A.card:ℝ)*(Real.exp 1*8+Real.log ((M:ℝ)/A.card)))+\n        (∑ a ∈ A\\D, Z a)+(∑ a ∈ H, Z a)",
     "dependencies": [],
     "status": "PENDING CI"
   }

@@ -181,6 +181,7 @@ import Erdos708.SlowActualSource
 import Erdos708.SlowActualSaturation
 import Erdos708.SlowActualPools
 import Erdos708.SlowActualRanks
+import Erdos708.SlowActualBudgets
 import Erdos708.SlowActualBoundary
 import Erdos708.SlowActualLargeRare
 import Erdos708.SlowActualRare
