@@ -10,7 +10,7 @@ Source: `reports/03-transfer/erdos708-slow-density-and-fixed-gap.md`,
 last two paragraphs and (9).  The full-price exception below uses the
 actual ordered-bank penalty, not an additional payment resource.
 
-This file is a candidate proof.  No kernel compilation or axiom check was
+This file is a candidate proof.  No kernel compilation or foundational audit was
 run while preparing it; it must not be used to promote source coverage.
 -/
 
@@ -32,8 +32,17 @@ def slowActualLoad (M : ℕ) (z : ℕ → ℝ) : ℕ → ℝ :=
 private theorem slow_actual_prime_split (M U : ℕ) (um : U ≤ M) :
     primesTo U ∪ (primesTo M).filter (fun p => U < p) = primesTo M := by
   ext p
-  simp only [mem_union, mem_filter, primesTo, mem_range]
-  omega
+  constructor
+  · intro hp
+    rcases mem_union.mp hp with pu|pq
+    · obtain ⟨pr,pp⟩ := mem_filter.mp pu
+      exact mem_filter.mpr ⟨mem_range.mpr (by have h := mem_range.mp pr; omega),pp⟩
+    · exact (mem_filter.mp pq).1
+  · intro pm
+    by_cases pu : p ≤ U
+    · exact mem_union_left _ (mem_filter.mpr
+        ⟨mem_range.mpr (by omega),(mem_filter.mp pm).2⟩)
+    · exact mem_union_right _ (mem_filter.mpr ⟨pm,by omega⟩)
 
 private theorem slow_actual_prime_disjoint (M U : ℕ) :
     Disjoint (primesTo U) ((primesTo M).filter (fun p => U < p)) := by
@@ -75,7 +84,7 @@ theorem slow_actual_profile_load (M U a : ℕ) (P : Finset ℕ) (z : ℕ → ℝ
   classical
   intro h Q
   have prof := slowActualProfile_spec U a ap
-  have split := slow_actual_prime_split M U um
+  have split : primesTo U ∪ Q = primesTo M := slow_actual_prime_split M U um
   have data :
       slowActualLoad U z h + (∑ p ∈ Q, if p ∣ a then z p else 0) ≤
         slowActualLoad M z a ∧
@@ -155,6 +164,7 @@ theorem slow_actual_low_rank_full_price_reserve :
   have pq : P ⊆ Q := filter_subset _ _
   have zn (q : ℕ) (hq : q ∈ primesTo M) : 0 ≤ z q := (price q hq).1
   have coreN (h : ℕ) : 0 ≤ core h := by
+    change 0 ≤ ∑ q ∈ primesTo U, min (z q*(h.factorization q:ℝ)) 1
     apply sum_nonneg
     intro q hq
     have qm : q ∈ primesTo M := by
@@ -219,15 +229,19 @@ theorem slow_actual_low_rank_full_price_reserve :
     positivity
   have jp : 0 < J := by dsimp [J]; positivity
   have cuts := slow_low_rank_integer_cutoffs L (Real.exp (L/6)) r rr roomr le_rfl
-  have lzp : 0 < Real.log (Z:ℝ) := Real.log_pos (by exact_mod_cast cuts.1)
+  have lzp : 0 < Real.log (Z:ℝ) := Real.log_pos (Nat.one_lt_cast.mpr cuts.1)
   have mq : 0 ≤ reciprocalMass Q := sum_nonneg fun q _ => by positivity
   have ep : 0 < η := by dsimp [η]; positivity
   let α := (δ/4/(1+δ/4))*(1/(4*J*η))*(1/x^2)
   let β := (4*(1+δ/4)/(δ/4))*x^2*(J*η)
   have betaN : 0 ≤ β := by dsimp [β]; positivity
   have inverse : β*α=1 := by
-    dsimp [β,α]
-    field_simp [dp.ne',xp.ne',jp.ne',ep.ne',show 1+δ/4 ≠ 0 by positivity]
+    dsimp only [β,α]
+    generalize hj : J = j
+    generalize he : η = e
+    have jn : j ≠ 0 := hj ▸ jp.ne'
+    have en : e ≠ 0 := he ▸ ep.ne'
+    field_simp [dp.ne',xp.ne',jn,en,show 1+δ/4 ≠ 0 by positivity]
     <;> ring
   have card : (E.card:ℝ) ≤ β*(K*n*x) := by
     calc
@@ -252,7 +266,7 @@ theorem slow_actual_low_rank_full_price_reserve :
       (∑ a ∈ E, slowActualLoad M z a) ≤ ∑ _a ∈ E, (1+(r:ℝ)) := sum_le_sum cap
       _ = (1+(r:ℝ))*(E.card:ℝ) := by simp [mul_comm]
       _ ≤ (1+(r:ℝ))*(β*(K*n*x)) := mul_le_mul_of_nonneg_left card (by positivity)
-      _ = _ := by dsimp [β]; ring
+      _ = _ := by dsimp only [β]; simp only [mul_assoc]
   · intro a ha W S
     obtain ⟨ht,notE⟩ := mem_sdiff.mp ha
     have sr := (retained a ht).2.2.2.1
@@ -466,7 +480,8 @@ theorem slow_eventual_actual_low_rank_full_price_reserve
         (1:ℝ) ≤ (D*V)*Real.log (U:ℝ) := h
         _ = (D*Real.log (U:ℝ))*V := by ring
     have upper : Real.log (U:ℝ) ≤ L/(Real.exp x)^3 := by
-      have h := Real.log_le_log (by exact_mod_cast (show 0 < U by omega))
+      have up : 0 < U := lt_of_lt_of_le (by decide : 0 < 2) hu
+      have h := Real.log_le_log (Nat.cast_pos.mpr up)
         (Nat.floor_le (Real.exp_pos _).le)
       simpa only [Real.log_exp] using h
     calc
@@ -484,7 +499,7 @@ theorem slow_eventual_actual_low_rank_full_price_reserve
   have mQ : reciprocalMass Q ≤ (C₀+4200)*x := by
     nlinarith only [μQ,xp]
   have cuts := slow_low_rank_integer_cutoffs L (Real.exp (L/6)) r rr roomr le_rfl
-  have zp : 0 < Real.log (Z:ℝ) := Real.log_pos (by exact_mod_cast cuts.1)
+  have zp : 0 < Real.log (Z:ℝ) := Real.log_pos (Nat.one_lt_cast.mpr cuts.1)
   have mPn : 0 ≤ reciprocalMass P := sum_nonneg fun q _ => by positivity
   have mQn : 0 ≤ reciprocalMass Q := sum_nonneg fun q _ => by positivity
   have err := error L V (Z:ℝ) (reciprocalMass P) (reciprocalMass Q) R r
@@ -509,7 +524,8 @@ theorem slow_eventual_actual_low_rank_full_price_reserve
     have cheap (q : ℕ) (hq : q ∈ W \ S) : z q ≤ 1/x^2 := by
       have qw := (mem_sdiff.mp hq).1
       have notS := (mem_sdiff.mp hq).2
-      by_contra! high
+      apply le_of_not_gt
+      intro high
       exact notS (mem_filter.mpr ⟨mem_filter.mpr ⟨(mem_filter.mp qw).1,high⟩,
         (mem_filter.mp qw).2⟩)
     have tail : (W \ S).sum z ≤ δ/2 := by
@@ -549,10 +565,15 @@ theorem slow_eventual_actual_low_rank_full_price_reserve
   calc
     (∑ a ∈ E, slowActualLoad M z a) ≤
         (1+(r:ℝ))*(4*(1+δ/4)/(δ/4))*x^2*(J*η)*(K*(A.card:ℝ)*x) := result.1
-    _ = (1+(r:ℝ))*((4*(1+δ/4)/(δ/4))*x^2*(J*η)*(K*(A.card:ℝ)*x)) := by ring
+    _ = (1+(r:ℝ))*((4*(1+δ/4)/(δ/4))*x^2*(J*η)*(K*(A.card:ℝ)*x)) := by
+      simp only [mul_assoc]
     _ ≤ ((C₀+4201)*x)*((4*(1+δ/4)/(δ/4))*x^2*(J*η)*(K*(A.card:ℝ)*x)) :=
       mul_le_mul_of_nonneg_right factorBound (by positivity)
-    _ = (H*(A.card:ℝ))*(x^4*J*η) := by dsimp [H]; ring
+    _ = (H*(A.card:ℝ))*(x^4*J*η) := by
+      dsimp only [H]
+      generalize J = j
+      generalize η = e
+      ring
     _ ≤ (H*(A.card:ℝ))*(ε/H) := mul_le_mul_of_nonneg_left err (by positivity)
     _ = ε*(A.card:ℝ) := by field_simp [hp.ne'] <;> ring
 

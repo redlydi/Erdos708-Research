@@ -70,6 +70,7 @@ theorem slow_eventual_actual_rare_full_price_exclusion
   have pr (p : ℕ) (pp : p ∈ P) : p.Prime ∧ U < p :=
     ⟨(mem_filter.mp (mem_filter.mp (ps pp)).1).2,(mem_filter.mp (ps pp)).2⟩
   have coreN (h : ℕ) : 0 ≤ core h := by
+    change 0 ≤ ∑ q ∈ primesTo U, min (z q*(h.factorization q:ℝ)) 1
     apply sum_nonneg
     intro q _
     exact le_min (mul_nonneg (zn q) (Nat.cast_nonneg _)) zero_le_one

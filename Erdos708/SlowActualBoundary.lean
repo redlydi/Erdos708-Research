@@ -15,7 +15,7 @@ increment payment are separate inputs to the report's final assembly.
 The classes and regular label sets below are the actual arithmetic ones.
 Only source rows have the at-most-one-small-rare restriction. No restriction
 on the number or valuations of rare or regular target primes is imposed.
-This file is a candidate pending compilation and allowed-axiom checking by
+This file is a candidate pending compilation and foundational checking by
 the integrating session; it does not certify the full slow-density theorem.
 -/
 
