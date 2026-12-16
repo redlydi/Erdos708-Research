@@ -145,5 +145,122 @@ theorem slow_eventual_actual_total_rank_price
   exact (mul_le_mul_left (mul_pos qp (pow_pos Bp 9))).mp
     (bound.trans (comparison.trans gain))
 
+/-- §5 second pruning: use the improved actual penalty budget to remove
+large significant rank at full source price, retaining arbitrary targets. -/
+theorem slow_eventual_actual_significant_rank_price
+    (C₀ K₀ δ ε : ℝ) (c1 : 1 ≤ C₀) (k0 : 0 < K₀)
+    (dp : 0 < δ) (du : δ ≤ 1) (ep : 0 < ε) :
+    ∃ C : ℝ, 0 < C ∧ ∀ᶠ x : ℝ in atTop,
+      ∀ (s M : ℕ) (A T : Finset ℕ) (z : ℕ → ℝ),
+      1 < M → A ⊆ window 0 M → T ⊆ A →
+      Real.exp x-1 ≤ 2*Real.log (Real.log (M:ℝ)) →
+      (∀ p, 0 ≤ z p) → (∀ p ∈ primesTo M, z p ≤ 1) →
+      let U := ⌊Real.exp (Real.log (M:ℝ)/(Real.exp x)^3)⌋₊
+      let Q := (primesTo M).filter (fun p => U < p)
+      let P := Q.filter (fun p => 1/x^2 < z p)
+      reciprocalMass P ≤ C₀*Real.log x →
+      (∑ b ∈ (window s M).filter
+        (fun b => slowActualLoad U z (slowActualProfile U b) < 1),
+          max (slowActualLoad M z b-1) 0) ≤ K₀*(A.card:ℝ)*x →
+      (∀ a ∈ T,
+        let h := slowActualProfile U a
+        let S := P.filter (· ∣ a/h)
+        slowActualLoad U z h < 1 ∧
+        (∀ p ∈ primesTo M, U < p → ¬p^2 ∣ a) ∧
+        ((Q.filter (· ∣ a/h)).card:ℝ) ≤ C₀*x ∧
+        2+δ < slowActualLoad U z h+S.sum z ∧ C*Real.log x ≤ S.card) →
+      (∑ a ∈ T, slowActualLoad M z a) ≤ ε*(A.card:ℝ) := by
+  classical
+  have cn : 0 ≤ C₀ := by linarith only [c1]
+  obtain ⟨C,K,cp,kp,prune⟩ := slow_actual_dyadic_rank_price δ C₀ dp du cn
+  let q := (δ/4/(1+δ/4))/K
+  let H := (C₀+1)*K₀*(3/Real.log 2+1)
+  have qp : 0 < q := by dsimp [q]; positivity
+  have log2 : 0 < Real.log (2:ℝ) := Real.log_pos (by norm_num)
+  have hp : 0 < H := by dsimp [H]; positivity
+  refine ⟨2*C,by positivity,?_⟩
+  filter_upwards [slow_eventual_actual_source_cutoff,
+    eventually_ge_atTop (Real.exp 1),eventually_ge_atTop C₀,
+    eventually_ge_atTop (H/(q*ε))] with x scales xe xc small
+  intro s M A T z mp src sub range zn zu U Q P mass budget data
+  obtain ⟨um,hu,ul⟩ := scales M mp range
+  have xp : 0 < x := (Real.exp_pos _).trans_le xe
+  have logx : 1 ≤ Real.log x := by
+    have h := Real.log_le_log (Real.exp_pos 1) xe
+    simpa only [Real.log_exp] using h
+  have x1 : 1 ≤ x := by linarith only [xc,c1]
+  have logxx : Real.log x ≤ x := by linarith only [Real.log_le_sub_one_of_pos xp]
+  let R := ⌊C₀*x⌋₊
+  let θ := 1/x^2
+  let n := (A.card:ℝ)
+  let Z := slowActualLoad M z
+  let penalty := ∑ b ∈ (window s M).filter
+    (fun b => slowActualLoad U z (slowActualProfile U b) < 1), max (Z b-1) 0
+  have nn : 0 ≤ n := Nat.cast_nonneg _
+  have pn : 0 ≤ penalty := sum_nonneg fun _ _ => le_max_right _ _
+  have price : ∀ p ∈ primesTo M, 0 ≤ z p ∧ z p ≤ 1 := fun p pm => ⟨zn p,zu p pm⟩
+  have ps : P ⊆ Q := filter_subset _ _
+  have retained (a : ℕ) (at' : a ∈ T) :
+      let h := slowActualProfile U a
+      let S := P.filter (· ∣ a/h)
+      slowActualLoad U z h < 1 ∧ 2*C*Real.log x ≤ S.card ∧ S.card ≤ R ∧
+      2+δ < slowActualLoad U z h+S.sum z ∧
+      (θ*S.card ≤ δ/64 ∨ ∀ p ∈ S, θ ≤ z p) ∧ Z a ≤ 1+C₀*x := by
+    intro h S
+    obtain ⟨unsat,sf,total,over,rank⟩ := data a at'
+    have incl : S ⊆ Q.filter (· ∣ a/h) := by
+      intro p pq
+      exact mem_filter.mpr ⟨ps (mem_filter.mp pq).1,(mem_filter.mp pq).2⟩
+    have sig : (S.card:ℝ) ≤ C₀*x :=
+      (by exact_mod_cast card_le_card incl).trans total
+    have load := (slow_actual_profile_load M U a Q z um
+      (mem_Ioc.mp (src (sub at'))).1 price (Subset.refl Q)).2 sf
+    have full : (Q.filter (· ∣ a/h)).sum z ≤ ((Q.filter (· ∣ a/h)).card:ℝ) := by
+      calc
+        _ ≤ ∑ _p ∈ Q.filter (· ∣ a/h), (1:ℝ) := sum_le_sum fun p pq =>
+          zu p (mem_filter.mp (mem_filter.mp pq).1).1
+        _ = _ := by rw [sum_const,nsmul_eq_mul,mul_one]
+    refine ⟨unsat,by simpa only [mul_assoc] using rank,Nat.le_floor sig,over,Or.inr ?_,?_⟩
+    · intro p pq
+      exact (mem_filter.mp (mem_filter.mp pq).1).2.le
+    · change Z a = slowActualLoad U z h+(Q.filter (· ∣ a/h)).sum z at load
+      linarith only [load,full,total,unsat]
+  have bound := prune x θ (1+C₀*x) s M U R P T z xp logx
+    (by dsimp [θ]; positivity) (by positivity) mass hu um ul ps zn price (sub.trans src) retained
+  have coeff : (δ/4/(1+δ/4))*(x^12/K)*θ = q*x^10 := by
+    dsimp [θ,q]
+    field_simp [xp.ne',kp.ne',(by positivity : (0:ℝ) < 1+δ/4).ne'] <;> ring
+  rw [coeff] at bound
+  have rankBound : (R:ℝ) ≤ (Real.exp (Real.log x))^3 := by
+    rw [Real.exp_log xp]
+    calc
+      (R:ℝ) ≤ C₀*x := Nat.floor_le (by positivity)
+      _ ≤ x*x := mul_le_mul_of_nonneg_right xc xp.le
+      _ = x^2 := by ring
+      _ ≤ x^3 := pow_le_pow_right₀ x1 (by decide : 2 ≤ 3)
+  have strips := slow_actual_dyadic_strip_bound (Real.log x) R logx rankBound
+  have oneX : 1+C₀*x ≤ (C₀+1)*x := by nlinarith only [x1]
+  have comparison : (1+C₀*x)*penalty*((Nat.log 2 R:ℝ)+1) ≤ H*n*x^3 := by
+    calc
+      _ ≤ ((C₀+1)*x)*(K₀*n*x)*((3/Real.log 2+1)*Real.log x) :=
+        mul_le_mul (mul_le_mul oneX budget pn (by positivity)) strips
+          (by positivity) (by positivity)
+      _ = H*n*x^2*Real.log x := by dsimp [H]; ring
+      _ ≤ H*n*x^2*x := mul_le_mul_of_nonneg_left logxx (by positivity)
+      _ = _ := by ring
+  have small' : H ≤ q*ε*x := by
+    have h := (div_le_iff₀ (mul_pos qp ep)).mp small
+    linarith only [h]
+  have gain : H*n*x^3 ≤ (q*x^10)*(ε*n) := by
+    calc
+      _ ≤ (q*ε*x)*n*x^3 := mul_le_mul_of_nonneg_right
+        (mul_le_mul_of_nonneg_right small' nn) (by positivity)
+      _ = q*ε*n*x^4 := by ring
+      _ ≤ q*ε*n*x^10 := mul_le_mul_of_nonneg_left
+        (pow_le_pow_right₀ x1 (by decide : 4 ≤ 10)) (by positivity)
+      _ = _ := by ring
+  exact (mul_le_mul_left (mul_pos qp (pow_pos xp 10))).mp
+    (bound.trans (comparison.trans gain))
+
 end
 end Erdos708
