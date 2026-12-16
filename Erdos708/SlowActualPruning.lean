@@ -262,5 +262,91 @@ theorem slow_eventual_actual_significant_rank_price
   exact (mul_le_mul_left (mul_pos qp (pow_pos xp 10))).mp
     (bound.trans (comparison.trans gain))
 
+/-- §5 (8): the first pruning and saturation yield the actual improved
+penalty budget once the preceding full-price source exceptions are small. -/
+theorem slow_eventual_actual_unsaturated_budget :
+    ∃ K : ℝ, 0 < K ∧ ∀ᶠ x : ℝ in atTop,
+      ∀ (s M : ℕ) (A D : Finset ℕ) (z : ℕ → ℝ),
+      1 < M → A ⊆ window 0 M → 2*A.card ≤ M → A.Nonempty → D ⊆ A →
+      Real.exp x-1 = Real.log ((M:ℝ)/A.card) →
+      Real.exp x-1 ≤ 2*Real.log (Real.log (M:ℝ)) →
+      (∀ p, 0 ≤ z p) → (∀ p ∈ primesTo M, z p ≤ 1) →
+      0 ≤ objective A (window s M) (slowActualLoad M z) →
+      let U := ⌊Real.exp (Real.log (M:ℝ)/(Real.exp x)^3)⌋₊
+      let Q := (primesTo M).filter (fun p => U < p)
+      reciprocalMass Q ≤ 5*x →
+      (∀ a ∈ D, (∀ p ∈ primesTo M, U < p → ¬p^2 ∣ a) ∧
+        Real.exp (200*x*Real.log (U:ℝ))^2 ≤ (M:ℝ)/slowActualProfile U a) →
+      (∑ a ∈ A\D, slowActualLoad M z a) ≤ A.card →
+      (∑ b ∈ (window s M).filter
+        (fun b => slowActualLoad U z (slowActualProfile U b) < 1),
+          max (slowActualLoad M z b-1) 0) ≤ K*(A.card:ℝ)*x := by
+  classical
+  obtain ⟨C,cp,prune⟩ := slow_eventual_actual_total_rank_price 1 1
+    zero_lt_one le_rfl zero_lt_one
+  let J := 20*Real.exp (9/10)*(Real.exp 1*8+1)
+  have jp : 0 < J := by dsimp [J]; positivity
+  refine ⟨C+8,by positivity,?_⟩
+  filter_upwards [prune,slow_eventual_actual_source_cutoff,
+    eventually_ge_atTop (21:ℝ),eventually_ge_atTop J] with x pruning scales x21 xJ
+  intro s M A D z mp src half ne sub deficit range zn zu good U Q mass data loss
+  obtain ⟨um,hu,ul⟩ := scales M mp range
+  let B := Real.exp x
+  let Z := slowActualLoad M z
+  let core := slowActualLoad U z
+  let profile := slowActualProfile U
+  let T := D.filter (fun a => core (profile a) < 1)
+  let H := T.filter (fun a => 3 < Z a ∧ C*x < ((Q.filter (· ∣ a/profile a)).card:ℝ))
+  let n := (A.card:ℝ)
+  have xp : 0 < x := by linarith only [x21]
+  have x1 : 1 ≤ x := by linarith only [x21]
+  have Bp : 0 < B := Real.exp_pos _
+  have B1 : 1 ≤ B := Real.one_le_exp xp.le
+  have nn : 0 ≤ n := Nat.cast_nonneg _
+  have price : ∀ p ∈ primesTo M, 0 ≤ z p ∧ z p ≤ 1 := fun p pm => ⟨zn p,zu p pm⟩
+  have subH : H ⊆ A := ((filter_subset _ _).trans (filter_subset _ _)).trans sub
+  have bad : (∑ a ∈ H, Z a) ≤ n := by
+    have p := pruning s M A H z mp src half ne subH deficit range zn zu good mass
+    apply (by simpa only [one_mul] using p : _)
+    intro a ah
+    obtain ⟨at',over,rank⟩ := mem_filter.mp ah
+    have ad := (mem_filter.mp at').1
+    exact ⟨(mem_filter.mp at').2,(data a ad).1,by simpa using over,rank.le⟩
+  have bound := slow_actual_unsaturated_penalty_budget s M U A D x (C*x) z
+    src sub half ne hu um ul x21 (by positivity) price
+    (fun a ad => (data a ad).1) (fun a ad => (data a ad).2) good
+  have Bbig : J ≤ B := xJ.trans (by linarith only [Real.add_one_le_exp x])
+  have entropy : Real.exp 1*8+B-1 ≤ (Real.exp 1*8+1)*B := by
+    nlinarith only [B1,Real.exp_pos (1:ℝ)]
+  have decay : Real.exp (-90*x) ≤ 1/B^2 := by
+    have exponent : -90*x ≤ -(2*x) := by linarith only [xp]
+    have h := Real.exp_le_exp.mpr exponent
+    have eq : Real.exp (2*x) = B^2 := by
+      rw [show (2:ℝ) = ((2:ℕ):ℝ) by norm_num,Real.exp_nat_mul]
+    rw [Real.exp_neg,eq] at h
+    simpa only [one_div] using h
+  have sieve : 4*(5*Real.exp (9/10)*Real.exp (-90*x))*(Real.exp 1*8+B-1) ≤ 1 := by
+    calc
+      _ ≤ 4*(5*Real.exp (9/10)*(1/B^2))*((Real.exp 1*8+1)*B) :=
+        mul_le_mul (mul_le_mul_of_nonneg_left
+          (mul_le_mul_of_nonneg_left decay (by positivity)) (by norm_num)) entropy
+          (by nlinarith only [B1,Real.exp_pos (1:ℝ)]) (by positivity)
+      _ = J/B := by dsimp [J]; field_simp [Bp.ne'] <;> ring
+      _ ≤ 1 := (div_le_one Bp).mpr Bbig
+  have satSmall : 4*(5*Real.exp (9/10)*Real.exp (-90*x))*
+      ((A.card:ℝ)*(Real.exp 1*8+Real.log ((M:ℝ)/A.card))) ≤ n := by
+    calc
+      _ = (4*(5*Real.exp (9/10)*Real.exp (-90*x))*(Real.exp 1*8+B-1))*n := by
+        rw [← deficit]
+        ring
+      _ ≤ 1*n := mul_le_mul_of_nonneg_right sieve nn
+      _ = n := one_mul n
+  change (∑ b ∈ (window s M).filter (fun b => core (profile b) < 1), max (Z b-1) 0) ≤ _ at bound ⊢
+  change (∑ a ∈ A\D, Z a) ≤ n at loss
+  have main : (5+C*x)*n+3*n ≤ (C+8)*n*x := by
+    have h := mul_le_mul_of_nonneg_right x1 nn
+    nlinarith only [h]
+  exact bound.trans (by linarith only [satSmall,loss,bad,main])
+
 end
 end Erdos708

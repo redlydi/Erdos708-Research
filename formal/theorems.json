@@ -13756,5 +13756,14 @@
     "statement": "theorem slow_eventual_actual_significant_rank_price\n    (C₀ K₀ δ ε : ℝ) (c1 : 1 ≤ C₀) (k0 : 0 < K₀)\n    (dp : 0 < δ) (du : δ ≤ 1) (ep : 0 < ε) :\n    ∃ C : ℝ, 0 < C ∧ ∀ᶠ x : ℝ in atTop,\n      ∀ (s M : ℕ) (A T : Finset ℕ) (z : ℕ → ℝ),\n      1 < M → A ⊆ window 0 M → T ⊆ A →\n      Real.exp x-1 ≤ 2*Real.log (Real.log (M:ℝ)) →\n      (∀ p, 0 ≤ z p) → (∀ p ∈ primesTo M, z p ≤ 1) →\n      let U := ⌊Real.exp (Real.log (M:ℝ)/(Real.exp x)^3)⌋₊\n      let Q := (primesTo M).filter (fun p => U < p)\n      let P := Q.filter (fun p => 1/x^2 < z p)\n      reciprocalMass P ≤ C₀*Real.log x →\n      (∑ b ∈ (window s M).filter\n        (fun b => slowActualLoad U z (slowActualProfile U b) < 1),\n          max (slowActualLoad M z b-1) 0) ≤ K₀*(A.card:ℝ)*x →\n      (∀ a ∈ T,\n        let h := slowActualProfile U a\n        let S := P.filter (· ∣ a/h)\n        slowActualLoad U z h < 1 ∧\n        (∀ p ∈ primesTo M, U < p → ¬p^2 ∣ a) ∧\n        ((Q.filter (· ∣ a/h)).card:ℝ) ≤ C₀*x ∧\n        2+δ < slowActualLoad U z h+S.sum z ∧ C*Real.log x ≤ S.card) →\n      (∑ a ∈ T, slowActualLoad M z a) ≤ ε*(A.card:ℝ)",
     "dependencies": [],
     "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_eventual_actual_unsaturated_budget",
+    "lean_file": "Erdos708/SlowActualPruning.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§5 (8), eventual actual improved unsaturated penalty from first pruning",
+    "statement": "theorem slow_eventual_actual_unsaturated_budget :\n    ∃ K : ℝ, 0 < K ∧ ∀ᶠ x : ℝ in atTop,\n      ∀ (s M : ℕ) (A D : Finset ℕ) (z : ℕ → ℝ),\n      1 < M → A ⊆ window 0 M → 2*A.card ≤ M → A.Nonempty → D ⊆ A →\n      Real.exp x-1 = Real.log ((M:ℝ)/A.card) →\n      Real.exp x-1 ≤ 2*Real.log (Real.log (M:ℝ)) →\n      (∀ p, 0 ≤ z p) → (∀ p ∈ primesTo M, z p ≤ 1) →\n      0 ≤ objective A (window s M) (slowActualLoad M z) →\n      let U := ⌊Real.exp (Real.log (M:ℝ)/(Real.exp x)^3)⌋₊\n      let Q := (primesTo M).filter (fun p => U < p)\n      reciprocalMass Q ≤ 5*x →\n      (∀ a ∈ D, (∀ p ∈ primesTo M, U < p → ¬p^2 ∣ a) ∧\n        Real.exp (200*x*Real.log (U:ℝ))^2 ≤ (M:ℝ)/slowActualProfile U a) →\n      (∑ a ∈ A\\D, slowActualLoad M z a) ≤ A.card →\n      (∑ b ∈ (window s M).filter\n        (fun b => slowActualLoad U z (slowActualProfile U b) < 1),\n          max (slowActualLoad M z b-1) 0) ≤ K*(A.card:ℝ)*x",
+    "dependencies": [],
+    "status": "PENDING CI"
   }
 ]
