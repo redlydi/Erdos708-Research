@@ -13527,5 +13527,14 @@
     ],
     "commit": "2392e28e0587217262a789bbed752e7e8d3b5e73",
     "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49867008954"
+  },
+  {
+    "id": "Erdos708.slow_actual_large_rare_increment_payment",
+    "lean_file": "Erdos708/SlowActualLargeRare.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§8, actual large-rare class and hinge increment",
+    "statement": "theorem slow_actual_large_rare_increment_payment\n    (A E G : Finset ℕ) (s M h U : ℕ) (ell c ξ T : ℝ) (z : ℕ → ℝ)\n    (hp : 0 < h) (hu : 4 ≤ U) (vl : 20 ≤ Real.log (U:ℝ))\n    (el : 21 ≤ ell) (cn : 0 ≤ c) (cu : c < 1) (xn : 0 ≤ ξ)\n    (zn : ∀ q, 0 ≤ z q)\n    (price : ∀ q ∈ primesTo M, 0 ≤ z q ∧ z q ≤ 1)\n    (es : E ⊆ primesTo M) (gs : G ⊆ primesTo M)\n    (rare : ∀ q ∈ E, U < q) (regular : ∀ q ∈ G, U < q)\n    (dis : Disjoint E G)\n    (smooth : ∀ q : ℕ, q.Prime → q ∣ h → q ∈ primesTo U)\n    (src : A ⊆ window 0 M)\n    (profile : ∀ a ∈ A, h ∣ a ∧ ∀ q ∈ primesTo U, ¬q ∣ a/h)\n    (single : ∀ a ∈ A, (E.filter (· ∣ a)).card ≤ 1)\n    (present : ∀ a ∈ A, ∃ e ∈ E, e ∣ a ∧\n      (M:ℝ)/h < (e:ℝ)^3*(U:ℝ)^2)\n    (over : ∀ a ∈ A, 2 < c+((E∪G).filter (· ∣ a)).sum z)\n    (reserve : ∀ a ∈ A, ((E∪G).filter (· ∣ a)).prod id ≤ M/h/U^4200)\n    (excluded : ∀ a ∈ A, ∀ p ∈ G.filter (· ∣ a),\n      (M/h/U^4200)*p < ((G.filter (· ∣ a)).prod id)^2)\n    (second : ∀ (p r : ℕ) (J : List ℕ), p ∈ G →\n      (∀ q ∈ J, q ∈ G ∧ q ≤ r) → 4 ≤ r → p*J.prod*r ≤ M →\n      z p+(J.map z).sum ≤ 1+ξ)\n    (tn : 0 ≤ T) (threshold : T^2 ≤ (M:ℝ)/h)\n    (sieve : Real.exp (200*ell*Real.log (U:ℝ)) ≤ T) :\n    let B := E.filter (fun e => (M:ℝ)/h < (e:ℝ)^3*(U:ℝ)^2)\n    let Y := fun b : ℕ => c+((E∪G).filter (· ∣ b)).sum z\n    let Y₀ := fun b : ℕ => c+(((E\\B)∪G).filter (· ∣ b)).sum z\n    let I := (window s M).filter (fun b => h ∣ b ∧\n      ∀ q ∈ primesTo U, ¬q ∣ b/h)\n    let ε := 5*Real.exp (9/10)*Real.exp (-90*ell)\n    ε ≤ 1/2 →\n    (∑ a ∈ A, max (Y a-2) 0) ≤\n      (1+4*ε)*(∑ b ∈ I, (max (Y b-1) 0-max (Y₀ b-1) 0))+\n        ξ*(A.card:ℝ)",
+    "dependencies": [],
+    "status": "PENDING CI"
   }
 ]
