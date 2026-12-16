@@ -597,9 +597,26 @@
     "declarations": [
       "Erdos708.atom_exact_exclusion_cost",
       "Erdos708.full_atom_common_root_lcm",
-      "Erdos708.atom_exact_quotient_bank"
+      "Erdos708.atom_exact_quotient_bank",
+      "Erdos708.mem_cappedActualAtoms",
+      "Erdos708.capped_actual_atom_load",
+      "Erdos708.capped_actual_atom_price_nonneg",
+      "Erdos708.capped_actual_exact_root_load",
+      "Erdos708.capped_actual_incompatible_banks",
+      "Erdos708.capped_actual_small_atoms",
+      "Erdos708.capped_actual_profile_small_load",
+      "Erdos708.capped_actual_small_external_load",
+      "Erdos708.capped_actual_significant_load_le",
+      "Erdos708.capped_actual_insignificant_loss",
+      "Erdos708.capped_actual_marker_spec",
+      "Erdos708.capped_actual_marker_excludes_rare",
+      "Erdos708.capped_actual_large_rare_resource",
+      "Erdos708.capped_actual_unsaturated_resource",
+      "Erdos708.capped_actual_exact_bank_valuation",
+      "Erdos708.capped_actual_exact_bank_bounds",
+      "Erdos708.capped_actual_source_bank_comparison"
     ],
-    "limitations": "Exact finite exclusion cost, common-root lcm and full atom-profile quotient checked. Uniform atom sieve, complete root-family comparison, rare exclusions and hinge assembly remain."
+    "limitations": "Exact finite exclusion cost, common-root lcm and full atom-profile quotient checked. Uniform atom sieve, complete root-family comparison, rare exclusions and hinge assembly remain. Scoped CI #1139 confirms actual full-atom bookkeeping, exact-bank counts and multiplicities, marker exclusion and pointwise resources. The adaptive capped transfer and upper strip remain incomplete."
   },
   {
     "id": "erdos708-density-adaptive-square-root-1",
@@ -821,9 +838,10 @@
     "declarations": [
       "Erdos708.fixed_gap_constant_offset",
       "Erdos708.fixed_gap_saturated_offset",
-      "Erdos708.fixed_gap_second_maximum_split"
+      "Erdos708.fixed_gap_second_maximum_split",
+      "Erdos708.slow_actual_inverse_residual_mass"
     ],
-    "limitations": "The exact constant-offset objective identity, exclusion of saturated offsets under level domination, and the scalar split (13) are checked. The diffuse-price approximation, recapping application, arithmetic bank estimates and full inverse theorem remain."
+    "limitations": "The exact constant-offset objective identity, exclusion of saturated offsets under level domination, and the scalar split (13) are checked. The diffuse-price approximation, recapping application, arithmetic bank estimates and full inverse theorem remain. Scoped CI #1139 confirms only the actual residual-to-intermediate-mass inference (14) to (15), not global (14) or the bounded-rank consequence."
   },
   {
     "id": "erdos708-stopping-prefix-transfer-1",
