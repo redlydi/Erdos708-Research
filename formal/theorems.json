@@ -13808,5 +13808,32 @@
     "statement": "theorem slow_eventual_actual_unsaturated_budget :\n    ∃ K : ℝ, 0 < K ∧ ∀ᶠ x : ℝ in atTop,\n      ∀ (s M : ℕ) (A D : Finset ℕ) (z : ℕ → ℝ),\n      1 < M → A ⊆ window 0 M → 2*A.card ≤ M → A.Nonempty → D ⊆ A →\n      Real.exp x-1 = Real.log ((M:ℝ)/A.card) →\n      Real.exp x-1 ≤ 2*Real.log (Real.log (M:ℝ)) →\n      (∀ p, 0 ≤ z p) → (∀ p ∈ primesTo M, z p ≤ 1) →\n      0 ≤ objective A (window s M) (slowActualLoad M z) →\n      let U := ⌊Real.exp (Real.log (M:ℝ)/(Real.exp x)^3)⌋₊\n      let Q := (primesTo M).filter (fun p => U < p)\n      reciprocalMass Q ≤ 5*x →\n      (∀ a ∈ D, (∀ p ∈ primesTo M, U < p → ¬p^2 ∣ a) ∧\n        Real.exp (200*x*Real.log (U:ℝ))^2 ≤ (M:ℝ)/slowActualProfile U a) →\n      (∑ a ∈ A\\D, slowActualLoad M z a) ≤ A.card →\n      (∑ b ∈ (window s M).filter\n        (fun b => slowActualLoad U z (slowActualProfile U b) < 1),\n          max (slowActualLoad M z b-1) 0) ≤ K*(A.card:ℝ)*x",
     "dependencies": [],
     "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_actual_external_profile_dvd",
+    "lean_file": "Erdos708/SlowActualSurvivors.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§5 insignificant contribution and §§7–8 actual rare-survivor geometry",
+    "statement": "theorem slow_actual_external_profile_dvd (M U a p : ℕ) (ap : 0 < a)\n    (pq : p ∈ (primesTo M).filter (fun p => U < p)) :\n    p ∣ a ↔ p ∣ a/slowActualProfile U a",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_actual_significant_load_approximation",
+    "lean_file": "Erdos708/SlowActualSurvivors.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§5 insignificant contribution and §§7–8 actual rare-survivor geometry",
+    "statement": "theorem slow_actual_significant_load_approximation\n    (M U a : ℕ) (κ R : ℝ) (z : ℕ → ℝ)\n    (ap : 0 < a) (um : U ≤ M) (kn : 0 ≤ κ)\n    (price : ∀ p ∈ primesTo M, 0 ≤ z p ∧ z p ≤ 1)\n    (sf : ∀ p ∈ primesTo M, U < p → ¬p^2 ∣ a) :\n    let h := slowActualProfile U a\n    let Q := (primesTo M).filter (fun p => U < p)\n    let P := Q.filter (fun p => κ < z p)\n    ((Q.filter (· ∣ a/h)).card:ℝ) ≤ R →\n    slowActualLoad M z a ≤ slowActualLoad U z h+\n      (P.filter (· ∣ a)).sum z+κ*R",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_actual_rare_survivor_geometry",
+    "lean_file": "Erdos708/SlowActualSurvivors.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§5 insignificant contribution and §§7–8 actual rare-survivor geometry",
+    "statement": "theorem slow_actual_rare_survivor_geometry\n    (M U a : ℕ) (P E : Finset ℕ) (σ : ℝ) (z : ℕ → ℝ)\n    (ap : 0 < a) (am : a ≤ M) (up : 0 < U) (sp : 0 < σ)\n    (ps : P ⊆ (primesTo M).filter (fun p => U < p)) (es : E ⊆ P)\n    (price : ∀ p ∈ primesTo M, 0 ≤ z p ∧ z p ≤ 1) :\n    let h := slowActualProfile U a\n    let c := slowActualLoad U z h\n    let Q := (primesTo M).filter (fun p => U < p)\n    let W := Q.filter (· ∣ a/h)\n    let S := P.filter (· ∣ a/h)\n    let G := P\\E\n    U^4200 ≤ (W\\S).prod id →\n    (W\\S).prod id*S.prod id = a/h →\n    2+2*σ < c+S.sum z →\n    ¬((2+2*σ < c+S.sum z ∧\n         ∃ p ∈ S, p ∈ E ∧ ∃ q ∈ S, q ∈ E ∧ p ≠ q) ∨\n       ∃ D ⊆ S\\E, ∃ p ∈ D, ∃ e ∈ E, e ∈ S\\D ∧\n         1+σ < c+D.sum z ∧ (D.prod id)^2 ≤ (M/h/U^4200)*p) →\n    (E.filter (· ∣ a)).card ≤ 1 ∧\n      (P.filter (· ∣ a)).prod id ≤ M/h/U^4200 ∧\n      (∀ e ∈ E, e ∣ a → ∀ p ∈ G.filter (· ∣ a),\n        (M/h/U^4200)*p < ((G.filter (· ∣ a)).prod id)^2)",
+    "dependencies": [],
+    "status": "PENDING CI"
   }
 ]
