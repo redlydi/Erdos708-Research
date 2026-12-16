@@ -13638,8 +13638,19 @@
     "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
     "location": "§3 (4), actual saturated-source profiles",
     "statement": "theorem slow_actual_saturated_source_payment\n    (s M U : ℕ) (A D : Finset ℕ) (ell : ℝ) (z : ℕ → ℝ)\n    (src : A ⊆ window 0 M) (sub : D ⊆ A)\n    (half : 2*A.card ≤ M) (ne : A.Nonempty)\n    (hu : 2 ≤ U) (um : U ≤ M) (vl : 20 ≤ Real.log (U:ℝ)) (el : 21 ≤ ell)\n    (price : ∀ p ∈ primesTo M, 0 ≤ z p ∧ z p ≤ 1)\n    (sf : ∀ a ∈ D, ∀ p ∈ primesTo M, U < p → ¬p^2 ∣ a)\n    (long : ∀ a ∈ D,\n      Real.exp (200*ell*Real.log (U:ℝ))^2 ≤ (M:ℝ)/slowActualProfile U a)\n    (good : 0 ≤ objective A (window s M) (slowActualLoad M z)) :\n    let profile := slowActualProfile U\n    let core := slowActualLoad U z\n    let Z := slowActualLoad M z\n    let C := D.filter (fun a => 1 ≤ core (profile a))\n    let J := (window s M).filter (fun b => 1 ≤ core (profile b))\n    (∑ a ∈ C, Z a) - (∑ b ∈ J, max (Z b-1) 0) ≤\n      2*(C.card:ℝ) + 4*(5*Real.exp (9/10)*Real.exp (-90*ell))*\n        ((A.card:ℝ)*(Real.exp 1*8+Real.log ((M:ℝ)/A.card)))",
-    "dependencies": [],
-    "status": "PENDING CI"
+    "dependencies": [
+      "Erdos708.slowActualProfile_spec",
+      "Erdos708.slow_exact_profile_partition",
+      "Erdos708.slow_retained_saturation"
+    ],
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "c50abe230ccfc21b82c850c830383a4b66b6c901",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49873984816"
   },
   {
     "id": "Erdos708.slow_regular_second_maximum_with_cutoff",
@@ -13656,6 +13667,24 @@
     "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
     "location": "§4 (5)–(6), one actual pool at the natural cutoff",
     "statement": "theorem slow_eventual_actual_prime_pools (ε : ℝ) (ep : 0 < ε) :\n    ∀ᶠ x : ℝ in atTop, ∀ (s M : ℕ) (A : Finset ℕ) (z : ℕ → ℝ),\n      A ⊆ window 0 M → 2*A.card ≤ M → A.Nonempty →\n      Real.exp x-1 = Real.log ((M:ℝ)/A.card) →\n      Real.exp x-1 ≤ 2*Real.log (Real.log M) →\n      (∀ p ∈ primesTo M, 0 ≤ z p ∧ z p ≤ 1) →\n      0 ≤ objective A (window s M) (slowActualLoad M z) →\n      let L := Real.log (M:ℝ)\n      let B := Real.exp x\n      let U := ⌊Real.exp (L/B^3)⌋₊\n      let Q := (primesTo M).filter (fun p => U < p)\n      let P := Q.filter (fun p => 1/x^2 < z p)\n      let κ := 1/x^2\n      let k := ⌈2*x^2⌉₊\n      let P₀ := Real.exp (L*κ/4)\n      let η := 2*Real.exp (-(B-1)/(4*(k:ℝ)))+\n        (⌊1/κ^2⌋₊+1 : ℕ)*(1/B+1/P₀)\n      ∃ E ⊆ P, reciprocalMass E < η ∧ reciprocalMass E ≤ ε ∧\n        reciprocalMass Q ≤ (9/2)*x ∧\n        reciprocalMass P ≤ 1+3*(1+Real.log x) ∧\n        (∀ p ∈ P\\E, P₀ < (p:ℝ)) ∧\n        ∀ (p r : ℕ) (J : List ℕ), p ∈ P\\E →\n          (∀ q ∈ J, q ∈ P\\E ∧ q ≤ r) → 4 ≤ r → p*J.prod*r ≤ M →\n          z p+(J.map z).sum ≤ 1+ε",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_actual_retained_external_data",
+    "lean_file": "Erdos708/SlowActualRanks.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§3 retained-source external factorization and total rank",
+    "statement": "theorem slow_actual_retained_external_data (M a : ℕ) (x : ℝ) (z : ℕ → ℝ)\n    (mp : 1 < M) (aw : a ∈ window 0 M)\n    (price : ∀ p ∈ primesTo M, 0 ≤ z p ∧ z p ≤ 1) :\n    let B := Real.exp x\n    let U := ⌊Real.exp (Real.log (M:ℝ)/B^3)⌋₊\n    let h := slowActualProfile U a\n    let Q := (primesTo M).filter (fun p => U < p)\n    let W := Q.filter (· ∣ a/h)\n    U ≤ M → (∀ p ∈ primesTo M, U < p → ¬p^2 ∣ a) →\n    W.prod id = a/h ∧ (W.card:ℝ) ≤ B^3 ∧\n      slowActualLoad M z a = slowActualLoad U z h+W.sum z",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_actual_capped_rank_strip",
+    "lean_file": "Erdos708/SlowActualRanks.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§5 (7), actual full capped penalty for a rank strip",
+    "statement": "theorem slow_actual_capped_rank_strip (δ C₀ : ℝ)\n    (dp : 0 < δ) (du : δ ≤ 1) (cn : 0 ≤ C₀) :\n    ∃ C K : ℝ, 0 < C ∧ 0 < K ∧\n      ∀ (X θ : ℝ) (s M U m : ℕ) (P T : Finset ℕ) (z : ℕ → ℝ),\n      0 < X → 1 ≤ Real.log X → 0 < θ →\n      reciprocalMass P ≤ C₀*Real.log X → C*Real.log X ≤ m →\n      2 ≤ U → U ≤ M → 20 ≤ Real.log (U:ℝ) →\n      P ⊆ (primesTo M).filter (fun p => U < p) →\n      (∀ q, 0 ≤ z q) → (∀ p ∈ primesTo M, 0 ≤ z p ∧ z p ≤ 1) →\n      T ⊆ window 0 M →\n      (∀ a ∈ T,\n        let h := slowActualProfile U a\n        let W := P.filter (· ∣ a/h)\n        slowActualLoad U z h < 1 ∧ m ≤ W.card ∧ W.card < 2*m ∧\n        2+δ < slowActualLoad U z h+W.sum z ∧\n        (θ*W.card ≤ δ/64 ∨ ∀ q ∈ W, θ ≤ z q)) →\n      (δ/4/(1+δ/4))*(X^12/K)*θ*(T.card:ℝ) ≤\n        ∑ b ∈ (window s M).filter\n          (fun b => slowActualLoad U z (slowActualProfile U b) < 1),\n            max (slowActualLoad M z b-1) 0",
     "dependencies": [],
     "status": "PENDING CI"
   }
