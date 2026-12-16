@@ -14384,5 +14384,77 @@
     "statement": "theorem slow_eventual_actual_uncapped_dual (ε : ℝ) (ep : 0 < ε) :\n    ∀ᶠ t : ℝ in atTop, ∀ (s M : ℕ) (A : Finset ℕ) (z : ℕ → ℝ),\n      A ⊆ window 0 M → A.Nonempty →\n      t = Real.log ((M:ℝ)/A.card) →\n      t ≤ 2*Real.log (Real.log (M:ℝ)) →\n      (∀ p ∈ primesTo M, 0 ≤ z p ∧ z p ≤ 1) →\n      objective A (window s M)\n        (fun b => ∑ p ∈ primesTo M, z p*(b.factorization p:ℝ)) ≤\n          (2+ε)*(A.card:ℝ)",
     "dependencies": [],
     "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_actual_marked_intensity_integral",
+    "lean_file": "Erdos708/JointActualLimits.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3, actual marked extraction, first marginal, disintegration and simplex boundary",
+    "statement": "theorem joint_actual_marked_intensity_integral (c t : ℝ) (tp : 0 < t)\n    (w : ℕ → ℝ) (wp : ∀ p ∈ jointActualPrimeBand c 1 t, 0 ≤ w p ∧ w p ≤ 1)\n    (f : C(JointActualRectangle c, ℝ)) :\n    (∫ z, f z ∂(jointActualMarkedIntensity c t tp w wp : Measure _)) =\n      ∑ p : jointActualPrimeBand c 1 t,\n        (1/(p.val:ℝ))*f (jointActualMarkedPoint c t tp w wp p)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_actual_marked_intensity_mass",
+    "lean_file": "Erdos708/JointActualLimits.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3, actual marked extraction, first marginal, disintegration and simplex boundary",
+    "statement": "theorem joint_actual_marked_intensity_mass (c t : ℝ) (tp : 0 < t)\n    (w : ℕ → ℝ) (wp : ∀ p ∈ jointActualPrimeBand c 1 t, 0 ≤ w p ∧ w p ≤ 1) :\n    (jointActualMarkedIntensity c t tp w wp : Measure _).real Set.univ =\n      ∑ p ∈ jointActualPrimeBand c 1 t, 1/(p:ℝ)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_actual_marked_subsequence",
+    "lean_file": "Erdos708/JointActualLimits.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3, actual marked extraction, first marginal, disintegration and simplex boundary",
+    "statement": "theorem joint_actual_marked_subsequence (c : ℝ) (cp : 0 < c) (cu : c < 1)\n    (t : ℕ → ℝ) (tp : ∀ n, 0 < t n) (grow : Tendsto t atTop atTop)\n    (w : ℕ → ℕ → ℝ)\n    (wp : ∀ n, ∀ p ∈ jointActualPrimeBand c 1 (t n), 0 ≤ w n p ∧ w n p ≤ 1) :\n    ∃ (ν : FiniteMeasure (JointActualRectangle c)) (φ : ℕ → ℕ), StrictMono φ ∧\n      Tendsto (fun n => jointActualMarkedIntensity c (t (φ n)) (tp (φ n))\n        (w (φ n)) (wp (φ n))) atTop (𝓝 ν) ∧\n      ∀ f : C(JointActualRectangle c, ℝ),\n        Tendsto (fun n => ∑ p : jointActualPrimeBand c 1 (t (φ n)),\n          (1/(p.val:ℝ))*f (jointActualMarkedPoint c (t (φ n)) (tp (φ n))\n            (w (φ n)) (wp (φ n)) p)) atTop (𝓝 (∫ z, f z ∂(ν : Measure _)))",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_actual_marked_limit_projection",
+    "lean_file": "Erdos708/JointActualLimits.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3, actual marked extraction, first marginal, disintegration and simplex boundary",
+    "statement": "theorem joint_actual_marked_limit_projection (c : ℝ) (cp : 0 < c) (cu : c < 1)\n    (t : ℕ → ℝ) (tp : ∀ n, 0 < t n) (grow : Tendsto t atTop atTop)\n    (w : ℕ → ℕ → ℝ)\n    (wp : ∀ n, ∀ p ∈ jointActualPrimeBand c 1 (t n), 0 ≤ w n p ∧ w n p ≤ 1)\n    (ν : FiniteMeasure (JointActualRectangle c))\n    (conv : Tendsto (fun n => jointActualMarkedIntensity c (t n) (tp n) (w n) (wp n))\n      atTop (𝓝 ν)) (x : ℝ) (cx : c ≤ x) (xu : x ≤ 1) :\n    (ν : Measure _).real {z | (z.1:ℝ) ≤ x} = log (x/c)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_actual_marked_limit_projection_eq",
+    "lean_file": "Erdos708/JointActualLimits.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3, actual marked extraction, first marginal, disintegration and simplex boundary",
+    "statement": "theorem joint_actual_marked_limit_projection_eq (c : ℝ) (cp : 0 < c) (cu : c < 1)\n    (t : ℕ → ℝ) (tp : ∀ n, 0 < t n) (grow : Tendsto t atTop atTop)\n    (w : ℕ → ℕ → ℝ)\n    (wp : ∀ n, ∀ p ∈ jointActualPrimeBand c 1 (t n), 0 ≤ w n p ∧ w n p ≤ 1)\n    (ν : FiniteMeasure (JointActualRectangle c))\n    (conv : Tendsto (fun n => jointActualMarkedIntensity c (t n) (tp n) (w n) (wp n))\n      atTop (𝓝 ν)) :\n    (ν : Measure _).map (fun z : JointActualRectangle c => (z.1:ℝ)) =\n      jointActualLocationIntensity c",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_actual_marked_limit_fiber_null",
+    "lean_file": "Erdos708/JointActualLimits.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3, actual marked extraction, first marginal, disintegration and simplex boundary",
+    "statement": "theorem joint_actual_marked_limit_fiber_null (c : ℝ) (cp : 0 < c) (cu : c < 1)\n    (t : ℕ → ℝ) (tp : ∀ n, 0 < t n) (grow : Tendsto t atTop atTop)\n    (w : ℕ → ℕ → ℝ)\n    (wp : ∀ n, ∀ p ∈ jointActualPrimeBand c 1 (t n), 0 ≤ w n p ∧ w n p ≤ 1)\n    (ν : FiniteMeasure (JointActualRectangle c))\n    (conv : Tendsto (fun n => jointActualMarkedIntensity c (t n) (tp n) (w n) (wp n))\n      atTop (𝓝 ν)) (x : ℝ) : (ν : Measure _) {z | (z.1:ℝ) = x} = 0",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_actual_marked_limit_simplex_boundary_null",
+    "lean_file": "Erdos708/JointActualLimits.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3, actual marked extraction, first marginal, disintegration and simplex boundary",
+    "statement": "theorem joint_actual_marked_limit_simplex_boundary_null (c : ℝ) (cp : 0 < c) (cu : c < 1)\n    (t : ℕ → ℝ) (tp : ∀ n, 0 < t n) (grow : Tendsto t atTop atTop)\n    (w : ℕ → ℕ → ℝ)\n    (wp : ∀ n, ∀ p ∈ jointActualPrimeBand c 1 (t n), 0 ≤ w n p ∧ w n p ≤ 1)\n    (ν : FiniteMeasure (JointActualRectangle c))\n    (conv : Tendsto (fun n => jointActualMarkedIntensity c (t n) (tp n) (w n) (wp n))\n      atTop (𝓝 ν)) (j : ℕ) :\n    (Measure.pi (fun _ : Fin j => (ν : Measure _)))\n      {z | ∑ i : Fin j, ((z i).1:ℝ) = 1} = 0",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_actual_marked_subsequence_with_projection",
+    "lean_file": "Erdos708/JointActualLimits.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3, actual marked extraction, first marginal, disintegration and simplex boundary",
+    "statement": "theorem joint_actual_marked_subsequence_with_projection (c : ℝ) (cp : 0 < c) (cu : c < 1)\n    (t : ℕ → ℝ) (tp : ∀ n, 0 < t n) (grow : Tendsto t atTop atTop)\n    (w : ℕ → ℕ → ℝ)\n    (wp : ∀ n, ∀ p ∈ jointActualPrimeBand c 1 (t n), 0 ≤ w n p ∧ w n p ≤ 1) :\n    ∃ (ν : FiniteMeasure (JointActualRectangle c)) (φ : ℕ → ℕ), StrictMono φ ∧\n      Tendsto (fun n => jointActualMarkedIntensity c (t (φ n)) (tp (φ n))\n        (w (φ n)) (wp (φ n))) atTop (𝓝 ν) ∧\n      (ν : Measure _).map (fun z : JointActualRectangle c => (z.1:ℝ)) =\n        jointActualLocationIntensity c ∧\n      (∃ κ : ProbabilityTheory.Kernel (Set.Icc c 1) (Set.Icc (0:ℝ) 1),\n        ProbabilityTheory.IsMarkovKernel κ ∧ (ν : Measure _).fst.compProd κ = (ν : Measure _)) ∧\n      ∀ j : ℕ, (Measure.pi (fun _ : Fin j => (ν : Measure _)))\n        {z | ∑ i : Fin j, ((z i).1:ℝ) = 1} = 0",
+    "dependencies": [],
+    "status": "PENDING CI"
   }
 ]
