@@ -3407,7 +3407,9 @@ theorem slow_second_maximum_banks (s M q r : ℕ) (E : Finset ℕ) (F : Finset (
   rw [eq]
   linarith only [four,low,loss,mul_le_mul_of_nonneg_left small (by linarith : 0 ≤ H)]
 
-theorem slow_regular_second_maximum (s M k : ℕ) (A : Finset ℕ) (z : ℕ → ℝ)
+/-- §4: retain the regular cutoff from the same pool construction used
+in the second-maximum proof, so its reciprocal mass can also be bounded. -/
+theorem slow_regular_second_maximum_with_cutoff (s M k : ℕ) (A : Finset ℕ) (z : ℕ → ℝ)
     (U P₀ κ t lam : ℝ) (mp : 0 < M) (up : 0 < U) (pp : 0 < P₀)
     (kp : 0 < κ) (tp : 0 < t) (lp : 0 < lam)
     (price : ∀ p ∈ primesTo M, 0 ≤ z p ∧ z p ≤ 1)
@@ -3423,6 +3425,7 @@ theorem slow_regular_second_maximum (s M k : ℕ) (A : Finset ℕ) (z : ℕ → 
       (fun p j => min (z p * (j:ℝ)) 1))) :
     let S := (primesTo M).filter (fun p : ℕ => U < (p:ℝ) ∧ κ < z p)
     ∃ E ⊆ S, reciprocalMass E < 2*t + (⌊1/κ^2⌋₊+1 : ℕ)*(lam+1/P₀) ∧
+      (∀ p ∈ S \ E, P₀ < (p:ℝ)) ∧
       ∀ (p r : ℕ) (L : List ℕ), p ∈ S \ E →
       (∀ a ∈ L, a ∈ S \ E ∧ a ≤ r) → 4 ≤ r → p*L.prod*r ≤ M →
       z p + (L.map z).sum ≤ 1+2*((k:ℝ)+1)*κ^2 := by
@@ -3430,7 +3433,7 @@ theorem slow_regular_second_maximum (s M k : ℕ) (A : Finset ℕ) (z : ℕ → 
   intro S
   obtain ⟨E,es,rare,pools⟩ := slow_significant_prime_pools s M k A z U P₀ κ t lam
     mp up pp kp tp lp price bank half ne high room tail budget good
-  refine ⟨E,es,rare,?_⟩
+  refine ⟨E,es,rare,(fun p hp => (pools p hp).1),?_⟩
   intro p r J root src large sizeJ
   let σ := 2*((k:ℝ)+1)*κ^2
   have sp : 0 < σ := by unfold σ; positivity
@@ -3621,6 +3624,30 @@ theorem slow_regular_second_maximum (s M k : ℕ) (A : Finset ℕ) (z : ℕ → 
           ∑ q ∈ Q, ∑ D ∈ F q, 1/((q:ℝ)*((D.prod id:ℕ):ℝ)))) := by ring
     _ ≤ _ := mul_le_mul_of_nonneg_left bound (Nat.cast_nonneg _)
 
+
+theorem slow_regular_second_maximum (s M k : ℕ) (A : Finset ℕ) (z : ℕ → ℝ)
+    (U P₀ κ t lam : ℝ) (mp : 0 < M) (up : 0 < U) (pp : 0 < P₀)
+    (kp : 0 < κ) (tp : 0 < t) (lp : 0 < lam)
+    (price : ∀ p ∈ primesTo M, 0 ≤ z p ∧ z p ≤ 1)
+    (bank : A ⊆ window 0 M) (half : 2*A.card ≤ M) (ne : A.Nonempty)
+    (high : 2 ≤ (k:ℝ)*κ) (room : ((k:ℝ)+1)*(1/U) ≤ t)
+    (tail : (3:ℝ)^(k+1)*t ≤ 1/2)
+    (budget : (k.factorial:ℝ)*((A.card:ℝ)*(Real.exp 1*8+Real.log ((M:ℝ)/A.card))) +
+      P₀^k + P₀^(k+1) < (M:ℝ)*t^k/2)
+    (sparse : 2*t + (⌊1/κ^2⌋₊+1 : ℕ)*(lam+1/P₀) ≤ 1/8)
+    (lossK : (k:ℝ)*(1/P₀) ≤ lam/2) (unit : lam/2 ≤ 1) (scale : t ≤ (lam/2)^2*κ^2)
+    (small : 2*((k:ℝ)+1)*κ^2 ≤ 1)
+    (good : 0 ≤ objective A (window s M) (cappedLoad (primesTo M)
+      (fun p j => min (z p * (j:ℝ)) 1))) :
+    let S := (primesTo M).filter (fun p : ℕ => U < (p:ℝ) ∧ κ < z p)
+    ∃ E ⊆ S, reciprocalMass E < 2*t + (⌊1/κ^2⌋₊+1 : ℕ)*(lam+1/P₀) ∧
+      ∀ (p r : ℕ) (L : List ℕ), p ∈ S \ E →
+      (∀ a ∈ L, a ∈ S \ E ∧ a ≤ r) → 4 ≤ r → p*L.prod*r ≤ M →
+      z p + (L.map z).sum ≤ 1+2*((k:ℝ)+1)*κ^2 := by
+  obtain ⟨E,es,rare,cutoff,second⟩ := slow_regular_second_maximum_with_cutoff
+    s M k A z U P₀ κ t lam mp up pp kp tp lp price bank half ne
+    high room tail budget sparse lossK unit scale small good
+  exact ⟨E,es,rare,second⟩
 
 /-- §3: removal of external prime squares gives the exact canonical squarefree cofactor. -/
 theorem slow_retained_external_factorization
