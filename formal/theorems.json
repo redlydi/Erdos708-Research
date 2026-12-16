@@ -13271,7 +13271,14 @@
     "location": "§6, normalized low-rank error and second-moment envelope",
     "statement": "theorem slow_low_rank_error_envelope\n    (B L V Z μP μQ C D : ℝ) (R r : ℕ)\n    (b1 : 1 ≤ B) (lp : 0 < L) (vp : 0 < V)\n    (zp : 0 < Real.log Z) (mp : 0 ≤ μP) (mq : 0 ≤ μQ)\n    (cp : 0 ≤ C) (dp : 0 ≤ D) (rp : 0 < R) (rr : 0 < r)\n    (mertens : 1/V ≤ D*L/B^3)\n    (logZ : L/(24*(r:ℝ)) ≤ Real.log Z) :\n    let K := 14/(L/(26*(R:ℝ)))*Real.exp μP\n    let J := C*(2:ℝ)^R*Real.exp μP+288*K*(1+1/Real.log 2)/V\n    let η := (Real.exp (-L/12)+(1+μQ)^r*Real.log 4/Real.log Z*Real.exp 1)/V\n    J ≤ Real.exp μP*(C*(2:ℝ)^R+288*(1+1/Real.log 2)*364*(R:ℝ)*D) ∧\n    η ≤ D*(12+24*(r:ℝ)*(1+μQ)^r*Real.log 4*Real.exp 1)/B^3",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "1167b91673fd9c70407c9e585d9e855c5b782226",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49859958416"
   },
   {
     "id": "Erdos708.slow_eventual_low_rank_error",
@@ -13280,10 +13287,17 @@
     "location": "§6, vanishing normalized low-rank errors with actual rank and reciprocal masses",
     "statement": "theorem slow_eventual_low_rank_error\n    (A C D ε : ℝ) (m : ℕ) (a1 : 1 ≤ A) (cp : 0 ≤ C) (dp : 0 < D) (ep : 0 < ε) :\n    ∀ᶠ x : ℝ in Filter.atTop, ∀ (L V Z μP μQ : ℝ) (R r : ℕ),\n      0 < L → 0 < V → 0 < Real.log Z → 0 ≤ μP → 0 ≤ μQ →\n      0 < R → 0 < r → (R:ℝ) ≤ A*Real.log x → (r:ℝ) ≤ A*Real.log x →\n      μP ≤ A*Real.log x → μQ ≤ A*x →\n      1/V ≤ D*L/(Real.exp x)^3 →\n      L/(24*(r:ℝ)) ≤ Real.log Z →\n      let K := 14/(L/(26*(R:ℝ)))*Real.exp μP\n      let J := C*(2:ℝ)^R*Real.exp μP+288*K*(1+1/Real.log 2)/V\n      let η := (Real.exp (-L/12)+(1+μQ)^r*Real.log 4/Real.log Z*Real.exp 1)/V\n      x^m*J*η ≤ ε",
     "dependencies": [
-      "Erdos708.slow_low_rank_error_envelope",
-      "Erdos708.slow_eventual_log_square_error"
+      "Erdos708.slow_eventual_log_square_error",
+      "Erdos708.slow_low_rank_error_envelope"
     ],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "1167b91673fd9c70407c9e585d9e855c5b782226",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49859958416"
   },
   {
     "id": "Erdos708.slow_eventual_rare_boundary_error",
@@ -13294,7 +13308,14 @@
     "dependencies": [
       "Erdos708.slow_eventual_weighted_rare_errors"
     ],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "1167b91673fd9c70407c9e585d9e855c5b782226",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49859958416"
   },
   {
     "id": "Erdos708.slow_integer_of_capped_extended_range",
@@ -13314,7 +13335,14 @@
     "location": "§8, actual second-largest regular label",
     "statement": "theorem slow_regular_second_label_selection\n    (R P : Finset ℕ) (M : ℕ) (z : ℕ → ℝ) (ξ : ℝ)\n    (sub : R ⊆ P) (pos : ∀ p ∈ R, 0 < p) (rank : 2 ≤ R.card)\n    (fit : R.prod id ≤ M)\n    (second : ∀ (p r : ℕ) (L : List ℕ), p ∈ P →\n      (∀ q ∈ L, q ∈ P ∧ q ≤ r) → p*L.prod*r ≤ M →\n      z p+(L.map z).sum ≤ 1+ξ) :\n    ∃ q ∈ R, q^2 ≤ R.prod id ∧ R.sum z ≤ 1+ξ+z q",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "1167b91673fd9c70407c9e585d9e855c5b782226",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49859958416"
   },
   {
     "id": "Erdos708.slow_regular_load_with_reserved_prime",
@@ -13323,7 +13351,14 @@
     "location": "§8, regular load with a large rare label",
     "statement": "theorem slow_regular_load_with_reserved_prime\n    (R P : Finset ℕ) (M e : ℕ) (z : ℕ → ℝ) (ξ : ℝ)\n    (sub : R ⊆ P) (xn : 0 ≤ ξ)\n    (below : ∀ p ∈ R, p ≤ e) (fit : e*R.prod id ≤ M)\n    (second : ∀ (p r : ℕ) (L : List ℕ), p ∈ P →\n      (∀ q ∈ L, q ∈ P ∧ q ≤ r) → p*L.prod*r ≤ M →\n      z p+(L.map z).sum ≤ 1+ξ) :\n    R.sum z ≤ 1+ξ",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "1167b91673fd9c70407c9e585d9e855c5b782226",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49859958416"
   },
   {
     "id": "Erdos708.slow_saturated_label_selection",
@@ -13332,7 +13367,14 @@
     "location": "§8, saturated labels omit at most one regular prime",
     "statement": "theorem slow_saturated_label_selection\n    (R : Finset ℕ) (N T : ℝ) (z : ℕ → ℝ)\n    (tp : 0 < T) (threshold : T^2 ≤ N)\n    (pos : ∀ p ∈ R, 0 < p) (price : ∀ p ∈ R, z p ≤ 1)\n    (fit : ((R.prod id:ℕ):ℝ) ≤ N) :\n    let P : Finset ℕ := R.filter (fun p => T ≤ N/(p:ℝ))\n    (R \\ P).card ≤ 1 ∧ R.sum z ≤ P.sum z+1",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "1167b91673fd9c70407c9e585d9e855c5b782226",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49859958416"
   },
   {
     "id": "Erdos708.slow_boundary_actual_second_label",

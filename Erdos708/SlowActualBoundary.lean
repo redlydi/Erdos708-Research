@@ -19,6 +19,33 @@ This file is a candidate pending compilation and allowed-axiom checking by
 the integrating session; it does not certify the full slow-density theorem.
 -/
 
+private theorem slow_boundary_actual_saturated_labels
+    (D G : Finset ℕ) (M a h e : ℕ) (z : ℕ → ℝ) (c T : ℝ)
+    (hp : 0 < h) (ep : 0 < e) (ap : 0 < a) (ab : a ≤ M)
+    (sub : D ⊆ G) (pr : ∀ p ∈ G, p.Prime)
+    (zn : ∀ q, 0 ≤ z q) (price : ∀ p ∈ G, z p ≤ 1)
+    (tp : 0 < T) (threshold : T^2 ≤ (M:ℝ)/↑(h*e))
+    (div : h*e*D.prod id ∣ a) :
+    c+D.sum z ≤ c+
+      ((G.filter (fun p => T ≤ (M:ℝ)/↑(h*(e*p)))).filter (· ∣ a)).sum z+1 := by
+  classical
+  have hr : (0:ℝ) < (h*e:ℕ) := by exact_mod_cast Nat.mul_pos hp ep
+  have size : h*e*D.prod id ≤ M := (Nat.le_of_dvd ap div).trans ab
+  have fit : ((D.prod id:ℕ):ℝ) ≤ (M:ℝ)/↑(h*e) := by
+    apply (le_div_iff₀ hr).mpr
+    exact_mod_cast (show D.prod id*(h*e) ≤ M by rwa [mul_comm])
+  have labels := slow_saturated_label_selection D ((M:ℝ)/↑(h*e)) T z tp threshold
+    (fun p pd => (pr p (sub pd)).pos) (fun p pd => price p (sub pd)) fit
+  have inc : D.filter (fun p => T ≤ ((M:ℝ)/↑(h*e))/(p:ℝ)) ⊆
+      (G.filter (fun p => T ≤ (M:ℝ)/↑(h*(e*p)))).filter (· ∣ a) := by
+    intro p pd
+    obtain ⟨pd,len⟩ := mem_filter.mp pd
+    have pa : p ∣ a := (dvd_prod_of_mem id pd).trans ((dvd_mul_left _ _).trans div)
+    refine mem_filter.mpr ⟨mem_filter.mpr ⟨sub pd,?_⟩,pa⟩
+    simpa only [div_div,Nat.cast_mul,mul_assoc] using len
+  have sums := sum_le_sum_of_subset_of_nonneg inc (fun q _ _ => zn q)
+  linarith only [labels.2,sums]
+
 /-- §8: payment of the actual small-rare and no-rare surviving overloads.
 The `second` hypothesis is exactly the regular-price bound supplied by §4
 (6), in the finite `slow_regular_second_maximum` form (including `4 ≤ r`).
