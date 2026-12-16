@@ -13921,8 +13921,20 @@
     "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
     "location": "§§2–3 actual source deletion limits and retained long-bank scales",
     "statement": "theorem slow_eventual_actual_retained_long_scale :\n    ∀ᶠ x : ℝ in atTop, ∀ (M a : ℕ), 1 < M → 0 < a →\n      Real.exp x-1 ≤ 2*Real.log (Real.log (M:ℝ)) →\n      let U := ⌊Real.exp (Real.log (M:ℝ)/(Real.exp x)^3)⌋₊\n      (slowActualProfile U a)^2 ≤ M →\n      Real.exp (200*x*Real.log (U:ℝ))^2 ≤ (M:ℝ)/slowActualProfile U a",
-    "dependencies": [],
-    "status": "PENDING CI"
+    "dependencies": [
+      "Erdos708.slowActualProfile_spec",
+      "Erdos708.slow_eventual_actual_source_cutoff",
+      "Erdos708.slow_eventual_boundary_cutoff_scales",
+      "Erdos708.slow_exact_profile_partition"
+    ],
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "2e5172ac7e0d38c023a234cd629b563fbb7224b0",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49885033331"
   },
   {
     "id": "Erdos708.slow_eventual_actual_source_retention",
@@ -13930,8 +13942,21 @@
     "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
     "location": "§§2–3 actual source deletion limits and retained long-bank scales",
     "statement": "theorem slow_eventual_actual_source_retention (ε : ℝ) (ep : 0 < ε) :\n    ∀ᶠ x : ℝ in atTop, ∀ (s M : ℕ) (A : Finset ℕ) (z : ℕ → ℝ),\n      A ⊆ window 0 M → 2*A.card ≤ M → A.Nonempty →\n      Real.exp x-1 = Real.log ((M:ℝ)/A.card) →\n      Real.exp x-1 ≤ 2*Real.log (Real.log (M:ℝ)) →\n      (∀ p ∈ primesTo M, 0 ≤ z p ∧ z p ≤ 1) →\n      0 ≤ objective A (window s M) (slowActualLoad M z) →\n      let U := ⌊Real.exp (Real.log (M:ℝ)/(Real.exp x)^3)⌋₊\n      let D := A.filter (fun a => (slowActualProfile U a)^2 ≤ M ∧\n        ∀ p ∈ primesTo M, U < p → ¬p^2 ∣ a)\n      D ⊆ A ∧ (∑ a ∈ A\\D, slowActualLoad M z a) ≤ ε*(A.card:ℝ) ∧\n        ∀ a ∈ D, (slowActualProfile U a)^2 ≤ M ∧\n          (∀ p ∈ primesTo M, U < p → ¬p^2 ∣ a) ∧\n          Real.exp (200*x*Real.log (U:ℝ))^2 ≤ (M:ℝ)/slowActualProfile U a",
-    "dependencies": [],
-    "status": "PENDING CI"
+    "dependencies": [
+      "Erdos708.slow_actual_source_retention",
+      "Erdos708.slow_eventual_actual_retained_long_scale",
+      "Erdos708.slow_eventual_actual_source_cutoff",
+      "Erdos708.slow_eventual_parameter_limits",
+      "Erdos708.slow_exact_profile_partition"
+    ],
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "2e5172ac7e0d38c023a234cd629b563fbb7224b0",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49885033331"
   },
   {
     "id": "Erdos708.slow_actual_profile_rare_cutoff",
@@ -13940,7 +13965,14 @@
     "location": "§8 (10), exact-profile cutoff and telescoping three-resource assembly",
     "statement": "theorem slow_actual_profile_rare_cutoff (M h U : ℕ)\n    (mp : 0 < M) (hp : 0 < h) (up : 0 < U) :\n    let N := (M:ℝ)/h\n    let Kh := Real.exp ((Real.log N-2*Real.log (U:ℝ))/3)\n    0 < Kh ∧ Kh^3*(U:ℝ)^2=N",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "a26a0bc317464468fab0ca9dc7df7c25a92184d0",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49885562354"
   },
   {
     "id": "Erdos708.slow_actual_exact_profile_boundary_payment",
@@ -13948,8 +13980,19 @@
     "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
     "location": "§8 (10), exact-profile cutoff and telescoping three-resource assembly",
     "statement": "theorem slow_actual_exact_profile_boundary_payment\n    (A E G : Finset ℕ) (s M h U : ℕ) (ell c ξ P₀ : ℝ) (z : ℕ → ℝ)\n    (hp : 0 < h) (hu : 4 ≤ U) (vl : 20 ≤ Real.log (U:ℝ))\n    (el : 21 ≤ ell) (cn : 0 ≤ c) (cu : c < 1) (xn : 0 ≤ ξ)\n    (zn : ∀ q, 0 ≤ z q)\n    (price : ∀ q ∈ primesTo M, 0 ≤ z q ∧ z q ≤ 1)\n    (es : E ⊆ primesTo M) (gs : G ⊆ primesTo M)\n    (rare : ∀ q ∈ E, U < q) (regular : ∀ q ∈ G, U < q)\n    (dis : Disjoint E G)\n    (smooth : ∀ q : ℕ, q.Prime → q ∣ h → q ∈ primesTo U)\n    (src : A ⊆ window 0 M)\n    (profile : ∀ a ∈ A, h ∣ a ∧ ∀ q ∈ primesTo U, ¬q ∣ a/h)\n    (single : ∀ a ∈ A, (E.filter (· ∣ a)).card ≤ 1)\n    (over : ∀ a ∈ A, 2 < c+((E∪G).filter (· ∣ a)).sum z)\n    (reserve : ∀ a ∈ A, ((E∪G).filter (· ∣ a)).prod id ≤ M/h/U^4200)\n    (excluded : ∀ a ∈ A, (∃ e ∈ E, e ∣ a) →\n      ∀ p ∈ G.filter (· ∣ a), (M/h/U^4200)*p < ((G.filter (· ∣ a)).prod id)^2)\n    (second : ∀ (p r : ℕ) (J : List ℕ), p ∈ G →\n      (∀ q ∈ J, q ∈ G ∧ q ≤ r) → 4 ≤ r → p*J.prod*r ≤ M →\n      z p+(J.map z).sum ≤ 1+ξ)\n    (mp : 0 < M) (scale : (U:ℝ)^2 ≤ (M:ℝ)/h)\n    (pcut : P₀^3 ≤ (M:ℝ)/h)\n    (sieve : Real.exp (200*ell*Real.log (U:ℝ)) ≤ P₀) :\n    let Y := fun b : ℕ => c+((E∪G).filter (· ∣ b)).sum z\n    let I := (window s M).filter (fun b => h ∣ b ∧\n      ∀ q ∈ primesTo U, ¬q ∣ b/h)\n    let D := Real.exp (1+Real.log 4/Real.log 2-Real.log (Real.log 2)+2/Real.log 2)\n    let α₀ := 5*Real.exp (9/10)*Real.exp (-90*ell)\n    let α := α₀+72*D*reciprocalMass E\n    α ≤ 1/2 →\n    (∑ a ∈ A, max (Y a-2) 0) ≤\n      (1+4*α)*(∑ b ∈ I, max (Y b-1) 0)+ξ*(A.card:ℝ)",
-    "dependencies": [],
-    "status": "PENDING CI"
+    "dependencies": [
+      "Erdos708.slow_actual_large_rare_increment_payment",
+      "Erdos708.slow_actual_profile_rare_cutoff",
+      "Erdos708.slow_actual_small_no_rare_boundary_payment"
+    ],
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "a26a0bc317464468fab0ca9dc7df7c25a92184d0",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49885562354"
   },
   {
     "id": "Erdos708.joint_actual_prime_band_mem",
@@ -13958,7 +14001,14 @@
     "location": "§3, marked arithmetic bands and actual Laplace/interpolation inputs",
     "statement": "theorem joint_actual_prime_band_mem (a b t : ℝ) (p : ℕ) :\n    p ∈ jointActualPrimeBand a b t ↔\n      p.Prime ∧ exp (a*t) ≤ (p:ℝ) ∧ (p:ℝ) ≤ exp (b*t)",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "a26a0bc317464468fab0ca9dc7df7c25a92184d0",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49885562354"
   },
   {
     "id": "Erdos708.joint_actual_prime_band_endpoint",
@@ -13966,8 +14016,17 @@
     "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
     "location": "§3, marked arithmetic bands and actual Laplace/interpolation inputs",
     "statement": "theorem joint_actual_prime_band_endpoint (a b t : ℝ) :\n    let Q := primesTo ⌊exp (b*t)⌋₊ \\ primesTo ⌊exp (a*t)⌋₊\n    0 ≤ (∑ p ∈ jointActualPrimeBand a b t, 1/(p:ℝ)) -\n      (∑ p ∈ Q, 1/(p:ℝ)) ∧\n    (∑ p ∈ jointActualPrimeBand a b t, 1/(p:ℝ)) -\n      (∑ p ∈ Q, 1/(p:ℝ)) ≤ exp ((-a)*t)",
-    "dependencies": [],
-    "status": "PENDING CI"
+    "dependencies": [
+      "Erdos708.joint_actual_prime_band_mem"
+    ],
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "a26a0bc317464468fab0ca9dc7df7c25a92184d0",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49885562354"
   },
   {
     "id": "Erdos708.joint_actual_prime_band_mass_limit",
@@ -13975,8 +14034,18 @@
     "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
     "location": "§3, marked arithmetic bands and actual Laplace/interpolation inputs",
     "statement": "theorem joint_actual_prime_band_mass_limit (a b : ℝ) (ap : 0 < a) (ab : a ≤ b) :\n    Tendsto (fun t : ℝ => ∑ p ∈ jointActualPrimeBand a b t, 1/(p:ℝ))\n      atTop (𝓝 (log (b/a)))",
-    "dependencies": [],
-    "status": "PENDING CI"
+    "dependencies": [
+      "Erdos708.joint_actual_prime_band_endpoint",
+      "Erdos708.prime_power_band_mass_limit"
+    ],
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "a26a0bc317464468fab0ca9dc7df7c25a92184d0",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49885562354"
   },
   {
     "id": "Erdos708.joint_actual_eventual_mass_bound",
@@ -13984,8 +14053,17 @@
     "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
     "location": "§3, marked arithmetic bands and actual Laplace/interpolation inputs",
     "statement": "theorem joint_actual_eventual_mass_bound (c : ℝ) (cp : 0 < c) (cu : c < 1) :\n    ∀ᶠ t : ℝ in atTop, ∀ P ⊆ jointActualPrimeBand c 1 t,\n      (∑ p ∈ P, 1/(p:ℝ)) ≤ log (1/c)+1",
-    "dependencies": [],
-    "status": "PENDING CI"
+    "dependencies": [
+      "Erdos708.joint_actual_prime_band_mass_limit"
+    ],
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "a26a0bc317464468fab0ca9dc7df7c25a92184d0",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49885562354"
   },
   {
     "id": "Erdos708.joint_actual_reciprocal_cutoff",
@@ -13993,8 +14071,17 @@
     "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
     "location": "§3, marked arithmetic bands and actual Laplace/interpolation inputs",
     "statement": "theorem joint_actual_reciprocal_cutoff (c t : ℝ) (P : Finset ℕ)\n    (sub : P ⊆ jointActualPrimeBand c 1 t) (p : ℕ) (hp : p ∈ P) :\n    1/(p:ℝ) ≤ exp ((-c)*t)",
-    "dependencies": [],
-    "status": "PENDING CI"
+    "dependencies": [
+      "Erdos708.joint_actual_prime_band_mem"
+    ],
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "a26a0bc317464468fab0ca9dc7df7c25a92184d0",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49885562354"
   },
   {
     "id": "Erdos708.joint_actual_reciprocal_square_limit",
@@ -14002,8 +14089,18 @@
     "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
     "location": "§3, marked arithmetic bands and actual Laplace/interpolation inputs",
     "statement": "theorem joint_actual_reciprocal_square_limit (c : ℝ) (cp : 0 < c) (cu : c < 1)\n    (t : ℕ → ℝ) (grow : Tendsto t atTop atTop) (P : ℕ → Finset ℕ)\n    (sub : ∀ n, P n ⊆ jointActualPrimeBand c 1 (t n)) :\n    Tendsto (fun n => ∑ p ∈ P n, (1/(p:ℝ))^2) atTop (𝓝 0)",
-    "dependencies": [],
-    "status": "PENDING CI"
+    "dependencies": [
+      "Erdos708.joint_actual_eventual_mass_bound",
+      "Erdos708.joint_actual_reciprocal_cutoff"
+    ],
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "a26a0bc317464468fab0ca9dc7df7c25a92184d0",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49885562354"
   },
   {
     "id": "Erdos708.joint_actual_independent_laplace_limit",
@@ -14011,8 +14108,20 @@
     "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
     "location": "§3, marked arithmetic bands and actual Laplace/interpolation inputs",
     "statement": "theorem joint_actual_independent_laplace_limit (c : ℝ) (cp : 0 < c) (cu : c < 1)\n    (t : ℕ → ℝ) (grow : Tendsto t atTop atTop) (P : ℕ → Finset ℕ)\n    (sub : ∀ n, P n ⊆ jointActualPrimeBand c 1 (t n))\n    (w : ℕ → ℕ → ℝ) (wp : ∀ n, ∀ p ∈ P n, 0 ≤ w n p)\n    (s L : ℝ) (sp : 0 ≤ s)\n    (intensity : Tendsto (fun n => ∑ p ∈ P n,\n      (1/(p:ℝ))*(exp (-s*w n p)-1)) atTop (𝓝 L)) :\n    Tendsto (fun n => ∑ B ∈ (P n).powerset,\n      jointBernoulliMass (P n) (fun p => 1/(p:ℝ)) B *\n        exp (-s*∑ p ∈ B, w n p)) atTop (𝓝 (exp L))",
-    "dependencies": [],
-    "status": "PENDING CI"
+    "dependencies": [
+      "Erdos708.joint_actual_eventual_mass_bound",
+      "Erdos708.joint_actual_prime_band_mem",
+      "Erdos708.joint_actual_reciprocal_cutoff",
+      "Erdos708.joint_independent_laplace_limit"
+    ],
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "a26a0bc317464468fab0ca9dc7df7c25a92184d0",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49885562354"
   },
   {
     "id": "Erdos708.joint_actual_lower_hinge_transfer",
@@ -14020,8 +14129,19 @@
     "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
     "location": "§3, marked arithmetic bands and actual Laplace/interpolation inputs",
     "statement": "theorem joint_actual_lower_hinge_transfer (c : ℝ) (cp : 0 < c) (cu : c < 1)\n    (ε : ℝ) (ep : 0 < ε) :\n    ∀ᶠ t : ℝ in atTop, ∀ P ⊆ jointActualPrimeBand c 1 t,\n      ∀ w : ℕ → ℝ, (∀ p ∈ P, 0 ≤ w p ∧ w p ≤ 1) → ∀ d : ℝ,\n      let N := ⌊exp t⌋₊\n      let S := P.powerset.filter (fun D => D.prod id ≤ N)\n      let L := fun B : Finset ℕ => max (B.sum w-d-1) 0\n      |(∑ D ∈ S, maskDelta L D/((D.prod id:ℕ):ℝ)) -\n        (∑ b ∈ window 0 N, L (P.filter (· ∣ b)))/(N:ℝ)| < ε",
-    "dependencies": [],
-    "status": "PENDING CI"
+    "dependencies": [
+      "Erdos708.joint_actual_eventual_mass_bound",
+      "Erdos708.joint_actual_prime_band_mem",
+      "Erdos708.lower_hinge_transfer_uniform"
+    ],
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "a26a0bc317464468fab0ca9dc7df7c25a92184d0",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49885562354"
   },
   {
     "id": "Erdos708.joint_actual_bernoulli_probability",
@@ -14146,8 +14266,28 @@
     "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
     "location": "§§3–7, one actual surviving overloaded source and full-price deletion budget",
     "statement": "theorem slow_eventual_actual_retained_overloads\n    (δ ε : ℝ) (dp : 0 < δ) (du : δ ≤ 1) (ep : 0 < ε) :\n    ∃ C₀ K Csig : ℝ, 7 ≤ C₀ ∧ 0 < K ∧ 0 < Csig ∧ Csig+1 ≤ C₀ ∧\n      ∀ᶠ x : ℝ in atTop, ∀ (s M : ℕ) (A E : Finset ℕ) (z : ℕ → ℝ),\n        A ⊆ window 0 M → 2*A.card ≤ M → A.Nonempty →\n        Real.exp x-1 = Real.log ((M:ℝ)/A.card) →\n        Real.exp x-1 ≤ 2*Real.log (Real.log (M:ℝ)) →\n        (∀ p, 0 ≤ z p) → (∀ p ∈ primesTo M, z p ≤ 1) →\n        0 ≤ objective A (window s M) (slowActualLoad M z) →\n        let Ureal := Real.exp (Real.log (M:ℝ)/(Real.exp x)^3)\n        let U := ⌊Ureal⌋₊\n        let profile := slowActualProfile U\n        let core := slowActualLoad U z\n        let Z := slowActualLoad M z\n        let Q := (primesTo M).filter (fun p => U < p)\n        let P := Q.filter (fun p => 1/x^2 < z p)\n        let Y := fun a => core (profile a)+(P.filter (· ∣ a)).sum z\n        let κ := 1/x^2\n        let k := ⌈2*x^2⌉₊\n        let P₀ := Real.exp (Real.log (M:ℝ)*κ/4)\n        let η := 2*Real.exp (-(Real.exp x-1)/(4*(k:ℝ)))+\n          (⌊1/κ^2⌋₊+1 : ℕ)*(1/Real.exp x+1/P₀)\n        let R := ⌈Csig*Real.log x⌉₊\n        let D := A.filter (fun a => (profile a)^2 ≤ M ∧\n          ∀ p ∈ primesTo M, U < p → ¬p^2 ∣ a)\n        let O := A.filter (fun a => core (profile a) < 1 ∧ 2+δ < Z a)\n        E ⊆ P → reciprocalMass E ≤ η →\n        reciprocalMass Q ≤ 5*x → reciprocalMass P ≤ 7*Real.log x →\n        D ⊆ A ∧ (∑ a ∈ A\\D, Z a) ≤ min 1 (ε/5)*(A.card:ℝ) ∧\n        (∑ b ∈ (window s M).filter (fun b => core (profile b) < 1),\n          max (Z b-1) 0) ≤ K*(A.card:ℝ)*x ∧\n        0 < R ∧ (R:ℝ) ≤ C₀*Real.log x ∧\n        ∃ T : Finset ℕ, T ⊆ O ∧ T ⊆ D ∧\n          (∑ a ∈ O\\T, Z a) ≤ ε*(A.card:ℝ) ∧\n          ∀ a ∈ T,\n            let W := Q.filter (· ∣ a/profile a)\n            let S := P.filter (· ∣ a/profile a)\n            2+δ < Z a ∧ core (profile a) < 1 ∧ (profile a)^2 ≤ M ∧\n            (∀ p ∈ primesTo M, U < p → ¬p^2 ∣ a) ∧\n            (W.card:ℝ) ≤ C₀*x ∧ S.card ≤ R ∧\n            Y a ≤ Z a ∧ Z a ≤ Y a+C₀/x ∧ 2+δ/2 < Y a ∧\n            U^4200 ≤ (W\\S).prod id ∧\n            Ureal^4200 ≤ (((W\\S).prod id:ℕ):ℝ) ∧\n            (W\\S).prod id*S.prod id = a/profile a ∧\n            ((S.prod id:ℕ):ℝ) ≤ (M:ℝ)/profile a/Ureal^4200 ∧\n            (E.filter (· ∣ a)).card ≤ 1 ∧\n            (P.filter (· ∣ a)).prod id ≤ M/profile a/U^4200 ∧\n            ∀ e ∈ E, e ∣ a → ∀ p ∈ (P\\E).filter (· ∣ a),\n              (M/profile a/U^4200)*p < (((P\\E).filter (· ∣ a)).prod id)^2",
-    "dependencies": [],
-    "status": "PENDING CI"
+    "dependencies": [
+      "Erdos708.slow_actual_external_profile_dvd",
+      "Erdos708.slow_actual_profile_load",
+      "Erdos708.slow_actual_rare_survivor_geometry",
+      "Erdos708.slow_actual_significant_load_approximation",
+      "Erdos708.slow_eventual_actual_low_rank_full_price_reserve",
+      "Erdos708.slow_eventual_actual_rare_full_price_exclusion",
+      "Erdos708.slow_eventual_actual_significant_rank_price",
+      "Erdos708.slow_eventual_actual_source_cutoff",
+      "Erdos708.slow_eventual_actual_source_retention",
+      "Erdos708.slow_eventual_actual_total_rank_price",
+      "Erdos708.slow_eventual_actual_unsaturated_budget",
+      "Erdos708.slow_exact_profile_partition"
+    ],
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "2e5172ac7e0d38c023a234cd629b563fbb7224b0",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49885033331"
   },
   {
     "id": "Erdos708.slow_actual_global_overload_payment",
@@ -14155,8 +14295,21 @@
     "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
     "location": "§8, exact-profile summation, nonoverloaded excess and all-source restoration",
     "statement": "theorem slow_actual_global_overload_payment\n    (A H P E : Finset ℕ) (s M U : ℕ) (ell ξ P₀ : ℝ) (z : ℕ → ℝ)\n    (mp : 0 < M) (hu : 4 ≤ U) (um : U ≤ M)\n    (vl : 20 ≤ Real.log (U:ℝ)) (el : 21 ≤ ell) (xn : 0 ≤ ξ)\n    (zn : ∀ q, 0 ≤ z q)\n    (price : ∀ p ∈ primesTo M, 0 ≤ z p ∧ z p ≤ 1)\n    (ps : P ⊆ (primesTo M).filter (fun p => U < p)) (es : E ⊆ P)\n    (src : A ⊆ window 0 M) (sub : H ⊆ A)\n    (retained : ∀ a ∈ H, let h := slowActualProfile U a\n      h^2 ≤ M ∧ slowActualLoad U z h < 1 ∧\n        ∀ p ∈ primesTo M, U < p → ¬p^2 ∣ a)\n    (over : ∀ a ∈ H, 2 < slowActualLoad U z (slowActualProfile U a)+\n      (P.filter (· ∣ a)).sum z)\n    (survivors : ∀ a ∈ H,\n      (E.filter (· ∣ a)).card ≤ 1 ∧\n      (P.filter (· ∣ a)).prod id ≤ M/slowActualProfile U a/U^4200 ∧\n      ∀ e ∈ E, e ∣ a → ∀ p ∈ (P\\E).filter (· ∣ a),\n        (M/slowActualProfile U a/U^4200)*p < (((P\\E).filter (· ∣ a)).prod id)^2)\n    (second : ∀ (p r : ℕ) (J : List ℕ), p ∈ P\\E →\n      (∀ q ∈ J, q ∈ P\\E ∧ q ≤ r) → 4 ≤ r → p*J.prod*r ≤ M →\n      z p+(J.map z).sum ≤ 1+ξ)\n    (scales : ∀ a ∈ H,\n      (U:ℝ)^2 ≤ (M:ℝ)/slowActualProfile U a ∧\n      P₀^3 ≤ (M:ℝ)/slowActualProfile U a)\n    (sieve : Real.exp (200*ell*Real.log (U:ℝ)) ≤ P₀) :\n    let profile := slowActualProfile U\n    let core := slowActualLoad U z\n    let Z := slowActualLoad M z\n    let Y := fun b : ℕ => core (profile b)+(P.filter (· ∣ b)).sum z\n    let Iu := (window s M).filter (fun b => core (profile b) < 1)\n    let C := Real.exp (1+Real.log 4/Real.log 2-Real.log (Real.log 2)+2/Real.log 2)\n    let α₀ := 5*Real.exp (9/10)*Real.exp (-90*ell)\n    let α := α₀+72*C*reciprocalMass E\n    α ≤ 1/2 →\n    (∑ a ∈ H, max (Y a-2) 0) ≤\n      (1+4*α)*(∑ b ∈ Iu, max (Z b-1) 0)+ξ*(H.card:ℝ)",
-    "dependencies": [],
-    "status": "PENDING CI"
+    "dependencies": [
+      "Erdos708.slowActualProfile_spec",
+      "Erdos708.slow_actual_exact_profile_boundary_payment",
+      "Erdos708.slow_actual_profile_load",
+      "Erdos708.slow_boundary_sum_exact_profiles",
+      "Erdos708.slow_exact_profile_partition"
+    ],
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "a26a0bc317464468fab0ca9dc7df7c25a92184d0",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49885562354"
   },
   {
     "id": "Erdos708.slow_actual_overload_to_all_unsaturated_payment",
@@ -14165,7 +14318,14 @@
     "location": "§8, exact-profile summation, nonoverloaded excess and all-source restoration",
     "statement": "theorem slow_actual_overload_to_all_unsaturated_payment\n    (T Iu : Finset ℕ) (Z Y : ℕ → ℝ) (α ξ δ : ℝ)\n    (xn : 0 ≤ ξ) (dn : 0 ≤ δ) :\n    let H := T.filter (fun a => 2+δ < Z a)\n    (∀ a ∈ H, Z a ≤ Y a+δ) →\n    (∑ a ∈ H, max (Y a-2) 0) ≤\n      (1+4*α)*(∑ b ∈ Iu, max (Z b-1) 0)+ξ*(H.card:ℝ) →\n    (∑ a ∈ T, max (Z a-2) 0) ≤\n      (1+4*α)*(∑ b ∈ Iu, max (Z b-1) 0)+(ξ+δ)*(T.card:ℝ)",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "a26a0bc317464468fab0ca9dc7df7c25a92184d0",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49885562354"
   },
   {
     "id": "Erdos708.slow_actual_global_boundary_restoration",
@@ -14173,8 +14333,21 @@
     "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
     "location": "§8, exact-profile summation, nonoverloaded excess and all-source restoration",
     "statement": "theorem slow_actual_global_boundary_restoration\n    (A D P E : Finset ℕ) (s M U : ℕ) (ell ξ δ P₀ budget loss : ℝ) (z : ℕ → ℝ)\n    (mp : 0 < M) (hu : 4 ≤ U) (um : U ≤ M)\n    (vl : 20 ≤ Real.log (U:ℝ)) (el : 21 ≤ ell) (xn : 0 ≤ ξ) (dn : 0 ≤ δ)\n    (zn : ∀ q, 0 ≤ z q)\n    (price : ∀ p ∈ primesTo M, 0 ≤ z p ∧ z p ≤ 1)\n    (ps : P ⊆ (primesTo M).filter (fun p => U < p)) (es : E ⊆ P)\n    (src : A ⊆ window 0 M) (sub : D ⊆ A)\n    (half : 2*A.card ≤ M) (ne : A.Nonempty)\n    (good : 0 ≤ objective A (window s M) (slowActualLoad M z))\n    (retained : ∀ a ∈ D, (slowActualProfile U a)^2 ≤ M ∧\n      ∀ p ∈ primesTo M, U < p → ¬p^2 ∣ a)\n    (long : ∀ a ∈ D, Real.exp (200*ell*Real.log (U:ℝ))^2 ≤\n      (M:ℝ)/slowActualProfile U a)\n    (second : ∀ (p r : ℕ) (J : List ℕ), p ∈ P\\E →\n      (∀ q ∈ J, q ∈ P\\E ∧ q ≤ r) → 4 ≤ r → p*J.prod*r ≤ M →\n      z p+(J.map z).sum ≤ 1+ξ)\n    (sieve : Real.exp (200*ell*Real.log (U:ℝ)) ≤ P₀) :\n    let profile := slowActualProfile U\n    let core := slowActualLoad U z\n    let Z := slowActualLoad M z\n    let Y := fun b : ℕ => core (profile b)+(P.filter (· ∣ b)).sum z\n    let Iu := (window s M).filter (fun b => core (profile b) < 1)\n    let T := D.filter (fun a => core (profile a) < 1)\n    let H := T.filter (fun a => 2+δ < Z a)\n    let C := Real.exp (1+Real.log 4/Real.log 2-Real.log (Real.log 2)+2/Real.log 2)\n    let α₀ := 5*Real.exp (9/10)*Real.exp (-90*ell)\n    let α := α₀+72*C*reciprocalMass E\n    let satErr := 4*α₀*((A.card:ℝ)*(Real.exp 1*8+Real.log ((M:ℝ)/A.card)))\n    (∀ a ∈ H, 2 < Y a) →\n    (∀ a ∈ H, (E.filter (· ∣ a)).card ≤ 1 ∧\n      (P.filter (· ∣ a)).prod id ≤ M/profile a/U^4200 ∧\n      ∀ e ∈ E, e ∣ a → ∀ p ∈ (P\\E).filter (· ∣ a),\n        (M/profile a/U^4200)*p < (((P\\E).filter (· ∣ a)).prod id)^2) →\n    (∀ a ∈ H, Z a ≤ Y a+δ) →\n    (∀ a ∈ H, (U:ℝ)^2 ≤ (M:ℝ)/profile a ∧ P₀^3 ≤ (M:ℝ)/profile a) →\n    α ≤ 1/2 →\n    (∑ b ∈ Iu, max (Z b-1) 0) ≤ budget →\n    (∑ a ∈ A\\D, Z a) ≤ loss →\n    objective A (window s M) Z ≤\n      2*(A.card:ℝ)+satErr+4*α*budget+(ξ+δ)*(A.card:ℝ)+loss",
-    "dependencies": [],
-    "status": "PENDING CI"
+    "dependencies": [
+      "Erdos708.slow_actual_global_overload_payment",
+      "Erdos708.slow_actual_overload_to_all_unsaturated_payment",
+      "Erdos708.slow_actual_saturated_source_payment",
+      "Erdos708.slow_density_restore_boundary",
+      "Erdos708.slow_exact_profile_partition"
+    ],
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "a26a0bc317464468fab0ca9dc7df7c25a92184d0",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49885562354"
   },
   {
     "id": "Erdos708.slow_eventual_actual_fixed_margin",
@@ -14191,6 +14364,24 @@
     "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
     "location": "§8 final paragraph and §1 (1), actual fixed-margin inequality and ordered margin limit",
     "statement": "theorem slow_eventual_actual_capped_dual (ε : ℝ) (ep : 0 < ε) :\n    ∀ᶠ x : ℝ in atTop, ∀ (s M : ℕ) (A : Finset ℕ) (z : ℕ → ℝ),\n      A ⊆ window 0 M → 2*A.card ≤ M → A.Nonempty →\n      Real.exp x-1 = Real.log ((M:ℝ)/A.card) →\n      Real.exp x-1 ≤ 2*Real.log (Real.log (M:ℝ)) →\n      (∀ p, 0 ≤ z p) → (∀ p ∈ primesTo M, z p ≤ 1) →\n      objective A (window s M) (slowActualLoad M z) ≤ (2+ε)*(A.card:ℝ)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_eventual_actual_capped_dual_t",
+    "lean_file": "Erdos708/SlowActualConclusion.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§1 (1) and §8 final paragraph, original deficit and original prime-price domain",
+    "statement": "theorem slow_eventual_actual_capped_dual_t (ε : ℝ) (ep : 0 < ε) :\n    ∀ᶠ t : ℝ in atTop, ∀ (s M : ℕ) (A : Finset ℕ) (z : ℕ → ℝ),\n      A ⊆ window 0 M → A.Nonempty →\n      t = Real.log ((M:ℝ)/A.card) →\n      t ≤ 2*Real.log (Real.log (M:ℝ)) →\n      (∀ p ∈ primesTo M, 0 ≤ z p ∧ z p ≤ 1) →\n      objective A (window s M) (slowActualLoad M z) ≤ (2+ε)*(A.card:ℝ)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_eventual_actual_uncapped_dual",
+    "lean_file": "Erdos708/SlowActualConclusion.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§1 (1) and §8 final paragraph, original deficit and original prime-price domain",
+    "statement": "theorem slow_eventual_actual_uncapped_dual (ε : ℝ) (ep : 0 < ε) :\n    ∀ᶠ t : ℝ in atTop, ∀ (s M : ℕ) (A : Finset ℕ) (z : ℕ → ℝ),\n      A ⊆ window 0 M → A.Nonempty →\n      t = Real.log ((M:ℝ)/A.card) →\n      t ≤ 2*Real.log (Real.log (M:ℝ)) →\n      (∀ p ∈ primesTo M, 0 ≤ z p ∧ z p ≤ 1) →\n      objective A (window s M)\n        (fun b => ∑ p ∈ primesTo M, z p*(b.factorization p:ℝ)) ≤\n          (2+ε)*(A.card:ℝ)",
     "dependencies": [],
     "status": "PENDING CI"
   }

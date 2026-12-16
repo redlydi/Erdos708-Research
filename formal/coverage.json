@@ -797,9 +797,16 @@
       "Erdos708.slow_large_smooth_count",
       "Erdos708.slow_second_maximum_replacements",
       "Erdos708.slow_second_maximum_banks",
-      "Erdos708.slow_regular_second_maximum"
+      "Erdos708.slow_regular_second_maximum",
+      "Erdos708.slow_eventual_actual_total_rank_price",
+      "Erdos708.slow_eventual_actual_significant_rank_price",
+      "Erdos708.slow_eventual_actual_unsaturated_budget",
+      "Erdos708.slow_eventual_actual_source_retention",
+      "Erdos708.slow_eventual_actual_retained_overloads",
+      "Erdos708.slow_actual_exact_profile_boundary_payment",
+      "Erdos708.slow_actual_global_boundary_restoration"
     ],
-    "limitations": "The theorem remains partial. Audited finite components include the §3 sieve, source-price exceptions and saturation; §4 rare pools, regular second maximum and eventual parameter bounds; §5 rank-strip source counts; §6 ordered banks and low-rank error budgets; §7 rare-source counts and error budgets; and §8 boundary transfers, disjoint profile bookkeeping and label selection. The complete audited component list and CI provenance are in targets.json and theorems.json. Scoped CI #1074 audits the actual small/no-rare boundary payment, large-rare label and low-rank source count. Scoped CI #1076 audits the actual full-price low-rank reserve; #1081 audits the actual full-price rare exclusion. Full CI #1083 audits the actual large-rare increment payment. Full CI #1085 audits actual source retention. Full CI #1087 audits actual saturated-source summation. Full CI #1089 audits simultaneous actual pools. Scoped CI #1099 audits actual dyadic rank-strip summation and actual source cutoff scales. Eventual rank-price exclusions and the improved unsaturated-budget application remain pending CI evidence. Still needed are application of the preceding budgets to the original source, the final three-resource source integration, fixed-margin assembly, ordered-limit application and §11 integer consequence. The all-vanishing-density synthesis remains conditional on the cited preceding and independent sparse proofs."
+    "limitations": "The original result remains partial. Actual source retention, saturation, pools, dyadic rank-price summation, both eventual rank prunings, improved unsaturated penalty, reserve and rare exclusions on one surviving overload set, exact-profile three-resource payment and global source restoration have scoped kernel evidence through CI #1121. Exact statements, complete modules and allowed principles were compared with audited commits; provenance is in the theorem and target registers. Fixed-margin and original uncapped-limit applications are pending CI. The §11 integer endpoint also requires the preceding capped-atom upper-strip theorem, whose full transfer remains partial; independent uniform sequence thresholds and the conditional all-vanishing-density synthesis remain to be assembled. No original main conclusion is inferred merely from these components."
   },
   {
     "id": "erdos708-slow-density-and-fixed-gap-3",
@@ -1224,9 +1231,13 @@
       "Erdos708.lower_hinge_transfer_uniform",
       "Erdos708.joint_independent_laplace_product",
       "Erdos708.joint_independent_exponential_moment",
-      "Erdos708.joint_hinge_exponential_tail"
+      "Erdos708.joint_hinge_exponential_tail",
+      "Erdos708.joint_actual_prime_band_mass_limit",
+      "Erdos708.joint_actual_reciprocal_square_limit",
+      "Erdos708.joint_actual_independent_laplace_limit",
+      "Erdos708.joint_actual_lower_hinge_transfer"
     ],
-    "limitations": "The finite marked independent Laplace product, uniform exponential-moment bound and weighted hinge-tail inequality are verified. Still need convergence of marked factorial measures, Mertens input, the ABT Poisson spacing law, common marking and limit passage."
+    "limitations": "The finite marked independent Laplace product, exponential-moment and hinge-tail inequalities are checked. Scoped CI #1121 also audits actual closed prime-band mass limits, small reciprocal atoms, the Laplace application conditional on marked intensity convergence and arithmetic lower-hinge transfer. Marked compactness/extraction, factorial weak limits including diagonal and boundary control, marked Poisson identification, ABT spacing, common marking, hinge convergence and final uniformity remain. The original Theorem 1 is not complete."
   },
   {
     "id": "erdos708-stage4-joint-threshold-duality-3",

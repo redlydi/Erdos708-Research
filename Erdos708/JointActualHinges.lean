@@ -151,7 +151,9 @@ theorem joint_actual_log_feasible (c t : ℝ) (tp : 0 < t) (P D : Finset ℕ)
   have logs : log (((D.prod id:ℕ):ℝ)) = ∑ p ∈ D, log (p:ℝ) := by
     rw [Nat.cast_prod]
     exact Real.log_prod D (fun p => (p:ℝ)) (fun p hp => (pp p hp).ne')
-  rw [← sum_div,← logs,div_le_iff₀ tp,one_mul,log_le_iff_le_exp pos]
+  have divide : (∑ p ∈ D, log (p:ℝ)/t) = (∑ p ∈ D, log (p:ℝ))/t := by
+    simp only [div_eq_mul_inv,sum_mul]
+  rw [divide,← logs,div_le_iff₀ tp,one_mul,log_le_iff_le_exp pos]
   exact (Nat.le_floor_iff (exp_pos t).le).symm
 
 /-- The arithmetic feasible masks have exactly the degree cap used in
