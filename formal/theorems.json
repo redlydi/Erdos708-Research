@@ -14175,5 +14175,23 @@
     "statement": "theorem slow_actual_global_boundary_restoration\n    (A D P E : Finset ℕ) (s M U : ℕ) (ell ξ δ P₀ budget loss : ℝ) (z : ℕ → ℝ)\n    (mp : 0 < M) (hu : 4 ≤ U) (um : U ≤ M)\n    (vl : 20 ≤ Real.log (U:ℝ)) (el : 21 ≤ ell) (xn : 0 ≤ ξ) (dn : 0 ≤ δ)\n    (zn : ∀ q, 0 ≤ z q)\n    (price : ∀ p ∈ primesTo M, 0 ≤ z p ∧ z p ≤ 1)\n    (ps : P ⊆ (primesTo M).filter (fun p => U < p)) (es : E ⊆ P)\n    (src : A ⊆ window 0 M) (sub : D ⊆ A)\n    (half : 2*A.card ≤ M) (ne : A.Nonempty)\n    (good : 0 ≤ objective A (window s M) (slowActualLoad M z))\n    (retained : ∀ a ∈ D, (slowActualProfile U a)^2 ≤ M ∧\n      ∀ p ∈ primesTo M, U < p → ¬p^2 ∣ a)\n    (long : ∀ a ∈ D, Real.exp (200*ell*Real.log (U:ℝ))^2 ≤\n      (M:ℝ)/slowActualProfile U a)\n    (second : ∀ (p r : ℕ) (J : List ℕ), p ∈ P\\E →\n      (∀ q ∈ J, q ∈ P\\E ∧ q ≤ r) → 4 ≤ r → p*J.prod*r ≤ M →\n      z p+(J.map z).sum ≤ 1+ξ)\n    (sieve : Real.exp (200*ell*Real.log (U:ℝ)) ≤ P₀) :\n    let profile := slowActualProfile U\n    let core := slowActualLoad U z\n    let Z := slowActualLoad M z\n    let Y := fun b : ℕ => core (profile b)+(P.filter (· ∣ b)).sum z\n    let Iu := (window s M).filter (fun b => core (profile b) < 1)\n    let T := D.filter (fun a => core (profile a) < 1)\n    let H := T.filter (fun a => 2+δ < Z a)\n    let C := Real.exp (1+Real.log 4/Real.log 2-Real.log (Real.log 2)+2/Real.log 2)\n    let α₀ := 5*Real.exp (9/10)*Real.exp (-90*ell)\n    let α := α₀+72*C*reciprocalMass E\n    let satErr := 4*α₀*((A.card:ℝ)*(Real.exp 1*8+Real.log ((M:ℝ)/A.card)))\n    (∀ a ∈ H, 2 < Y a) →\n    (∀ a ∈ H, (E.filter (· ∣ a)).card ≤ 1 ∧\n      (P.filter (· ∣ a)).prod id ≤ M/profile a/U^4200 ∧\n      ∀ e ∈ E, e ∣ a → ∀ p ∈ (P\\E).filter (· ∣ a),\n        (M/profile a/U^4200)*p < (((P\\E).filter (· ∣ a)).prod id)^2) →\n    (∀ a ∈ H, Z a ≤ Y a+δ) →\n    (∀ a ∈ H, (U:ℝ)^2 ≤ (M:ℝ)/profile a ∧ P₀^3 ≤ (M:ℝ)/profile a) →\n    α ≤ 1/2 →\n    (∑ b ∈ Iu, max (Z b-1) 0) ≤ budget →\n    (∑ a ∈ A\\D, Z a) ≤ loss →\n    objective A (window s M) Z ≤\n      2*(A.card:ℝ)+satErr+4*α*budget+(ξ+δ)*(A.card:ℝ)+loss",
     "dependencies": [],
     "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_eventual_actual_fixed_margin",
+    "lean_file": "Erdos708/SlowActualFixedMargin.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§8 final paragraph and §1 (1), actual fixed-margin inequality and ordered margin limit",
+    "statement": "theorem slow_eventual_actual_fixed_margin\n    (δ ε : ℝ) (dp : 0 < δ) (du : δ ≤ 1) (ep : 0 < ε) :\n    ∀ᶠ x : ℝ in atTop, ∀ (s M : ℕ) (A : Finset ℕ) (z : ℕ → ℝ),\n      A ⊆ window 0 M → 2*A.card ≤ M → A.Nonempty →\n      Real.exp x-1 = Real.log ((M:ℝ)/A.card) →\n      Real.exp x-1 ≤ 2*Real.log (Real.log (M:ℝ)) →\n      (∀ p, 0 ≤ z p) → (∀ p ∈ primesTo M, z p ≤ 1) →\n      0 ≤ objective A (window s M) (slowActualLoad M z) →\n      objective A (window s M) (slowActualLoad M z) ≤ (2+δ+ε)*(A.card:ℝ)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_eventual_actual_capped_dual",
+    "lean_file": "Erdos708/SlowActualFixedMargin.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§8 final paragraph and §1 (1), actual fixed-margin inequality and ordered margin limit",
+    "statement": "theorem slow_eventual_actual_capped_dual (ε : ℝ) (ep : 0 < ε) :\n    ∀ᶠ x : ℝ in atTop, ∀ (s M : ℕ) (A : Finset ℕ) (z : ℕ → ℝ),\n      A ⊆ window 0 M → 2*A.card ≤ M → A.Nonempty →\n      Real.exp x-1 = Real.log ((M:ℝ)/A.card) →\n      Real.exp x-1 ≤ 2*Real.log (Real.log (M:ℝ)) →\n      (∀ p, 0 ≤ z p) → (∀ p ∈ primesTo M, z p ≤ 1) →\n      objective A (window s M) (slowActualLoad M z) ≤ (2+ε)*(A.card:ℝ)",
+    "dependencies": [],
+    "status": "PENDING CI"
   }
 ]
