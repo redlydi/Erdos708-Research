@@ -804,9 +804,13 @@
       "Erdos708.slow_eventual_actual_source_retention",
       "Erdos708.slow_eventual_actual_retained_overloads",
       "Erdos708.slow_actual_exact_profile_boundary_payment",
-      "Erdos708.slow_actual_global_boundary_restoration"
+      "Erdos708.slow_actual_global_boundary_restoration",
+      "Erdos708.slow_eventual_actual_fixed_margin",
+      "Erdos708.slow_eventual_actual_capped_dual",
+      "Erdos708.slow_eventual_actual_capped_dual_t",
+      "Erdos708.slow_eventual_actual_uncapped_dual"
     ],
-    "limitations": "The original result remains partial. Actual source retention, saturation, pools, dyadic rank-price summation, both eventual rank prunings, improved unsaturated penalty, reserve and rare exclusions on one surviving overload set, exact-profile three-resource payment and global source restoration have scoped kernel evidence through CI #1121. Exact statements, complete modules and allowed principles were compared with audited commits; provenance is in the theorem and target registers. Fixed-margin and original uncapped-limit applications are pending CI. The §11 integer endpoint also requires the preceding capped-atom upper-strip theorem, whose full transfer remains partial; independent uniform sequence thresholds and the conditional all-vanishing-density synthesis remain to be assembled. No original main conclusion is inferred merely from these components."
+    "limitations": "The original result remains partial. Actual source retention, saturation, pools, dyadic rank-price summation, both eventual rank prunings, improved unsaturated penalty, reserve and rare exclusions on one surviving overload set, exact-profile three-resource payment and global source restoration have scoped kernel evidence through CI #1121. Exact statements, complete modules and allowed principles were compared with audited commits; provenance is in the theorem and target registers. Fixed-margin and original uncapped-limit applications are pending CI. The §11 integer endpoint also requires the preceding capped-atom upper-strip theorem, whose full transfer remains partial; independent uniform sequence thresholds and the conditional all-vanishing-density synthesis remain to be assembled. No original main conclusion is inferred merely from these components. Scoped CI #1133 verifies the original dual assertion (1) with exact original deficit and local price domain. Integer covering and remaining original §§9–11 conclusions stay partial."
   },
   {
     "id": "erdos708-slow-density-and-fixed-gap-3",
@@ -1243,9 +1247,14 @@
       "Erdos708.joint_actual_delta_threshold_lipschitz",
       "Erdos708.joint_actual_log_feasible",
       "Erdos708.joint_actual_feasible_rank",
-      "Erdos708.joint_actual_inverse_by_rank"
+      "Erdos708.joint_actual_inverse_by_rank",
+      "Erdos708.joint_actual_bernoulli_active_projection",
+      "Erdos708.joint_actual_zero_mark_load",
+      "Erdos708.joint_actual_zero_mark_independent_hinge",
+      "Erdos708.joint_actual_zero_mark_delta",
+      "Erdos708.joint_actual_zero_mark_inverse_hinge"
     ],
-    "limitations": "The finite marked independent Laplace product, exponential-moment and hinge-tail inequalities are checked. Scoped CI #1121 also audits actual closed prime-band mass limits, small reciprocal atoms, the Laplace application conditional on marked intensity convergence and arithmetic lower-hinge transfer. Marked compactness/extraction, factorial weak limits including diagonal and boundary control, marked Poisson identification, ABT spacing, common marking, hinge convergence and final uniformity remain. The original Theorem 1 is not complete. Scoped CI #1127 verifies actual finite hinge tails, threshold continuity, log-product feasibility and rank expansion after exact module/import/dependency/allowed-principle comparison. Marked compactness and central factorial/coupling limits remain unverified."
+    "limitations": "The finite marked independent Laplace product, exponential-moment and hinge-tail inequalities are checked. Scoped CI #1121 also audits actual closed prime-band mass limits, small reciprocal atoms, the Laplace application conditional on marked intensity convergence and arithmetic lower-hinge transfer. Marked compactness/extraction, factorial weak limits including diagonal and boundary control, marked Poisson identification, ABT spacing, common marking, hinge convergence and final uniformity remain. The original Theorem 1 is not complete. Scoped CI #1127 verifies actual finite hinge tails, threshold continuity, log-product feasibility and rank expansion after exact module/import/dependency/allowed-principle comparison. Marked compactness and central factorial/coupling limits remain unverified. Scoped CI #1133 verifies the actual inactive-prime/zero-mark reductions. Marked extraction and joint probabilistic identification remain pending."
   },
   {
     "id": "erdos708-stage4-joint-threshold-duality-3",

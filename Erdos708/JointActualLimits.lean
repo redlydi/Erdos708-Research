@@ -30,14 +30,14 @@ sequential step needed after weak dual compactness.
 abbrev JointActualRectangle (c : ℝ) := Set.Icc c 1 × Set.Icc (0:ℝ) 1
 
 private theorem joint_actual_dual_ball_first_countable
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [SeparableSpace E]
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace.SeparableSpace E]
     (C : ℝ) :
     FirstCountableTopology
       {Λ : WeakDual ℝ E | ‖WeakDual.toNormedDual Λ‖ ≤ C} := by
   let S : Set (WeakDual ℝ E) := {Λ | ‖WeakDual.toNormedDual Λ‖ ≤ C}
   have compact : IsCompact S := by
     simpa only [Metric.closedBall, dist_zero_right] using
-      (WeakDual.isCompact_closedBall (0 : NormedSpace.Dual ℝ E) C)
+      (WeakDual.isCompact_closedBall ℝ (0 : NormedSpace.Dual ℝ E) C)
   letI : CompactSpace S := isCompact_iff_compactSpace.mp compact
   let tests := TopologicalSpace.denseSeq E
   let eval : S → ℕ → ℝ := fun Λ k => Λ.val (tests k)
@@ -81,7 +81,7 @@ private theorem joint_actual_compact_measure_subsequence
     {Λ | ‖WeakDual.toNormedDual Λ‖ ≤ C}
   have compact : IsCompact S := by
     simpa only [Metric.closedBall, dist_zero_right] using
-      (WeakDual.isCompact_closedBall (0 : NormedSpace.Dual ℝ C(K, ℝ)) C)
+      (WeakDual.isCompact_closedBall ℝ (0 : NormedSpace.Dual ℝ C(K, ℝ)) C)
   letI : CompactSpace S := isCompact_iff_compactSpace.mp compact
   letI : FirstCountableTopology S := joint_actual_dual_ball_first_countable C
   have inside (n : ℕ) : A n ∈ S := (F n).mkContinuous_norm_le Cp (bound n)
@@ -105,7 +105,8 @@ private theorem joint_actual_compact_measure_subsequence
   let ρ : Measure K := RealRMK.rieszMeasure positive
   have finite : IsFiniteMeasure ρ := by
     let one : CompactlySupportedContinuousMap K ℝ :=
-      ContinuousMap.liftCompactlySupported (ContinuousMap.const K (1:ℝ))
+      { toContinuousMap := ContinuousMap.const K (1:ℝ)
+        hasCompactSupport' := HasCompactSupport.of_compactSpace _ }
     have h := RealRMK.rieszMeasure_le_of_eq_one positive
       (f := one) (fun _ => zero_le_one) isCompact_univ (fun _ _ => rfl)
     exact ⟨lt_of_le_of_lt h (ENNReal.ofReal_lt_top)⟩
@@ -114,7 +115,8 @@ private theorem joint_actual_compact_measure_subsequence
   intro f
   have representation : ∫ x, f x ∂(ν : Measure K) = Λ.val f.toContinuousMap :=
     RealRMK.integral_rieszMeasure positive
-      (ContinuousMap.liftCompactlySupported f.toContinuousMap)
+      { toContinuousMap := f.toContinuousMap
+        hasCompactSupport' := HasCompactSupport.of_compactSpace _ }
   rw [representation]
   exact evalconv f.toContinuousMap
 
@@ -143,13 +145,14 @@ def jointActualMarkedIntensity (c t : ℝ) (tp : 0 < t) (w : ℕ → ℝ)
 theorem joint_actual_marked_intensity_integral (c t : ℝ) (tp : 0 < t)
     (w : ℕ → ℝ) (wp : ∀ p ∈ jointActualPrimeBand c 1 t, 0 ≤ w p ∧ w p ≤ 1)
     (f : C(JointActualRectangle c, ℝ)) :
-    (∫ z, f z ∂(jointActualMarkedIntensity c t tp w wp : Measure _)) =
+    (∫ z, f z ∂(jointActualMarkedIntensity c t tp w wp : Measure (JointActualRectangle c))) =
       ∑ p : jointActualPrimeBand c 1 t,
         (1/(p.val:ℝ))*f (jointActualMarkedPoint c t tp w wp p) := by
   change (∫ z, f z ∂(∑ p : jointActualPrimeBand c 1 t,
     Real.toNNReal (1/(p.val:ℝ)) • Measure.dirac (jointActualMarkedPoint c t tp w wp p))) = _
-  rw [integral_finset_sum_measure (fun p _ =>
-    BoundedContinuousFunction.integrable _ (BoundedContinuousFunction.mkOfCompact f))]
+  rw [integral_finset_sum_measure (f := fun z => f z) (fun p _ => by
+    simpa only [BoundedContinuousFunction.mkOfCompact_apply] using
+      BoundedContinuousFunction.integrable _ (BoundedContinuousFunction.mkOfCompact f))]
   apply sum_congr rfl
   intro p _
   rw [integral_smul_nnreal_measure, integral_dirac, NNReal.smul_def, smul_eq_mul,
@@ -157,7 +160,7 @@ theorem joint_actual_marked_intensity_integral (c t : ℝ) (tp : 0 < t)
 
 theorem joint_actual_marked_intensity_mass (c t : ℝ) (tp : 0 < t)
     (w : ℕ → ℝ) (wp : ∀ p ∈ jointActualPrimeBand c 1 t, 0 ≤ w p ∧ w p ≤ 1) :
-    (jointActualMarkedIntensity c t tp w wp : Measure _).real Set.univ =
+    (jointActualMarkedIntensity c t tp w wp : Measure (JointActualRectangle c)).real Set.univ =
       ∑ p ∈ jointActualPrimeBand c 1 t, 1/(p:ℝ) := by
   have h := joint_actual_marked_intensity_integral c t tp w wp (ContinuousMap.const _ 1)
   simpa only [ContinuousMap.const_apply, integral_const, smul_eq_mul, mul_one,
@@ -176,7 +179,8 @@ theorem joint_actual_marked_subsequence (c : ℝ) (cp : 0 < c) (cu : c < 1)
       ∀ f : C(JointActualRectangle c, ℝ),
         Tendsto (fun n => ∑ p : jointActualPrimeBand c 1 (t (φ n)),
           (1/(p.val:ℝ))*f (jointActualMarkedPoint c (t (φ n)) (tp (φ n))
-            (w (φ n)) (wp (φ n)) p)) atTop (𝓝 (∫ z, f z ∂(ν : Measure _))) := by
+            (w (φ n)) (wp (φ n)) p)) atTop
+              (𝓝 (∫ z, f z ∂(ν : Measure (JointActualRectangle c)))) := by
   let μ := fun n => jointActualMarkedIntensity c (t n) (tp n) (w n) (wp n)
   have eventual : ∀ᶠ n in atTop,
       (∑ p ∈ jointActualPrimeBand c 1 (t n), 1/(p:ℝ)) ≤ log (1/c)+1 := by
@@ -189,7 +193,7 @@ theorem joint_actual_marked_subsequence (c : ℝ) (cp : 0 < c) (cu : c < 1)
     sum_nonneg (fun _ _ => by positivity)
   have Cp : 0 ≤ C := add_nonneg (le_max_right _ _)
     (sum_nonneg (fun n _ => nonneg n))
-  have mass (n : ℕ) : (μ n : Measure _).real Set.univ ≤ C := by
+  have mass (n : ℕ) : (μ n : Measure (JointActualRectangle c)).real Set.univ ≤ C := by
     rw [joint_actual_marked_intensity_mass]
     by_cases hn : N ≤ n
     · exact (hN n hn).trans ((le_max_left _ _).trans
@@ -207,8 +211,9 @@ theorem joint_actual_marked_subsequence (c : ℝ) (cp : 0 < c) (cu : c < 1)
 
 private theorem joint_actual_marked_intensity_apply (c t : ℝ) (tp : 0 < t)
     (w : ℕ → ℝ) (wp : ∀ p ∈ jointActualPrimeBand c 1 t, 0 ≤ w p ∧ w p ≤ 1)
-    (S : Set (JointActualRectangle c)) (sm : MeasurableSet S) :
-    (jointActualMarkedIntensity c t tp w wp : Measure _).real S =
+    (S : Set (JointActualRectangle c)) (sm : MeasurableSet S) : by
+    classical
+    exact (jointActualMarkedIntensity c t tp w wp : Measure (JointActualRectangle c)).real S =
       ∑ p : jointActualPrimeBand c 1 t,
         if jointActualMarkedPoint c t tp w wp p ∈ S then 1/(p.val:ℝ) else 0 := by
   classical
@@ -220,13 +225,14 @@ private theorem joint_actual_marked_intensity_apply (c t : ℝ) (tp : 0 < t)
   intro p _
   rw [Measure.smul_apply, Measure.dirac_apply' _ sm]
   by_cases h : jointActualMarkedPoint c t tp w wp p ∈ S
-  · simp [h, Real.coe_toNNReal _ (by positivity : (0:ℝ) ≤ 1/(p.val:ℝ))]
+  · simp [h, ENNReal.toReal_smul, NNReal.smul_def, smul_eq_mul,
+      Real.coe_toNNReal _ (by positivity : (0:ℝ) ≤ 1/(p.val:ℝ))]
   · simp [h]
 
 private theorem joint_actual_marked_interval_mass (c t : ℝ) (tp : 0 < t)
     (w : ℕ → ℝ) (wp : ∀ p ∈ jointActualPrimeBand c 1 t, 0 ≤ w p ∧ w p ≤ 1)
     (a b : ℝ) (ca : c ≤ a) (bu : b ≤ 1) :
-    (jointActualMarkedIntensity c t tp w wp : Measure _).real
+    (jointActualMarkedIntensity c t tp w wp : Measure (JointActualRectangle c)).real
       {z | a ≤ (z.1:ℝ) ∧ (z.1:ℝ) ≤ b} =
       ∑ p ∈ jointActualPrimeBand a b t, 1/(p:ℝ) := by
   classical
@@ -266,11 +272,11 @@ private theorem joint_actual_marked_limit_mass (c : ℝ) (cp : 0 < c) (cu : c < 
     (wp : ∀ n, ∀ p ∈ jointActualPrimeBand c 1 (t n), 0 ≤ w n p ∧ w n p ≤ 1)
     (ν : FiniteMeasure (JointActualRectangle c))
     (conv : Tendsto (fun n => jointActualMarkedIntensity c (t n) (tp n) (w n) (wp n))
-      atTop (𝓝 ν)) : (ν : Measure _).real Set.univ = log (1/c) := by
+      atTop (𝓝 ν)) : (ν : Measure (JointActualRectangle c)).real Set.univ = log (1/c) := by
   have h := FiniteMeasure.tendsto_iff_forall_integral_tendsto.mp conv
     (BoundedContinuousFunction.const _ (1:ℝ))
   have h' : Tendsto (fun n => ∑ p ∈ jointActualPrimeBand c 1 (t n), 1/(p:ℝ))
-      atTop (𝓝 ((ν : Measure _).real Set.univ)) := by
+      atTop (𝓝 ((ν : Measure (JointActualRectangle c)).real Set.univ)) := by
     simpa only [BoundedContinuousFunction.const_apply, integral_const,
       smul_eq_mul, mul_one, joint_actual_marked_intensity_mass] using h
   exact tendsto_nhds_unique h' ((joint_actual_prime_band_mass_limit c 1 cp cu.le).comp grow)
@@ -282,18 +288,21 @@ private theorem joint_actual_marked_limit_interval_lower (c : ℝ) (cp : 0 < c)
     (ν : FiniteMeasure (JointActualRectangle c))
     (conv : Tendsto (fun n => jointActualMarkedIntensity c (t n) (tp n) (w n) (wp n))
       atTop (𝓝 ν)) (a b : ℝ) (ca : c ≤ a) (ab : a ≤ b) (bu : b ≤ 1) :
-    log (b/a) ≤ (ν : Measure _).real {z | a ≤ (z.1:ℝ) ∧ (z.1:ℝ) ≤ b} := by
+    log (b/a) ≤ (ν : Measure (JointActualRectangle c)).real
+      {z | a ≤ (z.1:ℝ) ∧ (z.1:ℝ) ≤ b} := by
   let S : Set (JointActualRectangle c) := {z | a ≤ (z.1:ℝ) ∧ (z.1:ℝ) ≤ b}
   have closed : IsClosed S :=
     (isClosed_le continuous_const (continuous_subtype_val.comp continuous_fst)).inter
       (isClosed_le (continuous_subtype_val.comp continuous_fst) continuous_const)
   have masslim : Tendsto (fun n =>
-      (jointActualMarkedIntensity c (t n) (tp n) (w n) (wp n) : Measure _).real S)
+      (jointActualMarkedIntensity c (t n) (tp n) (w n) (wp n) :
+        Measure (JointActualRectangle c)).real S)
       atTop (𝓝 (log (b/a))) := by
     simpa only [S,joint_actual_marked_interval_mass c _ _ _ _ a b ca bu] using
       (joint_actual_prime_band_mass_limit a b (cp.trans_le ca) ab).comp grow
   have lim : Tendsto (fun n =>
-      (jointActualMarkedIntensity c (t n) (tp n) (w n) (wp n) : Measure _) S)
+      (jointActualMarkedIntensity c (t n) (tp n) (w n) (wp n) :
+        Measure (JointActualRectangle c)) S)
       atTop (𝓝 (ENNReal.ofReal (log (b/a)))) := by
     simpa only [Measure.real, ENNReal.ofReal_toReal (measure_ne_top _ _)] using
       (ENNReal.continuous_ofReal.tendsto _).comp masslim
@@ -311,7 +320,7 @@ theorem joint_actual_marked_limit_projection (c : ℝ) (cp : 0 < c) (cu : c < 1)
     (ν : FiniteMeasure (JointActualRectangle c))
     (conv : Tendsto (fun n => jointActualMarkedIntensity c (t n) (tp n) (w n) (wp n))
       atTop (𝓝 ν)) (x : ℝ) (cx : c ≤ x) (xu : x ≤ 1) :
-    (ν : Measure _).real {z | (z.1:ℝ) ≤ x} = log (x/c) := by
+    (ν : Measure (JointActualRectangle c)).real {z | (z.1:ℝ) ≤ x} = log (x/c) := by
   let F : Set (JointActualRectangle c) := {z | (z.1:ℝ) ≤ x}
   have total := joint_actual_marked_limit_mass c cp cu t tp grow w wp ν conv
   have lo := joint_actual_marked_limit_interval_lower c cp t tp grow w wp ν conv c x le_rfl cx xu
@@ -337,14 +346,16 @@ theorem joint_actual_marked_limit_projection (c : ℝ) (cp : 0 < c) (cu : c < 1)
     constructor
     · nlinarith [mul_pos (by linarith : 0 < 1-x) invp]
     · nlinarith
-  have bound (n : ℕ) : (ν : Measure _).real F ≤ log (1/c)-log (1/y n) := by
+  have bound (n : ℕ) : (ν : Measure (JointActualRectangle c)).real F ≤ log (1/c)-log (1/y n) := by
     let G : Set (JointActualRectangle c) := {z | y n ≤ (z.1:ℝ) ∧ (z.1:ℝ) ≤ 1}
     have closed : IsClosed G :=
       (isClosed_le continuous_const (continuous_subtype_val.comp continuous_fst)).inter
         (isClosed_le (continuous_subtype_val.comp continuous_fst) continuous_const)
     have dis : Disjoint F G := Set.disjoint_left.mpr (fun z hf hg =>
       (not_le_of_gt (yp n).1) (hg.1.trans hf))
-    have add : (ν : Measure _).real F+(ν : Measure _).real G ≤ (ν : Measure _).real Set.univ := by
+    have add : (ν : Measure (JointActualRectangle c)).real F+
+        (ν : Measure (JointActualRectangle c)).real G ≤
+          (ν : Measure (JointActualRectangle c)).real Set.univ := by
       rw [← measureReal_union dis closed.measurableSet]
       exact measureReal_mono (Set.subset_univ _)
     have lower := joint_actual_marked_limit_interval_lower c cp t tp grow w wp ν conv
@@ -383,13 +394,14 @@ theorem joint_actual_marked_limit_projection_eq (c : ℝ) (cp : 0 < c) (cu : c <
     (ν : FiniteMeasure (JointActualRectangle c))
     (conv : Tendsto (fun n => jointActualMarkedIntensity c (t n) (tp n) (w n) (wp n))
       atTop (𝓝 ν)) :
-    (ν : Measure _).map (fun z : JointActualRectangle c => (z.1:ℝ)) =
+    (ν : Measure (JointActualRectangle c)).map (fun z : JointActualRectangle c => (z.1:ℝ)) =
       jointActualLocationIntensity c := by
   apply Measure.ext_of_Iic
   intro x
-  rw [Measure.map_apply (continuous_subtype_val.comp continuous_fst).measurable
-    measurableSet_Iic]
-  change (ν : Measure _) {z | (z.1:ℝ) ≤ x} = _
+  have measurable_location : Measurable (fun z : JointActualRectangle c => (z.1:ℝ)) :=
+    (continuous_subtype_val.comp continuous_fst).measurable
+  rw [Measure.map_apply measurable_location measurableSet_Iic]
+  change (ν : Measure (JointActualRectangle c)) {z | (z.1:ℝ) ≤ x} = _
   rw [jointActualLocationIntensity, Measure.withDensity_apply _ measurableSet_Iic,
     Measure.restrict_restrict measurableSet_Iic]
   by_cases xc : x < c
@@ -411,7 +423,7 @@ theorem joint_actual_marked_limit_projection_eq (c : ℝ) (cp : 0 < c) (cu : c <
       · exact fun hy => ⟨hy.2,hy.1,hy.2.trans xu⟩
     rw [inter,joint_actual_location_integral c x cp cx]
     have h := joint_actual_marked_limit_projection c cp cu t tp grow w wp ν conv x cx xu
-    rw [← ENNReal.ofReal_toReal (measure_ne_top (ν : Measure _) _)]
+    rw [← ENNReal.ofReal_toReal (measure_ne_top (ν : Measure (JointActualRectangle c)) _)]
     exact congrArg ENNReal.ofReal h
   · have ux : 1 ≤ x := (lt_of_not_ge xu).le
     have full : {z : JointActualRectangle c | (z.1:ℝ) ≤ x} = Set.univ :=
@@ -419,7 +431,7 @@ theorem joint_actual_marked_limit_projection_eq (c : ℝ) (cp : 0 < c) (cu : c <
     have inter : Set.Iic x ∩ Set.Icc c 1 = Set.Icc c 1 :=
       Set.inter_eq_right.mpr (fun _ hy => hy.2.trans ux)
     rw [full,inter,joint_actual_location_integral c 1 cp cu.le,
-      ← ENNReal.ofReal_toReal (measure_ne_top (ν : Measure _) Set.univ)]
+      ← ENNReal.ofReal_toReal (measure_ne_top (ν : Measure (JointActualRectangle c)) Set.univ)]
     exact congrArg ENNReal.ofReal
       (joint_actual_marked_limit_mass c cp cu t tp grow w wp ν conv)
 
@@ -430,7 +442,8 @@ theorem joint_actual_marked_limit_fiber_null (c : ℝ) (cp : 0 < c) (cu : c < 1)
     (wp : ∀ n, ∀ p ∈ jointActualPrimeBand c 1 (t n), 0 ≤ w n p ∧ w n p ≤ 1)
     (ν : FiniteMeasure (JointActualRectangle c))
     (conv : Tendsto (fun n => jointActualMarkedIntensity c (t n) (tp n) (w n) (wp n))
-      atTop (𝓝 ν)) (x : ℝ) : (ν : Measure _) {z | (z.1:ℝ) = x} = 0 := by
+      atTop (𝓝 ν)) (x : ℝ) :
+    (ν : Measure (JointActualRectangle c)) {z | (z.1:ℝ) = x} = 0 := by
   have marginal := joint_actual_marked_limit_projection_eq c cp cu t tp grow w wp ν conv
   have singleton : jointActualLocationIntensity c {x} = 0 := by
     rw [jointActualLocationIntensity, Measure.withDensity_apply _ (measurableSet_singleton x)]
@@ -441,8 +454,9 @@ theorem joint_actual_marked_limit_fiber_null (c : ℝ) (cp : 0 < c) (cu : c < 1)
       Measure.restrict_eq_zero.mpr null
     rw [zero,lintegral_zero_measure]
   have h := congrArg (fun μ : Measure ℝ => μ {x}) marginal
-  rw [Measure.map_apply (continuous_subtype_val.comp continuous_fst).measurable
-    (measurableSet_singleton x),singleton] at h
+  have measurable_location : Measurable (fun z : JointActualRectangle c => (z.1:ℝ)) :=
+    (continuous_subtype_val.comp continuous_fst).measurable
+  rw [Measure.map_apply measurable_location (measurableSet_singleton x),singleton] at h
   exact h
 
 /-- The simplex boundary in (4) is null, including at the closed product cutoff. -/
@@ -453,7 +467,7 @@ theorem joint_actual_marked_limit_simplex_boundary_null (c : ℝ) (cp : 0 < c) (
     (ν : FiniteMeasure (JointActualRectangle c))
     (conv : Tendsto (fun n => jointActualMarkedIntensity c (t n) (tp n) (w n) (wp n))
       atTop (𝓝 ν)) (j : ℕ) :
-    (Measure.pi (fun _ : Fin j => (ν : Measure _)))
+    (Measure.pi (fun _ : Fin j => (ν : Measure (JointActualRectangle c))))
       {z | ∑ i : Fin j, ((z i).1:ℝ) = 1} = 0 := by
   classical
   cases j with
@@ -469,11 +483,11 @@ theorem joint_actual_marked_limit_simplex_boundary_null (c : ℝ) (cp : 0 < c) (
           (continuous_finset_sum _ (fun i _ => continuous_subtype_val.comp
             (continuous_fst.comp ((continuous_apply i).comp continuous_snd))))
       exact (isClosed_eq continuous continuous_const).measurableSet
-    have null : (ν : Measure _).prod
-        (Measure.pi (fun _ : Fin j => (ν : Measure _))) S = 0 := by
+    have null : (ν : Measure (JointActualRectangle c)).prod
+        (Measure.pi (fun _ : Fin j => (ν : Measure (JointActualRectangle c)))) S = 0 := by
       rw [Measure.prod_apply_symm measurable]
       have sections (z : Fin j → JointActualRectangle c) :
-          (ν : Measure _) ((fun a => (a,z)) ⁻¹' S) = 0 := by
+          (ν : Measure (JointActualRectangle c)) ((fun a => (a,z)) ⁻¹' S) = 0 := by
         have eq : ((fun a => (a,z)) ⁻¹' S) =
             {a : JointActualRectangle c | (a.1:ℝ) = 1-∑ i : Fin j, ((z i).1:ℝ)} := by
           ext a
@@ -483,7 +497,7 @@ theorem joint_actual_marked_limit_simplex_boundary_null (c : ℝ) (cp : 0 < c) (
         exact joint_actual_marked_limit_fiber_null c cp cu t tp grow w wp ν conv _
       simp only [sections,lintegral_zero]
     have transfer := (measurePreserving_piFinSuccAbove
-      (fun _ : Fin (j+1) => (ν : Measure _)) 0).measure_preimage_equiv S
+      (fun _ : Fin (j+1) => (ν : Measure (JointActualRectangle c))) 0).measure_preimage_equiv S
     have preimage : (MeasurableEquiv.piFinSuccAbove
         (fun _ : Fin (j+1) => JointActualRectangle c) 0) ⁻¹' S =
         {z | ∑ i : Fin (j+1), ((z i).1:ℝ) = 1} := by
@@ -503,19 +517,24 @@ theorem joint_actual_marked_subsequence_with_projection (c : ℝ) (cp : 0 < c) (
     ∃ (ν : FiniteMeasure (JointActualRectangle c)) (φ : ℕ → ℕ), StrictMono φ ∧
       Tendsto (fun n => jointActualMarkedIntensity c (t (φ n)) (tp (φ n))
         (w (φ n)) (wp (φ n))) atTop (𝓝 ν) ∧
-      (ν : Measure _).map (fun z : JointActualRectangle c => (z.1:ℝ)) =
+      (ν : Measure (JointActualRectangle c)).map (fun z : JointActualRectangle c => (z.1:ℝ)) =
         jointActualLocationIntensity c ∧
       (∃ κ : ProbabilityTheory.Kernel (Set.Icc c 1) (Set.Icc (0:ℝ) 1),
-        ProbabilityTheory.IsMarkovKernel κ ∧ (ν : Measure _).fst.compProd κ = (ν : Measure _)) ∧
-      ∀ j : ℕ, (Measure.pi (fun _ : Fin j => (ν : Measure _)))
+        ProbabilityTheory.IsMarkovKernel κ ∧
+          (ν : Measure (JointActualRectangle c)).fst.compProd κ =
+            (ν : Measure (JointActualRectangle c))) ∧
+      ∀ j : ℕ, (Measure.pi (fun _ : Fin j => (ν : Measure (JointActualRectangle c))))
         {z | ∑ i : Fin j, ((z i).1:ℝ) = 1} = 0 := by
   obtain ⟨ν,φ,mono,conv,_⟩ := joint_actual_marked_subsequence c cp cu t tp grow w wp
   have grow' := grow.comp mono.tendsto_atTop
   have kernel : ∃ κ : ProbabilityTheory.Kernel (Set.Icc c 1) (Set.Icc (0:ℝ) 1),
-      ProbabilityTheory.IsMarkovKernel κ ∧ (ν : Measure _).fst.compProd κ = (ν : Measure _) := by
+      ProbabilityTheory.IsMarkovKernel κ ∧
+        (ν : Measure (JointActualRectangle c)).fst.compProd κ =
+          (ν : Measure (JointActualRectangle c)) := by
     letI : Nonempty (Set.Icc (0:ℝ) 1) := ⟨⟨0,by norm_num⟩⟩
     letI : StandardBorelSpace (Set.Icc (0:ℝ) 1) := measurableSet_Icc.standardBorel
-    exact ⟨(ν : Measure _).condKernel,inferInstance,(ν : Measure _).disintegrate _⟩
+    exact ⟨(ν : Measure (JointActualRectangle c)).condKernel,inferInstance,
+      (ν : Measure (JointActualRectangle c)).disintegrate _⟩
   exact ⟨ν,φ,mono,conv,
     joint_actual_marked_limit_projection_eq c cp cu (t ∘ φ) (fun n => tp (φ n)) grow'
       (fun n => w (φ n)) (fun n => wp (φ n)) ν conv,
