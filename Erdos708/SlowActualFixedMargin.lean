@@ -148,7 +148,8 @@ theorem slow_eventual_actual_fixed_margin
     obtain ⟨_over,_su,_hs,_sf,_total,_sig,_lower,_approx,yover,
       _res,_realRes,_fac,_prod,_single,_product,_geometry⟩ := rows a (selected a ah)
     change 2+δ/2 < Y a at yover
-    linarith only [yover,dp]
+    have margin : (2:ℝ) < 2+δ/2 := by linarith only [dp]
+    exact margin.trans yover
   have geometryData (a : ℕ) (ah : a ∈ H) :
       (E.filter (· ∣ a)).card ≤ 1 ∧
       (P.filter (· ∣ a)).prod id ≤ M/profile a/U^4200 ∧
@@ -165,7 +166,7 @@ theorem slow_eventual_actual_fixed_margin
     obtain ⟨_over,_su,_hs,_sf,_total,_sig,_lower,approx,_yover,
       _res,_realRes,_fac,_prod,_single,_product,_geometry⟩ := rows a (selected a ah)
     change Z a ≤ Y a+C₀/x at approx
-    linarith only [approx,tail]
+    exact approx.trans (add_le_add_left tail (Y a))
   have scalesData (a : ℕ) (ah : a ∈ H) :
       (U:ℝ)^2 ≤ (M:ℝ)/profile a ∧ P₀^3 ≤ (M:ℝ)/profile a := by
     have ad : a ∈ D := (mem_filter.mp (mem_filter.mp ah).1).1

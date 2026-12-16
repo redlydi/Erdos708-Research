@@ -79,8 +79,6 @@ theorem joint_actual_zero_mark_load (P B : Finset ℕ) (w : ℕ → ℝ) :
   classical
   rw [← sum_filter]
   congr 1
-  ext p
-  simp only [mem_filter,mem_inter]
 
 /-- Assigning zero to inactive prices preserves the actual independent
 hinge expectation, including all infeasible target masks. -/
