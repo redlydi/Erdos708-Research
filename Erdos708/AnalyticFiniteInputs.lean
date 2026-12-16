@@ -3779,7 +3779,7 @@ theorem slow_saturated_label_selection
     (tp : 0 < T) (threshold : T^2 ≤ N)
     (pos : ∀ p ∈ R, 0 < p) (price : ∀ p ∈ R, z p ≤ 1)
     (fit : (R.prod id:ℝ) ≤ N) :
-    let P := R.filter (fun p => T ≤ N/(p:ℝ))
+    let P : Finset ℕ := R.filter (fun p => T ≤ N/(p:ℝ))
     (R \ P).card ≤ 1 ∧ R.sum z ≤ P.sum z+1 := by
   classical
   intro P
