@@ -147,6 +147,7 @@ theorem slow_eventual_actual_fixed_margin
   have overData (a : ℕ) (ah : a ∈ H) : 2 < Y a := by
     obtain ⟨_over,_su,_hs,_sf,_total,_sig,_lower,_approx,yover,
       _res,_realRes,_fac,_prod,_single,_product,_geometry⟩ := rows a (selected a ah)
+    change 2+δ/2 < Y a at yover
     linarith only [yover,dp]
   have geometryData (a : ℕ) (ah : a ∈ H) :
       (E.filter (· ∣ a)).card ≤ 1 ∧
@@ -163,6 +164,7 @@ theorem slow_eventual_actual_fixed_margin
   have approxData (a : ℕ) (ah : a ∈ H) : Z a ≤ Y a+δ := by
     obtain ⟨_over,_su,_hs,_sf,_total,_sig,_lower,approx,_yover,
       _res,_realRes,_fac,_prod,_single,_product,_geometry⟩ := rows a (selected a ah)
+    change Z a ≤ Y a+C₀/x at approx
     linarith only [approx,tail]
   have scalesData (a : ℕ) (ah : a ∈ H) :
       (U:ℝ)^2 ≤ (M:ℝ)/profile a ∧ P₀^3 ≤ (M:ℝ)/profile a := by
@@ -211,8 +213,11 @@ theorem slow_eventual_actual_fixed_margin
     (mul_le_mul_of_nonneg_left comparison xp.le).trans weighted
   have small : α ≤ 1/2 := by
     have bound : r ≤ (1/2:ℝ) := min_le_left _ _
-    have order := mul_nonneg an (sub_nonneg.mpr x1)
-    nlinarith only [weightedAlpha,bound,order]
+    calc
+      α = 1*α := by ring
+      _ ≤ x*α := mul_le_mul_of_nonneg_right x1 an
+      _ ≤ r := weightedAlpha
+      _ ≤ 1/2 := bound
   have relative : 4*α*(K*n*x) ≤ τ*n := by
     have bound : r ≤ τ/(4*K) := min_le_right _ _
     have paid := (le_div_iff₀ (show 0 < 4*K by positivity)).mp bound
