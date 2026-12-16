@@ -1236,13 +1236,15 @@ theorem slow_boundary_actual_large_label
   let d : ℝ := (D.prod id:ℕ)
   let N := (M:ℝ)/h
   have dp : 0 < d := by
+    dsimp only [d]
     exact_mod_cast (prod_pos (fun q hq => (pr q (sub hq)).pos) : 0 < D.prod id)
   have er : (0:ℝ) < e := by exact_mod_cast ep
   have ur : (1:ℝ) ≤ U := by exact_mod_cast up
   have pp : (1:ℝ) ≤ p := by exact_mod_cast (pr p (sub pm)).one_le
   have rn : 0 ≤ R := (sq_nonneg _).trans reserve
   have escape : (e:ℝ)*p < d := by
-    by_contra! bad
+    apply lt_of_not_ge
+    intro bad
     have mul := mul_le_mul_of_nonneg_right space (show (0:ℝ) ≤ p by linarith)
     have bd := mul_le_mul_of_nonneg_right
       (mul_le_mul_of_nonneg_right bad dp.le) rn

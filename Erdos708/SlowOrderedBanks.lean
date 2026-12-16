@@ -701,8 +701,7 @@ theorem slow_actual_low_rank_source_count :
     have hp : (0:ℝ) < profile a := by exact_mod_cast (prof a (pos a ha)).1
     have pr : (0:ℝ) < root a := by exact_mod_cast (qr _ (pq (rp' a ha))).pos
     have mr : (0:ℝ) < M := by exact_mod_cast (show 0 < M by omega)
-    exact div_pos mr (by exact_mod_cast Nat.mul_pos (prof a (pos a ha)).1
-      (qr _ (pq (rp' a ha))).pos)
+    exact div_pos mr (by simpa only [Nat.cast_mul] using mul_pos hp pr)
   have geom (a : ℕ) (ha : a ∈ A) :
       (u a:ℝ) ≤ T (key a) ∧
       Real.exp (L/13)*(U:ℝ) ≤ T (key a) ∧
