@@ -13555,8 +13555,21 @@
     "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
     "location": "§7, actual full-price rare-source exclusions",
     "statement": "theorem slow_eventual_actual_rare_full_price_exclusion\n    (C₀ K σ ε : ℝ) (c1 : 1 ≤ C₀) (kp : 0 < K)\n    (sp : 0 < σ) (ep : 0 < ε) :\n    ∀ᶠ x : ℝ in atTop, ∀ (s M R : ℕ) (A T E : Finset ℕ) (z : ℕ → ℝ),\n      let L := Real.log (M:ℝ)\n      let U := ⌊Real.exp (L/(Real.exp x)^3)⌋₊\n      let profile := slowActualProfile U\n      let core := slowActualLoad U z\n      let Q := (primesTo M).filter (fun p => U < p)\n      let P := Q.filter (fun p => 1/x^2 < z p)\n      let κ := 1/x^2\n      let k := ⌈2*x^2⌉₊\n      let P₀ := Real.exp (L*κ/4)\n      let η := 2*Real.exp (-(Real.exp x-1)/(4*(k:ℝ)))+\n        (⌊1/κ^2⌋₊+1 : ℕ)*(1/Real.exp x+1/P₀)\n      1 < M → U ≤ M → 2 ≤ U → 20 ≤ Real.log (U:ℝ) →\n      Real.exp x-1 ≤ 2*Real.log L →\n      (R:ℝ) ≤ C₀*Real.log x → reciprocalMass P ≤ C₀*Real.log x →\n      E ⊆ P → reciprocalMass E ≤ η →\n      (∀ q, 0 ≤ z q) → (∀ p ∈ primesTo M, 0 ≤ z p ∧ z p ≤ 1) →\n      T ⊆ A → A ⊆ window 0 M →\n      (∀ a ∈ T, let W := Q.filter (· ∣ a/profile a)\n        let S := P.filter (· ∣ a/profile a)\n        core (profile a) < 1 ∧\n        (∀ p ∈ primesTo M, U < p → ¬p^2 ∣ a) ∧\n        (W.card:ℝ) ≤ C₀*x ∧ S.card ≤ R ∧\n        U^4200 ≤ (W \\ S).prod id ∧ (W \\ S).prod id*S.prod id = a/profile a) →\n      (∑ b ∈ (window s M).filter (fun b => core (profile b) < 1),\n        max (slowActualLoad M z b-1) 0) ≤ K*(A.card:ℝ)*x →\n      let X := T.filter (fun a => let S := P.filter (· ∣ a/profile a)\n        (2+2*σ < core (profile a)+S.sum z ∧\n          ∃ p ∈ S, p ∈ E ∧ ∃ q ∈ S, q ∈ E ∧ p ≠ q) ∨\n        ∃ D ⊆ S \\ E, ∃ p ∈ D, ∃ e ∈ E, e ∈ S \\ D ∧\n          1+σ < core (profile a)+D.sum z ∧\n          (D.prod id)^2 ≤ (M/profile a/U^4200)*p)\n      (∑ a ∈ X, slowActualLoad M z a) ≤ ε*(A.card:ℝ)",
-    "dependencies": [],
-    "status": "PENDING CI"
+    "dependencies": [
+      "Erdos708.slowActualProfile_spec",
+      "Erdos708.slow_actual_profile_load",
+      "Erdos708.slow_actual_rare_source_count",
+      "Erdos708.slow_eventual_rare_boundary_error",
+      "Erdos708.slow_exact_profile_partition"
+    ],
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "352fa058bb3e495b1ad089414cb6814bd28aca14",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49871210682"
   },
   {
     "id": "Erdos708.slow_actual_large_rare_label",
@@ -13584,8 +13597,18 @@
     "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
     "location": "§8, actual large-rare class and hinge increment",
     "statement": "theorem slow_actual_large_rare_increment_payment\n    (A E G : Finset ℕ) (s M h U : ℕ) (ell c ξ T : ℝ) (z : ℕ → ℝ)\n    (hp : 0 < h) (hu : 4 ≤ U) (vl : 20 ≤ Real.log (U:ℝ))\n    (el : 21 ≤ ell) (cn : 0 ≤ c) (cu : c < 1) (xn : 0 ≤ ξ)\n    (zn : ∀ q, 0 ≤ z q)\n    (price : ∀ q ∈ primesTo M, 0 ≤ z q ∧ z q ≤ 1)\n    (es : E ⊆ primesTo M) (gs : G ⊆ primesTo M)\n    (rare : ∀ q ∈ E, U < q) (regular : ∀ q ∈ G, U < q)\n    (dis : Disjoint E G)\n    (smooth : ∀ q : ℕ, q.Prime → q ∣ h → q ∈ primesTo U)\n    (src : A ⊆ window 0 M)\n    (profile : ∀ a ∈ A, h ∣ a ∧ ∀ q ∈ primesTo U, ¬q ∣ a/h)\n    (single : ∀ a ∈ A, (E.filter (· ∣ a)).card ≤ 1)\n    (present : ∀ a ∈ A, ∃ e ∈ E, e ∣ a ∧\n      (M:ℝ)/h < (e:ℝ)^3*(U:ℝ)^2)\n    (over : ∀ a ∈ A, 2 < c+((E∪G).filter (· ∣ a)).sum z)\n    (reserve : ∀ a ∈ A, ((E∪G).filter (· ∣ a)).prod id ≤ M/h/U^4200)\n    (excluded : ∀ a ∈ A, ∀ p ∈ G.filter (· ∣ a),\n      (M/h/U^4200)*p < ((G.filter (· ∣ a)).prod id)^2)\n    (second : ∀ (p r : ℕ) (J : List ℕ), p ∈ G →\n      (∀ q ∈ J, q ∈ G ∧ q ≤ r) → 4 ≤ r → p*J.prod*r ≤ M →\n      z p+(J.map z).sum ≤ 1+ξ)\n    (tn : 0 ≤ T) (threshold : T^2 ≤ (M:ℝ)/h)\n    (sieve : Real.exp (200*ell*Real.log (U:ℝ)) ≤ T) :\n    let B := E.filter (fun e : ℕ => (M:ℝ)/h < (e:ℝ)^3*(U:ℝ)^2)\n    let Y := fun b : ℕ => c+((E∪G).filter (· ∣ b)).sum z\n    let Y₀ := fun b : ℕ => c+(((E\\B)∪G).filter (· ∣ b)).sum z\n    let I := (window s M).filter (fun b => h ∣ b ∧\n      ∀ q ∈ primesTo U, ¬q ∣ b/h)\n    let ε := 5*Real.exp (9/10)*Real.exp (-90*ell)\n    ε ≤ 1/2 →\n    (∑ a ∈ A, max (Y a-2) 0) ≤\n      (1+4*ε)*(∑ b ∈ I, (max (Y b-1) 0-max (Y₀ b-1) 0))+\n        ξ*(A.card:ℝ)",
-    "dependencies": [],
-    "status": "PENDING CI"
+    "dependencies": [
+      "Erdos708.slow_actual_large_rare_label",
+      "Erdos708.slow_large_rare_increment_payment"
+    ],
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "8253980e5613bc0a64b84b532072df805ef992eb",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49871624143"
   },
   {
     "id": "Erdos708.slow_actual_source_retention",
@@ -13593,6 +13616,15 @@
     "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
     "location": "§§2–3, actual full-price source exceptions and entropy budget",
     "statement": "theorem slow_actual_source_retention\n    (s M U : ℕ) (A : Finset ℕ) (z : ℕ → ℝ)\n    (mp : 0 < M) (up : 0 < U) (vl : 20 ≤ Real.log (U:ℝ))\n    (src : A ⊆ window 0 M) (half : 2*A.card ≤ M) (ne : A.Nonempty)\n    (price : ∀ p ∈ primesTo M, 0 ≤ z p ∧ z p ≤ 1)\n    (good : 0 ≤ objective A (window s M) (slowActualLoad M z)) :\n    let profile := slowActualProfile U\n    let Z := slowActualLoad M z\n    let D := A.filter (fun a => (profile a)^2 ≤ M ∧\n      ∀ p ∈ primesTo M, U < p → ¬p^2 ∣ a)\n    let L := Real.log (M:ℝ)/(2*Real.log (U:ℝ))\n    (∑ a ∈ A\\D, Z a) ≤\n      (M:ℝ)/U*(Real.exp 1*8+Real.log (U:ℝ)+1)+\n        (M:ℝ)*Real.exp (8*Real.exp 1-L)*(L+1) ∧\n    (∀ a ∈ D, (profile a)^2 ≤ M ∧\n      ∀ p ∈ primesTo M, U < p → ¬p^2 ∣ a) ∧\n    (∑ b ∈ window s M, max (Z b-1) 0) ≤\n      (A.card:ℝ)*(Real.exp 1*8+Real.log ((M:ℝ)/A.card))",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_actual_saturated_source_payment",
+    "lean_file": "Erdos708/SlowActualSaturation.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§3 (4), actual saturated-source profiles",
+    "statement": "theorem slow_actual_saturated_source_payment\n    (s M U : ℕ) (A D : Finset ℕ) (ell : ℝ) (z : ℕ → ℝ)\n    (src : A ⊆ window 0 M) (sub : D ⊆ A)\n    (half : 2*A.card ≤ M) (ne : A.Nonempty)\n    (hu : 2 ≤ U) (um : U ≤ M) (vl : 20 ≤ Real.log (U:ℝ)) (el : 21 ≤ ell)\n    (price : ∀ p ∈ primesTo M, 0 ≤ z p ∧ z p ≤ 1)\n    (sf : ∀ a ∈ D, ∀ p ∈ primesTo M, U < p → ¬p^2 ∣ a)\n    (long : ∀ a ∈ D,\n      Real.exp (200*ell*Real.log (U:ℝ))^2 ≤ (M:ℝ)/slowActualProfile U a)\n    (good : 0 ≤ objective A (window s M) (slowActualLoad M z)) :\n    let profile := slowActualProfile U\n    let core := slowActualLoad U z\n    let Z := slowActualLoad M z\n    let C := D.filter (fun a => 1 ≤ core (profile a))\n    let J := (window s M).filter (fun b => 1 ≤ core (profile b))\n    (∑ a ∈ C, Z a) - (∑ b ∈ J, max (Z b-1) 0) ≤\n      2*(C.card:ℝ) + 4*(5*Real.exp (9/10)*Real.exp (-90*ell))*\n        ((A.card:ℝ)*(Real.exp 1*8+Real.log ((M:ℝ)/A.card)))",
     "dependencies": [],
     "status": "PENDING CI"
   }
