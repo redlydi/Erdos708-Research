@@ -14539,5 +14539,158 @@
     "statement": "theorem slow_actual_inverse_residual_mass (M U : ℕ) (D : Finset ℕ) (z : ℕ → ℝ)\n    (src : D ⊆ window 0 M)\n    (price : ∀ p ∈ primesTo M, 0 ≤ z p ∧ z p ≤ 1) :\n    let P := (primesTo M).filter (fun p => U < p ∧ 0 < z p)\n    let R := fun a => P.filter (· ∣ a)\n    let q := fun a => ((R a).erase ((R a).sup id)).sup id\n    (∑ a ∈ D, if 2 ≤ (R a).card then max ((R a).sum z-z (q a)-1) 0 else 0) ≤\n      (M:ℝ)*(∑ p ∈ (primesTo M).filter (fun p => U < p ∧ p^3 ≤ M), z p/p)",
     "dependencies": [],
     "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.mem_cappedActualAtoms",
+    "lean_file": "Erdos708/CappedActualAtoms.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§§2,4,7,9, actual full atoms and pointwise resources",
+    "statement": "theorem mem_cappedActualAtoms (M b : ℕ) (u : ℕ × ℕ) :\n    u ∈ cappedActualAtoms M b ↔\n      u.1 ∈ primesTo M ∧ 0 < u.2 ∧ b.factorization u.1 = u.2",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_actual_atom_load",
+    "lean_file": "Erdos708/CappedActualAtoms.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§§2,4,7,9, actual full atoms and pointwise resources",
+    "statement": "theorem capped_actual_atom_load (M b : ℕ) (z : ℕ → ℝ) :\n    (cappedActualAtoms M b).sum (cappedActualAtomPrice z) =\n      cappedActualLoad M z b",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_actual_atom_price_nonneg",
+    "lean_file": "Erdos708/CappedActualAtoms.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§§2,4,7,9, actual full atoms and pointwise resources",
+    "statement": "theorem capped_actual_atom_price_nonneg (M b : ℕ) (z : ℕ → ℝ)\n    (price : ∀ p ∈ primesTo M, 0 ≤ z p) :\n    ∀ u ∈ cappedActualAtoms M b, 0 ≤ cappedActualAtomPrice z u",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_actual_exact_root_load",
+    "lean_file": "Erdos708/CappedActualAtoms.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§§2,4,7,9, actual full atoms and pointwise resources",
+    "statement": "theorem capped_actual_exact_root_load (M b : ℕ) (z : ℕ → ℝ)\n    (D : Finset (ℕ × ℕ))\n    (price : ∀ p ∈ primesTo M, 0 ≤ z p)\n    (exactRoots : ∀ u ∈ D,\n      u.1 ∈ primesTo M ∧ 0 < u.2 ∧ b.factorization u.1 = u.2) :\n    Set.InjOn Prod.fst (↑D : Set (ℕ × ℕ)) ∧\n      D.sum (cappedActualAtomPrice z) ≤ cappedActualLoad M z b",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_actual_incompatible_banks",
+    "lean_file": "Erdos708/CappedActualAtoms.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§§2,4,7,9, actual full atoms and pointwise resources",
+    "statement": "theorem capped_actual_incompatible_banks (I : Finset ℕ) (p j k : ℕ)\n    (different : j ≠ k) :\n    Disjoint (I.filter (fun b => b.factorization p = j))\n      (I.filter (fun b => b.factorization p = k))",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_actual_small_atoms",
+    "lean_file": "Erdos708/CappedActualAtoms.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§§2,4,7,9, actual full atoms and pointwise resources",
+    "statement": "theorem capped_actual_small_atoms (M U b : ℕ) (um : U ≤ M) :\n    cappedActualSmallAtoms M U b = cappedActualAtoms U b",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_actual_profile_small_load",
+    "lean_file": "Erdos708/CappedActualAtoms.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§§2,4,7,9, actual full atoms and pointwise resources",
+    "statement": "theorem capped_actual_profile_small_load (M U b h : ℕ) (z : ℕ → ℝ)\n    (um : U ≤ M) (bp : 0 < b) (hd : h ∣ b)\n    (clean : ∀ p ∈ primesTo U, ¬p ∣ b/h) :\n    (cappedActualSmallAtoms M U b).sum (cappedActualAtomPrice z) =\n      cappedActualLoad U z h",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_actual_small_external_load",
+    "lean_file": "Erdos708/CappedActualAtoms.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§§2,4,7,9, actual full atoms and pointwise resources",
+    "statement": "theorem capped_actual_small_external_load (M U b : ℕ) (z : ℕ → ℝ) :\n    cappedActualLoad M z b =\n      (cappedActualSmallAtoms M U b).sum (cappedActualAtomPrice z)+\n        (cappedActualExternalAtoms M U b).sum (cappedActualAtomPrice z)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_actual_significant_load_le",
+    "lean_file": "Erdos708/CappedActualAtoms.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§§2,4,7,9, actual full atoms and pointwise resources",
+    "statement": "theorem capped_actual_significant_load_le (M U b : ℕ) (κ : ℝ) (z : ℕ → ℝ)\n    (price : ∀ p ∈ primesTo M, 0 ≤ z p) :\n    let Y := (cappedActualSmallAtoms M U b).sum (cappedActualAtomPrice z)+\n      (cappedActualSignificantAtoms M U b κ z).sum (cappedActualAtomPrice z)\n    Y ≤ cappedActualLoad M z b ∧\n      max (Y-1) 0 ≤ max (cappedActualLoad M z b-1) 0",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_actual_insignificant_loss",
+    "lean_file": "Erdos708/CappedActualAtoms.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§§2,4,7,9, actual full atoms and pointwise resources",
+    "statement": "theorem capped_actual_insignificant_loss (M U b : ℕ) (κ : ℝ) (z : ℕ → ℝ)\n    (kn : 0 ≤ κ) :\n    cappedActualLoad M z b -\n      ((cappedActualSmallAtoms M U b).sum (cappedActualAtomPrice z) +\n        (cappedActualSignificantAtoms M U b κ z).sum (cappedActualAtomPrice z)) ≤\n      κ*((cappedActualExternalAtoms M U b).card:ℝ)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_actual_marker_spec",
+    "lean_file": "Erdos708/CappedActualAtoms.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§§2,4,7,9, actual full atoms and pointwise resources",
+    "statement": "theorem capped_actual_marker_spec (M b : ℕ) (u : ℕ × ℕ)\n    (bp : 0 < b) (hu : u ∈ cappedActualAtoms M b) :\n    cappedActualMarker u ∣ b ∧\n      cappedActualMarker u ≤ cappedActualAtomValue u",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_actual_marker_excludes_rare",
+    "lean_file": "Erdos708/CappedActualAtoms.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§§2,4,7,9, actual full atoms and pointwise resources",
+    "statement": "theorem capped_actual_marker_excludes_rare (M b K : ℕ) (E D : Finset ℕ)\n    (bp : 0 < b)\n    (banFirst : ∀ p ∈ E, p ∉ D → p ≤ K → ¬p ∣ b)\n    (banSquare : ∀ p ∈ primesTo M, p ∉ D → p^2 ≤ K → ¬p^2 ∣ b) :\n    ∀ u ∈ cappedActualAtoms M b, u.1 ∉ D →\n      (u.1 ∈ E ∨ u.2 ≠ 1) → K < cappedActualAtomValue u",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_actual_large_rare_resource",
+    "lean_file": "Erdos708/CappedActualAtoms.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§§2,4,7,9, actual full atoms and pointwise resources",
+    "statement": "theorem capped_actual_large_rare_resource (M U b : ℕ) (κ T : ℝ)\n    (z : ℕ → ℝ) (E : Finset ℕ)\n    (price : ∀ p ∈ primesTo M, 0 ≤ z p) :\n    let S := cappedActualSignificantAtoms M U b κ z\n    let B := S.filter (fun u => (u.1 ∈ E ∨ u.2 ≠ 1) ∧\n      T < (cappedActualAtomValue u:ℝ))\n    let c := (cappedActualSmallAtoms M U b).sum (cappedActualAtomPrice z)\n    let Y := c+S.sum (cappedActualAtomPrice z)\n    let Y₀ := c+(S\\B).sum (cappedActualAtomPrice z)\n    c ≤ 1 →\n    (∑ u ∈ B, max (c+cappedActualAtomPrice z u-1) 0) ≤\n      max (Y-1) 0-max (Y₀-1) 0",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_actual_unsaturated_resource",
+    "lean_file": "Erdos708/CappedActualAtoms.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§§2,4,7,9, actual full atoms and pointwise resources",
+    "statement": "theorem capped_actual_unsaturated_resource (M U b : ℕ) (κ T : ℝ)\n    (z : ℕ → ℝ) (E : Finset ℕ)\n    (price : ∀ p ∈ primesTo M, 0 ≤ z p) :\n    let S := cappedActualSignificantAtoms M U b κ z\n    let B := S.filter (fun u => (u.1 ∈ E ∨ u.2 ≠ 1) ∧\n      T < (cappedActualAtomValue u:ℝ))\n    let R := S.filter (fun u => u.1 ∉ E ∧ u.2=1)\n    let c := (cappedActualSmallAtoms M U b).sum (cappedActualAtomPrice z)\n    let Y₀ := c+(S\\B).sum (cappedActualAtomPrice z)\n    (c ≤ 1 → (∑ u ∈ R, max (c+cappedActualAtomPrice z u-1) 0) ≤\n      max (Y₀-1) 0) ∧\n    (∀ e ∈ S\\B, (e.1 ∈ E ∨ e.2 ≠ 1) →\n      let c' := c+cappedActualAtomPrice z e\n      c' ≤ 1 → (∑ u ∈ R, max (c'+cappedActualAtomPrice z u-1) 0) ≤\n        max (Y₀-1) 0)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_actual_exact_bank_valuation",
+    "lean_file": "Erdos708/CappedActualPredecessor.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§4 (6),(7), actual exact-bank bounds and multiplicities",
+    "statement": "theorem capped_actual_exact_bank_valuation (s M k U b p : ℕ)\n    (kp : 0 < k) (pp : p.Prime) (pk : p ∣ k)\n    (hb : b ∈ cappedActualExactBank s M k U) :\n    b.factorization p = k.factorization p",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_actual_exact_bank_bounds",
+    "lean_file": "Erdos708/CappedActualPredecessor.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§4 (6),(7), actual exact-bank bounds and multiplicities",
+    "statement": "theorem capped_actual_exact_bank_bounds (s M k U : ℕ) (ell : ℝ)\n    (kp : 0 < k) (hu : 2 ≤ U) (vl : 20 ≤ Real.log (U:ℝ))\n    (el : 21 ≤ ell)\n    (length : Real.exp (200*ell*Real.log (U:ℝ)) ≤ (M:ℝ)/k) :\n    let H := (M:ℝ)/k\n    let V := ∏ p ∈ primesTo U, (1-1/(p:ℝ))\n    let α := 5*Real.exp (9/10)*Real.exp (-90*ell)\n    let Q := k.primeFactors\\primesTo U\n    let cost := (H+1)*(∑ p ∈ Q, 1/(p:ℝ))+(Q.card:ℝ)\n    (1-α)*(H*V)-cost ≤ ((cappedActualExactBank s M k U).card:ℝ) ∧\n      ((cappedActualExactBank s M k U).card:ℝ) ≤ (1+α)*(H*V)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_actual_source_bank_comparison",
+    "lean_file": "Erdos708/CappedActualPredecessor.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§4 (6),(7), actual exact-bank bounds and multiplicities",
+    "statement": "theorem capped_actual_source_bank_comparison\n    (A : Finset ℕ) (s M k U : ℕ) (ell : ℝ)\n    (kp : 0 < k) (hu : 2 ≤ U) (vl : 20 ≤ Real.log (U:ℝ))\n    (el : 21 ≤ ell)\n    (length : Real.exp (200*ell*Real.log (U:ℝ)) ≤ (M:ℝ)/k)\n    (src : A ⊆ window 0 M)\n    (assigned : ∀ a ∈ A, k ∣ a ∧ k.Coprime (a/k) ∧\n      ∀ p ∈ primesTo U, ¬p ∣ a/k) :\n    let H := (M:ℝ)/k\n    let V := ∏ p ∈ primesTo U, (1-1/(p:ℝ))\n    let α := 5*Real.exp (9/10)*Real.exp (-90*ell)\n    let Q := k.primeFactors\\primesTo U\n    (A.card:ℝ) ≤ ((cappedActualExactBank s M k U).card:ℝ) +\n      2*α*(H*V)+(H+1)*(∑ p ∈ Q, 1/(p:ℝ))+(Q.card:ℝ)",
+    "dependencies": [],
+    "status": "PENDING CI"
   }
 ]
