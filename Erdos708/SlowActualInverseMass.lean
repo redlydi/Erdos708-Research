@@ -65,7 +65,8 @@ theorem slow_actual_inverse_residual_mass (M U : ℕ) (D : Finset ℕ) (z : ℕ 
             ⟨(mem_filter.mp (ps p hs).1).2,(ps p hs).2.2.2,ap.ne'⟩
         exact (prod_dvd_prod_of_subset S a.primeFactors id incl).trans
           (by simpa using Nat.prod_primeFactors_dvd a)
-      have fit : S.prod id ≤ M := (Nat.le_of_dvd ap div).trans (mem_Ioc.mp (src ad)).2
+      have aM : a ≤ M := by simpa only [zero_add] using (mem_Ioc.mp (src ad)).2
+      have fit : S.prod id ≤ M := (Nat.le_of_dvd ap div).trans aM
       have vp : 0 < V.prod id := prod_pos (fun p hp =>
         (mem_filter.mp (ps p (vs hp)).1).2.pos)
       have prodEq : S.prod id = p₁*p₂*V.prod id := by
