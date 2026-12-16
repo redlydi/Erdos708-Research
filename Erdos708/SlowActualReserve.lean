@@ -579,5 +579,22 @@ theorem slow_eventual_actual_low_rank_full_price_reserve
     _ ≤ (H*(A.card:ℝ))*(ε/H) := mul_le_mul_of_nonneg_left err (by positivity)
     _ = ε*(A.card:ℝ) := by field_simp [hp.ne'] <;> ring
 
+/-- §3: the actual floored small-prime cutoff satisfies all source sieve
+scales uniformly in the original deficit range. -/
+theorem slow_eventual_actual_source_cutoff :
+    ∀ᶠ x : ℝ in atTop, ∀ M : ℕ, 1 < M →
+      Real.exp x-1 ≤ 2*Real.log (Real.log (M:ℝ)) →
+      let U := ⌊Real.exp (Real.log (M:ℝ)/(Real.exp x)^3)⌋₊
+      U ≤ M ∧ 2 ≤ U ∧ 20 ≤ Real.log (U:ℝ) := by
+  filter_upwards [slow_eventual_actual_reserve_scales 1 le_rfl,
+    eventually_ge_atTop (Real.exp 1)] with x scales xe
+  intro M mp range U
+  have logx : 1 ≤ Real.log x := by
+    have h := Real.log_le_log (Real.exp_pos 1) xe
+    simpa only [Real.log_exp] using h
+  obtain ⟨um,hu,ul,_,_⟩ := scales M 1 mp range (by decide)
+    (by simpa only [Nat.cast_one,one_mul] using logx)
+  exact ⟨um,hu,ul⟩
+
 end
 end Erdos708

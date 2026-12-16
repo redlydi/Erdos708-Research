@@ -56,7 +56,7 @@ theorem slow_actual_retained_external_data (M a : ℕ) (x : ℝ) (z : ℕ → �
   have Lp : 0 < Real.log (M:ℝ) := Real.log_pos (by exact_mod_cast mp)
   have Bp : 0 < B := Real.exp_pos _
   have rank : (W.card:ℝ) ≤ B^3 := by
-    have scaled := (le_div_iff₀ (pow_pos Bp 3)).mp
+    have scaled := (div_le_iff₀ (pow_pos Bp 3)).mp
       (show (W.card:ℝ)*Real.log (M:ℝ)/B^3 ≤ Real.log (M:ℝ) by
         simpa only [mul_div_assoc] using count)
     exact (mul_le_mul_right Lp).mp (by simpa only [mul_comm] using scaled)
