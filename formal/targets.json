@@ -507,7 +507,15 @@
       "Erdos708.joint_actual_reciprocal_cutoff",
       "Erdos708.joint_actual_reciprocal_square_limit",
       "Erdos708.joint_actual_independent_laplace_limit",
-      "Erdos708.joint_actual_lower_hinge_transfer"
+      "Erdos708.joint_actual_lower_hinge_transfer",
+      "Erdos708.joint_actual_bernoulli_probability",
+      "Erdos708.joint_actual_independent_exponential_bound",
+      "Erdos708.joint_actual_independent_hinge_tail",
+      "Erdos708.joint_actual_independent_threshold_lipschitz",
+      "Erdos708.joint_actual_delta_threshold_lipschitz",
+      "Erdos708.joint_actual_log_feasible",
+      "Erdos708.joint_actual_feasible_rank",
+      "Erdos708.joint_actual_inverse_by_rank"
     ],
     "next_goal": "Construct marked subsequential limits and factorial weak convergence, identify the marked Poisson law, formalize the ABT spacing/common-marking coupling and hinge convergence, then finish the uniformity contradiction. Actual band and finite hinge candidates do not establish this original theorem.",
     "required_inputs": [
@@ -516,7 +524,7 @@
     ],
     "commit": "35527b5d6cd568d32197fbaac8256556d3d38015",
     "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49336562059/job/151819888620",
-    "scope": " Scoped CI #1121 at audited merge a26a0bc317464468fab0ca9dc7df7c25a92184d0 (branch d57da4d) audits exact unchanged actual applications with complete module and allowed-principle comparisons; original main status remains partial."
+    "scope": " Scoped CI #1121 at audited merge a26a0bc317464468fab0ca9dc7df7c25a92184d0 (branch d57da4d) audits exact unchanged actual applications with complete module and allowed-principle comparisons; original main status remains partial. Scoped CI #1127 at audited merge 741a06a6300a5f2550a7d37d74b89d366623c96c verifies finite independent hinge tails and threshold continuity, exact log-product feasibility and the actual finite rank expansion. Complete recursive import closure, pinned dependencies, exact statements and allowed principles match; marked extraction and factorial/coupling applications remain pending."
   },
   {
     "id": "global-minimax",

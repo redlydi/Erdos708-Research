@@ -1235,9 +1235,17 @@
       "Erdos708.joint_actual_prime_band_mass_limit",
       "Erdos708.joint_actual_reciprocal_square_limit",
       "Erdos708.joint_actual_independent_laplace_limit",
-      "Erdos708.joint_actual_lower_hinge_transfer"
+      "Erdos708.joint_actual_lower_hinge_transfer",
+      "Erdos708.joint_actual_bernoulli_probability",
+      "Erdos708.joint_actual_independent_exponential_bound",
+      "Erdos708.joint_actual_independent_hinge_tail",
+      "Erdos708.joint_actual_independent_threshold_lipschitz",
+      "Erdos708.joint_actual_delta_threshold_lipschitz",
+      "Erdos708.joint_actual_log_feasible",
+      "Erdos708.joint_actual_feasible_rank",
+      "Erdos708.joint_actual_inverse_by_rank"
     ],
-    "limitations": "The finite marked independent Laplace product, exponential-moment and hinge-tail inequalities are checked. Scoped CI #1121 also audits actual closed prime-band mass limits, small reciprocal atoms, the Laplace application conditional on marked intensity convergence and arithmetic lower-hinge transfer. Marked compactness/extraction, factorial weak limits including diagonal and boundary control, marked Poisson identification, ABT spacing, common marking, hinge convergence and final uniformity remain. The original Theorem 1 is not complete."
+    "limitations": "The finite marked independent Laplace product, exponential-moment and hinge-tail inequalities are checked. Scoped CI #1121 also audits actual closed prime-band mass limits, small reciprocal atoms, the Laplace application conditional on marked intensity convergence and arithmetic lower-hinge transfer. Marked compactness/extraction, factorial weak limits including diagonal and boundary control, marked Poisson identification, ABT spacing, common marking, hinge convergence and final uniformity remain. The original Theorem 1 is not complete. Scoped CI #1127 verifies actual finite hinge tails, threshold continuity, log-product feasibility and rank expansion after exact module/import/dependency/allowed-principle comparison. Marked compactness and central factorial/coupling limits remain unverified."
   },
   {
     "id": "erdos708-stage4-joint-threshold-duality-3",
