@@ -102,7 +102,7 @@ theorem slow_actual_profile_load (M U a : ℕ) (P : Finset ℕ) (z : ℕ → ℝ
     have val := data.2 (fun p hp => sf p (mem_filter.mp hp).1 (mem_filter.mp hp).2)
     simpa only [slowActualLoad, cappedLoad, split, ← sum_filter, eq] using val
 
-set_option maxHeartbeats 3000000 in
+set_option maxHeartbeats 300000 in
 /-- §6: finite count-to-full-price application, with the exception defined
 by actual total external rank.  The source overload, squarefreeness and
 profile bounds are the retained-source conditions of §§3,5. -/
@@ -380,7 +380,7 @@ private theorem slow_eventual_actual_reserve_scales (A : ℝ) (a1 : 1 ≤ A) :
   · apply (le_div_iff₀ (show 0 < 12*((R+4200:ℕ):ℝ) by positivity)).mpr
     nlinarith only [big,rr]
 
-set_option maxHeartbeats 3000000 in
+set_option maxHeartbeats 300000 in
 /-- §6, final two paragraphs and (9), applied to the actual retained
 source.  All quantitative inputs here are the preceding §5 source and
 penalty budgets: total rank O(x), significant rank O(log x), the two
