@@ -37,7 +37,7 @@ theorem slow_actual_retained_external_data (M a : ℕ) (x : ℝ) (z : ℕ → �
     have est : W.prod id ≤ M := by
       rw [factor]
       exact (Nat.div_le_self _ _).trans am
-    exact_mod_cast est
+    simpa only [Nat.cast_prod,id_eq] using (Nat.cast_le (α:=ℝ)).mpr est
   have pos (p : ℕ) (pw : p ∈ W) : (0:ℝ) < p := by exact_mod_cast (pr p pw).pos
   have logs := Real.log_le_log (prod_pos pos) bound
   rw [Real.log_prod W (fun p : ℕ => (p:ℝ)) (fun p pw => (pos p pw).ne')] at logs
