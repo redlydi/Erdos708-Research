@@ -1216,10 +1216,10 @@ theorem slow_boundary_actual_large_label
     (cu : c < 1) (ze : z e ≤ 1) (over : 2 < c+z e+D.sum z)
     (div : h*e*D.prod id ∣ a)
     (reserve : (U:ℝ)^2 ≤ R)
-    (space : (e:ℝ)*(D.prod id:ℝ)*R ≤ (M:ℝ)/h)
+    (space : (e:ℝ)*((D.prod id:ℕ):ℝ)*R ≤ (M:ℝ)/h)
     (large : (M:ℝ)/h < (e:ℝ)^3*(U:ℝ)^2)
     (excluded : ∀ p ∈ D,
-      ((M:ℝ)/h)*(p:ℝ) < (D.prod id:ℝ)^2*R)
+      ((M:ℝ)/h)*(p:ℝ) < ((D.prod id:ℕ):ℝ)^2*R)
     (threshold : T^2 ≤ (M:ℝ)/h)
     (second : ∀ (p r : ℕ) (J : List ℕ), p ∈ G →
       (∀ q ∈ J, q ∈ G ∧ q ≤ r) → p*J.prod*r ≤ M →

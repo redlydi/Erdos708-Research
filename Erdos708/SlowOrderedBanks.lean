@@ -609,9 +609,9 @@ theorem slow_low_rank_source_anchor
     E,(sdiff_subset : E ⊆ W).trans (filter_subset _ _),
     (card_le_card (sdiff_subset : E ⊆ W)).trans rank,cofactor⟩
 
+set_option maxHeartbeats 3000000 in
 /-- §6 (9): choose the actual saturated bounded anchors, form the exact
 cofactor fibres, instantiate the ordered banks, and pay the actual low-rank source count. -/
-set_option maxHeartbeats 3000000 in
 theorem slow_actual_low_rank_source_count :
     ∃ C : ℝ, 0 < C ∧ ∀ (s M U R r : ℕ) (x σ θ : ℝ)
       (P Q A : Finset ℕ) (z core : ℕ → ℝ) (profile : ℕ → ℕ),
@@ -701,7 +701,8 @@ theorem slow_actual_low_rank_source_count :
     have hp : (0:ℝ) < profile a := by exact_mod_cast (prof a (pos a ha)).1
     have pr : (0:ℝ) < root a := by exact_mod_cast (qr _ (pq (rp' a ha))).pos
     have mr : (0:ℝ) < M := by exact_mod_cast (show 0 < M by omega)
-    positivity
+    exact div_pos mr (by exact_mod_cast Nat.mul_pos (prof a (pos a ha)).1
+      (qr _ (pq (rp' a ha))).pos)
   have geom (a : ℕ) (ha : a ∈ A) :
       (u a:ℝ) ≤ T (key a) ∧
       Real.exp (L/13)*(U:ℝ) ≤ T (key a) ∧
@@ -736,10 +737,8 @@ theorem slow_actual_low_rank_source_count :
         _ = (((anchor a).prod id:ℕ):ℝ)^2 := by rw [eqR]; ring
         _ ≤ ((M:ℝ)/profile a)*(root a:ℝ) := sq'
         _ = _ := by rw [← te]; ring
-    have ub : (u a:ℝ) ≤ T (key a) := by
-      by_contra! h
-      have hh := mul_pos (sub_pos.mpr h) (add_pos ur (tpos a ha))
-      nlinarith only [sqU,hh]
+    have ub : (u a:ℝ) ≤ T (key a) :=
+      (sq_le_sq₀ ur.le (tpos a ha).le).mp sqU
     have scale := slow_low_rank_quotient_scales M (profile a) U (root a) ((anchor a).prod id)
       x (T (key a)) mp hp (by omega) pr pd' (bad a ha).1 x31 (tpos a ha)
       upper cub (tsq a ha)
