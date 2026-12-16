@@ -1,5 +1,6 @@
 import Erdos708.SlowActualInverseMass
 import Erdos708.SlowActualSaturation
+import Erdos708.SlowBoundaryPayment
 import Erdos708.CoverageCompletion
 
 namespace Erdos708
@@ -165,7 +166,8 @@ theorem slow_actual_inverse_unsaturated_banks
       have prod : h*(1*q a) ∣ a := by
         rw [one_mul,← rowEq a ab]
         have d := Nat.mul_dvd_mul_left (profile a) div
-        simpa only [Nat.mul_div_cancel' prof.2.1] using d
+        have profileDiv : profile a ∣ a := prof.2.1
+        rwa [Nat.mul_div_cancel' profileDiv] at d
       exact ⟨mem_image.mpr ⟨a,ab,rfl⟩,prod,by
         rw [← rowEq a ab]
         exact prof.2.2.2⟩
@@ -211,7 +213,10 @@ theorem slow_actual_inverse_unsaturated_banks
         have aM : a ≤ M := by simpa only [zero_add] using (mem_Ioc.mp (src (bD ab))).2
         simpa only [mul_one] using scaled.trans aM
       have longh : Real.exp (200*ell*Real.log (U:ℝ))^2 ≤ (M:ℝ)/↑(h*1) := by
-        simpa only [rowEq a ab,mul_one] using long a (bD ab)
+        have la : Real.exp (200*ell*Real.log (U:ℝ))^2 ≤ (M:ℝ)/↑(profile a) :=
+          long a (bD ab)
+        rw [rowEq a ab] at la
+        simpa only [mul_one] using la
       exact (slow_boundary_second_label_quotient M h 1 (q a)
         (data h hh).1 (by decide) (pr _ (qspec _ (mem_image.mpr ⟨a,ab,rfl⟩))).pos
         fit (Real.exp_pos _).le longh).2
@@ -363,7 +368,9 @@ theorem slow_actual_inverse_global
       (mul_nonneg (price p pm).1 (Nat.cast_nonneg _)) zero_le_one)
   have restored := objective_le_objective_add_deleted A D (window s M) Z nonneg
   unfold objective at restored ⊢
-  rw [← sourceSplit,sum_union sourceDis] at restored
+  have sumD : (∑ a ∈ D, Z a) = (∑ a ∈ S, Z a)+(∑ a ∈ T, Z a) := by
+    rw [← sourceSplit,sum_union sourceDis]
+  rw [sumD] at restored
   change _ ≤ 2*(A.card:ℝ)+residual+8*ε*budget+loss
   linarith only [restored,deleted,sat,unsat,target,error,rows,countPrice]
 

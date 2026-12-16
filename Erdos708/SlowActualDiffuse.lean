@@ -166,7 +166,7 @@ private theorem fg_layer_mean (s M p K : ℕ) (pp : p.Prime)
     dsimp only [d]
     ring
   rw [ident]
-  refine (abs_sum_le_sum_abs _ _).trans ((sum_le_sum ?_).trans ?_)
+  refine (abs_sum_le_sum_abs _ _).trans ((sum_le_sum (g := d) ?_).trans ?_)
   · intro j _
     rw [abs_mul,abs_of_nonneg (dn j)]
     have h := selberg_window_floor_error s M (p^(j+1)) (pow_pos pp.pos _)
@@ -429,6 +429,8 @@ private theorem fg_retained_l1 (s M T : ℕ) (β : ℝ) (z : ℕ → ℝ)
         have diag := fg_diagonal_model p (K p) (pp p hp) (z p) β
           (price p (sub hp)).1 (mem_filter.mp hp).2
         have d := mul_le_mul_of_nonneg_left diag mr.le
+        have paid : (M:ℝ)*(6*β*z p/(p:ℝ)) = 6*β*M*(z p/(p:ℝ)) := by ring
+        rw [paid] at d
         rw [if_pos rfl]
         change (∑ b ∈ window s M, X p b*X p b) ≤ _
         have extra : 0 ≤ (M:ℝ)*u p*u p := by
@@ -691,10 +693,9 @@ theorem slow_actual_diffuse_light_finite (A : Finset ℕ) (s M T : ℕ)
         (slowDiffuseLight M β z b-slowDiffuseRetained T β z b)
       rw [abs_of_nonneg (point b)] at h
       convert h using 1 <;> congr 1 <;> ring
-    have h := (sum_le_sum each).trans (by
-      rw [sum_add_distrib]
-      exact add_le_add (retained v).2.2 (discarded v).2)
-    exact h.trans_eq (by unfold slowDiffuseError; ring)
+    have h := add_le_add (retained v).2.2 (discarded v).2
+    rw [← sum_add_distrib] at h
+    exact ((sum_le_sum each).trans h).trans_eq (by unfold slowDiffuseError; ring)
   exact ⟨(retained 0).1,by nlinarith only [one 0,one s]⟩
 
 private theorem fg_cutoff_tendsto :
@@ -769,6 +770,7 @@ private theorem fg_error_eventually (β η : ℝ) (bp : 0 < β) (bu : β ≤ 1) 
     exact a.trans ((pow_le_pow_left₀ (by positivity) b 8).trans_eq (by ring))
   have logupper := Real.log_le_log mr powerupper
   rw [Real.log_pow] at logupper
+  norm_num at logupper
   have band : (10+Real.log (M:ℝ)-Real.log (T M:ℝ))/Real.log (T M:ℝ) ≤ 25 := by
     apply (div_le_iff₀ (by linarith : 0 < Real.log (T M:ℝ))).mpr
     linarith only [logupper,logone]

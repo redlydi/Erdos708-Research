@@ -15012,7 +15012,14 @@
     "location": "§9, actual source classes and target resources",
     "statement": "theorem capped_actual_first_rare_spec (M U b : ℕ) (κ T : ℝ)\n    (z : ℕ → ℝ) (E : Finset ℕ) :\n    match cappedAssemblyFirstRare M U b κ T z E with\n    | none => cappedAssemblySmallRareAtoms M U b κ T z E = ∅\n    | some e => e ∈ cappedAssemblySmallRareAtoms M U b κ T z E ∧\n        ∀ f ∈ cappedAssemblySmallRareAtoms M U b κ T z E,\n          cappedActualAtomValue e ≤ cappedActualAtomValue f",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "bd71868df150d0dcf33d946e231cc0332f2659d4",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49897965101"
   },
   {
     "id": "Erdos708.capped_actual_first_rare_bank",
@@ -15020,8 +15027,19 @@
     "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
     "location": "§9, actual source classes and target resources",
     "statement": "theorem capped_actual_first_rare_bank (M U b : ℕ) (κ T : ℝ)\n    (z : ℕ → ℝ) (E Q : Finset ℕ) (e : ℕ × ℕ) (bp : 0 < b)\n    (he : e ∈ cappedAssemblySmallRareAtoms M U b κ T z E)\n    (regular : ∀ q ∈ Q, q ∉ E ∧ b.factorization q=1)\n    (banFirst : ∀ p ∈ E, p ∉ insert e.1 Q →\n      p ≤ cappedActualAtomValue e → ¬p ∣ b)\n    (banSquare : ∀ p ∈ primesTo M, p ∉ insert e.1 Q →\n      p^2 ≤ cappedActualAtomValue e → ¬p^2 ∣ b) :\n    cappedAssemblyFirstRare M U b κ T z E=some e",
-    "dependencies": [],
-    "status": "PENDING CI"
+    "dependencies": [
+      "Erdos708.capped_actual_first_rare_spec",
+      "Erdos708.capped_actual_marker_excludes_rare",
+      "Erdos708.mem_cappedActualAtoms"
+    ],
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "bd71868df150d0dcf33d946e231cc0332f2659d4",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49897965101"
   },
   {
     "id": "Erdos708.capped_actual_first_rare_partition",
@@ -15029,8 +15047,17 @@
     "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
     "location": "§9, actual source classes and target resources",
     "statement": "theorem capped_actual_first_rare_partition (I : Finset ℕ) (M U : ℕ)\n    (κ T : ℝ) (z : ℕ → ℝ) (E : Finset ℕ) :\n    let label := fun b => cappedAssemblyFirstRare M U b κ T z E\n    let F := insert none\n      ((I.biUnion (fun b => cappedAssemblySmallRareAtoms M U b κ T z E)).image some)\n    let B := fun e => I.filter (fun b => label b=e)\n    Set.PairwiseDisjoint (↑F : Set (Option (ℕ × ℕ))) B ∧ F.biUnion B=I",
-    "dependencies": [],
-    "status": "PENDING CI"
+    "dependencies": [
+      "Erdos708.capped_actual_first_rare_spec"
+    ],
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "bd71868df150d0dcf33d946e231cc0332f2659d4",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49897965101"
   },
   {
     "id": "Erdos708.capped_actual_source_small_rare_load",
@@ -15038,8 +15065,17 @@
     "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
     "location": "§9, actual source classes and target resources",
     "statement": "theorem capped_actual_source_small_rare_load (M U a : ℕ) (κ T : ℝ)\n    (z : ℕ → ℝ) (E : Finset ℕ)\n    (one : ((cappedActualSignificantAtoms M U a κ z).filter\n      (fun u => u.1 ∈ E ∨ u.2 ≠ 1)).card ≤ 1)\n    (noLarge : cappedAssemblyLargeRareAtoms M U a κ T z E = ∅) :\n    (cappedActualSignificantAtoms M U a κ z).sum (cappedActualAtomPrice z) =\n      cappedAssemblyRarePrice z (cappedAssemblyFirstRare M U a κ T z E)+\n        ((cappedActualSignificantAtoms M U a κ z).filter\n          (fun u => u.1 ∉ E ∧ u.2=1)).sum (cappedActualAtomPrice z)",
-    "dependencies": [],
-    "status": "PENDING CI"
+    "dependencies": [
+      "Erdos708.capped_actual_first_rare_spec"
+    ],
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "bd71868df150d0dcf33d946e231cc0332f2659d4",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49897965101"
   },
   {
     "id": "Erdos708.capped_actual_three_source_classes",
@@ -15048,7 +15084,14 @@
     "location": "§9, actual source classes and target resources",
     "statement": "theorem capped_actual_three_source_classes (A : Finset ℕ) (M U h : ℕ)\n    (κ : ℝ) (z : ℕ → ℝ) (E : Finset ℕ) :\n    let T := Real.exp (Real.log ((M:ℝ)/h)/3)\n    let c := cappedActualLoad U z h\n    let Y := fun a => c+\n      (cappedActualSignificantAtoms M U a κ z).sum (cappedActualAtomPrice z)\n    let expanded := fun a => c+\n      cappedAssemblyRarePrice z (cappedAssemblyFirstRare M U a κ T z E)\n    let L := A.filter (fun a => (cappedAssemblyLargeRareAtoms M U a κ T z E).Nonempty)\n    let S := (A\\L).filter (fun a => 1 ≤ expanded a)\n    let Q := (A\\L).filter (fun a => expanded a < 1)\n    A=L∪S∪Q ∧ Disjoint L S ∧ Disjoint L Q ∧ Disjoint S Q ∧\n      (∑ a ∈ A, max (Y a-2) 0) =\n        (∑ a ∈ L, max (Y a-2) 0)+\n        (∑ a ∈ S, max (Y a-2) 0)+(∑ a ∈ Q, max (Y a-2) 0)",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "bd71868df150d0dcf33d946e231cc0332f2659d4",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49897965101"
   },
   {
     "id": "Erdos708.capped_actual_three_target_resources",
@@ -15056,8 +15099,20 @@
     "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
     "location": "§9, actual source classes and target resources",
     "statement": "theorem capped_actual_three_target_resources (s M U h : ℕ) (κ : ℝ)\n    (z : ℕ → ℝ) (E : Finset ℕ) (um : U ≤ M)\n    (price : ∀ p ∈ primesTo M, 0 ≤ z p) :\n    let T := Real.exp (Real.log ((M:ℝ)/h)/3)\n    let c := cappedActualLoad U z h\n    let I := (window s M).filter (fun b => h ∣ b ∧\n      ∀ p ∈ primesTo U, ¬p ∣ b/h)\n    let S := fun b => cappedActualSignificantAtoms M U b κ z\n    let B := fun b => cappedAssemblyLargeRareAtoms M U b κ T z E\n    let Y := fun b => c+(S b).sum (cappedActualAtomPrice z)\n    let Y₀ := fun b => c+((S b)\\(B b)).sum (cappedActualAtomPrice z)\n    let expanded := fun b => c+\n      cappedAssemblyRarePrice z (cappedAssemblyFirstRare M U b κ T z E)\n    (∑ b ∈ I, max (Y b-1) 0) =\n      (∑ b ∈ I, (max (Y b-1) 0-max (Y₀ b-1) 0))+\n      (∑ b ∈ I.filter (fun b => 1 ≤ expanded b), max (Y₀ b-1) 0)+\n      (∑ b ∈ I.filter (fun b => expanded b < 1), max (Y₀ b-1) 0) ∧\n    0 ≤ ∑ b ∈ I, (max (Y b-1) 0-max (Y₀ b-1) 0) ∧\n    (∑ b ∈ I, max (Y b-1) 0) ≤\n      ∑ b ∈ window s M, max (cappedActualLoad M z b-1) 0",
-    "dependencies": [],
-    "status": "PENDING CI"
+    "dependencies": [
+      "Erdos708.capped_actual_atom_price_nonneg",
+      "Erdos708.capped_actual_profile_small_load",
+      "Erdos708.capped_actual_significant_load_le",
+      "Erdos708.rare_three_resource_identity"
+    ],
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "bd71868df150d0dcf33d946e231cc0332f2659d4",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49897965101"
   },
   {
     "id": "Erdos708.slow_actual_inverse_unsaturated_banks",
@@ -15084,7 +15139,14 @@
     "location": "§10, original fixed-c cutoff, level, parameter and exact quotient divisor remainders",
     "statement": "theorem slow_fixed_c_cutoff_level (M : ℕ) (c : ℝ) (cp : 0 < c) :\n    (slowFixedCCutoff M c:ℝ)^(slowFixedCSieveParameter c) ≤\n      slowFixedCSieveLevel M",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "bd71868df150d0dcf33d946e231cc0332f2659d4",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49897965101"
   },
   {
     "id": "Erdos708.slow_fixed_c_level_square",
@@ -15093,7 +15155,14 @@
     "location": "§10, original fixed-c cutoff, level, parameter and exact quotient divisor remainders",
     "statement": "theorem slow_fixed_c_level_square (M : ℕ) (H : ℝ) (mp : 0 < M)\n    (length : (M:ℝ)^((1:ℝ)/8) ≤ H) :\n    (slowFixedCSieveLevel M)^2 ≤ H",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "bd71868df150d0dcf33d946e231cc0332f2659d4",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49897965101"
   },
   {
     "id": "Erdos708.slow_fixed_c_exact_profile_quotient",
@@ -15101,8 +15170,17 @@
     "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
     "location": "§10, original fixed-c cutoff, level, parameter and exact quotient divisor remainders",
     "statement": "theorem slow_fixed_c_exact_profile_quotient (s M h d : ℕ) (c : ℝ)\n    (hp : 0 < h) (dp : 0 < d)\n    (free : ∀ p ∈ primesTo (slowFixedCCutoff M c), ¬p ∣ d) :\n    ((window s M).filter (fun b => h*d ∣ b ∧\n      ∀ p ∈ primesTo (slowFixedCCutoff M c), ¬p ∣ b/h)).card =\n      (siftRows (Ioc (s/(h*d)) ((s+M)/(h*d)))\n        (primesTo (slowFixedCCutoff M c))).card",
-    "dependencies": [],
-    "status": "PENDING CI"
+    "dependencies": [
+      "Erdos708.anchor_exact_profile_quotient"
+    ],
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "bd71868df150d0dcf33d946e231cc0332f2659d4",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49897965101"
   },
   {
     "id": "Erdos708.slow_fixed_c_quotient_divisor_remainder",
@@ -15110,8 +15188,18 @@
     "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
     "location": "§10, original fixed-c cutoff, level, parameter and exact quotient divisor remainders",
     "statement": "theorem slow_fixed_c_quotient_divisor_remainder (s M k d : ℕ)\n    (kp : 0 < k) (dp : 0 < d) :\n    |(countLevel (Ioc (s/k) ((s+M)/k)) d:ℝ)-((M:ℝ)/k)/d| ≤ 1",
-    "dependencies": [],
-    "status": "PENDING CI"
+    "dependencies": [
+      "Erdos708.countLevel_window",
+      "Erdos708.selberg_window_floor_error"
+    ],
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "bd71868df150d0dcf33d946e231cc0332f2659d4",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49897965101"
   },
   {
     "id": "Erdos708.slow_fixed_c_quotient_level_remainder",
@@ -15119,8 +15207,17 @@
     "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
     "location": "§10, original fixed-c cutoff, level, parameter and exact quotient divisor remainders",
     "statement": "theorem slow_fixed_c_quotient_level_remainder (s M k : ℕ) (kp : 0 < k) :\n    (∑ d ∈ Icc 1 ⌊slowFixedCSieveLevel M⌋₊,\n      |(countLevel (Ioc (s/k) ((s+M)/k)) d:ℝ)-((M:ℝ)/k)/d|) ≤\n      slowFixedCSieveLevel M",
-    "dependencies": [],
-    "status": "PENDING CI"
+    "dependencies": [
+      "Erdos708.slow_fixed_c_quotient_divisor_remainder"
+    ],
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "bd71868df150d0dcf33d946e231cc0332f2659d4",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49897965101"
   },
   {
     "id": "Erdos708.slow_integer_uniform_of_capped_extended_range",
@@ -15128,6 +15225,312 @@
     "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
     "location": "§11, independent size/deficit thresholds conditional on the required extended capped input",
     "statement": "theorem slow_integer_uniform_of_capped_extended_range\n    (ε : ℝ) (ep : 0 < ε) (eu : ε ≤ 1)\n    (dual : ∀ᶠ t : ℝ in atTop, ∀ (s M : ℕ) (B : Finset ℕ) (z : ℕ → ℝ),\n      B ⊆ window 0 M → 2*B.card ≤ M → B.Nonempty →\n      t = Real.log ((M:ℝ)/B.card) →\n      t ≤ 2*Real.log (Real.log M)+Real.log (16/ε) →\n      (∀ p ∈ primesTo M, 0 ≤ z p ∧ z p ≤ 1) →\n      objective B (window s M) (cappedLoad (primesTo M)\n        (fun p j => min (z p*(j:ℝ)) 1)) ≤ (2+ε/4)*B.card) :\n    ∃ N : ℕ, ∃ T : ℝ, ∀ (n : ℕ) (t : ℝ), N ≤ n → T ≤ t →\n      ∀ (s M : ℕ) (A : Finset ℕ), A.card = n → 4*n ≤ M →\n      A ⊆ window 0 M → t = Real.log ((M:ℝ)/n) →\n      t ≤ 2*Real.log (Real.log M) →\n      (tau A (window s M):ℝ) ≤ (2+ε)*n",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_actual_inverse_rank_le_active",
+    "lean_file": "Erdos708/SlowActualInverseRanks.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§10, bounded priced-rank residual tail from the canonical active-rank exponential moment",
+    "statement": "theorem slow_actual_inverse_rank_le_active (M U a : ℕ) (z : ℕ → ℝ) :\n    slowActualInverseRank M U z a ≤ slowFixedGapRank M z a",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_actual_inverse_residual_nonneg",
+    "lean_file": "Erdos708/SlowActualInverseRanks.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§10, bounded priced-rank residual tail from the canonical active-rank exponential moment",
+    "statement": "theorem slow_actual_inverse_residual_nonneg (M U a : ℕ) (z : ℕ → ℝ) :\n    0 ≤ slowActualInverseResidual M U z a",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_actual_inverse_residual_zero_of_rank_lt_three",
+    "lean_file": "Erdos708/SlowActualInverseRanks.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§10, bounded priced-rank residual tail from the canonical active-rank exponential moment",
+    "statement": "theorem slow_actual_inverse_residual_zero_of_rank_lt_three\n    (M U a : ℕ) (z : ℕ → ℝ)\n    (price : ∀ p ∈ primesTo M, 0 ≤ z p ∧ z p ≤ 1)\n    (small : slowActualInverseRank M U z a < 3) :\n    slowActualInverseResidual M U z a = 0",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_actual_inverse_residual_le_rank",
+    "lean_file": "Erdos708/SlowActualInverseRanks.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§10, bounded priced-rank residual tail from the canonical active-rank exponential moment",
+    "statement": "theorem slow_actual_inverse_residual_le_rank (M U a : ℕ) (z : ℕ → ℝ)\n    (price : ∀ p ∈ primesTo M, 0 ≤ z p ∧ z p ≤ 1) :\n    slowActualInverseResidual M U z a ≤ (slowActualInverseRank M U z a:ℝ)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_actual_inverse_rank_tail_moment",
+    "lean_file": "Erdos708/SlowActualInverseRanks.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§10, bounded priced-rank residual tail from the canonical active-rank exponential moment",
+    "statement": "theorem slow_actual_inverse_rank_tail_moment (M U R : ℕ) (D : Finset ℕ)\n    (z : ℕ → ℝ) (src : D ⊆ window 0 M) :\n    (R:ℝ)*(∑ a ∈ D.filter (fun a => R < slowActualInverseRank M U z a),\n      (slowActualInverseRank M U z a:ℝ)) ≤\n      2*(∑ b ∈ window 0 M, Real.exp (slowFixedGapRank M z b:ℝ))",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_actual_inverse_ranks_from_moment",
+    "lean_file": "Erdos708/SlowActualInverseRanks.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§10, bounded priced-rank residual tail from the canonical active-rank exponential moment",
+    "statement": "theorem slow_actual_inverse_ranks_from_moment (β ρ₀ ε : ℝ)\n    (rp : 0 < ρ₀) (ep : 0 < ε) :\n    ∃ R : ℕ, 3 ≤ R ∧\n      ∀ (M U : ℕ) (A D : Finset ℕ) (z : ℕ → ℝ),\n        0 < M → D ⊆ A → A ⊆ window 0 M → ρ₀*(M:ℝ) ≤ A.card →\n        (∀ p ∈ primesTo M, 0 ≤ z p ∧ z p ≤ 1) →\n        (∑ b ∈ window 0 M, Real.exp (slowFixedGapRank M z b:ℝ))/(M:ℝ) ≤\n          Real.exp (Real.exp 1*(8/β)) →\n        let r := slowActualInverseRank M U z\n        let δ := slowActualInverseResidual M U z\n        let B := slowActualInverseRankRows M U R z D\n        (∑ a ∈ D.filter (fun a => R < r a), (r a:ℝ)) ≤ ε*(A.card:ℝ)/8 ∧\n        (∑ a ∈ D.filter (fun a => R < r a), δ a) ≤ ε*(A.card:ℝ)/8 ∧\n        (ε*(A.card:ℝ)/4 ≤ ∑ a ∈ D, δ a →\n          ε*(A.card:ℝ)/8 ≤ ∑ a ∈ B, δ a ∧\n          ε/(8*(R:ℝ))*(A.card:ℝ) ≤ (B.card:ℝ) ∧ B.Nonempty)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_actual_inverse_ranks_of_price_floor",
+    "lean_file": "Erdos708/SlowActualInverseRanks.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§10, bounded priced-rank residual tail from the canonical active-rank exponential moment",
+    "statement": "theorem slow_actual_inverse_ranks_of_price_floor (β ρ₀ ε : ℝ)\n    (bp : 0 < β) (rp : 0 < ρ₀) (ep : 0 < ε) :\n    ∃ R : ℕ, 3 ≤ R ∧\n      ∀ (M s U : ℕ) (A D : Finset ℕ) (z : ℕ → ℝ),\n        0 < M → D ⊆ A → A ⊆ window 0 M → ρ₀*(M:ℝ) ≤ A.card →\n        2*A.card ≤ M →\n        (∀ p ∈ primesTo M, z p = 0 ∨ (β ≤ z p ∧ z p ≤ 1)) →\n        0 ≤ objective A (window s M) (slowActualLoad M z) →\n        let r := slowActualInverseRank M U z\n        let δ := slowActualInverseResidual M U z\n        let B := slowActualInverseRankRows M U R z D\n        (∑ a ∈ D.filter (fun a => R < r a), (r a:ℝ)) ≤ ε*(A.card:ℝ)/8 ∧\n        (∑ a ∈ D.filter (fun a => R < r a), δ a) ≤ ε*(A.card:ℝ)/8 ∧\n        (ε*(A.card:ℝ)/4 ≤ ∑ a ∈ D, δ a →\n          ε*(A.card:ℝ)/8 ≤ ∑ a ∈ B, δ a ∧\n          ε/(8*(R:ℝ))*(A.card:ℝ) ≤ (B.card:ℝ) ∧ B.Nonempty)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_actual_adaptive_prime_cutoff",
+    "lean_file": "Erdos708/CappedActualAdaptive.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§3, full-price source exceptions and adaptive scales; reciprocal-label proof alignment remains separate",
+    "statement": "theorem capped_actual_adaptive_prime_cutoff (M p : ℕ) (A : Finset ℕ) :\n    p ∈ primesTo (cappedAdaptiveU M A) ↔\n      p.Prime ∧ (p:ℝ) ≤ exp (cappedAdaptiveV M A)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_actual_adaptive_omega_eq",
+    "lean_file": "Erdos708/CappedActualAdaptive.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§3, full-price source exceptions and adaptive scales; reciprocal-label proof alignment remains separate",
+    "statement": "theorem capped_actual_adaptive_omega_eq (M a : ℕ) (ha : a ∈ window 0 M) :\n    cappedAdaptiveOmega M a=(a.primeFactorsList.length:ℝ)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_actual_adaptive_rankin_branches",
+    "lean_file": "Erdos708/CappedActualAdaptive.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§3, full-price source exceptions and adaptive scales; reciprocal-label proof alignment remains separate",
+    "statement": "theorem capped_actual_adaptive_rankin_branches :\n    ∀ᶠ M : ℕ in atTop, ∀ (A : Finset ℕ) (z : ℕ → ℝ),\n      A ⊆ window 0 M →\n      (∀ p ∈ primesTo M, 0 ≤ z p ∧ z p ≤ 1) →\n      let L := log (M:ℝ)\n      let D := log L\n      let B := cappedAdaptiveB M A\n      let V := cappedAdaptiveV M A\n      let U := cappedAdaptiveU M A\n      let Q := A.filter (fun a => exp ((4/5:ℝ)*L) <\n        (cappedAdaptiveSmoothPart U a:ℝ))\n      (2*D ≤ L/(B^2*log B) →\n        (∑ a ∈ Q, cappedActualLoad M z a) ≤\n          (L/log 2)*(M:ℝ)*exp (8*exp 1-(4/5:ℝ)*B^2*log B)) ∧\n      (L/(B^2*log B) ≤ 2*D →\n        (∑ a ∈ Q, cappedActualLoad M z a) ≤\n          (L/log 2)*(M:ℝ)*exp (-(8/25:ℝ)*L)*((M:ℝ)^(1/100:ℝ)))",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_actual_adaptive_high_omega_price",
+    "lean_file": "Erdos708/CappedActualAdaptive.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§3, full-price source exceptions and adaptive scales; reciprocal-label proof alignment remains separate",
+    "statement": "theorem capped_actual_adaptive_high_omega_price (M : ℕ) (A : Finset ℕ)\n    (z : ℕ → ℝ) (hm : 2 ≤ M) (src : A ⊆ window 0 M)\n    (price : ∀ p ∈ primesTo M, 0 ≤ z p ∧ z p ≤ 1) :\n    let B := cappedAdaptiveB M A\n    let Q := A.filter (fun a => cappedAdaptiveRankConstant*B < cappedAdaptiveOmega M a)\n    (∑ a ∈ Q, cappedActualLoad M z a) ≤\n      (log (M:ℝ)/log 2)*(M:ℝ)*\n        exp (cappedAdaptiveMomentConstant+log (log (M:ℝ))/2-8*B)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_actual_adaptive_source_exceptions",
+    "lean_file": "Erdos708/CappedActualAdaptive.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§3, full-price source exceptions and adaptive scales; reciprocal-label proof alignment remains separate",
+    "statement": "theorem capped_actual_adaptive_source_exceptions (ε : ℝ) (ep : 0<ε) :\n    ∀ᶠ M : ℕ in atTop, ∀ (s : ℕ) (A : Finset ℕ) (z : ℕ → ℝ),\n      A ⊆ window 0 M → A.Nonempty →\n      (∀ p ∈ primesTo M, 0 ≤ z p ∧ z p ≤ 1) →\n      cappedAdaptiveT M A ≤ (3/10:ℝ)*log (M:ℝ) →\n      let B := cappedAdaptiveB M A\n      let U := cappedAdaptiveU M A\n      let R := A.filter (fun a => cappedAdaptiveOmega M a ≤ cappedAdaptiveRankConstant*B ∧\n        (cappedAdaptiveSmoothPart U a:ℝ) ≤ exp ((4/5:ℝ)*log (M:ℝ)))\n      (∑ a ∈ A\\R, cappedActualLoad M z a) ≤ ε*(A.card:ℝ) ∧\n      (∀ a ∈ R, cappedActualLoad M z a ≤ cappedAdaptiveRankConstant*B ∧\n        (M:ℝ)^(1/5:ℝ) ≤ (M:ℝ)/(cappedAdaptiveSmoothPart U a:ℝ)) ∧\n      (∑ a ∈ A, cappedActualLoad M z a) ≤\n        cappedAdaptiveRankConstant*(A.card:ℝ)*B ∧\n      (0 ≤ objective A (window s M) (cappedActualLoad M z) →\n        (∑ b ∈ window s M, max (cappedActualLoad M z b-1) 0) ≤\n          cappedAdaptiveRankConstant*(A.card:ℝ)*B)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_actual_adaptive_scales",
+    "lean_file": "Erdos708/CappedActualAdaptive.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§3, full-price source exceptions and adaptive scales; reciprocal-label proof alignment remains separate",
+    "statement": "theorem capped_actual_adaptive_scales :\n    ∀ᶠ M : ℕ in atTop, ∀ A : Finset ℕ,\n      cappedAdaptiveT M A ≤ (3/10:ℝ)*log (M:ℝ) →\n      let L := log (M:ℝ)\n      let D := log L\n      let B := cappedAdaptiveB M A\n      let ell := cappedAdaptiveEll M A\n      let V := cappedAdaptiveV M A\n      L^2 ≤ exp V ∧ D*V/L ≤ 2*D^2/L+1/(B*ell)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_actual_adaptive_log_power_budget",
+    "lean_file": "Erdos708/CappedActualAdaptive.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§3, full-price source exceptions and adaptive scales; reciprocal-label proof alignment remains separate",
+    "statement": "theorem capped_actual_adaptive_log_power_budget (a ε : ℝ) (an : 0≤a) (ep : 0<ε) :\n    ∀ᶠ M : ℕ in atTop, ∀ A : Finset ℕ,\n      cappedAdaptiveT M A ≤ (3/10:ℝ)*log (M:ℝ) →\n      let L := log (M:ℝ)\n      let D := log L\n      let ell := cappedAdaptiveEll M A\n      ell^a*D*cappedAdaptiveV M A/L ≤ ε",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_actual_adaptive_fixed_power_budget",
+    "lean_file": "Erdos708/CappedActualAdaptive.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§3, full-price source exceptions and adaptive scales; reciprocal-label proof alignment remains separate",
+    "statement": "theorem capped_actual_adaptive_fixed_power_budget (a ε : ℝ) (ep : 0<ε) :\n    ∀ᶠ M : ℕ in atTop, ∀ A : Finset ℕ,\n      cappedAdaptiveT M A ≤ (3/10:ℝ)*log (M:ℝ) →\n      let L := log (M:ℝ)\n      let D := log L\n      (cappedAdaptiveEll M A)^a*D*cappedAdaptiveV M A/L ≤ ε",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_actual_adaptive_V_budget",
+    "lean_file": "Erdos708/CappedActualAdaptive.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§3, full-price source exceptions and adaptive scales; reciprocal-label proof alignment remains separate",
+    "statement": "theorem capped_actual_adaptive_V_budget (ε : ℝ) (ep : 0<ε) :\n    ∀ᶠ M : ℕ in atTop, ∀ A : Finset ℕ,\n      cappedAdaptiveT M A ≤ (3/10:ℝ)*log (M:ℝ) →\n      cappedAdaptiveV M A/log (M:ℝ) ≤ ε",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_actual_adaptive_V_subpower",
+    "lean_file": "Erdos708/CappedActualAdaptive.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§3, full-price source exceptions and adaptive scales; reciprocal-label proof alignment remains separate",
+    "statement": "theorem capped_actual_adaptive_V_subpower (δ : ℝ) (dp : 0<δ) (d1 : δ≤1) :\n    ∀ᶠ M : ℕ in atTop, ∀ A : Finset ℕ,\n      cappedAdaptiveT M A ≤ (3/10:ℝ)*log (M:ℝ) →\n      cappedAdaptiveV M A/log (M:ℝ) ≤ (cappedAdaptiveB M A)^(δ-1)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_actual_adaptive_lower_scales",
+    "lean_file": "Erdos708/CappedActualAdaptive.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§3, full-price source exceptions and adaptive scales; reciprocal-label proof alignment remains separate",
+    "statement": "theorem capped_actual_adaptive_lower_scales (R : ℝ) (r1 : 1≤R) :\n    ∀ᶠ M : ℕ in atTop, ∀ A : Finset ℕ,\n      R^2*(log (log (log (M:ℝ))))^2 ≤ cappedAdaptiveT M A →\n      let ell := cappedAdaptiveEll M A\n      let f := cappedAdaptiveF M A\n      R≤f ∧ 1/ell^2 ≤ cappedAdaptiveKappa M A ∧\n        ell^2*f^2 ≤ cappedAdaptiveT M A",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_actual_adaptive_lower_budgets",
+    "lean_file": "Erdos708/CappedActualAdaptive.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§3, full-price source exceptions and adaptive scales; reciprocal-label proof alignment remains separate",
+    "statement": "theorem capped_actual_adaptive_lower_budgets (ε : ℝ) (ep : 0<ε) :\n    ∀ᶠ M : ℕ in atTop, ∀ A : Finset ℕ,\n      (max 1 (1/ε))^2*(log (log (log (M:ℝ))))^2 ≤ cappedAdaptiveT M A →\n      cappedAdaptiveKappa M A*cappedAdaptiveEll M A ≤ ε ∧\n      (cappedAdaptiveEll M A)^2*cappedAdaptiveF M A ≤ ε*cappedAdaptiveT M A",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_actual_adaptive_profile_separation",
+    "lean_file": "Erdos708/CappedActualAdaptive.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§3, full-price source exceptions and adaptive scales; reciprocal-label proof alignment remains separate",
+    "statement": "theorem capped_actual_adaptive_profile_separation (ε : ℝ) (ep : 0<ε) :\n    ∀ᶠ M : ℕ in atTop, ∀ A : Finset ℕ,\n      cappedAdaptiveT M A ≤ (3/10:ℝ)*log (M:ℝ) →\n      (log (log (log (M:ℝ))))^2 ≤ cappedAdaptiveT M A →\n      0<cappedAdaptiveKappa M A ∧ 1<cappedAdaptivePZero M A ∧\n        log (cappedAdaptiveHStar M A)/log (cappedAdaptivePZero M A) ≤ ε",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_actual_product_weak_convergence",
+    "lean_file": "Erdos708/JointActualFactorial.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3 (4), actual factorial limits, finite-order inverse expansion and extracted subsequence",
+    "statement": "theorem joint_actual_product_weak_convergence (c : ℝ) (j : ℕ)\n    (μ : ℕ → FiniteMeasure (JointActualRectangle c))\n    (ν : FiniteMeasure (JointActualRectangle c)) (conv : Tendsto μ atTop (𝓝 ν)) :\n    Tendsto (fun n => jointActualProductIntensity c j (μ n)) atTop\n      (𝓝 (jointActualProductIntensity c j ν))",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_actual_repeated_prime_mass_bound",
+    "lean_file": "Erdos708/JointActualFactorial.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3 (4), actual factorial limits, finite-order inverse expansion and extracted subsequence",
+    "statement": "theorem joint_actual_repeated_prime_mass_bound (c t : ℝ) (tp : 0 < t)\n    (w : ℕ → ℝ) (wp : ∀ p ∈ jointActualPrimeBand c 1 t, 0 ≤ w p ∧ w p ≤ 1) (j : ℕ) :\n    (jointActualProductIntensity c j (jointActualMarkedIntensity c t tp w wp)).toMeasure.real\n      (jointActualRepeatedLocations c j) ≤\n      (j:ℝ)^2 * (∑ p ∈ jointActualPrimeBand c 1 t, (1/(p:ℝ))^2) *\n        (∑ p ∈ jointActualPrimeBand c 1 t, 1/(p:ℝ))^(j-2)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_actual_repeated_prime_mass_limit",
+    "lean_file": "Erdos708/JointActualFactorial.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3 (4), actual factorial limits, finite-order inverse expansion and extracted subsequence",
+    "statement": "theorem joint_actual_repeated_prime_mass_limit (c : ℝ) (cp : 0 < c) (cu : c < 1)\n    (t : ℕ → ℝ) (tp : ∀ n, 0 < t n) (grow : Tendsto t atTop atTop)\n    (w : ℕ → ℕ → ℝ)\n    (wp : ∀ n, ∀ p ∈ jointActualPrimeBand c 1 (t n), 0 ≤ w n p ∧ w n p ≤ 1)\n    (j : ℕ) :\n    Tendsto (fun n => (jointActualProductIntensity c j\n      (jointActualMarkedIntensity c (t n) (tp n) (w n) (wp n))).toMeasure.real\n        (jointActualRepeatedLocations c j)) atTop (𝓝 0)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_actual_tuple_product_boundary",
+    "lean_file": "Erdos708/JointActualFactorial.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3 (4), actual factorial limits, finite-order inverse expansion and extracted subsequence",
+    "statement": "theorem joint_actual_tuple_product_boundary (c t : ℝ) (tp : 0 < t)\n    (w : ℕ → ℝ) (wp : ∀ p ∈ jointActualPrimeBand c 1 t, 0 ≤ w p ∧ w p ≤ 1)\n    (j : ℕ) (q : Fin j → jointActualPrimeBand c 1 t) :\n    (fun i => jointActualMarkedPoint c t tp w wp (q i)) ∈ jointActualClosedSimplex c j ↔\n      (∏ i, (q i).val) ≤ ⌊exp t⌋₊",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_actual_factorial_integral",
+    "lean_file": "Erdos708/JointActualFactorial.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3 (4), actual factorial limits, finite-order inverse expansion and extracted subsequence",
+    "statement": "theorem joint_actual_factorial_integral (c t : ℝ) (tp : 0 < t)\n    (w : ℕ → ℝ) (wp : ∀ p ∈ jointActualPrimeBand c 1 t, 0 ≤ w p ∧ w p ≤ 1)\n    (j : ℕ) (f : C(Fin j → JointActualRectangle c, ℝ)) :\n    (∫ z, f z ∂(jointActualFactorialIntensity c t tp w wp j).toMeasure) =\n      ∑ q : Fin j → jointActualPrimeBand c 1 t,\n        if Function.Injective q ∧ (∏ i, (q i).val) ≤ ⌊exp t⌋₊ then\n          (∏ i, 1/((q i).val:ℝ))*f (fun i => jointActualMarkedPoint c t tp w wp (q i))\n        else 0",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_actual_factorial_weak_convergence",
+    "lean_file": "Erdos708/JointActualFactorial.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3 (4), actual factorial limits, finite-order inverse expansion and extracted subsequence",
+    "statement": "theorem joint_actual_factorial_weak_convergence (c : ℝ) (cp : 0 < c) (cu : c < 1)\n    (t : ℕ → ℝ) (tp : ∀ n, 0 < t n) (grow : Tendsto t atTop atTop)\n    (w : ℕ → ℕ → ℝ)\n    (wp : ∀ n, ∀ p ∈ jointActualPrimeBand c 1 (t n), 0 ≤ w n p ∧ w n p ≤ 1)\n    (ν : FiniteMeasure (JointActualRectangle c))\n    (conv : Tendsto (fun n => jointActualMarkedIntensity c (t n) (tp n) (w n) (wp n))\n      atTop (𝓝 ν)) (j : ℕ) :\n    Tendsto (fun n => jointActualFactorialIntensity c (t n) (tp n) (w n) (wp n) j)\n      atTop (𝓝 (jointActualFactorialLimit c j ν))",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_actual_tuple_delta_threshold",
+    "lean_file": "Erdos708/JointActualFactorial.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3 (4), actual factorial limits, finite-order inverse expansion and extracted subsequence",
+    "statement": "theorem joint_actual_tuple_delta_threshold (c : ℝ) (j : ℕ) (d e : ℝ)\n    (z : Fin j → JointActualRectangle c) :\n    |jointActualDeltaPrice c j d z-jointActualDeltaPrice c j e z| ≤\n      (2:ℝ)^j*|d-e|",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_actual_factorial_price_rank",
+    "lean_file": "Erdos708/JointActualFactorial.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3 (4), actual factorial limits, finite-order inverse expansion and extracted subsequence",
+    "statement": "theorem joint_actual_factorial_price_rank (c t : ℝ) (tp : 0 < t)\n    (w : ℕ → ℝ) (wp : ∀ p ∈ jointActualPrimeBand c 1 t, 0 ≤ w p ∧ w p ≤ 1)\n    (j : ℕ) (d : ℝ) :\n    (∫ z, jointActualDeltaPrice c j d z ∂(jointActualFactorialIntensity c t tp w wp j).toMeasure) /\n        (j.factorial:ℝ) =\n      ∑ D ∈ ((jointActualPrimeBand c 1 t).powersetCard j).filter\n          (fun D => D.prod id ≤ ⌊exp t⌋₊),\n        maskDelta (fun B => max (B.sum w-d-1) 0) D / ((D.prod id:ℕ):ℝ)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_actual_factorial_order_bound",
+    "lean_file": "Erdos708/JointActualFactorial.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3 (4), actual factorial limits, finite-order inverse expansion and extracted subsequence",
+    "statement": "theorem joint_actual_factorial_order_bound (c : ℝ) (cp : 0 < c) (j : ℕ)\n    (z : Fin j → JointActualRectangle c) (hz : z ∈ jointActualClosedSimplex c j) :\n    j ≤ ⌊1/c⌋₊",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_actual_inverse_factorial_expansion",
+    "lean_file": "Erdos708/JointActualFactorial.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3 (4), actual factorial limits, finite-order inverse expansion and extracted subsequence",
+    "statement": "theorem joint_actual_inverse_factorial_expansion (c t : ℝ) (cp : 0 < c) (tp : 0 < t)\n    (w : ℕ → ℝ) (wp : ∀ p ∈ jointActualPrimeBand c 1 t, 0 ≤ w p ∧ w p ≤ 1) (d : ℝ) :\n    (∑ D ∈ (jointActualPrimeBand c 1 t).powerset.filter (fun D => D.prod id ≤ ⌊exp t⌋₊),\n      maskDelta (fun B => max (B.sum w-d-1) 0) D / ((D.prod id:ℕ):ℝ)) =\n      ∑ j ∈ range (⌊1/c⌋₊+1),\n        (∫ z, jointActualDeltaPrice c j d z\n          ∂(jointActualFactorialIntensity c t tp w wp j).toMeasure)/(j.factorial:ℝ)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_actual_factorial_price_limit",
+    "lean_file": "Erdos708/JointActualFactorial.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3 (4), actual factorial limits, finite-order inverse expansion and extracted subsequence",
+    "statement": "theorem joint_actual_factorial_price_limit (c : ℝ) (cp : 0 < c) (cu : c < 1)\n    (t : ℕ → ℝ) (tp : ∀ n, 0 < t n) (grow : Tendsto t atTop atTop)\n    (w : ℕ → ℕ → ℝ)\n    (wp : ∀ n, ∀ p ∈ jointActualPrimeBand c 1 (t n), 0 ≤ w n p ∧ w n p ≤ 1)\n    (ν : FiniteMeasure (JointActualRectangle c))\n    (conv : Tendsto (fun n => jointActualMarkedIntensity c (t n) (tp n) (w n) (wp n))\n      atTop (𝓝 ν)) (j : ℕ) (d : ℕ → ℝ) (d₀ : ℝ) (dc : Tendsto d atTop (𝓝 d₀)) :\n    Tendsto (fun n => (∫ z, jointActualDeltaPrice c j (d n) z\n        ∂(jointActualFactorialIntensity c (t n) (tp n) (w n) (wp n) j).toMeasure) /\n          (j.factorial:ℝ)) atTop\n      (𝓝 ((∫ z, jointActualDeltaPrice c j d₀ z ∂(jointActualFactorialLimit c j ν).toMeasure) /\n        (j.factorial:ℝ)))",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_actual_inverse_hinge_limit",
+    "lean_file": "Erdos708/JointActualFactorial.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3 (4), actual factorial limits, finite-order inverse expansion and extracted subsequence",
+    "statement": "theorem joint_actual_inverse_hinge_limit (c : ℝ) (cp : 0 < c) (cu : c < 1)\n    (t : ℕ → ℝ) (tp : ∀ n, 0 < t n) (grow : Tendsto t atTop atTop)\n    (w : ℕ → ℕ → ℝ)\n    (wp : ∀ n, ∀ p ∈ jointActualPrimeBand c 1 (t n), 0 ≤ w n p ∧ w n p ≤ 1)\n    (ν : FiniteMeasure (JointActualRectangle c))\n    (conv : Tendsto (fun n => jointActualMarkedIntensity c (t n) (tp n) (w n) (wp n))\n      atTop (𝓝 ν)) (d : ℕ → ℝ) (d₀ : ℝ) (dc : Tendsto d atTop (𝓝 d₀)) :\n    Tendsto (fun n => ∑ D ∈ (jointActualPrimeBand c 1 (t n)).powerset.filter\n        (fun D => D.prod id ≤ ⌊exp (t n)⌋₊),\n      maskDelta (fun B => max (B.sum (w n)-d n-1) 0) D / ((D.prod id:ℕ):ℝ)) atTop\n      (𝓝 (∑ j ∈ range (⌊1/c⌋₊+1),\n        (∫ z, jointActualDeltaPrice c j d₀ z ∂(jointActualFactorialLimit c j ν).toMeasure) /\n          (j.factorial:ℝ)))",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_actual_active_inverse_hinge_limit",
+    "lean_file": "Erdos708/JointActualFactorial.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3 (4), actual factorial limits, finite-order inverse expansion and extracted subsequence",
+    "statement": "theorem joint_actual_active_inverse_hinge_limit (c : ℝ) (cp : 0 < c) (cu : c < 1)\n    (t : ℕ → ℝ) (tp : ∀ n, 0 < t n) (grow : Tendsto t atTop atTop)\n    (P : ℕ → Finset ℕ) (sub : ∀ n, P n ⊆ jointActualPrimeBand c 1 (t n))\n    (w : ℕ → ℕ → ℝ)\n    (wp : ∀ n, ∀ p ∈ jointActualPrimeBand c 1 (t n),\n      0 ≤ (if p ∈ P n then w n p else 0) ∧ (if p ∈ P n then w n p else 0) ≤ 1)\n    (ν : FiniteMeasure (JointActualRectangle c))\n    (conv : Tendsto (fun n => jointActualMarkedIntensity c (t n) (tp n)\n      (fun p => if p ∈ P n then w n p else 0) (wp n)) atTop (𝓝 ν))\n    (d : ℕ → ℝ) (d₀ : ℝ) (dc : Tendsto d atTop (𝓝 d₀)) :\n    Tendsto (fun n => ∑ D ∈ (P n).powerset.filter (fun D => D.prod id ≤ ⌊exp (t n)⌋₊),\n      maskDelta (fun B => max (B.sum (w n)-d n-1) 0) D / ((D.prod id:ℕ):ℝ)) atTop\n      (𝓝 (∑ j ∈ range (⌊1/c⌋₊+1),\n        (∫ z, jointActualDeltaPrice c j d₀ z ∂(jointActualFactorialLimit c j ν).toMeasure) /\n          (j.factorial:ℝ)))",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_actual_factorial_subsequence",
+    "lean_file": "Erdos708/JointActualFactorial.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3 (4), actual factorial limits, finite-order inverse expansion and extracted subsequence",
+    "statement": "theorem joint_actual_factorial_subsequence (c : ℝ) (cp : 0 < c) (cu : c < 1)\n    (t : ℕ → ℝ) (tp : ∀ n, 0 < t n) (grow : Tendsto t atTop atTop)\n    (w : ℕ → ℕ → ℝ)\n    (wp : ∀ n, ∀ p ∈ jointActualPrimeBand c 1 (t n), 0 ≤ w n p ∧ w n p ≤ 1)\n    (d : ℕ → ℝ) (dp : ∀ n, d n ∈ Set.Icc (0:ℝ) 1) :\n    ∃ (ν : FiniteMeasure (JointActualRectangle c)) (φ : ℕ → ℕ) (d₀ : ℝ),\n      StrictMono φ ∧ d₀ ∈ Set.Icc (0:ℝ) 1 ∧ Tendsto (d ∘ φ) atTop (𝓝 d₀) ∧\n      Tendsto (fun n => jointActualMarkedIntensity c (t (φ n)) (tp (φ n))\n        (w (φ n)) (wp (φ n))) atTop (𝓝 ν) ∧\n      ν.toMeasure.map (fun z : JointActualRectangle c => (z.1:ℝ)) =\n        jointActualLocationIntensity c ∧\n      (∃ κ : ProbabilityTheory.Kernel (Set.Icc c 1) (Set.Icc (0:ℝ) 1),\n        ProbabilityTheory.IsMarkovKernel κ ∧ ν.toMeasure.fst.compProd κ = ν.toMeasure) ∧\n      (∀ j, Tendsto (fun n => jointActualFactorialIntensity c (t (φ n)) (tp (φ n))\n        (w (φ n)) (wp (φ n)) j) atTop (𝓝 (jointActualFactorialLimit c j ν))) ∧\n      Tendsto (fun n => ∑ D ∈ (jointActualPrimeBand c 1 (t (φ n))).powerset.filter\n          (fun D => D.prod id ≤ ⌊exp (t (φ n))⌋₊),\n        maskDelta (fun B => max (B.sum (w (φ n))-d (φ n)-1) 0) D / ((D.prod id:ℕ):ℝ)) atTop\n        (𝓝 (∑ j ∈ range (⌊1/c⌋₊+1),\n          (∫ z, jointActualDeltaPrice c j d₀ z ∂(jointActualFactorialLimit c j ν).toMeasure) /\n            (j.factorial:ℝ)))",
     "dependencies": [],
     "status": "PENDING CI"
   }

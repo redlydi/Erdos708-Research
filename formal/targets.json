@@ -442,9 +442,14 @@
       "Erdos708.slow_eventual_actual_capped_dual",
       "Erdos708.slow_eventual_actual_capped_dual_t",
       "Erdos708.slow_eventual_actual_uncapped_dual",
-      "Erdos708.slow_actual_inverse_residual_mass"
+      "Erdos708.slow_actual_inverse_residual_mass",
+      "Erdos708.slow_fixed_c_cutoff_level",
+      "Erdos708.slow_fixed_c_exact_profile_quotient",
+      "Erdos708.slow_fixed_c_level_square",
+      "Erdos708.slow_fixed_c_quotient_divisor_remainder",
+      "Erdos708.slow_fixed_c_quotient_level_remainder"
     ],
-    "next_goal": "Audit fixed-margin and original uncapped limit applications, then complete the §11 capped upper strip and integer/sequence application plus the original §§9–10 diffuse price-floor and inverse arithmetic reductions. The cited capped predecessor remains partial; conditional synthesis must retain its precise scope.",
+    "next_goal": "Complete original §§9–10 diffuse price-floor and fixed-c inverse applications; finish the capped predecessor upper strip, then discharge independent uniform integer thresholds and conditional all-vanishing-density synthesis. Original dual assertion (1) has exact scoped kernel evidence; the main result remains partial.",
     "required_inputs": [],
     "commit": "40115ed47fb563f458a53da46f5bc19bd13b5eae",
     "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49557753665",

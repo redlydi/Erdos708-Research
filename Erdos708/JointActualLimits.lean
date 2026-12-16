@@ -163,8 +163,12 @@ theorem joint_actual_marked_intensity_mass (c t : ℝ) (tp : 0 < t)
     (jointActualMarkedIntensity c t tp w wp : Measure (JointActualRectangle c)).real Set.univ =
       ∑ p ∈ jointActualPrimeBand c 1 t, 1/(p:ℝ) := by
   have h := joint_actual_marked_intensity_integral c t tp w wp (ContinuousMap.const _ 1)
-  simpa only [ContinuousMap.const_apply, integral_const, smul_eq_mul, mul_one,
-    Finset.sum_coe_sort] using h
+  have total : (jointActualMarkedIntensity c t tp w wp :
+      Measure (JointActualRectangle c)).real Set.univ =
+        ∑ p : jointActualPrimeBand c 1 t, 1/(p.val:ℝ) := by
+    simpa only [ContinuousMap.const_apply, integral_const, smul_eq_mul, mul_one] using h
+  exact total.trans (Finset.sum_coe_sort (s := jointActualPrimeBand c 1 t)
+    (f := fun p : ℕ => 1/(p:ℝ)))
 
 /-- Extract an actual weakly convergent subsequence of full marked
 intensities, for arbitrary changing prices. The limiting measure is
@@ -206,7 +210,7 @@ theorem joint_actual_marked_subsequence (c : ℝ) (cp : 0 < c) (cu : c < 1)
   intro f
   have h := FiniteMeasure.tendsto_iff_forall_integral_tendsto.mp conv
     (BoundedContinuousFunction.mkOfCompact f)
-  simpa only [Function.comp_apply, joint_actual_marked_intensity_integral,
+  simpa only [Function.comp_apply, μ, joint_actual_marked_intensity_integral,
     BoundedContinuousFunction.mkOfCompact_apply] using h
 
 private theorem joint_actual_marked_intensity_apply (c t : ℝ) (tp : 0 < t)
@@ -239,32 +243,34 @@ private theorem joint_actual_marked_interval_mass (c t : ℝ) (tp : 0 < t)
   have measurable : MeasurableSet {z : JointActualRectangle c | a ≤ (z.1:ℝ) ∧ (z.1:ℝ) ≤ b} :=
     ((isClosed_le continuous_const (continuous_subtype_val.comp continuous_fst)).inter
       (isClosed_le (continuous_subtype_val.comp continuous_fst) continuous_const)).measurableSet
-  rw [joint_actual_marked_intensity_apply c t tp w wp _ measurable, ← sum_filter]
+  rw [joint_actual_marked_intensity_apply c t tp w wp _ measurable]
+  change (∑ p : jointActualPrimeBand c 1 t,
+    if a ≤ log (p.val:ℝ)/t ∧ log (p.val:ℝ)/t ≤ b then 1/(p.val:ℝ) else 0) = _
+  rw [Finset.sum_coe_sort (s := jointActualPrimeBand c 1 t)
+    (f := fun p : ℕ => if a ≤ log (p:ℝ)/t ∧ log (p:ℝ)/t ≤ b then 1/(p:ℝ) else 0)]
   have sub : jointActualPrimeBand a b t ⊆ jointActualPrimeBand c 1 t := by
     intro p hp
     obtain ⟨pp,lo,hi⟩ := (joint_actual_prime_band_mem a b t p).mp hp
     exact (joint_actual_prime_band_mem c 1 t p).mpr ⟨pp,
       (exp_le_exp.mpr (mul_le_mul_of_nonneg_right ca tp.le)).trans lo,
       hi.trans (exp_le_exp.mpr (mul_le_mul_of_nonneg_right bu tp.le))⟩
-  have membership (p : jointActualPrimeBand c 1 t) :
-      (a ≤ ((jointActualMarkedPoint c t tp w wp p).1:ℝ) ∧
-        ((jointActualMarkedPoint c t tp w wp p).1:ℝ) ≤ b) ↔
-      p.val ∈ jointActualPrimeBand a b t := by
-    have pp := ((joint_actual_prime_band_mem c 1 t p.val).mp p.property).1
-    have pr : (0:ℝ) < p.val := by exact_mod_cast pp.pos
-    change (a ≤ log (p.val:ℝ)/t ∧ log (p.val:ℝ)/t ≤ b) ↔ _
+  have membership (p : ℕ) (hp : p ∈ jointActualPrimeBand c 1 t) :
+      (a ≤ log (p:ℝ)/t ∧ log (p:ℝ)/t ≤ b) ↔ p ∈ jointActualPrimeBand a b t := by
+    have pp := ((joint_actual_prime_band_mem c 1 t p).mp hp).1
+    have pr : (0:ℝ) < p := by exact_mod_cast pp.pos
     rw [le_div_iff₀ tp,div_le_iff₀ tp,le_log_iff_exp_le pr,log_le_iff_le_exp pr,
       joint_actual_prime_band_mem]
     tauto
-  apply sum_bij (fun p _ => p.val)
-  · intro p hp
-    exact (membership p).mp (mem_filter.mp hp).2
-  · intro p _ q _ h
-    exact Subtype.ext h
-  · intro p hp
-    exact ⟨⟨p,sub hp⟩,mem_filter.mpr ⟨mem_univ _,(membership ⟨p,sub hp⟩).mpr hp⟩,rfl⟩
-  · intro _ _
-    rfl
+  have sets : (jointActualPrimeBand c 1 t).filter
+      (fun p => a ≤ log (p:ℝ)/t ∧ log (p:ℝ)/t ≤ b) = jointActualPrimeBand a b t := by
+    ext p
+    constructor
+    · intro hp
+      obtain ⟨hp,h⟩ := mem_filter.mp hp
+      exact (membership p hp).mp h
+    · intro hp
+      exact mem_filter.mpr ⟨sub hp,(membership p (sub hp)).mpr hp⟩
+  rw [← sum_filter,sets]
 
 private theorem joint_actual_marked_limit_mass (c : ℝ) (cp : 0 < c) (cu : c < 1)
     (t : ℕ → ℝ) (tp : ∀ n, 0 < t n) (grow : Tendsto t atTop atTop)
@@ -304,7 +310,8 @@ private theorem joint_actual_marked_limit_interval_lower (c : ℝ) (cp : 0 < c)
       (jointActualMarkedIntensity c (t n) (tp n) (w n) (wp n) :
         Measure (JointActualRectangle c)) S)
       atTop (𝓝 (ENNReal.ofReal (log (b/a)))) := by
-    simpa only [Measure.real, ENNReal.ofReal_toReal (measure_ne_top _ _)] using
+    simpa only [Function.comp_def, Measure.real,
+      ENNReal.ofReal_toReal (measure_ne_top _ _)] using
       (ENNReal.continuous_ofReal.tendsto _).comp masslim
   have lower := FiniteMeasure.limsup_measure_closed_le_of_tendsto conv closed
   rw [lim.limsup_eq] at lower
@@ -339,7 +346,7 @@ theorem joint_actual_marked_limit_projection (c : ℝ) (cp : 0 < c) (cu : c < 1)
     simpa only [mul_zero,add_zero] using
       (tendsto_one_div_add_atTop_nhds_zero_nat.const_mul (1-x)).const_add x
   have yp (n : ℕ) : x < y n ∧ y n ≤ 1 := by
-    have den : (1:ℝ) ≤ (n:ℝ)+1 := by positivity
+    have den : (1:ℝ) ≤ (n:ℝ)+1 := le_add_of_nonneg_left (Nat.cast_nonneg n)
     have invp : (0:ℝ) < 1/((n:ℝ)+1) := by positivity
     have invu : (1:ℝ)/((n:ℝ)+1) ≤ 1 := (div_le_one (by positivity)).mpr den
     dsimp [y]
@@ -402,7 +409,7 @@ theorem joint_actual_marked_limit_projection_eq (c : ℝ) (cp : 0 < c) (cu : c <
     (continuous_subtype_val.comp continuous_fst).measurable
   rw [Measure.map_apply measurable_location measurableSet_Iic]
   change (ν : Measure (JointActualRectangle c)) {z | (z.1:ℝ) ≤ x} = _
-  rw [jointActualLocationIntensity, Measure.withDensity_apply _ measurableSet_Iic,
+  rw [jointActualLocationIntensity, withDensity_apply _ measurableSet_Iic,
     Measure.restrict_restrict measurableSet_Iic]
   by_cases xc : x < c
   · have empty : {z : JointActualRectangle c | (z.1:ℝ) ≤ x} = ∅ := by
@@ -446,7 +453,7 @@ theorem joint_actual_marked_limit_fiber_null (c : ℝ) (cp : 0 < c) (cu : c < 1)
     (ν : Measure (JointActualRectangle c)) {z | (z.1:ℝ) = x} = 0 := by
   have marginal := joint_actual_marked_limit_projection_eq c cp cu t tp grow w wp ν conv
   have singleton : jointActualLocationIntensity c {x} = 0 := by
-    rw [jointActualLocationIntensity, Measure.withDensity_apply _ (measurableSet_singleton x)]
+    rw [jointActualLocationIntensity, withDensity_apply _ (measurableSet_singleton x)]
     have null : (volume.restrict (Set.Icc c 1)) {x} = 0 := by
       rw [Measure.restrict_apply (measurableSet_singleton x)]
       exact measure_mono_null Set.inter_subset_left (measure_singleton x)
@@ -454,6 +461,8 @@ theorem joint_actual_marked_limit_fiber_null (c : ℝ) (cp : 0 < c) (cu : c < 1)
       Measure.restrict_eq_zero.mpr null
     rw [zero,lintegral_zero_measure]
   have h := congrArg (fun μ : Measure ℝ => μ {x}) marginal
+  change (ν : Measure (JointActualRectangle c)).map
+    (fun z : JointActualRectangle c => (z.1:ℝ)) {x} = jointActualLocationIntensity c {x} at h
   have measurable_location : Measurable (fun z : JointActualRectangle c => (z.1:ℝ)) :=
     (continuous_subtype_val.comp continuous_fst).measurable
   rw [Measure.map_apply measurable_location (measurableSet_singleton x),singleton] at h
@@ -503,7 +512,8 @@ theorem joint_actual_marked_limit_simplex_boundary_null (c : ℝ) (cp : 0 < c) (
         {z | ∑ i : Fin (j+1), ((z i).1:ℝ) = 1} := by
       ext z
       change (((z 0).1:ℝ) + ∑ i : Fin j,
-        ((z ((0 : Fin (j+1)).succAbove i)).1:ℝ) = 1) ↔ _
+        ((z ((0 : Fin (j+1)).succAbove i)).1:ℝ) = 1) ↔
+          (∑ i : Fin (j+1), ((z i).1:ℝ)) = 1
       simp only [Fin.succAbove_zero,Fin.sum_univ_succ]
     rw [preimage,null] at transfer
     exact transfer
