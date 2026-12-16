@@ -94,7 +94,8 @@ theorem slow_eventual_actual_rare_full_price_exclusion
         S.prod id*U^4200 ≤ S.prod id*
             ((Q.filter (· ∣ a/profile a) \ S).prod id) := Nat.mul_le_mul_left _ reserve
         _ = a/profile a := by rw [mul_comm]; exact fac
-        _ ≤ M/profile a := Nat.div_le_div_right (mem_Ioc.mp (src (sub ht))).2
+        _ ≤ M/profile a := Nat.div_le_div_right
+          (by simpa only [zero_add] using (mem_Ioc.mp (src (sub ht))).2)
     · rcases (mem_filter.mp ha).2 with two|⟨D,ds,p,pd,e,ee,es,sat,geo⟩
       · exact Or.inl two
       · exact Or.inr ⟨D,ds.trans sdiff_subset,p,pd,e,ee,es,sat,geo⟩

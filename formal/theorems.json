@@ -13448,8 +13448,17 @@
     "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
     "location": "§6 (9), actual full-price low-rank exclusion and insignificant reserve",
     "statement": "theorem slowActualProfile_spec (U a : ℕ) (ap : 0 < a) :\n    0 < slowActualProfile U a ∧ slowActualProfile U a ∣ a ∧\n      (∀ p : ℕ, p.Prime → p ∣ slowActualProfile U a → p ∈ primesTo U) ∧\n      (∀ p ∈ primesTo U, ¬p ∣ a/slowActualProfile U a)",
-    "dependencies": [],
-    "status": "PENDING CI"
+    "dependencies": [
+      "Erdos708.slow_exact_profile_partition"
+    ],
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "84c3d6cd97b6044b6ebfadec2d7e95fd0082fdcb",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49869449399"
   },
   {
     "id": "Erdos708.slow_actual_profile_load",
@@ -13457,8 +13466,19 @@
     "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
     "location": "§6 (9), actual full-price low-rank exclusion and insignificant reserve",
     "statement": "theorem slow_actual_profile_load (M U a : ℕ) (P : Finset ℕ) (z : ℕ → ℝ)\n    (um : U ≤ M) (ap : 0 < a)\n    (price : ∀ p ∈ primesTo M, 0 ≤ z p ∧ z p ≤ 1)\n    (sub : P ⊆ (primesTo M).filter (fun p => U < p)) :\n    let h := slowActualProfile U a\n    let Q := (primesTo M).filter (fun p => U < p)\n    slowActualLoad U z h + (P.filter (· ∣ a)).sum z ≤ slowActualLoad M z a ∧\n    ((∀ p ∈ primesTo M, U < p → ¬p^2 ∣ a) →\n      slowActualLoad M z a = slowActualLoad U z h +\n        (Q.filter (· ∣ a/h)).sum z)",
-    "dependencies": [],
-    "status": "PENDING CI"
+    "dependencies": [
+      "Erdos708.slowActualProfile_spec",
+      "Erdos708.slow_exact_profile_partition",
+      "Erdos708.slow_profile_capped_load"
+    ],
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "84c3d6cd97b6044b6ebfadec2d7e95fd0082fdcb",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49869449399"
   },
   {
     "id": "Erdos708.slow_actual_low_rank_full_price_reserve",
@@ -13466,8 +13486,23 @@
     "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
     "location": "§6 (9), actual full-price low-rank exclusion and insignificant reserve",
     "statement": "theorem slow_actual_low_rank_full_price_reserve :\n    ∃ C : ℝ, 0 < C ∧ ∀ (s M R : ℕ) (x δ K n : ℝ)\n      (T : Finset ℕ) (z : ℕ → ℝ),\n      let Ureal := Real.exp (Real.log (M:ℝ)/(Real.exp x)^3)\n      let U := ⌊Ureal⌋₊\n      let profile := slowActualProfile U\n      let core := slowActualLoad U z\n      let Q := (primesTo M).filter (fun p => U < p)\n      let P := Q.filter (fun q => 1/x^2 < z q)\n      let r := R+4200\n      1 < M → U ≤ M → 2 ≤ U → 20 ≤ Real.log (U:ℝ) → 31 ≤ x →\n      0 < R → 3 ≤ Real.log (M:ℝ)/(26*(R:ℝ)) →\n      2 ≤ Real.log (M:ℝ)/(12*(r:ℝ)) → 0 < δ →\n      (∀ p ∈ primesTo M, 0 ≤ z p ∧ z p ≤ 1) →\n      T ⊆ window 0 M →\n      (∀ a ∈ T, (profile a)^2 ≤ M ∧ core (profile a) < 1 ∧\n        (∀ p ∈ primesTo M, U < p → ¬p^2 ∣ a) ∧\n        (P.filter (· ∣ a/profile a)).card ≤ R ∧\n        2+δ/2 < core (profile a)+(P.filter (· ∣ a/profile a)).sum z) →\n      (∑ b ∈ (window s M).filter (fun b => core (profile b) < 1),\n        max (slowActualLoad M z b-1) 0) ≤ K*n*x →\n      let L := Real.log (M:ℝ)\n      let Z := ⌊Real.exp (L/(12*(r:ℝ)))⌋₊\n      let V := ∏ q ∈ primesTo U, (1-1/(q:ℝ))\n      let B := 14/(L/(26*(R:ℝ)))*Real.exp (reciprocalMass P)\n      let J := C*(2:ℝ)^R*Real.exp (reciprocalMass P)+288*B*(1+1/Real.log 2)/V\n      let η := (Real.exp (-L/12)+(1+reciprocalMass Q)^r*Real.log 4/Real.log Z*Real.exp 1)/V\n      let E := T.filter (fun a => (Q.filter (· ∣ a/profile a)).card ≤ r)\n      (∑ a ∈ E, slowActualLoad M z a) ≤\n        (1+(r:ℝ))*(4*(1+δ/4)/(δ/4))*x^2*(J*η)*(K*n*x) ∧\n      ∀ a ∈ T \\ E,\n        let W := Q.filter (· ∣ a/profile a)\n        let S := P.filter (· ∣ a/profile a)\n        U^4200 ≤ (W \\ S).prod id ∧\n        Ureal^4200 ≤ (((W \\ S).prod id:ℕ):ℝ) ∧\n        (W \\ S).prod id*S.prod id = a/profile a ∧\n        ((S.prod id:ℕ):ℝ) ≤ (M:ℝ)/profile a/Ureal^4200",
-    "dependencies": [],
-    "status": "PENDING CI"
+    "dependencies": [
+      "Erdos708.slowActualProfile_spec",
+      "Erdos708.slow_actual_low_rank_source_count",
+      "Erdos708.slow_actual_profile_load",
+      "Erdos708.slow_exact_profile_partition",
+      "Erdos708.slow_insignificant_reserve",
+      "Erdos708.slow_low_rank_integer_cutoffs",
+      "Erdos708.slow_retained_external_factorization"
+    ],
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "84c3d6cd97b6044b6ebfadec2d7e95fd0082fdcb",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49869449399"
   },
   {
     "id": "Erdos708.slow_eventual_actual_low_rank_full_price_reserve",
@@ -13475,8 +13510,23 @@
     "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
     "location": "§6 (9), actual full-price low-rank exclusion and insignificant reserve",
     "statement": "theorem slow_eventual_actual_low_rank_full_price_reserve\n    (C₀ K δ ε : ℝ) (c1 : 1 ≤ C₀) (kp : 0 < K)\n    (dp : 0 < δ) (du : δ ≤ 1) (ep : 0 < ε) :\n    ∀ᶠ x : ℝ in atTop, ∀ (s M R : ℕ) (A T : Finset ℕ) (z : ℕ → ℝ),\n      let Ureal := Real.exp (Real.log (M:ℝ)/(Real.exp x)^3)\n      let U := ⌊Ureal⌋₊\n      let profile := slowActualProfile U\n      let core := slowActualLoad U z\n      let Q := (primesTo M).filter (fun p => U < p)\n      let P := Q.filter (fun q => 1/x^2 < z q)\n      1 < M → Real.exp x-1 ≤ 2*Real.log (Real.log (M:ℝ)) →\n      0 < R → (R:ℝ) ≤ C₀*Real.log x →\n      reciprocalMass P ≤ C₀*Real.log x → reciprocalMass Q ≤ C₀*x →\n      (∀ p ∈ primesTo M, 0 ≤ z p ∧ z p ≤ 1) → T ⊆ A → A ⊆ window 0 M →\n      (∀ a ∈ T, (profile a)^2 ≤ M ∧ core (profile a) < 1 ∧\n        (∀ p ∈ primesTo M, U < p → ¬p^2 ∣ a) ∧\n        ((Q.filter (· ∣ a/profile a)).card:ℝ) ≤ C₀*x ∧\n        (P.filter (· ∣ a/profile a)).card ≤ R ∧\n        2+δ < slowActualLoad M z a) →\n      (∑ b ∈ (window s M).filter (fun b => core (profile b) < 1),\n        max (slowActualLoad M z b-1) 0) ≤ K*(A.card:ℝ)*x →\n      let E := T.filter (fun a => (Q.filter (· ∣ a/profile a)).card ≤ R+4200)\n      (∑ a ∈ E, slowActualLoad M z a) ≤ ε*(A.card:ℝ) ∧\n      ∀ a ∈ T \\ E,\n        let W := Q.filter (· ∣ a/profile a)\n        let S := P.filter (· ∣ a/profile a)\n        U^4200 ≤ (W \\ S).prod id ∧\n        Ureal^4200 ≤ (((W \\ S).prod id:ℕ):ℝ) ∧\n        (W \\ S).prod id*S.prod id = a/profile a ∧\n        ((S.prod id:ℕ):ℝ) ≤ (M:ℝ)/profile a/Ureal^4200",
-    "dependencies": [],
-    "status": "PENDING CI"
+    "dependencies": [
+      "Erdos708.prime_mertens_product_lower",
+      "Erdos708.slow_actual_low_rank_full_price_reserve",
+      "Erdos708.slow_actual_profile_load",
+      "Erdos708.slow_eventual_low_rank_error",
+      "Erdos708.slow_eventual_parameter_limits",
+      "Erdos708.slow_exact_profile_partition",
+      "Erdos708.slow_low_rank_integer_cutoffs"
+    ],
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "84c3d6cd97b6044b6ebfadec2d7e95fd0082fdcb",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49869449399"
   },
   {
     "id": "Erdos708.slow_actual_small_no_rare_boundary_payment",
