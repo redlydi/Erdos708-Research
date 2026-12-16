@@ -46,6 +46,75 @@ private theorem slow_boundary_actual_saturated_labels
   have sums := sum_le_sum_of_subset_of_nonneg inc (fun q _ _ => zn q)
   linarith only [labels.2,sums]
 
+/-- §8, large rare class: the actual natural-quotient §7 exclusion gives
+the escape inequality directly, without a stronger real-quotient premise. -/
+theorem slow_actual_large_rare_label
+    (D G : Finset ℕ) (M a h e U : ℕ) (z : ℕ → ℝ) (c ξ T : ℝ)
+    (hp : 0 < h) (ep : 0 < e) (ap : 0 < a) (ab : a ≤ M)
+    (up : 1 ≤ U) (xn : 0 ≤ ξ) (tn : 0 ≤ T)
+    (sub : D ⊆ G) (pr : ∀ p ∈ G, p.Prime)
+    (cu : c < 1) (ze : z e ≤ 1) (over : 2 < c+z e+D.sum z)
+    (div : h*e*D.prod id ∣ a)
+    (space : e*D.prod id ≤ M/h/U^4200)
+    (large : (M:ℝ)/h < (e:ℝ)^3*(U:ℝ)^2)
+    (excluded : ∀ p ∈ D, (M/h/U^4200)*p < (D.prod id)^2)
+    (threshold : T^2 ≤ (M:ℝ)/h)
+    (second : ∀ (p r : ℕ) (J : List ℕ), p ∈ G →
+      (∀ q ∈ J, q ∈ G ∧ q ≤ r) → p*J.prod*r ≤ M →
+      z p+(J.map z).sum ≤ 1+ξ) :
+    h*e ∣ a ∧ T ≤ (M:ℝ)/↑(h*e) ∧ c+z e+D.sum z ≤ c+z e+1+ξ := by
+  classical
+  have ne : D.Nonempty := by
+    by_contra hn
+    have eq : D = ∅ := Finset.not_nonempty_iff_eq_empty.mp hn
+    rw [eq,sum_empty] at over
+    linarith only [over,cu,ze]
+  let p := D.max' ne
+  have pm : p ∈ D := max'_mem D ne
+  have escapeNat : e*p < D.prod id := by
+    apply lt_of_not_ge
+    intro bad
+    have bound : (D.prod id)^2 ≤ (M/h/U^4200)*p := by
+      calc
+        (D.prod id)^2 = D.prod id*D.prod id := by ring
+        _ ≤ (e*p)*D.prod id := Nat.mul_le_mul_right _ bad
+        _ = (e*D.prod id)*p := by ring
+        _ ≤ _ := Nat.mul_le_mul_right _ space
+    exact (not_le_of_gt (excluded p pm)) bound
+  have u2 : U^2 ≤ U^4200 := Nat.pow_le_pow_right up (by norm_num)
+  have room : e*D.prod id*U^2 ≤ M/h :=
+    (Nat.mul_le_mul_left _ u2).trans
+      ((Nat.le_div_iff_mul_le (pow_pos (show 0 < U by omega) 4200)).mp space)
+  have hr : (0:ℝ) < h := by exact_mod_cast hp
+  have roomR : (e:ℝ)*((D.prod id:ℕ):ℝ)*(U:ℝ)^2 ≤ (M:ℝ)/h := by
+    apply (le_div_iff₀ hr).mpr
+    exact_mod_cast (Nat.mul_le_mul_right h room).trans (Nat.div_mul_le_self M h)
+  have geo := slow_large_rare_boundary ((M:ℝ)/h) (e:ℝ) ((D.prod id:ℕ):ℝ)
+    (p:ℝ) (U:ℝ) (by exact_mod_cast ep)
+    (by exact_mod_cast (pr p (sub pm)).one_le) (by exact_mod_cast up)
+    roomR large (by exact_mod_cast escapeNat)
+  have below : ∀ q ∈ D, q ≤ e := by
+    intro q hq
+    have qp : (q:ℝ) ≤ p := by exact_mod_cast le_max' D q hq
+    exact_mod_cast (qp.trans geo.1.le)
+  have fit : e*D.prod id ≤ M := by
+    have size := (Nat.le_of_dvd ap div).trans ab
+    calc
+      e*D.prod id = 1*(e*D.prod id) := by simp
+      _ ≤ h*(e*D.prod id) := Nat.mul_le_mul_right _ hp
+      _ = h*e*D.prod id := by ring
+      _ ≤ M := size
+  have load := slow_regular_load_with_reserved_prime D G M e z ξ sub xn below fit second
+  have prod : h*1*e^2 ≤ M := by
+    have b := (lt_div_iff₀ hr).mp geo.2.1
+    have b' : (h:ℝ)*1*(e:ℝ)^2 ≤ M := by nlinarith only [b]
+    exact_mod_cast b'
+  have len := slow_boundary_second_label_quotient M h 1 e T hp (by decide) ep
+    prod tn (by simpa using threshold)
+  refine ⟨(dvd_mul_right (h*e) (D.prod id)).trans div,?_,?_⟩
+  · simpa using len.2
+  · linarith only [load]
+
 /-- §8: payment of the actual small-rare and no-rare surviving overloads.
 The `second` hypothesis is exactly the regular-price bound supplied by §4
 (6), in the finite `slow_regular_second_maximum` form (including `4 ≤ r`).
