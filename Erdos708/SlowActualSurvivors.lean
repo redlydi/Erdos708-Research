@@ -62,8 +62,9 @@ theorem slow_actual_significant_load_approximation
     intro high
     exact notS (mem_filter.mpr
       ⟨mem_filter.mpr ⟨(mem_filter.mp pw).1,high⟩,(mem_filter.mp pw).2⟩)
-  have count : ((W\S).card:ℝ) ≤ R :=
-    (by exact_mod_cast card_le_card (sdiff_subset : W\S ⊆ W)).trans rank
+  have included : ((W\S).card:ℝ) ≤ (W.card:ℝ) := by
+    exact_mod_cast card_le_card (sdiff_subset : W\S ⊆ W)
+  have count : ((W\S).card:ℝ) ≤ R := included.trans rank
   have remainder : (W\S).sum z ≤ κ*R := by
     calc
       _ ≤ ∑ _p ∈ W\S, κ := sum_le_sum each

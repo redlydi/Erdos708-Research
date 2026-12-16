@@ -20,8 +20,9 @@ private theorem slow_actual_dyadic_strip_bound (x : ℝ) (R : ℕ)
     · subst R
       simp only [Nat.log_zero_right,Nat.cast_zero,zero_mul]
       linarith only [x1]
-    have bound : (2:ℝ)^Nat.log 2 R ≤ (Real.exp x)^3 :=
-      (by exact_mod_cast Nat.pow_log_le_self 2 rp).trans rank
+    have power : (2:ℝ)^Nat.log 2 R ≤ (R:ℝ) := by
+      exact_mod_cast Nat.pow_log_le_self 2 rp
+    have bound : (2:ℝ)^Nat.log 2 R ≤ (Real.exp x)^3 := power.trans rank
     have h := Real.log_le_log (by positivity : (0:ℝ) < 2^Nat.log 2 R) bound
     simpa only [Real.log_pow,Real.log_exp,Nat.cast_ofNat] using h
   have scaled := (le_div_iff₀ lp).mpr logs
@@ -111,12 +112,12 @@ theorem slow_eventual_actual_total_rank_price
     field_simp [Bp.ne',kp.ne',(by positivity : (0:ℝ) < 1+δ/4).ne'] <;> ring
   rw [coeff] at bound
   have budget : penalty ≤ n*(Real.exp 1*8+B-1) := by
-    have retention := slow_actual_source_retention s M U A z (by omega)
-      (by omega) ul src half ne price good
+    have retention := slow_actual_source_retention s M U A z (Nat.zero_lt_of_lt mp)
+      (lt_of_lt_of_le (by decide : 0 < 2) hu) ul src half ne price good
     have target := retention.2.2
-    have partial : penalty ≤ ∑ b ∈ window s M, max (Z b-1) 0 :=
+    have restricted : penalty ≤ ∑ b ∈ window s M, max (Z b-1) 0 :=
       sum_le_sum_of_subset_of_nonneg (filter_subset _ _) (fun _ _ _ => le_max_right _ _)
-    exact partial.trans (by simpa only [← deficit,add_sub_assoc] using target)
+    exact restricted.trans (by simpa only [← deficit,add_sub_assoc] using target)
   have budget' : penalty ≤ (Real.exp 1*8+1)*n*B := by
     have cmp : Real.exp 1*8+B-1 ≤ (Real.exp 1*8+1)*B := by
       nlinarith only [B1,Real.exp_pos (1:ℝ)]
@@ -211,8 +212,9 @@ theorem slow_eventual_actual_significant_rank_price
     have incl : S ⊆ Q.filter (· ∣ a/h) := by
       intro p pq
       exact mem_filter.mpr ⟨ps (mem_filter.mp pq).1,(mem_filter.mp pq).2⟩
-    have sig : (S.card:ℝ) ≤ C₀*x :=
-      (by exact_mod_cast card_le_card incl).trans total
+    have count : (S.card:ℝ) ≤ ((Q.filter (· ∣ a/h)).card:ℝ) := by
+      exact_mod_cast card_le_card incl
+    have sig : (S.card:ℝ) ≤ C₀*x := count.trans total
     have load := (slow_actual_profile_load M U a Q z um
       (mem_Ioc.mp (src (sub at'))).1 price (Subset.refl Q)).2 sf
     have full : (Q.filter (· ∣ a/h)).sum z ≤ ((Q.filter (· ∣ a/h)).card:ℝ) := by
@@ -311,7 +313,8 @@ theorem slow_eventual_actual_unsaturated_budget :
     intro a ah
     obtain ⟨at',over,rank⟩ := mem_filter.mp ah
     have ad := (mem_filter.mp at').1
-    exact ⟨(mem_filter.mp at').2,(data a ad).1,by simpa using over,rank.le⟩
+    exact ⟨(mem_filter.mp at').2,(data a ad).1,
+      by change 2+1 < Z a; linarith only [over],rank.le⟩
   have bound := slow_actual_unsaturated_penalty_budget s M U A D x (C*x) z
     src sub half ne hu um ul x21 (by positivity) price
     (fun a ad => (data a ad).1) (fun a ad => (data a ad).2) good
