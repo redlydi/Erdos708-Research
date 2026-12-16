@@ -13700,8 +13700,20 @@
     "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
     "location": "§3 retained-source external factorization and total rank",
     "statement": "theorem slow_actual_retained_external_data (M a : ℕ) (x : ℝ) (z : ℕ → ℝ)\n    (mp : 1 < M) (aw : a ∈ window 0 M)\n    (price : ∀ p ∈ primesTo M, 0 ≤ z p ∧ z p ≤ 1) :\n    let B := Real.exp x\n    let U := ⌊Real.exp (Real.log (M:ℝ)/B^3)⌋₊\n    let h := slowActualProfile U a\n    let Q := (primesTo M).filter (fun p => U < p)\n    let W := Q.filter (· ∣ a/h)\n    U ≤ M → (∀ p ∈ primesTo M, U < p → ¬p^2 ∣ a) →\n    W.prod id = a/h ∧ (W.card:ℝ) ≤ B^3 ∧\n      slowActualLoad M z a = slowActualLoad U z h+W.sum z",
-    "dependencies": [],
-    "status": "PENDING CI"
+    "dependencies": [
+      "Erdos708.slowActualProfile_spec",
+      "Erdos708.slow_actual_profile_load",
+      "Erdos708.slow_exact_profile_partition",
+      "Erdos708.slow_retained_external_factorization"
+    ],
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "3600808b519c9b93631401862c7fb384142ade23",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49879090562"
   },
   {
     "id": "Erdos708.slow_actual_capped_rank_strip",
@@ -13709,8 +13721,20 @@
     "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
     "location": "§5 (7), actual full capped penalty for a rank strip",
     "statement": "theorem slow_actual_capped_rank_strip (δ C₀ : ℝ)\n    (dp : 0 < δ) (du : δ ≤ 1) (cn : 0 ≤ C₀) :\n    ∃ C K : ℝ, 0 < C ∧ 0 < K ∧\n      ∀ (X θ : ℝ) (s M U m : ℕ) (P T : Finset ℕ) (z : ℕ → ℝ),\n      0 < X → 1 ≤ Real.log X → 0 < θ →\n      reciprocalMass P ≤ C₀*Real.log X → C*Real.log X ≤ m →\n      2 ≤ U → U ≤ M → 20 ≤ Real.log (U:ℝ) →\n      P ⊆ (primesTo M).filter (fun p => U < p) →\n      (∀ q, 0 ≤ z q) → (∀ p ∈ primesTo M, 0 ≤ z p ∧ z p ≤ 1) →\n      T ⊆ window 0 M →\n      (∀ a ∈ T,\n        let h := slowActualProfile U a\n        let W := P.filter (· ∣ a/h)\n        slowActualLoad U z h < 1 ∧ m ≤ W.card ∧ W.card < 2*m ∧\n        2+δ < slowActualLoad U z h+W.sum z ∧\n        (θ*W.card ≤ δ/64 ∨ ∀ q ∈ W, θ ≤ z q)) →\n      (δ/4/(1+δ/4))*(X^12/K)*θ*(T.card:ℝ) ≤\n        ∑ b ∈ (window s M).filter\n          (fun b => slowActualLoad U z (slowActualProfile U b) < 1),\n            max (slowActualLoad M z b-1) 0",
-    "dependencies": [],
-    "status": "PENDING CI"
+    "dependencies": [
+      "Erdos708.slowActualProfile_spec",
+      "Erdos708.slow_actual_profile_load",
+      "Erdos708.slow_actual_rank_strip_count",
+      "Erdos708.slow_exact_profile_partition"
+    ],
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "3600808b519c9b93631401862c7fb384142ade23",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49879090562"
   },
   {
     "id": "Erdos708.slow_actual_dyadic_rank_price",
@@ -13718,8 +13742,18 @@
     "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
     "location": "§5 dyadic rank-strip summation at full source price",
     "statement": "theorem slow_actual_dyadic_rank_price (δ C₀ : ℝ)\n    (dp : 0 < δ) (du : δ ≤ 1) (cn : 0 ≤ C₀) :\n    ∃ C K : ℝ, 0 < C ∧ 0 < K ∧\n      ∀ (X θ W : ℝ) (s M U R : ℕ) (P T : Finset ℕ) (z : ℕ → ℝ),\n      0 < X → 1 ≤ Real.log X → 0 < θ → 0 ≤ W →\n      reciprocalMass P ≤ C₀*Real.log X →\n      2 ≤ U → U ≤ M → 20 ≤ Real.log (U:ℝ) →\n      P ⊆ (primesTo M).filter (fun p => U < p) →\n      (∀ q, 0 ≤ z q) → (∀ p ∈ primesTo M, 0 ≤ z p ∧ z p ≤ 1) →\n      T ⊆ window 0 M →\n      (∀ a ∈ T,\n        let h := slowActualProfile U a\n        let S := P.filter (· ∣ a/h)\n        slowActualLoad U z h < 1 ∧ 2*C*Real.log X ≤ S.card ∧ S.card ≤ R ∧\n        2+δ < slowActualLoad U z h+S.sum z ∧\n        (θ*S.card ≤ δ/64 ∨ ∀ q ∈ S, θ ≤ z q) ∧ slowActualLoad M z a ≤ W) →\n      (δ/4/(1+δ/4))*(X^12/K)*θ*(∑ a ∈ T, slowActualLoad M z a) ≤\n        W*(∑ b ∈ (window s M).filter\n          (fun b => slowActualLoad U z (slowActualProfile U b) < 1),\n            max (slowActualLoad M z b-1) 0)*((Nat.log 2 R:ℝ)+1)",
-    "dependencies": [],
-    "status": "PENDING CI"
+    "dependencies": [
+      "Erdos708.slow_actual_capped_rank_strip",
+      "Erdos708.slow_exact_profile_partition"
+    ],
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "3600808b519c9b93631401862c7fb384142ade23",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49879090562"
   },
   {
     "id": "Erdos708.slow_actual_unsaturated_penalty_budget",
@@ -13736,8 +13770,17 @@
     "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
     "location": "§3 actual natural cutoff source sieve scales",
     "statement": "theorem slow_eventual_actual_source_cutoff :\n    ∀ᶠ x : ℝ in atTop, ∀ M : ℕ, 1 < M →\n      Real.exp x-1 ≤ 2*Real.log (Real.log (M:ℝ)) →\n      let U := ⌊Real.exp (Real.log (M:ℝ)/(Real.exp x)^3)⌋₊\n      U ≤ M ∧ 2 ≤ U ∧ 20 ≤ Real.log (U:ℝ)",
-    "dependencies": [],
-    "status": "PENDING CI"
+    "dependencies": [
+      "Erdos708.slow_eventual_parameter_limits"
+    ],
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "3600808b519c9b93631401862c7fb384142ade23",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49879090562"
   },
   {
     "id": "Erdos708.slow_eventual_actual_total_rank_price",

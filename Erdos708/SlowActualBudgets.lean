@@ -74,7 +74,7 @@ theorem slow_actual_unsaturated_penalty_budget
   have count : ((T\H).card:ℝ) ≤ A.card := by exact_mod_cast card_le_card tsub
   have rest : (∑ a ∈ T\H, Z a) ≤ (3+R)*(A.card:ℝ) := by
     calc
-      _ ≤ ∑ _a ∈ T\H, 3+R := sum_le_sum small
+      _ ≤ ∑ _a ∈ T\H, (3+R) := sum_le_sum small
       _ = (3+R)*((T\H).card:ℝ) := by rw [sum_const,nsmul_eq_mul,mul_comm]
       _ ≤ _ := mul_le_mul_of_nonneg_left count (by linarith only [rn])
   have rankSplit : (∑ a ∈ T\H, Z a)+(∑ a ∈ H, Z a) = ∑ a ∈ T, Z a :=
