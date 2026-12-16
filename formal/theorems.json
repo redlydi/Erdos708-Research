@@ -13330,7 +13330,7 @@
     "lean_file": "Erdos708/AnalyticFiniteInputs.lean",
     "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
     "location": "§8, saturated labels omit at most one regular prime",
-    "statement": "theorem slow_saturated_label_selection\n    (R : Finset ℕ) (N T : ℝ) (z : ℕ → ℝ)\n    (tp : 0 < T) (threshold : T^2 ≤ N)\n    (pos : ∀ p ∈ R, 0 < p) (price : ∀ p ∈ R, z p ≤ 1)\n    (fit : (R.prod id:ℝ) ≤ N) :\n    let P : Finset ℕ := R.filter (fun p => T ≤ N/(p:ℝ))\n    (R \\ P).card ≤ 1 ∧ R.sum z ≤ P.sum z+1",
+    "statement": "theorem slow_saturated_label_selection\n    (R : Finset ℕ) (N T : ℝ) (z : ℕ → ℝ)\n    (tp : 0 < T) (threshold : T^2 ≤ N)\n    (pos : ∀ p ∈ R, 0 < p) (price : ∀ p ∈ R, z p ≤ 1)\n    (fit : ((R.prod id:ℕ):ℝ) ≤ N) :\n    let P : Finset ℕ := R.filter (fun p => T ≤ N/(p:ℝ))\n    (R \\ P).card ≤ 1 ∧ R.sum z ≤ P.sum z+1",
     "dependencies": [],
     "status": "PENDING CI"
   },

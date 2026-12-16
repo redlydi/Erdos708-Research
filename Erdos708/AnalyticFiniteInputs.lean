@@ -3778,7 +3778,7 @@ theorem slow_saturated_label_selection
     (R : Finset ℕ) (N T : ℝ) (z : ℕ → ℝ)
     (tp : 0 < T) (threshold : T^2 ≤ N)
     (pos : ∀ p ∈ R, 0 < p) (price : ∀ p ∈ R, z p ≤ 1)
-    (fit : (R.prod id:ℝ) ≤ N) :
+    (fit : ((R.prod id:ℕ):ℝ) ≤ N) :
     let P : Finset ℕ := R.filter (fun p => T ≤ N/(p:ℝ))
     (R \ P).card ≤ 1 ∧ R.sum z ≤ P.sum z+1 := by
   classical
@@ -3809,7 +3809,7 @@ theorem slow_saturated_label_selection
     have le : p*q ≤ R.prod id := by
       have hh := Nat.le_of_dvd (prod_pos pos) (prod_dvd_prod_of_subset {p,q} R id sub)
       simpa [prod_insert,pq] using hh
-    exact (not_lt_of_ge ((show (p:ℝ)*(q:ℝ) ≤ (R.prod id:ℝ) by exact_mod_cast le).trans fit)) over
+    exact (not_lt_of_ge ((show (p:ℝ)*(q:ℝ) ≤ ((R.prod id:ℕ):ℝ) by exact_mod_cast le).trans fit)) over
   have split : (R \ P).sum z+P.sum z = R.sum z := sum_sdiff pr
   have lost : (R \ P).sum z ≤ 1 := by
     calc
