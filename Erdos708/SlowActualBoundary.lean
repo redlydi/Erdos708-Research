@@ -36,8 +36,8 @@ private theorem slow_boundary_actual_saturated_labels
     exact_mod_cast (show D.prod id*(h*e) ≤ M by rwa [mul_comm])
   have labels := slow_saturated_label_selection D ((M:ℝ)/↑(h*e)) T z tp threshold
     (fun p pd => (pr p (sub pd)).pos) (fun p pd => price p (sub pd)) fit
-  have inc : D.filter (fun p => T ≤ ((M:ℝ)/↑(h*e))/(p:ℝ)) ⊆
-      (G.filter (fun p => T ≤ (M:ℝ)/↑(h*(e*p)))).filter (· ∣ a) := by
+  have inc : D.filter (fun p : ℕ => T ≤ ((M:ℝ)/↑(h*e))/(p:ℝ)) ⊆
+      (G.filter (fun p : ℕ => T ≤ (M:ℝ)/↑(h*(e*p)))).filter (· ∣ a) := by
     intro p pd
     obtain ⟨pd,len⟩ := mem_filter.mp pd
     have pa : p ∣ a := (dvd_prod_of_mem id pd).trans ((dvd_mul_left _ _).trans div)
