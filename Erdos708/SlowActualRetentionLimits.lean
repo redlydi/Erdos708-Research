@@ -45,7 +45,9 @@ private theorem slow_eventual_actual_retention_error (ε : ℝ) (ep : 0 < ε) :
   have mr : 0 < (M:ℝ) := by exact_mod_cast (show 0 < M by omega)
   have lp : 0 < L := Real.log_pos (by exact_mod_cast mp)
   have vp : 0 < V := by dsimp [V]; positivity
-  have np : 0 < n := by exact_mod_cast Finset.card_pos.mpr ne
+  have np : 0 < n := by
+    change 0 < (A.card:ℝ)
+    exact_mod_cast Finset.card_pos.mpr ne
   obtain ⟨_um,hu,ul⟩ := scales M mp range
   have up : 0 < U := by omega
   have ur : 0 < (U:ℝ) := Nat.cast_pos.mpr up
@@ -70,6 +72,7 @@ private theorem slow_eventual_actual_retention_error (ε : ℝ) (ep : 0 < ε) :
   have cut : 8*Real.log L ≤ V := (limits L lp range).2.2.1
   have firstExponent : t-V/2 ≤ -x := by
     change t ≤ 2*Real.log L at range
+    dsimp only [t,B,V,L] at cut range xt ⊢
     linarith only [cut,range,xt]
   have b11 : 11 ≤ B := by
     have h := Real.add_one_le_exp x
