@@ -14456,5 +14456,14 @@
     "statement": "theorem joint_actual_marked_subsequence_with_projection (c : ℝ) (cp : 0 < c) (cu : c < 1)\n    (t : ℕ → ℝ) (tp : ∀ n, 0 < t n) (grow : Tendsto t atTop atTop)\n    (w : ℕ → ℕ → ℝ)\n    (wp : ∀ n, ∀ p ∈ jointActualPrimeBand c 1 (t n), 0 ≤ w n p ∧ w n p ≤ 1) :\n    ∃ (ν : FiniteMeasure (JointActualRectangle c)) (φ : ℕ → ℕ), StrictMono φ ∧\n      Tendsto (fun n => jointActualMarkedIntensity c (t (φ n)) (tp (φ n))\n        (w (φ n)) (wp (φ n))) atTop (𝓝 ν) ∧\n      (ν : Measure _).map (fun z : JointActualRectangle c => (z.1:ℝ)) =\n        jointActualLocationIntensity c ∧\n      (∃ κ : ProbabilityTheory.Kernel (Set.Icc c 1) (Set.Icc (0:ℝ) 1),\n        ProbabilityTheory.IsMarkovKernel κ ∧ (ν : Measure _).fst.compProd κ = (ν : Measure _)) ∧\n      ∀ j : ℕ, (Measure.pi (fun _ : Fin j => (ν : Measure _)))\n        {z | ∑ i : Fin j, ((z i).1:ℝ) = 1} = 0",
     "dependencies": [],
     "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_actual_inverse_residual_mass",
+    "lean_file": "Erdos708/SlowActualInverseMass.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§10, inference from (14) to (15), actual second-largest-prime residual",
+    "statement": "theorem slow_actual_inverse_residual_mass (M U : ℕ) (D : Finset ℕ) (z : ℕ → ℝ)\n    (src : D ⊆ window 0 M)\n    (price : ∀ p ∈ primesTo M, 0 ≤ z p ∧ z p ≤ 1) :\n    let P := (primesTo M).filter (fun p => U < p ∧ 0 < z p)\n    let R := fun a => P.filter (· ∣ a)\n    let q := fun a => ((R a).erase ((R a).sup id)).sup id\n    (∑ a ∈ D, if 2 ≤ (R a).card then max ((R a).sum z-z (q a)-1) 0 else 0) ≤\n      (M:ℝ)*(∑ p ∈ (primesTo M).filter (fun p => U < p ∧ p^3 ≤ M), z p/p)",
+    "dependencies": [],
+    "status": "PENDING CI"
   }
 ]
