@@ -39,7 +39,7 @@ theorem slow_actual_large_rare_increment_payment
       z p+(J.map z).sum ≤ 1+ξ)
     (tn : 0 ≤ T) (threshold : T^2 ≤ (M:ℝ)/h)
     (sieve : Real.exp (200*ell*Real.log (U:ℝ)) ≤ T) :
-    let B := E.filter (fun e => (M:ℝ)/h < (e:ℝ)^3*(U:ℝ)^2)
+    let B := E.filter (fun e : ℕ => (M:ℝ)/h < (e:ℝ)^3*(U:ℝ)^2)
     let Y := fun b : ℕ => c+((E∪G).filter (· ∣ b)).sum z
     let Y₀ := fun b : ℕ => c+(((E\B)∪G).filter (· ∣ b)).sum z
     let I := (window s M).filter (fun b => h ∣ b ∧
@@ -52,7 +52,7 @@ theorem slow_actual_large_rare_increment_payment
   classical
   intro B Y Y₀ I ε small
   let D := fun a : ℕ => G.filter (· ∣ a)
-  let Q := B.filter (fun e => T ≤ (M:ℝ)/↑(h*e))
+  let Q := B.filter (fun e : ℕ => T ≤ (M:ℝ)/↑(h*e))
   have bs : B ⊆ E := filter_subset _ _
   have qs : Q ⊆ B := filter_subset _ _
   have prE (q : ℕ) (qe : q ∈ E) : q.Prime := (mem_filter.mp (es qe)).2
@@ -84,8 +84,9 @@ theorem slow_actual_large_rare_increment_payment
   have source_prod (a : ℕ) (ha : a ∈ A) :
       ((E∪G).filter (· ∣ a)).prod id = label a*(D a).prod id := by
     dsimp only [D]
-    simp only [filter_union,prod_union (dis.mono (filter_subset _ _) (filter_subset _ _)),
-      singleton a ha,prod_singleton,id]
+    rw [filter_union,prod_union (dis.mono (filter_subset _ _) (filter_subset _ _)),
+      singleton a ha]
+    simp only [prod_singleton,id_eq]
   have product_dvd (a : ℕ) (ha : a ∈ A) : h*label a*(D a).prod id ∣ a := by
     let S := (E∪G).filter (· ∣ a)
     have primes (q : ℕ) (qs' : q ∈ S) : q.Prime ∧ U < q := by
