@@ -264,18 +264,19 @@ theorem slow_actual_low_rank_full_price_reserve :
   constructor
   · calc
       (∑ a ∈ E, slowActualLoad M z a) ≤ ∑ _a ∈ E, (1+(r:ℝ)) := sum_le_sum cap
-      _ = (1+(r:ℝ))*(E.card:ℝ) := by simp [mul_comm]
+      _ = (1+(r:ℝ))*(E.card:ℝ) := by rw [sum_const,nsmul_eq_mul,mul_comm]
       _ ≤ (1+(r:ℝ))*(β*(K*n*x)) := mul_le_mul_of_nonneg_left card (by positivity)
       _ = _ := by dsimp only [β]; simp only [mul_assoc]
   · intro a ha W S
     obtain ⟨ht,notE⟩ := mem_sdiff.mp ha
-    have sr := (retained a ht).2.2.2.1
+    have sr : S.card ≤ R := (retained a ht).2.2.2.1
     have sub : S ⊆ W := by
       intro q hq
       exact mem_filter.mpr ⟨pq (mem_filter.mp hq).1,(mem_filter.mp hq).2⟩
     have rk : r < W.card := by
-      by_contra! h
-      exact notE (mem_filter.mpr ⟨ht,h⟩)
+      apply lt_of_not_ge
+      intro small
+      exact notE (mem_filter.mpr ⟨ht,small⟩)
     have rough (q : ℕ) (hq : q ∈ W) : U < q :=
       (mem_filter.mp (mem_filter.mp hq).1).2
     have reserve := slow_insignificant_reserve W S U 4200 r R sub (by omega)
@@ -295,13 +296,14 @@ theorem slow_actual_low_rank_full_price_reserve :
           apply Finset.prod_le_prod
           · intro q hq; exact le_trans zero_le_one u1
           · intro q hq; exact (realRough q (mem_sdiff.mp hq).1).le
-        _ = _ := by norm_cast
+        _ = _ := by simp only [Nat.cast_prod,id]
     have factor : (W \ S).prod id*S.prod id = a/profile a :=
       (prod_sdiff sub).trans (whole a ht)
     have size : ((W.prod id:ℕ):ℝ) ≤ (M:ℝ)/profile a := by
       rw [whole a ht]
       apply (le_div_iff₀ (by exact_mod_cast (prof a (pos a ht)).1)).mpr
-      exact_mod_cast (Nat.div_mul_le_self a (profile a)).trans (mem_Ioc.mp (src ht)).2
+      have ab : a ≤ M := by simpa only [zero_add] using (mem_Ioc.mp (src ht)).2
+      exact_mod_cast (Nat.div_mul_le_self a (profile a)).trans ab
     have facR : (((S.prod id:ℕ):ℝ))*(((W \ S).prod id:ℕ):ℝ) = ((W.prod id:ℕ):ℝ) := by
       exact_mod_cast (show S.prod id*(W \ S).prod id=W.prod id by
         rw [mul_comm]; exact prod_sdiff sub)
@@ -483,7 +485,7 @@ theorem slow_eventual_actual_low_rank_full_price_reserve
       have up : 0 < U := lt_of_lt_of_le (by decide : 0 < 2) hu
       have h := Real.log_le_log (Nat.cast_pos.mpr up)
         (Nat.floor_le (Real.exp_pos _).le)
-      simpa only [Real.log_exp] using h
+      simpa only [Ureal,Real.log_exp] using h
     calc
       1/V ≤ D*Real.log (U:ℝ) := base
       _ ≤ D*(L/(Real.exp x)^3) := mul_le_mul_of_nonneg_left upper Dp.le

@@ -13187,7 +13187,14 @@
       "Erdos708.atom_partition",
       "Erdos708.mixed_atom_cube"
     ],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "2392e28e0587217262a789bbed752e7e8d3b5e73",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49867008954"
   },
   {
     "id": "Erdos708.slow_low_rank_source_anchor",
@@ -13198,7 +13205,14 @@
     "dependencies": [
       "Erdos708.slow_bounded_anchor_selection"
     ],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "2392e28e0587217262a789bbed752e7e8d3b5e73",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49867008954"
   },
   {
     "id": "Erdos708.slow_low_rank_cube_quotient",
@@ -13223,14 +13237,21 @@
     "location": "§6 (9), actual low-rank source count from arithmetic anchors and cofactors",
     "statement": "theorem slow_actual_low_rank_source_count :\n    ∃ C : ℝ, 0 < C ∧ ∀ (s M U R r : ℕ) (x σ θ : ℝ)\n      (P Q A : Finset ℕ) (z core : ℕ → ℝ) (profile : ℕ → ℕ),\n      1 < M → 2 ≤ U → 20 ≤ Real.log (U:ℝ) →\n      31 ≤ x → (U:ℝ) ≤ Real.exp (Real.log (M:ℝ)/(Real.exp x)^3) →\n      0 < R → 0 < r → 3 ≤ Real.log (M:ℝ)/(26*(R:ℝ)) →\n      2 ≤ Real.log (M:ℝ)/(12*(r:ℝ)) → 0 < σ → 0 < θ →\n      P ⊆ Q → (∀ q ∈ Q, q.Prime) → (∀ q ∈ P, U < q) →\n      (∀ q ∈ P, θ ≤ z q ∧ z q ≤ 1) →\n      (∀ q, 0 ≤ z q) → (∀ h, 0 ≤ core h) →\n      (∀ v, 0 < v → 0 < profile v ∧ profile v ∣ v ∧\n        (∀ p : ℕ, p.Prime → p ∣ profile v → p ∈ primesTo U) ∧\n        (∀ p ∈ primesTo U, ¬p ∣ v/profile v)) →\n      A ⊆ window 0 M →\n      (∀ a ∈ A, (profile a)^2 ≤ M ∧ core (profile a) < 1 ∧\n        (Q.filter (· ∣ a/profile a)).prod id = a/profile a ∧\n        (Q.filter (· ∣ a/profile a)).card ≤ r ∧\n        (P.filter (· ∣ a/profile a)).card ≤ R ∧\n        2+2*σ < core (profile a)+(P.filter (· ∣ a/profile a)).sum z) →\n      let L := Real.log (M:ℝ)\n      let Z := ⌊Real.exp (L/(12*(r:ℝ)))⌋₊\n      let V := ∏ q ∈ primesTo U, (1-1/(q:ℝ))\n      let K := 14/(L/(26*(R:ℝ)))*Real.exp (reciprocalMass P)\n      let J := C*(2:ℝ)^R*Real.exp (reciprocalMass P)+288*K*(1+1/Real.log 2)/V\n      let η := (Real.exp (-L/12)+(1+reciprocalMass Q)^r*Real.log 4/Real.log Z*Real.exp 1)/V\n      let I := (window s M).filter (fun b => core (profile b) < 1)\n      let Y := fun b => core (profile b)+(P.filter (· ∣ b)).sum z\n      (σ/(1+σ))*(1/(4*J*η))*θ*(A.card:ℝ) ≤\n        ∑ b ∈ I, max (Y b-1) 0",
     "dependencies": [
+      "Erdos708.slow_exact_profile_partition",
       "Erdos708.slow_low_rank_actual_payment",
-      "Erdos708.slow_low_rank_source_anchor",
-      "Erdos708.slow_low_rank_quotient_scales",
       "Erdos708.slow_low_rank_cube_quotient",
       "Erdos708.slow_low_rank_integer_cutoffs",
-      "Erdos708.slow_exact_profile_partition"
+      "Erdos708.slow_low_rank_quotient_scales",
+      "Erdos708.slow_low_rank_source_anchor"
     ],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "2392e28e0587217262a789bbed752e7e8d3b5e73",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49867008954"
   },
   {
     "id": "Erdos708.slow_retained_external_factorization",
@@ -13326,7 +13347,14 @@
     "dependencies": [
       "Erdos708.slow_integer_obstruction"
     ],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "2392e28e0587217262a789bbed752e7e8d3b5e73",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49867008954"
   },
   {
     "id": "Erdos708.slow_regular_second_label_selection",
@@ -13385,7 +13413,14 @@
     "dependencies": [
       "Erdos708.slow_regular_second_label_selection"
     ],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "2392e28e0587217262a789bbed752e7e8d3b5e73",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49867008954"
   },
   {
     "id": "Erdos708.slow_boundary_actual_large_label",
@@ -13394,11 +13429,18 @@
     "location": "§8, actual large rare label after §7 exclusion",
     "statement": "theorem slow_boundary_actual_large_label\n    (D G : Finset ℕ) (M a h e U : ℕ) (z : ℕ → ℝ)\n    (c ξ R T : ℝ)\n    (hp : 0 < h) (ep : 0 < e) (ap : 0 < a) (ab : a ≤ M)\n    (up : 1 ≤ U) (xn : 0 ≤ ξ) (tn : 0 ≤ T)\n    (sub : D ⊆ G) (pr : ∀ p ∈ G, p.Prime)\n    (cu : c < 1) (ze : z e ≤ 1) (over : 2 < c+z e+D.sum z)\n    (div : h*e*D.prod id ∣ a)\n    (reserve : (U:ℝ)^2 ≤ R)\n    (space : (e:ℝ)*((D.prod id:ℕ):ℝ)*R ≤ (M:ℝ)/h)\n    (large : (M:ℝ)/h < (e:ℝ)^3*(U:ℝ)^2)\n    (excluded : ∀ p ∈ D,\n      ((M:ℝ)/h)*(p:ℝ) < ((D.prod id:ℕ):ℝ)^2*R)\n    (threshold : T^2 ≤ (M:ℝ)/h)\n    (second : ∀ (p r : ℕ) (J : List ℕ), p ∈ G →\n      (∀ q ∈ J, q ∈ G ∧ q ≤ r) → p*J.prod*r ≤ M →\n      z p+(J.map z).sum ≤ 1+ξ) :\n    h*e ∣ a ∧ T ≤ (M:ℝ)/↑(h*e) ∧ c+z e+D.sum z ≤ c+z e+1+ξ",
     "dependencies": [
+      "Erdos708.slow_boundary_second_label_quotient",
       "Erdos708.slow_large_rare_boundary",
-      "Erdos708.slow_regular_load_with_reserved_prime",
-      "Erdos708.slow_boundary_second_label_quotient"
+      "Erdos708.slow_regular_load_with_reserved_prime"
     ],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "2392e28e0587217262a789bbed752e7e8d3b5e73",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49867008954"
   },
   {
     "id": "Erdos708.slowActualProfile_spec",
@@ -13442,8 +13484,20 @@
     "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
     "location": "§8, actual arithmetic boundary payment",
     "statement": "theorem slow_actual_small_no_rare_boundary_payment\n    (A E Greg : Finset ℕ) (s M h U : ℕ) (ell c ξ K P₀ : ℝ)\n    (z : ℕ → ℝ)\n    (hp : 0 < h) (hu : 4 ≤ U) (vl : 20 ≤ Real.log (U:ℝ))\n    (el : 21 ≤ ell) (cn : 0 ≤ c) (cu : c < 1) (xn : 0 ≤ ξ)\n    (zn : ∀ q, 0 ≤ z q)\n    (price : ∀ q ∈ primesTo M, 0 ≤ z q ∧ z q ≤ 1)\n    (es : E ⊆ primesTo M) (gs : Greg ⊆ primesTo M)\n    (rare : ∀ q ∈ E, U < q ∧ (q:ℝ) ≤ K)\n    (regular : ∀ q ∈ Greg, U < q) (dis : Disjoint E Greg)\n    (smooth : ∀ q : ℕ, q.Prime → q ∣ h → q ∈ primesTo U)\n    (src : A ⊆ window 0 M)\n    (profile : ∀ a ∈ A, h ∣ a ∧ ∀ q ∈ primesTo U, ¬q ∣ a/h)\n    (single : ∀ a ∈ A, (E.filter (· ∣ a)).card ≤ 1)\n    (over : ∀ a ∈ A, 2 < c+((E∪Greg).filter (· ∣ a)).sum z)\n    (second : ∀ (p r : ℕ) (J : List ℕ), p ∈ Greg →\n      (∀ q ∈ J, q ∈ Greg ∧ q ≤ r) → 4 ≤ r → p*J.prod*r ≤ M →\n      z p+(J.map z).sum ≤ 1+ξ)\n    (mp : 0 < M) (kn : 0 ≤ K)\n    (cut : K^3*(U:ℝ)^2 ≤ (M:ℝ)/h)\n    (scale : (U:ℝ)^2 ≤ (M:ℝ)/h)\n    (pcut : P₀^3 ≤ (M:ℝ)/h)\n    (sieve : Real.exp (200*ell*Real.log (U:ℝ)) ≤ P₀) :\n    let Y₀ := fun b : ℕ => c+((E∪Greg).filter (· ∣ b)).sum z\n    let I := (window s M).filter (fun b => h ∣ b ∧\n      ∀ q ∈ primesTo U, ¬q ∣ b/h)\n    let C := Real.exp (1+Real.log 4/Real.log 2-Real.log (Real.log 2)+2/Real.log 2)\n    let ε := 5*Real.exp (9/10)*Real.exp (-90*ell)+72*C*reciprocalMass E\n    ε ≤ 1/2 →\n    (∑ a ∈ A, max (Y₀ a-2) 0) ≤\n      (1+4*ε)*(∑ b ∈ I, max (Y₀ b-1) 0)+ξ*(A.card:ℝ)",
-    "dependencies": [],
-    "status": "PENDING CI"
+    "dependencies": [
+      "Erdos708.slow_actual_profile_boundary_from_labels",
+      "Erdos708.slow_boundary_actual_second_label",
+      "Erdos708.slow_boundary_profile_threshold",
+      "Erdos708.slow_saturated_label_selection"
+    ],
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "2392e28e0587217262a789bbed752e7e8d3b5e73",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49867008954"
   },
   {
     "id": "Erdos708.slow_eventual_actual_rare_full_price_exclusion",
@@ -13460,7 +13514,18 @@
     "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
     "location": "§8, actual arithmetic boundary payment",
     "statement": "theorem slow_actual_large_rare_label\n    (D G : Finset ℕ) (M a h e U : ℕ) (z : ℕ → ℝ) (c ξ T : ℝ)\n    (hp : 0 < h) (ep : 0 < e) (ap : 0 < a) (ab : a ≤ M)\n    (up : 1 ≤ U) (xn : 0 ≤ ξ) (tn : 0 ≤ T)\n    (sub : D ⊆ G) (pr : ∀ p ∈ G, p.Prime)\n    (cu : c < 1) (ze : z e ≤ 1) (over : 2 < c+z e+D.sum z)\n    (div : h*e*D.prod id ∣ a)\n    (space : e*D.prod id ≤ M/h/U^4200)\n    (large : (M:ℝ)/h < (e:ℝ)^3*(U:ℝ)^2)\n    (excluded : ∀ p ∈ D, (M/h/U^4200)*p < (D.prod id)^2)\n    (threshold : T^2 ≤ (M:ℝ)/h)\n    (second : ∀ (p r : ℕ) (J : List ℕ), p ∈ G →\n      (∀ q ∈ J, q ∈ G ∧ q ≤ r) → p*J.prod*r ≤ M →\n      z p+(J.map z).sum ≤ 1+ξ) :\n    h*e ∣ a ∧ T ≤ (M:ℝ)/↑(h*e) ∧ c+z e+D.sum z ≤ c+z e+1+ξ",
-    "dependencies": [],
-    "status": "PENDING CI"
+    "dependencies": [
+      "Erdos708.slow_boundary_second_label_quotient",
+      "Erdos708.slow_large_rare_boundary",
+      "Erdos708.slow_regular_load_with_reserved_prime"
+    ],
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "2392e28e0587217262a789bbed752e7e8d3b5e73",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49867008954"
   }
 ]
