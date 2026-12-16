@@ -15058,5 +15058,68 @@
     "statement": "theorem capped_actual_three_target_resources (s M U h : ℕ) (κ : ℝ)\n    (z : ℕ → ℝ) (E : Finset ℕ) (um : U ≤ M)\n    (price : ∀ p ∈ primesTo M, 0 ≤ z p) :\n    let T := Real.exp (Real.log ((M:ℝ)/h)/3)\n    let c := cappedActualLoad U z h\n    let I := (window s M).filter (fun b => h ∣ b ∧\n      ∀ p ∈ primesTo U, ¬p ∣ b/h)\n    let S := fun b => cappedActualSignificantAtoms M U b κ z\n    let B := fun b => cappedAssemblyLargeRareAtoms M U b κ T z E\n    let Y := fun b => c+(S b).sum (cappedActualAtomPrice z)\n    let Y₀ := fun b => c+((S b)\\(B b)).sum (cappedActualAtomPrice z)\n    let expanded := fun b => c+\n      cappedAssemblyRarePrice z (cappedAssemblyFirstRare M U b κ T z E)\n    (∑ b ∈ I, max (Y b-1) 0) =\n      (∑ b ∈ I, (max (Y b-1) 0-max (Y₀ b-1) 0))+\n      (∑ b ∈ I.filter (fun b => 1 ≤ expanded b), max (Y₀ b-1) 0)+\n      (∑ b ∈ I.filter (fun b => expanded b < 1), max (Y₀ b-1) 0) ∧\n    0 ≤ ∑ b ∈ I, (max (Y b-1) 0-max (Y₀ b-1) 0) ∧\n    (∑ b ∈ I, max (Y b-1) 0) ≤\n      ∑ b ∈ window s M, max (cappedActualLoad M z b-1) 0",
     "dependencies": [],
     "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_actual_inverse_unsaturated_banks",
+    "lean_file": "Erdos708/SlowActualInverseBanks.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§10 (13)–(14), actual second-largest singleton-bank assembly before fixed-c specialization",
+    "statement": "theorem slow_actual_inverse_unsaturated_banks\n    (s M U : ℕ) (D : Finset ℕ) (ell : ℝ) (z : ℕ → ℝ)\n    (src : D ⊆ window 0 M) (hu : 2 ≤ U) (um : U ≤ M)\n    (vl : 20 ≤ Real.log (U:ℝ)) (el : 21 ≤ ell)\n    (price : ∀ p ∈ primesTo M, 0 ≤ z p ∧ z p ≤ 1)\n    (sf : ∀ a ∈ D, ∀ p ∈ primesTo M, U < p → ¬p^2 ∣ a)\n    (long : ∀ a ∈ D, Real.exp (200*ell*Real.log (U:ℝ))^2 ≤\n      (M:ℝ)/slowActualProfile U a) :\n    let profile := slowActualProfile U\n    let core := slowActualLoad U z\n    let Z := slowActualLoad M z\n    let P := (primesTo M).filter (fun p => U < p ∧ 0 < z p)\n    let R := fun a => P.filter (· ∣ a)\n    let q := fun a => ((R a).erase ((R a).sup id)).sup id\n    let T := D.filter (fun a => core (profile a) < 1)\n    let Iu := (window s M).filter (fun b => core (profile b) < 1)\n    let ε := 5*Real.exp (9/10)*Real.exp (-90*ell)\n    ε ≤ 1/2 →\n    (∑ a ∈ T, max (Z a-2) 0) ≤\n      (1+4*ε)*(∑ b ∈ Iu, max (Z b-1) 0)+\n        (∑ a ∈ T, if 2 ≤ (R a).card then max ((R a).sum z-z (q a)-1) 0 else 0)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_actual_inverse_global",
+    "lean_file": "Erdos708/SlowActualInverseBanks.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§10 (13)–(14), actual second-largest singleton-bank assembly before fixed-c specialization",
+    "statement": "theorem slow_actual_inverse_global\n    (s M U : ℕ) (A : Finset ℕ) (ell : ℝ) (z : ℕ → ℝ)\n    (mp : 0 < M) (hu : 2 ≤ U) (um : U ≤ M)\n    (vl : 20 ≤ Real.log (U:ℝ)) (el : 21 ≤ ell)\n    (src : A ⊆ window 0 M) (half : 2*A.card ≤ M) (ne : A.Nonempty)\n    (price : ∀ p ∈ primesTo M, 0 ≤ z p ∧ z p ≤ 1)\n    (good : 0 ≤ objective A (window s M) (slowActualLoad M z)) :\n    let profile := slowActualProfile U\n    let core := slowActualLoad U z\n    let Z := slowActualLoad M z\n    let D := A.filter (fun a => (profile a)^2 ≤ M ∧\n      ∀ p ∈ primesTo M, U < p → ¬p^2 ∣ a)\n    let P := (primesTo M).filter (fun p => U < p ∧ 0 < z p)\n    let R := fun a => P.filter (· ∣ a)\n    let q := fun a => ((R a).erase ((R a).sup id)).sup id\n    let T := D.filter (fun a => core (profile a) < 1)\n    let ε := 5*Real.exp (9/10)*Real.exp (-90*ell)\n    let L := Real.log (M:ℝ)/(2*Real.log (U:ℝ))\n    let budget := (A.card:ℝ)*(Real.exp 1*8+Real.log ((M:ℝ)/A.card))\n    let loss := (M:ℝ)/U*(Real.exp 1*8+Real.log (U:ℝ)+1)+\n      (M:ℝ)*Real.exp (8*Real.exp 1-L)*(L+1)\n    ε ≤ 1/2 →\n    (∀ a ∈ D, Real.exp (200*ell*Real.log (U:ℝ))^2 ≤ (M:ℝ)/profile a) →\n    objective A (window s M) Z ≤ 2*(A.card:ℝ)+\n      (∑ a ∈ T, if 2 ≤ (R a).card then max ((R a).sum z-z (q a)-1) 0 else 0)+\n        8*ε*budget+loss",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_fixed_c_cutoff_level",
+    "lean_file": "Erdos708/SlowActualFixedCSieve.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§10, original fixed-c cutoff, level, parameter and exact quotient divisor remainders",
+    "statement": "theorem slow_fixed_c_cutoff_level (M : ℕ) (c : ℝ) (cp : 0 < c) :\n    (slowFixedCCutoff M c:ℝ)^(slowFixedCSieveParameter c) ≤\n      slowFixedCSieveLevel M",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_fixed_c_level_square",
+    "lean_file": "Erdos708/SlowActualFixedCSieve.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§10, original fixed-c cutoff, level, parameter and exact quotient divisor remainders",
+    "statement": "theorem slow_fixed_c_level_square (M : ℕ) (H : ℝ) (mp : 0 < M)\n    (length : (M:ℝ)^((1:ℝ)/8) ≤ H) :\n    (slowFixedCSieveLevel M)^2 ≤ H",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_fixed_c_exact_profile_quotient",
+    "lean_file": "Erdos708/SlowActualFixedCSieve.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§10, original fixed-c cutoff, level, parameter and exact quotient divisor remainders",
+    "statement": "theorem slow_fixed_c_exact_profile_quotient (s M h d : ℕ) (c : ℝ)\n    (hp : 0 < h) (dp : 0 < d)\n    (free : ∀ p ∈ primesTo (slowFixedCCutoff M c), ¬p ∣ d) :\n    ((window s M).filter (fun b => h*d ∣ b ∧\n      ∀ p ∈ primesTo (slowFixedCCutoff M c), ¬p ∣ b/h)).card =\n      (siftRows (Ioc (s/(h*d)) ((s+M)/(h*d)))\n        (primesTo (slowFixedCCutoff M c))).card",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_fixed_c_quotient_divisor_remainder",
+    "lean_file": "Erdos708/SlowActualFixedCSieve.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§10, original fixed-c cutoff, level, parameter and exact quotient divisor remainders",
+    "statement": "theorem slow_fixed_c_quotient_divisor_remainder (s M k d : ℕ)\n    (kp : 0 < k) (dp : 0 < d) :\n    |(countLevel (Ioc (s/k) ((s+M)/k)) d:ℝ)-((M:ℝ)/k)/d| ≤ 1",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_fixed_c_quotient_level_remainder",
+    "lean_file": "Erdos708/SlowActualFixedCSieve.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§10, original fixed-c cutoff, level, parameter and exact quotient divisor remainders",
+    "statement": "theorem slow_fixed_c_quotient_level_remainder (s M k : ℕ) (kp : 0 < k) :\n    (∑ d ∈ Icc 1 ⌊slowFixedCSieveLevel M⌋₊,\n      |(countLevel (Ioc (s/k) ((s+M)/k)) d:ℝ)-((M:ℝ)/k)/d|) ≤\n      slowFixedCSieveLevel M",
+    "dependencies": [],
+    "status": "PENDING CI"
   }
 ]

@@ -239,8 +239,14 @@ theorem capped_actual_three_source_classes (A : Finset ℕ) (M U h : ℕ)
     exact (not_lt_of_ge (mem_filter.mp hs).2) (mem_filter.mp hq).2)
   have cover : A=L∪S∪Q := by
     rw [union_assoc,remain,union_comm,sdiff_union_of_subset source]
+  have both : Disjoint (L∪S) Q := by
+    apply disjoint_left.mpr
+    intro a ha hq
+    rcases mem_union.mp ha with hl|hs
+    · exact disjoint_left.mp lq hl hq
+    · exact disjoint_left.mp sq hs hq
   refine ⟨cover,ls,lq,sq,?_⟩
-  rw [cover,sum_union (lq.sup_left sq),sum_union ls]
+  rw [cover,sum_union both,sum_union ls]
 
 /-- §9: telescope the three resources on the actual exact h-profile.
 The sum is bounded by the actual capped target penalty with the original
