@@ -13835,5 +13835,23 @@
     "statement": "theorem slow_actual_rare_survivor_geometry\n    (M U a : ℕ) (P E : Finset ℕ) (σ : ℝ) (z : ℕ → ℝ)\n    (ap : 0 < a) (am : a ≤ M) (up : 0 < U) (sp : 0 < σ)\n    (ps : P ⊆ (primesTo M).filter (fun p => U < p)) (es : E ⊆ P)\n    (price : ∀ p ∈ primesTo M, 0 ≤ z p ∧ z p ≤ 1) :\n    let h := slowActualProfile U a\n    let c := slowActualLoad U z h\n    let Q := (primesTo M).filter (fun p => U < p)\n    let W := Q.filter (· ∣ a/h)\n    let S := P.filter (· ∣ a/h)\n    let G := P\\E\n    U^4200 ≤ (W\\S).prod id →\n    (W\\S).prod id*S.prod id = a/h →\n    2+2*σ < c+S.sum z →\n    ¬((2+2*σ < c+S.sum z ∧\n         ∃ p ∈ S, p ∈ E ∧ ∃ q ∈ S, q ∈ E ∧ p ≠ q) ∨\n       ∃ D ⊆ S\\E, ∃ p ∈ D, ∃ e ∈ E, e ∈ S\\D ∧\n         1+σ < c+D.sum z ∧ (D.prod id)^2 ≤ (M/h/U^4200)*p) →\n    (E.filter (· ∣ a)).card ≤ 1 ∧\n      (P.filter (· ∣ a)).prod id ≤ M/h/U^4200 ∧\n      (∀ e ∈ E, e ∣ a → ∀ p ∈ G.filter (· ∣ a),\n        (M/h/U^4200)*p < ((G.filter (· ∣ a)).prod id)^2)",
     "dependencies": [],
     "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_eventual_actual_retained_long_scale",
+    "lean_file": "Erdos708/SlowActualRetentionLimits.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§§2–3 actual source deletion limits and retained long-bank scales",
+    "statement": "theorem slow_eventual_actual_retained_long_scale :\n    ∀ᶠ x : ℝ in atTop, ∀ (M a : ℕ), 1 < M → 0 < a →\n      Real.exp x-1 ≤ 2*Real.log (Real.log (M:ℝ)) →\n      let U := ⌊Real.exp (Real.log (M:ℝ)/(Real.exp x)^3)⌋₊\n      (slowActualProfile U a)^2 ≤ M →\n      Real.exp (200*x*Real.log (U:ℝ))^2 ≤ (M:ℝ)/slowActualProfile U a",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_eventual_actual_source_retention",
+    "lean_file": "Erdos708/SlowActualRetentionLimits.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§§2–3 actual source deletion limits and retained long-bank scales",
+    "statement": "theorem slow_eventual_actual_source_retention (ε : ℝ) (ep : 0 < ε) :\n    ∀ᶠ x : ℝ in atTop, ∀ (s M : ℕ) (A : Finset ℕ) (z : ℕ → ℝ),\n      A ⊆ window 0 M → 2*A.card ≤ M → A.Nonempty →\n      Real.exp x-1 = Real.log ((M:ℝ)/A.card) →\n      Real.exp x-1 ≤ 2*Real.log (Real.log (M:ℝ)) →\n      (∀ p ∈ primesTo M, 0 ≤ z p ∧ z p ≤ 1) →\n      0 ≤ objective A (window s M) (slowActualLoad M z) →\n      let U := ⌊Real.exp (Real.log (M:ℝ)/(Real.exp x)^3)⌋₊\n      let D := A.filter (fun a => (slowActualProfile U a)^2 ≤ M ∧\n        ∀ p ∈ primesTo M, U < p → ¬p^2 ∣ a)\n      D ⊆ A ∧ (∑ a ∈ A\\D, slowActualLoad M z a) ≤ ε*(A.card:ℝ) ∧\n        ∀ a ∈ D, (slowActualProfile U a)^2 ≤ M ∧\n          (∀ p ∈ primesTo M, U < p → ¬p^2 ∣ a) ∧\n          Real.exp (200*x*Real.log (U:ℝ))^2 ≤ (M:ℝ)/slowActualProfile U a",
+    "dependencies": [],
+    "status": "PENDING CI"
   }
 ]
