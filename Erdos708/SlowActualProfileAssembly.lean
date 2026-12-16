@@ -194,9 +194,13 @@ theorem slow_actual_exact_profile_boundary_payment
     ring
   have paid := add_le_add smallPay' largePay'
   rw [sourceSplit] at paid
-  have resourcePayment := congrArg (fun r : ℝ => (1+4*α)*r) resources
-  have errorPayment := congrArg (fun r : ℝ => ξ*r) counts
-  linarith only [paid,resourcePayment,errorPayment]
+  calc
+    _ ≤ (1+4*α)*(∑ b ∈ I, max (Y₀ b-1) 0)+ξ*(AhRest.card:ℝ)+
+        ((1+4*α)*(∑ b ∈ I, (max (Y b-1) 0-max (Y₀ b-1) 0))+
+          ξ*(AhLarge.card:ℝ)) := paid
+    _ = (1+4*α)*((∑ b ∈ I, (max (Y b-1) 0-max (Y₀ b-1) 0))+
+        (∑ b ∈ I, max (Y₀ b-1) 0))+ξ*((AhRest.card:ℝ)+(AhLarge.card:ℝ)) := by ring
+    _ = _ := by rw [resources,counts]
 
 end
 end Erdos708

@@ -98,7 +98,6 @@ theorem joint_actual_prime_band_mass_limit (a b : ℝ) (ap : 0 < a) (ab : a ≤ 
   filter_upwards [eventually_ge_atTop T,
     small.eventually (eventually_lt_nhds (by linarith : (0:ℝ) < ε/2))] with t ht hs
   obtain ⟨lo,hi⟩ := joint_actual_prime_band_endpoint a b t
-  dsimp only at lo hi
   have h := abs_lt.mp (hT t ht)
   rw [Real.dist_eq]
   apply abs_lt.mpr
@@ -206,7 +205,7 @@ theorem joint_actual_lower_hinge_transfer (c : ℝ) (cp : 0 < c) (cu : c < 1)
   intro P sub w wp d N S L
   have np : 0 < N := by
     have e : (1:ℝ) ≤ exp t := Real.one_le_exp_iff.mpr tp
-    have h : 1 ≤ ⌊exp t⌋₊ := Nat.le_floor e
+    have h : 1 ≤ ⌊exp t⌋₊ := Nat.le_floor (by simpa using e)
     exact lt_of_lt_of_le Nat.zero_lt_one h
   exact hZ P N np
     (fun p hp => ((joint_actual_prime_band_mem c 1 t p).mp (sub hp)).1)
