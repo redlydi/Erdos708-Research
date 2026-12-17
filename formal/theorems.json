@@ -20210,5 +20210,1526 @@
     "statement": "theorem slow_actual_near_dense_integer_cover_deficit (ε : ℝ) (ep : 0<ε) :\n    ∀ᶠ t : ℝ in atTop, ∀ (s M : ℕ) (A : Finset ℕ),\n      A⊆window 0 M → A.Nonempty → t=log ((M:ℝ)/A.card) →\n      t≤2*log (log (M:ℝ)) →\n      (tau A (window s M):ℝ)≤(2+ε)*(A.card:ℝ)",
     "dependencies": [],
     "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.abt_chart_mk_measurable",
+    "lean_file": "Erdos708/ABTFinitePoissonPGF.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: finite planar Poisson charts, Mecke and Laplace functional",
+    "statement": "theorem abt_chart_mk_measurable {X : Type*} [MeasurableSpace X] (n : ℕ) :\n    Measurable (Sigma.mk (β",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.abt_finite_poisson_chart_apply",
+    "lean_file": "Erdos708/ABTFinitePoissonPGF.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: finite planar Poisson charts, Mecke and Laplace functional",
+    "statement": "theorem abt_finite_poisson_chart_apply {X : Type*} [MeasurableSpace X]\n    (r : NNReal) (μ : Measure X) (S : Set (ABTChart X)) (hS : MeasurableSet S) :\n    abtFinitePoissonChart r μ S =\n      ∑' n : ℕ, poissonMeasure r {n} * Measure.pi (fun _ : Fin n => μ) (Sigma.mk (β := fun n : ℕ => Fin n → X) n ⁻¹' S)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.abt_chart_allin_preimage",
+    "lean_file": "Erdos708/ABTFinitePoissonPGF.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: finite planar Poisson charts, Mecke and Laplace functional",
+    "statement": "theorem abt_chart_allin_preimage {X : Type*} (S : Set X) (n : ℕ) :\n    Sigma.mk (β := fun n : ℕ => Fin n → X) n ⁻¹' abtChartAllIn S =\n      Set.univ.pi (fun _ : Fin n => S)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.abt_chart_allin_measurable",
+    "lean_file": "Erdos708/ABTFinitePoissonPGF.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: finite planar Poisson charts, Mecke and Laplace functional",
+    "statement": "theorem abt_chart_allin_measurable {X : Type*} [MeasurableSpace X] {S : Set X}\n    (hS : MeasurableSet S) : MeasurableSet (abtChartAllIn S)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.abt_finite_poisson_chart_allin",
+    "lean_file": "Erdos708/ABTFinitePoissonPGF.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: finite planar Poisson charts, Mecke and Laplace functional",
+    "statement": "theorem abt_finite_poisson_chart_allin {X : Type*} [MeasurableSpace X]\n    (r : NNReal) (μ : Measure X) [IsProbabilityMeasure μ]\n    {S : Set X} (hS : MeasurableSet S) :\n    abtFinitePoissonChart r μ (abtChartAllIn S) =\n      ∑' n : ℕ, poissonMeasure r {n} * (μ S)^n",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.abt_finite_poisson_chart_void",
+    "lean_file": "Erdos708/ABTFinitePoissonPGF.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: finite planar Poisson charts, Mecke and Laplace functional",
+    "statement": "theorem abt_finite_poisson_chart_void {X : Type*} [MeasurableSpace X]\n    (r : NNReal) (μ : Measure X) [IsProbabilityMeasure μ]\n    {S : Set X} (hS : MeasurableSet S) :\n    abtFinitePoissonChart r μ (abtChartAllIn Sᶜ) =\n      ENNReal.ofReal (Real.exp (-(r:ℝ)*(μ S).toReal))",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.abt_poisson_first_moment",
+    "lean_file": "Erdos708/ABTFinitePoissonPGF.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: finite planar Poisson charts, Mecke and Laplace functional",
+    "statement": "theorem abt_poisson_first_moment (r : NNReal) :\n    (∑' n : ℕ, poissonMeasure r {n}*(n:ℝ≥0∞)) = (r:ℝ≥0∞)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.abt_chart_eval_preserving",
+    "lean_file": "Erdos708/ABTFinitePoissonPGF.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: finite planar Poisson charts, Mecke and Laplace functional",
+    "statement": "theorem abt_chart_eval_preserving {X : Type*} [MeasurableSpace X] (n : ℕ)\n    (μ : Measure X) [IsProbabilityMeasure μ] (i : Fin n) :\n    MeasurePreserving (fun z : Fin n → X => z i)\n      (Measure.pi (fun _ : Fin n => μ)) μ",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.abt_finite_poisson_chart_campbell",
+    "lean_file": "Erdos708/ABTFinitePoissonPGF.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: finite planar Poisson charts, Mecke and Laplace functional",
+    "statement": "theorem abt_finite_poisson_chart_campbell {X : Type*} [MeasurableSpace X]\n    (r : NNReal) (μ : Measure X) [IsProbabilityMeasure μ]\n    (f : X → ℝ≥0∞) (hf : Measurable f) :\n    (∫⁻ z : ABTChart X, ∑ i, f (z.2 i) ∂abtFinitePoissonChart r μ) =\n      (r:ℝ≥0∞)*∫⁻ x, f x ∂μ",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.abt_poisson_size_bias",
+    "lean_file": "Erdos708/ABTFinitePoissonPGF.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: finite planar Poisson charts, Mecke and Laplace functional",
+    "statement": "theorem abt_poisson_size_bias (r : NNReal) (n : ℕ) :\n    poissonMeasure r {n+1} * ((n+1:ℕ):ℝ≥0∞) = poissonMeasure r {n} * (r:ℝ≥0∞)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.abt_chart_delete_measurable",
+    "lean_file": "Erdos708/ABTFinitePoissonPGF.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: finite planar Poisson charts, Mecke and Laplace functional",
+    "statement": "theorem abt_chart_delete_measurable {X : Type*} [MeasurableSpace X]\n    (f : X × ABTChart X → ℝ≥0∞) (hf : Measurable f) :\n    Measurable (abtChartDeleteSum f)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.abt_finite_poisson_chart_mecke",
+    "lean_file": "Erdos708/ABTFinitePoissonPGF.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: finite planar Poisson charts, Mecke and Laplace functional",
+    "statement": "theorem abt_finite_poisson_chart_mecke {X : Type*} [MeasurableSpace X]\n    (r : NNReal) (μ : Measure X) [IsProbabilityMeasure μ]\n    (f : X × ABTChart X → ℝ≥0∞) (hf : Measurable f) :\n    (∫⁻ z, abtChartDeleteSum f z ∂abtFinitePoissonChart r μ) =\n      (r:ℝ≥0∞)*(∫⁻ x, ∫⁻ z, f (x,z) ∂abtFinitePoissonChart r μ ∂μ)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.abt_chart_iid_product_integral",
+    "lean_file": "Erdos708/ABTFinitePoissonPGF.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: finite planar Poisson charts, Mecke and Laplace functional",
+    "statement": "theorem abt_chart_iid_product_integral {X : Type*} [MeasurableSpace X]\n    (μ : Measure X) [IsProbabilityMeasure μ] (g : X → ℝ≥0∞) (hg : Measurable g) (n : ℕ) :\n    (∫⁻ z : Fin n → X, ∏ i, g (z i) ∂Measure.pi (fun _ : Fin n => μ)) =\n      (∫⁻ x, g x ∂μ)^n",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.abt_poisson_power_series",
+    "lean_file": "Erdos708/ABTFinitePoissonPGF.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: finite planar Poisson charts, Mecke and Laplace functional",
+    "statement": "theorem abt_poisson_power_series (r : NNReal) (p : ℝ≥0∞) (hp : p ≠ ⊤) :\n    (∑' n : ℕ, poissonMeasure r {n} * p^n) =\n      ENNReal.ofReal (Real.exp ((r:ℝ)*(p.toReal-1)))",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.abt_finite_poisson_chart_pgf",
+    "lean_file": "Erdos708/ABTFinitePoissonPGF.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: finite planar Poisson charts, Mecke and Laplace functional",
+    "statement": "theorem abt_finite_poisson_chart_pgf {X : Type*} [MeasurableSpace X]\n    (r : NNReal) (μ : Measure X) [IsProbabilityMeasure μ]\n    (g : X → ℝ≥0∞) (hg : Measurable g)\n    (gb : ∀ x, g x ≤ 1) :\n    (∫⁻ z : ABTChart X, ∏ i, g (z.2 i) ∂abtFinitePoissonChart r μ) =\n      ENNReal.ofReal (Real.exp ((r:ℝ)*((∫⁻ x, g x ∂μ).toReal-1)))",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.abt_finite_poisson_chart_laplace",
+    "lean_file": "Erdos708/ABTFinitePoissonPGF.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: finite planar Poisson charts, Mecke and Laplace functional",
+    "statement": "theorem abt_finite_poisson_chart_laplace {X : Type*} [MeasurableSpace X]\n    (r : NNReal) (μ : Measure X) [IsProbabilityMeasure μ]\n    (w : X → ℝ) (hw : Measurable w) (wn : ∀ x, 0 ≤ w x) :\n    (∫⁻ z : ABTChart X, ENNReal.ofReal (Real.exp (-(∑ i, w (z.2 i)))) ∂abtFinitePoissonChart r μ) =\n      ENNReal.ofReal (Real.exp ((r:ℝ)*((∫⁻ x, ENNReal.ofReal (Real.exp (-w x)) ∂μ).toReal-1)))",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_dyadic_rate_union",
+    "lean_file": "Erdos708/JointABTChartPartition.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: disjoint normalized dyadic planar rate charts",
+    "statement": "theorem joint_abt_dyadic_rate_union : (⋃ k : ℤ, jointABTDyadicRate k)=Ioi 0",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_dyadic_rate_pairwise",
+    "lean_file": "Erdos708/JointABTChartPartition.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: disjoint normalized dyadic planar rate charts",
+    "statement": "theorem joint_abt_dyadic_rate_pairwise :\n    Pairwise (fun i j => Disjoint (jointABTDyadicRate i) (jointABTDyadicRate j))",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_dyadic_planar_disjoint",
+    "lean_file": "Erdos708/JointABTChartPartition.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: disjoint normalized dyadic planar rate charts",
+    "statement": "theorem joint_abt_dyadic_planar_disjoint :\n    Pairwise (fun i j => Disjoint (jointABTDyadicPlane i) (jointABTDyadicPlane j))",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_planar_intensity_sum",
+    "lean_file": "Erdos708/JointABTChartPartition.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: disjoint normalized dyadic planar rate charts",
+    "statement": "theorem joint_abt_planar_intensity_sum :\n    Measure.sum (fun k : ℤ => (jointABTPlanarTail 0).restrict (jointABTDyadicPlane k)) =\n      jointABTPlanarTail 0",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_planar_law_restrict",
+    "lean_file": "Erdos708/JointABTPlanarConfiguration.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: countable planar process, Campbell and size local finiteness",
+    "statement": "theorem joint_abt_planar_law_restrict (J : Finset ℤ) :\n    jointABTPlanarLaw.map J.restrict = Measure.pi (fun k : J => jointABTPlanarChartLaw k)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_planar_law_eval",
+    "lean_file": "Erdos708/JointABTPlanarConfiguration.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: countable planar process, Campbell and size local finiteness",
+    "statement": "theorem joint_abt_planar_law_eval (k : ℤ) :\n    jointABTPlanarLaw.map (fun q : JointABTPlanarConfiguration => q k)=jointABTPlanarChartLaw k",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_global_campbell",
+    "lean_file": "Erdos708/JointABTPlanarConfiguration.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: countable planar process, Campbell and size local finiteness",
+    "statement": "theorem joint_abt_global_campbell (f : ℝ×ℝ→ℝ≥0∞) (hf : Measurable f) :\n    (∫⁻ q : JointABTPlanarConfiguration, ∑' k : ℤ, ∑ i, f ((q k).2 i) ∂jointABTPlanarLaw) =\n      ∫⁻ z, f z ∂jointABTPlanarTail 0",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_global_y_locally_finite",
+    "lean_file": "Erdos708/JointABTPlanarConfiguration.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: countable planar process, Campbell and size local finiteness",
+    "statement": "theorem joint_abt_global_y_locally_finite (a b : ℝ) (ap : 0<a) (ab : a≤b) :\n    ∀ᵐ q ∂jointABTPlanarLaw,\n      (∑' k : ℤ, ∑ i, if ((q k).2 i).2∈Ioc a b then (1:ℝ≥0∞) else 0)<⊤",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_finite_chart_test_product",
+    "lean_file": "Erdos708/JointABTFiniteProducts.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: finite chart independence for scalar tests",
+    "statement": "theorem joint_abt_finite_chart_test_product\n    (J : Finset ℤ) (g : ℤ → ABTChart (ℝ×ℝ) → ℝ)\n    (gm : ∀ k, Measurable (g k)) :\n    (∫ q, ∏ k ∈ J, g k (q k) ∂jointABTPlanarLaw) =\n      ∏ k∈J, ∫ z, g k z ∂jointABTPlanarChartLaw k",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_global_load_measurable",
+    "lean_file": "Erdos708/JointABTGlobalLaplace.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: actual global planar Poisson Laplace functional",
+    "statement": "theorem joint_abt_global_load_measurable (w : ℝ×ℝ→ℝ) (wm : Measurable w)\n    (wn : ∀ x, 0≤w x) : Measurable (jointABTGlobalLoad w)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_global_load_summable_ae",
+    "lean_file": "Erdos708/JointABTGlobalLaplace.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: actual global planar Poisson Laplace functional",
+    "statement": "theorem joint_abt_global_load_summable_ae\n    (w : ℝ×ℝ→ℝ) (wm : Measurable w) (wn : ∀ x, 0≤w x)\n    (wi : Integrable w (jointABTPlanarTail 0)) :\n    ∀ᵐ q ∂jointABTPlanarLaw, Summable (fun k : ℤ => jointABTChartLoad w (q k))",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_global_laplace",
+    "lean_file": "Erdos708/JointABTGlobalLaplace.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: actual global planar Poisson Laplace functional",
+    "statement": "theorem joint_abt_global_laplace\n    (w : ℝ×ℝ→ℝ) (wm : Measurable w) (wn : ∀ x, 0≤w x)\n    (wi : Integrable w (jointABTPlanarTail 0)) :\n    (∫ q, exp (-jointABTGlobalLoad w q) ∂jointABTPlanarLaw)=\n      exp (-(∫ z, 1-exp (-w z) ∂jointABTPlanarTail 0))",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_compact_moments_determine_law",
+    "lean_file": "Erdos708/JointABTLaplaceUniqueness.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: Laplace uniqueness for the ABT gamma sum",
+    "statement": "theorem joint_abt_compact_moments_determine_law\n    (μ ν : Measure (Icc (0:ℝ) 1)) [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]\n    (M : ∀ k : ℕ, (∫ x, (x:ℝ)^k ∂μ)=(∫ x, (x:ℝ)^k ∂ν)) : μ=ν",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_nonnegative_laplace_determines_law",
+    "lean_file": "Erdos708/JointABTLaplaceUniqueness.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: Laplace uniqueness for the ABT gamma sum",
+    "statement": "theorem joint_abt_nonnegative_laplace_determines_law\n    (μ ν : Measure ℝ) [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]\n    (mp : ∀ᵐ x ∂μ, 0≤x) (np : ∀ᵐ x ∂ν, 0≤x)\n    (M : ∀ k : ℕ, (∫ x,exp (-(k:ℝ)*x) ∂μ)=(∫ x,exp (-(k:ℝ)*x) ∂ν)) :\n    μ=ν",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_rate_mark_nonnegative",
+    "lean_file": "Erdos708/JointABTExponentialTailLaw.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: exponential tail law from the planar Laplace exponent",
+    "statement": "theorem joint_abt_rate_mark_nonnegative (c : ℝ) (cp : 0<c) :\n    ∀ᵐ y ∂jointABTRateMarkMeasure c, 0≤y",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_rate_mark_laplace",
+    "lean_file": "Erdos708/JointABTExponentialTailLaw.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: exponential tail law from the planar Laplace exponent",
+    "statement": "theorem joint_abt_rate_mark_laplace (c s : ℝ) (cp : 0<c) (sn : 0≤s) :\n    (∫ y, exp (-(s*y)) ∂jointABTRateMarkMeasure c)=c/(c+s)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_tail_law_of_laplace_functional",
+    "lean_file": "Erdos708/JointABTExponentialTailLaw.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: exponential tail law from the planar Laplace exponent",
+    "statement": "theorem joint_abt_tail_law_of_laplace_functional\n    (c : ℝ) (cp : 0<c) (ν : Measure ℝ) [IsProbabilityMeasure ν]\n    (np : ∀ᵐ x ∂ν, 0≤x)\n    (functional : ∀ s : ℝ, 0≤s →\n      (∫ x, exp (-(s*x)) ∂ν)=\n        exp (-((∫⁻ y : ℝ in Ioi 0, ENNReal.ofReal ((1-exp (-(s*y)))*exp (-(c*y))/y)).toReal))) :\n    ν=jointABTRateMarkMeasure c",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_planar_tail_restrict",
+    "lean_file": "Erdos708/JointABTPlanarTailGeometry.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: finite first moment of the upper-rate tail",
+    "statement": "theorem joint_abt_planar_tail_restrict (c : ℝ) (cn : 0≤c) :\n    (jointABTPlanarTail 0).restrict (Prod.fst ⁻¹' Ioi c)=jointABTPlanarTail c",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_planar_tail_first_moment",
+    "lean_file": "Erdos708/JointABTPlanarTailGeometry.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: finite first moment of the upper-rate tail",
+    "statement": "theorem joint_abt_planar_tail_first_moment (c : ℝ) (cp : 0<c) :\n    (∫⁻ z : ℝ×ℝ, ENNReal.ofReal z.2 ∂jointABTPlanarTail c)=\n      ENNReal.ofReal (1/c)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_rate_tail_weight_measurable",
+    "lean_file": "Erdos708/JointABTPlanarTailGeometry.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: finite first moment of the upper-rate tail",
+    "statement": "theorem joint_abt_rate_tail_weight_measurable (c : ℝ) :\n    Measurable (jointABTRateTailWeight c)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_rate_tail_weight_nonnegative",
+    "lean_file": "Erdos708/JointABTPlanarTailGeometry.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: finite first moment of the upper-rate tail",
+    "statement": "theorem joint_abt_rate_tail_weight_nonnegative (c : ℝ) (z : ℝ×ℝ) :\n    0≤jointABTRateTailWeight c z",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_rate_tail_weight_integrable",
+    "lean_file": "Erdos708/JointABTPlanarTailGeometry.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: finite first moment of the upper-rate tail",
+    "statement": "theorem joint_abt_rate_tail_weight_integrable (c : ℝ) (cp : 0<c) :\n    Integrable (jointABTRateTailWeight c) (jointABTPlanarTail 0)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_global_load_scale",
+    "lean_file": "Erdos708/JointABTActualTail.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: actual theta-one upper-rate tail mark law",
+    "statement": "theorem joint_abt_global_load_scale (s : ℝ) (w : ℝ×ℝ→ℝ) (q : JointABTPlanarConfiguration) :\n    jointABTGlobalLoad (fun z => s*w z) q=s*jointABTGlobalLoad w q",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_actual_tail_deficit_exponent",
+    "lean_file": "Erdos708/JointABTActualTail.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: actual theta-one upper-rate tail mark law",
+    "statement": "theorem joint_abt_actual_tail_deficit_exponent (c s : ℝ) (cp : 0<c) (sn : 0≤s) :\n    (∫ z, (1-exp (-(s*jointABTRateTailWeight c z))) ∂jointABTPlanarTail 0) =\n      (∫⁻ y : ℝ in Ioi 0, ENNReal.ofReal ((1-exp (-(s*y)))*exp (-(c*y))/y)).toReal",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_actual_rate_tail_law",
+    "lean_file": "Erdos708/JointABTActualTail.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: actual theta-one upper-rate tail mark law",
+    "statement": "theorem joint_abt_actual_rate_tail_law (c : ℝ) (cp : 0<c) :\n    jointABTPlanarLaw.map (jointABTGlobalLoad (jointABTRateTailWeight c)) =\n      jointABTRateMarkMeasure c",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_global_load_add_ae",
+    "lean_file": "Erdos708/JointABTDisjointLaplace.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: independence of disjoint planar supports for Laplace tests",
+    "statement": "theorem joint_abt_global_load_add_ae (w v : ℝ×ℝ→ℝ)\n    (wm : Measurable w) (vm : Measurable v) (wn : ∀ x, 0≤w x) (vn : ∀ x, 0≤v x)\n    (wi : Integrable w (jointABTPlanarTail 0)) (vi : Integrable v (jointABTPlanarTail 0)) :\n    ∀ᵐ q ∂jointABTPlanarLaw, jointABTGlobalLoad (w+v) q=\n      jointABTGlobalLoad w q+jointABTGlobalLoad v q",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_disjoint_support_joint_laplace",
+    "lean_file": "Erdos708/JointABTDisjointLaplace.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: independence of disjoint planar supports for Laplace tests",
+    "statement": "theorem joint_abt_disjoint_support_joint_laplace (w v : ℝ×ℝ→ℝ)\n    (wm : Measurable w) (vm : Measurable v) (wn : ∀ x, 0≤w x) (vn : ∀ x, 0≤v x)\n    (wi : Integrable w (jointABTPlanarTail 0)) (vi : Integrable v (jointABTPlanarTail 0))\n    (disj : ∀ x, w x=0 ∨ v x=0) :\n    (∫ q, exp (-jointABTGlobalLoad w q)*exp (-jointABTGlobalLoad v q) ∂jointABTPlanarLaw) =\n      exp (-(∫ z,1-exp (-w z) ∂jointABTPlanarTail 0))*\n      exp (-(∫ z,1-exp (-v z) ∂jointABTPlanarTail 0))",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_rate_window_weight_measurable",
+    "lean_file": "Erdos708/JointABTDisjointLaplace.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: independence of disjoint planar supports for Laplace tests",
+    "statement": "theorem joint_abt_rate_window_weight_measurable (b d : ℝ) :\n    Measurable (jointABTRateWindowCountWeight b d)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_rate_window_weight_integrable",
+    "lean_file": "Erdos708/JointABTDisjointLaplace.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: independence of disjoint planar supports for Laplace tests",
+    "statement": "theorem joint_abt_rate_window_weight_integrable (b d : ℝ) (bp : 0<b) (bd : b≤d) :\n    Integrable (jointABTRateWindowCountWeight b d) (jointABTPlanarTail 0)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_void_tail_laplace",
+    "lean_file": "Erdos708/JointABTVoidTail.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: actual strip void and disjoint tail factor",
+    "statement": "theorem joint_abt_void_tail_laplace (b d : ℝ) (bp : 0<b) (bd : b≤d)\n    (w : ℝ×ℝ→ℝ) (wm : Measurable w) (wn : ∀ x,0≤w x)\n    (wi : Integrable w (jointABTPlanarTail 0))\n    (sep : ∀ z : ℝ×ℝ, z.1∈Ioc b d → w z=0) :\n    (∫ q, exp (-jointABTGlobalLoad w q) *\n      (if jointABTGlobalLoad (jointABTRateWindowCountWeight b d) q=0 then 1 else 0)\n      ∂jointABTPlanarLaw) =\n      exp (-(∫ z,1-exp (-w z) ∂jointABTPlanarTail 0))*(b/d)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_rate_window_void_measurable",
+    "lean_file": "Erdos708/JointABTVoidTailLaw.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: actual joint void and exponential tail measure",
+    "statement": "theorem joint_abt_rate_window_void_measurable (b d : ℝ) :\n    MeasurableSet (jointABTRateWindowVoid b d)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_rate_window_void_mass",
+    "lean_file": "Erdos708/JointABTVoidTailLaw.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: actual joint void and exponential tail measure",
+    "statement": "theorem joint_abt_rate_window_void_mass (b d : ℝ) (bp : 0<b) (bd : b≤d) :\n    jointABTPlanarLaw (jointABTRateWindowVoid b d)=ENNReal.ofReal (b/d)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_rate_tail_void_factored_law",
+    "lean_file": "Erdos708/JointABTVoidTailLaw.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: actual joint void and exponential tail measure",
+    "statement": "theorem joint_abt_rate_tail_void_factored_law (b d a : ℝ)\n    (bp : 0<b) (bd : b≤d) (da : d≤a) :\n    ((jointABTPlanarLaw.restrict (jointABTRateWindowVoid b d)).map\n      (jointABTGlobalLoad (jointABTRateTailWeight a))) =\n      ENNReal.ofReal (b/d) • jointABTRateMarkMeasure a",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.abt_infinitePi_update_preserving",
+    "lean_file": "Erdos708/JointABTGlobalMecke.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: global iterated planar Mecke formula",
+    "statement": "theorem abt_infinitePi_update_preserving {ι X : Type*} [DecidableEq ι]\n    [MeasurableSpace X] (μ : ι → Measure X) [∀ i, IsProbabilityMeasure (μ i)] (k : ι) :\n    MeasurePreserving (fun p : X × (ι → X) => Function.update p.2 k p.1)\n      ((μ k).prod (Measure.infinitePi μ)) (Measure.infinitePi μ)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.abt_global_mecke_one_bin",
+    "lean_file": "Erdos708/JointABTGlobalMecke.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: global iterated planar Mecke formula",
+    "statement": "theorem abt_global_mecke_one_bin {ι X : Type*} [DecidableEq ι]\n    [MeasurableSpace X] (r : ι → NNReal) (μ : ι → Measure X)\n    [∀ i, IsProbabilityMeasure (μ i)] (k : ι) (F : X × (ι → ABTChart X) → ℝ≥0∞)\n    (hF : Measurable F) (hdelete : Measurable (abtGlobalDeleteSum k F)) :\n    let ν := Measure.infinitePi (fun i => abtFinitePoissonChart (r i) (μ i))\n    (∫⁻ q, abtGlobalDeleteSum k F q ∂ν) =\n      (r k:ℝ≥0∞)*(∫⁻ x, ∫⁻ q, F (x,q) ∂ν ∂μ k)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.abt_chart_fixed_measurable",
+    "lean_file": "Erdos708/JointABTGlobalMecke.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: global iterated planar Mecke formula",
+    "statement": "theorem abt_chart_fixed_measurable {X : Type*} [Inhabited X] [MeasurableSpace X] (n : ℕ) :\n    Measurable (abtChartFixed (X:=X) n)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.abt_chart_length_measurable",
+    "lean_file": "Erdos708/JointABTGlobalMecke.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: global iterated planar Mecke formula",
+    "statement": "theorem abt_chart_length_measurable {X : Type*} [MeasurableSpace X] :\n    Measurable (fun z : ABTChart X => z.1)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.abt_global_delete_measurable",
+    "lean_file": "Erdos708/JointABTGlobalMecke.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: global iterated planar Mecke formula",
+    "statement": "theorem abt_global_delete_measurable {ι X : Type*} [DecidableEq ι] [Inhabited X]\n    [MeasurableSpace X] (k : ι) (F : X × (ι → ABTChart X) → ℝ≥0∞)\n    (hF : Measurable F) : Measurable (abtGlobalDeleteSum k F)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.abt_global_mecke",
+    "lean_file": "Erdos708/JointABTGlobalMecke.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: global iterated planar Mecke formula",
+    "statement": "theorem abt_global_mecke {ι X : Type*} [Countable ι] [DecidableEq ι] [Inhabited X]\n    [MeasurableSpace X] (r : ι → NNReal) (μ : ι → Measure X)\n    [∀ i, IsProbabilityMeasure (μ i)] (F : X × (ι → ABTChart X) → ℝ≥0∞)\n    (hF : Measurable F) :\n    let ν := Measure.infinitePi (fun i => abtFinitePoissonChart (r i) (μ i))\n    let intensity := Measure.sum (fun i => (r i:ℝ≥0∞) • μ i)\n    (∫⁻ q, ∑' k, abtGlobalDeleteSum k F q ∂ν) =\n      ∫⁻ x, ∫⁻ q, F (x,q) ∂ν ∂intensity",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_global_mecke",
+    "lean_file": "Erdos708/JointABTGlobalMecke.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: global iterated planar Mecke formula",
+    "statement": "theorem joint_abt_global_mecke\n    (F : (ℝ×ℝ) × JointABTPlanarConfiguration → ℝ≥0∞) (hF : Measurable F) :\n    (∫⁻ q, ∑' k : ℤ, abtGlobalDeleteSum k F q ∂jointABTPlanarLaw) =\n      ∫⁻ x, ∫⁻ q, F (x,q) ∂jointABTPlanarLaw ∂jointABTPlanarTail 0",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.abt_global_delete_family_measurable",
+    "lean_file": "Erdos708/JointABTGlobalMecke.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: global iterated planar Mecke formula",
+    "statement": "theorem abt_global_delete_family_measurable {ι X Y : Type*} [DecidableEq ι] [Inhabited X]\n    [MeasurableSpace X] [MeasurableSpace Y] (k : ι)\n    (F : Y × (X × (ι → ABTChart X)) → ℝ≥0∞)\n    (hF : Measurable F) : Measurable (fun p : Y × (ι → ABTChart X) => abtGlobalDeleteSum k (fun u => F (p.1,u)) p.2)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.abt_ordered_delete_family_measurable",
+    "lean_file": "Erdos708/JointABTGlobalMecke.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: global iterated planar Mecke formula",
+    "statement": "theorem abt_ordered_delete_family_measurable {ι : Type u_1} {X : Type u_2} [Countable ι] [DecidableEq ι]\n    [Inhabited X] [MeasurableSpace X] (n : ℕ) :\n    ∀ {Y : Type (max u_1 u_2)} [MeasurableSpace Y]\n      (F : Y × ((Fin n → X) × (ι → ABTChart X)) → ℝ≥0∞), Measurable F →\n      Measurable (fun p : Y × (ι → ABTChart X) =>\n        abtOrderedDelete n (fun q => F (p.1,q)) p.2)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.abt_ordered_delete_measurable",
+    "lean_file": "Erdos708/JointABTGlobalMecke.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: global iterated planar Mecke formula",
+    "statement": "theorem abt_ordered_delete_measurable {ι : Type u_1} {X : Type u_2}\n    [Countable ι] [DecidableEq ι] [Inhabited X] [MeasurableSpace X] (n : ℕ)\n    (F : (Fin n → X) × (ι → ABTChart X) → ℝ≥0∞) (hf : Measurable F) :\n    Measurable (abtOrderedDelete n F)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_ordered_global_mecke",
+    "lean_file": "Erdos708/JointABTGlobalMecke.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: global iterated planar Mecke formula",
+    "statement": "theorem joint_abt_ordered_global_mecke (n : ℕ)\n    (F : (Fin n → ℝ×ℝ) × JointABTPlanarConfiguration → ℝ≥0∞) (hF : Measurable F) :\n    (∫⁻ q, abtOrderedDelete n F q ∂jointABTPlanarLaw) =\n      abtOrderedIntensityIntegral (jointABTPlanarTail 0) jointABTPlanarLaw n F",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.abt_ordered_intensity_product",
+    "lean_file": "Erdos708/JointABTGlobalMecke.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: global iterated planar Mecke formula",
+    "statement": "theorem abt_ordered_intensity_product {X Q : Type*} [MeasurableSpace X] [MeasurableSpace Q]\n    (η : Measure X) [SigmaFinite η] (ν : Measure Q) [SFinite ν] (n : ℕ)\n    (F : (Fin n → X) × Q → ℝ≥0∞) (hf : Measurable F) :\n    abtOrderedIntensityIntegral η ν n F =\n      ∫⁻ z : Fin n → X, ∫⁻ q, F (z,q) ∂ν ∂Measure.pi (fun _ : Fin n => η)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_ordered_global_mecke_product",
+    "lean_file": "Erdos708/JointABTGlobalMecke.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: global iterated planar Mecke formula",
+    "statement": "theorem joint_abt_ordered_global_mecke_product (n : ℕ)\n    (F : (Fin n → ℝ×ℝ) × JointABTPlanarConfiguration → ℝ≥0∞) (hF : Measurable F) :\n    (∫⁻ q, abtOrderedDelete n F q ∂jointABTPlanarLaw) =\n      ∫⁻ z, ∫⁻ q, F (z,q) ∂jointABTPlanarLaw\n        ∂Measure.pi (fun _ : Fin n => jointABTPlanarTail 0)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_chain_cut",
+    "lean_file": "Erdos708/JointABTConsecutiveRecovery.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: exact finite-window recovery from consecutive densities",
+    "statement": "theorem joint_abt_chain_cut (z : ℤ → ℝ) (mono : StrictMono z) (a : ℝ)\n    (low : ∃ i, z i ≤ a) (high : ∃ i, a < z i) :\n    ∃! i : ℤ, z i ≤ a ∧ a < z (i+1)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_chain_window_bracket",
+    "lean_file": "Erdos708/JointABTConsecutiveRecovery.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: exact finite-window recovery from consecutive densities",
+    "statement": "theorem joint_abt_chain_window_bracket (z : ℤ → ℝ) (mono : StrictMono z) (a b : ℝ)\n    (ab : a ≤ b) (low : ∃ i, z i ≤ a) (high : ∃ i, b < z i) :\n    ∃ i j : ℤ, i ≤ j ∧\n      (∀ k : ℤ, (z k ≤ a ∧ a < z (k+1)) ↔ k = i) ∧\n      (∀ k : ℤ, (z k ≤ b ∧ b < z (k+1)) ↔ k = j) ∧\n      (∀ k : ℤ, z k ∈ Ioc a b ↔ i < k ∧ k ≤ j)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_bracket_test_measurable",
+    "lean_file": "Erdos708/JointABTConsecutiveRecovery.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: exact finite-window recovery from consecutive densities",
+    "statement": "theorem joint_abt_bracket_test_measurable (a b : ℝ) (n : ℕ)\n    (f : (Fin n → ℝ) → ℝ≥0∞) (fm : Measurable f) :\n    Measurable (jointABTBracketTest a b n f)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_bracket_tsum",
+    "lean_file": "Erdos708/JointABTConsecutiveRecovery.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: exact finite-window recovery from consecutive densities",
+    "statement": "theorem joint_abt_bracket_tsum (z : ℤ → ℝ) (mono : StrictMono z) (a b : ℝ)\n    (ab : a ≤ b) (low : ∃ i, z i ≤ a) (high : ∃ i, b < z i) :\n    ∃ i j : ℤ, i ≤ j ∧ (∀ k : ℤ, z k ∈ Ioc a b ↔ i < k ∧ k ≤ j) ∧\n      ∀ (n : ℕ) (f : (Fin n → ℝ) → ℝ≥0∞),\n      (∑' k : ℤ, jointABTBracketTest a b n f (jointABTChainTuple z n k)) =\n        if i+(n:ℤ)=j then f (fun l : Fin n => z (i+((l.val:ℤ)+1))) else 0",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_window_test_intensity",
+    "lean_file": "Erdos708/JointABTConsecutiveRecovery.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: exact finite-window recovery from consecutive densities",
+    "statement": "theorem joint_abt_window_test_intensity {Ω : Type*} [MeasurableSpace Ω]\n    (μ : Measure Ω) (z : Ω → ℤ → ℝ) (zm : ∀ i, Measurable fun ω => z ω i)\n    (a b : ℝ) (n : ℕ) (f : (Fin n → ℝ) → ℝ≥0∞) (fm : Measurable f) :\n    (∫⁻ ω, jointABTWindowTest (z ω) a b n f ∂μ) =\n      ∫⁻ y, jointABTBracketTest a b n f y ∂\n        Measure.sum (fun k : ℤ => Measure.map (fun ω => jointABTChainTuple (z ω) n k) μ)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_window_test_unique",
+    "lean_file": "Erdos708/JointABTConsecutiveRecovery.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: exact finite-window recovery from consecutive densities",
+    "statement": "theorem joint_abt_window_test_unique {Ω Ω' : Type*}\n    [MeasurableSpace Ω] [MeasurableSpace Ω']\n    (μ : Measure Ω) (ν : Measure Ω') (x : Ω → ℤ → ℝ) (y : Ω' → ℤ → ℝ)\n    (xm : ∀ i, Measurable fun ω => x ω i) (ym : ∀ i, Measurable fun ω => y ω i)\n    (a b : ℝ) (n : ℕ) (f : (Fin n → ℝ) → ℝ≥0∞) (fm : Measurable f)\n    (same : Measure.sum (fun k : ℤ => Measure.map (fun ω => jointABTChainTuple (x ω) n k) μ) =\n      Measure.sum (fun k : ℤ => Measure.map (fun ω => jointABTChainTuple (y ω) n k) ν)) :\n    (∫⁻ ω, jointABTWindowTest (x ω) a b n f ∂μ) =\n      ∫⁻ ω, jointABTWindowTest (y ω) a b n f ∂ν",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_right_neighbor_lintegral",
+    "lean_file": "Erdos708/JointABTConsecutiveRecovery.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: exact finite-window recovery from consecutive densities",
+    "statement": "theorem joint_abt_right_neighbor_lintegral (b : ℝ) (bp : 0 < b) :\n    (∫⁻ r : ℝ in Ioi b, ENNReal.ofReal ((r^2)⁻¹)) = ENNReal.ofReal b⁻¹",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_exterior_lintegral",
+    "lean_file": "Erdos708/JointABTConsecutiveRecovery.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: exact finite-window recovery from consecutive densities",
+    "statement": "theorem joint_abt_exterior_lintegral (a b : ℝ) (ap : 0 < a) (ab : a ≤ b)\n    (F : ℝ≥0∞) :\n    (∫⁻ _l : ℝ in Ioc 0 a, ∫⁻ r : ℝ in Ioi b,\n      F * ENNReal.ofReal ((r^2)⁻¹)) = F * ENNReal.ofReal (a/b)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_window_ordered_density",
+    "lean_file": "Erdos708/JointABTConsecutiveRecovery.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: exact finite-window recovery from consecutive densities",
+    "statement": "theorem joint_abt_window_ordered_density (a b : ℝ) (ap : 0 < a) (ab : a ≤ b)\n    (n : ℕ) (f : (Fin n → ℝ) → ℝ≥0∞) :\n    (∫⁻ y : Fin n → ℝ, if StrictMono y ∧ (∀ i, y i ∈ Ioc a b) then\n      (∫⁻ _l : ℝ in Ioc 0 a, ∫⁻ r : ℝ in Ioi b,\n        (f y * ∏ i : Fin n, ENNReal.ofReal (y i)⁻¹) * ENNReal.ofReal ((r^2)⁻¹))\n      else 0) =\n    ∫⁻ y : Fin n → ℝ, if StrictMono y ∧ (∀ i, y i ∈ Ioc a b) then\n      (f y * ∏ i : Fin n, ENNReal.ofReal (y i)⁻¹) * ENNReal.ofReal (a/b)\n      else 0",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_window_chart_volume",
+    "lean_file": "Erdos708/JointABTConsecutiveRecovery.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: exact finite-window recovery from consecutive densities",
+    "statement": "theorem joint_abt_window_chart_volume (n : ℕ) :\n    MeasurePreserving (jointABTWindowChart n) volume volume",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_window_chart_inv",
+    "lean_file": "Erdos708/JointABTConsecutiveRecovery.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: exact finite-window recovery from consecutive densities",
+    "statement": "theorem joint_abt_window_chart_inv (n : ℕ) (l r : ℝ) (y : Fin n → ℝ) :\n    (jointABTWindowChart n).symm (l,r,y) = Fin.cons l (Fin.snoc y r)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_window_density_chart",
+    "lean_file": "Erdos708/JointABTConsecutiveRecovery.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: exact finite-window recovery from consecutive densities",
+    "statement": "theorem joint_abt_window_density_chart (a b l r : ℝ) (ab : a ≤ b)\n    (n : ℕ) (y : Fin n → ℝ) (f : (Fin n → ℝ) → ℝ≥0∞) :\n    let z := (jointABTWindowChart n).symm (l,r,y)\n    jointABTBracketTest a b n f z * jointABTConsecutiveDensity n z =\n      if l ∈ Ioc 0 a ∧ r ∈ Ioi b ∧ StrictMono y ∧ (∀ i, y i ∈ Ioc a b) then\n        (f y * ∏ i : Fin n, ENNReal.ofReal (y i)⁻¹) * ENNReal.ofReal ((r^2)⁻¹)\n      else 0",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_window_from_consecutive_density",
+    "lean_file": "Erdos708/JointABTConsecutiveRecovery.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: exact finite-window recovery from consecutive densities",
+    "statement": "theorem joint_abt_window_from_consecutive_density (a b : ℝ) (ap : 0 < a) (ab : a ≤ b)\n    (n : ℕ) (f : (Fin n → ℝ) → ℝ≥0∞) (fm : Measurable f) :\n    (∫⁻ z : Fin (n+2) → ℝ,\n      jointABTBracketTest a b n f z * jointABTConsecutiveDensity n z) =\n    ENNReal.ofReal (a/b) *\n      ∫⁻ y : Fin n → ℝ, if StrictMono y ∧ (∀ i, y i ∈ Ioc a b) then\n        f y * ∏ i : Fin n, ENNReal.ofReal (y i)⁻¹ else 0",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_consecutive_density_measurable",
+    "lean_file": "Erdos708/JointABTConsecutiveRecovery.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: exact finite-window recovery from consecutive densities",
+    "statement": "theorem joint_abt_consecutive_density_measurable (n : ℕ) :\n    Measurable (jointABTConsecutiveDensity n)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_window_of_indexed_consecutive_law",
+    "lean_file": "Erdos708/JointABTConsecutiveRecovery.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: exact finite-window recovery from consecutive densities",
+    "statement": "theorem joint_abt_window_of_indexed_consecutive_law {Ω : Type*} [MeasurableSpace Ω]\n    (μ : Measure Ω) (z : Ω → ℤ → ℝ) (zm : ∀ i, Measurable fun ω => z ω i)\n    (a b : ℝ) (ap : 0 < a) (ab : a ≤ b) (n : ℕ)\n    (f : (Fin n → ℝ) → ℝ≥0∞) (fm : Measurable f)\n    (law : Measure.sum (fun k : ℤ => Measure.map (fun ω => jointABTChainTuple (z ω) n k) μ) =\n      volume.withDensity (jointABTConsecutiveDensity n)) :\n    (∫⁻ ω, jointABTWindowTest (z ω) a b n f ∂μ) =\n      ENNReal.ofReal (a/b) *\n      ∫⁻ y : Fin n → ℝ, if StrictMono y ∧ (∀ i, y i ∈ Ioc a b) then\n        f y * ∏ i : Fin n, ENNReal.ofReal (y i)⁻¹ else 0",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_parametric_load_measurable",
+    "lean_file": "Erdos708/JointABTConsecutiveMeckeTest.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: exact reduction of consecutive tests to ordered Mecke and tail-void integrals",
+    "statement": "theorem joint_abt_parametric_load_measurable {Y : Type*} [MeasurableSpace Y]\n    (w : Y × (ℝ×ℝ) → ℝ) (wm : Measurable w) (wn : ∀ p, 0≤w p) :\n    Measurable (fun p : Y × JointABTPlanarConfiguration =>\n      jointABTGlobalLoad (fun z => w (p.1,z)) p.2)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_consecutive_delete_test_measurable",
+    "lean_file": "Erdos708/JointABTConsecutiveMeckeTest.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: exact reduction of consecutive tests to ordered Mecke and tail-void integrals",
+    "statement": "theorem joint_abt_consecutive_delete_test_measurable (n : ℕ)\n    (g : (Fin (n+2)→ℝ)→ℝ≥0∞) (gm : Measurable g) :\n    Measurable (jointABTConsecutiveDeleteTest n g)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_consecutive_test_mecke",
+    "lean_file": "Erdos708/JointABTConsecutiveMeckeTest.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: exact reduction of consecutive tests to ordered Mecke and tail-void integrals",
+    "statement": "theorem joint_abt_consecutive_test_mecke (n : ℕ)\n    (g : (Fin (n+2)→ℝ)→ℝ≥0∞) (gm : Measurable g) :\n    (∫⁻ q, abtOrderedDelete (n+1) (jointABTConsecutiveDeleteTest n g) q ∂jointABTPlanarLaw) =\n      ∫⁻ z, jointABTConsecutiveTailKernel n g z\n        ∂Measure.pi (fun _ : Fin (n+1) => jointABTPlanarTail 0)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_prefix_matrix_det",
+    "lean_file": "Erdos708/JointABTIncrementChart.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: volume-preserving conversion of increment density to consecutive positions",
+    "statement": "theorem joint_abt_prefix_matrix_det (n : ℕ) : (jointABTPrefixMatrix n).det = 1",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_prefix_apply",
+    "lean_file": "Erdos708/JointABTIncrementChart.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: volume-preserving conversion of increment density to consecutive positions",
+    "statement": "theorem joint_abt_prefix_apply (n : ℕ) (u : Fin (n+1) → ℝ) (i : Fin (n+1)) :\n    jointABTPrefix n u i = ∑ j ∈ (univ : Finset (Fin (n+1))).filter (fun j => j ≤ i), u j",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_prefix_zero",
+    "lean_file": "Erdos708/JointABTIncrementChart.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: volume-preserving conversion of increment density to consecutive positions",
+    "statement": "theorem joint_abt_prefix_zero (n : ℕ) (u : Fin (n+1) → ℝ) :\n    jointABTPrefix n u 0 = u 0",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_prefix_step",
+    "lean_file": "Erdos708/JointABTIncrementChart.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: volume-preserving conversion of increment density to consecutive positions",
+    "statement": "theorem joint_abt_prefix_step (n : ℕ) (u : Fin (n+1) → ℝ) (i : Fin n) :\n    jointABTPrefix n u i.succ = jointABTPrefix n u i.castSucc + u i.succ",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_prefix_volume",
+    "lean_file": "Erdos708/JointABTIncrementChart.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: volume-preserving conversion of increment density to consecutive positions",
+    "statement": "theorem joint_abt_prefix_volume (n : ℕ) :\n    MeasurePreserving (jointABTPrefix n) volume volume",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_prefix_strict_mono_iff",
+    "lean_file": "Erdos708/JointABTIncrementChart.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: volume-preserving conversion of increment density to consecutive positions",
+    "statement": "theorem joint_abt_prefix_strict_mono_iff (n : ℕ) (u : Fin (n+1) → ℝ) :\n    StrictMono (jointABTPrefix n u) ↔ ∀ i : Fin n, 0 < u i.succ",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_cons_volume",
+    "lean_file": "Erdos708/JointABTIncrementChart.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: volume-preserving conversion of increment density to consecutive positions",
+    "statement": "theorem joint_abt_cons_volume (n : ℕ) :\n    MeasurePreserving (fun z : ℝ × (Fin n → ℝ) => Fin.cons z.1 z.2)\n      (volume : Measure (ℝ × (Fin n → ℝ))) (volume : Measure (Fin (n+1) → ℝ))",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_positions_volume",
+    "lean_file": "Erdos708/JointABTIncrementChart.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: volume-preserving conversion of increment density to consecutive positions",
+    "statement": "theorem joint_abt_positions_volume (n : ℕ) :\n    MeasurePreserving (jointABTPositions n) volume volume",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_positions_formula",
+    "lean_file": "Erdos708/JointABTIncrementChart.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: volume-preserving conversion of increment density to consecutive positions",
+    "statement": "theorem joint_abt_positions_formula (n : ℕ) (z : ℝ × (Fin n → ℝ)) (i : Fin (n+1)) :\n    jointABTPositions n z i = z.1 +\n      ∑ j ∈ (univ : Finset (Fin n)).filter (fun j => j.val < i.val), z.2 j",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_increment_density_eq",
+    "lean_file": "Erdos708/JointABTIncrementChart.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: volume-preserving conversion of increment density to consecutive positions",
+    "statement": "theorem joint_abt_increment_density_eq (n : ℕ) (z : ℝ × (Fin (n+1) → ℝ)) :\n    jointABTIncrementDensity n z = jointABTConsecutiveDensity n (jointABTPositions (n+1) z)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_increment_density_pushforward",
+    "lean_file": "Erdos708/JointABTIncrementChart.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: volume-preserving conversion of increment density to consecutive positions",
+    "statement": "theorem joint_abt_increment_density_pushforward (n : ℕ) :\n    Measure.map (jointABTPositions (n+1))\n      (volume.withDensity (jointABTIncrementDensity n)) =\n      volume.withDensity (jointABTConsecutiveDensity n)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_prefix_state_fin_product",
+    "lean_file": "Erdos708/JointABTIncrementChart.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: volume-preserving conversion of increment density to consecutive positions",
+    "statement": "theorem joint_abt_prefix_state_fin_product (a : ℝ) (n : ℕ) (u : Fin n → ℝ) :\n    (jointABTPrefixState a (List.ofFn u)).2 =\n      ∏ j : Fin n, (a + ∑ i ∈ (univ : Finset (Fin n)).filter (fun i => i ≤ j), u i)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_increment_density_kernel",
+    "lean_file": "Erdos708/JointABTIncrementChart.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: volume-preserving conversion of increment density to consecutive positions",
+    "statement": "theorem joint_abt_increment_density_kernel (n : ℕ) (a : ℝ) (y : Fin (n+1) → ℝ)\n    (ap : 0 < a) (yp : ∀ i, 0 < y i) :\n    jointABTIncrementDensity n (a,y) =\n      ENNReal.ofReal (∫ w : ℝ in Ioi 0,\n        w * jointABTInnerKernel a (List.ofFn (fun j : Fin n => y j.castSucc)) w *\n          exp (-y (Fin.last n)*w))",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_search_spec",
+    "lean_file": "Erdos708/JointABTIndex.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: measurable rate ordering and exact selected consecutive-position identity",
+    "statement": "theorem joint_abt_search_spec {Ω : Type*} (P : Ω → ℕ → Prop) (ω : Ω)\n    (h : ∃ j, P ω j) : P ω (jointABTSearch P ω)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_search_measurable",
+    "lean_file": "Erdos708/JointABTIndex.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: measurable rate ordering and exact selected consecutive-position identity",
+    "statement": "theorem joint_abt_search_measurable {Ω : Type*} [MeasurableSpace Ω]\n    (P : Ω → ℕ → Prop) (Pm : ∀ j, MeasurableSet {ω | P ω j}) :\n    Measurable (jointABTSearch P)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_selected_point_measurable",
+    "lean_file": "Erdos708/JointABTIndex.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: measurable rate ordering and exact selected consecutive-position identity",
+    "statement": "theorem joint_abt_selected_point_measurable {Ω α : Type*}\n    [MeasurableSpace Ω] [MeasurableSpace α] (p : ℕ → Ω → α)\n    (pm : ∀ j, Measurable (p j)) (k : Ω → ℕ) (km : Measurable k) :\n    Measurable (fun ω => p (k ω) ω)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_rate_maximum_measurable",
+    "lean_file": "Erdos708/JointABTIndex.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: measurable rate ordering and exact selected consecutive-position identity",
+    "statement": "theorem joint_abt_rate_maximum_measurable {Ω : Type*} [MeasurableSpace Ω]\n    (r : ℕ → Ω → ℝ) (rm : ∀ j, Measurable (r j))\n    (A : Ω → ℕ → Prop) (Am : ∀ j, MeasurableSet {ω | A ω j}) (j : ℕ) :\n    MeasurableSet {ω | jointABTRateMaximum r A ω j}",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_rate_maximum_exists",
+    "lean_file": "Erdos708/JointABTIndex.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: measurable rate ordering and exact selected consecutive-position identity",
+    "statement": "theorem joint_abt_rate_maximum_exists {Ω : Type*} (r : ℕ → Ω → ℝ)\n    (A : Ω → ℕ → Prop) (ω : Ω) (finite : {j | A ω j}.Finite)\n    (ne : ∃ j, A ω j) : ∃ j, jointABTRateMaximum r A ω j",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_rate_maximum_unique",
+    "lean_file": "Erdos708/JointABTIndex.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: measurable rate ordering and exact selected consecutive-position identity",
+    "statement": "theorem joint_abt_rate_maximum_unique {Ω : Type*} (r : ℕ → Ω → ℝ)\n    (A : Ω → ℕ → Prop) (ω : Ω)\n    (tie : ∀ j k, A ω j → A ω k → r j ω = r k ω → j = k)\n    (j k : ℕ) (hj : jointABTRateMaximum r A ω j) (hk : jointABTRateMaximum r A ω k) :\n    j = k",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_first_above_measurable",
+    "lean_file": "Erdos708/JointABTIndex.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: measurable rate ordering and exact selected consecutive-position identity",
+    "statement": "theorem joint_abt_first_above_measurable {Ω : Type*} [MeasurableSpace Ω]\n    (r : ℕ → Ω → ℝ) (rm : ∀ j, Measurable (r j))\n    (active : Ω → ℕ → Prop) (Act : ∀ j, MeasurableSet {ω | active ω j})\n    (a b : Ω → ℝ) (am : Measurable a) (bm : Measurable b) :\n    Measurable (jointABTFirstAbove r active a b)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_first_above_spec",
+    "lean_file": "Erdos708/JointABTIndex.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: measurable rate ordering and exact selected consecutive-position identity",
+    "statement": "theorem joint_abt_first_above_spec {Ω : Type*} (r : ℕ → Ω → ℝ)\n    (active : Ω → ℕ → Prop) (a b : Ω → ℝ) (ω : Ω)\n    (finite : {j | active ω j ∧ a ω < r j ω ∧ r j ω ≤ b ω}.Finite)\n    (ne : ∃ j, active ω j ∧ a ω < r j ω ∧ r j ω ≤ b ω) :\n    let j := jointABTFirstAbove r active a b ω\n    active ω j ∧ a ω < r j ω ∧ r j ω ≤ b ω ∧\n      ∀ k, active ω k → a ω < r k ω → r k ω ≤ b ω → r j ω ≤ r k ω",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_cumulative_measurable",
+    "lean_file": "Erdos708/JointABTIndex.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: measurable rate ordering and exact selected consecutive-position identity",
+    "statement": "theorem joint_abt_cumulative_measurable {Ω : Type*} [MeasurableSpace Ω]\n    (y : ℤ → Ω → ℝ) (ym : ∀ j, Measurable (y j)) (i : ℤ) :\n    Measurable (jointABTCumulative y i)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_cumulative_enn_step",
+    "lean_file": "Erdos708/JointABTIndex.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: measurable rate ordering and exact selected consecutive-position identity",
+    "statement": "theorem joint_abt_cumulative_enn_step {Ω : Type*}\n    (y : ℤ → Ω → ℝ) (ω : Ω) (i : ℤ) :\n    jointABTCumulativeENN y (i+1) ω =\n      jointABTCumulativeENN y i ω + ENNReal.ofReal (y (i+1) ω)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_cumulative_spacing",
+    "lean_file": "Erdos708/JointABTIndex.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: measurable rate ordering and exact selected consecutive-position identity",
+    "statement": "theorem joint_abt_cumulative_spacing {Ω : Type*}\n    (y : ℤ → Ω → ℝ) (ω : Ω) (i : ℤ)\n    (finite : jointABTCumulativeENN y i ω ≠ ⊤) (yp : 0 ≤ y (i+1) ω) :\n    jointABTCumulative y (i+1) ω - jointABTCumulative y i ω = y (i+1) ω",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_below_measurable",
+    "lean_file": "Erdos708/JointABTIndex.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: measurable rate ordering and exact selected consecutive-position identity",
+    "statement": "theorem joint_abt_below_measurable {Ω : Type*} [MeasurableSpace Ω]\n    (r : ℕ → Ω → ℝ) (rm : ∀ j, Measurable (r j))\n    (active : Ω → ℕ → Prop) (Act : ∀ j, MeasurableSet {ω | active ω j})\n    (a : Ω → ℝ) (am : Measurable a) : Measurable (jointABTBelow r active a)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_below_spec",
+    "lean_file": "Erdos708/JointABTIndex.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: measurable rate ordering and exact selected consecutive-position identity",
+    "statement": "theorem joint_abt_below_spec {Ω : Type*} (r : ℕ → Ω → ℝ)\n    (active : Ω → ℕ → Prop) (a : Ω → ℝ) (ω : Ω)\n    (localFinite : ∀ u v : ℝ, {j | active ω j ∧ u ≤ r j ω ∧ r j ω ≤ v}.Finite)\n    (ne : ∃ j, active ω j ∧ r j ω < a ω) :\n    let j := jointABTBelow r active a ω\n    active ω j ∧ r j ω < a ω ∧ ∀ k, active ω k → r k ω < a ω → r k ω ≤ r j ω",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_above_measurable",
+    "lean_file": "Erdos708/JointABTIndex.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: measurable rate ordering and exact selected consecutive-position identity",
+    "statement": "theorem joint_abt_above_measurable {Ω : Type*} [MeasurableSpace Ω]\n    (r : ℕ → Ω → ℝ) (rm : ∀ j, Measurable (r j))\n    (active : Ω → ℕ → Prop) (Act : ∀ j, MeasurableSet {ω | active ω j})\n    (a : Ω → ℝ) (am : Measurable a) : Measurable (jointABTAbove r active a)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_above_spec",
+    "lean_file": "Erdos708/JointABTIndex.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: measurable rate ordering and exact selected consecutive-position identity",
+    "statement": "theorem joint_abt_above_spec {Ω : Type*} (r : ℕ → Ω → ℝ)\n    (active : Ω → ℕ → Prop) (a : Ω → ℝ) (ω : Ω)\n    (localFinite : ∀ u v : ℝ, {j | active ω j ∧ u ≤ r j ω ∧ r j ω ≤ v}.Finite)\n    (ne : ∃ j, active ω j ∧ a ω < r j ω) :\n    let j := jointABTAbove r active a ω\n    active ω j ∧ a ω < r j ω ∧ ∀ k, active ω k → a ω < r k ω → r j ω ≤ r k ω",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_descend_measurable",
+    "lean_file": "Erdos708/JointABTIndex.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: measurable rate ordering and exact selected consecutive-position identity",
+    "statement": "theorem joint_abt_descend_measurable {Ω : Type*} [MeasurableSpace Ω]\n    (r : ℕ → Ω → ℝ) (rm : ∀ j, Measurable (r j))\n    (active : Ω → ℕ → Prop) (Act : ∀ j, MeasurableSet {ω | active ω j})\n    (j : ℕ) : Measurable (jointABTDescend r active j)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_ascend_measurable",
+    "lean_file": "Erdos708/JointABTIndex.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: measurable rate ordering and exact selected consecutive-position identity",
+    "statement": "theorem joint_abt_ascend_measurable {Ω : Type*} [MeasurableSpace Ω]\n    (r : ℕ → Ω → ℝ) (rm : ∀ j, Measurable (r j))\n    (active : Ω → ℕ → Prop) (Act : ∀ j, MeasurableSet {ω | active ω j})\n    (j : ℕ) : Measurable (jointABTAscend r active j)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_index_measurable",
+    "lean_file": "Erdos708/JointABTIndex.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: measurable rate ordering and exact selected consecutive-position identity",
+    "statement": "theorem joint_abt_index_measurable {Ω : Type*} [MeasurableSpace Ω]\n    (r : ℕ → Ω → ℝ) (rm : ∀ j, Measurable (r j))\n    (active : Ω → ℕ → Prop) (Act : ∀ j, MeasurableSet {ω | active ω j})\n    (i : ℤ) : Measurable (jointABTIndex r active i)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_descend_exact",
+    "lean_file": "Erdos708/JointABTIndex.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: measurable rate ordering and exact selected consecutive-position identity",
+    "statement": "theorem joint_abt_descend_exact {Ω : Type*} (r : ℕ → Ω → ℝ)\n    (active : Ω → ℕ → Prop) (ω : Ω)\n    (finite : ∀ u v : ℝ, {j | active ω j ∧ u ≤ r j ω ∧ r j ω ≤ v}.Finite)\n    (low : ∀ q : ℝ, ∃ j, active ω j ∧ r j ω < q) :\n    ∀ n : ℕ, let j := jointABTDescend r active n ω\n      let q := match n with\n        | 0 => 1\n        | m+1 => r (jointABTDescend r active m ω) ω\n      active ω j ∧ r j ω < q ∧ ∀ k, active ω k → r k ω < q → r k ω ≤ r j ω",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_ascend_exact",
+    "lean_file": "Erdos708/JointABTIndex.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: measurable rate ordering and exact selected consecutive-position identity",
+    "statement": "theorem joint_abt_ascend_exact {Ω : Type*} (r : ℕ → Ω → ℝ)\n    (active : Ω → ℕ → Prop) (ω : Ω)\n    (finite : ∀ u v : ℝ, {j | active ω j ∧ u ≤ r j ω ∧ r j ω ≤ v}.Finite)\n    (high : ∀ q : ℝ, ∃ j, active ω j ∧ q < r j ω) :\n    ∀ n : ℕ, let j := jointABTAscend r active n ω\n      let q := match n with\n        | 0 => 1\n        | m+1 => r (jointABTAscend r active m ω) ω\n      active ω j ∧ q < r j ω ∧ ∀ k, active ω k → q < r k ω → r j ω ≤ r k ω",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_index_strict_anti",
+    "lean_file": "Erdos708/JointABTIndex.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: measurable rate ordering and exact selected consecutive-position identity",
+    "statement": "theorem joint_abt_index_strict_anti {Ω : Type*} (r : ℕ → Ω → ℝ)\n    (active : Ω → ℕ → Prop) (ω : Ω)\n    (finite : ∀ u v : ℝ, {j | active ω j ∧ u ≤ r j ω ∧ r j ω ≤ v}.Finite)\n    (low : ∀ q : ℝ, ∃ j, active ω j ∧ r j ω < q)\n    (high : ∀ q : ℝ, ∃ j, active ω j ∧ q < r j ω) :\n    StrictAnti (fun i : ℤ => r (jointABTIndex r active i ω) ω)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_index_active",
+    "lean_file": "Erdos708/JointABTIndex.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: measurable rate ordering and exact selected consecutive-position identity",
+    "statement": "theorem joint_abt_index_active {Ω : Type*} (r : ℕ → Ω → ℝ)\n    (active : Ω → ℕ → Prop) (ω : Ω)\n    (finite : ∀ u v : ℝ, {j | active ω j ∧ u ≤ r j ω ∧ r j ω ≤ v}.Finite)\n    (low : ∀ q : ℝ, ∃ j, active ω j ∧ r j ω < q)\n    (high : ∀ q : ℝ, ∃ j, active ω j ∧ q < r j ω)\n    (i : ℤ) : active ω (jointABTIndex r active i ω)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_index_range",
+    "lean_file": "Erdos708/JointABTIndex.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: measurable rate ordering and exact selected consecutive-position identity",
+    "statement": "theorem joint_abt_index_range {Ω : Type*} (r : ℕ → Ω → ℝ)\n    (active : Ω → ℕ → Prop) (ω : Ω)\n    (finite : ∀ u v : ℝ, {j | active ω j ∧ u ≤ r j ω ∧ r j ω ≤ v}.Finite)\n    (low : ∀ q : ℝ, ∃ j, active ω j ∧ r j ω < q)\n    (high : ∀ q : ℝ, ∃ j, active ω j ∧ q < r j ω)\n    (tie : ∀ j k, active ω j → active ω k → r j ω = r k ω → j = k)\n    (anchor : ∀ j, active ω j → r j ω ≠ 1) :\n    Set.range (fun i : ℤ => jointABTIndex r active i ω) = {j | active ω j}",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_cumulative_strict_mono",
+    "lean_file": "Erdos708/JointABTIndex.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: measurable rate ordering and exact selected consecutive-position identity",
+    "statement": "theorem joint_abt_cumulative_strict_mono {Ω : Type*}\n    (y : ℤ → Ω → ℝ) (ω : Ω)\n    (finite : ∀ i, jointABTCumulativeENN y i ω ≠ ⊤)\n    (pos : ∀ i, 0 < y i ω) :\n    StrictMono (fun i => jointABTCumulative y i ω)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_rate_tail_reindex",
+    "lean_file": "Erdos708/JointABTIndex.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: measurable rate ordering and exact selected consecutive-position identity",
+    "statement": "theorem joint_abt_rate_tail_reindex (active : ℕ → Prop) (r m : ℕ → ℝ)\n    (idx : ℤ → ℕ) (cover : Set.range idx = {j | active j})\n    (ord : StrictAnti (fun i => r (idx i))) (i : ℤ) :\n    jointABTCumulativeENN (Ω := Unit) (fun j _ => m (idx j)) i () =\n      ∑' k : {j // active j}, if r (idx i) ≤ r k.val then ENNReal.ofReal (m k.val) else 0",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_rate_tail_strict_reindex",
+    "lean_file": "Erdos708/JointABTIndex.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: measurable rate ordering and exact selected consecutive-position identity",
+    "statement": "theorem joint_abt_rate_tail_strict_reindex (active : ℕ → Prop) (r m : ℕ → ℝ)\n    (idx : ℤ → ℕ) (cover : Set.range idx = {j | active j})\n    (ord : StrictAnti (fun i => r (idx i))) (i : ℤ) :\n    jointABTCumulativeENN (Ω := Unit) (fun j _ => m (idx j)) (i-1) () =\n      ∑' k : {j // active j}, if r (idx i) < r k.val then ENNReal.ofReal (m k.val) else 0",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_consecutive_iff_no_residual",
+    "lean_file": "Erdos708/JointABTIndex.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: measurable rate ordering and exact selected consecutive-position identity",
+    "statement": "theorem joint_abt_consecutive_iff_no_residual\n    (active : ℕ → Prop) (r : ℕ → ℝ)\n    (idx : ℤ → ℕ) (cover : Set.range idx = {j | active j})\n    (ord : StrictAnti (fun i => r (idx i))) (k : ℕ)\n    (s : Fin (k+1) → ℕ) (sa : ∀ j, active (s j))\n    (so : StrictAnti (fun j => r (s j))) :\n    (∃ start : ℤ, ∀ j : Fin (k+1), idx (start + (j.val:ℤ)) = s j) ↔\n      ∀ p : ℕ, active p → r (s (Fin.last k)) < r p → r p < r (s 0) →\n        p ∈ Set.range s",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_cumulative_segment",
+    "lean_file": "Erdos708/JointABTIndex.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: measurable rate ordering and exact selected consecutive-position identity",
+    "statement": "theorem joint_abt_cumulative_segment (y : ℤ → ℝ) (i : ℤ) (t : ℕ)\n    (finite : ∀ j, jointABTCumulativeENN (Ω := Unit) (fun l _ => y l) j () ≠ ⊤)\n    (pos : ∀ j, 0 ≤ y j) :\n    jointABTCumulative (Ω := Unit) (fun l _ => y l) (i-1+(t:ℤ)) () =\n      jointABTCumulative (Ω := Unit) (fun l _ => y l) (i-1) () +\n        ∑ h ∈ Finset.range t, y (i+(h:ℤ))",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_selected_consecutive_positions",
+    "lean_file": "Erdos708/JointABTIndex.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: measurable rate ordering and exact selected consecutive-position identity",
+    "statement": "theorem joint_abt_selected_consecutive_positions\n    (active : ℕ → Prop) (r m : ℕ → ℝ)\n    (idx : ℤ → ℕ) (cover : Set.range idx = {j | active j})\n    (ord : StrictAnti (fun i => r (idx i))) (k : ℕ)\n    (s : Fin (k+1) → ℕ) (sa : ∀ j, active (s j))\n    (so : StrictAnti (fun j => r (s j)))\n    (gap : ∀ p : ℕ, active p → r (s (Fin.last k)) < r p → r p < r (s 0) →\n      p ∈ Set.range s)\n    (finite : ∀ j, jointABTCumulativeENN (Ω := Unit) (fun l _ => m (idx l)) j () ≠ ⊤)\n    (pos : ∀ j, 0 ≤ m (idx j)) :\n    ∃ start : ℤ, (∀ j : Fin (k+1), idx (start+(j.val:ℤ)) = s j) ∧\n      ∀ j : Fin (k+2),\n        jointABTCumulative (Ω := Unit) (fun l _ => m (idx l))\n            (start-1+(j.val:ℤ)) () =\n          (∑' p : {j // active j}, if r (s 0) < r p.val\n            then ENNReal.ofReal (m p.val) else 0).toReal +\n            ∑ h : Fin j.val, m (s ⟨h.val,by omega⟩)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_planar_label_encode",
+    "lean_file": "Erdos708/JointABTIndexChart.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: actual planar chart label encoding and cumulative measurable positions",
+    "statement": "theorem joint_abt_planar_label_encode (k : ℤ) (j : ℕ) :\n    jointABTPlanarLabel (Encodable.encode (k,j)) = (k,j)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_planar_active_encode",
+    "lean_file": "Erdos708/JointABTIndexChart.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: actual planar chart label encoding and cumulative measurable positions",
+    "statement": "theorem joint_abt_planar_active_encode (q : JointABTPlanarConfiguration)\n    (k : ℤ) (j : ℕ) :\n    jointABTPlanarActive q (Encodable.encode (k,j)) ↔ j < (q k).1",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_planar_point_encode",
+    "lean_file": "Erdos708/JointABTIndexChart.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: actual planar chart label encoding and cumulative measurable positions",
+    "statement": "theorem joint_abt_planar_point_encode (q : JointABTPlanarConfiguration)\n    (k : ℤ) (j : Fin (q k).1) :\n    jointABTPlanarPoint (Encodable.encode (k,j.val)) q = (q k).2 j",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_planar_active_measurable",
+    "lean_file": "Erdos708/JointABTIndexChart.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: actual planar chart label encoding and cumulative measurable positions",
+    "statement": "theorem joint_abt_planar_active_measurable (i : ℕ) :\n    MeasurableSet {q | jointABTPlanarActive q i}",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_planar_point_measurable",
+    "lean_file": "Erdos708/JointABTIndexChart.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: actual planar chart label encoding and cumulative measurable positions",
+    "statement": "theorem joint_abt_planar_point_measurable (i : ℕ) :\n    Measurable (jointABTPlanarPoint i)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_planar_ordered_measurable",
+    "lean_file": "Erdos708/JointABTIndexChart.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: actual planar chart label encoding and cumulative measurable positions",
+    "statement": "theorem joint_abt_planar_ordered_measurable (i : ℤ) :\n    Measurable (jointABTPlanarOrdered i)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_planar_X_measurable",
+    "lean_file": "Erdos708/JointABTIndexChart.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: actual planar chart label encoding and cumulative measurable positions",
+    "statement": "theorem joint_abt_planar_X_measurable (i : ℤ) : Measurable (jointABTPlanarX i)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_planar_X_spacing",
+    "lean_file": "Erdos708/JointABTIndexChart.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: actual planar chart label encoding and cumulative measurable positions",
+    "statement": "theorem joint_abt_planar_X_spacing (q : JointABTPlanarConfiguration) (i : ℤ)\n    (finite : jointABTCumulativeENN (fun j q => (jointABTPlanarOrdered j q).2) i q ≠ ⊤)\n    (pos : 0 ≤ (jointABTPlanarOrdered (i+1) q).2) :\n    jointABTPlanarX (i+1) q-jointABTPlanarX i q = (jointABTPlanarOrdered (i+1) q).2",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_planar_chart_fst_inj",
+    "lean_file": "Erdos708/JointABTPlanarNoTies.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: global almost-sure tie-free rate labels",
+    "statement": "theorem joint_abt_planar_chart_fst_inj (k : ℤ) :\n    ∀ᵐ q ∂jointABTPlanarChartLaw k, Function.Injective (fun i => (q.2 i).1)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_planar_global_fst_inj",
+    "lean_file": "Erdos708/JointABTPlanarNoTies.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: global almost-sure tie-free rate labels",
+    "statement": "theorem joint_abt_planar_global_fst_inj :\n    ∀ᵐ q ∂jointABTPlanarLaw,\n      Function.Injective (fun i : Sigma (fun k : ℤ => Fin (q k).1) =>\n        ((q i.1).2 i.2).1)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_planar_no_fixed_size",
+    "lean_file": "Erdos708/JointABTFixedSize.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: no fixed marked size in a planar configuration",
+    "statement": "theorem joint_abt_planar_no_fixed_size (a : ℝ) :\n    ∀ᵐ q ∂jointABTPlanarLaw, ∀ (k : ℤ) (i : Fin (q k).1), ((q k).2 i).2 ≠ a",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_planar_sequence_occupied",
+    "lean_file": "Erdos708/JointABTOccupied.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: almost-sure dyadic chart occupancy on both sides",
+    "statement": "theorem joint_abt_planar_sequence_occupied (f : ℕ ↪ ℤ) :\n    ∀ᵐ q ∂jointABTPlanarLaw, ∃ n, (q (f n)).1 ≠ 0",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_planar_occupied_both_sides",
+    "lean_file": "Erdos708/JointABTOccupied.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: almost-sure dyadic chart occupancy on both sides",
+    "statement": "theorem joint_abt_planar_occupied_both_sides :\n    ∀ᵐ q ∂jointABTPlanarLaw, ∀ m : ℤ,\n      (∃ k ≥ m, (q k).1 ≠ 0) ∧ (∃ k ≤ m, (q k).1 ≠ 0)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_planar_rates_both_sides_of_support",
+    "lean_file": "Erdos708/JointABTOccupied.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: almost-sure dyadic chart occupancy on both sides",
+    "statement": "theorem joint_abt_planar_rates_both_sides_of_support\n    (support : ∀ᵐ q ∂jointABTPlanarLaw, ∀ (k : ℤ) i,\n      (q k).2 i ∈ jointABTDyadicPlane k) :\n    ∀ᵐ q ∂jointABTPlanarLaw, ∀ c : ℝ, 0<c →\n      (∃ (k : ℤ) (i : Fin (q k).1), c < ((q k).2 i).1) ∧\n      (∃ (k : ℤ) (i : Fin (q k).1), ((q k).2 i).1 < c)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_planar_high_tail_zero",
+    "lean_file": "Erdos708/JointABTHighTail.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: vanishing high-rate tails",
+    "statement": "theorem joint_abt_planar_high_tail_zero :\n    ∀ᵐ q ∂jointABTPlanarLaw, Tendsto\n      (fun c : ℝ => jointABTGlobalLoad (jointABTRateTailWeight c) q) atTop (𝓝 0)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_planar_low_tail_infty",
+    "lean_file": "Erdos708/JointABTLowTail.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: diverging low-rate tail sums",
+    "statement": "theorem joint_abt_planar_low_tail_infty :\n    ∀ᵐ q ∂jointABTPlanarLaw, Tendsto\n      (fun c : ℝ => jointABTGlobalLoad (jointABTRateTailWeight c) q) (𝓝[>] 0) atTop",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_stick_uniform_fubini",
+    "lean_file": "Erdos708/JointStickUniformRecursion.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3 (4): actual finite independent first-piece test recurrence",
+    "statement": "theorem joint_stick_uniform_fubini (n : ℕ) (g : (Fin (n+1) → ℝ) → ℝ)\n    (hg : Integrable g (Measure.pi (fun _ => jointStickUniform))) :\n    (∫ u, g u ∂(Measure.pi (fun _ => jointStickUniform))) =\n      ∫ v, ∫ w, g (Fin.cons v w) ∂(Measure.pi (fun _ => jointStickUniform))\n        ∂jointStickUniform",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_stick_extend_cons_zero",
+    "lean_file": "Erdos708/JointStickUniformRecursion.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3 (4): actual finite independent first-piece test recurrence",
+    "statement": "theorem joint_stick_extend_cons_zero {n : ℕ} (v : ℝ) (u : Fin n → ℝ) :\n    jointStickExtend (Fin.cons v u) 0=v",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_stick_extend_cons_succ",
+    "lean_file": "Erdos708/JointStickUniformRecursion.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3 (4): actual finite independent first-piece test recurrence",
+    "statement": "theorem joint_stick_extend_cons_succ {n : ℕ} (v : ℝ) (u : Fin n → ℝ) (k : ℕ) :\n    jointStickExtend (Fin.cons v u) (k+1)=jointStickExtend u k",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_stick_uniform_factorial_recursion",
+    "lean_file": "Erdos708/JointStickUniformRecursion.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3 (4): actual finite independent first-piece test recurrence",
+    "statement": "theorem joint_stick_uniform_factorial_recursion\n    (n j : ℕ) (t : ℝ) (f : (Fin (j+1) → ℝ) → ℝ)\n    (hf : Integrable (fun u : Fin (n+1) → ℝ =>\n      ∑ q : Fin (j+1) ↪ Fin (n+1),f (fun k => jointStickPart t (jointStickExtend u) (q k)))\n        (Measure.pi (fun _ => jointStickUniform))) :\n    (∫ u : Fin (n+1) → ℝ,\n      (∑ q : Fin (j+1) ↪ Fin (n+1),f (fun k => jointStickPart t (jointStickExtend u) (q k)))\n        ∂(Measure.pi (fun _ => jointStickUniform))) =\n    ∫ v, ∫ w : Fin n → ℝ,\n      ((∑ q : Fin (j+1) ↪ Fin n, f\n          (fun k => jointStickPart (t*(1-v)) (jointStickExtend w) (q k)))+\n        ∑ i : Fin (j+1), ∑ q : Fin j ↪ Fin n, f\n          (Fin.insertNth (α := fun _ => ℝ) i (t*v)\n            (fun k => jointStickPart (t*(1-v)) (jointStickExtend w) (q k))))\n          ∂(Measure.pi (fun _ => jointStickUniform)) ∂jointStickUniform",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_stick_infinite_ae_uniform",
+    "lean_file": "Erdos708/JointStickInfiniteLimit.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3 (4): ordered factorial tests, actual infinite and candidate weak recursions",
+    "statement": "theorem joint_stick_infinite_ae_uniform :\n    ∀ᵐ u ∂jointStickInfiniteLaw, ∀ i, 0≤u i ∧ u i≤1",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_stick_infinite_prefix",
+    "lean_file": "Erdos708/JointStickInfiniteLimit.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3 (4): ordered factorial tests, actual infinite and candidate weak recursions",
+    "statement": "theorem joint_stick_infinite_prefix (n : ℕ) :\n    jointStickInfiniteLaw.map (fun (u : ℕ → ℝ) (i : Fin n) => u i.val) =\n      Measure.pi (fun _ : Fin n => jointStickUniform)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_stick_big_finite",
+    "lean_file": "Erdos708/JointStickInfiniteLimit.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3 (4): ordered factorial tests, actual infinite and candidate weak recursions",
+    "statement": "theorem joint_stick_big_finite (t c : ℝ) (u : ℕ → ℝ) (tn : 0≤t) (cp : 0<c)\n    (un : ∀ i, 0≤u i ∧ u i≤1) : {i | c≤jointStickPart t u i}.Finite",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_stick_big_eventually_in_prefix",
+    "lean_file": "Erdos708/JointStickInfiniteLimit.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3 (4): ordered factorial tests, actual infinite and candidate weak recursions",
+    "statement": "theorem joint_stick_big_eventually_in_prefix (t c : ℝ) (u : ℕ → ℝ) (tn : 0≤t) (cp : 0<c)\n    (un : ∀ i, 0≤u i ∧ u i≤1) :\n    ∃ n : ℕ, ∀ i, c≤jointStickPart t u i → i<n",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_stick_prefix_test_stabilizes",
+    "lean_file": "Erdos708/JointStickInfiniteLimit.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3 (4): ordered factorial tests, actual infinite and candidate weak recursions",
+    "statement": "theorem joint_stick_prefix_test_stabilizes (j n m : ℕ) (t c : ℝ) (u : ℕ → ℝ)\n    (f : (Fin j → ℝ) → ℝ) (nm : n≤m)\n    (support : ∀ x : Fin j → ℝ, (∃ i, x i<c) → f x=0)\n    (before : ∀ i, c≤jointStickPart t u i → i<n) :\n    jointStickPrefixTest j m t u f=jointStickPrefixTest j n t u f",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_stick_prefix_test_tendsto",
+    "lean_file": "Erdos708/JointStickInfiniteLimit.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3 (4): ordered factorial tests, actual infinite and candidate weak recursions",
+    "statement": "theorem joint_stick_prefix_test_tendsto (j : ℕ) (t c : ℝ) (u : ℕ → ℝ)\n    (f : (Fin j → ℝ) → ℝ) (tn : 0≤t) (cp : 0<c)\n    (un : ∀ i, 0≤u i ∧ u i≤1)\n    (support : ∀ x : Fin j → ℝ, (∃ i, x i<c) → f x=0) :\n    Tendsto (fun n => jointStickPrefixTest j n t u f) atTop\n      (𝓝 (jointStickInfiniteTest j t u f))",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_stick_prefix_test_bound",
+    "lean_file": "Erdos708/JointStickInfiniteLimit.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3 (4): ordered factorial tests, actual infinite and candidate weak recursions",
+    "statement": "theorem joint_stick_prefix_test_bound (j n : ℕ) (t c K : ℝ) (u : ℕ → ℝ)\n    (f : (Fin j → ℝ) → ℝ) (tn : 0≤t) (cp : 0<c)\n    (un : ∀ i, 0≤u i ∧ u i≤1) (Kn : 0≤K)\n    (support : ∀ x : Fin j → ℝ, (∃ i, x i<c) → f x=0)\n    (bound : ∀ x, |f x|≤K) :\n    |jointStickPrefixTest j n t u f|≤K*(t/c)^j",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_stick_part_measurable",
+    "lean_file": "Erdos708/JointStickInfiniteLimit.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3 (4): ordered factorial tests, actual infinite and candidate weak recursions",
+    "statement": "theorem joint_stick_part_measurable (t : ℝ) (i : ℕ) :\n    Measurable (fun u : ℕ → ℝ => jointStickPart t u i)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_stick_prefix_test_measurable",
+    "lean_file": "Erdos708/JointStickInfiniteLimit.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3 (4): ordered factorial tests, actual infinite and candidate weak recursions",
+    "statement": "theorem joint_stick_prefix_test_measurable (j n : ℕ) (t : ℝ) (f : (Fin j → ℝ) → ℝ)\n    (fm : Measurable f) :\n    Measurable (fun u : ℕ → ℝ => jointStickPrefixTest j n t u f)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_stick_infinite_expectation_limit",
+    "lean_file": "Erdos708/JointStickInfiniteLimit.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3 (4): ordered factorial tests, actual infinite and candidate weak recursions",
+    "statement": "theorem joint_stick_infinite_expectation_limit (j : ℕ) (t c K : ℝ)\n    (f : (Fin j → ℝ) → ℝ) (tn : 0≤t) (cp : 0<c) (Kn : 0≤K) (fm : Measurable f)\n    (support : ∀ x : Fin j → ℝ, (∃ i, x i<c) → f x=0)\n    (bound : ∀ x, |f x|≤K) :\n    Tendsto (fun n => ∫ u, jointStickPrefixTest j n t u f ∂jointStickInfiniteLaw) atTop\n      (𝓝 (∫ u, jointStickInfiniteTest j t u f ∂jointStickInfiniteLaw))",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_stick_density_insert_weighted",
+    "lean_file": "Erdos708/JointStickInfiniteLimit.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3 (4): ordered factorial tests, actual infinite and candidate weak recursions",
+    "statement": "theorem joint_stick_density_insert_weighted (j : ℕ) (i : Fin (j+1))\n    (t c : ℝ) (cp : 0<c) (f : (Fin (j+1) → ℝ) → ℝ)\n    (support : ∀ x : Fin (j+1) → ℝ, (∃ i, x i<c) → f x=0)\n    (u : ℝ) (z : Fin j → ℝ) :\n    let x := Fin.insertNth (α := fun _ => ℝ) i u z\n    f x * jointStickDensity (Finset.univ : Finset (Fin j)) (t-u) z =\n      Set.indicator (Set.Ioo 0 t)\n        (fun _ => f x*u*jointStickDensity (Finset.univ : Finset (Fin (j+1))) t x) u",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_stick_density_integral_insert",
+    "lean_file": "Erdos708/JointStickInfiniteLimit.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3 (4): ordered factorial tests, actual infinite and candidate weak recursions",
+    "statement": "theorem joint_stick_density_integral_insert (j : ℕ) (i : Fin (j+1))\n    (t c : ℝ) (cp : 0<c) (f : (Fin (j+1) → ℝ) → ℝ)\n    (support : ∀ x : Fin (j+1) → ℝ, (∃ i, x i<c) → f x=0)\n    (int : Integrable (fun x => f x*x i*jointStickDensity univ t x)) :\n    (∫ x, f x*x i*jointStickDensity univ t x) =\n      ∫ u in Set.Ioo 0 t, ∫ z : Fin j → ℝ,\n        f (Fin.insertNth (α := fun _ => ℝ) i u z)*jointStickDensity univ (t-u) z",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_stick_density_weak_recursion",
+    "lean_file": "Erdos708/JointStickInfiniteLimit.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3 (4): ordered factorial tests, actual infinite and candidate weak recursions",
+    "statement": "theorem joint_stick_density_weak_recursion (j : ℕ) (t c : ℝ)\n    (tp : 0<t) (cp : 0<c) (f : (Fin (j+1) → ℝ) → ℝ)\n    (support : ∀ x : Fin (j+1) → ℝ, (∃ i, x i<c) → f x=0)\n    (skipInt : Integrable (fun y : ℝ × (Fin (j+1) → ℝ) =>\n      f y.2*jointStickDensity univ (t-y.1) y.2)\n      ((volume.restrict (Set.Ioo 0 t)).prod volume))\n    (takeInt : ∀ i : Fin (j+1), Integrable (fun x => f x*x i*jointStickDensity univ t x)) :\n    ((∫ u in Set.Ioo 0 t, ∫ x : Fin (j+1) → ℝ, f x*jointStickDensity univ (t-u) x)\n      +∑ i : Fin (j+1), ∫ u in Set.Ioo 0 t, ∫ z : Fin j → ℝ,\n        f (Fin.insertNth (α := fun _ => ℝ) i u z)*jointStickDensity univ (t-u) z)/t =\n      ∫ x : Fin (j+1) → ℝ, f x*jointStickDensity univ t x",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_stick_infinite_head_tail",
+    "lean_file": "Erdos708/JointStickInfiniteLimit.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3 (4): ordered factorial tests, actual infinite and candidate weak recursions",
+    "statement": "theorem joint_stick_infinite_head_tail :\n    MeasurePreserving (fun p : ℝ × (ℕ → ℝ) => fun n =>\n      Nat.casesOn n p.1 p.2)\n      (jointStickUniform.prod jointStickInfiniteLaw) jointStickInfiniteLaw",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_stick_infinite_path_recursion",
+    "lean_file": "Erdos708/JointStickInfiniteLimit.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3 (4): ordered factorial tests, actual infinite and candidate weak recursions",
+    "statement": "theorem joint_stick_infinite_path_recursion\n    (j : ℕ) (t c : ℝ) (u : ℕ → ℝ) (f : (Fin (j+1) → ℝ) → ℝ)\n    (tn : 0≤t) (cp : 0<c) (rat : ∀ i, 0≤u i ∧ u i≤1)\n    (support : ∀ x : Fin (j+1) → ℝ, (∃ i, x i<c) → f x=0) :\n    jointStickInfiniteTest (j+1) t u f =\n      jointStickInfiniteTest (j+1) (t*(1-u 0)) (fun k => u (k+1)) f+\n      ∑ i : Fin (j+1), jointStickInfiniteTest j (t*(1-u 0)) (fun k => u (k+1))\n        (fun z => f (Fin.insertNth (α := fun _ => ℝ) i (t*u 0) z))",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_stick_infinite_test_integrable_param",
+    "lean_file": "Erdos708/JointStickInfiniteLimit.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3 (4): ordered factorial tests, actual infinite and candidate weak recursions",
+    "statement": "theorem joint_stick_infinite_test_integrable_param {Ω : Type*} [MeasurableSpace Ω]\n    (μ : Measure Ω) [IsFiniteMeasure μ]\n    (j : ℕ) (T c K : ℝ) (t : Ω → ℝ) (u : Ω → ℕ → ℝ)\n    (f : Ω × (Fin j → ℝ) → ℝ)\n    (cp : 0<c) (Kn : 0≤K) (tm : Measurable t) (um : Measurable u) (fm : Measurable f)\n    (tr : ∀ᵐ a ∂μ, 0≤t a ∧ t a≤T) (ur : ∀ᵐ a ∂μ, ∀ i, 0≤u a i ∧ u a i≤1)\n    (support : ∀ a x, (∃ i : Fin j, x i<c) → f (a,x)=0)\n    (bound : ∀ a x, |f (a,x)|≤K) :\n    Integrable (fun a => jointStickInfiniteTest j (t a) (u a) (fun x => f (a,x))) μ",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_stick_infinite_expectation_recursion",
+    "lean_file": "Erdos708/JointStickInfiniteLimit.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3 (4): ordered factorial tests, actual infinite and candidate weak recursions",
+    "statement": "theorem joint_stick_infinite_expectation_recursion\n    (j : ℕ) (t c K : ℝ) (f : (Fin (j+1) → ℝ) → ℝ)\n    (tn : 0≤t) (cp : 0<c) (Kn : 0≤K) (fm : Measurable f)\n    (support : ∀ x : Fin (j+1) → ℝ, (∃ i, x i<c) → f x=0)\n    (bound : ∀ x, |f x|≤K) :\n    jointStickExpectation (j+1) t f =\n      (∫ v, jointStickExpectation (j+1) (t*(1-v)) f ∂jointStickUniform)+\n      ∑ i : Fin (j+1), ∫ v,\n        jointStickExpectation j (t*(1-v))\n          (fun z => f (Fin.insertNth (α := fun _ => ℝ) i (t*v) z))\n        ∂jointStickUniform",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_marked_chart_load_measurable",
+    "lean_file": "Erdos708/JointABTMarkedWindowHinge.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3 (5): finite-window mark disintegration and exact Poisson hinge marginal",
+    "statement": "theorem joint_abt_marked_chart_load_measurable {K : Type*} [MeasurableSpace K]\n    (w : K → ℝ) (wm : Measurable w) : Measurable (jointABTMarkedChartLoad w)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_pi_rate_smul",
+    "lean_file": "Erdos708/JointABTMarkedWindowHinge.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3 (5): finite-window mark disintegration and exact Poisson hinge marginal",
+    "statement": "theorem joint_abt_pi_rate_smul {K : Type*} [MeasurableSpace K]\n    (r : NNReal) (p : Measure K) [IsProbabilityMeasure p] (n : ℕ) :\n    Measure.pi (fun _ : Fin n => (r:ENNReal) • p) =\n      (r:ENNReal)^n • Measure.pi (fun _ : Fin n => p)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_marked_poisson_layer",
+    "lean_file": "Erdos708/JointABTMarkedWindowHinge.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3 (5): finite-window mark disintegration and exact Poisson hinge marginal",
+    "statement": "theorem joint_abt_marked_poisson_layer {K : Type*} [MeasurableSpace K]\n    (r : NNReal) (p : Measure K) [IsProbabilityMeasure p]\n    (ν : FiniteMeasure K) (hn : (ν:Measure K)=(r:ENNReal) • p)\n    (w : K → ℝ) (n : ℕ) :\n    poissonMeasure r {n} •\n      (Measure.pi (fun _ : Fin n => p)).map (fun a => ∑ i, w (a i)) =\n      jointMarkedPoissonPart ν w n",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_finite_poisson_chart_load",
+    "lean_file": "Erdos708/JointABTMarkedWindowHinge.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3 (5): finite-window mark disintegration and exact Poisson hinge marginal",
+    "statement": "theorem joint_abt_finite_poisson_chart_load {K : Type*} [MeasurableSpace K]\n    (r : NNReal) (p : Measure K) [IsProbabilityMeasure p]\n    (ν : FiniteMeasure K) (hn : (ν:Measure K)=(r:ENNReal) • p)\n    (w : K → ℝ) (wm : Measurable w) :\n    (abtFinitePoissonChart r p).map (jointABTMarkedChartLoad w) =\n      jointMarkedPoissonLoad ν w",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_marked_window_chart",
+    "lean_file": "Erdos708/JointABTMarkedWindowHinge.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3 (5): finite-window mark disintegration and exact Poisson hinge marginal",
+    "statement": "theorem joint_abt_marked_window_chart {L B : Type*}\n    [MeasurableSpace L] [MeasurableSpace B] [Nonempty B]\n    (r : NNReal) (p : Measure L) [IsProbabilityMeasure p]\n    (κ : Kernel L B) [IsMarkovKernel κ] :\n    jointABTMarkedWindow r p κ = abtFinitePoissonChart r (p.compProd κ)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_marked_window_hinge",
+    "lean_file": "Erdos708/JointABTMarkedWindowHinge.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3 (5): finite-window mark disintegration and exact Poisson hinge marginal",
+    "statement": "theorem joint_abt_marked_window_hinge {L B : Type*}\n    [MeasurableSpace L] [MeasurableSpace B] [Nonempty B]\n    (ρ : Measure (ABTChart (L × B)))\n    (r : NNReal) (p : Measure L) [IsProbabilityMeasure p]\n    (κ : Kernel L B) [IsMarkovKernel κ]\n    (ν : FiniteMeasure (L × B)) (hn : (ν:Measure (L×B))=(r:ENNReal) • (p.compProd κ))\n    (chart : ρ = jointABTMarkedWindow r p κ)\n    (w : L × B → ℝ) (wm : Measurable w)\n    (wp : ∀ z, 0 ≤ w z ∧ w z ≤ 1) (d : ℝ) (dp : 0 ≤ d) :\n    (∫ a, max (jointABTMarkedChartLoad w a-d) 0 ∂ρ) = jointMarkedPoissonHinge ν w d",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_location_rate",
+    "lean_file": "Erdos708/JointABTMarkedWindowHinge.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3 (5): finite-window mark disintegration and exact Poisson hinge marginal",
+    "statement": "theorem joint_abt_location_rate (c : ℝ) (cp : 0 < c) (cu : c < 1) :\n    jointActualLocationIntensity c Set.univ = ENNReal.ofReal (log (1/c))",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_normalized_mark_disintegration",
+    "lean_file": "Erdos708/JointABTMarkedWindowHinge.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3 (5): finite-window mark disintegration and exact Poisson hinge marginal",
+    "statement": "theorem joint_abt_normalized_mark_disintegration (c : ℝ) (cp : 0 < c) (cu : c < 1)\n    (ν : FiniteMeasure (JointActualRectangle c))\n    (proj : ν.toMeasure.map (fun z : JointActualRectangle c => (z.1:ℝ)) =\n      jointActualLocationIntensity c)\n    (κ : Kernel (Set.Icc c 1) (Set.Icc (0:ℝ) 1)) [IsMarkovKernel κ]\n    (ker : ν.toMeasure.fst.compProd κ = ν.toMeasure) :\n    let r : NNReal := ⟨log (1/c), (log_pos ((one_lt_div cp).mpr (by simpa using cu))).le⟩\n    let p : Measure (Set.Icc c 1) := (r:ENNReal)⁻¹ • ν.toMeasure.fst\n    IsProbabilityMeasure p ∧ (ν:Measure (JointActualRectangle c))=(r:ENNReal)•(p.compProd κ) ∧\n      p.map (fun x : Set.Icc c 1 => (x:ℝ)) =\n        (r:ENNReal)⁻¹ • jointActualLocationIntensity c",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_actual_marked_window_hinge",
+    "lean_file": "Erdos708/JointABTMarkedWindowHinge.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3 (5): finite-window mark disintegration and exact Poisson hinge marginal",
+    "statement": "theorem joint_abt_actual_marked_window_hinge (c : ℝ) (cp : 0 < c) (cu : c < 1)\n    (ν : FiniteMeasure (JointActualRectangle c))\n    (proj : ν.toMeasure.map (fun z : JointActualRectangle c => (z.1:ℝ)) =\n      jointActualLocationIntensity c)\n    (κ : Kernel (Set.Icc c 1) (Set.Icc (0:ℝ) 1)) [IsMarkovKernel κ]\n    (ker : ν.toMeasure.fst.compProd κ = ν.toMeasure)\n    (ρ : Measure (ABTChart (JointActualRectangle c)))\n    (d : ℝ) (dp : 0 ≤ d) :\n    let r : NNReal := ⟨log (1/c), (log_pos ((one_lt_div cp).mpr (by simpa using cu))).le⟩\n    let p : Measure (Set.Icc c 1) := (r:ENNReal)⁻¹ • ν.toMeasure.fst\n    ρ = jointABTMarkedWindow r p κ →\n    (∫ a, max (jointABTMarkedChartLoad (fun z : JointActualRectangle c => (z.2:ℝ)) a-d) 0 ∂ρ) =\n      jointMarkedPoissonHinge ν (fun z : JointActualRectangle c => (z.2:ℝ)) d",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_marked_tuple_load_perm",
+    "lean_file": "Erdos708/JointABTMarkedWindowHinge.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3 (5): finite-window mark disintegration and exact Poisson hinge marginal",
+    "statement": "theorem joint_abt_marked_tuple_load_perm {L B : Type*}\n    [MeasurableSpace L] [MeasurableSpace B] (κ : Kernel L B) [IsMarkovKernel κ]\n    (w : L × B → ℝ) (wm : Measurable w) (n : ℕ) (x : Fin n → L)\n    (e : Equiv.Perm (Fin n)) :\n    (Measure.pi (fun i => κ (x (e i)))).map\n      (fun a => ∑ i, w (x (e i),a i)) =\n    (Measure.pi (fun i => κ (x i))).map (fun a => ∑ i, w (x i,a i))",
+    "dependencies": [],
+    "status": "PENDING CI"
   }
 ]

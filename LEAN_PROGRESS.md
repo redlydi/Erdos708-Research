@@ -1,5 +1,27 @@
 # Formal verification checkpoint
 
+## 17 December 2026: planar Poisson construction for Joint Threshold Duality
+
+The countable dyadic chart construction now supplies the actual planar
+configuration, Campbell and ordered Mecke identities, and the exact
+Laplace functional. In particular the total mark above any positive rate
+has the exponential law, and its joint law with a disjoint lower-strip
+void event has the exact ABT factor. The rate indexing is measurable
+and tie-free, and a consecutive selected block is characterized by the
+absence of residual points between its extremal rates. We also verified
+the deterministic conversion from selected marks to consecutive
+positions, and recovery of all finite-window rank tests from the
+consecutive-density identity.
+
+The ordered global Mecke test with the actual void and initial tail
+has been reduced to a selected-point and initial exponential integral.
+The remaining principal proof work is the integration of that expression,
+its identification with the actual consecutive-position test, the final
+identification of the canonical infinite stick factorial expectation,
+and the shared marked realization that joins those two marginals.
+The new helper statements remain pending GitHub CI. The principal count
+is still **12/13**.
+
 ## 17 December 2026: Joint Threshold Duality source components
 
 The ABT planar intensity projections, ordered consecutive-density
