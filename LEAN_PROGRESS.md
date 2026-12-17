@@ -1,5 +1,24 @@
 # Formal verification checkpoint
 
+## 17 December 2026: original near-dense integer bound
+
+The complete fixed-profile transfer now adds the distinct large-rare,
+small-rare expanded-saturated, and expanded-unsaturated charges without reusing
+target weights. Source significant excess is uniformly bounded on the retained
+rows, so the relative marker error is absorbed without bounding the target
+hinge. The assembled adaptive capped estimate covers the entire predecessor
+range required by the upper endpoint of §11.
+
+The new theorem `slow_actual_near_dense_integer_cover` proves the original
+uniform near-dense integer consequence with independent thresholds for the
+source cardinality and the deficit. It uses no extra hypothesis about the
+speed of divergence or about the sign of the objective. The already audited
+`slow_eventual_actual_uncapped_dual` proves original inequality (1), and the
+separate §§9–10 modules prove the fixed-gap necessary conditions. The wider
+all-vanishing-density statement still invokes the independent sparse theorem;
+the positive-density residual and the universal covering conjecture remain
+open. The new declarations await their exact full GitHub CI before promotion.
+
 ## 17 December 2026: complete rank and rare-factor exclusions
 [Lean CI #1171](https://github.com/redlydi/Erdos708-Research/actions/runs/49983832304) passed the full build and audit on the tree of `202dd22`. Its GitHub pull-request checkout tree matches exactly. That confirms 1057 declarations.
 
