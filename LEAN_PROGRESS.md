@@ -1,5 +1,23 @@
 # Formal verification checkpoint
 
+## 17 December 2026: Joint Threshold Duality source components
+
+The ABT planar intensity projections, ordered consecutive-density
+integrals at intensity one, exponential rate disintegration, and gamma-tail Laplace exponent are now
+formal source components. These are computations for the planar
+intensity, not yet a theorem about the law of the spacing process.
+The deterministic stick geometry, candidate factorial-density recursion
+and uniqueness, and finite shared-mark kernel are also formal components.
+The independent arithmetic hinge now converges to the exact marked
+compound-Poisson law. The pathwise hinge comparison reduces the uniform
+arithmetic inequality to the remaining marked spacing realization. The original Joint Threshold Duality
+inequality is not yet a verified principal result.
+
+The near-dense result remains **12/13** on the exact full CI below.
+Its deficit-only corollary has no extra cardinality threshold. The
+wider all-vanishing-density conclusions are stated only with the
+independent sparse level-cover premise from the source report.
+
 ## 17 December 2026: verified original near-dense integer bound (12/13)
 
 [Full Lean CI #1177](https://github.com/redlydi/Erdos708-Research/actions/runs/49987196868) passed the complete build and foundational audit. Its checked merge tree is identical to branch commit `518b770`; the audit confirms 1141 public declarations, including the final near-dense integer theorem, with only the allowed standard Lean principles.

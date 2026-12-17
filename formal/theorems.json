@@ -19724,5 +19724,491 @@
     ],
     "commit": "518b770395d6d5d23b6668bf46d184cc8ff0ae4d",
     "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49987196868"
+  },
+  {
+    "id": "Erdos708.joint_abt_prefix_state_sum",
+    "lean_file": "Erdos708/JointABTConsecutiveKernel.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: ABT consecutive-density integral at intensity one",
+    "statement": "theorem joint_abt_prefix_state_sum (a : ℝ) (ys : List ℝ) :\n    (jointABTPrefixState a ys).1=a+ys.sum",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_prefix_state_pos",
+    "lean_file": "Erdos708/JointABTConsecutiveKernel.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: ABT consecutive-density integral at intensity one",
+    "statement": "theorem joint_abt_prefix_state_pos (a : ℝ) (ys : List ℝ) (ap : 0<a)\n    (yn : ∀ y∈ys, 0≤y) :\n    0<(jointABTPrefixState a ys).1 ∧ 0<(jointABTPrefixState a ys).2",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_inner_kernel_exp",
+    "lean_file": "Erdos708/JointABTConsecutiveKernel.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: ABT consecutive-density integral at intensity one",
+    "statement": "theorem joint_abt_inner_kernel_exp (a : ℝ) (ys : List ℝ) (ap : 0<a)\n    (yn : ∀ y∈ys, 0≤y) (t : ℝ) :\n    jointABTInnerKernel a ys t =\n      exp (-(jointABTPrefixState a ys).1*t)/(jointABTPrefixState a ys).2",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_consecutive_kernel_integral",
+    "lean_file": "Erdos708/JointABTConsecutiveKernel.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: ABT consecutive-density integral at intensity one",
+    "statement": "theorem joint_abt_consecutive_kernel_integral (a : ℝ) (ys : List ℝ) (y : ℝ)\n    (ap : 0<a) (yn : ∀ u∈ys, 0≤u) (y0 : 0≤y) :\n    (∫ w : ℝ in Ioi 0, w * jointABTInnerKernel a ys w * exp (-y*w)) =\n      1 / ((jointABTPrefixState a ys).2 * ((jointABTPrefixState a ys).1+y)^2)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_rate_strip_integral",
+    "lean_file": "Erdos708/JointABTGammaLaplace.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: ABT gamma-tail Laplace exponent",
+    "statement": "theorem joint_abt_rate_strip_integral (c d y : ℝ) (cd : c≤d) (yp : 0<y) :\n    (∫ w in Ioc c d, exp (-(w*y)))=(exp (-(c*y))-exp (-(d*y)))/y",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_gamma_rate_laplace_exponent",
+    "lean_file": "Erdos708/JointABTGammaLaplace.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: ABT gamma-tail Laplace exponent",
+    "statement": "theorem joint_abt_gamma_rate_laplace_exponent (c d : ℝ) (cp : 0<c) (cd : c≤d) :\n    (∫⁻ y : ℝ in Ioi 0, ENNReal.ofReal ((exp (-(c*y))-exp (-(d*y)))/y)) =\n      ENNReal.ofReal (log (d/c))",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_gamma_tail_exponent",
+    "lean_file": "Erdos708/JointABTGammaLaplace.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: ABT gamma-tail Laplace exponent",
+    "statement": "theorem joint_abt_gamma_tail_exponent (c s : ℝ) (cp : 0<c) (sn : 0≤s) :\n    (∫⁻ y : ℝ in Ioi 0, ENNReal.ofReal ((1-exp (-(s*y)))*exp (-(c*y))/y)) =\n      ENNReal.ofReal (log ((c+s)/c))",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_planar_tail_snd",
+    "lean_file": "Erdos708/JointABTPlanarIntensity.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: ABT planar intensity projections",
+    "statement": "theorem joint_abt_planar_tail_snd (c : ℝ) :\n    (jointABTPlanarTail c).map Prod.snd=jointABTProjectedTail c",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_planar_full_fst",
+    "lean_file": "Erdos708/JointABTPlanarIntensity.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: ABT planar intensity projections",
+    "statement": "theorem joint_abt_planar_full_fst :\n    (jointABTPlanarTail 0).map Prod.fst=jointABTProjectedTail 0",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_planar_factorization",
+    "lean_file": "Erdos708/JointABTRateKernel.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: disintegration of planar intensity into exponential marks",
+    "statement": "theorem joint_abt_planar_factorization :\n    jointABTPlanarTail 0=(jointABTProjectedTail 0).compProd jointABTRateMarkKernel",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_scale_Ioc",
+    "lean_file": "Erdos708/JointABTScaleMass.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: logarithmic Poisson chart mass and intervening void probability",
+    "statement": "theorem joint_abt_scale_Ioc (a b : ℝ) (ap : 0<a) (ab : a≤b) :\n    jointABTProjectedTail 0 (Ioc a b)=ENNReal.ofReal (log (b/a))",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_dyadic_rate_chart_mass",
+    "lean_file": "Erdos708/JointABTScaleMass.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: logarithmic Poisson chart mass and intervening void probability",
+    "statement": "theorem joint_abt_dyadic_rate_chart_mass (k : ℤ) :\n    jointABTPlanarTail 0 (Prod.fst ⁻¹' Ioc ((2:ℝ)^k) ((2:ℝ)^(k+1))) =\n      ENNReal.ofReal (log 2)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_abt_rate_strip_void_probability",
+    "lean_file": "Erdos708/JointABTScaleMass.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: logarithmic Poisson chart mass and intervening void probability",
+    "statement": "theorem joint_abt_rate_strip_void_probability (a b : ℝ) (ap : 0<a) (ab : a≤b) :\n    poissonPMFReal (Real.toNNReal (log (b/a))) 0 = a/b",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_stick_density_scaling",
+    "lean_file": "Erdos708/JointStickDensityRecursion.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3 (4): first-piece factorial density recursion and deterministic stick geometry",
+    "statement": "theorem joint_stick_density_scaling {ι : Type*} (I : Finset ι) (t : ℝ)\n    (x : ι → ℝ) (tp : 0 < t) :\n    jointStickDensity I 1 (fun i => x i/t) * (t^I.card)⁻¹ =\n      jointStickDensity I t x",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_stick_density_skip_integral",
+    "lean_file": "Erdos708/JointStickDensityRecursion.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3 (4): first-piece factorial density recursion and deterministic stick geometry",
+    "statement": "theorem joint_stick_density_skip_integral {ι : Type*} (I : Finset ι) (t : ℝ)\n    (x : ι → ℝ) (hn : ∀ i ∈ I, 0 ≤ x i) :\n    (∫ u in Set.Ioo 0 t, jointStickDensity I (t-u) x) =\n      (t-I.sum x) * jointStickDensity I t x",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_stick_density_take_coordinate",
+    "lean_file": "Erdos708/JointStickDensityRecursion.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3 (4): first-piece factorial density recursion and deterministic stick geometry",
+    "statement": "theorem joint_stick_density_take_coordinate {ι : Type*} [DecidableEq ι]\n    (I : Finset ι) (t : ℝ) (x : ι → ℝ) (i : ι)\n    (hi : i ∈ I) (hp : 0 < x i) :\n    jointStickDensity (I.erase i) (t-x i) x = x i*jointStickDensity I t x",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_stick_density_recursion",
+    "lean_file": "Erdos708/JointStickDensityRecursion.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3 (4): first-piece factorial density recursion and deterministic stick geometry",
+    "statement": "theorem joint_stick_density_recursion {ι : Type*} [DecidableEq ι]\n    (I : Finset ι) (t : ℝ) (x : ι → ℝ) (tp : 0<t)\n    (hx : ∀ i∈I, 0<x i) :\n    ((∫ u in Set.Ioo 0 t, jointStickDensity I (t-u) x)+\n      ∑ i ∈ I, jointStickDensity (I.erase i) (t-x i) x)/t =\n    jointStickDensity I t x",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_stick_residual_recursion_unique",
+    "lean_file": "Erdos708/JointStickDensityRecursion.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3 (4): first-piece factorial density recursion and deterministic stick geometry",
+    "statement": "theorem joint_stick_residual_recursion_unique (g : ℝ → ℝ) (c K : ℝ)\n    (cp : 0<c) (cu : c≤1) (Kn : 0≤K)\n    (cut : ∀ t<c, g t=0)\n    (bound : ∀ t∈Set.Ioo (0:ℝ) 1, |g t|≤K)\n    (int : ∀ t∈Set.Ioc (0:ℝ) 1, IntegrableOn (fun u => g (t-u)) (Set.Ioo 0 t))\n    (rec : ∀ t∈Set.Ioc (0:ℝ) 1, g t=(∫ u in Set.Ioo 0 t, g (t-u))/t) :\n    ∀ t∈Set.Ioc (0:ℝ) 1, g t=0",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_stick_density_unique_on_band",
+    "lean_file": "Erdos708/JointStickDensityRecursion.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3 (4): first-piece factorial density recursion and deterministic stick geometry",
+    "statement": "theorem joint_stick_density_unique_on_band {ι : Type*} [DecidableEq ι]\n    (F : Finset ι → ℝ → ℝ) (x : ι → ℝ) (c : ℝ) (cp : 0<c) (cu : c≤1)\n    (hx : ∀ i, c≤x i)\n    (initial : ∀ t∈Set.Ioo (0:ℝ) 1, F ∅ t=1)\n    (cut : ∀ I : Finset ι, I.Nonempty → ∀ t<c, F I t=0)\n    (bounded : ∀ I : Finset ι, ∃ K : ℝ, 0≤K ∧ ∀ t∈Set.Ioo (0:ℝ) 1, |F I t|≤K)\n    (int : ∀ I : Finset ι, ∀ t∈Set.Ioc (0:ℝ) 1,\n      IntegrableOn (fun u => F I (t-u)) (Set.Ioo 0 t))\n    (rec : ∀ I : Finset ι, I.Nonempty → ∀ t∈Set.Ioc (0:ℝ) 1,\n      F I t=((∫ u in Set.Ioo 0 t, F I (t-u))+\n        (∑ i∈I, if 0<t-x i then F (I.erase i) (t-x i) else 0))/t) :\n    ∀ I : Finset ι, I.Nonempty → ∀ t∈Set.Ioc (0:ℝ) 1, F I t=jointStickDensity I t x",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_stick_residual_succ",
+    "lean_file": "Erdos708/JointStickDensityRecursion.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3 (4): first-piece factorial density recursion and deterministic stick geometry",
+    "statement": "theorem joint_stick_residual_succ (t : ℝ) (u : ℕ → ℝ) (n : ℕ) :\n    jointStickResidual t u (n+1)=jointStickResidual t u n*(1-u n)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_stick_parts_shift",
+    "lean_file": "Erdos708/JointStickDensityRecursion.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3 (4): first-piece factorial density recursion and deterministic stick geometry",
+    "statement": "theorem joint_stick_parts_shift (t : ℝ) (u : ℕ → ℝ) (n : ℕ) :\n    jointStickPart t u (n+1)=jointStickPart (t*(1-u 0)) (fun k => u (k+1)) n",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_stick_mass_conservation",
+    "lean_file": "Erdos708/JointStickDensityRecursion.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3 (4): first-piece factorial density recursion and deterministic stick geometry",
+    "statement": "theorem joint_stick_mass_conservation (t : ℝ) (u : ℕ → ℝ) (n : ℕ) :\n    (∑ i ∈ range n, jointStickPart t u i)+jointStickResidual t u n=t",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_stick_truncated_rank",
+    "lean_file": "Erdos708/JointStickDensityRecursion.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3 (4): first-piece factorial density recursion and deterministic stick geometry",
+    "statement": "theorem joint_stick_truncated_rank (t c : ℝ) (u : ℕ → ℝ) (n : ℕ)\n    (tn : 0≤t) (un : ∀ i, 0≤u i ∧ u i≤1) :\n    c*(((range n).filter (fun i => c≤jointStickPart t u i)).card:ℝ)≤t",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_stick_ordered_factorial_split",
+    "lean_file": "Erdos708/JointStickDensityRecursion.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3 (4): first-piece factorial density recursion and deterministic stick geometry",
+    "statement": "theorem joint_stick_ordered_factorial_split (j n : ℕ)\n    (f : (Fin (j+1) ↪ Fin (n+1)) → ℝ) :\n    (∑ q, f q) =\n      (∑ q : Fin (j+1) ↪ Fin n, f ((jointStickAvoidFirstEquiv (j+1) n).symm q).val)+\n      ∑ i : Fin (j+1), ∑ q : Fin j ↪ Fin n,\n        f ((jointStickUseFirstEquiv j n i).symm q).val",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_stick_path_factorial_recursion",
+    "lean_file": "Erdos708/JointStickDensityRecursion.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3 (4): first-piece factorial density recursion and deterministic stick geometry",
+    "statement": "theorem joint_stick_path_factorial_recursion\n    (n j : ℕ) (t : ℝ) (u : ℕ → ℝ) (f : (Fin (j+1) → ℝ) → ℝ) :\n    (∑ q : Fin (j+1) ↪ Fin (n+1), f (fun k => jointStickPart t u (q k))) =\n      (∑ q : Fin (j+1) ↪ Fin n,\n        f (fun k => jointStickPart (t*(1-u 0)) (fun k => u (k+1)) (q k)))+\n      ∑ i : Fin (j+1), ∑ q : Fin j ↪ Fin n,\n        f (Fin.insertNth (α := fun _ => ℝ) i (t*u 0)\n          (fun k => jointStickPart (t*(1-u 0)) (fun k => u (k+1)) (q k)))",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_actual_common_gap_hinge_identity",
+    "lean_file": "Erdos708/JointUniformAssembly.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3 (3), (5): conditional marked-coupling assembly and uniformity",
+    "statement": "theorem joint_actual_common_gap_hinge_identity (C E J d : ℝ)\n    (en : 0 ≤ E) (j1 : J ≤ 1) :\n    max (C+E-d) 0 - max (C+J-d-1) 0 =\n      min (max (C+E-d) 0) (1+E-J)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_actual_common_gap_expected_hinge",
+    "lean_file": "Erdos708/JointUniformAssembly.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3 (3), (5): conditional marked-coupling assembly and uniformity",
+    "statement": "theorem joint_actual_common_gap_expected_hinge {Ω : Type*} [MeasurableSpace Ω]\n    (μ : Measure Ω) (C E J : Ω → ℝ) (d : ℝ)\n    (bounds : ∀ᵐ ω ∂μ, 0 ≤ E ω ∧ J ω ≤ 1)\n    (source : Integrable (fun ω => max (C ω+J ω-d-1) 0) μ)\n    (indep : Integrable (fun ω => max (C ω+E ω-d) 0) μ) :\n    (∫ ω, max (C ω+J ω-d-1) 0 ∂μ) ≤\n      ∫ ω, max (C ω+E ω-d) 0 ∂μ",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_actual_uniform_comparison_of_marked_coupling",
+    "lean_file": "Erdos708/JointUniformAssembly.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3 (3), (5): conditional marked-coupling assembly and uniformity",
+    "statement": "theorem joint_actual_uniform_comparison_of_marked_coupling (c : ℝ) (cp : 0 < c) (cu : c < 1)\n    (poisson : FiniteMeasure (JointActualRectangle c) → ℝ → ℝ)\n    (independent :\n      ∀ (t : ℕ → ℝ) (tp : ∀ n, 0 < t n), Tendsto t atTop atTop →\n      ∀ (w : ℕ → ℕ → ℝ)\n        (wp : ∀ n, ∀ p ∈ jointActualPrimeBand c 1 (t n), 0 ≤ w n p ∧ w n p ≤ 1)\n        (ν : FiniteMeasure (JointActualRectangle c)),\n        Tendsto (fun n => jointActualMarkedIntensity c (t n) (tp n) (w n) (wp n))\n          atTop (𝓝 ν) →\n        ∀ (d : ℕ → ℝ) (d₀ : ℝ), 0≤d₀ → Tendsto d atTop (𝓝 d₀) →\n        Tendsto (fun n => jointActualIndependentHinge (jointActualPrimeBand c 1 (t n))\n          (w n) (d n)) atTop (𝓝 (poisson ν d₀)))\n    (coupled : ∀ (ν : FiniteMeasure (JointActualRectangle c)),\n      ν.toMeasure.map (fun z : JointActualRectangle c => (z.1:ℝ)) =\n        jointActualLocationIntensity c →\n      ∀ (κ : ProbabilityTheory.Kernel (Set.Icc c 1) (Set.Icc (0:ℝ) 1)),\n        ProbabilityTheory.IsMarkovKernel κ → ν.toMeasure.fst.compProd κ = ν.toMeasure →\n      ∀ d ∈ Set.Icc (0:ℝ) 1,\n      ∃ (μ : Measure (ℝ × ℝ × ℝ)), IsProbabilityMeasure μ ∧\n        (∀ᵐ a ∂μ, 0 ≤ a.2.1 ∧ a.2.2 ≤ 1) ∧\n        Integrable (fun a => max (a.1+a.2.2-d-1) 0) μ ∧\n        Integrable (fun a => max (a.1+a.2.1-d) 0) μ ∧\n        jointActualSourceHingeLimit c ν d = (∫ a, max (a.1+a.2.2-d-1) 0 ∂μ) ∧\n        poisson ν d = (∫ a, max (a.1+a.2.1-d) 0 ∂μ)) :\n    ∀ ε > 0, ∀ᶠ t : ℝ in atTop, ∀ (P : Finset ℕ) (w : ℕ → ℝ) (d : ℝ),\n      P ⊆ jointActualPrimeBand c 1 t →\n      (∀ p ∈ P, 0 ≤ w p ∧ w p ≤ 1) → d ∈ Set.Icc (0:ℝ) 1 →\n      jointActualSourceHinge t P w d ≤ jointActualIndependentHinge P w d+ε",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_actual_uniform_comparison_of_spacing_coupling",
+    "lean_file": "Erdos708/JointUniformAssembly.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3 (3), (5): conditional marked-coupling assembly and uniformity",
+    "statement": "theorem joint_actual_uniform_comparison_of_spacing_coupling (c : ℝ)\n    (cp : 0<c) (cu : c<1) (coupled : JointActualSpacingCoupling c) :\n    ∀ ε > 0, ∀ᶠ t : ℝ in atTop, ∀ (P : Finset ℕ) (w : ℕ → ℝ) (d : ℝ),\n      P ⊆ jointActualPrimeBand c 1 t →\n      (∀ p∈P, 0≤w p ∧ w p≤1) → d∈Set.Icc (0:ℝ) 1 →\n      jointActualSourceHinge t P w d≤jointActualIndependentHinge P w d+ε",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_mark_kernel_prod_apply",
+    "lean_file": "Erdos708/JointFiniteSharedMarking.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3 (5): finite common-mark coupling kernel",
+    "statement": "theorem joint_mark_kernel_prod_apply {A B C : Type*} [MeasurableSpace A]\n    [MeasurableSpace B] [MeasurableSpace C] (κ : Kernel A B) (η : Kernel A C)\n    [IsMarkovKernel κ] [IsMarkovKernel η] (a : A) :\n    jointMarkKernelProd κ η a = (κ a).prod (η a)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_finite_mark_kernel_apply",
+    "lean_file": "Erdos708/JointFiniteSharedMarking.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3 (5): finite common-mark coupling kernel",
+    "statement": "theorem joint_finite_mark_kernel_apply {A B : Type*} [MeasurableSpace A]\n    [MeasurableSpace B] [Nonempty B] (n : ℕ) (κ : Fin n → Kernel A B)\n    [∀ j, IsMarkovKernel (κ j)] (a : A) :\n    jointFiniteMarkKernel n κ a = Measure.pi (fun j => κ j a)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_finite_shared_mark_realization",
+    "lean_file": "Erdos708/JointFiniteSharedMarking.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3 (5): finite common-mark coupling kernel",
+    "statement": "theorem joint_finite_shared_mark_realization\n    {A L : Type*} [MeasurableSpace A] [MeasurableSpace L]\n    (μ : Measure A) [IsProbabilityMeasure μ]\n    (κ : Kernel L (Set.Icc (0:ℝ) 1)) [IsMarkovKernel κ]\n    (n m : ℕ) (loc : Fin n → A → L) (extra : Fin m → A → L) (terminal : A → L)\n    (lc : ∀ j, Measurable (loc j)) (ec : ∀ j, Measurable (extra j))\n    (tc : Measurable terminal) (band : Set A) (bm : MeasurableSet band) (d : ℝ) (dn : 0 ≤ d) :\n    let V := Set.Icc (0:ℝ) 1\n    let KC := jointFiniteMarkKernel n (fun j => κ.comap (loc j) (lc j))\n    let KE := jointFiniteMarkKernel m (fun j => κ.comap (extra j) (ec j))\n    let KJ := κ.comap terminal tc\n    let markLaw := μ.compProd (jointMarkKernelProd (jointMarkKernelProd KC KE) KJ)\n    let C := fun a : A × ((Fin n → V) × (Fin m → V)) × V => ∑ j, (a.2.1.1 j:ℝ)\n    let E := fun a : A × ((Fin n → V) × (Fin m → V)) × V => ∑ j, (a.2.1.2 j:ℝ)\n    let J := fun a : A × ((Fin n → V) × (Fin m → V)) × V => by\n      classical exact if a.1 ∈ band then (a.2.2:ℝ) else 0\n    ∃ (ρ : Measure (ℝ × ℝ × ℝ)), IsProbabilityMeasure ρ ∧\n      (∀ᵐ a ∂ρ, 0 ≤ a.2.1 ∧ a.2.2 ≤ 1 ∧\n        a.1+a.2.2 ≤ ((n+m+1:ℕ):ℝ) ∧ a.1+a.2.1 ≤ ((n+m+1:ℕ):ℝ)) ∧\n      Integrable (fun a => max (a.1+a.2.2-d-1) 0) ρ ∧\n      Integrable (fun a => max (a.1+a.2.1-d) 0) ρ ∧\n      (∫ a, max (a.1+a.2.2-d-1) 0 ∂ρ) = (∫ a, max (C a+J a-d-1) 0 ∂markLaw) ∧\n      (∫ a, max (a.1+a.2.1-d) 0 ∂ρ) = (∫ a, max (C a+E a-d) 0 ∂markLaw)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_finite_mark_injective_marginal",
+    "lean_file": "Erdos708/JointFiniteSharedMarking.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3 (5): finite common-mark coupling kernel",
+    "statement": "theorem joint_finite_mark_injective_marginal\n    {I J B : Type*} [Fintype I] [Fintype J] [MeasurableSpace B]\n    (μ : I → Measure B) [∀ i, IsProbabilityMeasure (μ i)]\n    (j : J → I) (inj : Function.Injective j) :\n    (Measure.pi μ).map (fun a : I → B => fun i : J => a (j i)) =\n      Measure.pi (fun i : J => μ (j i))",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_countable_shared_mark_sum",
+    "lean_file": "Erdos708/JointFiniteSharedMarking.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3 (5): finite common-mark coupling kernel",
+    "statement": "theorem joint_countable_shared_mark_sum {ι : Type*} [Countable ι]\n    (μ : ι → Measure (ℝ × ℝ × ℝ)) (L : ι → ℕ) (d : ℝ) (dn : 0 ≤ d)\n    (total : (∑' i, μ i Set.univ) = 1)\n    (moment : (∑' i, (L i : ENNReal)*μ i Set.univ) < ⊤)\n    (support : ∀ i, ∀ᵐ a ∂μ i, 0 ≤ a.2.1 ∧ a.2.2 ≤ 1 ∧\n      a.1+a.2.2 ≤ (L i:ℝ) ∧ a.1+a.2.1 ≤ (L i:ℝ)) :\n    let ρ := Measure.sum μ\n    let f := fun a : ℝ × ℝ × ℝ => max (a.1+a.2.2-d-1) 0\n    let g := fun a : ℝ × ℝ × ℝ => max (a.1+a.2.1-d) 0\n    IsProbabilityMeasure ρ ∧ (∀ᵐ a ∂ρ, 0 ≤ a.2.1 ∧ a.2.2 ≤ 1) ∧\n      Integrable f ρ ∧ Integrable g ρ ∧\n      (∫ a, f a ∂ρ) = ∑' i, ∫ a, f a ∂μ i ∧\n      (∫ a, g a ∂ρ) = ∑' i, ∫ a, g a ∂μ i",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_finite_lintegral_product",
+    "lean_file": "Erdos708/JointFiniteSharedMarking.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3 (5): finite common-mark coupling kernel",
+    "statement": "theorem joint_finite_lintegral_product {L : Type*} [MeasurableSpace L]\n    (n : ℕ) (μ : Fin n → Measure L) [∀ i, IsFiniteMeasure (μ i)]\n    (f : Fin n → L → ENNReal) (fm : ∀ i, Measurable (f i)) :\n    (∫⁻ x, ∏ i, f i (x i) ∂Measure.pi μ) = ∏ i, ∫⁻ x, f i x ∂μ i",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_finite_mark_product_compProd",
+    "lean_file": "Erdos708/JointFiniteSharedMarking.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3 (5): finite common-mark coupling kernel",
+    "statement": "theorem joint_finite_mark_product_compProd {L B : Type*}\n    [MeasurableSpace L] [MeasurableSpace B] [Nonempty B]\n    (n : ℕ) (μ : Measure L) [IsFiniteMeasure μ]\n    (κ : Kernel L B) [IsMarkovKernel κ] :\n    let K := jointFiniteMarkKernel n (fun i => κ.comap (fun x : Fin n → L => x i) (measurable_pi_apply i))\n    let join := fun a : (Fin n → L) × (Fin n → B) => fun i => (a.1 i,a.2 i)\n    ((Measure.pi (fun _ : Fin n => μ)).compProd K).map join =\n      Measure.pi (fun _ : Fin n => μ.compProd κ)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_finite_mark_product_compProd_restrict",
+    "lean_file": "Erdos708/JointFiniteSharedMarking.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3 (5): finite common-mark coupling kernel",
+    "statement": "theorem joint_finite_mark_product_compProd_restrict {L B : Type*}\n    [MeasurableSpace L] [MeasurableSpace B] [Nonempty B]\n    (n : ℕ) (μ : Measure L) [IsFiniteMeasure μ]\n    (κ : Kernel L B) [IsMarkovKernel κ] (S : Set (Fin n → L)) (sm : MeasurableSet S) :\n    let K := jointFiniteMarkKernel n (fun i => κ.comap (fun x : Fin n → L => x i) (measurable_pi_apply i))\n    let join := fun a : (Fin n → L) × (Fin n → B) => fun i => (a.1 i,a.2 i)\n    let T := (fun z : Fin n → (L × B) => fun i => (z i).1) ⁻¹' S\n    (((Measure.pi (fun _ : Fin n => μ)).restrict S).compProd K).map join =\n      (Measure.pi (fun _ : Fin n => μ.compProd κ)).restrict T",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_laplace_compact_test",
+    "lean_file": "Erdos708/JointActualHingeLimit.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: transforming Laplace convergence into marked hinge convergence",
+    "statement": "theorem joint_laplace_compact_test {ι : Type*} (F : ℕ → Finset ι)\n    (m x : ℕ → ι → ℝ)\n    (mp : ∀ n i, i ∈ F n → 0 ≤ m n i)\n    (total : ∀ n, (F n).sum (m n) = 1)\n    (xp : ∀ n i, i ∈ F n → 0 ≤ x n i)\n    (ν : Measure ℝ) [IsProbabilityMeasure ν]\n    (vp : ∀ᵐ y ∂ν, 0 ≤ y)\n    (lap : ∀ k : ℕ, Tendsto (fun n => ∑ i ∈ F n, m n i * exp (-(k:ℝ)*x n i))\n      atTop (𝓝 (∫ y, exp (-(k:ℝ)*y) ∂ν)))\n    (f : ℝ → ℝ) (fc : ContinuousOn f (Set.Icc 0 1)) :\n    Tendsto (fun n => ∑ i ∈ F n, m n i*f (exp (-x n i))) atTop\n      (𝓝 (∫ y, f (exp (-y)) ∂ν))",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_laplace_hinge_limit",
+    "lean_file": "Erdos708/JointActualHingeLimit.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: transforming Laplace convergence into marked hinge convergence",
+    "statement": "theorem joint_laplace_hinge_limit {ι : Type*} (F : ℕ → Finset ι)\n    (m x : ℕ → ι → ℝ)\n    (mp : ∀ n i, i ∈ F n → 0 ≤ m n i)\n    (total : ∀ n, (F n).sum (m n) = 1)\n    (xp : ∀ n i, i ∈ F n → 0 ≤ x n i)\n    (ν : Measure ℝ) [IsProbabilityMeasure ν]\n    (vp : ∀ᵐ y ∂ν, 0 ≤ y)\n    (lap : ∀ k : ℕ, Tendsto (fun n => ∑ i ∈ F n, m n i * exp (-(k:ℝ)*x n i))\n      atTop (𝓝 (∫ y, exp (-(k:ℝ)*y) ∂ν)))\n    (C : ℝ)\n    (src : ∀ᶠ n in atTop, ∑ i ∈ F n, m n i * exp (x n i) ≤ C)\n    (vi : Integrable Real.exp ν) (tgt : (∫ y, exp y ∂ν) ≤ C)\n    (d : ℝ) (dp : 0 ≤ d) :\n    Tendsto (fun n => ∑ i ∈ F n, m n i * max (x n i-d) 0) atTop\n      (𝓝 (∫ y, max (y-d) 0 ∂ν))",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_actual_moving_hinge_from_law",
+    "lean_file": "Erdos708/JointActualHingeLimit.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: transforming Laplace convergence into marked hinge convergence",
+    "statement": "theorem joint_actual_moving_hinge_from_law (c : ℝ) (cp : 0 < c) (cu : c < 1)\n    (t : ℕ → ℝ) (grow : Tendsto t atTop atTop) (P : ℕ → Finset ℕ)\n    (sub : ∀ n, P n ⊆ jointActualPrimeBand c 1 (t n))\n    (w : ℕ → ℕ → ℝ) (wp : ∀ n, ∀ p ∈ P n, 0 ≤ w n p ∧ w n p ≤ 1)\n    (ν : Measure ℝ) [IsProbabilityMeasure ν] (vp : ∀ᵐ y ∂ν, 0 ≤ y)\n    (vi : Integrable Real.exp ν)\n    (L : ℕ → ℝ)\n    (intensity : ∀ k : ℕ, Tendsto (fun n => ∑ p ∈ P n,\n      (1/(p:ℝ))*(exp (-(k:ℝ)*w n p)-1)) atTop (𝓝 (L k)))\n    (law : ∀ k : ℕ, (∫ y, exp (-(k:ℝ)*y) ∂ν) = exp (L k))\n    (dn : ℕ → ℝ) (d : ℝ) (dp : 0 ≤ d) (dlim : Tendsto dn atTop (𝓝 d)) :\n    Tendsto (fun n => ∑ B ∈ (P n).powerset, jointBernoulliMass (P n) (fun p => 1/(p:ℝ)) B *\n        max (B.sum (w n)-dn n) 0) atTop (𝓝 (∫ y, max (y-d) 0 ∂ν))",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_marked_poisson_exponential",
+    "lean_file": "Erdos708/JointActualCompound.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: exact independent marked compound-Poisson law",
+    "statement": "theorem joint_marked_poisson_exponential {K : Type*} [MeasurableSpace K]\n    (ν : FiniteMeasure K) (w : K → ℝ) (wm : Measurable w)\n    (wp : ∀ z, 0 ≤ w z ∧ w z ≤ 1) (s : ℝ) :\n    Integrable (fun y => exp (s*y)) (jointMarkedPoissonLoad ν w) ∧\n    (∫ y, exp (s*y) ∂jointMarkedPoissonLoad ν w) =\n      exp ((∫ z, exp (s*w z) ∂(ν : Measure K)) - (ν : Measure K).real Set.univ)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_marked_poisson_probability",
+    "lean_file": "Erdos708/JointActualCompound.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: exact independent marked compound-Poisson law",
+    "statement": "theorem joint_marked_poisson_probability {K : Type*} [MeasurableSpace K]\n    (ν : FiniteMeasure K) (w : K → ℝ) (wm : Measurable w)\n    (wp : ∀ z, 0 ≤ w z ∧ w z ≤ 1) :\n    IsProbabilityMeasure (jointMarkedPoissonLoad ν w)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_marked_poisson_nonnegative",
+    "lean_file": "Erdos708/JointActualCompound.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: exact independent marked compound-Poisson law",
+    "statement": "theorem joint_marked_poisson_nonnegative {K : Type*} [MeasurableSpace K]\n    (ν : FiniteMeasure K) (w : K → ℝ) (wm : Measurable w) (wp : ∀ z, 0 ≤ w z) :\n    ∀ᵐ y ∂jointMarkedPoissonLoad ν w, 0 ≤ y",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_marked_poisson_hinge_eq",
+    "lean_file": "Erdos708/JointActualCompound.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: exact independent marked compound-Poisson law",
+    "statement": "theorem joint_marked_poisson_hinge_eq {K : Type*} [MeasurableSpace K]\n    (ν : FiniteMeasure K) (w : K → ℝ) (wm : Measurable w)\n    (wp : ∀ z, 0 ≤ w z ∧ w z ≤ 1) (d : ℝ) (dp : 0 ≤ d) :\n    (∫ y, max (y-d) 0 ∂jointMarkedPoissonLoad ν w) = jointMarkedPoissonHinge ν w d",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_actual_independent_hinge_limit",
+    "lean_file": "Erdos708/JointActualCompound.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: exact independent marked compound-Poisson law",
+    "statement": "theorem joint_actual_independent_hinge_limit (c : ℝ) (cp : 0 < c) (cu : c < 1)\n    (t : ℕ → ℝ) (tp : ∀ n, 0 < t n) (grow : Tendsto t atTop atTop)\n    (w : ℕ → ℕ → ℝ)\n    (wp : ∀ n, ∀ p ∈ jointActualPrimeBand c 1 (t n), 0 ≤ w n p ∧ w n p ≤ 1)\n    (ν : FiniteMeasure (JointActualRectangle c))\n    (conv : Tendsto (fun n => jointActualMarkedIntensity c (t n) (tp n) (w n) (wp n))\n      atTop (𝓝 ν)) (d : ℕ → ℝ) (d₀ : ℝ) (dp : 0 ≤ d₀)\n    (dc : Tendsto d atTop (𝓝 d₀)) :\n    Tendsto (fun n => ∑ B ∈ (jointActualPrimeBand c 1 (t n)).powerset,\n      jointBernoulliMass (jointActualPrimeBand c 1 (t n)) (fun p => 1/(p:ℝ)) B *\n        max (B.sum (w n)-d n) 0) atTop\n      (𝓝 (jointMarkedPoissonHinge ν (fun z : JointActualRectangle c => (z.2:ℝ)) d₀))",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_actual_active_independent_hinge_limit",
+    "lean_file": "Erdos708/JointActualCompound.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3: exact independent marked compound-Poisson law",
+    "statement": "theorem joint_actual_active_independent_hinge_limit (c : ℝ) (cp : 0 < c) (cu : c < 1)\n    (t : ℕ → ℝ) (tp : ∀ n, 0 < t n) (grow : Tendsto t atTop atTop)\n    (P : ℕ → Finset ℕ) (sub : ∀ n, P n ⊆ jointActualPrimeBand c 1 (t n))\n    (w : ℕ → ℕ → ℝ)\n    (wp : ∀ n, ∀ p ∈ jointActualPrimeBand c 1 (t n),\n      0 ≤ (if p ∈ P n then w n p else 0) ∧ (if p ∈ P n then w n p else 0) ≤ 1)\n    (ν : FiniteMeasure (JointActualRectangle c))\n    (conv : Tendsto (fun n => jointActualMarkedIntensity c (t n) (tp n)\n      (fun p => if p ∈ P n then w n p else 0) (wp n)) atTop (𝓝 ν))\n    (d : ℕ → ℝ) (d₀ : ℝ) (dp : 0 ≤ d₀) (dc : Tendsto d atTop (𝓝 d₀)) :\n    Tendsto (fun n => ∑ B ∈ (P n).powerset,\n      jointBernoulliMass (P n) (fun p => 1/(p:ℝ)) B *\n        max (B.sum (w n)-d n) 0) atTop\n      (𝓝 (jointMarkedPoissonHinge ν (fun z : JointActualRectangle c => (z.2:ℝ)) d₀))",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_canonical_factorial_interpolation",
+    "lean_file": "Erdos708/JointCanonicalFactorialInterpolation.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3 (4): canonical hinge from marked factorial moments",
+    "statement": "theorem joint_canonical_factorial_interpolation (c : ℝ) (P : Finset ℕ)\n    (x : ℕ → JointActualRectangle c) (d : ℝ) (K : ℕ) (bound : P.card≤K) :\n    (∑ j ∈ range (K+1),\n      (∑ q : Fin j → P, if Function.Injective q then\n        jointActualDeltaPrice c j d (fun i => x (q i).val) else 0)/(j.factorial:ℝ)) =\n      max (P.sum (fun p => ((x p).2:ℝ))-d-1) 0",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.joint_canonical_hinge_from_factorial",
+    "lean_file": "Erdos708/JointCanonicalFactorialInterpolation.lean",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "location": "§3 (4): canonical hinge from marked factorial moments",
+    "statement": "theorem joint_canonical_hinge_from_factorial\n    {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) (c d : ℝ)\n    (ν : FiniteMeasure (JointActualRectangle c)) (P : Ω → Finset ℕ)\n    (x : Ω → ℕ → JointActualRectangle c)\n    (K : ℕ) (rank : ∀ᵐ a ∂μ, (P a).card ≤ K)\n    (moments : ∀ j ≤ K,\n      let F := fun a => ∑ q : Fin j → P a, if Function.Injective q then\n        jointActualDeltaPrice c j d (fun i => x a (q i).val) else 0\n      Integrable F μ ∧ (∫ a, F a ∂μ) =\n        ∫ z, jointActualDeltaPrice c j d z ∂(jointActualFactorialLimit c j ν).toMeasure) :\n    (∫ a, max ((P a).sum (fun p => ((x a p).2:ℝ))-d-1) 0 ∂μ) =\n      ∑ j ∈ range (K+1),\n        (∫ z, jointActualDeltaPrice c j d z ∂(jointActualFactorialLimit c j ν).toMeasure)/(j.factorial:ℝ)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_actual_capped_objective_le_level_cover",
+    "lean_file": "Erdos708/CappedSparseSynthesis.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§11: conditional all-vanishing-density synthesis",
+    "statement": "theorem slow_actual_capped_objective_le_level_cover (A : Finset ℕ) (s M : ℕ)\n    (z : ℕ→ℝ) (bounds : ∀ a∈A, 0<a ∧ a≤M)\n    (price : ∀ p∈primesTo M, 0≤z p) :\n    objective A (window s M) (cappedActualLoad M z)≤(H M A (window s M):ℝ)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_actual_vanishing_capped_dual_of_sparse",
+    "lean_file": "Erdos708/CappedSparseSynthesis.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§11: conditional all-vanishing-density synthesis",
+    "statement": "theorem slow_actual_vanishing_capped_dual_of_sparse (ε : ℝ) (ep : 0<ε)\n    (sparse : ∀ᶠ M : ℕ in atTop, ∀ (s : ℕ) (A : Finset ℕ),\n      A⊆window 0 M → A.Nonempty → (A.card:ℝ)≤(M:ℝ)^(3/4:ℝ) →\n      (H M A (window s M):ℝ)≤(2+ε)*(A.card:ℝ)) :\n    ∀ᶠ t : ℝ in atTop, ∀ (s M : ℕ) (A : Finset ℕ) (z : ℕ→ℝ),\n      A⊆window 0 M → A.Nonempty → t=log ((M:ℝ)/A.card) →\n      (∀ p∈primesTo M, 0≤z p ∧ z p≤1) →\n      objective A (window s M) (cappedActualLoad M z)≤(2+ε)*(A.card:ℝ)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_actual_integer_uniform_of_sparse",
+    "lean_file": "Erdos708/CappedSparseSynthesis.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§11: conditional all-vanishing-density synthesis",
+    "statement": "theorem slow_actual_integer_uniform_of_sparse (ε : ℝ) (ep : 0<ε) (eu : ε≤1)\n    (sparse : ∀ᶠ M : ℕ in atTop, ∀ (s : ℕ) (A : Finset ℕ),\n      A⊆window 0 M → A.Nonempty → (A.card:ℝ)≤(M:ℝ)^(3/4:ℝ) →\n      (H M A (window s M):ℝ)≤(2+ε/4)*(A.card:ℝ)) :\n    ∃ N : ℕ, ∃ T : ℝ, ∀ (n : ℕ) (t : ℝ), N≤n → T≤t →\n      ∀ (s M : ℕ) (A : Finset ℕ), A.card=n → 4*n≤M →\n        A⊆window 0 M → t=log ((M:ℝ)/n) →\n        (tau A (window s M):ℝ)≤(2+ε)*n",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_actual_vanishing_dual_of_sparse",
+    "lean_file": "Erdos708/CappedSparseSynthesis.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§11: conditional all-vanishing-density synthesis",
+    "statement": "theorem slow_actual_vanishing_dual_of_sparse (ε : ℝ) (ep : 0<ε)\n    (sparse : ∀ᶠ M : ℕ in atTop, ∀ (s : ℕ) (A : Finset ℕ),\n      A⊆window 0 M → A.Nonempty → (A.card:ℝ)≤(M:ℝ)^(3/4:ℝ) →\n      (H M A (window s M):ℝ)≤(2+ε)*(A.card:ℝ)) :\n    ∀ᶠ t : ℝ in atTop, ∀ (s M : ℕ) (A : Finset ℕ) (z : ℕ→ℝ),\n      A⊆window 0 M → A.Nonempty → t=log ((M:ℝ)/A.card) →\n      (∀ p∈primesTo M, 0≤z p ∧ z p≤1) →\n      objective A (window s M) (fun b => ∑ p∈primesTo M,z p*(b.factorization p:ℝ))≤\n        (2+ε)*(A.card:ℝ)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_actual_vanishing_integer_of_sparse",
+    "lean_file": "Erdos708/CappedSparseSynthesis.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§11: conditional all-vanishing-density synthesis",
+    "statement": "theorem slow_actual_vanishing_integer_of_sparse (ε : ℝ) (ep : 0<ε)\n    (sparse : ∀ᶠ M : ℕ in atTop, ∀ (s : ℕ) (A : Finset ℕ),\n      A⊆window 0 M → A.Nonempty → (A.card:ℝ)≤(M:ℝ)^(3/4:ℝ) →\n      (H M A (window s M):ℝ)≤(2+min ε 1/4)*(A.card:ℝ)) :\n    ∀ᶠ t : ℝ in atTop, ∀ (s M : ℕ) (A : Finset ℕ),\n      A⊆window 0 M → A.Nonempty → t=log ((M:ℝ)/A.card) →\n      (tau A (window s M):ℝ)≤(2+ε)*(A.card:ℝ)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_actual_near_dense_integer_cover_deficit",
+    "lean_file": "Erdos708/SlowActualDeficitOnly.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§11: cardinality threshold follows from the original near-dense regime",
+    "statement": "theorem slow_actual_near_dense_integer_cover_deficit (ε : ℝ) (ep : 0<ε) :\n    ∀ᶠ t : ℝ in atTop, ∀ (s M : ℕ) (A : Finset ℕ),\n      A⊆window 0 M → A.Nonempty → t=log ((M:ℝ)/A.card) →\n      t≤2*log (log (M:ℝ)) →\n      (tau A (window s M):ℝ)≤(2+ε)*(A.card:ℝ)",
+    "dependencies": [],
+    "status": "PENDING CI"
   }
 ]

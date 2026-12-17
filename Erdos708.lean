@@ -299,3 +299,16 @@ import Erdos708.CappedProfileRelativeLoss
 import Erdos708.SlowActualExactStatement
 import Erdos708.SlowActualIntegerGlue
 import Erdos708.CappedAdaptiveFinal
+import Erdos708.JointABTConsecutiveKernel
+import Erdos708.JointABTGammaLaplace
+import Erdos708.JointABTPlanarIntensity
+import Erdos708.JointABTRateKernel
+import Erdos708.JointABTScaleMass
+import Erdos708.JointStickDensityRecursion
+import Erdos708.JointUniformAssembly
+import Erdos708.JointFiniteSharedMarking
+import Erdos708.JointActualHingeLimit
+import Erdos708.JointActualCompound
+import Erdos708.JointCanonicalFactorialInterpolation
+import Erdos708.CappedSparseSynthesis
+import Erdos708.SlowActualDeficitOnly
