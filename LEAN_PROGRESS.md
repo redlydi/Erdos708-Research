@@ -1,5 +1,50 @@
 # Formal verification checkpoint
 
+## 17 December 2026: complete rank and rare-factor exclusions
+
+[Lean CI #1169](https://github.com/redlydi/Erdos708-Research/actions/runs/49983076261)
+passed the complete Lean build and axiom audit on the tree of
+`f9d79b8`. The pull-request checkout tree matches exactly and
+the registry records 1043 confirmed declarations.
+
+The original three source-rank exclusions in §7 and the two
+rare-factor exclusions in §8 compile together at the actual
+adaptive parameters. The survivor theorem retains the same
+price-band prefix set used for (12): it loses at most epsilon
+of the source full price, has at most one actual significant
+rare atom, and preserves the insignificant product threshold.
+The low-rank exclusion uses actual compatible pairs, including
+the aggregate short dyadic bins, and does not assume each short
+window has a relative sieve estimate.
+
+The last transfer in §9 still needs the actual small-rare and
+no-rare source classes joined to the relative marker-bank
+capacities and then summed across profiles. First-rare marker
+banks, their reciprocal mass estimate, the large-rare bank-charge
+inequality, and the finite saturated and unsaturated charges now
+compile. No upper-strip theorem or §11 conclusion is claimed.
+The principal count remains **11/13**.
+
+## 17 December 2026: complete rank and rare-factor exclusions
+
+The actual three source-rank exclusions in §7 and the two
+rare-factor exclusions in §8 compile together at the original
+adaptive parameters. The survivor theorem retains the same
+price-band prefix set used for (12): it loses at most epsilon
+of the source full price, has at most one actual significant
+rare atom, and preserves the insignificant product threshold.
+The low-rank exclusion uses actual compatible pairs, including
+the aggregate short dyadic bins, and does not assume each short
+window has a relative sieve estimate.
+
+The last transfer in §9 still needs the actual small-rare and
+no-rare source classes joined to the relative marker-bank
+capacities and then summed across profiles. First-rare marker
+banks, their reciprocal mass estimate, the large-rare bank-charge
+inequality, and the finite saturated and unsaturated charges now
+compile. No upper-strip theorem or §11 conclusion is claimed.
+The principal count remains **11/13**.
+
 ## 17 December 2026: significant-rank source exclusion
 
 [Lean CI #1165](https://github.com/redlydi/Erdos708-Research/actions/runs/49982121150)
