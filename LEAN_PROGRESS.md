@@ -1,6 +1,8 @@
 # Formal verification checkpoint
 
-## 17 December 2026: original near-dense integer bound
+## 17 December 2026: verified original near-dense integer bound (12/13)
+
+[Full Lean CI #1177](https://github.com/redlydi/Erdos708-Research/actions/runs/49987196868) passed the complete build and foundational audit. Its checked merge tree is identical to branch commit `518b770`; the audit confirms 1141 public declarations, including the final near-dense integer theorem, with only the allowed standard Lean principles.
 
 The complete fixed-profile transfer now adds the distinct large-rare,
 small-rare expanded-saturated, and expanded-unsaturated charges without reusing
@@ -17,17 +19,14 @@ speed of divergence or about the sign of the objective. The already audited
 separate §§9–10 modules prove the fixed-gap necessary conditions. The wider
 all-vanishing-density statement still invokes the independent sparse theorem;
 the positive-density residual and the universal covering conjecture remain
-open. The new declarations await their exact full GitHub CI before promotion.
+open. The one remaining principal target is Joint Threshold Duality.
 
 ## 17 December 2026: complete rank and rare-factor exclusions
 [Lean CI #1171](https://github.com/redlydi/Erdos708-Research/actions/runs/49983832304) passed the full build and audit on the tree of `202dd22`. Its GitHub pull-request checkout tree matches exactly. That confirms 1057 declarations.
 
 The three source-rank exclusions in §7 and both rare-factor exclusions in §8 have been assembled at the original adaptive parameters. The local §9 modules establish actual marker capacities, the exact large-rare row charge, and the finite summation of the three class charges into the original unsaturated target hinge.
 
-Next: discharge the per-class capacity and source-price inputs uniformly in the actual profiles, then apply the capped upper-strip result in §11. The principal count remains **11/13**.
-inequality, and the finite saturated and unsaturated charges now
-compile. No upper-strip theorem or §11 conclusion is claimed.
-The principal count remains **11/13**.
+This was the last stage before the upper-strip theorem and the original §11 integer conclusion were assembled above.
 
 ## 17 December 2026: significant-rank source exclusion
 

@@ -12,7 +12,7 @@
   "counts": {
     "A": 0,
     "B": 4,
-    "C": 49,
+    "C": 48,
     "D": 1
   },
   "groups": [
@@ -1735,7 +1735,11 @@
       "checked_roots": [
         "Erdos708.fixed_gap_constant_offset",
         "Erdos708.fixed_gap_saturated_offset",
-        "Erdos708.fixed_gap_second_maximum_split"
+        "Erdos708.fixed_gap_second_maximum_split",
+        "Erdos708.slow_eventual_actual_diffuse_light",
+        "Erdos708.slow_eventual_actual_price_floor",
+        "Erdos708.slow_fixed_c_inverse_comparison_eventual_error",
+        "Erdos708.slow_fixed_c_fixed_gap_necessary"
       ],
       "verified_cross_module_dependencies": [],
       "kernel_transitive_node_count": 4,
@@ -1746,7 +1750,7 @@
         "Erdos708.slow_short_pair_coprime",
         "Erdos708.slow_relative_forbidden_bank"
       ],
-      "remaining": "The exact constant-offset objective identity, exclusion of saturated offsets under level domination, and the scalar split (13) are checked. The diffuse-price approximation, recapping application, arithmetic bank estimates and full inverse theorem remain.",
+      "remaining": "The actual diffuse-price, price-floor and ordered fixed-c comparison yield the original fixed-gap necessary conditions. This does not eliminate the positive-density residual or independently establish the cited sparse theorem.",
       "remaining_obligation_count_rough": 4,
       "candidate_declarations": [],
       "shared_blockers": [
@@ -1840,47 +1844,6 @@
       "without_new_research": "Original proof or existing finite reduction to be formalized; semantic audit not yet complete."
     },
     {
-      "id": "erdos708-slow-density-and-fixed-gap-2",
-      "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
-      "location": "§§3–8,11",
-      "status": "PARTIALLY VERIFIED",
-      "category": "C",
-      "category_confidence": "provisional triage; never promotes a result",
-      "checked_roots": [
-        "Erdos708.capped_mean_and_entropy",
-        "Erdos708.slow_short_pair_coprime",
-        "Erdos708.slow_relative_forbidden_bank"
-      ],
-      "verified_cross_module_dependencies": [
-        "Erdos708.canonical_divisor_layer_product",
-        "Erdos708.canonical_multiple_density",
-        "Erdos708.capped_exponential_moment",
-        "Erdos708.capped_moments",
-        "Erdos708.countLevel_window",
-        "Erdos708.deleted_load_le_log_moment",
-        "Erdos708.half_density_moment_inequalities",
-        "Erdos708.monotone_valuation_transfer",
-        "Erdos708.whole_window_covers"
-      ],
-      "kernel_transitive_node_count": 41,
-      "other_verified_same_report": [
-        "Erdos708.capped_exponential_moment",
-        "Erdos708.capped_moments",
-        "Erdos708.fixed_gap_constant_offset",
-        "Erdos708.fixed_gap_saturated_offset",
-        "Erdos708.fixed_gap_second_maximum_split"
-      ],
-      "remaining": "The short common-root intersection coprimality and relative bank deletion estimate conditional on sieve counts are checked. Need distinct uniform sieve error O(B^-90), saturated profiles, rare pools, rank pruning, ordered pair counts and boundary assembly.",
-      "remaining_obligation_count_rough": 6,
-      "candidate_declarations": [],
-      "shared_blockers": [
-        "short_uniform_sieve",
-        "asymptotic_uniformity",
-        "rank_and_rare_pool"
-      ],
-      "without_new_research": "Original proof or existing finite reduction to be formalized; semantic audit not yet complete."
-    },
-    {
       "id": "erdos708-stage4-joint-threshold-duality-2",
       "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
       "location": "§3 Theorem 1",
@@ -1942,9 +1905,9 @@
     }
   ],
   "latest_full_evidence": {
-    "run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49298215747",
-    "artifact_id": 16759485354,
-    "checked_commit": "750133b3d4e15698a2bf9fca31daaf43bff12880",
-    "public_declarations": 597
+    "run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49987196868",
+    "artifact_id": 17085653827,
+    "checked_commit": "4b8f1cd44c2901fcd5286b53547f9eabd078c743",
+    "public_declarations": 1141
   }
 }

@@ -775,7 +775,7 @@
     "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
     "location": "§§3–8,11",
     "result": "Slowly vanishing density",
-    "status": "PARTIALLY VERIFIED",
+    "status": "FORMALLY VERIFIED",
     "declarations": [
       "Erdos708.capped_mean_and_entropy",
       "Erdos708.slow_short_pair_coprime",
@@ -831,9 +831,11 @@
       "Erdos708.slow_eventual_actual_fixed_margin",
       "Erdos708.slow_eventual_actual_capped_dual",
       "Erdos708.slow_eventual_actual_capped_dual_t",
-      "Erdos708.slow_eventual_actual_uncapped_dual"
+      "Erdos708.slow_eventual_actual_uncapped_dual",
+      "Erdos708.slow_actual_near_dense_integer_cover",
+      "Erdos708.capped_actual_adaptive_upper_dual"
     ],
-    "limitations": "Original uncapped dual assertion (1) is verified with exact deficit, local price domain, complete module and allowed-principle evidence from scoped CI #1133. The full named result remains partial: §11 needs the capped predecessor upper strip, application of the independently uniform integer thresholds and the original conditional sequence synthesis. Candidate integration is not kernel evidence."
+    "limitations": "Original near-dense scope only. The wider all-vanishing-density statement uses the independent sparse theorem; positive-density residual not settled."
   },
   {
     "id": "erdos708-slow-density-and-fixed-gap-3",
@@ -850,9 +852,13 @@
       "Erdos708.slow_fixed_c_exact_profile_quotient",
       "Erdos708.slow_fixed_c_level_square",
       "Erdos708.slow_fixed_c_quotient_divisor_remainder",
-      "Erdos708.slow_fixed_c_quotient_level_remainder"
+      "Erdos708.slow_fixed_c_quotient_level_remainder",
+      "Erdos708.slow_eventual_actual_diffuse_light",
+      "Erdos708.slow_eventual_actual_price_floor",
+      "Erdos708.slow_fixed_c_inverse_comparison_eventual_error",
+      "Erdos708.slow_fixed_c_fixed_gap_necessary"
     ],
-    "limitations": "Exact constant-offset identities and scalar split (13), actual residual-to-intermediate-mass inference (14) to (15), and original fixed-c cutoff/level/divisor remainders have scoped kernel evidence. Diffuse approximation, price-floor application, global fixed-c inverse comparison/error limits and bounded-priced-rank residual consequence remain candidates or incomplete. No general rough count for all H>=M^(1/8) is asserted."
+    "limitations": "The actual diffuse-price, price-floor and ordered fixed-c comparison yield the original fixed-gap necessary conditions. This does not eliminate the positive-density residual or independently establish the cited sparse theorem."
   },
   {
     "id": "erdos708-stopping-prefix-transfer-1",
