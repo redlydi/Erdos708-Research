@@ -1,5 +1,28 @@
 # Formal verification checkpoint
 
+## 17 December 2026: adaptive regular bound and source-strip geometry
+
+The actual capped §5 regular second-maximum inequality (12) now follows
+from the actual shifted hinge and prefix pools under the source
+lower-speed condition. The significant full-atom mass has its checked
+logarithmic bound (11). The one-external-base saturated relative count
+and finite profile payment compile; the eventual retained-profile
+summation (9) is still separate.
+
+The §7 high full-rank strip now has an actual anchor and omitted-tail
+witness, a source-to-bank assignment, and the finite strip inequality.
+Its numerical compression and discarded-price aggregation remain
+separate. For the low-rank strip, the cofactor count and the marked
+full-atom mass of a dyadic boundary band compile, but their use in the
+aggregate root intersections has not been completed.
+
+[Lean CI #1161](https://github.com/redlydi/Erdos708-Research/actions/runs/49980499755)
+compiled the aggregate import but the audit parser rejected a wrapped
+list of three permitted axioms. Both full and partial audit parsers now
+split on commas and trim whitespace before applying the same strict
+allowlist. No declarations from the failed run have been promoted.
+The principal count remains **11/13**.
+
 ## 17 December 2026: significant pool exclusion and source multiplicities
 
 [Lean CI #1159](https://github.com/redlydi/Erdos708-Research/actions/runs/49979578162)

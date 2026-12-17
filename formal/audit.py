@@ -29,7 +29,8 @@ for row in rows:
         r"' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])$", log, re.M)
     if not matched:
         raise SystemExit(f"Missing axiom report for {row['id']}")
-    axioms = matched[1].split(", ") if matched[1] else []
+    # Lean can wrap longer axiom lists across multiple output lines.
+    axioms = [name.strip() for name in matched[1].split(",")] if matched[1] else []
     if set(axioms) - allowed:
         raise SystemExit(f"Unexpected axioms for {row['id']}: {axioms}")
     if row["status"] == "FORMALLY VERIFIED" and set(row["axioms"]) != set(axioms):

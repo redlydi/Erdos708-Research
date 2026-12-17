@@ -50,7 +50,8 @@ for row in selected:
                   r"' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])$", log, re.M)
     if not m:
         raise SystemExit(f"Missing audit for {row['id']}")
-    axioms = m[1].split(", ") if m[1] else []
+    # Lean can wrap longer axiom lists across multiple output lines.
+    axioms = [name.strip() for name in m[1].split(",")] if m[1] else []
     if set(axioms) - allowed:
         raise SystemExit(f"Unexpected axioms for {row['id']}: {axioms}")
     row.update(status="FORMALLY VERIFIED", axioms=axioms)

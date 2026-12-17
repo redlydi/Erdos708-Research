@@ -215,6 +215,16 @@ import Erdos708.CappedActualSaturated
 import Erdos708.CappedLargeFirstMass
 import Erdos708.CappedAdaptivePoolPrefixes
 import Erdos708.CappedActualRegularSecond
+import Erdos708.CappedAdaptiveRegularGap
+import Erdos708.CappedAdaptiveRegularSecond
+import Erdos708.CappedSignificantMass
+import Erdos708.CappedAdaptiveSignificantMass
+import Erdos708.CappedActualHighRankAnchor
+import Erdos708.CappedActualHighRankStrip
+import Erdos708.CappedActualSaturatedSieve
+import Erdos708.CappedActualSaturatedRelative
+import Erdos708.CappedActualBoundaryBand
+import Erdos708.CappedActualLowRank
 import Erdos708.CappedAdaptiveExternalExpense
 import Erdos708.CappedAdaptiveForbiddenBanks
 import Erdos708.CappedAdaptiveRelativeBanks
