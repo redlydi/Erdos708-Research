@@ -1122,5 +1122,148 @@ three earlier capped candidates and the integer-uniform work were not
 edited while preparing this candidate.
 -/
 
+private theorem capped_external_reciprocal_levels (p K : ℕ) (pp : p.Prime) :
+    (∑ j ∈ range K, (1:ℝ)/(p:ℝ)^(j+1)) ≤ 1/((p:ℝ)-1) := by
+  have p0 : (0:ℝ) < p := by exact_mod_cast pp.pos
+  have p1 : (1:ℝ) < p := by exact_mod_cast pp.one_lt
+  have ident (K : ℕ) :
+      (∑ j ∈ range K, (1:ℝ)/(p:ℝ)^(j+1))+
+        1/((p:ℝ)^K*((p:ℝ)-1)) = 1/((p:ℝ)-1) := by
+    induction K with
+    | zero => simp
+    | succ K ih =>
+      rw [sum_range_succ]
+      have step : (1:ℝ)/(p:ℝ)^(K+1)+
+          1/((p:ℝ)^(K+1)*((p:ℝ)-1)) =
+            1/((p:ℝ)^K*((p:ℝ)-1)) := by
+        rw [pow_succ]
+        field_simp [p0.ne',pow_ne_zero K p0.ne',ne_of_gt (sub_pos.mpr p1)]
+        <;> ring
+      simpa only [Nat.succ_eq_add_one,add_assoc,step] using ih
+  have tail : 0 ≤ (1:ℝ)/((p:ℝ)^K*((p:ℝ)-1)) :=
+    div_nonneg zero_le_one (mul_nonneg (pow_nonneg p0.le _) (sub_nonneg.mpr p1.le))
+  linarith only [ident K,tail]
+
+/-- §3: reciprocal mass of external full prime-power atoms at an actual
+cutoff in the adaptive range. The second and higher levels cost at most 1/U. -/
+theorem capped_actual_external_full_atom_mass (M U : ℕ) (B : ℝ)
+    (hu : 2 ≤ U) (um : U ≤ M) (ell : 1 ≤ log B) (bp : 0 < B)
+    (uLog : 1 ≤ log (U:ℝ))
+    (scale : log (M:ℝ) ≤ (2*B^2*log B)*log (U:ℝ)) :
+    (∑ p ∈ primesTo M \ primesTo U, ∑ j ∈ Icc 1 (Nat.log p M),
+      (1:ℝ)/(p:ℝ)^j) ≤ 15*log B := by
+  classical
+  let P := primesTo M \ primesTo U
+  have sub : primesTo U ⊆ primesTo M := fun p hp =>
+    mem_filter.mpr ⟨mem_range.mpr (lt_of_lt_of_le (mem_range.mp (mem_filter.mp hp).1)
+      (Nat.add_le_add_right um 1)),(mem_filter.mp hp).2⟩
+  have band := (abs_le.mp (prime_reciprocal_band_estimate U M hu um)).2
+  have cut := sum_sdiff (f := fun p : ℕ => 1/(p:ℝ)) sub
+  have first : (∑ p ∈ P, 1/(p:ℝ)) ≤
+      log (log (M:ℝ))-log (log (U:ℝ))+10/log (U:ℝ) := by
+    change (∑ p ∈ P, 1/(p:ℝ)) + (∑ p ∈ primesTo U, 1/(p:ℝ)) = _ at cut
+    linarith only [band,cut]
+  have uu : 0 < (U:ℝ) := Nat.cast_pos.mpr (by omega)
+  have ul : 0 < log (U:ℝ) := zero_lt_one.trans_le uLog
+  have ml : 0 < log (M:ℝ) := log_pos (by exact_mod_cast (show 1<M by omega))
+  have ep : 0 < log B := zero_lt_one.trans_le ell
+  have logCmp := log_le_log ml scale
+  rw [log_mul (by positivity : 2*B^2*log B ≠ 0) ul.ne',
+    log_mul (by positivity : 2*B^2 ≠ 0) ep.ne',
+    log_mul (by norm_num : (2:ℝ) ≠ 0) (pow_ne_zero _ bp.ne'),log_pow] at logCmp
+  norm_num at logCmp
+  have firstBound : (∑ p ∈ P, 1/(p:ℝ)) ≤ 14*log B := by
+    have lu : 10/log (U:ℝ) ≤ 10 := (div_le_iff₀ ul).mpr (by linarith only [uLog])
+    have l2 := log_le_sub_one_of_pos (by norm_num : (0:ℝ)<2)
+    have le := log_le_sub_one_of_pos ep
+    linarith only [first,logCmp,lu,l2,le,ell]
+  have hi (p : ℕ) (hp : p ∈ P) : p ∈ Ico (U+1) (M+1) := by
+    obtain ⟨hM,hU⟩ := mem_sdiff.mp hp
+    have pM := mem_range.mp (mem_filter.mp hM).1
+    have hlt : U < p := by
+      apply lt_of_not_ge
+      intro h
+      exact hU (mem_filter.mpr ⟨mem_range.mpr (Nat.lt_succ_of_le h),(mem_filter.mp hM).2⟩)
+    exact mem_Ico.mpr ⟨by omega,pM⟩
+  have pp (p : ℕ) (hp : p ∈ P) : p.Prime := (mem_filter.mp (mem_sdiff.mp hp).1).2
+  have point (p : ℕ) (hp : p ∈ P) :
+      (∑ j ∈ Icc 1 (Nat.log p M), (1:ℝ)/(p:ℝ)^j) ≤
+        1/(p:ℝ)+1/((p:ℝ)*(p-1)) := by
+    rw [← Nat.Ico_succ_right, sum_Ico_eq_sum_range]
+    simp only [Nat.succ_sub_one,add_comm 1]
+    have eq : 1/((p:ℝ)-1) = 1/(p:ℝ)+1/((p:ℝ)*(p-1)) := by
+      field_simp [(Nat.cast_pos.mpr (pp p hp).pos : (0:ℝ)<p).ne',
+        sub_ne_zero.mpr (ne_of_gt (show (1:ℝ)<p by exact_mod_cast (pp p hp).one_lt))]
+      <;> ring
+    exact (capped_external_reciprocal_levels p _ (pp p hp)).trans_eq eq
+  have tail : (∑ p ∈ P, 1/((p:ℝ)*(p-1))) ≤ 1/(U:ℝ) := by
+    refine (sum_le_sum_of_subset_of_nonneg hi (fun p hp _ => ?_)).trans ?_
+    · have hp' : (1:ℝ) ≤ p := by exact_mod_cast (show 1≤p by have := (mem_Ico.mp hp).1; omega)
+      exact div_nonneg zero_le_one (mul_nonneg (Nat.cast_nonneg _) (sub_nonneg.mpr hp'))
+    let f := fun p : ℕ => -(1/((p:ℝ)-1))
+    have step : ∀ p ∈ Ico (U+1) (M+1), 1/((p:ℝ)*(p-1)) = f (p+1)-f p := by
+      intro p hp
+      have h : (1:ℝ)<p := by exact_mod_cast (show 1<p by have := (mem_Ico.mp hp).1; omega)
+      simp only [f,Nat.cast_add,Nat.cast_one,add_sub_cancel_right]
+      field_simp [(show (0:ℝ)<p by linarith).ne', (sub_pos.mpr h).ne'] <;> ring
+    rw [sum_congr rfl step, sum_Ico_sub f (Nat.add_le_add_right um 1)]
+    simp only [f,Nat.cast_add,Nat.cast_one,add_sub_cancel_right,neg_sub_neg]
+    exact sub_le_self _ (by positivity)
+  have tail1 : 1/(U:ℝ) ≤ log B := (div_le_one_of_le₀ (by exact_mod_cast (show 1≤U by omega)) uu.le).trans ell
+  refine (sum_le_sum point).trans ?_
+  rw [sum_add_distrib]
+  linarith only [firstBound,tail,tail1]
+
+/-- §3: the external atom mass is logarithmic on the actual adaptive cutoff. -/
+theorem capped_actual_adaptive_external_mass :
+    ∀ᶠ M : ℕ in atTop, ∀ A : Finset ℕ,
+      cappedAdaptiveT M A ≤ (3/10:ℝ)*log (M:ℝ) →
+      let U := cappedAdaptiveU M A
+      (∑ p ∈ primesTo M \ primesTo U, ∑ j ∈ Icc 1 (Nat.log p M),
+        (1:ℝ)/(p:ℝ)^j) ≤ 15*cappedAdaptiveEll M A := by
+  have lt : Tendsto (fun M : ℕ => log (M:ℝ)) atTop atTop :=
+    tendsto_log_atTop.comp tendsto_natCast_atTop_atTop
+  filter_upwards [eventually_ge_atTop (2:ℕ),
+    (tendsto_log_atTop.comp lt).eventually_ge_atTop 20,
+    capped_actual_adaptive_V_budget 1 (by norm_num)] with M hm hd vBound
+  intro A range U
+  change 20 ≤ log (log (M:ℝ)) at hd
+  let L := log (M:ℝ)
+  let B := cappedAdaptiveB M A
+  let ell := cappedAdaptiveEll M A
+  let V := cappedAdaptiveV M A
+  obtain ⟨lp,b20,ell1,_,_,_,_⟩ := adaptive_basic_scales M A hm hd range
+  obtain ⟨up,ulog,_⟩ := adaptive_cutoff_log M A hd
+  have bp : 0 < B := by linarith only [b20]
+  have ep : 0 < log B := zero_lt_one.trans_le ell1
+  have ul1 : 1 ≤ log (U:ℝ) := (by norm_num : (1:ℝ) ≤ 20).trans ulog
+  have u2 : 2 ≤ U := by
+    have lu : (U:ℝ) ≥ 2 := by
+      have h := log_le_sub_one_of_pos (Nat.cast_pos.mpr up)
+      linarith only [h,ulog]
+    exact_mod_cast lu
+  have vL : V ≤ L := by
+    have h := (div_le_iff₀ lp).mp (vBound A range)
+    simpa only [one_mul] using h
+  have um : U ≤ M := by
+    have h := (Nat.floor_le (exp_pos V).le).trans (exp_le_exp.mpr vL)
+    change (U:ℝ) ≤ exp (log (M:ℝ)) at h
+    rw [exp_log (Nat.cast_pos.mpr (by omega))] at h
+    exact_mod_cast h
+  have expV : exp V ≤ 2*(U:ℝ) := by
+    have h := Nat.lt_floor_add_one (exp V)
+    change exp V < (U:ℝ)+1 at h
+    have hu : (1:ℝ) ≤ U := by exact_mod_cast up
+    linarith only [h,hu]
+  have logV := log_le_log (exp_pos V) expV
+  rw [log_exp, log_mul (by norm_num : (2:ℝ) ≠ 0) (Nat.cast_pos.mpr up).ne'] at logV
+  have log2 := log_le_sub_one_of_pos (by norm_num : (0:ℝ)<2)
+  have Vlog : V ≤ 2*log (U:ℝ) := by linarith only [logV,log2,ulog]
+  have hv : L/(B^2*log B) ≤ V := le_max_right _ _
+  have ramp := (div_le_iff₀ (mul_pos (sq_pos_of_pos bp) ep)).mp (hv.trans Vlog)
+  have scale : log (M:ℝ) ≤ (2*B^2*log B)*log (U:ℝ) :=
+    ramp.trans_eq (by ring)
+  exact capped_actual_external_full_atom_mass M U B u2 um ell1 bp ul1 scale
+
 end
 end Erdos708

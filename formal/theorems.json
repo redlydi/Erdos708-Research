@@ -15542,5 +15542,28 @@
     "statement": "theorem slow_actual_integer_upper_strip_scales (C₀ R : ℝ) (hr : 1 ≤ R) :\n    ∀ᶠ M : ℕ in atTop, ∀ t : ℝ,\n      2 * log (log (M:ℝ)) < t → t ≤ 2 * log (log (M:ℝ)) + C₀ →\n      t ≤ (3/10:ℝ) * log (M:ℝ) ∧ R^2 * (log (log (log (M:ℝ))))^2 ≤ t",
     "dependencies": [],
     "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_actual_external_full_atom_mass",
+    "lean_file": "Erdos708/CappedActualAdaptive.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§3, reciprocal mass of external full atoms including all higher powers (lines 63–66)",
+    "statement": "theorem capped_actual_external_full_atom_mass (M U : ℕ) (B : ℝ)\n    (hu : 2 ≤ U) (um : U ≤ M) (ell : 1 ≤ log B) (bp : 0 < B)\n    (uLog : 1 ≤ log (U:ℝ))\n    (scale : log (M:ℝ) ≤ (2*B^2*log B)*log (U:ℝ)) :\n    (∑ p ∈ primesTo M \\ primesTo U, ∑ j ∈ Icc 1 (Nat.log p M),\n      (1:ℝ)/(p:ℝ)^j) ≤ 15*log B",
+    "dependencies": [
+      "Erdos708.prime_reciprocal_band_estimate"
+    ],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_actual_adaptive_external_mass",
+    "lean_file": "Erdos708/CappedActualAdaptive.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§3, reciprocal mass of external full atoms including all higher powers (lines 63–66)",
+    "statement": "theorem capped_actual_adaptive_external_mass :\n    ∀ᶠ M : ℕ in atTop, ∀ A : Finset ℕ,\n      cappedAdaptiveT M A ≤ (3/10:ℝ)*log (M:ℝ) →\n      let U := cappedAdaptiveU M A\n      (∑ p ∈ primesTo M \\ primesTo U, ∑ j ∈ Icc 1 (Nat.log p M),\n        (1:ℝ)/(p:ℝ)^j) ≤ 15*cappedAdaptiveEll M A",
+    "dependencies": [
+      "Erdos708.capped_actual_external_full_atom_mass",
+      "Erdos708.capped_actual_adaptive_V_budget"
+    ],
+    "status": "PENDING CI"
   }
 ]
