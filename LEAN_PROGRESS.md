@@ -1,5 +1,24 @@
 # Formal verification checkpoint
 
+## 17 December 2026: significant-rank source exclusion
+
+[Lean CI #1165](https://github.com/redlydi/Erdos708-Research/actions/runs/49982121150)
+passed the complete Lean build and axiom audit on the tree of
+`d7eb745`. Its GitHub pull-request checkout tree matches exactly.
+The registry promotes all 81 formerly pending declarations from
+that tree. The principal count remains **11/13**.
+
+The second §7 exclusion is now compiled with the actual significant
+full-atom pool: after the first exclusion, the retained overloaded
+rows above a constant times log ell in significant rank contribute
+at most epsilon times the source size in full capped price. For
+the third exclusion, exact bounded anchors and source cofactors
+are checked, and the localized source multiplicity is negligible
+against any fixed inverse power of ell. The short-bin sum and the
+generic aggregate root-credit implication compile. The actual
+combined pair bound and its application to the low-total-rank
+families are still needed.
+
 ## 17 December 2026: original unsaturated target budget
 
 The full (O(n\ell)) conclusion in §7 (15) compiles. It uses the
