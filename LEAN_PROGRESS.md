@@ -1,5 +1,21 @@
 # Formal verification checkpoint
 
+## 17 December 2026: adaptive marker banks and common-root transfer
+
+The capped predecessor's §4 (7)–(8) now has a relative bank count at the
+actual adaptive cutoff. The loss from each exact-valuation base and the
+loss from short or long forbidden-power quotients are separately bounded.
+In §6 (14), the second moment and the single unsaturated-hinge charge are
+now combined at the actual parameters with a fixed-depth bank lower bound.
+This transfer takes the source assignment geometry and multiplicity bound
+as hypotheses; §§7–8 still need to supply them.
+
+For the small-prime pool in §5 (10), the actual product cap, reciprocal
+main terms, collision bound, rank-slice count, and scale bounds now
+compile. The asymptotic contradiction and regular group bound are still
+needed. The 32 declarations in this checkpoint are pending their GitHub
+CI; 912 are already confirmed. The principal count remains **11/13**.
+
 ## 17 December 2026: capped predecessor bank checkpoint
 
 [Lean CI #1157](https://github.com/redlydi/Erdos708-Research/actions/runs/49978091532)
