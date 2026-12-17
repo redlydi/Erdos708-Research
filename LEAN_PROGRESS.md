@@ -1,5 +1,26 @@
 # Formal verification checkpoint
 
+## 17 December 2026: full saturated estimate and high-rank exclusion
+
+The original eventual saturated-profile inequality (9) is compiled
+with the actual retained source and the actual shifted saturated
+hinge. Its one-base sieve losses are absorbed uniformly into
+epsilon times the full source size. The first, finite-budget part of
+(15) now follows after removing the priced source exceptions.
+
+The first §7 exclusion now uses the checked actual all-atom pool,
+actual retained Omega bound, the source hinge budget, and disjoint
+dyadic strips. It proves that the total full price of overloaded
+high-full-rank rows is eventually at most epsilon times the source
+size. For the third exclusion, the normalized actual low-rank
+cofactor estimate and the short compatible-pair geometry are
+compiled; the aggregate short-intersection second moment remains
+separate. The second §7 significant-rank exclusion and the §8–9
+payments remain to complete before the §11 integer upper strip.
+
+The registry has 932 CI-confirmed declarations and 108 pending.
+The principal count remains **11/13**.
+
 ## 17 December 2026: adaptive regular bound and source-strip geometry
 
 The actual capped §5 regular second-maximum inequality (12) now follows

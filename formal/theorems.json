@@ -17111,5 +17111,248 @@
     "statement": "theorem capped_actual_low_rank_cofactor_count\n    (A : Finset ℕ) (P : Finset (ℕ×ℕ)) (M h d B Z r : ℕ)\n    (hp : 0 < h) (dp : 0 < d) (zp : 1 < Z) (cut : Z^r ≤ B)\n    (pr : ∀ p ∈ P, p.1.Prime ∧ 0<p.2)\n    (src : A ⊆ window 0 M)\n    (fac : ∀ a ∈ A, h*d ∣ a ∧ ∃ D : Finset (ℕ×ℕ),\n      D ⊆ P ∧ D.card ≤ r ∧ D.prod cappedActualAtomValue = a/(h*d)) :\n    let K := 6+2*log 4+16/log 2\n    let μ := ∑ u ∈ P, (1:ℝ)/(cappedActualAtomValue u:ℕ)\n    (A.card:ℝ) ≤ B +\n      (1+μ)^r*(K*((M/(h*d):ℕ):ℝ)/log Z)*exp 1",
     "dependencies": [],
     "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_source_external_pool_mem",
+    "lean_file": "Erdos708/CappedActualExternalPool.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§§5,7: universal and significant source pools of full atoms",
+    "statement": "theorem capped_source_external_pool_mem (M U : ℕ) (u : ℕ×ℕ) :\n    u∈cappedSourceExternalPool M U ↔ u.1∈primesTo M ∧ U<u.1 ∧ 0<u.2 ∧ u.2≤Nat.log u.1 M",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_actual_external_atoms_subset_pool",
+    "lean_file": "Erdos708/CappedActualExternalPool.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§§5,7: universal and significant source pools of full atoms",
+    "statement": "theorem capped_actual_external_atoms_subset_pool (M U b : ℕ) (hb : b∈window 0 M) :\n    cappedActualExternalAtoms M U b⊆cappedSourceExternalPool M U",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_source_external_pool_sum",
+    "lean_file": "Erdos708/CappedActualExternalPool.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§§5,7: universal and significant source pools of full atoms",
+    "statement": "theorem capped_source_external_pool_sum (M U : ℕ) (f : ℕ×ℕ→ℝ) :\n    ∑ u ∈ cappedSourceExternalPool M U, f u =\n      ∑ p ∈ primesTo M\\primesTo U, ∑ j ∈ Icc 1 (Nat.log p M), f (p,j)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_actual_adaptive_external_pool_mass",
+    "lean_file": "Erdos708/CappedActualExternalPool.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§§5,7: universal and significant source pools of full atoms",
+    "statement": "theorem capped_actual_adaptive_external_pool_mass :\n    ∀ᶠ M : ℕ in atTop, ∀ A : Finset ℕ,\n      cappedAdaptiveT M A ≤ (3/10:ℝ)*log (M:ℝ) →\n      (∑ u ∈ cappedSourceExternalPool M (cappedAdaptiveU M A), 1/(cappedActualAtomValue u:ℝ))\n        ≤ 15*cappedAdaptiveEll M A",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_actual_external_rank_le_omega",
+    "lean_file": "Erdos708/CappedActualExternalPool.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§§5,7: universal and significant source pools of full atoms",
+    "statement": "theorem capped_actual_external_rank_le_omega (M U b : ℕ) :\n    ((cappedActualExternalAtoms M U b).card:ℝ)≤cappedAdaptiveOmega M b",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_source_significant_pool_mass",
+    "lean_file": "Erdos708/CappedActualExternalPool.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§§5,7: universal and significant source pools of full atoms",
+    "statement": "theorem capped_source_significant_pool_mass (M U : ℕ) (κ : ℝ) (z : ℕ→ℝ) :\n    (∑ u ∈ cappedSourceSignificantPool M U κ z, 1/(cappedActualAtomValue u:ℝ)) =\n      cappedSignificantExternalMass M U κ z",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_actual_adaptive_significant_pool_mass",
+    "lean_file": "Erdos708/CappedActualExternalPool.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§§5,7: universal and significant source pools of full atoms",
+    "statement": "theorem capped_actual_adaptive_significant_pool_mass :\n    ∀ᶠ M : ℕ in atTop, ∀ (s : ℕ) (A : Finset ℕ) (z : ℕ→ℝ),\n      A ⊆ window 0 M → A.Nonempty →\n      (∀ p ∈ primesTo M, 0≤z p ∧ z p≤1) →\n      0≤objective A (window s M) (cappedActualLoad M z) →\n      cappedAdaptiveT M A ≤ (3/10:ℝ)*log (M:ℝ) →\n      (60:ℝ)^2*(log (log (log (M:ℝ))))^2 ≤ cappedAdaptiveT M A →\n      let ell := cappedAdaptiveEll M A\n      (∑ u ∈ cappedSourceSignificantPool M (cappedAdaptiveU M A) (cappedAdaptiveKappa M A) z,\n        1/(cappedActualAtomValue u:ℝ)) ≤ log 8+2*log ell+10/log 2+2",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_actual_high_rank_strip_compressed",
+    "lean_file": "Erdos708/CappedActualHighRankCompressed.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§7: factorial compression for a high full-rank strip",
+    "statement": "theorem capped_actual_high_rank_strip_compressed (δ : ℝ) (dp : 0 < δ) (du : δ ≤ 1) :\n    ∃ Cut K : ℝ, 0 < Cut ∧ 0 < K ∧\n    ∀ᶠ M : ℕ in atTop, ∀ A : Finset ℕ,\n      cappedAdaptiveT M A ≤ (3/10:ℝ)*Real.log (M:ℝ) →\n      (Real.log (Real.log (Real.log (M:ℝ))))^2 ≤ cappedAdaptiveT M A →\n      let U := cappedAdaptiveU M A\n      let B := cappedAdaptiveB M A\n      let L := cappedAdaptiveRankConstant\n      ∀ (s m : ℕ) (T : Finset ℕ) (P : Finset (ℕ × ℕ)) (z : ℕ → ℝ),\n      0 < B → 1 ≤ Real.log B → Cut*Real.log B ≤ m →\n      (∀ a ∈ P, a.1 ∈ primesTo M ∧ U < a.1 ∧ 0 < a.2) →\n      (∑ e ∈ P, 1/(cappedActualAtomValue e:ℝ)) ≤ 15*Real.log B →\n      (∀ p ∈ primesTo M, 0 ≤ z p) →\n      T ⊆ window 0 M →\n      (∀ b ∈ T,\n        let S := cappedActualExternalAtoms M U b\n        let h := slowActualProfile U b\n        S ⊆ P ∧ m ≤ S.card ∧ S.card < 2*m ∧ (S.card:ℝ) ≤ L*B ∧\n        cappedActualLoad M z h < 1 ∧ 2+δ < cappedActualLoad M z b ∧\n        cappedActualLoad M z b ≤ L*B) →\n      (∑ b ∈ (window s M).filter (fun b => cappedActualLoad M z (slowActualProfile U b) < 1),\n          max (cappedActualLoad M z b-1) 0) ≤ L*(A.card:ℝ)*B →\n      (T.card:ℝ) ≤ K*(A.card:ℝ)/B^10 ∧\n      (∑ b ∈ T, cappedActualLoad M z b) ≤ (L*K)*(A.card:ℝ)/B^9",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_actual_adaptive_high_rank_strip",
+    "lean_file": "Erdos708/CappedAdaptiveHighRankStrip.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§7: actual adaptive high full-rank strip",
+    "statement": "theorem capped_actual_adaptive_high_rank_strip (δ : ℝ) (dp : 0<δ) (du : δ≤1) :\n    ∃ Cut K : ℝ, 0<Cut ∧ 0<K ∧\n    ∀ᶠ M : ℕ in atTop, ∀ (s : ℕ) (A : Finset ℕ) (z : ℕ→ℝ),\n      A ⊆ window 0 M → A.Nonempty →\n      (∀ p ∈ primesTo M, 0≤z p ∧ z p≤1) →\n      0≤objective A (window s M) (cappedActualLoad M z) →\n      cappedAdaptiveT M A ≤ (3/10:ℝ)*log (M:ℝ) →\n      (log (log (log (M:ℝ))))^2 ≤ cappedAdaptiveT M A →\n      let B := cappedAdaptiveB M A\n      let U := cappedAdaptiveU M A\n      let L := cappedAdaptiveRankConstant\n      ∀ (m : ℕ) (T : Finset ℕ), T⊆A → Cut*log B≤m →\n      (∀ b ∈ T,\n        let S := cappedActualExternalAtoms M U b\n        let h := slowActualProfile U b\n        m≤S.card ∧ S.card<2*m ∧ cappedAdaptiveOmega M b≤L*B ∧\n        cappedActualLoad M z h<1 ∧ 2+δ<cappedActualLoad M z b) →\n      (T.card:ℝ)≤K*(A.card:ℝ)/B^10 ∧\n      (∑ b ∈ T, cappedActualLoad M z b)≤(L*K)*(A.card:ℝ)/B^9",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_actual_low_rank_cofactor_normalized",
+    "lean_file": "Erdos708/CappedActualLowRankNormalized.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§7: normalized actual low-rank source multiplicity",
+    "statement": "theorem capped_actual_low_rank_cofactor_normalized\n    (A : Finset ℕ) (P : Finset (ℕ×ℕ)) (M h d U r : ℕ) (V : ℝ)\n    (mp : 1<M) (hp : 0<h) (dp : 0<d) (hu : 2≤U) (rp : 0<r)\n    (long : (M:ℝ)^(1/15:ℝ) ≤ (M:ℝ)/↑(h*d))\n    (room : 2 ≤ log (M:ℝ)/(30*(r:ℝ)))\n    (logU : log (U:ℝ)≤V)\n    (pr : ∀ p ∈ P, p.1.Prime ∧ 0<p.2)\n    (src : A⊆window 0 M)\n    (fac : ∀ a ∈ A, h*d ∣ a ∧ ∃ D : Finset (ℕ×ℕ),\n      D⊆P ∧ D.card≤r ∧ D.prod cappedActualAtomValue=a/(h*d)) :\n    let L := log (M:ℝ)\n    let H := (M:ℝ)/↑(h*d)\n    let Pu := ∏ p ∈ primesTo U, (1-1/(p:ℝ))\n    let μ := ∑ p ∈ P, 1/(cappedActualAtomValue p:ℝ)\n    let K := 6+2*log 4+16/log 2\n    let C := exp (1+log 4/log 2-log (log 2)+2/log 2)\n    (A.card:ℝ)≤C*(V/L)*(30+60*(r:ℝ)*(1+μ)^r*K*exp 1)*(H*Pu)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_short_common_root_coprime",
+    "lean_file": "Erdos708/CappedActualShortRootGeometry.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§7: short compatible root intersections, coprime complements and bands",
+    "statement": "theorem capped_short_common_root_coprime (N : ℝ) (q u v U : ℕ)\n    (qp : 0<q) (up : 0<u) (vp : 0<v)\n    (u2 : (q:ℝ)*(u:ℝ)^2≤N) (v2 : (q:ℝ)*(v:ℝ)^2≤N)\n    (exterior : ∀ p : ℕ, p.Prime → p∣u → U<p)\n    (short : N/((q:ℝ)*(u.lcm v:ℕ))<(U:ℝ)) :\n    u.Coprime v",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_short_common_root_complement_band",
+    "lean_file": "Erdos708/CappedActualShortRootGeometry.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§7: short compatible root intersections, coprime complements and bands",
+    "statement": "theorem capped_short_common_root_complement_band\n    (N : ℝ) (q u v U i : ℕ)\n    (Np : 0<N) (qp : 0<q) (up : 0<u) (vp : 0<v) (Up : 0<U)\n    (u2 : (q:ℝ)*(u:ℝ)^2≤N) (cop : u.Coprime v)\n    (short : N/((q:ℝ)*(u.lcm v:ℕ))<(U:ℝ))\n    (blo : (2:ℝ)^i≤N/((q:ℝ)*(u.lcm v:ℕ)))\n    (bhi : N/((q:ℝ)*(u.lcm v:ℕ))<(2:ℝ)^(i+1)) :\n    let T := sqrt (N/q)\n    let X := N/((q:ℝ)*(u:ℝ)*2^(i+1))\n    T/(U:ℝ)<(v:ℝ) ∧ X<(v:ℝ) ∧ (v:ℝ)≤2*X",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_one_external_base_expense_uniform_at_cutoff",
+    "lean_file": "Erdos708/CappedAdaptiveSaturatedProfiles.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§5 (9): actual eventual saturated-profile payment",
+    "statement": "theorem capped_one_external_base_expense_uniform_at_cutoff (ε : ℝ) (ep : 0<ε) :\n    ∀ᶠ M : ℕ in atTop, ∀ A : Finset ℕ,\n      cappedAdaptiveT M A ≤ (3/10:ℝ)*log (M:ℝ) →\n      ∀ (k : ℕ) (H : ℝ),\n      let U := cappedAdaptiveU M A\n      2≤U → (U:ℝ)≤H →\n      let Pu := ∏ p ∈ primesTo U, (1-1/(p:ℝ))\n      let Q := k.primeFactors \\ primesTo U\n      Q.card ≤ 1 →\n      cappedAdaptiveB M A*((H+1)*(∑ p ∈ Q, 1/(p:ℝ))+(Q.card:ℝ)) ≤ ε*(H*Pu)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_saturated_actual_relative_bank_at_cutoff",
+    "lean_file": "Erdos708/CappedAdaptiveSaturatedProfiles.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§5 (9): actual eventual saturated-profile payment",
+    "statement": "theorem capped_saturated_actual_relative_bank_at_cutoff (ε : ℝ) (ep : 0<ε) :\n    ∀ᶠ M : ℕ in atTop, ∀ A : Finset ℕ,\n      cappedAdaptiveT M A ≤ (3/10:ℝ)*log (M:ℝ) →\n      ∀ (s k : ℕ), 0<k →\n      let U := cappedAdaptiveU M A\n      2 ≤ U → 20 ≤ log (U:ℝ) → 21 ≤ cappedAdaptiveEll M A →\n      (U:ℝ) ≤ (M:ℝ)/k → exp (200*cappedAdaptiveEll M A*log (U:ℝ)) ≤ (M:ℝ)/k →\n      let Q := k.primeFactors \\ primesTo U\n      Q.card ≤ 1 →\n      ∀ S : Finset ℕ, S ⊆ cappedActualExactBank 0 M k U →\n      (cappedAdaptiveB M A-ε)*(S.card:ℝ) ≤\n        cappedAdaptiveB M A*((cappedActualExactBank s M k U).card:ℝ)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_saturated_floor_geometry",
+    "lean_file": "Erdos708/CappedAdaptiveSaturatedProfiles.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§5 (9): actual eventual saturated-profile payment",
+    "statement": "theorem capped_saturated_floor_geometry (N H : ℝ) (N4 : 4 ≤ N) (hp : 0 < H)\n    (room : H ≤ sqrt N / 2) :\n    N ≤ ((⌊N/H⌋₊:ℕ):ℝ)^2 ∧\n      ∀ v : ℕ, 0 < v → v ≤ ⌊N/H⌋₊ → H ≤ N/v",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_saturated_label_one_base",
+    "lean_file": "Erdos708/CappedAdaptiveSaturatedProfiles.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§5 (9): actual eventual saturated-profile payment",
+    "statement": "theorem capped_saturated_label_one_base (h U p j : ℕ) (_hp : 0<h)\n    (pp : p.Prime) (smooth : ∀ q : ℕ, q.Prime → q ∣ h → q ≤ U) :\n    ((h*p^j).primeFactors \\ primesTo U).card ≤ 1",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_saturated_actual_floor_geometry",
+    "lean_file": "Erdos708/CappedAdaptiveSaturatedProfiles.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§5 (9): actual eventual saturated-profile payment",
+    "statement": "theorem capped_saturated_actual_floor_geometry :\n    ∀ᶠ M : ℕ in Filter.atTop, ∀ A : Finset ℕ,\n      cappedAdaptiveT M A ≤ (3/10:ℝ)*log (M:ℝ) →\n      (log (log (log (M:ℝ))))^2 ≤ cappedAdaptiveT M A →\n      ∀ N : ℝ, (M:ℝ)^(1/5:ℝ) ≤ N →\n      let U := cappedAdaptiveU M A\n      let ell := cappedAdaptiveEll M A\n      let H := cappedAdaptiveHStar M A\n      2≤U ∧ 20≤log (U:ℝ) ∧ 21≤ell ∧ 0<H ∧ (U:ℝ)≤H ∧\n        exp (200*ell*log (U:ℝ)) ≤ H ∧ H≤N ∧\n        N≤((⌊N/H⌋₊:ℕ):ℝ)^2 ∧\n        ∀ v : ℕ, 0<v → v≤⌊N/H⌋₊ → H≤N/v",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_saturated_smooth_factorization",
+    "lean_file": "Erdos708/CappedAdaptiveSaturatedProfiles.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§5 (9): actual eventual saturated-profile payment",
+    "statement": "theorem capped_saturated_smooth_factorization (U b p : ℕ) :\n    (cappedAdaptiveSmoothPart U b).factorization p =\n      if p ∈ primesTo U then b.factorization p else 0",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_saturated_smooth_bank",
+    "lean_file": "Erdos708/CappedAdaptiveSaturatedProfiles.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§5 (9): actual eventual saturated-profile payment",
+    "statement": "theorem capped_saturated_smooth_bank (s M U b : ℕ) (hb : b ∈ window s M) :\n    b ∈ cappedActualExactBank s M (cappedAdaptiveSmoothPart U b) U",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_saturated_smooth_bank_eq",
+    "lean_file": "Erdos708/CappedAdaptiveSaturatedProfiles.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§5 (9): actual eventual saturated-profile payment",
+    "statement": "theorem capped_saturated_smooth_bank_eq (s M U h : ℕ) (hp : 0<h)\n    (smooth : ∀ p : ℕ, p.Prime → p ∣ h → p ≤ U) :\n    cappedActualExactBank s M h U =\n      (window s M).filter (fun b => cappedAdaptiveSmoothPart U b = h)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_actual_saturated_profile_relative_payment",
+    "lean_file": "Erdos708/CappedAdaptiveSaturatedProfiles.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§5 (9): actual eventual saturated-profile payment",
+    "statement": "theorem capped_actual_saturated_profile_relative_payment\n    (A B : Finset ℕ) (D : Finset (ℕ × ℕ)) (M U h T : ℕ) (z : ℕ → ℝ)\n    (um : U ≤ M) (price : ∀ p ∈ primesTo M, 0 ≤ z p)\n    (sat : 1 ≤ cappedActualLoad U z h)\n    (source : ∀ b ∈ A, 0 < b ∧ cappedAdaptiveSmoothPart U b = h ∧\n      (∀ p ∈ primesTo U, ¬p ∣ b/h) ∧ b/h ≤ T*T)\n    (target : ∀ b ∈ B, 0 < b ∧ h ∣ b ∧ ∀ p ∈ primesTo U, ¬p ∣ b/h)\n    (all : ∀ b ∈ A, ∀ u ∈ cappedActualExternalAtoms M U b, cappedActualAtomValue u ≤ T → u ∈ D)\n    (labels : ∀ u ∈ D, u.1 ∈ primesTo M)\n    (η : ℝ) (ηn : 0 ≤ η)\n    (base : (A.card:ℝ) ≤ (B.card:ℝ) + η*(A.card:ℝ))\n    (comparison : ∀ u ∈ D,\n      let a := ((A.filter (fun b => u ∈ cappedActualExternalAtoms M U b)).card:ℝ)\n      let b := ((B.filter (fun b => u ∈ cappedActualExternalAtoms M U b)).card:ℝ)\n      a ≤ b + η*a) :\n    (∑ b ∈ A, cappedActualLoad M z b) - (∑ b ∈ B, max (cappedActualLoad M z b-1) 0) ≤\n      2*A.card + η*(∑ b ∈ A, cappedActualLoad M z b)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_saturated_actual_profile_relative",
+    "lean_file": "Erdos708/CappedAdaptiveSaturatedProfiles.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§5 (9): actual eventual saturated-profile payment",
+    "statement": "theorem capped_saturated_actual_profile_relative\n    (ε : ℝ) (ep : 0<ε) :\n    ∀ᶠ M : ℕ in atTop, ∀ A : Finset ℕ,\n      cappedAdaptiveT M A ≤ (3/10:ℝ)*log (M:ℝ) →\n      (log (log (log (M:ℝ))))^2 ≤ cappedAdaptiveT M A →\n      ∀ (s h : ℕ) (S : Finset ℕ) (z : ℕ → ℝ),\n      0<h → (∀ p : ℕ, p.Prime → p ∣ h → p ≤ cappedAdaptiveU M A) →\n      (M:ℝ)^(1/5:ℝ) ≤ (M:ℝ)/h →\n      S ⊆ (window 0 M).filter (fun b => cappedAdaptiveSmoothPart (cappedAdaptiveU M A) b=h) →\n      (∀ p ∈ primesTo M, 0≤z p) →\n      let U := cappedAdaptiveU M A\n      1≤cappedActualLoad U z h →\n      let B := cappedAdaptiveB M A\n      (∑ b ∈ S, cappedActualLoad M z b) -\n        (∑ b ∈ cappedActualExactBank s M h U, max (cappedActualLoad M z b-1) 0) ≤\n          2*S.card+(ε/B)*(∑ b ∈ S, cappedActualLoad M z b)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_actual_saturated_profiles_eventually",
+    "lean_file": "Erdos708/CappedAdaptiveSaturatedProfiles.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§5 (9): actual eventual saturated-profile payment",
+    "statement": "theorem capped_actual_saturated_profiles_eventually (ε : ℝ) (ep : 0<ε) :\n    ∀ᶠ M : ℕ in atTop, ∀ (s : ℕ) (A : Finset ℕ) (z : ℕ → ℝ),\n      A ⊆ window 0 M → A.Nonempty →\n      (∀ p ∈ primesTo M, 0 ≤ z p ∧ z p ≤ 1) →\n      cappedAdaptiveT M A ≤ (3/10:ℝ)*log (M:ℝ) →\n      (log (log (log (M:ℝ))))^2 ≤ cappedAdaptiveT M A →\n      let B := cappedAdaptiveB M A\n      let U := cappedAdaptiveU M A\n      let R := A.filter (fun a => cappedAdaptiveOmega M a ≤ cappedAdaptiveRankConstant*B ∧\n        (cappedAdaptiveSmoothPart U a:ℝ) ≤ exp ((4/5:ℝ)*log (M:ℝ)))\n      let AS := R.filter (fun a => 1 ≤ cappedActualLoad U z (cappedAdaptiveSmoothPart U a))\n      let BS := (window s M).filter (fun b => 1 ≤ cappedActualLoad U z (cappedAdaptiveSmoothPart U b))\n      (∑ b ∈ AS, cappedActualLoad M z b) - (∑ b ∈ BS, max (cappedActualLoad M z b-1) 0) ≤\n          2*AS.card + ε*(A.card:ℝ)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_actual_adaptive_unsaturated_budget",
+    "lean_file": "Erdos708/CappedAdaptiveUnsaturatedBudget.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§7 (15): balance the actual unsaturated target hinge",
+    "statement": "theorem capped_actual_adaptive_unsaturated_budget (ε : ℝ) (ep : 0<ε) :\n    ∀ᶠ M : ℕ in atTop, ∀ (s : ℕ) (A : Finset ℕ) (z : ℕ→ℝ),\n      A ⊆ window 0 M → A.Nonempty →\n      (∀ p ∈ primesTo M, 0≤z p ∧ z p≤1) →\n      0≤objective A (window s M) (cappedActualLoad M z) →\n      cappedAdaptiveT M A ≤ (3/10:ℝ)*log (M:ℝ) →\n      (log (log (log (M:ℝ))))^2 ≤ cappedAdaptiveT M A →\n      let B := cappedAdaptiveB M A\n      let U := cappedAdaptiveU M A\n      let R := A.filter (fun a => cappedAdaptiveOmega M a ≤ cappedAdaptiveRankConstant*B ∧\n        (cappedAdaptiveSmoothPart U a:ℝ) ≤ exp ((4/5:ℝ)*log (M:ℝ)))\n      let AS := R.filter (fun a => 1≤cappedActualLoad U z (cappedAdaptiveSmoothPart U a))\n      let AU := R.filter (fun a => cappedActualLoad U z (cappedAdaptiveSmoothPart U a)<1)\n      let BU := (window s M).filter (fun b => cappedActualLoad U z (cappedAdaptiveSmoothPart U b)<1)\n      (∑ b ∈ BU, max (cappedActualLoad M z b-1) 0) ≤\n        2*(AS.card:ℝ) + (∑ a ∈ AU, cappedActualLoad M z a) + ε*(A.card:ℝ)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_actual_high_rank_dyadic_compressed",
+    "lean_file": "Erdos708/CappedActualHighRankDyadic.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§7: sum the actual high full-rank strips",
+    "statement": "theorem capped_actual_high_rank_dyadic_compressed (δ : ℝ) (dp : 0 < δ) (du : δ ≤ 1) :\n    ∃ Cut K : ℝ, 0 < Cut ∧ 0 < K ∧\n    ∀ᶠ M : ℕ in atTop, ∀ A : Finset ℕ,\n      cappedAdaptiveT M A ≤ (3/10:ℝ)*Real.log (M:ℝ) →\n      (Real.log (Real.log (Real.log (M:ℝ))))^2 ≤ cappedAdaptiveT M A →\n      let U := cappedAdaptiveU M A\n      let B := cappedAdaptiveB M A\n      let L := cappedAdaptiveRankConstant\n      ∀ (s : ℕ) (T : Finset ℕ) (P : Finset (ℕ × ℕ)) (z : ℕ → ℝ),\n      0 < B → 1 ≤ Real.log B →\n      (∀ a ∈ P, a.1 ∈ primesTo M ∧ U < a.1 ∧ 0 < a.2) →\n      (∑ e ∈ P, 1/(cappedActualAtomValue e:ℝ)) ≤ 15*Real.log B →\n      (∀ p ∈ primesTo M, 0 ≤ z p) →\n      T ⊆ window 0 M →\n      (∀ b ∈ T,\n        let S := cappedActualExternalAtoms M U b\n        let h := slowActualProfile U b\n        S ⊆ P ∧ Cut*Real.log B ≤ S.card ∧ (S.card:ℝ) ≤ L*B ∧\n        cappedActualLoad M z h < 1 ∧ 2+δ < cappedActualLoad M z b ∧\n        cappedActualLoad M z b ≤ L*B) →\n      (∑ b ∈ (window s M).filter (fun b => cappedActualLoad M z (slowActualProfile U b) < 1),\n          max (cappedActualLoad M z b-1) 0) ≤ L*(A.card:ℝ)*B →\n      (∑ b ∈ T, cappedActualLoad M z b) ≤ K*(A.card:ℝ)*(Real.log B/B^9)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_actual_eventually_high_rank_price",
+    "lean_file": "Erdos708/CappedActualHighRankDyadic.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§7: actual full high-rank price is uniformly negligible",
+    "statement": "theorem capped_actual_eventually_high_rank_price (δ ε : ℝ)\n    (dp : 0 < δ) (du : δ ≤ 1) (ep : 0 < ε) :\n    ∃ Cut : ℝ, 0 < Cut ∧\n    ∀ᶠ M : ℕ in atTop, ∀ A : Finset ℕ,\n      cappedAdaptiveT M A ≤ (3/10:ℝ)*Real.log (M:ℝ) →\n      (Real.log (Real.log (Real.log (M:ℝ))))^2 ≤ cappedAdaptiveT M A →\n      let U := cappedAdaptiveU M A\n      let B := cappedAdaptiveB M A\n      let L := cappedAdaptiveRankConstant\n      ∀ (s : ℕ) (T : Finset ℕ) (P : Finset (ℕ × ℕ)) (z : ℕ → ℝ),\n      (∀ a ∈ P, a.1 ∈ primesTo M ∧ U < a.1 ∧ 0 < a.2) →\n      (∑ e ∈ P, 1/(cappedActualAtomValue e:ℝ)) ≤ 15*Real.log B →\n      (∀ p ∈ primesTo M, 0 ≤ z p) →\n      T ⊆ window 0 M →\n      (∀ b ∈ T,\n        let S := cappedActualExternalAtoms M U b\n        let h := slowActualProfile U b\n        S ⊆ P ∧ Cut*Real.log B ≤ S.card ∧ (S.card:ℝ) ≤ L*B ∧\n        cappedActualLoad M z h < 1 ∧ 2+δ < cappedActualLoad M z b ∧\n        cappedActualLoad M z b ≤ L*B) →\n      (∑ b ∈ (window s M).filter (fun b => cappedActualLoad M z (slowActualProfile U b) < 1),\n          max (cappedActualLoad M z b-1) 0) ≤ L*(A.card:ℝ)*B →\n      (∑ b ∈ T, cappedActualLoad M z b) ≤ ε*(A.card:ℝ)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_actual_adaptive_high_rank_exclusion",
+    "lean_file": "Erdos708/CappedAdaptiveHighRankExclusion.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§7: actual full high-rank price is uniformly negligible",
+    "statement": "theorem capped_actual_adaptive_high_rank_exclusion (δ ε : ℝ) (dp : 0<δ) (du : δ≤1) (ep : 0<ε) :\n    ∃ Cut : ℝ, 0<Cut ∧\n    ∀ᶠ M : ℕ in atTop, ∀ (s : ℕ) (A : Finset ℕ) (z : ℕ→ℝ),\n      A ⊆ window 0 M → A.Nonempty →\n      (∀ p ∈ primesTo M, 0≤z p ∧ z p≤1) →\n      0≤objective A (window s M) (cappedActualLoad M z) →\n      cappedAdaptiveT M A ≤ (3/10:ℝ)*log (M:ℝ) →\n      (log (log (log (M:ℝ))))^2 ≤ cappedAdaptiveT M A →\n      let B := cappedAdaptiveB M A\n      let U := cappedAdaptiveU M A\n      let L := cappedAdaptiveRankConstant\n      ∀ T : Finset ℕ, T⊆A →\n      (∀ b ∈ T,\n        let S := cappedActualExternalAtoms M U b\n        let h := slowActualProfile U b\n        Cut*log B≤S.card ∧ cappedAdaptiveOmega M b≤L*B ∧\n        cappedActualLoad M z h<1 ∧ 2+δ<cappedActualLoad M z b) →\n      (∑ b ∈ T, cappedActualLoad M z b)≤ε*(A.card:ℝ)",
+    "dependencies": [],
+    "status": "PENDING CI"
   }
 ]

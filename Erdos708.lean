@@ -225,6 +225,15 @@ import Erdos708.CappedActualSaturatedSieve
 import Erdos708.CappedActualSaturatedRelative
 import Erdos708.CappedActualBoundaryBand
 import Erdos708.CappedActualLowRank
+import Erdos708.CappedActualExternalPool
+import Erdos708.CappedActualHighRankCompressed
+import Erdos708.CappedAdaptiveHighRankStrip
+import Erdos708.CappedActualLowRankNormalized
+import Erdos708.CappedActualShortRootGeometry
+import Erdos708.CappedAdaptiveSaturatedProfiles
+import Erdos708.CappedAdaptiveUnsaturatedBudget
+import Erdos708.CappedActualHighRankDyadic
+import Erdos708.CappedAdaptiveHighRankExclusion
 import Erdos708.CappedAdaptiveExternalExpense
 import Erdos708.CappedAdaptiveForbiddenBanks
 import Erdos708.CappedAdaptiveRelativeBanks
