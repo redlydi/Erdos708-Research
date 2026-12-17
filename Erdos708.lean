@@ -232,6 +232,8 @@ import Erdos708.CappedActualLowRankNormalized
 import Erdos708.CappedActualShortRootGeometry
 import Erdos708.CappedAdaptiveSaturatedProfiles
 import Erdos708.CappedAdaptiveUnsaturatedBudget
+import Erdos708.CappedActualProfileBridge
+import Erdos708.CappedAdaptiveUnsaturatedOrder
 import Erdos708.CappedActualHighRankDyadic
 import Erdos708.CappedAdaptiveHighRankExclusion
 import Erdos708.CappedAdaptiveExternalExpense

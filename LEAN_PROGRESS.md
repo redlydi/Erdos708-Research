@@ -1,5 +1,14 @@
 # Formal verification checkpoint
 
+## 17 December 2026: original unsaturated target budget
+
+The full (O(n\ell)) conclusion in §7 (15) compiles. It uses the
+actual saturated estimate (9), the first high-rank exclusion at fixed
+overload margin one, and the bound of one per remaining exact atom.
+The two presentations of the exact small-prime label are identified.
+The registry records 932 CI-confirmed declarations and 111 pending;
+the principal count remains **11/13**.
+
 ## 17 December 2026: full saturated estimate and high-rank exclusion
 
 The original eventual saturated-profile inequality (9) is compiled

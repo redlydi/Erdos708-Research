@@ -17354,5 +17354,32 @@
     "statement": "theorem capped_actual_adaptive_high_rank_exclusion (δ ε : ℝ) (dp : 0<δ) (du : δ≤1) (ep : 0<ε) :\n    ∃ Cut : ℝ, 0<Cut ∧\n    ∀ᶠ M : ℕ in atTop, ∀ (s : ℕ) (A : Finset ℕ) (z : ℕ→ℝ),\n      A ⊆ window 0 M → A.Nonempty →\n      (∀ p ∈ primesTo M, 0≤z p ∧ z p≤1) →\n      0≤objective A (window s M) (cappedActualLoad M z) →\n      cappedAdaptiveT M A ≤ (3/10:ℝ)*log (M:ℝ) →\n      (log (log (log (M:ℝ))))^2 ≤ cappedAdaptiveT M A →\n      let B := cappedAdaptiveB M A\n      let U := cappedAdaptiveU M A\n      let L := cappedAdaptiveRankConstant\n      ∀ T : Finset ℕ, T⊆A →\n      (∀ b ∈ T,\n        let S := cappedActualExternalAtoms M U b\n        let h := slowActualProfile U b\n        Cut*log B≤S.card ∧ cappedAdaptiveOmega M b≤L*B ∧\n        cappedActualLoad M z h<1 ∧ 2+δ<cappedActualLoad M z b) →\n      (∑ b ∈ T, cappedActualLoad M z b)≤ε*(A.card:ℝ)",
     "dependencies": [],
     "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_actual_profile_eq_smooth",
+    "lean_file": "Erdos708/CappedActualProfileBridge.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§7 (15): actual unsaturated target hinge is O(n ell)",
+    "statement": "theorem capped_actual_profile_eq_smooth (U b : ℕ) (bp : 0<b) :\n    slowActualProfile U b = cappedAdaptiveSmoothPart U b",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_actual_smooth_profile_load_equal",
+    "lean_file": "Erdos708/CappedActualProfileBridge.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§7 (15): actual unsaturated target hinge is O(n ell)",
+    "statement": "theorem capped_actual_smooth_profile_load_equal (M U b : ℕ) (um : U≤M) (z : ℕ→ℝ) :\n    cappedActualLoad M z (cappedAdaptiveSmoothPart U b) =\n      cappedActualLoad U z (cappedAdaptiveSmoothPart U b)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_actual_adaptive_unsaturated_order",
+    "lean_file": "Erdos708/CappedAdaptiveUnsaturatedOrder.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§7 (15): actual unsaturated target hinge is O(n ell)",
+    "statement": "theorem capped_actual_adaptive_unsaturated_order :\n    ∃ C : ℝ, 0<C ∧\n    ∀ᶠ M : ℕ in atTop, ∀ (s : ℕ) (A : Finset ℕ) (z : ℕ→ℝ),\n      A ⊆ window 0 M → A.Nonempty →\n      (∀ p ∈ primesTo M, 0≤z p ∧ z p≤1) →\n      0≤objective A (window s M) (cappedActualLoad M z) →\n      cappedAdaptiveT M A ≤ (3/10:ℝ)*log (M:ℝ) →\n      (log (log (log (M:ℝ))))^2 ≤ cappedAdaptiveT M A →\n      let U := cappedAdaptiveU M A\n      (∑ b ∈ (window s M).filter (fun b => cappedActualLoad M z (slowActualProfile U b)<1),\n        max (cappedActualLoad M z b-1) 0) ≤ C*(A.card:ℝ)*cappedAdaptiveEll M A",
+    "dependencies": [],
+    "status": "PENDING CI"
   }
 ]
