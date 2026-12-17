@@ -79,7 +79,7 @@ rank, including repeated prime factors. -/
 theorem capped_actual_adaptive_omega_eq (M a : ℕ) (ha : a ∈ window 0 M) :
     cappedAdaptiveOmega M a=(a.primeFactorsList.length:ℝ) := by
   have ap := (mem_Ioc.mp ha).1
-  have am := (mem_Ioc.mp ha).2
+  have am : a ≤ M := by simpa only [zero_add] using (mem_Ioc.mp ha).2
   have sub : a.primeFactors ⊆ primesTo M := by
     intro p hp
     obtain ⟨pp,pd,_⟩ := Nat.mem_primeFactors.mp hp
@@ -107,7 +107,7 @@ private theorem adaptive_source_price (M a : ℕ) (z : ℕ → ℝ)
       cappedAdaptiveOmega M a ≤ log (M:ℝ)/log 2 := by
   classical
   have ap := (mem_Ioc.mp ha).1
-  have am := (mem_Ioc.mp ha).2
+  have am : a ≤ M := by simpa only [zero_add] using (mem_Ioc.mp ha).2
   have sub : a.primeFactors ⊆ primesTo M := by
     intro p hp
     obtain ⟨pp,pd,_⟩ := Nat.mem_primeFactors.mp hp
@@ -183,8 +183,8 @@ private theorem adaptive_omega_moment (M : ℕ) (hm : 2 ≤ M) :
     intro p hp j hj
     cases j with
     | zero => norm_num [c,exponentialLayer]
-    | succ j => exact sub_nonneg.mpr
-        (pow_le_pow_right₀ (by norm_num : (1:ℝ)≤3/2) (Nat.le_succ j))
+    | succ j =>
+      exact sub_nonneg.mpr (pow_le_pow_right₀ (by norm_num : (1:ℝ)≤3/2) (Nat.le_succ j))
   have identity (a : ℕ) (ha : a ∈ window 0 M) :
       exp (log (3/2)*cappedAdaptiveOmega M a) =
         ∏ p ∈ P, ∑ j ∈ range (M+1), if p^j ∣ a then c p j else 0 := by
@@ -192,7 +192,7 @@ private theorem adaptive_omega_moment (M : ℕ) (hm : 2 ≤ M) :
     apply prod_congr rfl
     intro p hp
     rw [exponential_layers a p M (mem_Ioc.mp ha).1.ne' (pp p hp)
-      ((Nat.factorization_lt p (mem_Ioc.mp ha).1.ne').le.trans (mem_Ioc.mp ha).2)]
+      ((Nat.factorization_lt p (mem_Ioc.mp ha).1.ne').le.trans (by simpa only [zero_add] using (mem_Ioc.mp ha).2))]
     calc
       _ = exp ((a.factorization p:ℝ)*log (3/2)) := by congr 1; ring
       _ = (3/2:ℝ)^a.factorization p := by
@@ -207,12 +207,16 @@ private theorem adaptive_omega_moment (M : ℕ) (hm : 2 ≤ M) :
     have pr : (0:ℝ)<p := by linarith
     have gap : 0 < (p:ℝ)-3/2 := by linarith
     have pm : 0 < (p:ℝ)-1 := by linarith
-    have local := adaptive_layer_series p M (3/2) (pp p hp) (by norm_num) (by linarith)
+    have localBound := adaptive_layer_series p M (3/2) (pp p hp) (by norm_num) (by linarith)
     have rational : ((3/2:ℝ)-1)/((p:ℝ)-3/2) ≤
         (1/2:ℝ)/p+3/((p:ℝ)*(p-1)) := by
       apply (div_le_iff₀ gap).mpr
-      field_simp [pr.ne',pm.ne']
-      nlinarith only [p2,sq_nonneg ((p:ℝ)-2)]
+      have eq : ((1/2:ℝ)/p+3/((p:ℝ)*(p-1)))*((p:ℝ)-3/2) =
+          (((p:ℝ)-1)/2+3)*((p:ℝ)-3/2)/((p:ℝ)*(p-1)) := by
+        field_simp [pr.ne',pm.ne'] <;> ring
+      rw [eq]
+      apply (le_div_iff₀ (mul_pos pr pm)).mpr
+      nlinarith only [p2]
     have logbound : 3/((p:ℝ)*(p-1)) ≤
         3*(log p/((p:ℝ)*(p-1)))/log 2 := by
       apply (le_div_iff₀ (log_pos (by norm_num : (1:ℝ)<2))).mpr
@@ -220,11 +224,11 @@ private theorem adaptive_omega_moment (M : ℕ) (hm : 2 ≤ M) :
       have scaled := mul_le_mul_of_nonneg_left h
         (show 0 ≤ 3/((p:ℝ)*(p-1)) by positivity)
       convert scaled using 1 <;> ring
-    exact local.trans ((add_le_add_left (rational.trans
+    exact localBound.trans ((add_le_add_left (rational.trans
       (add_le_add_left logbound _)) 1).trans
         (by simpa only [add_comm] using add_one_le_exp (r p)))
   calc
-    _ ≤ ∏ p ∈ P, exp (r p) := prod_le_prod
+    _ ≤ ∏ p ∈ P, exp (r p) := Finset.prod_le_prod
       (fun p hp => sum_nonneg fun j hj => div_nonneg (cn p hp j hj) (by positivity)) point
     _ = exp (∑ p ∈ P, r p) := (exp_sum _ _).symm
     _ ≤ _ := by
@@ -232,7 +236,7 @@ private theorem adaptive_omega_moment (M : ℕ) (hm : 2 ≤ M) :
       have recip := prime_reciprocal_loglog_upper M hm
       have tail := prime_log_tail M
       dsimp only [r,cappedAdaptiveMomentConstant]
-      have sumEq : (∑ p ∈ P, (1/2:ℝ)/p+3*(log p/((p:ℝ)*(p-1)))/log 2) =
+      have sumEq : (∑ p ∈ P, ((1/2:ℝ)/p+3*(log p/((p:ℝ)*(p-1)))/log 2)) =
           (1/2:ℝ)*(∑ p ∈ primesTo M, 1/(p:ℝ))+
             (3/log 2)*(∑ p ∈ primesTo M, log p/((p:ℝ)*(p-1))) := by
         dsimp only [P]
@@ -242,7 +246,7 @@ private theorem adaptive_omega_moment (M : ℕ) (hm : 2 ≤ M) :
       have first := mul_le_mul_of_nonneg_left recip (by norm_num : (0:ℝ)≤1/2)
       have second := mul_le_mul_of_nonneg_left tail
         (show 0≤3/log (2:ℝ) by positivity)
-      linarith only [first,second]
+      exact (add_le_add first second).trans_eq (by ring)
 
 private theorem adaptive_smooth_log (U a : ℕ) :
     log (cappedAdaptiveSmoothPart U a:ℝ)=
@@ -264,7 +268,7 @@ private theorem adaptive_smooth_moment_two_fifths (M U : ℕ) (mp : 0<M) :
   have xp (p : ℕ) (hp : p ∈ P) : 1 ≤ x p ∧ x p < (p:ℝ) := by
     have lp : 0 < log (p:ℝ) := log_pos (by exact_mod_cast (pp p hp).one_lt)
     constructor
-    · exact one_le_exp (by dsimp [x]; positivity)
+    · exact one_le_exp (mul_nonneg (by norm_num) lp.le)
     · exact (exp_lt_exp.mpr (by nlinarith : (2/5:ℝ)*log p < log p)).trans_eq
         (exp_log (Nat.cast_pos.mpr (pp p hp).pos))
   have cn : ∀ p ∈ P, ∀ j ∈ range (M+1), 0 ≤ c p j := by
@@ -279,14 +283,14 @@ private theorem adaptive_smooth_moment_two_fifths (M U : ℕ) (mp : 0<M) :
     apply prod_congr rfl
     intro p hp
     rw [exponential_layers a p M (mem_Ioc.mp ha).1.ne' (pp p hp)
-      ((Nat.factorization_lt p (mem_Ioc.mp ha).1.ne').le.trans (mem_Ioc.mp ha).2)]
+      ((Nat.factorization_lt p (mem_Ioc.mp ha).1.ne').le.trans (by simpa only [zero_add] using (mem_Ioc.mp ha).2))]
     dsimp [x]
     rw [← exp_nat_mul]
     congr 1
     ring
   rw [sum_congr rfl identity]
   refine (canonical_divisor_layer_product M P (fun _ => M) c mp pp cn).trans ?_
-  apply prod_le_prod
+  apply Finset.prod_le_prod
   · intro p hp
     exact sum_nonneg fun j hj => div_nonneg (cn p hp j hj) (by positivity)
   · intro p hp
@@ -299,16 +303,16 @@ private theorem adaptive_smooth_moment_two_fifths (M U : ℕ) (mp : 0<M) :
           congr 1
           ring
         _ = exp ((2/5:ℝ)*log p)/exp (log p) := exp_sub _ _
-        _ = _ := by rw [exp_log pr]; rfl
+        _ = _ := by rw [exp_log pr]
     rw [power]
     refine (adaptive_layer_series p M (x p) (pp p hp) (xp p hp).1 (xp p hp).2).trans ?_
     apply (le_of_eq (show 1+(x p-1)/((p:ℝ)-x p) =
-      ((p:ℝ)-1)/((p:ℝ)-x p) by field_simp [gap.ne']; ring)).trans
+      ((p:ℝ)-1)/((p:ℝ)-x p) by field_simp [gap.ne'])).trans
     have frac : ((p:ℝ)-1)/((p:ℝ)-x p) ≤ (p:ℝ)/((p:ℝ)-x p) :=
       div_le_div_of_nonneg_right (by linarith) gap.le
     have difference : 1-x p/(p:ℝ) ≠ 0 :=
       (sub_pos.mpr ((div_lt_one pr).mpr (xp p hp).2)).ne'
-    exact frac.trans_eq (by field_simp [pr.ne',gap.ne',difference]; ring)
+    exact frac.trans_eq (by field_simp [pr.ne',gap.ne',difference])
 
 private theorem adaptive_smooth_price_from_moment (M U : ℕ) (A : Finset ℕ)
     (z : ℕ → ℝ) (θ K : ℝ) (mp : 0<M) (tp : 0<θ)
@@ -391,7 +395,7 @@ private theorem adaptive_cutoff_log (M : ℕ) (A : Finset ℕ)
   have ur : (0:ℝ)<U := Nat.cast_pos.mpr u1
   have upper : (U:ℝ) ≤ exp V := Nat.floor_le (exp_pos V).le
   have twice : exp V ≤ 2*(U:ℝ) := by
-    have one : (1:ℝ)≤U := Nat.cast_le.mpr u1
+    have one : (1:ℝ)≤U := by exact_mod_cast u1
     have round := Nat.lt_floor_add_one (exp V)
     change exp V < (U:ℝ)+1 at round
     linarith only [one,round]
@@ -429,12 +433,14 @@ theorem capped_actual_adaptive_rankin_branches :
     (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
   filter_upwards [eventually_ge_atTop (2:ℕ),dt.eventually_ge_atTop 20,growth]
     with M hm hd euler
-  intro A z src price L D B V U Q
+  intro A z src price L D B U Q
+  let V := cappedAdaptiveV M A
+  change 20 ≤ log (log (M:ℝ)) at hd
   have mp : 0<M := by omega
   have mr : (0:ℝ)<M := Nat.cast_pos.mpr mp
   have lp : 0<L := log_pos (by exact_mod_cast (show 1<M by omega))
   have db : D ≤ B := le_max_right _ _
-  have bp : 0<B := (by change 0<D; linarith only [hd]).trans_le db
+  have bp : 0<B := (show 0<D by change 0 < log (log (M:ℝ)); linarith only [hd]).trans_le db
   have b20 : 20 ≤ B := hd.trans db
   have ell : 0<log B := log_pos (by linarith only [b20])
   have den : 0<B^2*log B := mul_pos (sq_pos_of_pos bp) ell
@@ -454,7 +460,7 @@ theorem capped_actual_adaptive_rankin_branches :
       field_simp [lp.ne',den.ne']
       <;> ring
     rw [exponent] at upper
-    simpa only [exp_sub,exp_neg,div_eq_mul_inv,mul_assoc] using upper
+    simpa only [Q,L,exp_sub,exp_neg,div_eq_mul_inv,mul_assoc] using upper
   · intro branch
     have veq : V=2*D := max_eq_left branch
     have uL : (U:ℝ) ≤ L^2 := by
@@ -467,8 +473,8 @@ theorem capped_actual_adaptive_rankin_branches :
     have size : ((primesTo U).card:ℝ) ≤ L^(2:ℝ) := by
       have sub : primesTo U ⊆ window 0 U := by
         intro p hp
-        exact mem_Ioc.mpr ⟨(mem_filter.mp hp).2.pos,
-          Nat.le_of_lt_succ (mem_range.mp (mem_filter.mp hp).1)⟩
+        have hle : p ≤ U := Nat.le_of_lt_succ (mem_range.mp (mem_filter.mp hp).1)
+        exact mem_Ioc.mpr ⟨(mem_filter.mp hp).2.pos,by simpa only [zero_add] using hle⟩
       have count : ((primesTo U).card:ℝ) ≤ U := by
         exact_mod_cast (card_le_card sub).trans_eq (by simp [window])
       simpa only [rpow_two] using count.trans uL
@@ -582,7 +588,7 @@ theorem capped_actual_adaptive_source_exceptions (ε : ℝ) (ep : 0<ε) :
   have dn : 0≤D := by linarith only [d20]
   have db : D≤B := le_max_right _ _
   have tb : t≤B := le_max_left _ _
-  have bp : 0<B := (by linarith only [d20]).trans_le db
+  have bp : 0<B := (show 0<D by linarith only [d20]).trans_le db
   have cb : C≤B := ((le_max_right _ _).trans hd).trans db
   have ell1 : 1≤log B := (le_log_iff_exp_le bp).mpr (by
     have e : exp (1:ℝ)≤20 := by linarith only [exp_one_lt_d9]
@@ -645,14 +651,14 @@ theorem capped_actual_adaptive_source_exceptions (ε : ℝ) (ep : 0<ε) :
             have ex : exp (-(8/25:ℝ)*L)*exp ((1/100:ℝ)*L) =
                 exp (-(31/100:ℝ)*L) := by rw [← exp_add]; congr 1 <;> ring
             rw [power,mul_assoc ((L/log 2)*(M:ℝ)),ex]
-            simpa only [sub_eq_add_neg] using adaptive_source_normalization
+            simpa only [sub_eq_add_neg, neg_mul] using adaptive_source_normalization
               L (M:ℝ) n t D (-(31/100:ℝ)*L) sourceSize expD
           _ ≤ (n/log 2)*exp (-D) := mul_le_mul_of_nonneg_left
             (exp_le_exp.mpr (by change t≤(3/10:ℝ)*L at range; linarith only [range,loggap]))
             (by positivity)
           _ = _ := by ring
       exact paid.trans (mul_le_mul_of_nonneg_right
-        (mul_le_mul_of_nonneg_right (div_le_div_of_nonneg_right (by positivity) l2.le) np.le)
+        (mul_le_mul_of_nonneg_right (div_le_div_of_nonneg_right (le_add_of_nonneg_left (exp_pos _).le) l2.le) np.le)
         (exp_pos _).le)
   have deleted : A\R ⊆ Q∪H := by
     intro a ha
@@ -692,7 +698,7 @@ theorem capped_actual_adaptive_source_exceptions (ε : ℝ) (ep : 0<ε) :
     have jensen := deleted_load_le_log_moment A (window 0 M) src ne
       (cappedAdaptiveOmega M) (log (3/2)) (exp (C+D/2)) θp
       (by simpa [window,mul_comm] using moment)
-    simp only [window,card_Ioc,Nat.zero_add,Nat.sub_zero] at jensen
+    simp only [window,Nat.card_Ioc,Nat.zero_add,Nat.sub_zero] at jensen
     have logarithm : log (exp (C+D/2)*(M:ℝ)/n)=C+D/2+t := by
       rw [log_div (by positivity) np.ne',log_mul (exp_pos _).ne' mr.ne',log_exp]
       change _ = _+log ((M:ℝ)/n)
@@ -766,6 +772,7 @@ theorem capped_actual_adaptive_scales :
     tendsto_log_atTop.comp tendsto_natCast_atTop_atTop
   filter_upwards [eventually_ge_atTop (2:ℕ),
     (tendsto_log_atTop.comp lt).eventually_ge_atTop 20] with M hm hd
+  change 20 ≤ log (log (M:ℝ)) at hd
   intro A range L D B ell V
   obtain ⟨lp,b20,ell1,bl,ed,vp,upper⟩ := adaptive_basic_scales M A hm hd range
   have bp : 0<B := by linarith only [b20]
@@ -781,9 +788,11 @@ theorem capped_actual_adaptive_scales :
         div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left upper dn) lp.le
       _ = 2*D^2/L+(D/B)*(1/(B*ell)) := by
         field_simp [lp.ne',bp.ne',ellp.ne'] <;> ring
-      _ ≤ 2*D^2/L+1/(B*ell) := add_le_add_left
-        (by simpa only [one_mul] using mul_le_mul_of_nonneg_right
-          ((div_le_one bp).mpr db) (show 0≤1/(B*ell) by positivity)) _
+      _ ≤ 2*D^2/L+1/(B*ell) := by
+        have h := mul_le_mul_of_nonneg_right ((div_le_one bp).mpr db)
+          (show 0≤1/(B*ell) by positivity)
+        rw [one_mul] at h
+        exact add_le_add_left h _
 
 set_option maxHeartbeats 800000 in
 /-- The uniform fixed-power little-o estimate in §3 (4), expressed
@@ -816,11 +825,15 @@ theorem capped_actual_adaptive_log_power_budget (a ε : ℝ) (an : 0≤a) (ep : 
   have db : D≤B := le_max_right _ _
   have baseSmall := hN B (((le_max_right _ _).trans hd).trans db)
   have firstBound : D^(a+2) ≤ (ε/4)*L := by
-    simpa only [Real.norm_eq_abs,abs_of_nonneg (rpow_nonneg dp.le _),
-      rpow_one,abs_of_pos lp] using small
+    change ‖D^(a+2)‖ ≤ (ε/4)*‖L^(1:ℝ)‖ at small
+    have h : |D^(a+2)| ≤ (ε/4)*|L| := by simpa [Real.norm_eq_abs,rpow_one] using small
+    rw [abs_of_pos (show 0<L from lp)] at h
+    exact (le_abs_self _).trans h
   have secondBound : ell^a ≤ (ε/2)*B := by
-    simpa only [Real.norm_eq_abs,abs_of_nonneg (rpow_nonneg ellp.le _),
-      rpow_one,abs_of_pos bp] using baseSmall
+    change ‖ell^a‖ ≤ (ε/2)*‖B^(1:ℝ)‖ at baseSmall
+    have h : |ell^a| ≤ (ε/2)*|B| := by simpa [Real.norm_eq_abs,rpow_one] using baseSmall
+    rw [abs_of_pos bp] at h
+    exact (le_abs_self _).trans h
   have smallFirst : 2*D^(a+2)/L ≤ ε/2 := (div_le_iff₀ lp).mpr
     (by linarith only [firstBound])
   have smallSecond : ell^a/B ≤ ε/2 := (div_le_iff₀ bp).mpr secondBound
@@ -852,6 +865,7 @@ theorem capped_actual_adaptive_fixed_power_budget (a ε : ℝ) (ep : 0<ε) :
     (tendsto_log_atTop.comp lt).eventually_ge_atTop 20,
     capped_actual_adaptive_log_power_budget (max a 0) ε (le_max_right _ _) ep]
     with M hm hd budget
+  change 20 ≤ log (log (M:ℝ)) at hd
   intro A range L D
   obtain ⟨lp,b20,ell1,bl,ed,vp,upper⟩ := adaptive_basic_scales M A hm hd range
   have power := rpow_le_rpow_of_exponent_le ell1 (le_max_left a 0)
@@ -870,6 +884,7 @@ theorem capped_actual_adaptive_V_budget (ε : ℝ) (ep : 0<ε) :
   filter_upwards [eventually_ge_atTop (2:ℕ),
     (tendsto_log_atTop.comp lt).eventually_ge_atTop 20,
     capped_actual_adaptive_log_power_budget 0 ε (by norm_num) ep] with M hm hd budget
+  change 20 ≤ log (log (M:ℝ)) at hd
   intro A range
   obtain ⟨lp,b20,ell1,bl,ed,vp,upper⟩ := adaptive_basic_scales M A hm hd range
   have h := budget A range
@@ -893,6 +908,7 @@ theorem capped_actual_adaptive_V_subpower (δ : ℝ) (dp : 0<δ) (d1 : δ≤1) :
   filter_upwards [eventually_ge_atTop (2:ℕ),
     (tendsto_log_atTop.comp lt).eventually_ge_atTop 20,lt.eventually small]
     with M hm hd bound
+  change 20 ≤ log (log (M:ℝ)) at hd
   intro A range
   let L := log (M:ℝ)
   let D := log L
@@ -906,8 +922,10 @@ theorem capped_actual_adaptive_V_subpower (δ : ℝ) (dp : 0<δ) (d1 : δ≤1) :
   have dn : 0≤D := by linarith only [hd]
   have logBound : 2*D≤L^δ := by
     have b : D≤(1/2:ℝ)*L^δ := by
-      simpa only [Real.norm_eq_abs,abs_of_nonneg dn,
-        abs_of_nonneg (rpow_nonneg lp.le _)] using bound
+      change ‖D‖ ≤ (1/2:ℝ)*‖L^δ‖ at bound
+      have h : |D| ≤ (1/2:ℝ)*|L^δ| := by simpa only [Real.norm_eq_abs] using bound
+      rw [abs_of_nonneg (rpow_nonneg (show 0≤L from lp.le) δ)] at h
+      exact (le_abs_self _).trans h
     linarith only [b]
   rcases le_total (2*D) (L/(B^2*ell)) with branch|branch
   · have eq : V=L/(B^2*ell) := max_eq_right branch
@@ -972,7 +990,7 @@ theorem capped_actual_adaptive_lower_scales (R : ℝ) (r1 : 1≤R) :
           abs_of_nonneg (sq_nonneg (log t)),abs_of_pos tp] using h
       have logs : ell^2≤t/R^2 := by
         rw [eeq]
-        simpa only [one_div,mul_comm,div_eq_mul_inv] using logs0
+        simpa only [one_div,mul_comm,div_eq_mul_inv,mul_one] using logs0
       have b := (le_div_iff₀ (sq_pos_of_pos rp)).mp logs
       nlinarith only [b]
   have ratio : R^2≤t/ell^2 := (le_div_iff₀ (sq_pos_of_pos ellp)).mpr square
@@ -1017,7 +1035,7 @@ theorem capped_actual_adaptive_lower_budgets (ε : ℝ) (ep : 0<ε) :
     exact eq.le.trans inv
   · calc
       ell^2*f ≤ t/f := (le_div_iff₀ fp).mpr (by nlinarith only [square])
-      _ ≤ ε*t := by simpa only [div_eq_mul_inv,one_div,mul_comm] using
+      _ ≤ ε*t := by simpa only [div_eq_mul_inv,one_div,mul_comm,mul_one] using
         mul_le_mul_of_nonneg_right inv tn
 
 /-- The H-star/P-zero separation in (4), with the original real scales.
@@ -1036,6 +1054,7 @@ theorem capped_actual_adaptive_profile_separation (ε : ℝ) (ep : 0<ε) :
     capped_actual_adaptive_lower_scales 1 le_rfl,
     capped_actual_adaptive_log_power_budget 3 (ε/800) (by norm_num) (by positivity)]
     with M hm hd lowerScale small
+  change 20 ≤ log (log (M:ℝ)) at hd
   intro A range lower
   let L := log (M:ℝ)
   let D := log L
@@ -1062,7 +1081,7 @@ theorem capped_actual_adaptive_profile_separation (ε : ℝ) (ep : 0<ε) :
   have budget : ell^3*D*V/L ≤ ε/800 := by
     have h := small A range
     change ell^(3:ℝ)*D*V/L ≤ ε/800 at h
-    rw [rpow_natCast ell 3] at h
+    rw [show (3:ℝ) = ((3:ℕ):ℝ) by norm_num,rpow_natCast] at h
     exact h
   have one : ell^2*f*V/L ≤ ell^3*D*V/L := by
     have first := mul_le_mul_of_nonneg_left fe (sq_nonneg ell)
@@ -1072,7 +1091,7 @@ theorem capped_actual_adaptive_profile_separation (ε : ℝ) (ep : 0<ε) :
   refine ⟨kap,p0,?_⟩
   rw [exactRatio]
   have scaled := mul_le_mul_of_nonneg_left (one.trans budget) (by norm_num : (0:ℝ)≤800)
-  nlinarith only [scaled]
+  convert scaled using 1 <;> ring
 
 /-!
 Stable source checkpoint for the parent CI handoff:

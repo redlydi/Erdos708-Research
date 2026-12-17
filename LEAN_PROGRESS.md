@@ -1,5 +1,22 @@
 # Formal verification checkpoint
 
+## 17 December 2026: aggregate build recovery and the integer upper strip
+
+The CappedActualAdaptive, JointActualLimits, SlowActualFixedGap, and
+SlowActualInverseBanks modules pass individual Lean elaboration after repairs
+to proof scripts, with no change to registered theorem statements. The
+capped, fixed-gap, and inverse-bank estimates are not upgraded on this
+evidence alone.
+
+Section 11 now also checks the scale comparison for the strip
+`2 log log M < t ≤ 2 log log M + C₀`: it lies in the preceding capped
+theorem's upper range and satisfies each fixed lower-scale threshold.
+This is not the predecessor's capped objective bound; its actual bank,
+source-exclusion, and global payment arguments still have to be combined.
+Complete integer synthesis and the original Joint Threshold Duality
+inequality are not claimed. Full CI is required before promoting pending
+entries.
+
 Baseline: PR #2 merged at 1aa9c5f. The 614 source entries in docs/claims.json include 149 status rows, 176 labelled passages and 289 candidate assertions. formal/intake.json points back to each original record. Duplicate links require identical file content and line number. Semantic duplicates, unnamed steps and dependencies across reports still need manual review. Counts of distinct mathematical claims across the corpus remain undetermined.
 
 The historical Window files are byte-identical. Dense708 contains arithmetic endpoint certificates and two general inequalities. The original source files are preserved under archive/sources. Neither collection establishes the asymptotic dense theorem.

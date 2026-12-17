@@ -15533,5 +15533,14 @@
     "statement": "theorem joint_actual_factorial_subsequence (c : ℝ) (cp : 0 < c) (cu : c < 1)\n    (t : ℕ → ℝ) (tp : ∀ n, 0 < t n) (grow : Tendsto t atTop atTop)\n    (w : ℕ → ℕ → ℝ)\n    (wp : ∀ n, ∀ p ∈ jointActualPrimeBand c 1 (t n), 0 ≤ w n p ∧ w n p ≤ 1)\n    (d : ℕ → ℝ) (dp : ∀ n, d n ∈ Set.Icc (0:ℝ) 1) :\n    ∃ (ν : FiniteMeasure (JointActualRectangle c)) (φ : ℕ → ℕ) (d₀ : ℝ),\n      StrictMono φ ∧ d₀ ∈ Set.Icc (0:ℝ) 1 ∧ Tendsto (d ∘ φ) atTop (𝓝 d₀) ∧\n      Tendsto (fun n => jointActualMarkedIntensity c (t (φ n)) (tp (φ n))\n        (w (φ n)) (wp (φ n))) atTop (𝓝 ν) ∧\n      ν.toMeasure.map (fun z : JointActualRectangle c => (z.1:ℝ)) =\n        jointActualLocationIntensity c ∧\n      (∃ κ : ProbabilityTheory.Kernel (Set.Icc c 1) (Set.Icc (0:ℝ) 1),\n        ProbabilityTheory.IsMarkovKernel κ ∧ ν.toMeasure.fst.compProd κ = ν.toMeasure) ∧\n      (∀ j, Tendsto (fun n => jointActualFactorialIntensity c (t (φ n)) (tp (φ n))\n        (w (φ n)) (wp (φ n)) j) atTop (𝓝 (jointActualFactorialLimit c j ν))) ∧\n      Tendsto (fun n => ∑ D ∈ (jointActualPrimeBand c 1 (t (φ n))).powerset.filter\n          (fun D => D.prod id ≤ ⌊exp (t (φ n))⌋₊),\n        maskDelta (fun B => max (B.sum (w (φ n))-d (φ n)-1) 0) D / ((D.prod id:ℕ):ℝ)) atTop\n        (𝓝 (∑ j ∈ range (⌊1/c⌋₊+1),\n          (∫ z, jointActualDeltaPrice c j d₀ z ∂(jointActualFactorialLimit c j ν).toMeasure) /\n            (j.factorial:ℝ)))",
     "dependencies": [],
     "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_actual_integer_upper_strip_scales",
+    "lean_file": "Erdos708/SlowActualIntegerUniform.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§11, upper endpoint of the deficit of the peeled source",
+    "statement": "theorem slow_actual_integer_upper_strip_scales (C₀ R : ℝ) (hr : 1 ≤ R) :\n    ∀ᶠ M : ℕ in atTop, ∀ t : ℝ,\n      2 * log (log (M:ℝ)) < t → t ≤ 2 * log (log (M:ℝ)) + C₀ →\n      t ≤ (3/10:ℝ) * log (M:ℝ) ∧ R^2 * (log (log (log (M:ℝ))))^2 ≤ t",
+    "dependencies": [],
+    "status": "PENDING CI"
   }
 ]

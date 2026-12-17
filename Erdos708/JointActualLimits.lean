@@ -244,8 +244,17 @@ private theorem joint_actual_marked_interval_mass (c t : ℝ) (tp : 0 < t)
     ((isClosed_le continuous_const (continuous_subtype_val.comp continuous_fst)).inter
       (isClosed_le (continuous_subtype_val.comp continuous_fst) continuous_const)).measurableSet
   rw [joint_actual_marked_intensity_apply c t tp w wp _ measurable]
-  change (∑ p : jointActualPrimeBand c 1 t,
-    if a ≤ log (p.val:ℝ)/t ∧ log (p.val:ℝ)/t ≤ b then 1/(p.val:ℝ) else 0) = _
+  trans (∑ p : jointActualPrimeBand c 1 t,
+    if a ≤ log (p.val:ℝ)/t ∧ log (p.val:ℝ)/t ≤ b then 1/(p.val:ℝ) else 0)
+  · apply Finset.sum_congr rfl
+    intro p _
+    by_cases h : a ≤ log (p.val:ℝ)/t ∧ log (p.val:ℝ)/t ≤ b
+    · have h' : jointActualMarkedPoint c t tp w wp p ∈
+          {z : JointActualRectangle c | a ≤ (z.1:ℝ) ∧ (z.1:ℝ) ≤ b} := h
+      rw [if_pos h', if_pos h]
+    · have h' : jointActualMarkedPoint c t tp w wp p ∉
+          {z : JointActualRectangle c | a ≤ (z.1:ℝ) ∧ (z.1:ℝ) ≤ b} := h
+      rw [if_neg h', if_neg h]
   rw [Finset.sum_coe_sort (s := jointActualPrimeBand c 1 t)
     (f := fun p : ℕ => if a ≤ log (p:ℝ)/t ∧ log (p:ℝ)/t ≤ b then 1/(p:ℝ) else 0)]
   have sub : jointActualPrimeBand a b t ⊆ jointActualPrimeBand c 1 t := by
@@ -262,7 +271,7 @@ private theorem joint_actual_marked_interval_mass (c t : ℝ) (tp : 0 < t)
       joint_actual_prime_band_mem]
     tauto
   have sets : (jointActualPrimeBand c 1 t).filter
-      (fun p => a ≤ log (p:ℝ)/t ∧ log (p:ℝ)/t ≤ b) = jointActualPrimeBand a b t := by
+      (fun p : ℕ => a ≤ log (p:ℝ)/t ∧ log (p:ℝ)/t ≤ b) = jointActualPrimeBand a b t := by
     ext p
     constructor
     · intro hp
@@ -413,13 +422,13 @@ theorem joint_actual_marked_limit_projection_eq (c : ℝ) (cp : 0 < c) (cu : c <
     Measure.restrict_restrict measurableSet_Iic]
   by_cases xc : x < c
   · have empty : {z : JointActualRectangle c | (z.1:ℝ) ≤ x} = ∅ := by
-      apply Set.eq_empty_iff_forall_notMem.mpr
-      intro z hz
-      exact (not_le_of_gt xc) (z.1.property.1.trans hz)
+      ext z
+      refine ⟨fun hz => False.elim ((not_le_of_gt xc) (z.1.property.1.trans hz)), ?_⟩
+      simp
     have inter : Set.Iic x ∩ Set.Icc c 1 = ∅ := by
-      apply Set.eq_empty_iff_forall_notMem.mpr
-      intro y hy
-      exact (not_le_of_gt xc) (hy.2.1.trans hy.1)
+      ext y
+      refine ⟨fun hy => False.elim ((not_le_of_gt xc) (hy.2.1.trans hy.1)), ?_⟩
+      simp
     simp only [empty, inter, Measure.restrict_empty, lintegral_zero_measure, measure_empty]
   have cx : c ≤ x := le_of_not_gt xc
   by_cases xu : x ≤ 1

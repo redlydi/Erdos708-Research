@@ -217,7 +217,7 @@ theorem slow_actual_inverse_unsaturated_banks
           long a (bD ab)
         rw [rowEq a ab] at la
         simpa only [mul_one] using la
-      exact (slow_boundary_second_label_quotient M h 1 (q a)
+      exact (slow_boundary_second_label_quotient M h 1 (q a) (Real.exp (200*ell*Real.log (U:ℝ)))
         (data h hh).1 (by decide) (pr _ (qspec _ (mem_image.mpr ⟨a,ab,rfl⟩))).pos
         fit (Real.exp_pos _).le longh).2
     have cn : 0 ≤ core h := by
@@ -231,11 +231,12 @@ theorem slow_actual_inverse_unsaturated_banks
     have paid := slow_unsaturated_boundary_payment B Q ∅ s M h 1 U ell (core h) z Z q
       (data h hh).1 (by decide) hu vl el cn (data h hh).2.2.le
       (fun p pq => (price p (mem_filter.mp (qspec p pq)).1).1)
-      (bD.trans src) assigned cleanQ length (by simp) (by simpa [reciprocalMass] using small)
+      (bD.trans src) assigned cleanQ length (by simp) (by simpa [ε,reciprocalMass] using small)
       (by
         intro b bi
         have bw : b ∈ window s M := by simpa using (mem_filter.mp (mem_filter.mp bi).1).1
-        have bh : b ∈ S (window s M) h := by simpa using bi
+        have bh : b ∈ S (window s M) h := by
+          exact mem_filter.mpr ⟨bw,by simpa only [one_mul,mul_one] using (mem_filter.mp (mem_filter.mp bi).1).2⟩
         have eq := exactProfile (window s M) ipos h hh b bh
         have subQ : Q ⊆ (primesTo M).filter (fun p => U < p) := fun p pq => ps (qspec p pq)
         have low := (slow_actual_profile_load M U b Q z um (ipos b bw) price subQ).1
@@ -251,7 +252,7 @@ theorem slow_actual_inverse_unsaturated_banks
       intro a aT
       rw [exactProfile T (fun a aT => pos a (tsub aT)) h hh a aT]
     rw [source]
-    simpa [S,reciprocalMass] using paid
+    simpa [S,ε,reciprocalMass] using paid
   have sourceSum : (∑ h ∈ F, ∑ a ∈ S T h, charge a) = ∑ a ∈ T, charge a := by
     rw [← sum_biUnion (dis T (fun a aT => pos a (tsub aT))),cover]
   have target : (∑ h ∈ F, ∑ b ∈ S (window s M) h, max (Z b-1) 0) ≤

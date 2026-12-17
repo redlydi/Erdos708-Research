@@ -62,8 +62,8 @@ private theorem fg_light_objective_error (A : Finset ℕ) (s M : ℕ)
     (fun b _ _ => abs_nonneg (Q b-C))
   have identity : objective A (window s M) Z-
       objective A (window s M) (fun b => C+H b) =
-        (∑ a ∈ A, Q a-C)+
-          ∑ b ∈ window s M, max (C+H b-1) 0-max (Z b-1) 0 := by
+        (∑ a ∈ A, (Q a-C))+
+          (∑ b ∈ window s M, (max (C+H b-1) 0-max (Z b-1) 0)) := by
     unfold objective
     simp_rw [split]
     simp only [sum_add_distrib,sum_sub_distrib,sum_const,nsmul_eq_mul]
@@ -138,8 +138,8 @@ private theorem fg_actual_recap (A : Finset ℕ) (s M : ℕ)
   let P := (primesTo M).filter (fun p => β < z p)
   let d := 1-C
   let f := fun p (j : ℕ) => min (z p*(j:ℝ)) 1/d
-  let X := fun b => ∑ p ∈ P, f p (b.factorization p)
-  let Y := fun b => ∑ p ∈ P, min (f p (b.factorization p)) 1
+  let X := fun (b : ℕ) => ∑ p ∈ P, f p (b.factorization p)
+  let Y := fun (b : ℕ) => ∑ p ∈ P, min (f p (b.factorization p)) 1
   let R := fun p (j : ℕ) => max (f p j-1) 0
   have dp : 0 < d := by dsimp only [d]; linarith
   have du : d ≤ 1 := by dsimp only [d]; linarith
@@ -160,7 +160,7 @@ private theorem fg_actual_recap (A : Finset ℕ) (s M : ℕ)
     dsimp only [R]
     simp only [min_def,max_def]
     split_ifs <;> linarith
-  have trans : (∑ a ∈ A, X a-Y a) ≤ ∑ b ∈ window s M, X b-Y b := by
+  have trans : (∑ a ∈ A, (X a-Y a)) ≤ ∑ b ∈ window s M, (X b-Y b) := by
     simp_rw [residual]
     rw [sum_comm (s := A),sum_comm (s := window s M)]
     apply sum_le_sum
@@ -172,8 +172,8 @@ private theorem fg_actual_recap (A : Finset ℕ) (s M : ℕ)
       (whole_window_covers s bounds) (R p) mono
     have zero : R p 0 = 0 := by simp [R,f]
     simpa only [zero,sub_zero] using h
-  have hinge : (∑ b ∈ window s M, max (X b-1) 0-max (Y b-1) 0) =
-      ∑ b ∈ window s M, X b-Y b :=
+  have hinge : (∑ b ∈ window s M, (max (X b-1) 0-max (Y b-1) 0)) =
+      ∑ b ∈ window s M, (X b-Y b) :=
     sum_congr rfl fun b _ => cap_hinge P (fun p => f p (b.factorization p))
       (fun p hp => fn p hp _)
   have capped : objective A (window s M) X ≤ objective A (window s M) Y := by
