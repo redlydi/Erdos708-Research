@@ -1,0 +1,1319 @@
+[
+  {
+    "source": "reports/04-certificates/erdos708-overlap-compensation.md",
+    "blob": "03297306eda219166d365844b2daa0c86e3fdaa2",
+    "format": "Markdown",
+    "line_count": 223,
+    "headings": [
+      {
+        "line": 1,
+        "text": "# Anchored certificates and quadratic overlap compensation"
+      },
+      {
+        "line": 5,
+        "text": "## 1. Setup"
+      },
+      {
+        "line": 11,
+        "text": "## 2. Anchored interpolation"
+      },
+      {
+        "line": 13,
+        "text": "**Theorem 1.** Suppose K is uniform of rank r, or a join of a free simplex and a uniform complex. For every feasible anchor C there is an exact certificate satisfying the additional inequalities"
+      },
+      {
+        "line": 34,
+        "text": "## 3. Exact global gluing with arbitrarily high interface load"
+      },
+      {
+        "line": 36,
+        "text": "**Theorem 2 (common interface, arbitrary incidence).** Let P_j cover P and let C consist of all labels belonging to at least two blocks. Suppose C is feasible and each block admits the anchored certificate (1) with anchor C_j=P_j intersect C. In particular Theorem 1 supplies such certificates for uniform and free-simplex/uniform blocks. Define"
+      },
+      {
+        "line": 48,
+        "text": "**Theorem 3 (junction-tree interface).** Suppose the blocks are vertices of a tree and the blocks containing any given label form a connected subtree. Let S_e be the intersection of the two blocks at edge e. In each block P_j suppose the union C_j of its incident S_e is feasible and its induced complex admits (1) for C_j. Then"
+      },
+      {
+        "line": 63,
+        "text": "## 4. Arbitrary overlap: a quadratic majorant for the compensation tax"
+      },
+      {
+        "line": 75,
+        "text": "**Lemma 4.** On every mask H_C(B)>=U(B intersect C). On each feasible mask B,"
+      },
+      {
+        "line": 86,
+        "text": "## 5. Fractional gluing for arbitrary interacting families"
+      },
+      {
+        "line": 88,
+        "text": "**Theorem 5.** Let P_j be an arbitrary finite ordered family of blocks, each admitting an exact certificate G_j at the normalized prices u_i. Assign fractional participation weights 0<=alpha_j<=1. Let Delta=max(1,max_i sum_{j:i in P_j}alpha_j). For t in (0,1] let the active blocks be those with alpha_j>=t, and put"
+      },
+      {
+        "line": 110,
+        "text": "## 6. Direct canonical robust inequality"
+      },
+      {
+        "line": 153,
+        "text": "## 7. Obstruction to simply using very many tiny blocks"
+      },
+      {
+        "line": 164,
+        "text": "## 8. Cheapest-label deletion and a useful facet sign condition"
+      },
+      {
+        "line": 168,
+        "text": "**Lemma 6.** Suppose G0 is an exact certificate for the deletion at core s, and its coefficients on K0 minus K1 are nonpositive. Suppose the link admits a certificate G1 for the conditional core s+w_i (allow a constant for this conditional polynomial). Then the full complex admits an exact certificate."
+      },
+      {
+        "line": 182,
+        "text": "## 9. Two failed routes to a general proof"
+      },
+      {
+        "line": 184,
+        "text": "### 9.1 Exact interior marginal payment with one spare"
+      },
+      {
+        "line": 192,
+        "text": "### 9.2 Deleting the largest cost label in the source prescription"
+      },
+      {
+        "line": 198,
+        "text": "## 10. Verification and status"
+      }
+    ],
+    "coverage": [
+      {
+        "id": "erdos708-overlap-compensation-1",
+        "location": "§§2–7",
+        "status": "PARTIALLY VERIFIED",
+        "proofs": [
+          "Erdos708.overlap_hinge_union",
+          "Erdos708.overlap_tax_from_union",
+          "Erdos708.anchored_hinge_supermodular",
+          "Erdos708.anchored_ordered_hinges",
+          "Erdos708.anchored_layer_payment",
+          "Erdos708.anchored_fractional_layer_payment",
+          "Erdos708.anchored_fractional_coefficient_bound",
+          "Erdos708.anchored_quadratic_overlap_bound",
+          "Erdos708.anchored_tiny_block_obstruction"
+        ]
+      }
+    ],
+    "registry_entries": [
+      {
+        "id": "Erdos708.overlap_hinge_union",
+        "location": "§3–5, supermodularity of the actual target hinge on overlapping blocks",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.overlap_tax_from_union",
+        "location": "§4 Lemma 4, finite independent thinning tax bound under the unique discarded-suffix event",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.anchored_hinge_supermodular",
+        "location": "§2–3, hinge supermodularity at an arbitrary nonnegative threshold, without a small-overlap hypothesis",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.anchored_ordered_hinges",
+        "location": "§3 Theorem 3 and §5 Theorem 5: ordered block hinge inequality with exact incremental intersections, arbitrary incidence",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.anchored_layer_payment",
+        "location": "§5 Theorem 5 (9)–(10), exact layer-wise upper and lower certificate bounds with arbitrary overlap tax",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.anchored_fractional_layer_payment",
+        "location": "§5 Theorem 5, finite weighted integration over constant layers and exact tax residual",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.anchored_fractional_coefficient_bound",
+        "location": "§5 Theorem 5, monomial coefficient base 6Δ for nonempty monomials from the weighted multiplicity bound",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.anchored_quadratic_overlap_bound",
+        "location": "§6 (15), finite weighted overlap reciprocal mass bound and quadratic small-overlap criterion",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.anchored_tiny_block_obstruction",
+        "location": "§7 (16), small-block obstruction from the cube bound and weighted reciprocal multiplicity",
+        "status": "FORMALLY VERIFIED"
+      }
+    ]
+  },
+  {
+    "source": "reports/04-certificates/erdos708-xor-compensation-and-low-load.md",
+    "blob": "4642afede13acd3d70166cd2e7d3e256f1c38b18",
+    "format": "Markdown",
+    "line_count": 275,
+    "headings": [
+      {
+        "line": 1,
+        "text": "# XOR compensation, a unique critical suffix, and the remaining low-load obstruction"
+      },
+      {
+        "line": 7,
+        "text": "## 1. Definitions and inputs"
+      },
+      {
+        "line": 20,
+        "text": "## 2. Unique critical suffix: an exact refinement of the binary error"
+      },
+      {
+        "line": 22,
+        "text": "**Lemma 1.** On each feasible B, there exists at most one distinguished nonempty even suffix D_*(B) of its cost-ordered list such that"
+      },
+      {
+        "line": 44,
+        "text": "## 3. XOR certificate: exact payment on all overloaded feasible faces"
+      },
+      {
+        "line": 133,
+        "text": "## 4. Robust dual consequence and joint signed compensation"
+      },
+      {
+        "line": 152,
+        "text": "## 5. General joint Bernoulli masks and a canonical no-gain theorem"
+      },
+      {
+        "line": 198,
+        "text": "## 6. Extremal prices and two exact obstructions"
+      },
+      {
+        "line": 217,
+        "text": "## 7. Arithmetic transfer with the signed low-load residual"
+      },
+      {
+        "line": 258,
+        "text": "## 8. Exact checks and status"
+      }
+    ],
+    "coverage": [
+      {
+        "id": "erdos708-xor-compensation-and-low-load-1",
+        "location": "§§2–7",
+        "status": "PARTIALLY VERIFIED",
+        "proofs": [
+          "Erdos708.xor_clipping_obstruction",
+          "Erdos708.systematic_rounding_obstruction",
+          "Erdos708.xor_source_event_bound",
+          "Erdos708.xor_low_load_residual",
+          "Erdos708.xor_core_price_split",
+          "Erdos708.integer_hinge_variance",
+          "Erdos708.critical_suffix_location",
+          "Erdos708.unique_critical_suffix",
+          "Erdos708.critical_suffix_average",
+          "Erdos708.xor_no_selection_exp",
+          "Erdos708.xor_exponential_constants",
+          "Erdos708.xor_exponential_correction",
+          "Erdos708.xor_union_error_exp",
+          "Erdos708.xor_target_from_union",
+          "Erdos708.xor_core_hinges",
+          "Erdos708.finite_centered_quadratic",
+          "Erdos708.covariance_pair_budget",
+          "Erdos708.covariance_reciprocal_no_gain"
+        ]
+      }
+    ],
+    "registry_entries": [
+      {
+        "id": "Erdos708.xor_clipping_obstruction",
+        "location": "§6 clipping obstruction, exact original and clipped values on infeasible target",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.systematic_rounding_obstruction",
+        "location": "§6 systematic rounding obstruction, both scan orders",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.xor_source_event_bound",
+        "location": "§3 source estimate from the two-mask identity and event bounds",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.xor_low_load_residual",
+        "location": "§3 exact signed residual and localization on overloaded faces",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.xor_core_price_split",
+        "location": "§3 core normalization identity for individual prices",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.integer_hinge_variance",
+        "location": "§5 integer-valued variance inequality (11), finite weighted probability law",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.critical_suffix_location",
+        "location": "§2 Lemma 1, every discarded node inside a feasible face is a suffix of that face",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.unique_critical_suffix",
+        "location": "§2 Lemma 1, uniqueness of the first discarded even suffix among all subfaces",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.critical_suffix_average",
+        "location": "§2 equation (2), exact averaging of the unique-suffix indicator for arbitrary finite mask law",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.xor_no_selection_exp",
+        "location": "§3 product-to-exponential bound for the independent mask probabilities",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.xor_exponential_constants",
+        "location": "§3 numerical exponential bounds used in the target minorant",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.xor_exponential_correction",
+        "location": "§3 target correction scalar bound for all variance loads",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.xor_union_error_exp",
+        "location": "§3 bound J1 by 1/e, with the full finite price-vector product",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.xor_target_from_union",
+        "location": "§3 inequality (4), complete finite target bound given the established upper-union sieve inputs",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.xor_core_hinges",
+        "location": "§3 arbitrary-core normalization, target hinge identity, source inequality and overloaded implication",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.finite_centered_quadratic",
+        "location": "§5 (12), positivity of the full weighted covariance quadratic form for a finite mask law",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.covariance_pair_budget",
+        "location": "§5 (12), exact separation of a symmetric covariance sum into diagonal and twice the unordered pairs",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.covariance_reciprocal_no_gain",
+        "location": "§5 (12), full direct reciprocal covariance obstruction for a finite Bernoulli mask distribution, with the original constants",
+        "status": "FORMALLY VERIFIED"
+      }
+    ]
+  },
+  {
+    "source": "reports/05-global/erdos708-decomposition-rigidity.md",
+    "blob": "9049106907a84914de004c90f75b6aa56ae8dd3b",
+    "format": "Markdown",
+    "line_count": 160,
+    "headings": [
+      {
+        "line": 1,
+        "text": "# Stage 4.5: decomposition rigidity, fractional hyperforests and signed cycle compensation"
+      },
+      {
+        "line": 5,
+        "text": "## 1. Notation and scope"
+      },
+      {
+        "line": 16,
+        "text": "## 2. A canonical obstruction to uniform/free-simplex decomposition"
+      },
+      {
+        "line": 34,
+        "text": "**Theorem 1 (restricted decomposition obstruction).** Suppose every block's induced complex is a uniform cardinality complex or a join of a free simplex and a uniform complex. For any families, allowed to depend on h, with uniformly bounded Delta, the unsigned coverage deficit satisfies E_total>=c0 M for an absolute c0>0, for sufficiently small c and sufficiently large M."
+      },
+      {
+        "line": 44,
+        "text": "## 3. Giant-block rigidity for arbitrary fractional incidence"
+      },
+      {
+        "line": 52,
+        "text": "**Theorem 2.** Put bmin=min(a,b)-2m_*>0. Then"
+      },
+      {
+        "line": 73,
+        "text": "### A tree version without the quadratic tax"
+      },
+      {
+        "line": 79,
+        "text": "## 4. Alternative: fractional hyperforest certificates without overlap tax"
+      },
+      {
+        "line": 81,
+        "text": "**Theorem 3.** Suppose a family of certified blocks at normalized prices has weights alpha_j>=0 satisfying the following inequalities for every nonempty subset S of the universe:"
+      },
+      {
+        "line": 109,
+        "text": "## 5. Cycle compensation for arbitrary incidence"
+      },
+      {
+        "line": 114,
+        "text": "**Theorem 4.** For every B,"
+      },
+      {
+        "line": 127,
+        "text": "## 6. A reserve that bypasses the arithmetic obstruction"
+      },
+      {
+        "line": 141,
+        "text": "## 7. What remains and verification"
+      }
+    ],
+    "coverage": [
+      {
+        "id": "erdos708-decomposition-rigidity-1",
+        "location": "§§2–6",
+        "status": "PARTIALLY VERIFIED",
+        "proofs": [
+          "Erdos708.mixed_band_reserve_margin",
+          "Erdos708.hyperforest_pair_capacity",
+          "Erdos708.fractional_hyperforest_hinge",
+          "Erdos708.fractional_hyperforest_iff",
+          "Erdos708.fractional_hyperforest_certificate"
+        ]
+      }
+    ],
+    "registry_entries": [
+      {
+        "id": "Erdos708.mixed_band_reserve_margin",
+        "location": "§6, rational strict reserve margin",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.hyperforest_pair_capacity",
+        "location": "§4 Theorem 3, pair capacity forced by (F)",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.fractional_hyperforest_hinge",
+        "location": "§4 Theorem 3 equation (5), full fractional-price hinge inequality from the binary hyperforest criterion",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.fractional_hyperforest_iff",
+        "location": "§4 Theorem 3, equivalence of the hyperforest criterion and fractional hinge bounds on all masks",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.fractional_hyperforest_certificate",
+        "location": "§4 Theorem 3, global weighted target minorant, feasible source nonnegativity and multiplicity-independent coefficient base",
+        "status": "FORMALLY VERIFIED"
+      }
+    ]
+  },
+  {
+    "source": "reports/05-global/erdos708-exact-budget-signed-envelope.md",
+    "blob": "a036757cb4903924527000f126d3186aa7952b37",
+    "format": "Markdown",
+    "line_count": 194,
+    "headings": [
+      {
+        "line": 1,
+        "text": "# Stage 4.5: exact-budget conditional lifting and signed moment envelopes"
+      },
+      {
+        "line": 5,
+        "text": "## 1. Setup and conventions"
+      },
+      {
+        "line": 15,
+        "text": "## 2. Exact-budget interpolation with a single boundary correction"
+      },
+      {
+        "line": 25,
+        "text": "**Theorem 1 (exact-budget lift).** For every B,"
+      },
+      {
+        "line": 43,
+        "text": "## 3. Uniform arithmetic bound for the boundary"
+      },
+      {
+        "line": 68,
+        "text": "## 4. Aggregate conditional arithmetic decorrelation"
+      },
+      {
+        "line": 72,
+        "text": "**Theorem 2.** For any family of tests H_{h,A} satisfying the coefficient bounds of section 1 (the target inequalities are unnecessary),"
+      },
+      {
+        "line": 89,
+        "text": "## 5. A joint signed envelope, including saturated reserves"
+      },
+      {
+        "line": 131,
+        "text": "## 6. A global inverse bound on every fixed-gap witness"
+      },
+      {
+        "line": 161,
+        "text": "## 7. A real arithmetic obstruction to independent convex order"
+      },
+      {
+        "line": 175,
+        "text": "## 8. Literature, verification and status"
+      }
+    ],
+    "coverage": [
+      {
+        "id": "erdos708-exact-budget-signed-envelope-1",
+        "location": "§2 Theorem 1",
+        "status": "FORMALLY VERIFIED",
+        "proofs": [
+          "Erdos708.exact_budget_boundary",
+          "Erdos708.exact_budget_minorant",
+          "Erdos708.budget_coefficient"
+        ]
+      },
+      {
+        "id": "erdos708-exact-budget-signed-envelope-2",
+        "location": "§§3–7",
+        "status": "PARTIALLY VERIFIED",
+        "proofs": [
+          "Erdos708.independent_convex_order_obstruction"
+        ]
+      }
+    ],
+    "registry_entries": [
+      {
+        "id": "Erdos708.slice_boundary",
+        "location": "§2, fixed external mask",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.exact_budget_boundary",
+        "location": "§2, Theorem 1 (2)",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.budget_coefficient",
+        "location": "§2, Theorem 1 (3)",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.exact_budget_minorant",
+        "location": "§2, Theorem 1, target inequality",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.cheap_mask_bound",
+        "location": "§2, pre-correction coefficient bound",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.independent_convex_order_obstruction",
+        "location": "§7, finite obstruction to independent convex order",
+        "status": "FORMALLY VERIFIED"
+      }
+    ]
+  },
+  {
+    "source": "reports/05-global/erdos708-laminar-dual-conditional-lifting.md",
+    "blob": "322334fd828b98bc6d46d23e5c013a3d2bf7814c",
+    "format": "Markdown",
+    "line_count": 158,
+    "headings": [
+      {
+        "line": 1,
+        "text": "# Stage 4.5: laminar hyperforest duality, signed obstruction and bounded-norm conditional lifting"
+      },
+      {
+        "line": 5,
+        "text": "## 1. Conventions"
+      },
+      {
+        "line": 16,
+        "text": "## 2. Signed optimal fractional hyperforest: laminar duality"
+      },
+      {
+        "line": 25,
+        "text": "**Theorem 1 (laminar signed dual).** There is an optimal dual whose positive support is laminar: any two supported sets are disjoint or nested. This holds for arbitrary finite block families and arbitrary real payoffs v_j."
+      },
+      {
+        "line": 31,
+        "text": "## 3. A reciprocal-weight dual bound: small blocks cannot pay even signed excess"
+      },
+      {
+        "line": 35,
+        "text": "**Theorem 2.** Every fractional hyperforest satisfies"
+      },
+      {
+        "line": 47,
+        "text": "## 4. An arithmetic SIGNED obstruction for uniform/free-simplex blocks"
+      },
+      {
+        "line": 53,
+        "text": "**Lemma 3.** Every block whose induced complex is a uniform cardinality complex or a join of a free simplex and a uniform complex has reciprocal mass <=3b for sufficiently large M (at fixed sufficiently small c)."
+      },
+      {
+        "line": 57,
+        "text": "**Theorem 4.** For the above canonical data, every fractional hyperforest restricted to these structural block classes, even allowing arbitrary exact certificates and no vertex multiplicity bound, has a strictly positive signed residual:"
+      },
+      {
+        "line": 68,
+        "text": "## 5. Bypass by a single artificially truncated uniform complex"
+      },
+      {
+        "line": 82,
+        "text": "## 6. Global alternative: exact conditional inexpensive profiles with uniform coefficient control"
+      },
+      {
+        "line": 99,
+        "text": "**Theorem 5 (bounded-norm conditional lifting).** G has zero constant, is supported on K, has coefficient base C2=max(6,C1), and satisfies G<=U_s on ALL target masks. If |B intersect C|<R then"
+      },
+      {
+        "line": 112,
+        "text": "## 7. Canonical averaged consequence with a single error budget"
+      },
+      {
+        "line": 133,
+        "text": "### An unconditional slice bound"
+      },
+      {
+        "line": 140,
+        "text": "## 8. Verification and limitations"
+      }
+    ],
+    "coverage": [
+      {
+        "id": "erdos708-laminar-dual-conditional-lifting-1",
+        "location": "§§2–7",
+        "status": "PARTIALLY VERIFIED",
+        "proofs": [
+          "Erdos708.laminar_signed_reserve_margin"
+        ]
+      }
+    ],
+    "registry_entries": [
+      {
+        "id": "Erdos708.laminar_signed_reserve_margin",
+        "location": "§4 signed residual margin (4)",
+        "status": "FORMALLY VERIFIED"
+      }
+    ]
+  },
+  {
+    "source": "reports/05-global/erdos708-rooted-half-quadratic-triggers.md",
+    "blob": "16bb6a511e41a10d76430d241780d41ea6550c39",
+    "format": "Markdown",
+    "line_count": 145,
+    "headings": [
+      {
+        "line": 1,
+        "text": "# Stage 4.5: rooted-half quadratic trigger certificates and higher outside moments"
+      },
+      {
+        "line": 5,
+        "text": "## 1. A two-bin cost lemma"
+      },
+      {
+        "line": 9,
+        "text": "**Lemma 1.** Each feasible B partitions into two groups G_1,G_2 such that for every nonempty D subset G_j, with i=max D in the cost order,"
+      },
+      {
+        "line": 17,
+        "text": "## 2. A nonlinear feasible-monomial target minorant"
+      },
+      {
+        "line": 26,
+        "text": "**Theorem 2.** On every mask H<=U; all monomials are feasible, the constant is zero, and coefficients are bounded by 3^k in degree k>=1."
+      },
+      {
+        "line": 39,
+        "text": "## 3. Source majorants and extra-factor reserves"
+      },
+      {
+        "line": 45,
+        "text": "**Theorem 3.** For each trigger choose k(S) to be either 1 or ell(S), and define"
+      },
+      {
+        "line": 61,
+        "text": "## 4. Two sufficient low-load theorems, including arbitrarily small prices"
+      },
+      {
+        "line": 67,
+        "text": "**Corollary 4 (small reciprocal mass).** If all positive prices are >=delta>0 (delete zero prices), R0=ceil(1/delta) suffices because every proper deletion from a minimal D fails a threshold <=1. If"
+      },
+      {
+        "line": 71,
+        "text": "**Corollary 5 (comparable prices, uniform in rank and price floor).** Suppose every positive normalized price is in [a0,2a0] for some a0>0. If"
+      },
+      {
+        "line": 84,
+        "text": "## 5. Conditional exact-budget transfer and the full source slack"
+      },
+      {
+        "line": 103,
+        "text": "## 6. A direct additional necessary arithmetic constraint"
+      },
+      {
+        "line": 119,
+        "text": "## 7. Exact obstruction to deriving the sufficient envelope from (13)-(14)"
+      },
+      {
+        "line": 129,
+        "text": "## 8. Verification and literature"
+      }
+    ],
+    "coverage": [
+      {
+        "id": "erdos708-rooted-half-quadratic-triggers-1",
+        "location": "§1 Lemma 1",
+        "status": "FORMALLY VERIFIED",
+        "proofs": [
+          "Erdos708.rooted_half_partition"
+        ]
+      },
+      {
+        "id": "erdos708-rooted-half-quadratic-triggers-2",
+        "location": "§§2–7",
+        "status": "PARTIALLY VERIFIED",
+        "proofs": [
+          "Erdos708.rooted_quadratic_indicator",
+          "Erdos708.rooted_quadratic_optimum",
+          "Erdos708.rooted_half_union_cost",
+          "Erdos708.rooted_outside_rank",
+          "Erdos708.rooted_scalar_obstruction_margins"
+        ]
+      }
+    ],
+    "registry_entries": [
+      {
+        "id": "Erdos708.rooted_half_partition",
+        "location": "§1, Lemma 1",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.rooted_quadratic_indicator",
+        "location": "§2 scalar quadratic family, exact pointwise optimum and universal indicator majorant",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.rooted_quadratic_optimum",
+        "location": "§2 equation (3), optimum of scalar quadratic on [0,1]",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.rooted_half_union_cost",
+        "location": "§2 half-budget feasibility of all pair intersections",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.rooted_outside_rank",
+        "location": "§3 minimum number of outside labels required by the actual load",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.rooted_scalar_obstruction_margins",
+        "location": "§7 exact scalar margins of the envelope obstruction",
+        "status": "FORMALLY VERIFIED"
+      }
+    ]
+  },
+  {
+    "source": "reports/05-global/erdos708-stage4-higher-order.md",
+    "blob": "a08ea31f8f82ef62a71bc10e87a7990a658afbd8",
+    "format": "Markdown",
+    "line_count": 219,
+    "headings": [
+      {
+        "line": 1,
+        "text": "# Erdős–Surányi №708. Сертификаты на минимальных наборах произвольного порядка"
+      },
+      {
+        "line": 7,
+        "text": "## 1. Основное утверждение на одном условном срезе"
+      },
+      {
+        "line": 27,
+        "text": "**Теорема A.** Для усечённых цен существуют допустимые полиномы $H,V$ и число $T\\ge0$ со свойствами"
+      },
+      {
+        "line": 45,
+        "text": "## 2. Разбиение стоимости и учёт порога источника"
+      },
+      {
+        "line": 81,
+        "text": "## 3. Верхний полином источника всех порядков"
+      },
+      {
+        "line": 97,
+        "text": "## 4. Один знаковый нижний полином на цели"
+      },
+      {
+        "line": 119,
+        "text": "## 5. Совместная оптимизация всех существенных порядков и её двойственная задача"
+      },
+      {
+        "line": 147,
+        "text": "## 6. Условные остатки и прежние смешанные сертификаты"
+      },
+      {
+        "line": 168,
+        "text": "## 7. Проверка на препятствии §7 и предел дальнейшего продолжения"
+      },
+      {
+        "line": 204,
+        "text": "## 8. Проверки и итог этапа"
+      }
+    ],
+    "coverage": [
+      {
+        "id": "erdos708-stage4-higher-order-1",
+        "location": "§§2–7",
+        "status": "PARTIALLY VERIFIED",
+        "proofs": [
+          "Erdos708.two_group_source_hinge"
+        ]
+      }
+    ],
+    "registry_entries": [
+      {
+        "id": "Erdos708.two_group_source_hinge",
+        "location": "§2, equation (5), two-group source hinge bound",
+        "status": "FORMALLY VERIFIED"
+      }
+    ]
+  },
+  {
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "blob": "cfa02106b8aa2290abba34bc8ea6d391b6850979",
+    "format": "Markdown",
+    "line_count": 193,
+    "headings": [
+      {
+        "line": 1,
+        "text": "# Erdős–Surányi №708. Прямое сравнение двух порогов и глобальная двойственная задача"
+      },
+      {
+        "line": 5,
+        "text": "## 1. Какое сравнение требуется"
+      },
+      {
+        "line": 27,
+        "text": "## 2. Арифметическая положительность интерполированного источника"
+      },
+      {
+        "line": 29,
+        "text": "**Лемма 1.** Пусть $p\\ge Z_0\\ge 3$ для всех внешних меток, $\\sum_{p\\in P}1/p\\le K_0$. На $[1,\\lfloor X\\rfloor]$ с равномерным законом рассмотрим настоящую маску делителей из $P$, с законом $\\mu_X$. Для $X\\ge2$ и каждого полинома $G$ с допустимой поддержкой и $|[y_E]G|\\le C^{|E|}$ на непустых мономах"
+      },
+      {
+        "line": 39,
+        "text": "## 3. Прямое сравнение с независимой мерой при произвольных ценах"
+      },
+      {
+        "line": 41,
+        "text": "**Теорема 1.** При фиксированном $0<c<1$, $X\\to\\infty$, $P\\subseteq\\{p:X^c\\le p\\le X\\}$, равномерно по $P$, всем $w_p\\in[0,1]$ и $d\\in[0,1]$,"
+      },
+      {
+        "line": 72,
+        "text": "## 4. Почему совместное построение ещё не даёт целевой минорант"
+      },
+      {
+        "line": 74,
+        "text": "### 4.1. Независимый штраф может превосходить настоящий при допустимом сдвиге"
+      },
+      {
+        "line": 84,
+        "text": "### 4.2. Удаление одной метки по её стоимости тоже теряет целевую оценку"
+      },
+      {
+        "line": 118,
+        "text": "### 4.3. Без арифметической геометрии прямое утверждение о $J_2$ ложно"
+      },
+      {
+        "line": 127,
+        "text": "## 5. Как оставить один глобальный запас и одну общую цену"
+      },
+      {
+        "line": 136,
+        "text": "**Теорема 2 (глобальный критерий).** Обозначим через $V_{a,C}(w)$ максимальное $\\mu_a G$ по допустимым минорантам $(Q_a-1)_+$ с $|[y_D]G|\\le c_{aD}$, где $c_{aD}=C^{|D|}$ для $D\\ne\\varnothing$, а для константы берётся разрешённая конечная граница. Для фиксированного числа $m_*$ и неотрицательных весов $b_i$ ограничим общие цены условием $\\sum_i b_iw_i\\le m_*$, $0\\le w_i\\le1$. При отсутствии этого ограничения положим $b_i=0$, $m_*=0$. Тогда точное значение"
+      },
+      {
+        "line": 163,
+        "text": "## 6. Что требуется для окончательной сборки"
+      },
+      {
+        "line": 184,
+        "text": "### Зависимости и проверка"
+      }
+    ],
+    "coverage": [
+      {
+        "id": "erdos708-stage4-joint-threshold-duality-1",
+        "location": "§2 Lemma 1",
+        "status": "FORMALLY VERIFIED",
+        "proofs": [
+          "Erdos708.arithmetic_moment_transfer",
+          "Erdos708.lower_hinge_transfer_uniform"
+        ]
+      },
+      {
+        "id": "erdos708-stage4-joint-threshold-duality-2",
+        "location": "§3 Theorem 1",
+        "status": "PARTIALLY VERIFIED",
+        "proofs": [
+          "Erdos708.threshold_reserve",
+          "Erdos708.lower_hinge_transfer_uniform",
+          "Erdos708.joint_independent_laplace_product",
+          "Erdos708.joint_independent_exponential_moment",
+          "Erdos708.joint_hinge_exponential_tail"
+        ]
+      },
+      {
+        "id": "erdos708-stage4-joint-threshold-duality-3",
+        "location": "§§4.1–4.2",
+        "status": "PARTIALLY VERIFIED",
+        "proofs": [
+          "Erdos708.deletion_target_obstruction"
+        ]
+      },
+      {
+        "id": "erdos708-stage4-joint-threshold-duality-4",
+        "location": "§4.3",
+        "status": "FORMALLY VERIFIED",
+        "proofs": [
+          "Erdos708.abstract_threshold_obstruction",
+          "Erdos708.abstract_no_positive_extension"
+        ]
+      },
+      {
+        "id": "erdos708-stage4-joint-threshold-duality-5",
+        "location": "§5 Theorem 2",
+        "status": "FORMALLY VERIFIED",
+        "proofs": [
+          "Erdos708.profile_global_minimax"
+        ]
+      },
+      {
+        "id": "erdos708-stage4-joint-threshold-duality-6",
+        "location": "§6 (11)",
+        "status": "OPEN",
+        "proofs": []
+      }
+    ],
+    "registry_entries": [
+      {
+        "id": "Erdos708.threshold_reserve",
+        "location": "(5)",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.deletion_identity",
+        "location": "§4.2, equation (6) and the finite reserve before (6a)",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.deletion_reserve",
+        "location": "§4.2, equation (6) and the finite reserve before (6a)",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.deletion_dominates",
+        "location": "§4.2, equation (6) and the finite reserve before (6a)",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.large_prime_count_log_le",
+        "location": "§2, arithmetic moment transfer",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.subproduct_reciprocal_weight_le",
+        "location": "§2, arithmetic moment transfer",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.feasible_monomial_weight_le",
+        "location": "§2, arithmetic moment transfer",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.arithmetic_moment_transfer",
+        "location": "§2, arithmetic moment transfer",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.mask_interpolation",
+        "location": "§2, arithmetic moment transfer",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.interpolated_moment_transfer",
+        "location": "§2, arithmetic moment transfer",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.lower_hinge_moment_transfer",
+        "location": "§2, arithmetic moment transfer",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.lower_hinge_transfer_uniform",
+        "location": "§2, arithmetic moment transfer",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.finite_quota_duality",
+        "location": "§5, finite global criterion",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.affine_minimax",
+        "location": "§5, finite global criterion",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.mask_moment_pairing",
+        "location": "§5, finite global criterion",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.minorant_moment_duality",
+        "location": "§5, finite global criterion",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.shared_hinge_minimax",
+        "location": "§5, finite global criterion",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.global_minimax_criterion",
+        "location": "§5, finite global criterion",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.minorant_minimum",
+        "location": "§5, finite global criterion",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.extension_minimum",
+        "location": "§5, finite global criterion",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.global_minimax_value",
+        "location": "§5, finite global criterion",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.profile_global_minimax",
+        "location": "§5, finite global criterion",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.abstract_threshold_obstruction",
+        "location": "§4.3, abstract product-moment counterexample",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.abstract_no_positive_extension",
+        "location": "§4.3, abstract product-moment counterexample",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.deletion_target_obstruction",
+        "location": "§4.2, equal-cost deletion polynomial can exceed the target hinge",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.joint_independent_laplace_product",
+        "location": "§3, product of marked independent Laplace transforms before passage to Poisson limit",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.joint_independent_exponential_moment",
+        "location": "§3, uniform exponential moment of independent marked loads, finite Bernoulli product bound",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.joint_hinge_exponential_tail",
+        "location": "§3, uniform integrability of hinge expectations from bounded exponential moments",
+        "status": "FORMALLY VERIFIED"
+      }
+    ]
+  },
+  {
+    "source": "reports/05-global/erdos708-stage4-mixed-certificates.md",
+    "blob": "52d3f1b571a5ec1846a461f885054879f152f08b",
+    "format": "Markdown",
+    "line_count": 264,
+    "headings": [
+      {
+        "line": 1,
+        "text": "# Erdős–Surányi №708. Смешанные знаковые сертификаты и резерв совместимых пар"
+      },
+      {
+        "line": 7,
+        "text": "## 1. Обозначения"
+      },
+      {
+        "line": 13,
+        "text": "### Свойства полиномов объединения"
+      },
+      {
+        "line": 33,
+        "text": "## 2. Смешанный минорант с единичными ценами"
+      },
+      {
+        "line": 47,
+        "text": "**Теорема 1.** Полином (2) удовлетворяет $G\\le U$ для всех целевых масок, включая недопустимые. Его постоянный и линейные коэффициенты равны нулю. Все мономы допустимы. В степени $j\\ge2$ коэффициенты не превосходят $5/4$ по модулю. На любой допустимой маске $B$ выполняется $G\\ge L$ в каждом из следующих случаев."
+      },
+      {
+        "line": 73,
+        "text": "## 3. Две глобальные оценки знакового остатка"
+      },
+      {
+        "line": 91,
+        "text": "**Теорема 2.** На каждой допустимой маске верны обе оценки"
+      },
+      {
+        "line": 121,
+        "text": "## 4. Почти единичные цены и смешанная стоимость округления"
+      },
+      {
+        "line": 131,
+        "text": "**Теорема 3.** Полином $G^*$ — целевой минорант для исходных цен $w$. Он допустимо поддержан, с нулевой константой, нулевыми одиночными коэффициентами и $|[y_E]G^*|\\le3^{|E|}$. Для любого из полиномов $V$ в (3) с ценами $w^+$, на $\\mathcal K$"
+      },
+      {
+        "line": 152,
+        "text": "## 5. Арифметический перенос и использование прежних запасов"
+      },
+      {
+        "line": 186,
+        "text": "### Прямой перенос для внешних простых произвольной геометрии"
+      },
+      {
+        "line": 200,
+        "text": "### Как входят неравенство (3) и запас теоремы 2 предыдущего отчёта"
+      },
+      {
+        "line": 209,
+        "text": "Теорема 2 предыдущего отчёта, включая её запас $M/200$, сохраняется как готовый диапазон исключения. Если базовая конфигурация из той теоремы входит в более широкую нагрузку $Z=Z_0+V$ с $V\\ge0$, то из неё и (7) следует"
+      },
+      {
+        "line": 215,
+        "text": "## 6. Компенсация на препятствии теоремы 3 предыдущего отчёта"
+      },
+      {
+        "line": 219,
+        "text": "**Теорема 4.** В этих данных для всех достаточно больших $M$, всех $I$ и $A$ имеем"
+      },
+      {
+        "line": 238,
+        "text": "## 7. Оставшийся барьер при малом среднем"
+      },
+      {
+        "line": 249,
+        "text": "## 8. Проверки, зависимости и статус"
+      }
+    ],
+    "coverage": [
+      {
+        "id": "erdos708-stage4-mixed-certificates-1",
+        "location": "§§2–7",
+        "status": "PARTIALLY VERIFIED",
+        "proofs": [
+          "Erdos708.mixed_single_unit_reserve",
+          "Erdos708.mixed_reciprocal_reserve"
+        ]
+      }
+    ],
+    "registry_entries": [
+      {
+        "id": "Erdos708.mixed_single_unit_reserve",
+        "location": "§3 (3b), one-unit source reserve after pair correction",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.mixed_reciprocal_reserve",
+        "location": "§3 equation (4), signed mixed reserve under the stated moment bounds",
+        "status": "FORMALLY VERIFIED"
+      }
+    ]
+  },
+  {
+    "source": "reports/05-global/erdos708-stage4-signed-transfer.md",
+    "blob": "9a4506cf3606831d7fb11bd8aeaea0e9203abd27",
+    "format": "Markdown",
+    "line_count": 180,
+    "headings": [
+      {
+        "line": 1,
+        "text": "# Erdős–Surányi №708. Знаковое сравнение на полосе простых и предел глобального вывода"
+      },
+      {
+        "line": 5,
+        "text": "## 1. Объект оценки"
+      },
+      {
+        "line": 18,
+        "text": "## 2. Сертификат для выбранного множества простых"
+      },
+      {
+        "line": 28,
+        "text": "**Лемма 1.** На всём булевом кубе $H^-\\le f\\le H^+$. Ширина интервала равна $\\sum_{|D|=k}(b_D^-+b_D^+)y_D$. Все коэффициенты степени $j\\ge1$ обеих границ по модулю не превосходят $4^j$, независимо от $k$ и числа простых."
+      },
+      {
+        "line": 43,
+        "text": "**Теорема 1.** Для любого $P,k$ и любого сдвига"
+      },
+      {
+        "line": 68,
+        "text": "## 3. Полоса из последнего коммита с добавлением всех крупных простых"
+      },
+      {
+        "line": 70,
+        "text": "**Теорема 2.** Пусть"
+      },
+      {
+        "line": 105,
+        "text": "## 4. Проверка критических переходов"
+      },
+      {
+        "line": 113,
+        "text": "## 5. Почему глобальный вывод остаётся открытым"
+      },
+      {
+        "line": 126,
+        "text": "### Теорема 3. Оптимизации одной проекции по всем порядкам и подмножествам недостаточно"
+      },
+      {
+        "line": 146,
+        "text": "### Связь с условным поднятием"
+      },
+      {
+        "line": 150,
+        "text": "## 6. Статус и источники"
+      }
+    ],
+    "coverage": [
+      {
+        "id": "erdos708-stage4-signed-transfer-1",
+        "location": "§§2–5",
+        "status": "PARTIALLY VERIFIED",
+        "proofs": [
+          "Erdos708.stage4_polynomial_sandwich",
+          "Erdos708.stage4_delta_card_bound",
+          "Erdos708.stage4_top_coefficient_bound",
+          "Erdos708.stage4_coefficient_base",
+          "Erdos708.stage4_hinge_sandwich",
+          "Erdos708.stage4_band_constant_margin",
+          "Erdos708.stage4_projection_obstruction_margin",
+          "Erdos708.signed_source_selection_identity",
+          "Erdos708.signed_one_sided_count_transfer",
+          "Erdos708.signed_band_transfer_finite",
+          "Erdos708.signed_band_hinge_gap",
+          "Erdos708.signed_band_moment_reserve",
+          "Erdos708.signed_band_moment_reserve_unconditional",
+          "Erdos708.stage4_lower_prime_polynomial",
+          "Erdos708.stage4_canonical_width",
+          "Erdos708.stage4_arithmetic_band_transfer",
+          "Erdos708.stage4_aggregate_hinge_reserve"
+        ]
+      }
+    ],
+    "registry_entries": [
+      {
+        "id": "Erdos708.stage4_polynomial_sandwich",
+        "location": "§2 Lemma 1: full finite lower and upper polynomial sandwich, including exact width, for every mask",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.stage4_delta_card_bound",
+        "location": "§2 Lemma 1: exact j*2^(j-1) bound on Möbius coefficients",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.stage4_top_coefficient_bound",
+        "location": "§2 Lemma 1: combined top-order correction coefficient k+k*3^(k-1)",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.stage4_coefficient_base",
+        "location": "§2 Lemma 1: bound C_k<=4^k for all natural k (not a finite check)",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.stage4_hinge_sandwich",
+        "location": "§2 Lemma 1: actual coefficient base for the truncated hinge and both degree-k corrections",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.stage4_band_constant_margin",
+        "location": "§3 and §4: exact order-20 Taylor-tail reserve and the strict 1/200 band margin",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.stage4_projection_obstruction_margin",
+        "location": "§5 Theorem 3: strict positive limiting obstruction to the single-projection optimization",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.signed_source_selection_identity",
+        "location": "§1 identity (1), exact source-selection slack on an arbitrary canonical source subset",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.signed_one_sided_count_transfer",
+        "location": "§2 and §4, signed transfer with unit count errors; only negative monomials can lose mass",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.signed_band_transfer_finite",
+        "location": "§2 Theorem 1 (2), finite unnormalized signed comparison with the actual source-selection slack",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.signed_band_hinge_gap",
+        "location": "§2 (3), exact hinge difference below unit residual and its pointwise signed upper bound",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.signed_band_moment_reserve",
+        "location": "§2 (3), conditional residual lower bound from the weighted Cauchy inequality, with zero-denominator convention",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.signed_band_moment_reserve_unconditional",
+        "location": "§2 Theorem 1 (3), weighted Cauchy–Schwarz reserve with the Cauchy premise derived and zero-denominator convention",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.stage4_lower_prime_polynomial",
+        "location": "§2 Lemma 1 and Theorem 1, actual prime-divisibility interpretation of the lower polynomial",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.stage4_canonical_width",
+        "location": "§2 Theorem 1, exact canonical averaging bound for the polynomial sandwich width",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.stage4_arithmetic_band_transfer",
+        "location": "§2 Theorem 1 (2), unnormalized signed comparison with exact counts on arbitrary shifted intervals",
+        "status": "FORMALLY VERIFIED"
+      },
+      {
+        "id": "Erdos708.stage4_aggregate_hinge_reserve",
+        "location": "§2 Theorem 1 (3), aggregate exact weighted moment reserve for the source hinge comparison",
+        "status": "FORMALLY VERIFIED"
+      }
+    ]
+  }
+]

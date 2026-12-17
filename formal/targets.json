@@ -1,0 +1,701 @@
+[
+  {
+    "id": "finite-cubic-cover",
+    "source": "reports/01-coverings/erdos708-power-level-cover.md",
+    "lines": [
+      23,
+      23
+    ],
+    "original": "При M≥(2n−1)^3 выбираем кратное одного полного модуля, остальные разбиваем описанным способом. Каждому смешанному блоку можно дать свою новую точку: кратных у него ≥2n−1. Блоки из одного атома откладываем. Для любого p и любого j число ещё не покрытых строк на этом уровне не больше числа отложенных атомов с основанием p. Действительно, каждый исходный p-показатель целиком принадлежал одному блоку, а выбранные для размещённых блоков точки различны. По тождеству §1 расход ≤1+2(n−1). Именно сохранение степеней целиком позволяет сделать вывод о H.",
+    "status": "FORMALLY VERIFIED",
+    "verified_components": [
+      "Erdos708.H_le_two_sub_one_of_cube",
+      "Erdos708.tau_le_two_sub_one_of_cube",
+      "Erdos708.signedH_le_two_sub_one_of_cube"
+    ],
+    "required_inputs": [],
+    "commit": "925ac0b4ef2fffb8bc7ae8b39481658544501f4b",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47862429888"
+  },
+  {
+    "id": "large-M",
+    "source": "reports/01-coverings/erdos708-power-level-cover.md",
+    "lines": [
+      7,
+      11
+    ],
+    "original": "Пусть A состоит из n различных натуральных чисел ≥2, M=max A, I — любые M последовательных целых, C_X(q)=#{x∈X:q|x}. Обозначим через H(A,I) наименьшее число точек B⊆I, для которых C_B(p^j)≥C_A(p^j) при всех простых p и всех j≥1. Достаточно проверять степени ≤M. Точка 0 кратна каждому q. Всегда C_I(q)≥⌊M/q⌋≥C_A(q). Отсюда H определено. Доминирование всех уровней влечёт делимость произведений, так что τ≤H.\n\n**Теорема.** Для каждого фиксированного ε>0 есть c=c(ε)>0, для которого при M≥n^{3/2+ε} равномерно по A и сдвигу I выполнено\n$$ H(A,I)\\le 2n+O_\\varepsilon(n^{1-c}). $$\nОграничений на показатели, число простых или их повторение нет. При M≥(2n−1)^3 достаточно 2n−1. Первая оценка асимптотическая; её константа не утверждается равномерной по ε→0.",
+    "source_ids": [
+      "reports/01-coverings/erdos708-power-level-cover.md@9"
+    ],
+    "status": "FORMALLY VERIFIED",
+    "verified_components": [
+      "Erdos708.tau_le_H",
+      "Erdos708.H_deficit_formula",
+      "Erdos708.prime_power_atom_split",
+      "Erdos708.mixed_block_capacity",
+      "Erdos708.greedy_placement",
+      "Erdos708.H_le_two_sub_one_of_cube",
+      "Erdos708.extracted_cofactor_gcd_sum",
+      "Erdos708.incompatible_unitary_requirements",
+      "Erdos708.later_label_gcd_sum",
+      "Erdos708.terminal_label_gcd_sum",
+      "Erdos708.extraction_trace_exists",
+      "Erdos708.exactList_euler_error",
+      "Erdos708.total_overflow_bound",
+      "Erdos708.exactList_collision_bound",
+      "Erdos708.embedding_marginal_card",
+      "Erdos708.exists_le_average_conflicts",
+      "Erdos708.H_le_slot_repair",
+      "Erdos708.extracted_slots_exists",
+      "Erdos708.extracted_slots_own_levels",
+      "Erdos708.H_le_expected_assignment_cost",
+      "Erdos708.sum_collision_ratios_le",
+      "Erdos708.divisor_count_power_bound",
+      "Erdos708.exactList_lower_of_divisor_bound",
+      "Erdos708.trim_exact_lists",
+      "Erdos708.assignment_of_exact_capacity",
+      "Erdos708.trim_mixed_slots",
+      "Erdos708.product_collision_mass",
+      "Erdos708.ordered_gcd_budget",
+      "Erdos708.H_le_exact_list_ratios",
+      "Erdos708.H_le_largeM_finite",
+      "Erdos708.H_le_largeM_parameters",
+      "Erdos708.H_largeM_asymptotic",
+      "Erdos708.signedH_largeM_asymptotic",
+      "Erdos708.signedTau_largeM_asymptotic"
+    ],
+    "required_inputs": [],
+    "lean_theorem": "Erdos708.signedH_largeM_asymptotic",
+    "lean_file": "Erdos708/SignedWindow.lean",
+    "commit": "925ac0b4ef2fffb8bc7ae8b39481658544501f4b",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47862429888"
+  },
+  {
+    "id": "dense",
+    "source": "reports/02-density/erdos708-density-and-shifts.md",
+    "lines": [
+      7,
+      7
+    ],
+    "original": "1. Существует абсолютное c>0: при M≤(2+c)n для всех сдвигов H≤2n для всех достаточно больших n.",
+    "source_ids": [],
+    "status": "FORMALLY VERIFIED",
+    "verified_components": [
+      "Erdos708.whole_window_covers",
+      "Erdos708.H_le_window_length",
+      "Erdos708.weighted_objective_le_tau",
+      "Erdos708.objective_le_capped",
+      "Erdos708.H_le_fractional_level_cover",
+      "Erdos708.H_le_saturation_sum",
+      "Erdos708.prime_power_level_count_le",
+      "Erdos708.H_le_dense_of_reciprocal_gap",
+      "Erdos708.canonical_saturation_second_moment",
+      "Erdos708.saturation_rigidity",
+      "Erdos708.factorial_average_bounds",
+      "Erdos708.saturation_fourth_moment",
+      "Erdos708.saturation_third_control",
+      "Erdos708.saturated_mass_upper",
+      "Erdos708.saturation_tail_bounds",
+      "Erdos708.prime_count_sublinear",
+      "Erdos708.saturation_gap_of_middle_band",
+      "Erdos708.near_saturation_of_band",
+      "Erdos708.strict_dense_of_band",
+      "Erdos708.prime_middle_band",
+      "Erdos708.higher_power_log_bound",
+      "Erdos708.prime_power_middle_band",
+      "Erdos708.strict_dense_extension",
+      "Erdos708.prime_log_tail",
+      "Erdos708.prime_log_estimate"
+    ],
+    "next_goal": null,
+    "required_inputs": [],
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49007003215",
+    "commit": "c90f894ca174e1a933f61382caba81716605bcec",
+    "scope": "Uniform in all nonnegative shifts. The absolute extension constant is existential. A bounded-error weighted prime sum and eight strips replace the asymptotic Mertens input.",
+    "lean_theorems": [
+      "Erdos708.strict_dense_extension"
+    ],
+    "lean_files": [
+      "Erdos708/DenseFactorial.lean",
+      "Erdos708/DenseGap.lean",
+      "Erdos708/DenseMass.lean",
+      "Erdos708/PrimeBand.lean",
+      "Erdos708/PrimeLog.lean"
+    ]
+  },
+  {
+    "id": "polynomial-shifts",
+    "source": "reports/02-density/erdos708-density-and-shifts.md",
+    "lines": [
+      8,
+      8
+    ],
+    "original": "2. Для фиксированных ε>0 и K≥1 при M≥n^{1+ε} и x+M≤M^K равномерно H≤2n+O_{ε,K}(n^{1-η}) с некоторым η>0. То же верно для сдвигов, сравнимых с такими x по модулю НОК(1,…,M), поскольку все условия на уровни периодичны. Абсолютного ограничения на величину самого сдвига в задаче нет.",
+    "source_ids": [],
+    "status": "FORMALLY VERIFIED",
+    "verified_components": [
+      "Erdos708.H_polynomial_shift_asymptotic",
+      "Erdos708.H_polynomial_shift_periodic",
+      "Erdos708.tau_polynomial_shift_periodic"
+    ],
+    "next_goal": null,
+    "required_inputs": [],
+    "lean_theorems": [
+      "Erdos708.H_polynomial_shift_asymptotic",
+      "Erdos708.H_polynomial_shift_periodic",
+      "Erdos708.tau_polynomial_shift_periodic"
+    ],
+    "lean_file": "Erdos708/PolynomialShift.lean",
+    "commit": "addf3989d672cfd600cf0da9450f21b4406c3fb6",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/47865067030"
+  },
+  {
+    "id": "arithmetic-certificates",
+    "source": "reports/02-density/erdos708-residue-certificates.md",
+    "lines": [
+      9,
+      9
+    ],
+    "original": "**Теорема.** Для фиксированных ε>0, D и K пусть M≥n^{1+ε}. Положим L₀=НОК(1,…,M). Предположим, что для сдвига существует ненулевой F∈ℤ[X] степени ≤D с коэффициентами по модулю ≤M^K и F(x)≡0 mod L₀. Тогда H≤2n+O_{ε,D,K}(n^{1−η}) для некоторого η>0, единообразно по A, x и полиному. На x нет верхней границы. Достаточно даже делимости F(x) на НОК дополнительных смешанных меток, определённых ниже. Полином может зависеть от семейства и сдвига.",
+    "source_ids": [
+      "reports/02-density/erdos708-residue-certificates.md@9"
+    ],
+    "status": "FORMALLY VERIFIED",
+    "verified_components": [
+      "Erdos708.H_residue_certificate_asymptotic",
+      "Erdos708.H_residue_certificate_additional",
+      "Erdos708.tau_residue_certificate_asymptotic"
+    ],
+    "next_goal": null,
+    "required_inputs": [],
+    "lean_theorems": [
+      "Erdos708.H_residue_certificate_asymptotic",
+      "Erdos708.H_residue_certificate_additional",
+      "Erdos708.tau_residue_certificate_asymptotic"
+    ],
+    "lean_file": "Erdos708/ResidueAsymptotic.lean",
+    "commit": "0645bffd51846c307479938dee5498b5f548c348",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48967862114"
+  },
+  {
+    "id": "weighted-stability",
+    "source": "reports/02-density/erdos708-residue-certificates.md",
+    "lines": [
+      29,
+      32
+    ],
+    "original": "**Теорема.** Если |A|≤M/2 и m=|A без B|≥1, то для любого B⊆[1,M] и любого положительного I\n$$Q(A)\\le Q(B)+C m\\log(eM/m)$$\nс абсолютным C. В частности при M=Θ(n) произвольные o(n) исключений в исходном семействе стоят o(n) в асимптотической задаче, если известна верхняя оценка для надсемейства остальных строк при той же длине M.\n",
+    "source_ids": [
+      "reports/02-density/erdos708-residue-certificates.md@29"
+    ],
+    "status": "FORMALLY VERIFIED",
+    "verified_components": [
+      "Erdos708.weightedOptimum_stability_of_moment",
+      "Erdos708.price_mean_le_of_half_density",
+      "Erdos708.weighted_load_unshifted_le_shifted",
+      "Erdos708.canonical_valuation_first_moment",
+      "Erdos708.canonical_load_second_moment",
+      "Erdos708.canonical_load_first_moment_lower",
+      "Erdos708.canonical_load_exponential_moment",
+      "Erdos708.weighted_optimum_stability",
+      "Erdos708.weighted_stability_sqrt"
+    ],
+    "next_goal": null,
+    "required_inputs": [],
+    "commit": "d60d9d880d586e3d92fa102d449984ddec046e7f",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/48970297880",
+    "lean_theorems": [
+      "Erdos708.weighted_optimum_stability",
+      "Erdos708.weighted_stability_sqrt"
+    ],
+    "lean_file": "Erdos708/WeightedStabilityProof.lean"
+  },
+  {
+    "id": "anchor-family",
+    "source": "reports/03-transfer/erdos708-anchor-family-transfer.md",
+    "lines": [
+      128,
+      146
+    ],
+    "original": "### Теорема 4 (семейная лемма)\n\nЕсли\n\n$$[d,e]\\le H/U\\quad\\text{для всех }d,e\\in\\mathcal F,\\tag{6}$$\n\nто\n\n$$\\left|\\bigcup_{d\\in\\mathcal F}C_d\\right|\\ge c\\,2^{-R}e^{-\\mu_B}S_1.\\tag{7}$$\n\nВ более общем случае положим\n\n$$E_{\\rm short}=\\sum_{d,e\\in\\mathcal F:[d,e]>H/U}\\left(\\lfloor H/[d,e]\\rfloor+1\\right).$$\n\nТогда без (6) получаем\n\n$$\\left|\\bigcup_{d\\in\\mathcal F}C_d\\right|\\ge \\frac{(1-o(1))S_1}{C 2^R e^{\\mu_B}+E_{\\rm short}/S_1}.\\tag{8}$$\n\nВместо указанной верхней оценки $E_{\\rm short}$ разрешается взять фактическую сумму $|C_d\\cap C_e|$ по коротким парам, если она известна.",
+    "source_ids": [
+      "reports/03-transfer/erdos708-anchor-family-transfer.md@128"
+    ],
+    "status": "FORMALLY VERIFIED",
+    "verified_components": [
+      "Erdos708.family_union_second_moment",
+      "Erdos708.anchor_reciprocal_lcm_sum",
+      "Erdos708.anchor_family_transfer_of_bank_bounds",
+      "Erdos708.anchor_rank_tail",
+      "Erdos708.anchor_omitted_load",
+      "Erdos708.two_block_sieve",
+      "Erdos708.relative_window_sieve",
+      "Erdos708.long_window_sieve",
+      "Erdos708.real_window_sieve",
+      "Erdos708.anchor_sieve_asymptotic",
+      "Erdos708.anchor_single_bank",
+      "Erdos708.anchor_pair_bank_identity",
+      "Erdos708.selberg_window_floor_error",
+      "Erdos708.selberg_square_upper",
+      "Erdos708.anchor_exact_profile_quotient",
+      "Erdos708.selberg_pair_diagonal",
+      "Erdos708.selberg_quadratic_diagonal",
+      "Erdos708.selberg_normalized_diagonal_value",
+      "Erdos708.selberg_mobius_divisor_sum",
+      "Erdos708.selberg_mobius_interval_sum",
+      "Erdos708.selbergG_pos",
+      "Erdos708.selbergWeight_one",
+      "Erdos708.selbergWeight_abs_le",
+      "Erdos708.selbergWeight_inversion",
+      "Erdos708.selberg_explicit_quadratic_value",
+      "Erdos708.selberg_explicit_upper",
+      "Erdos708.selbergG_log_lower",
+      "Erdos708.selberg_uniform_short_window",
+      "Erdos708.prime_reciprocal_loglog_upper",
+      "Erdos708.prime_mertens_product_lower",
+      "Erdos708.selberg_real_short_window",
+      "Erdos708.selberg_short_window_mertens",
+      "Erdos708.anchor_conditional_sifted_tail",
+      "Erdos708.anchor_exact_family_transfer",
+      "Erdos708.anchor_family_floor_transfer",
+      "Erdos708.countLevel_window_error"
+    ],
+    "required_inputs": [],
+    "commit": "856d8c82a58e01db364bf291bd561985fad61f75",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49328414050"
+  },
+  {
+    "id": "slow-density",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "lines": [
+      3,
+      5
+    ],
+    "original": "30 November 2026.\n\n**Result:** the missing near-dense range is covered: a written proof gives the dual coefficient two for t=log(M/n)→infinity with t<=2 log log M, with no lower bound on the rate of divergence. Together with the preceding capped-atom theorem and the independent sparse theorem, this covers every vanishing density (conditional on those preceding proofs). The constant-positive-density problem below the independent dense threshold is not solved. A fixed-gap witness can be reduced to prices bounded away from zero, and it must have a nonnegligible intermediate-prime price mass. The latter reduction uses the size of the alleged gap, not just positivity.",
+    "source_ids": [
+      "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md@5"
+    ],
+    "status": "FORMALLY VERIFIED",
+    "verified_components": [
+      "Erdos708.objective_le_capped",
+      "Erdos708.capped_exponential_moment",
+      "Erdos708.capped_moments",
+      "Erdos708.capped_mean_and_entropy",
+      "Erdos708.slow_short_pair_coprime",
+      "Erdos708.slow_relative_forbidden_bank",
+      "Erdos708.slow_saturated_profile",
+      "Erdos708.slow_ordered_short_intersections",
+      "Erdos708.slow_relative_count_comparison",
+      "Erdos708.slow_saturated_profile_sum",
+      "Erdos708.slow_small_rare_quotient",
+      "Erdos708.slow_prime_interval_reciprocal",
+      "Erdos708.slow_ordered_reciprocal_complements",
+      "Erdos708.slow_entropy_penalty_budget",
+      "Erdos708.slow_root_family_comparison",
+      "Erdos708.slow_relative_sieve_pass",
+      "Erdos708.slow_relative_sieve_iteration",
+      "Erdos708.slow_sieve_relative_contraction",
+      "Erdos708.slow_sieve_floor_budget",
+      "Erdos708.slow_sieve_block_relative_error",
+      "Erdos708.slow_sieve_arithmetic_floor_absorption",
+      "Erdos708.slow_dyadic_log_band_mass",
+      "Erdos708.slow_sieve_actual_window_of_bands",
+      "Erdos708.slow_sieve_integer_window",
+      "Erdos708.slow_sieve_real_window",
+      "Erdos708.slow_sieve_uniform",
+      "Erdos708.slow_sieve_error_half",
+      "Erdos708.slow_sieve_fixed_lower",
+      "Erdos708.slow_profile_window",
+      "Erdos708.slow_profile_transfer",
+      "Erdos708.slow_exact_profile_partition",
+      "Erdos708.slow_retained_profile_counts",
+      "Erdos708.slow_saturated_arithmetic_sum",
+      "Erdos708.slow_sieve_short_upper",
+      "Erdos708.slow_profile_capped_load",
+      "Erdos708.slow_profile_tail",
+      "Erdos708.slow_retained_saturation",
+      "Erdos708.slow_external_square_count",
+      "Erdos708.slow_external_square_price",
+      "Erdos708.slow_smooth_local_mass",
+      "Erdos708.slow_smooth_moment",
+      "Erdos708.slow_large_smooth_count",
+      "Erdos708.slow_large_smooth_price",
+      "Erdos708.slow_ordered_prime_intervals",
+      "Erdos708.slow_ranked_reciprocal_interval",
+      "Erdos708.slow_ordered_quotient_windows",
+      "Erdos708.slow_shifted_factorial_bounds",
+      "Erdos708.slow_small_pool_hinge",
+      "Erdos708.slow_initial_prime_pool",
+      "Erdos708.slow_small_pool_entropy",
+      "Erdos708.slow_rare_regular_split",
+      "Erdos708.slow_cheapest_factors",
+      "Erdos708.slow_pruned_anchor",
+      "Erdos708.slow_strip_factorial_gain",
+      "Erdos708.slow_short_pair_arithmetic",
+      "Erdos708.slow_large_rare_boundary",
+      "Erdos708.slow_no_rare_boundary",
+      "Erdos708.slow_forbidden_bank_transfer",
+      "Erdos708.slow_retained_rounding",
+      "Erdos708.slow_restore_one",
+      "Erdos708.slow_restore_rows",
+      "Erdos708.slow_integer_reduction",
+      "Erdos708.slow_rank_cutoff",
+      "Erdos708.slow_rank_strip_anchor",
+      "Erdos708.slow_significant_prime_pools",
+      "Erdos708.slow_integer_obstruction",
+      "Erdos708.slow_two_rank_strips",
+      "Erdos708.slow_second_maximum_replacements",
+      "Erdos708.slow_second_maximum_banks",
+      "Erdos708.slow_regular_second_maximum",
+      "Erdos708.slow_eventual_parameter_budgets",
+      "Erdos708.slow_eventual_parameter_limits",
+      "Erdos708.slow_eventual_regular_second_maximum",
+      "Erdos708.slow_anchor_actual_multiplicity",
+      "Erdos708.slow_anchor_actual_moments",
+      "Erdos708.slow_rank_strip_reserved_anchor",
+      "Erdos708.slow_anchor_strip_expansion",
+      "Erdos708.slow_anchor_strip_payment",
+      "Erdos708.slow_two_rank_price_sums",
+      "Erdos708.slow_rank_strip_actual_anchor",
+      "Erdos708.slow_rare_seeded_anchor",
+      "Erdos708.slow_rare_actual_multiplicity",
+      "Erdos708.slow_actual_rank_strip_count",
+      "Erdos708.slow_low_rank_marked_weight",
+      "Erdos708.slow_low_rank_marked_count",
+      "Erdos708.slow_actual_ordered_short_banks",
+      "Erdos708.slow_rare_anchor_expansion",
+      "Erdos708.slow_rare_anchor_payment",
+      "Erdos708.slow_unsaturated_boundary_payment",
+      "Erdos708.slow_boundary_label_payment",
+      "Erdos708.slow_large_rare_increment_payment",
+      "Erdos708.slow_expanded_saturated_boundary_payment",
+      "Erdos708.slow_actual_low_rank_cofactor_count",
+      "Erdos708.slow_low_rank_bank_moments",
+      "Erdos708.slow_first_rare_profile_partition",
+      "Erdos708.slow_low_rank_actual_expansion",
+      "Erdos708.slow_boundary_three_resource_assembly",
+      "Erdos708.slow_actual_profile_boundary_payment",
+      "Erdos708.slow_eventual_weighted_rare_errors",
+      "Erdos708.slow_eventual_log_square_error",
+      "Erdos708.slow_actual_prime_pool_masses",
+      "Erdos708.slow_boundary_source_class_card",
+      "Erdos708.slow_boundary_sum_exact_profiles",
+      "Erdos708.slow_density_restore_boundary",
+      "Erdos708.slow_boundary_actual_forbidden_geometry",
+      "Erdos708.slow_actual_profile_boundary_partition",
+      "Erdos708.slow_ordered_dual_limit",
+      "Erdos708.slow_boundary_second_label_quotient",
+      "Erdos708.slow_boundary_label_bank_geometry",
+      "Erdos708.slow_boundary_profile_threshold",
+      "Erdos708.slow_actual_profile_boundary_from_labels",
+      "Erdos708.slow_eventual_boundary_cutoff_scales",
+      "Erdos708.slow_low_rank_actual_payment",
+      "Erdos708.slow_low_rank_quotient_scales",
+      "Erdos708.slow_low_rank_integer_cutoffs",
+      "Erdos708.slow_actual_rare_source_count",
+      "Erdos708.slow_low_rank_cube_quotient",
+      "Erdos708.slow_low_rank_error_envelope",
+      "Erdos708.slow_eventual_low_rank_error",
+      "Erdos708.slow_eventual_rare_boundary_error",
+      "Erdos708.slow_regular_second_label_selection",
+      "Erdos708.slow_regular_load_with_reserved_prime",
+      "Erdos708.slow_saturated_label_selection",
+      "Erdos708.slow_bounded_anchor_selection",
+      "Erdos708.slow_low_rank_source_anchor",
+      "Erdos708.slow_actual_low_rank_source_count",
+      "Erdos708.slow_integer_of_capped_extended_range",
+      "Erdos708.slow_boundary_actual_second_label",
+      "Erdos708.slow_boundary_actual_large_label",
+      "Erdos708.slow_actual_small_no_rare_boundary_payment",
+      "Erdos708.slow_actual_large_rare_label",
+      "Erdos708.slowActualProfile_spec",
+      "Erdos708.slow_actual_profile_load",
+      "Erdos708.slow_actual_low_rank_full_price_reserve",
+      "Erdos708.slow_eventual_actual_low_rank_full_price_reserve",
+      "Erdos708.slow_eventual_actual_rare_full_price_exclusion",
+      "Erdos708.slow_actual_large_rare_increment_payment",
+      "Erdos708.slow_actual_source_retention",
+      "Erdos708.slow_actual_saturated_source_payment",
+      "Erdos708.slow_regular_second_maximum_with_cutoff",
+      "Erdos708.slow_eventual_actual_prime_pools",
+      "Erdos708.slow_actual_retained_external_data",
+      "Erdos708.slow_actual_capped_rank_strip",
+      "Erdos708.slow_actual_dyadic_rank_price",
+      "Erdos708.slow_eventual_actual_source_cutoff",
+      "Erdos708.slow_actual_unsaturated_penalty_budget",
+      "Erdos708.slow_eventual_actual_total_rank_price",
+      "Erdos708.slow_eventual_actual_significant_rank_price",
+      "Erdos708.slow_eventual_actual_unsaturated_budget",
+      "Erdos708.slow_actual_external_profile_dvd",
+      "Erdos708.slow_actual_significant_load_approximation",
+      "Erdos708.slow_actual_rare_survivor_geometry",
+      "Erdos708.slow_eventual_actual_retained_long_scale",
+      "Erdos708.slow_eventual_actual_source_retention",
+      "Erdos708.slow_eventual_actual_retained_overloads",
+      "Erdos708.slow_actual_profile_rare_cutoff",
+      "Erdos708.slow_actual_exact_profile_boundary_payment",
+      "Erdos708.slow_actual_global_overload_payment",
+      "Erdos708.slow_actual_overload_to_all_unsaturated_payment",
+      "Erdos708.slow_actual_global_boundary_restoration",
+      "Erdos708.slow_eventual_actual_fixed_margin",
+      "Erdos708.slow_eventual_actual_capped_dual",
+      "Erdos708.slow_eventual_actual_capped_dual_t",
+      "Erdos708.slow_eventual_actual_uncapped_dual",
+      "Erdos708.slow_actual_inverse_residual_mass",
+      "Erdos708.slow_fixed_c_cutoff_level",
+      "Erdos708.slow_fixed_c_exact_profile_quotient",
+      "Erdos708.slow_fixed_c_level_square",
+      "Erdos708.slow_fixed_c_quotient_divisor_remainder",
+      "Erdos708.slow_fixed_c_quotient_level_remainder",
+      "Erdos708.slow_actual_near_dense_integer_cover",
+      "Erdos708.capped_actual_adaptive_upper_dual",
+      "Erdos708.slow_eventual_actual_diffuse_light",
+      "Erdos708.slow_eventual_actual_price_floor",
+      "Erdos708.slow_fixed_c_inverse_comparison_eventual_error",
+      "Erdos708.slow_fixed_c_fixed_gap_necessary"
+    ],
+    "next_goal": "Original near-dense dual (1), uniform integer consequence in §11, and separate fixed-gap reductions checked. The wider all-vanishing synthesis still uses the independent sparse theorem; no claim about the positive-density residual.",
+    "required_inputs": [],
+    "commit": "518b770395d6d5d23b6668bf46d184cc8ff0ae4d",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49987196868",
+    "scope": "Full Lean CI #1177 checks the exact original finite-price uncapped assertion (1) and the uniform near-dense integer consequence. The independent lower bounds on size and deficit impose no extra rate requirement: along the stated range, the cardinality tends to infinity. The completed capped adaptive predecessor supplies the original upper-strip application. The fixed-gap source reductions in §§9–10 are checked, not an elimination of the positive-density residual. The independent sparse theorem is not claimed to be formally verified here."
+  },
+  {
+    "id": "arithmetic-moment-transfer",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "lines": [
+      29,
+      35
+    ],
+    "original": "**Лемма 1.** Пусть $p\\ge Z_0\\ge 3$ для всех внешних меток, $\\sum_{p\\in P}1/p\\le K_0$. На $[1,\\lfloor X\\rfloor]$ с равномерным законом рассмотрим настоящую маску делителей из $P$, с законом $\\mu_X$. Для $X\\ge2$ и каждого полинома $G$ с допустимой поддержкой и $|[y_E]G|\\le C^{|E|}$ на непустых мономах\n$$\n |\\mathcal R(G)-\\mu_X G|\\ll C e^{CK_0}/\\log Z_0. \\tag{2}\n$$\nКонстанта абсолютная для $C\\ge1$. В частности $\\mathcal R(J_2)=\\mu_X L+o(1)$ равномерно, в том числе при изменении остаточного бюджета.\n\n**Доказательство.** Для $n=\\lfloor X\\rfloor$ модуль разности на одном мономе не выше $1/n$. В каждом непустом допустимом произведении отметим наибольший простой и назовём произведение остальных $e$. При непустом выборе отмеченного простого $n/e\\ge Z_0$. Оценка Чебышёва даёт $\\pi_{\\rm primes}(n/e)\\ll n/(e\\log Z_0)$. Суммирование весов по $e$ стоит не более $\\prod_{p\\in P}(1+C/p)\\le e^{CK_0}$, а отмеченный простой даёт множитель $C$. Константный моном переносится точно. На каноническом интервале каждая маска допустима, поэтому $J_2=L$ там поточечно. Это также работает, когда у среза нет внешних меток. $\\square$",
+    "source_ids": [
+      "reports/05-global/erdos708-stage4-joint-threshold-duality.md@29"
+    ],
+    "status": "FORMALLY VERIFIED",
+    "verified_components": [
+      "Erdos708.large_prime_count_log_le",
+      "Erdos708.subproduct_reciprocal_weight_le",
+      "Erdos708.feasible_monomial_weight_le",
+      "Erdos708.arithmetic_moment_transfer",
+      "Erdos708.mask_interpolation",
+      "Erdos708.interpolated_moment_transfer",
+      "Erdos708.lower_hinge_moment_transfer",
+      "Erdos708.lower_hinge_transfer_uniform"
+    ],
+    "next_goal": null,
+    "required_inputs": [],
+    "commit": "3437ea6a9acc76c03f1944e7b65b70ff16eda2f5",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49003377035",
+    "lean_theorems": [
+      "Erdos708.arithmetic_moment_transfer",
+      "Erdos708.lower_hinge_transfer_uniform"
+    ],
+    "lean_files": [
+      "Erdos708/ArithmeticMoments.lean",
+      "Erdos708/Interpolation.lean"
+    ],
+    "scope": "Lemma 1, lines 29–35. Use N = floor X and integer prime cutoff ceil Z₀. The separate signed-measure corollary is outside this target."
+  },
+  {
+    "id": "joint-threshold",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "lines": [
+      41,
+      45
+    ],
+    "original": "**Теорема 1.** При фиксированном $0<c<1$, $X\\to\\infty$, $P\\subseteq\\{p:X^c\\le p\\le X\\}$, равномерно по $P$, всем $w_p\\in[0,1]$ и $d\\in[0,1]$,\n$$\n \\boxed{\\mathcal R(J_2)\\le \\pi U+o_c(1).} \\tag{3}\n$$\nНикакого условия малости средней нагрузки или обратной массы здесь нет. В пределе разность имеет представление как ожидание одной неотрицательной функции. Условие фиксированного $c$ относится к внутреннему порядку предельного перехода, а не к абсолютной норме сертификатов. Правая часть (3) — интеграл настоящего шарнира; существование допустимого полинома с этим интегралом было бы дополнительным утверждением.",
+    "source_ids": [
+      "reports/05-global/erdos708-stage4-joint-threshold-duality.md@41"
+    ],
+    "status": "FORMALLY VERIFIED",
+    "verified_components": [
+      "Erdos708.threshold_reserve",
+      "Erdos708.lower_hinge_transfer_uniform",
+      "Erdos708.joint_independent_laplace_product",
+      "Erdos708.joint_independent_exponential_moment",
+      "Erdos708.joint_hinge_exponential_tail",
+      "Erdos708.joint_independent_laplace_limit",
+      "Erdos708.joint_actual_prime_band_mem",
+      "Erdos708.joint_actual_prime_band_endpoint",
+      "Erdos708.joint_actual_prime_band_mass_limit",
+      "Erdos708.joint_actual_eventual_mass_bound",
+      "Erdos708.joint_actual_reciprocal_cutoff",
+      "Erdos708.joint_actual_reciprocal_square_limit",
+      "Erdos708.joint_actual_independent_laplace_limit",
+      "Erdos708.joint_actual_lower_hinge_transfer",
+      "Erdos708.joint_actual_bernoulli_probability",
+      "Erdos708.joint_actual_independent_exponential_bound",
+      "Erdos708.joint_actual_independent_hinge_tail",
+      "Erdos708.joint_actual_independent_threshold_lipschitz",
+      "Erdos708.joint_actual_delta_threshold_lipschitz",
+      "Erdos708.joint_actual_log_feasible",
+      "Erdos708.joint_actual_feasible_rank",
+      "Erdos708.joint_actual_inverse_by_rank",
+      "Erdos708.joint_actual_bernoulli_active_projection",
+      "Erdos708.joint_actual_zero_mark_load",
+      "Erdos708.joint_actual_zero_mark_independent_hinge",
+      "Erdos708.joint_actual_zero_mark_delta",
+      "Erdos708.joint_actual_zero_mark_inverse_hinge",
+      "Erdos708.joint_threshold_duality_source",
+      "Erdos708.joint_threshold_duality_limit_loss",
+      "Erdos708.joint_actual_spacing_coupling",
+      "Erdos708.joint_threshold_duality",
+      "Erdos708.joint_abt_canonical_factorial_moment"
+    ],
+    "next_goal": null,
+    "required_inputs": [],
+    "commit": "b1a5b563ea0e04c440aa356040df16b3d0b48605",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49996818817",
+    "scope": "Full Lean CI #1187 verifies source §3 Theorem 1 without added hypotheses: the original uniform comparison in X and the nonnegative shared-mark limiting loss in (5). The actual planar spacing density, exact y-band Poisson law and iid canonical stick ratios are constructed in Lean. Theorem 2 and the open quantitative assertions are separate.",
+    "lean_theorems": [
+      "Erdos708.joint_threshold_duality_source",
+      "Erdos708.joint_threshold_duality_limit_loss"
+    ],
+    "lean_files": [
+      "Erdos708/JointThresholdFinal.lean"
+    ]
+  },
+  {
+    "id": "global-minimax",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "lines": [
+      136,
+      154
+    ],
+    "original": "**Теорема 2 (глобальный критерий).** Обозначим через $V_{a,C}(w)$ максимальное $\\mu_a G$ по допустимым минорантам $(Q_a-1)_+$ с $|[y_D]G|\\le c_{aD}$, где $c_{aD}=C^{|D|}$ для $D\\ne\\varnothing$, а для константы берётся разрешённая конечная граница. Для фиксированного числа $m_*$ и неотрицательных весов $b_i$ ограничим общие цены условием $\\sum_i b_iw_i\\le m_*$, $0\\le w_i\\le1$. При отсутствии этого ограничения положим $b_i=0$, $m_*=0$. Тогда точное значение\n$$\n \\sup_w\\left[\\sum_a s_a(Q_a-2)-\\sum_a V_{a,C}(w)\\right] \\tag{8}\n$$\nравно следующей величине:\n$$\n \\sup_{\\nu_a\\ge0}\\left\\{\n -P_C(\\nu)+\\sum_a(t_a-2)|s_a|+\n \\min_{0\\le q_a\\le\\nu_a,\\ \\lambda\\ge0}\n \\left[\n \\sum_a(1-t_a)|q_a|+\\lambda m_*\n +\\sum_i\\left(\\sum_a(s_{ai}-q_{ai})-\\lambda b_i\\right)_+\n \\right]\\right\\}. \\tag{9}\n$$\nЗдесь $\\nu_a$ — любая конечная неотрицательная мера на всех целевых масках соответствующих совместимых меток, $q_a$ — её подмера, $q_{ai}$ — её одиночный момент. Через $m_\\rho(D)$ обозначим включающий момент меры $\\rho$; положим\n$$\n P_C(\\nu)=\\sum_{a,D\\text{ допустимо}} c_{aD}|m_{\\nu_a}(D)-m_{\\mu_a}(D)|.\n$$\nПустой моном учитывает полную массу; при фиксированной нулевой константе его множитель равен нулю.",
+    "source_ids": [
+      "reports/05-global/erdos708-stage4-joint-threshold-duality.md@136"
+    ],
+    "status": "FORMALLY VERIFIED",
+    "verified_components": [
+      "Erdos708.finite_quota_duality",
+      "Erdos708.affine_minimax",
+      "Erdos708.mask_moment_pairing",
+      "Erdos708.minorant_moment_duality",
+      "Erdos708.shared_hinge_minimax",
+      "Erdos708.global_minimax_criterion",
+      "Erdos708.minorant_minimum",
+      "Erdos708.extension_minimum",
+      "Erdos708.global_minimax_value",
+      "Erdos708.profile_global_minimax"
+    ],
+    "next_goal": null,
+    "required_inputs": [],
+    "commit": "c90f894ca174e1a933f61382caba81716605bcec",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49007003215",
+    "scope": "Finite profiles with shared label prices, nonnegative coefficient bounds and nonnegative budget. A negative budget would make the price set empty. The unconstrained case uses zero weights and zero budget.",
+    "lean_theorems": [
+      "Erdos708.global_minimax_value",
+      "Erdos708.profile_global_minimax"
+    ],
+    "lean_files": [
+      "Erdos708/FiniteQuota.lean",
+      "Erdos708/GlobalCriterion.lean",
+      "Erdos708/Minimax.lean",
+      "Erdos708/MomentDuality.lean",
+      "Erdos708/ProfileCriterion.lean"
+    ]
+  },
+  {
+    "id": "inequality-11",
+    "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
+    "lines": [
+      169,
+      173
+    ],
+    "original": "В этой формуле $J_2$ — полином настоящего исходного шарнира; замена канонического ожидания и целевой оптимизации на обратный функционал обоснована равномерностью по всей коробке. Для насыщенных срезов остаётся отдельный знаковый остаток $R_{\\rm sat}\\le0$ при линейном сертификате на совместимых метках. Вне срезов используются ровно те оценки отброшенных строк, которые входят в исходный перенос. Достаточное глобальное утверждение в этих обозначениях равно\n$$\n \\sum_{a\\,\\rm unsat}\\theta_h\\pi_C(A')D_{a,C}\n \\le S_A-R_{\\rm sat}+\\sum_{a\\,\\rm unsat}\\theta_h\\pi_C(A')B_a+o(n). \\tag{11}\n$$",
+    "source_ids": [],
+    "status": "OPEN",
+    "verified_components": [],
+    "next_goal": "No universal bound for the cost of the worst moment extensions is supplied.",
+    "required_inputs": [
+      "joint-threshold",
+      "global-minimax"
+    ]
+  },
+  {
+    "id": "universal-coefficient-two",
+    "source": "README.md",
+    "status": "OPEN",
+    "lean_definition": "Erdos708.UniversalCoefficientTwo",
+    "next_goal": "Open research objective; the definition has no proof.",
+    "required_inputs": [
+      "slow-density",
+      "positive-density uniform estimate"
+    ]
+  },
+  {
+    "id": "product-lp-duality",
+    "source": "reports/02-density/erdos708-density-and-shifts.md",
+    "lines": [
+      30,
+      30
+    ],
+    "original": "Для проверки исходной LP-редукции положим D_p=Σ_A v_p(a). Минимизируем Σ y_b+Σ z_p при 0≤y_b≤1, z_p≥0 и Σ v_p(b)y_b+z_p≥D_p. Максимум двойственной задачи после исключения множителей верхних границ равен Q=max_{0≤w≤1}[Σw_pD_p−Σ_b(Σ_p w_p v_p(b)−1)_+]. Целое покрытие допустимо, поэтому Q≤τ. В вершине ≤s дробных y (тот же аргумент по столбцам при фиксированных z), округляем их вверх. По каждому p остаётся целый дефицит ≤z_p. Пока показатель недостаточен, есть ещё не выбранное кратное p, так как C_I(q)≥C_A(q) на всех уровнях. Исправления стоят ≤Σz_p. Это даёт τ≤Q+s, но для теоремы 1 использовано более сильное округление непосредственно по уровням.",
+    "source_ids": [],
+    "required_inputs": [],
+    "verified_components": [
+      "Erdos708.weighted_objective_le_tau",
+      "Erdos708.weightedOptimum_le_tau",
+      "Erdos708.sparse_box_solution",
+      "Erdos708.round_nonnegative_box",
+      "Erdos708.affine_minimax",
+      "Erdos708.product_lp_duality",
+      "Erdos708.tau_le_valuation_repair",
+      "Erdos708.product_lp_sandwich"
+    ],
+    "status": "FORMALLY VERIFIED",
+    "next_goal": null,
+    "commit": "c90f894ca174e1a933f61382caba81716605bcec",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49007003215",
+    "scope": "Both optima are attained. Eliminate each slack by the positive part of the valuation deficit, sparsify and repair.",
+    "lean_theorems": [
+      "Erdos708.product_lp_duality",
+      "Erdos708.product_lp_sandwich"
+    ],
+    "lean_files": [
+      "Erdos708/Minimax.lean",
+      "Erdos708/ProductLP.lean",
+      "Erdos708/ProductRounding.lean"
+    ]
+  },
+  {
+    "id": "overlap",
+    "source": "reports/02-density/erdos708-residue-certificates.md",
+    "lines": [
+      39,
+      39
+    ],
+    "original": "**Следствие с перекрытиями.** Пусть M=Θ(n), n≤M/2. Допустим, все строки A кроме o(n) лежат в B, заданном произвольной булевой формулой от k условий d_i|a на [1,M], причём |B|≤2n+o(n) и 3^k=o(log M). Тогда τ(A,I)≤2n+o(n) при всех сдвигах, без ограничений на d_i и их взаимные НОД. Доказательство: индикатор формулы на {0,1}^k имеет мультилинейное разложение, коэффициент при T по обращению Мёбиуса по модулю ≤2^{|T|}; сумма модулей ≤3^k. Каждое произведение индикаторов есть кратность НОК. Поэтому для F — истинных точек формулы в I — имеем ||F|−|B||≤3^k, а для любого q также |C_F(q)−C_B(q)|≤3^k, присоединив q к НОК. Правило ремонта уровней даёт H(B,I)≤|B|+3^k(1+π(M)). Это |B|+o(n). Теперь применяем теорему устойчивости, Q(B)≤H(B,I) и τ(A,I)≤Q(A)+π(M). В доказательстве нигде не складываются независимо бюджеты перекрывающихся банков.",
+    "source_ids": [
+      "reports/02-density/erdos708-residue-certificates.md@39"
+    ],
+    "required_inputs": [
+      "weighted-stability",
+      "product-lp-duality"
+    ],
+    "verified_components": [
+      "Erdos708.booleanBank_count_discrepancy",
+      "Erdos708.H_le_booleanBank",
+      "Erdos708.weightedOptimum_le_booleanBank",
+      "Erdos708.normalized_deletion_error_tendsto_zero",
+      "Erdos708.weightedOptimum_le_tau",
+      "Erdos708.prime_count_log_bound",
+      "Erdos708.overlap_bound",
+      "Erdos708.overlap_corollary"
+    ],
+    "status": "FORMALLY VERIFIED",
+    "next_goal": null,
+    "commit": "c90f894ca174e1a933f61382caba81716605bcec",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49007003215",
+    "scope": "Uniform in the shift for varying Boolean rules, sublinear omissions and 3^k=o(log M).",
+    "lean_theorems": [
+      "Erdos708.overlap_corollary"
+    ],
+    "lean_files": [
+      "Erdos708/BooleanDivisibility.lean",
+      "Erdos708/Overlap.lean"
+    ]
+  }
+]

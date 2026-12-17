@@ -1,0 +1,54 @@
+name: Lean source-group checks
+on:
+  push:
+    branches: [research/lean-formal-verification]
+    paths:
+      - 'Erdos708/DiagonalMaskLaws.lean'
+      - 'Erdos708/JointArithmeticLimits.lean'
+      - 'Erdos708/FeasibleAssembly.lean'
+      - 'Erdos708/FixedOrderObstruction.lean'
+      - 'Erdos708/OrderedMixed.lean'
+      - 'Erdos708/OrderedParity.lean'
+      - 'Erdos708/PrimePowerBand.lean'
+      - 'Erdos708/UniformProjection.lean'
+      - 'Erdos708/SelbergWeights.lean'
+      - 'Erdos708/AnalyticFiniteInputs.lean'
+      - 'Erdos708/JointCoverConstants.lean'
+      - '.github/workflows/lean-source-groups.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source-group:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        module: [DiagonalMaskLaws, JointArithmeticLimits, FeasibleAssembly, FixedOrderObstruction, OrderedMixed, OrderedParity, PrimePowerBand, UniformProjection, SelbergWeights, AnalyticFiniteInputs, JointCoverConstants]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          use-mathlib-cache: false
+      - name: Fetch module dependencies
+        run: lake exe cache get Mathlib.Data.Nat.Factorization.Basic Mathlib.Algebra.BigOperators.Ring.Finset Mathlib.Data.Real.Basic Mathlib.Tactic.Linarith Mathlib.Data.Nat.Lattice Mathlib.Data.Nat.ModEq Mathlib.Algebra.GCDMonoid.Finset Mathlib.Algebra.GCDMonoid.Nat Mathlib.Combinatorics.Enumerative.InclusionExclusion Mathlib.Data.Fintype.Lattice Mathlib.Tactic.FieldSimp Mathlib.Tactic.Ring Mathlib.NumberTheory.ArithmeticFunction Mathlib.Analysis.SpecialFunctions.Pow.Real Mathlib.Algebra.Polynomial.Roots Mathlib.Data.Int.ModEq Mathlib.Analysis.Convex.Jensen Mathlib.Analysis.Convex.SpecificFunctions.Basic Mathlib.Algebra.Order.BigOperators.Ring.Finset Mathlib.Algebra.GeomSum Mathlib.Analysis.SpecificLimits.Normed Mathlib.Data.Nat.Log Mathlib.Data.Nat.GCD.BigOperators Mathlib.Data.Fin.Tuple.Basic Mathlib.LinearAlgebra.Dimension.Constructions Mathlib.LinearAlgebra.Dimension.Finite Mathlib.Data.Nat.Sqrt Mathlib.NumberTheory.Primorial Mathlib.Algebra.BigOperators.Group.Finset.Powerset Mathlib.Analysis.NormedSpace.HahnBanach.Separation Mathlib.Tactic.LinearCombination Mathlib.Combinatorics.Hall.Finite Mathlib.Analysis.Calculus.Deriv.MeanValue Mathlib.LinearAlgebra.Lagrange Mathlib.Topology.Algebra.Polynomial
+      - name: Build target module
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake build Erdos708.${{ matrix.module }} 2>&1 | tee lean-build.log
+      - name: Audit target kernel and dependency evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 formal/audit_partial.py 2>&1 | tee lean-partial-axioms.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lean-scoped-${{ matrix.module }}
+          path: |
+            lean-build.log
+            lean-partial-axioms.log
+            formal-partial-evidence.json
