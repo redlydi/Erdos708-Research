@@ -16070,7 +16070,14 @@
     "location": "§4 (8): exact valuation banks and short forbidden prime-power losses",
     "statement": "theorem capped_actual_forbidden_short_power (s M k U W p j : ℕ)\n    (kp : 0 < k) (pp : p.Prime) (up : U < p) (cop : k.Coprime (p^j))\n    (hw : 2 ≤ W) (wu : W ≤ U) (len : (W:ℝ) ≤ (M:ℝ)/↑(k*p^j)) :\n    (((cappedActualExactBank s M k U).filter (fun b => p^j ∣ b)).card:ℝ) ≤\n      72*((M:ℝ)/↑(k*p^j))/Real.log W",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "c00298b784a45ff69343bf812fd64457489a9924",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49979578162"
   },
   {
     "id": "Erdos708.capped_prime_power_band_count",
@@ -16079,7 +16086,14 @@
     "location": "§4 (8): exact valuation banks and short forbidden prime-power losses",
     "statement": "theorem capped_prime_power_band_count (Q : Finset (ℕ × ℕ)) (N : ℕ) (n1 : 1 < N)\n    (hQ : ∀ u ∈ Q, u.1.Prime ∧ 0 < u.2 ∧ u.1^u.2 ≤ N) :\n    (Q.card:ℝ) ≤ (6+2*Real.log 4)*(N:ℝ)/Real.log N+(N.sqrt:ℝ)*Nat.log 2 N",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "c00298b784a45ff69343bf812fd64457489a9924",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49979578162"
   },
   {
     "id": "Erdos708.capped_actual_forbidden_dyadic_bucket",
@@ -16088,7 +16102,14 @@
     "location": "§4 (8): exact valuation banks and short forbidden prime-power losses",
     "statement": "theorem capped_actual_forbidden_dyadic_bucket (s M k U i : ℕ) (Q : Finset (ℕ×ℕ))\n    (kp : 0<k) (hu : 2≤U) (ipos : 1 ≤ i)\n    (qdata : ∀ u ∈ Q, u.1.Prime ∧ U<u.1 ∧ 0<u.2 ∧ k.Coprime (u.1^u.2) ∧\n      (2:ℝ)^i ≤ (M:ℝ)/↑(k*(u.1^u.2)) ∧ (M:ℝ)/↑(k*(u.1^u.2)) ≤ (2:ℝ)^(i+1)) :\n    let N := ⌊((M:ℝ)/k)/(2:ℝ)^i⌋₊\n    let W := min U (2^i)\n    1<N →\n    ((Q.biUnion (fun u => (cappedActualExactBank s M k U).filter\n        (fun b => u.1^u.2 ∣ b))).card:ℝ) ≤\n      ((6+2*Real.log 4)*(N:ℝ)/Real.log N+(N.sqrt:ℝ)*Nat.log 2 N)*\n        (72*(2:ℝ)^(i+1)/Real.log W)",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "c00298b784a45ff69343bf812fd64457489a9924",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49979578162"
   },
   {
     "id": "Erdos708.capped_actual_forbidden_dyadic_sum",
@@ -16097,7 +16118,14 @@
     "location": "§4 (8): exact valuation banks and short forbidden prime-power losses",
     "statement": "theorem capped_actual_forbidden_dyadic_sum (s M k U : ℕ) (Q : Finset (ℕ×ℕ))\n    (kp : 0<k) (hu : 2≤U)\n    (qdata : ∀ u ∈ Q, u.1.Prime ∧ U<u.1 ∧ 0<u.2 ∧ k.Coprime (u.1^u.2) ∧\n      (2:ℝ) ≤ (M:ℝ)/↑(k*(u.1^u.2))) :\n    let i := fun u : ℕ×ℕ => Nat.log 2 ⌊(M:ℝ)/↑(k*(u.1^u.2))⌋₊\n    let N := fun i : ℕ => ⌊((M:ℝ)/k)/(2:ℝ)^i⌋₊\n    let W := fun i : ℕ => min U (2^i)\n    ((Q.biUnion (fun u => (cappedActualExactBank s M k U).filter\n        (fun b => u.1^u.2 ∣ b))).card:ℝ) ≤\n      ∑ j ∈ Q.image i, ((6+2*Real.log 4)*(N j:ℝ)/Real.log (N j:ℝ)+\n        ((N j).sqrt:ℝ)*Nat.log 2 (N j))*(72*(2:ℝ)^(j+1)/Real.log (W j:ℝ))",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "c00298b784a45ff69343bf812fd64457489a9924",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49979578162"
   },
   {
     "id": "Erdos708.capped_prime_power_band_count_log",
@@ -16106,7 +16134,14 @@
     "location": "§4 (8): exact valuation banks and short forbidden prime-power losses",
     "statement": "theorem capped_prime_power_band_count_log (Q : Finset (ℕ×ℕ)) (N : ℕ) (n1 : 1<N)\n    (hQ : ∀ u ∈ Q, u.1.Prime ∧ 0 < u.2 ∧ u.1^u.2 ≤ N) :\n    (Q.card:ℝ) ≤ (6+2*Real.log 4+16/Real.log 2)*(N:ℝ)/Real.log N",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "c00298b784a45ff69343bf812fd64457489a9924",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49979578162"
   },
   {
     "id": "Erdos708.capped_short_dyadic_harmonic",
@@ -16115,7 +16150,14 @@
     "location": "§4 (8): exact valuation banks and short forbidden prime-power losses",
     "statement": "theorem capped_short_dyadic_harmonic (U J : ℕ) (hu : 2≤U) :\n    (∑ i ∈ Icc 1 J, 1/Real.log ((min U ((2:ℕ)^i) : ℕ):ℝ)) ≤\n      (1+Real.log (J:ℝ))/Real.log 2+(J:ℝ)/Real.log U",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "c00298b784a45ff69343bf812fd64457489a9924",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49979578162"
   },
   {
     "id": "Erdos708.capped_actual_forbidden_tiny_power",
@@ -16124,7 +16166,14 @@
     "location": "§4 (8): exact valuation banks and short forbidden prime-power losses",
     "statement": "theorem capped_actual_forbidden_tiny_power (s M k U p j : ℕ)\n    (kp : 0<k) (pp : p.Prime) (cop : k.Coprime (p^j))\n    (len : (M:ℝ)/↑(k*p^j) ≤ 2) :\n    ((cappedActualExactBank s M k U).filter (fun b => p^j ∣ b)).card ≤ 3",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "c00298b784a45ff69343bf812fd64457489a9924",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49979578162"
   },
   {
     "id": "Erdos708.capped_actual_forbidden_short_sum",
@@ -16133,7 +16182,14 @@
     "location": "§4 (8): exact valuation banks and short forbidden prime-power losses",
     "statement": "theorem capped_actual_forbidden_short_sum (s M k U J : ℕ) (Q : Finset (ℕ×ℕ))\n    (kp : 0<k) (hu : 2≤U)\n    (qdata : ∀ u ∈ Q, u.1.Prime ∧ U<u.1 ∧ 0<u.2 ∧ k.Coprime (u.1^u.2) ∧\n      (2:ℝ) ≤ (M:ℝ)/↑(k*(u.1^u.2))) :\n    let H := (M:ℝ)/k\n    let i := fun u : ℕ×ℕ => Nat.log 2 ⌊(M:ℝ)/↑(k*(u.1^u.2))⌋₊\n    let N := fun i : ℕ => ⌊H/(2:ℝ)^i⌋₊\n    let P := 6+2*Real.log 4+16/Real.log 2\n    1<H → (∀ u ∈ Q, i u≤J ∧ Real.log H ≤ 4*Real.log (N (i u):ℝ)) →\n    ((Q.biUnion (fun u => (cappedActualExactBank s M k U).filter\n        (fun b => u.1^u.2 ∣ b))).card:ℝ) ≤\n      (576*P*H/Real.log H)*((1+Real.log (J:ℝ))/Real.log 2+(J:ℝ)/Real.log U)",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "c00298b784a45ff69343bf812fd64457489a9924",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49979578162"
   },
   {
     "id": "Erdos708.capped_short_bucket_log_floor",
@@ -16142,7 +16198,14 @@
     "location": "§4 (8): exact valuation banks and short forbidden prime-power losses",
     "statement": "theorem capped_short_bucket_log_floor (H Hstar : ℝ) (i : ℕ)\n    (hH : 16 ≤ H) (hi : (2:ℝ)^i ≤ Hstar) (hs : Hstar ≤ Real.sqrt H) :\n    Real.log H ≤ 4*Real.log (⌊H/(2:ℝ)^i⌋₊:ℕ)",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "c00298b784a45ff69343bf812fd64457489a9924",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49979578162"
   },
   {
     "id": "Erdos708.capped_actual_forbidden_short_banks",
@@ -16151,7 +16214,14 @@
     "location": "§4 (8): exact valuation banks and short forbidden prime-power losses",
     "statement": "theorem capped_actual_forbidden_short_banks (s M k U : ℕ) (Hstar : ℝ) (Q : Finset (ℕ×ℕ))\n    (kp : 0<k) (hu : 2≤U)\n    (qdata : ∀ u ∈ Q, u.1.Prime ∧ U<u.1 ∧ 0<u.2 ∧ k.Coprime (u.1^u.2) ∧\n      1 ≤ (M:ℝ)/↑(k*(u.1^u.2)) ∧ (M:ℝ)/↑(k*(u.1^u.2)) ≤ Hstar) :\n    let H := (M:ℝ)/k\n    let J := Nat.log 2 ⌊Hstar⌋₊\n    let P := 6+2*Real.log 4+16/Real.log 2\n    16≤H → Hstar≤Real.sqrt H →\n    ((Q.biUnion (fun u => (cappedActualExactBank s M k U).filter\n        (fun b => u.1^u.2 ∣ b))).card:ℝ) ≤\n      (12*P*H/Real.log H) +\n        (576*P*H/Real.log H)*((1+Real.log (J:ℝ))/Real.log 2+(J:ℝ)/Real.log U)",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "c00298b784a45ff69343bf812fd64457489a9924",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49979578162"
   },
   {
     "id": "Erdos708.capped_actual_forbidden_bank_lower",
@@ -16160,7 +16230,14 @@
     "location": "§4 (8): exact valuation banks and short forbidden prime-power losses",
     "statement": "theorem capped_actual_forbidden_bank_lower (s M k U : ℕ) (ell Hstar : ℝ)\n    (Q : Finset (ℕ×ℕ)) (kp : 0<k) (hu : 2≤U)\n    (vl : 20≤Real.log (U:ℝ)) (el : 21≤ell)\n    (length : Real.exp (200*ell*Real.log (U:ℝ)) ≤ (M:ℝ)/k)\n    (qdata : ∀ u ∈ Q, u.1.Prime ∧ U<u.1 ∧ 0<u.2 ∧ k.Coprime (u.1^u.2) ∧\n      1 ≤ (M:ℝ)/↑(k*(u.1^u.2):ℕ)) :\n    let H := (M:ℝ)/k\n    let V := ∏ p ∈ primesTo U, (1-1/(p:ℝ))\n    let α := 5*Real.exp (9/10)*Real.exp (-90*ell)\n    let R := k.primeFactors\\primesTo U\n    let C := Real.exp (1+Real.log 4/Real.log 2-Real.log (Real.log 2)+2/Real.log 2)\n    let J := Nat.log 2 ⌊Hstar⌋₊\n    let P := 6+2*Real.log 4+16/Real.log 2\n    let small := 12*P*H/Real.log H+\n      (576*P*H/Real.log H)*((1+Real.log (J:ℝ))/Real.log 2+(J:ℝ)/Real.log U)\n    let B := cappedActualExactBank s M k U\n    let T := B.filter (fun b => ∀ u ∈ Q, ¬u.1^u.2 ∣ b)\n    16≤H → (U:ℝ)≤Hstar → Hstar≤Real.sqrt H →\n    (1-α)*(H*V)-((H+1)*(∑ p ∈ R, 1/(p:ℝ))+(R.card:ℝ))-\n      72*C*(H*V)*(∑ u ∈ Q, 1/((u.1^u.2:ℕ):ℝ))-small ≤ (T.card:ℝ)",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "c00298b784a45ff69343bf812fd64457489a9924",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49979578162"
   },
   {
     "id": "Erdos708.capped_actual_short_loss_budget",
@@ -16169,7 +16246,14 @@
     "location": "§4 (8): exact valuation banks and short forbidden prime-power losses",
     "statement": "theorem capped_actual_short_loss_budget (H V D L ell : ℝ) (U J : ℕ)\n    (hu : 2≤U) (hp : 0<H) (hlog : 0<Real.log H) (Lp : 0<L)\n    (e1 : 1≤ell) (eD : ell≤D) (Vup : Real.log (U:ℝ)≤V)\n    (loglog : Real.log (Real.log (U:ℝ))≤D)\n    (long : L/(4*ell^2)≤Real.log H)\n    (jbound : (J:ℝ)≤400*ell*Real.log (U:ℝ)/Real.log 2) :\n    let Pu := ∏ p ∈ primesTo U, (1-1/(p:ℝ))\n    let P := 6+2*Real.log 4+16/Real.log 2\n    let C := Real.exp (1+Real.log 4/Real.log 2-Real.log (Real.log 2)+2/Real.log 2)\n    let K := (48*P+2304*P*(Real.log (400/Real.log 2)+403)/Real.log 2)*C\n    12*P*H/Real.log H+\n      (576*P*H/Real.log H)*((1+Real.log (J:ℝ))/Real.log 2+(J:ℝ)/Real.log U) ≤\n      K*(ell^2*D*V/L)*(H*Pu)",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "c00298b784a45ff69343bf812fd64457489a9924",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49979578162"
   },
   {
     "id": "Erdos708.capped_actual_adaptive_short_loss",
@@ -16178,7 +16262,14 @@
     "location": "§4 (8): uniform adaptive short-quotient expense",
     "statement": "theorem capped_actual_adaptive_short_loss (ε : ℝ) (ep : 0<ε) :\n    ∀ᶠ M : ℕ in atTop, ∀ A : Finset ℕ,\n      cappedAdaptiveT M A ≤ (3/10:ℝ)*log (M:ℝ) →\n      (log (log (log (M:ℝ))))^2 ≤ cappedAdaptiveT M A →\n      ∀ H : ℝ, cappedAdaptivePZero M A ≤ H →\n      let U := cappedAdaptiveU M A\n      let J := Nat.log 2 ⌊cappedAdaptiveHStar M A⌋₊\n      let Pu := ∏ p ∈ primesTo U, (1-1/(p:ℝ))\n      let P := 6+2*log 4+16/log 2\n      12*P*H/log H+(576*P*H/log H)*((1+log (J:ℝ))/log 2+(J:ℝ)/log U)\n        ≤ ε*(H*Pu)",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "c00298b784a45ff69343bf812fd64457489a9924",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49979578162"
   },
   {
     "id": "Erdos708.capped_extract_reciprocal_mass",
@@ -16187,7 +16278,14 @@
     "location": "§5 (10): extraction of a reciprocal-mass slice",
     "statement": "theorem capped_extract_reciprocal_mass {ι : Type*} (P : Finset ι)\n    (w : ι → ℝ) (a e : ℝ) (an : 0 ≤ a) (en : 0 ≤ e)\n    (hw : ∀ p ∈ P, w p ≤ e) (hP : a ≤ ∑ p ∈ P, w p) :\n    ∃ Q ⊆ P, a ≤ (∑ p ∈ Q, w p) ∧ (∑ p ∈ Q, w p) ≤ a+e",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "c00298b784a45ff69343bf812fd64457489a9924",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49979578162"
   },
   {
     "id": "Erdos708.capped_small_prime_pool_slice",
@@ -16196,7 +16294,14 @@
     "location": "§5 (10): extraction of a reciprocal-mass slice",
     "statement": "theorem capped_small_prime_pool_slice (P : Finset ℕ) (U : ℕ) (a : ℝ)\n    (hu : 0 < U) (an : 0 ≤ a) (low : ∀ p ∈ P, U < p)\n    (mass : a ≤ ∑ p ∈ P, 1/(p:ℝ)) :\n    ∃ Q ⊆ P, a ≤ (∑ p ∈ Q, 1/(p:ℝ)) ∧ (∑ p ∈ Q, 1/(p:ℝ)) ≤ a+1/(U:ℝ)",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "c00298b784a45ff69343bf812fd64457489a9924",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49979578162"
   },
   {
     "id": "Erdos708.capped_prime_pool_binomial_incidence",
@@ -16205,7 +16310,14 @@
     "location": "§5 (10): exact binomial identities for prime-pool rows",
     "statement": "theorem capped_prime_pool_binomial_incidence (P J : Finset ℕ) (k : ℕ)\n    (prime : ∀ p ∈ P, p.Prime) :\n    (∑ b ∈ J, ((P.filter (· ∣ b)).card.choose k:ℝ)) =\n      ∑ D ∈ P.powersetCard k, (countLevel J (D.prod id):ℝ)",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "c00298b784a45ff69343bf812fd64457489a9924",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49979578162"
   },
   {
     "id": "Erdos708.capped_prime_pool_exact_rank_lower",
@@ -16214,7 +16326,14 @@
     "location": "§5 (10): exact binomial identities for prime-pool rows",
     "statement": "theorem capped_prime_pool_exact_rank_lower (P J : Finset ℕ) (k : ℕ)\n    (prime : ∀ p ∈ P, p.Prime) :\n    (∑ D ∈ P.powersetCard k, (countLevel J (D.prod id):ℝ)) -\n      (k+1:ℝ)*(∑ D ∈ P.powersetCard (k+1), (countLevel J (D.prod id):ℝ)) ≤\n      ((J.filter (fun b => (P.filter (· ∣ b)).card = k)).card:ℝ)",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "c00298b784a45ff69343bf812fd64457489a9924",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49979578162"
   },
   {
     "id": "Erdos708.capped_prime_pool_binomial_mainterm",
@@ -16223,7 +16342,14 @@
     "location": "§5 (10): reciprocal main term and floor errors for prime pools",
     "statement": "theorem capped_prime_pool_binomial_mainterm (P : Finset ℕ) (s M k : ℕ)\n    (prime : ∀ p ∈ P, p.Prime) :\n    |(∑ D ∈ P.powersetCard k, (countLevel (window s M) (D.prod id):ℝ))-\n      (M:ℝ)*(∑ D ∈ P.powersetCard k, (1:ℝ)/(D.prod id:ℕ))| ≤\n      ((P.powersetCard k).card:ℝ)",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "c00298b784a45ff69343bf812fd64457489a9924",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49979578162"
   },
   {
     "id": "Erdos708.capped_prime_pool_product_card_bound",
@@ -16232,7 +16358,14 @@
     "location": "§5 (10): reciprocal main term and floor errors for prime pools",
     "statement": "theorem capped_prime_pool_product_card_bound (P : Finset ℕ) (k : ℕ) (X : ℝ)\n    (hX : 0 ≤ X) (prime : ∀ p ∈ P, p.Prime)\n    (small : ∀ D ∈ P.powersetCard k, ((D.prod id:ℕ):ℝ) ≤ X) :\n    ((P.powersetCard k).card:ℝ) ≤ X",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "c00298b784a45ff69343bf812fd64457489a9924",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49979578162"
   },
   {
     "id": "Erdos708.capped_actual_adaptive_bank_geometry",
@@ -16241,7 +16374,14 @@
     "location": "§4 (8): actual adaptive geometry for the predecessor banks",
     "statement": "theorem capped_actual_adaptive_bank_geometry :\n    ∀ᶠ M : ℕ in atTop, ∀ A : Finset ℕ,\n      cappedAdaptiveT M A ≤ (3/10:ℝ)*log (M:ℝ) →\n      (log (log (log (M:ℝ))))^2 ≤ cappedAdaptiveT M A →\n      ∀ H : ℝ, cappedAdaptivePZero M A ≤ H →\n      let U := cappedAdaptiveU M A\n      let ell := cappedAdaptiveEll M A\n      let Hstar := cappedAdaptiveHStar M A\n      2≤U ∧ 20≤log (U:ℝ) ∧ 21≤ell ∧ 16≤H ∧\n        exp (200*ell*log (U:ℝ)) ≤ H ∧ (U:ℝ)≤Hstar ∧ Hstar≤sqrt H",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "c00298b784a45ff69343bf812fd64457489a9924",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49979578162"
   },
   {
     "id": "Erdos708.capped_actual_exact_bank_mem_factorization",
@@ -16528,6 +16668,267 @@
     "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
     "location": "§5 (10): adaptive rank factors versus the source deficit",
     "statement": "theorem capped_eventual_prime_pool_speed (R : ℝ) (r1 : 1 ≤ R) :\n    ∀ᶠ M : ℕ in atTop, ∀ A : Finset ℕ,\n      R^2*(log (log (log (M:ℝ))))^2 ≤ cappedAdaptiveT M A →\n      let ell := cappedAdaptiveEll M A\n      let k := ⌈2/cappedAdaptiveKappa M A⌉₊\n      0 < k ∧ (k:ℝ) ≤ 3*ell^2 ∧\n        R*((k:ℝ)*ell) ≤ 3*cappedAdaptiveT M A ∧\n        R*((k:ℝ)*log k) ≤ 15*cappedAdaptiveT M A",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_prime_pool_hinge_lower",
+    "lean_file": "Erdos708/CappedActualPoolHinge.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§5 (10): distinct significant bases give target hinge",
+    "statement": "theorem capped_prime_pool_hinge_lower (M s k : ℕ) (Q : Finset ℕ) (z : ℕ → ℝ)\n    (κ : ℝ) (_kn : 0≤κ) (ku : κ≤1) (rank : 2≤(k:ℝ)*κ)\n    (pool : Q⊆primesTo M) (price : ∀ p ∈ primesTo M, 0≤z p)\n    (qp : ∀ p ∈ Q, κ≤z p) :\n    (((window s M).filter (fun b => (Q.filter (·∣b)).card=k)).card:ℝ) ≤\n      ∑ b ∈ window s M, max (cappedActualLoad M z b - 1) 0",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_prime_pool_extra_moment_small",
+    "lean_file": "Erdos708/CappedActualPoolNormalized.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§5 (10): exact-rank sampling main term absorbs the extra-prime term",
+    "statement": "theorem capped_prime_pool_extra_moment_small (U k : ℕ) (a : ℝ)\n    (hu : 0<U) (hk : 4≤k) (cubic : (k:ℝ)^3/U≤a) (a32 : a≤1/32) :\n    (a+1/(U:ℝ))^(k+1) ≤ (1/8)*a^k",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_prime_pool_slice_positive_rank",
+    "lean_file": "Erdos708/CappedActualPoolNormalized.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§5 (10): exact-rank sampling main term absorbs the extra-prime term",
+    "statement": "theorem capped_prime_pool_slice_positive_rank\n    (P : Finset ℕ) (s M U k : ℕ) (a X : ℝ)\n    (hu : 0<U) (hk : 4≤k) (cubic : (k:ℝ)^3/U≤a) (a32 : a≤1/32)\n    (hp : ∀ p ∈ P, p.Prime ∧ U<p) (mass : a≤reciprocalMass P)\n    (hX : 0≤X)\n    (cap : ∀ j ∈ ({k,k+1}:Finset ℕ), ∀ D ∈ P.powersetCard j, ((D.prod id:ℕ):ℝ)≤X) :\n    ∃ Q⊆P, a≤reciprocalMass Q ∧ reciprocalMass Q≤a+1/(U:ℝ) ∧\n      (1/2)*((M:ℝ)*a^k/(k.factorial:ℝ))-(k+2:ℝ)*X\n        ≤ (((window s M).filter (fun b => (Q.filter (·∣b)).card=k)).card:ℝ)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_prime_pool_a0_finite",
+    "lean_file": "Erdos708/CappedAdaptivePoolA0.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§5 (10): reciprocal slice scale is uniformly o(1/B)",
+    "statement": "theorem capped_prime_pool_a0_finite (B L U ell t : ℝ) (k : ℕ)\n    (b0 : 0 < B) (bl : B ≤ L) (ellEq : ell = log B)\n    (u : L^2/2 ≤ U) (k0 : 0 < k) (kb : (k:ℝ) ≤ 3*ell^2)\n    (speed : 24*((k:ℝ)*ell) ≤ 3*t) :\n    B * max (exp (-t/(4*(k:ℝ)))) ((k:ℝ)^3/U) ≤\n      max (1/B) (54*ell^6/B)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_eventual_prime_pool_a0",
+    "lean_file": "Erdos708/CappedAdaptivePoolA0.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§5 (10): reciprocal slice scale is uniformly o(1/B)",
+    "statement": "theorem capped_eventual_prime_pool_a0 (ε : ℝ) (ep : 0 < ε) :\n    ∀ᶠ M : ℕ in atTop, ∀ A : Finset ℕ,\n      (24:ℝ)^2*(log (log (log (M:ℝ))))^2 ≤ cappedAdaptiveT M A →\n      cappedAdaptiveT M A ≤ (3/10:ℝ)*log (M:ℝ) →\n      let B := cappedAdaptiveB M A\n      let k := ⌈2/cappedAdaptiveKappa M A⌉₊\n      B*max (exp (-cappedAdaptiveT M A/(4*(k:ℝ))))\n        ((k:ℝ)^3/(cappedAdaptiveU M A:ℝ)) ≤ ε",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_prime_pool_adaptive_main_dominates",
+    "lean_file": "Erdos708/CappedAdaptivePoolMain.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§5 (10): actual factorial main term dominates floor errors",
+    "statement": "theorem capped_prime_pool_adaptive_main_dominates :\n    ∀ᶠ M : ℕ in atTop, ∀ A : Finset ℕ,\n      cappedAdaptiveT M A ≤ (3/10:ℝ)*log (M:ℝ) →\n      (60:ℝ)^2*(log (log (log (M:ℝ))))^2 ≤ cappedAdaptiveT M A →\n      let k := ⌈2/cappedAdaptiveKappa M A⌉₊\n      let t := cappedAdaptiveT M A\n      ∀ a : ℝ, exp (-t/(4*(k:ℝ)))≤a →\n        (1/2)*((M:ℝ)*a^k/(k.factorial:ℝ))-\n          (k+2:ℝ)*(M:ℝ)^(3/5:ℝ) ≥ (1/4)*((M:ℝ)*exp (-t/2))",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_actual_small_significant_prime_pool",
+    "lean_file": "Erdos708/CappedAdaptivePoolExclusion.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§5 (10): small significant first-power pool exclusion",
+    "statement": "theorem capped_actual_small_significant_prime_pool (C : ℝ) :\n    ∀ᶠ M : ℕ in atTop, ∀ A : Finset ℕ,\n      A.Nonempty →\n      cappedAdaptiveT M A ≤ (3/10:ℝ)*log (M:ℝ) →\n      (60:ℝ)^2*(log (log (log (M:ℝ))))^2 ≤ cappedAdaptiveT M A →\n      ∀ (s : ℕ) (z : ℕ→ℝ) (P : Finset ℕ),\n      (∀ p ∈ primesTo M, 0≤z p) →\n      (∀ p ∈ P, p∈primesTo M ∧ cappedAdaptiveU M A<p ∧\n        (p:ℝ)≤cappedAdaptivePZero M A ∧ cappedAdaptiveKappa M A≤z p) →\n      (∑ b ∈ window s M, max (cappedActualLoad M z b-1) 0) ≤\n        C*(A.card:ℝ)*cappedAdaptiveB M A →\n      let k := ⌈2/cappedAdaptiveKappa M A⌉₊\n      reciprocalMass P <\n        max (exp (-cappedAdaptiveT M A/(4*(k:ℝ)))) ((k:ℝ)^3/(cappedAdaptiveU M A:ℝ))",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_actual_adaptive_small_prime_exclusion",
+    "lean_file": "Erdos708/CappedAdaptivePoolExclusion.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§5 (10): small significant first-power pool exclusion",
+    "statement": "theorem capped_actual_adaptive_small_prime_exclusion (ε : ℝ) (ep : 0<ε) :\n    ∀ᶠ M : ℕ in atTop, ∀ (s : ℕ) (A : Finset ℕ) (z : ℕ→ℝ),\n      A ⊆ window 0 M → A.Nonempty →\n      (∀ p ∈ primesTo M, 0≤z p ∧ z p≤1) →\n      0≤objective A (window s M) (cappedActualLoad M z) →\n      cappedAdaptiveT M A ≤ (3/10:ℝ)*log (M:ℝ) →\n      (60:ℝ)^2*(log (log (log (M:ℝ))))^2 ≤ cappedAdaptiveT M A →\n      let B := cappedAdaptiveB M A\n      let U := cappedAdaptiveU M A\n      let κ := cappedAdaptiveKappa M A\n      let k := ⌈2/κ⌉₊\n      let P := (primesTo M).filter (fun p => U<p ∧ (p:ℝ)≤cappedAdaptivePZero M A ∧ κ<z p)\n      reciprocalMass P < 2*max\n        (exp (-cappedAdaptiveT M A/(4*(k:ℝ)))) ((k:ℝ)^3/U) ∧\n      B*reciprocalMass P≤ε",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_actual_exact_bank_extend_omitted",
+    "lean_file": "Erdos708/CappedActualOmittedTail.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§7: omitted actual atoms, Selberg and the factorial multiplicity bound",
+    "statement": "theorem capped_actual_exact_bank_extend_omitted (s M k U b : ℕ)\n    (D : Finset (ℕ × ℕ)) (kp : 0 < k) (hb : b ∈ cappedActualExactBank s M k U)\n    (atoms : D ⊆ cappedActualAtoms M b)\n    (omitted : ∀ a ∈ D, U < a.1 ∧ ¬a.1 ∣ k) :\n    b ∈ cappedActualExactBank s M (k*D.prod cappedActualAtomValue) U",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_actual_omitted_tail_selberg_sum",
+    "lean_file": "Erdos708/CappedActualOmittedTail.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§7: omitted actual atoms, Selberg and the factorial multiplicity bound",
+    "statement": "theorem capped_actual_omitted_tail_selberg_sum (M k U j : ℕ)\n    (R : Finset ℕ) (P : Finset (ℕ × ℕ)) (kp : 0 < k) (hu : 2 ≤ U)\n    (rows : R ⊆ cappedActualExactBank 0 M k U)\n    (witness : ∀ b ∈ R, ∃ D ∈ P.powersetCard j, ∃ a : ℕ × ℕ, a ∉ D ∧\n      insert a D ⊆ cappedActualAtoms M b ∧\n      (∀ e ∈ insert a D, U < e.1 ∧ ¬e.1 ∣ k)) :\n    let V := ∏ p ∈ primesTo U, (1-1/(p:ℝ))\n    let C := Real.exp (1+Real.log 4/Real.log 2-Real.log (Real.log 2)+2/Real.log 2)\n    (R.card:ℝ) ≤ 72*C*((M:ℝ)/k*V) *\n      ∑ D ∈ P.powersetCard j, 1/((D.prod cappedActualAtomValue:ℕ):ℝ)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_actual_omitted_tail_factorial",
+    "lean_file": "Erdos708/CappedActualOmittedTail.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§7: omitted actual atoms, Selberg and the factorial multiplicity bound",
+    "statement": "theorem capped_actual_omitted_tail_factorial {α : Type*} (P : Finset α)\n    (j : ℕ) (w : α → ℝ) (hw : ∀ a ∈ P, 0 ≤ w a) :\n    (∑ D ∈ P.powersetCard j, D.prod w) ≤ (∑ a ∈ P, w a)^j/(j.factorial:ℝ)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_actual_omitted_tail_selberg_factorial",
+    "lean_file": "Erdos708/CappedActualOmittedTail.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§7: omitted actual atoms, Selberg and the factorial multiplicity bound",
+    "statement": "theorem capped_actual_omitted_tail_selberg_factorial (M k U j : ℕ)\n    (R : Finset ℕ) (P : Finset (ℕ × ℕ)) (kp : 0 < k) (hu : 2 ≤ U)\n    (rows : R ⊆ cappedActualExactBank 0 M k U)\n    (witness : ∀ b ∈ R, ∃ D ∈ P.powersetCard j, ∃ a : ℕ × ℕ, a ∉ D ∧\n      insert a D ⊆ cappedActualAtoms M b ∧\n      (∀ e ∈ insert a D, U < e.1 ∧ ¬e.1 ∣ k)) :\n    let V := ∏ p ∈ primesTo U, (1-1/(p:ℝ))\n    let C := Real.exp (1+Real.log 4/Real.log 2-Real.log (Real.log 2)+2/Real.log 2)\n    let μ := ∑ e ∈ P, 1/(cappedActualAtomValue e:ℝ)\n    (R.card:ℝ) ≤ 72*C*((M:ℝ)/k*V)*(μ^j/(j.factorial:ℝ))",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_actual_saturated_hinge",
+    "lean_file": "Erdos708/CappedActualSaturated.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§5 (9): exact saturated hinge and source valuation incidence",
+    "statement": "theorem capped_actual_saturated_hinge (M U b h : ℕ) (z : ℕ → ℝ)\n    (um : U ≤ M) (bp : 0 < b) (hd : h ∣ b)\n    (clean : ∀ p ∈ primesTo U, ¬p ∣ b/h)\n    (price : ∀ p ∈ primesTo M, 0 ≤ z p)\n    (sat : 1 ≤ cappedActualLoad U z h) :\n    max (cappedActualLoad M z b-1) 0 =\n      cappedActualLoad U z h-1+\n        (cappedActualExternalAtoms M U b).sum (cappedActualAtomPrice z)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_actual_huge_atom_price_le_one",
+    "lean_file": "Erdos708/CappedActualSaturated.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§5 (9): exact saturated hinge and source valuation incidence",
+    "statement": "theorem capped_actual_huge_atom_price_le_one (M U b q T : ℕ) (z : ℕ → ℝ)\n    (qp : 0 < q) (size : q ≤ T*T)\n    (divides : ∀ u ∈ cappedActualExternalAtoms M U b, cappedActualAtomValue u ∣ q) :\n    ((cappedActualExternalAtoms M U b).filter\n      (fun u => T < cappedActualAtomValue u)).sum (cappedActualAtomPrice z) ≤ 1",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_actual_external_dvd_smooth_quotient",
+    "lean_file": "Erdos708/CappedActualSaturated.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§5 (9): exact saturated hinge and source valuation incidence",
+    "statement": "theorem capped_actual_external_dvd_smooth_quotient (M U b : ℕ) (bp : 0 < b)\n    (hd : cappedAdaptiveSmoothPart U b ∣ b)\n    (u : ℕ × ℕ) (hu : u ∈ cappedActualExternalAtoms M U b) :\n    cappedActualAtomValue u ∣ b / cappedAdaptiveSmoothPart U b",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_actual_smooth_dvd",
+    "lean_file": "Erdos708/CappedActualSaturated.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§5 (9): exact saturated hinge and source valuation incidence",
+    "statement": "theorem capped_actual_smooth_dvd (U b : ℕ) (bp : 0 < b) :\n    cappedAdaptiveSmoothPart U b ∣ b",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_actual_external_bank_count_sum",
+    "lean_file": "Erdos708/CappedActualSaturated.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§5 (9): exact saturated hinge and source valuation incidence",
+    "statement": "theorem capped_actual_external_bank_count_sum (A : Finset ℕ) (D : Finset (ℕ × ℕ))\n    (M U : ℕ) (z : ℕ → ℝ) :\n    (∑ u ∈ D, ((A.filter (fun b => u ∈ cappedActualExternalAtoms M U b)).card:ℝ) *\n      cappedActualAtomPrice z u) =\n      ∑ b ∈ A, ∑ u ∈ D.filter (fun u => u ∈ cappedActualExternalAtoms M U b),\n        cappedActualAtomPrice z u",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_actual_saturated_source_row",
+    "lean_file": "Erdos708/CappedActualSaturated.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§5 (9): exact saturated hinge and source valuation incidence",
+    "statement": "theorem capped_actual_saturated_source_row (M U b T : ℕ) (z : ℕ → ℝ)\n    (um : U ≤ M) (bp : 0 < b)\n    (clean : ∀ p ∈ primesTo U, ¬p ∣ b / cappedAdaptiveSmoothPart U b)\n    (size : b / cappedAdaptiveSmoothPart U b ≤ T*T) :\n    cappedActualLoad M z b ≤\n      (cappedActualLoad U z (cappedAdaptiveSmoothPart U b) - 1) +\n        ((cappedActualExternalAtoms M U b).filter\n          (fun u => cappedActualAtomValue u ≤ T)).sum (cappedActualAtomPrice z) + 2",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_large_first_prime_mass",
+    "lean_file": "Erdos708/CappedLargeFirstMass.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§5 (11): reciprocal mass of first powers above the cutoff",
+    "statement": "theorem capped_large_first_prime_mass (M : ℕ) (κ ell : ℝ)\n    (m1 : 1 < M) (κ0 : 0 < κ) (κ1 : κ ≤ 1) (e1 : 1 ≤ ell)\n    (ek : 1/ell^2 ≤ κ)\n    (large : 4 ≤ (M:ℝ)^(κ/4)) (P : Finset ℕ)\n    (prime : ∀ p ∈ P, p.Prime ∧ (M:ℝ)^(κ/4) < (p:ℝ) ∧ p ≤ M) :\n    (∑ p ∈ P, (1:ℝ)/p) ≤ log 8+2*log ell+10/log 2",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_actual_external_bank_sum_le",
+    "lean_file": "Erdos708/CappedActualSaturated.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§5 (9): weighted summation of exact bank comparisons",
+    "statement": "theorem capped_actual_external_bank_sum_le (A B : Finset ℕ) (D : Finset (ℕ × ℕ))\n    (M U : ℕ) (z : ℕ → ℝ) (err : (ℕ × ℕ) → ℝ)\n    (price : ∀ p ∈ primesTo M, 0 ≤ z p)\n    (labels : ∀ u ∈ D, u.1 ∈ primesTo M)\n    (comparison : ∀ u ∈ D,\n      ((A.filter (fun b => u ∈ cappedActualExternalAtoms M U b)).card:ℝ) ≤\n      ((B.filter (fun b => u ∈ cappedActualExternalAtoms M U b)).card:ℝ) + err u) :\n    (∑ b ∈ A, ∑ u ∈ D.filter (fun u => u ∈ cappedActualExternalAtoms M U b),\n        cappedActualAtomPrice z u) ≤\n      (∑ b ∈ B, (cappedActualExternalAtoms M U b).sum (cappedActualAtomPrice z)) +\n        ∑ u ∈ D, err u * cappedActualAtomPrice z u",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_actual_exact_full_atom_target",
+    "lean_file": "Erdos708/CappedActualSaturated.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§5 (9): finite actual saturated-profile comparison and error decomposition",
+    "statement": "theorem capped_actual_exact_full_atom_target (s M h U : ℕ) (u : ℕ × ℕ)\n    (hp : 0 < h) (pM : u.1 ∈ primesTo M) (he : 0 < u.2) (hu : U < u.1)\n    (smooth : ∀ p : ℕ, p.Prime → p ∣ h → p ≤ U) :\n    cappedActualExactBank s M (h*cappedActualAtomValue u) U ⊆\n      (cappedActualExactBank s M h U).filter\n        (fun b => u ∈ cappedActualExternalAtoms M U b)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_actual_exact_full_atom_source",
+    "lean_file": "Erdos708/CappedActualSaturated.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§5 (9): finite actual saturated-profile comparison and error decomposition",
+    "statement": "theorem capped_actual_exact_full_atom_source (s M h U : ℕ) (u : ℕ × ℕ)\n    (hp : 0 < h) (pM : u.1 ∈ primesTo M) (_he : 0 < u.2) (hu : U < u.1)\n    (smooth : ∀ p : ℕ, p.Prime → p ∣ h → p ≤ U) :\n    (cappedActualExactBank s M h U).filter\n        (fun b => u ∈ cappedActualExternalAtoms M U b) ⊆\n      cappedActualExactBank s M (h*cappedActualAtomValue u) U",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_actual_exact_full_atom_eq",
+    "lean_file": "Erdos708/CappedActualSaturated.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§5 (9): finite actual saturated-profile comparison and error decomposition",
+    "statement": "theorem capped_actual_exact_full_atom_eq (s M h U : ℕ) (u : ℕ × ℕ)\n    (hp : 0 < h) (pM : u.1 ∈ primesTo M) (he : 0 < u.2) (hu : U < u.1)\n    (smooth : ∀ p : ℕ, p.Prime → p ∣ h → p ≤ U) :\n    cappedActualExactBank s M (h*cappedActualAtomValue u) U =\n      (cappedActualExactBank s M h U).filter\n        (fun b => u ∈ cappedActualExternalAtoms M U b)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_actual_saturated_profile_payment",
+    "lean_file": "Erdos708/CappedActualSaturated.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§5 (9): finite actual saturated-profile comparison and error decomposition",
+    "statement": "theorem capped_actual_saturated_profile_payment\n    (A B : Finset ℕ) (D : Finset (ℕ × ℕ)) (M U h T : ℕ) (z : ℕ → ℝ)\n    (um : U ≤ M) (price : ∀ p ∈ primesTo M, 0 ≤ z p)\n    (sat : 1 ≤ cappedActualLoad U z h)\n    (source : ∀ b ∈ A, 0 < b ∧ cappedAdaptiveSmoothPart U b = h ∧\n      (∀ p ∈ primesTo U, ¬p ∣ b/h) ∧ b/h ≤ T*T)\n    (target : ∀ b ∈ B, 0 < b ∧ h ∣ b ∧ ∀ p ∈ primesTo U, ¬p ∣ b/h)\n    (all : ∀ b ∈ A, ∀ u ∈ cappedActualExternalAtoms M U b, cappedActualAtomValue u ≤ T → u ∈ D)\n    (labels : ∀ u ∈ D, u.1 ∈ primesTo M)\n    (baseErr : ℝ) (err : (ℕ × ℕ) → ℝ)\n    (base : (A.card:ℝ) ≤ (B.card:ℝ) + baseErr)\n    (comparison : ∀ u ∈ D,\n      ((A.filter (fun b => u ∈ cappedActualExternalAtoms M U b)).card:ℝ) ≤\n      ((B.filter (fun b => u ∈ cappedActualExternalAtoms M U b)).card:ℝ) + err u) :\n    (∑ b ∈ A, cappedActualLoad M z b) - (∑ b ∈ B, max (cappedActualLoad M z b-1) 0) ≤\n      2*A.card + baseErr * (cappedActualLoad U z h-1) +\n        ∑ u ∈ D, err u * cappedActualAtomPrice z u",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_prime_pool_regular_split",
+    "lean_file": "Erdos708/CappedAdaptivePoolPrefixes.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§5 (11)–(12): actual price bands and rare reciprocal prefix pools",
+    "statement": "theorem capped_prime_pool_regular_split (M : ℕ) (z : ℕ → ℝ)\n    (U P₀ κ lam δ : ℝ) (pp : 0<P₀) (kp : 0<κ) (lp : 0<lam)\n    (price : ∀ p ∈ primesTo M, 0≤z p ∧ z p≤1) :\n    let S := (primesTo M).filter (fun p : ℕ => U < (p:ℝ) ∧ κ < z p)\n    reciprocalMass (S.filter (fun p : ℕ => (p:ℝ)≤P₀)) < δ →\n    ∃ E ⊆ S, reciprocalMass E < δ + (⌊1/κ^2⌋₊+1 : ℕ)*(lam+1/P₀) ∧\n      ∀ p ∈ S \\ E, P₀ < (p:ℝ) ∧ ∀ D : Finset ℕ,\n        ∃ Q ⊆ E \\ D, lam - (D.card:ℝ)*(1/P₀) ≤ reciprocalMass Q ∧\n          reciprocalMass Q ≤ lam+1/P₀ ∧\n          ∀ q ∈ Q, P₀ < (q:ℝ) ∧ q < p ∧ |z q-z p| ≤ κ^2",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_actual_adaptive_regular_prefixes",
+    "lean_file": "Erdos708/CappedAdaptivePoolPrefixes.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§5 (11)–(12): actual price bands and rare reciprocal prefix pools",
+    "statement": "theorem capped_actual_adaptive_regular_prefixes (η : ℝ) (ep : 0<η) :\n    ∀ᶠ M : ℕ in atTop, ∀ (s : ℕ) (A : Finset ℕ) (z : ℕ→ℝ),\n      A ⊆ window 0 M → A.Nonempty →\n      (∀ p ∈ primesTo M, 0≤z p ∧ z p≤1) →\n      0≤objective A (window s M) (cappedActualLoad M z) →\n      cappedAdaptiveT M A ≤ (3/10:ℝ)*log (M:ℝ) →\n      (60:ℝ)^2*(log (log (log (M:ℝ))))^2 ≤ cappedAdaptiveT M A →\n      let U := cappedAdaptiveU M A\n      let κ := cappedAdaptiveKappa M A\n      let lam := cappedAdaptiveLambda M A\n      let P₀ := cappedAdaptivePZero M A\n      let k := ⌈2/κ⌉₊\n      let S := (primesTo M).filter (fun p : ℕ => U<p ∧ κ<z p)\n      (k:ℝ)*(1/P₀)≤lam/2 ∧ lam/2≤1 ∧\n      ∃ E ⊆ S, reciprocalMass E ≤ η ∧\n        ∀ p ∈ S \\ E, P₀ < (p:ℝ) ∧ ∀ D : Finset ℕ,\n          ∃ Q ⊆ E \\ D, lam - (D.card:ℝ)*(1/P₀) ≤ reciprocalMass Q ∧\n            reciprocalMass Q ≤ lam+1/P₀ ∧\n            ∀ q ∈ Q, P₀ < (q:ℝ) ∧ q < p ∧ |z q-z p| ≤ κ^2",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_regular_second_maximum_of_hinge",
+    "lean_file": "Erdos708/CappedActualRegularSecond.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§5 (12): finite regular second-maximum bound from the actual hinge",
+    "statement": "theorem capped_regular_second_maximum_of_hinge\n    (s M p r k : ℕ) (G E : Finset ℕ) (z : ℕ → ℝ)\n    (κ lam P₀ σ : ℝ) (L : List ℕ)\n    (kp : 0 < κ) (lp : 0 < lam) (pp : 0 < P₀) (sp : 0 < σ)\n    (unit : lam/2 ≤ 1) (large : 4 ≤ r)\n    (ep : E ⊆ primesTo M) (sig : ∀ a ∈ E, κ < z a)\n    (price : ∀ a ∈ primesTo M, 0 ≤ z a ∧ z a ≤ 1)\n    (rare : reciprocalMass E ≤ 1/8)\n    (root : p ∈ G) (rows : ∀ a ∈ L, a ∈ G ∧ a ≤ r)\n    (pool : ∀ a ∈ G, ∀ D : Finset ℕ, ∃ Q ⊆ E \\ D,\n      lam - (D.card:ℝ)*(1/P₀) ≤ reciprocalMass Q ∧\n      reciprocalMass Q ≤ lam+1/P₀ ∧ ∀ q ∈ Q, P₀ < (q:ℝ) ∧ q < a ∧ |z q-z a| ≤ κ^2)\n    (fit : p*L.prod*r ≤ M) (len : L.length ≤ k)\n    (lossK : (k:ℝ)*(1/P₀) ≤ lam/2)\n    (roundK : ((k:ℝ)+1)*κ^2 ≤ σ/2)\n    (gapK : (k.factorial:ℝ) * ((σ+2) *\n      ∑ b ∈ window s M, max (cappedLoad (primesTo M)\n        (fun p j => min (z p*(j:ℝ)) 1) b-1) 0) <\n      σ*κ*((M:ℝ)/2)*(lam/2)^(k+1)) :\n    z p+(L.map z).sum ≤ 1+σ",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_regular_second_maximum_trim",
+    "lean_file": "Erdos708/CappedActualRegularSecond.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§5 (12): finite regular second-maximum bound from the actual hinge",
+    "statement": "theorem capped_regular_second_maximum_trim (M p r k : ℕ) (G : Finset ℕ)\n    (z : ℕ → ℝ) (κ σ : ℝ) (J : List ℕ)\n    (sn : σ ≤ 1) (kp : 0 < κ) (high : 2 ≤ (k:ℝ)*κ)\n    (sig : ∀ a ∈ G, κ < z a) (pos : ∀ a ∈ G, 0 < a)\n    (root : p ∈ G) (src : ∀ a ∈ J, a ∈ G ∧ a ≤ r)\n    (fit : p*J.prod*r ≤ M)\n    (over : 1+σ < z p + (J.map z).sum) :\n    ∃ L : List ℕ, (∀ a ∈ L, a ∈ G ∧ a ≤ r) ∧ p*L.prod*r ≤ M ∧\n      1+σ < z p+(L.map z).sum ∧ L.length ≤ k",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_regular_second_maximum_arbitrary_list",
+    "lean_file": "Erdos708/CappedActualRegularSecond.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§5 (12): finite regular second-maximum bound from the actual hinge",
+    "statement": "theorem capped_regular_second_maximum_arbitrary_list\n    (s M p r k : ℕ) (G E : Finset ℕ) (z : ℕ → ℝ)\n    (κ lam P₀ σ : ℝ) (L : List ℕ)\n    (kp : 0 < κ) (lp : 0 < lam) (pp : 0 < P₀) (sp : 0 < σ)\n    (unit : lam/2 ≤ 1) (large : 4 ≤ r)\n    (ep : E ⊆ primesTo M) (sig : ∀ a ∈ E, κ < z a)\n    (price : ∀ a ∈ primesTo M, 0 ≤ z a ∧ z a ≤ 1)\n    (rare : reciprocalMass E ≤ 1/8)\n    (root : p ∈ G) (rows : ∀ a ∈ L, a ∈ G ∧ a ≤ r)\n    (pool : ∀ a ∈ G, ∀ D : Finset ℕ, ∃ Q ⊆ E \\ D,\n      lam - (D.card:ℝ)*(1/P₀) ≤ reciprocalMass Q ∧\n      reciprocalMass Q ≤ lam+1/P₀ ∧ ∀ q ∈ Q, P₀ < (q:ℝ) ∧ q < a ∧ |z q-z a| ≤ κ^2)\n    (fit : p*L.prod*r ≤ M) (su : σ ≤ 1) (high : 2 ≤ (k:ℝ)*κ)\n    (Gsig : ∀ a ∈ G, κ < z a) (Gpos : ∀ a ∈ G, 0 < a)\n    (lossK : (k:ℝ)*(1/P₀) ≤ lam/2)\n    (roundK : ((k:ℝ)+1)*κ^2 ≤ σ/2)\n    (gapK : (k.factorial:ℝ) * ((σ+2) *\n      ∑ b ∈ window s M, max (cappedLoad (primesTo M)\n        (fun p j => min (z p*(j:ℝ)) 1) b-1) 0) <\n      σ*κ*((M:ℝ)/2)*(lam/2)^(k+1)) :\n    z p+(L.map z).sum ≤ 1+σ",
     "dependencies": [],
     "status": "PENDING CI"
   }

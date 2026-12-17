@@ -1,5 +1,26 @@
 # Formal verification checkpoint
 
+## 17 December 2026: significant pool exclusion and source multiplicities
+
+[Lean CI #1159](https://github.com/redlydi/Erdos708-Research/actions/runs/49979578162)
+verified the 20 added declarations on the tree of `c00298b`. The pull
+request checkout tree is identical. The registry now records 932
+confirmed declarations.
+
+The actual small significant first-power pool exclusion in §5 (10)
+follows from the checked hinge bound (5), using prime-product floor
+errors and the original adaptive lower-speed thresholds. The price-band
+prefixes and the finite second-maximum implication also compile; the
+strict eventual hinge-to-bank inequality is still needed for §5 (12).
+For §5 (9), finite exact source/target bank identities and the weighted
+single-profile bound compile, leaving uniform sieve-error summation.
+
+For §7, the checked factorial expression bounds per-label multiplicity
+in terms of the omitted atoms without requiring that every two powers
+in the entire pool be coprime. The witnessing assignments, three
+exclusion asymptotics, and the final capped payment comparison are not
+yet closed. The principal count remains **11/13**.
+
 ## 17 December 2026: adaptive marker banks and common-root transfer
 
 The capped predecessor's §4 (7)–(8) now has a relative bank count at the

@@ -205,6 +205,16 @@ import Erdos708.CappedAdaptiveRootCredit
 import Erdos708.CappedActualPoolExtractionRank
 import Erdos708.CappedAdaptivePoolProductCap
 import Erdos708.CappedAdaptivePoolSpeed
+import Erdos708.CappedActualPoolHinge
+import Erdos708.CappedActualPoolNormalized
+import Erdos708.CappedAdaptivePoolA0
+import Erdos708.CappedAdaptivePoolMain
+import Erdos708.CappedAdaptivePoolExclusion
+import Erdos708.CappedActualOmittedTail
+import Erdos708.CappedActualSaturated
+import Erdos708.CappedLargeFirstMass
+import Erdos708.CappedAdaptivePoolPrefixes
+import Erdos708.CappedActualRegularSecond
 import Erdos708.CappedAdaptiveExternalExpense
 import Erdos708.CappedAdaptiveForbiddenBanks
 import Erdos708.CappedAdaptiveRelativeBanks
