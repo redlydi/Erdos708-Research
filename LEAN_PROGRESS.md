@@ -1,5 +1,27 @@
 # Formal verification checkpoint
 
+## 17 December 2026: capped predecessor bank checkpoint
+
+[Lean CI #1157](https://github.com/redlydi/Erdos708-Research/actions/runs/49978091532)
+built and audited all 912 registered declarations on the tree of
+`64e16aad`. The pull-request checkout tree is identical to that commit.
+The registry records 61 upgrades, including all 52 declarations pending
+at `a47c99c0`. The principal-result count remains **11/13**.
+
+This checkpoint adds finite exact-valuation-bank lower bounds with explicit
+long and short forbidden-power costs. The short dyadic cost is uniformly
+negligible at the actual adaptive parameters of §4 (8); the original
+coprimality/exact-valuation conditions are retained. For §5 (10), it also
+checks reciprocal-mass slicing, exact-rank binomial incidence, and shifted
+floor errors for products of distinct primes. The new declarations remain
+pending until their own full GitHub CI and audit.
+
+Next: combine the §4 bounds in the actual marker-bank application, prove
+the §5 small-pool contradiction and regular group bound, and complete the
+global capped payments needed for the §11 upper strip. These results do
+not yet prove the slowly vanishing density endpoint or Joint Threshold
+Duality.
+
 ## 17 December 2026: aggregate build recovery and the integer upper strip
 
 The CappedActualAdaptive, JointActualLimits, SlowActualFixedGap, and

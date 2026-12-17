@@ -193,6 +193,12 @@ import Erdos708.SlowActualConclusion
 import Erdos708.SlowActualInverseMass
 import Erdos708.CappedActualAtoms
 import Erdos708.CappedActualPredecessor
+import Erdos708.CappedActualShortBanks
+import Erdos708.CappedAdaptiveShort
+import Erdos708.CappedActualPoolSlices
+import Erdos708.CappedActualPoolCounts
+import Erdos708.CappedActualPoolMainTerm
+import Erdos708.CappedAdaptiveBankGeometry
 import Erdos708.CappedActualAssembly
 import Erdos708.SlowActualDiffuse
 import Erdos708.SlowActualFixedGap

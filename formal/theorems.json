@@ -14551,7 +14551,14 @@
     "location": "§3, actual marked extraction, first marginal, disintegration and simplex boundary",
     "statement": "theorem joint_actual_marked_intensity_integral (c t : ℝ) (tp : 0 < t)\n    (w : ℕ → ℝ) (wp : ∀ p ∈ jointActualPrimeBand c 1 t, 0 ≤ w p ∧ w p ≤ 1)\n    (f : C(JointActualRectangle c, ℝ)) :\n    (∫ z, f z ∂(jointActualMarkedIntensity c t tp w wp : Measure (JointActualRectangle c))) =\n      ∑ p : jointActualPrimeBand c 1 t,\n        (1/(p.val:ℝ))*f (jointActualMarkedPoint c t tp w wp p)",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "64e16aad976c90417421cbcc21c6d38452106956",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49978091532"
   },
   {
     "id": "Erdos708.joint_actual_marked_intensity_mass",
@@ -14560,7 +14567,14 @@
     "location": "§3, actual marked extraction, first marginal, disintegration and simplex boundary",
     "statement": "theorem joint_actual_marked_intensity_mass (c t : ℝ) (tp : 0 < t)\n    (w : ℕ → ℝ) (wp : ∀ p ∈ jointActualPrimeBand c 1 t, 0 ≤ w p ∧ w p ≤ 1) :\n    (jointActualMarkedIntensity c t tp w wp : Measure (JointActualRectangle c)).real Set.univ =\n      ∑ p ∈ jointActualPrimeBand c 1 t, 1/(p:ℝ)",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "64e16aad976c90417421cbcc21c6d38452106956",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49978091532"
   },
   {
     "id": "Erdos708.joint_actual_marked_subsequence",
@@ -14569,7 +14583,14 @@
     "location": "§3, actual marked extraction, first marginal, disintegration and simplex boundary",
     "statement": "theorem joint_actual_marked_subsequence (c : ℝ) (cp : 0 < c) (cu : c < 1)\n    (t : ℕ → ℝ) (tp : ∀ n, 0 < t n) (grow : Tendsto t atTop atTop)\n    (w : ℕ → ℕ → ℝ)\n    (wp : ∀ n, ∀ p ∈ jointActualPrimeBand c 1 (t n), 0 ≤ w n p ∧ w n p ≤ 1) :\n    ∃ (ν : FiniteMeasure (JointActualRectangle c)) (φ : ℕ → ℕ), StrictMono φ ∧\n      Tendsto (fun n => jointActualMarkedIntensity c (t (φ n)) (tp (φ n))\n        (w (φ n)) (wp (φ n))) atTop (𝓝 ν) ∧\n      ∀ f : C(JointActualRectangle c, ℝ),\n        Tendsto (fun n => ∑ p : jointActualPrimeBand c 1 (t (φ n)),\n          (1/(p.val:ℝ))*f (jointActualMarkedPoint c (t (φ n)) (tp (φ n))\n            (w (φ n)) (wp (φ n)) p)) atTop\n              (𝓝 (∫ z, f z ∂(ν : Measure (JointActualRectangle c))))",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "64e16aad976c90417421cbcc21c6d38452106956",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49978091532"
   },
   {
     "id": "Erdos708.joint_actual_marked_limit_projection",
@@ -14578,7 +14599,14 @@
     "location": "§3, actual marked extraction, first marginal, disintegration and simplex boundary",
     "statement": "theorem joint_actual_marked_limit_projection (c : ℝ) (cp : 0 < c) (cu : c < 1)\n    (t : ℕ → ℝ) (tp : ∀ n, 0 < t n) (grow : Tendsto t atTop atTop)\n    (w : ℕ → ℕ → ℝ)\n    (wp : ∀ n, ∀ p ∈ jointActualPrimeBand c 1 (t n), 0 ≤ w n p ∧ w n p ≤ 1)\n    (ν : FiniteMeasure (JointActualRectangle c))\n    (conv : Tendsto (fun n => jointActualMarkedIntensity c (t n) (tp n) (w n) (wp n))\n      atTop (𝓝 ν)) (x : ℝ) (cx : c ≤ x) (xu : x ≤ 1) :\n    (ν : Measure (JointActualRectangle c)).real {z | (z.1:ℝ) ≤ x} = log (x/c)",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "64e16aad976c90417421cbcc21c6d38452106956",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49978091532"
   },
   {
     "id": "Erdos708.joint_actual_marked_limit_projection_eq",
@@ -14587,7 +14615,14 @@
     "location": "§3, actual marked extraction, first marginal, disintegration and simplex boundary",
     "statement": "theorem joint_actual_marked_limit_projection_eq (c : ℝ) (cp : 0 < c) (cu : c < 1)\n    (t : ℕ → ℝ) (tp : ∀ n, 0 < t n) (grow : Tendsto t atTop atTop)\n    (w : ℕ → ℕ → ℝ)\n    (wp : ∀ n, ∀ p ∈ jointActualPrimeBand c 1 (t n), 0 ≤ w n p ∧ w n p ≤ 1)\n    (ν : FiniteMeasure (JointActualRectangle c))\n    (conv : Tendsto (fun n => jointActualMarkedIntensity c (t n) (tp n) (w n) (wp n))\n      atTop (𝓝 ν)) :\n    (ν : Measure (JointActualRectangle c)).map (fun z : JointActualRectangle c => (z.1:ℝ)) =\n      jointActualLocationIntensity c",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "64e16aad976c90417421cbcc21c6d38452106956",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49978091532"
   },
   {
     "id": "Erdos708.joint_actual_marked_limit_fiber_null",
@@ -14596,7 +14631,14 @@
     "location": "§3, actual marked extraction, first marginal, disintegration and simplex boundary",
     "statement": "theorem joint_actual_marked_limit_fiber_null (c : ℝ) (cp : 0 < c) (cu : c < 1)\n    (t : ℕ → ℝ) (tp : ∀ n, 0 < t n) (grow : Tendsto t atTop atTop)\n    (w : ℕ → ℕ → ℝ)\n    (wp : ∀ n, ∀ p ∈ jointActualPrimeBand c 1 (t n), 0 ≤ w n p ∧ w n p ≤ 1)\n    (ν : FiniteMeasure (JointActualRectangle c))\n    (conv : Tendsto (fun n => jointActualMarkedIntensity c (t n) (tp n) (w n) (wp n))\n      atTop (𝓝 ν)) (x : ℝ) :\n    (ν : Measure (JointActualRectangle c)) {z | (z.1:ℝ) = x} = 0",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "64e16aad976c90417421cbcc21c6d38452106956",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49978091532"
   },
   {
     "id": "Erdos708.joint_actual_marked_limit_simplex_boundary_null",
@@ -14605,7 +14647,14 @@
     "location": "§3, actual marked extraction, first marginal, disintegration and simplex boundary",
     "statement": "theorem joint_actual_marked_limit_simplex_boundary_null (c : ℝ) (cp : 0 < c) (cu : c < 1)\n    (t : ℕ → ℝ) (tp : ∀ n, 0 < t n) (grow : Tendsto t atTop atTop)\n    (w : ℕ → ℕ → ℝ)\n    (wp : ∀ n, ∀ p ∈ jointActualPrimeBand c 1 (t n), 0 ≤ w n p ∧ w n p ≤ 1)\n    (ν : FiniteMeasure (JointActualRectangle c))\n    (conv : Tendsto (fun n => jointActualMarkedIntensity c (t n) (tp n) (w n) (wp n))\n      atTop (𝓝 ν)) (j : ℕ) :\n    (Measure.pi (fun _ : Fin j => (ν : Measure (JointActualRectangle c))))\n      {z | ∑ i : Fin j, ((z i).1:ℝ) = 1} = 0",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "64e16aad976c90417421cbcc21c6d38452106956",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49978091532"
   },
   {
     "id": "Erdos708.joint_actual_marked_subsequence_with_projection",
@@ -14614,7 +14663,14 @@
     "location": "§3, actual marked extraction, first marginal, disintegration and simplex boundary",
     "statement": "theorem joint_actual_marked_subsequence_with_projection (c : ℝ) (cp : 0 < c) (cu : c < 1)\n    (t : ℕ → ℝ) (tp : ∀ n, 0 < t n) (grow : Tendsto t atTop atTop)\n    (w : ℕ → ℕ → ℝ)\n    (wp : ∀ n, ∀ p ∈ jointActualPrimeBand c 1 (t n), 0 ≤ w n p ∧ w n p ≤ 1) :\n    ∃ (ν : FiniteMeasure (JointActualRectangle c)) (φ : ℕ → ℕ), StrictMono φ ∧\n      Tendsto (fun n => jointActualMarkedIntensity c (t (φ n)) (tp (φ n))\n        (w (φ n)) (wp (φ n))) atTop (𝓝 ν) ∧\n      (ν : Measure (JointActualRectangle c)).map (fun z : JointActualRectangle c => (z.1:ℝ)) =\n        jointActualLocationIntensity c ∧\n      (∃ κ : ProbabilityTheory.Kernel (Set.Icc c 1) (Set.Icc (0:ℝ) 1),\n        ProbabilityTheory.IsMarkovKernel κ ∧\n          (ν : Measure (JointActualRectangle c)).fst.compProd κ =\n            (ν : Measure (JointActualRectangle c))) ∧\n      ∀ j : ℕ, (Measure.pi (fun _ : Fin j => (ν : Measure (JointActualRectangle c))))\n        {z | ∑ i : Fin j, ((z i).1:ℝ) = 1} = 0",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "64e16aad976c90417421cbcc21c6d38452106956",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49978091532"
   },
   {
     "id": "Erdos708.slow_actual_inverse_residual_mass",
@@ -14949,7 +15005,14 @@
     "location": "§9 (11), shifted light-price approximation",
     "statement": "theorem slow_actual_capped_reciprocal_price (A : Finset ℕ) (s M : ℕ)\n    (z : ℕ → ℝ) (mp : 0 < M) (src : A ⊆ window 0 M)\n    (half : 2*A.card ≤ M)\n    (price : ∀ p ∈ primesTo M, 0 ≤ z p ∧ z p ≤ 1)\n    (good : 0 ≤ objective A (window s M) (slowActualLoad M z)) :\n    (∑ p ∈ primesTo M, z p/(p:ℝ)) ≤ 8",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "64e16aad976c90417421cbcc21c6d38452106956",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49978091532"
   },
   {
     "id": "Erdos708.slow_actual_diffuse_light_finite",
@@ -14958,7 +15021,14 @@
     "location": "§9 (11), shifted light-price approximation",
     "statement": "theorem slow_actual_diffuse_light_finite (A : Finset ℕ) (s M T : ℕ)\n    (β : ℝ) (z : ℕ → ℝ) (two : 2 ≤ T) (tm : T ≤ M) (bn : 0 ≤ β)\n    (src : A ⊆ window 0 M) (half : 2*A.card ≤ M)\n    (price : ∀ p ∈ primesTo M, 0 ≤ z p ∧ z p ≤ 1)\n    (good : 0 ≤ objective A (window s M) (slowActualLoad M z)) :\n    0 ≤ slowDiffuseMean T β z ∧\n      (∑ b ∈ window 0 M, |slowDiffuseLight M β z b-slowDiffuseMean T β z|)+\n        (∑ b ∈ window s M, |slowDiffuseLight M β z b-slowDiffuseMean T β z|) ≤\n          2*(M:ℝ)*slowDiffuseError M T β",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "64e16aad976c90417421cbcc21c6d38452106956",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49978091532"
   },
   {
     "id": "Erdos708.slow_eventual_actual_diffuse_light",
@@ -14967,7 +15037,14 @@
     "location": "§9 (11), shifted light-price approximation",
     "statement": "theorem slow_eventual_actual_diffuse_light (β η : ℝ)\n    (bp : 0 < β) (bu : β ≤ 1) (ep : 0 < η) :\n    ∀ᶠ M : ℕ in atTop, ∀ (s : ℕ) (A : Finset ℕ) (z : ℕ → ℝ),\n      A ⊆ window 0 M → 2*A.card ≤ M →\n      (∀ p ∈ primesTo M, 0 ≤ z p ∧ z p ≤ 1) →\n      0 ≤ objective A (window s M) (slowActualLoad M z) →\n      let C := slowDiffuseMean M.sqrt.sqrt.sqrt β z\n      0 ≤ C ∧\n        (∑ b ∈ window 0 M, |slowDiffuseLight M β z b-C|)+\n          (∑ b ∈ window s M, |slowDiffuseLight M β z b-C|) ≤\n            (128*Real.sqrt β+η)*(M:ℝ)",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "64e16aad976c90417421cbcc21c6d38452106956",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49978091532"
   },
   {
     "id": "Erdos708.slow_actual_active_reciprocal_mass",
@@ -14976,7 +15053,14 @@
     "location": "§9 (12), actual capped price-floor reduction",
     "statement": "theorem slow_actual_active_reciprocal_mass (A : Finset ℕ) (s M : ℕ)\n    (β : ℝ) (z : ℕ → ℝ) (mp : 0 < M) (bp : 0 < β)\n    (src : A ⊆ window 0 M) (half : 2*A.card ≤ M)\n    (floor : ∀ p ∈ primesTo M, z p = 0 ∨ (β ≤ z p ∧ z p ≤ 1))\n    (good : 0 ≤ objective A (window s M) (slowActualLoad M z)) :\n    (∑ p ∈ slowFixedGapActive M z, (1:ℝ)/p) ≤ 8/β",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "64e16aad976c90417421cbcc21c6d38452106956",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49978091532"
   },
   {
     "id": "Erdos708.slow_actual_priced_rank_exponential",
@@ -14985,7 +15069,14 @@
     "location": "§9 (12), actual capped price-floor reduction",
     "statement": "theorem slow_actual_priced_rank_exponential (A : Finset ℕ) (s M : ℕ)\n    (β : ℝ) (z : ℕ → ℝ) (mp : 0 < M) (bp : 0 < β)\n    (src : A ⊆ window 0 M) (half : 2*A.card ≤ M)\n    (floor : ∀ p ∈ primesTo M, z p = 0 ∨ (β ≤ z p ∧ z p ≤ 1))\n    (good : 0 ≤ objective A (window s M) (slowActualLoad M z)) :\n    (∑ b ∈ window 0 M, Real.exp (slowFixedGapRank M z b:ℝ))/(M:ℝ) ≤\n      Real.exp (Real.exp 1*(8/β))",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "64e16aad976c90417421cbcc21c6d38452106956",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49978091532"
   },
   {
     "id": "Erdos708.slow_eventual_actual_capped_price_floor",
@@ -14994,7 +15085,14 @@
     "location": "§9 (12), actual capped price-floor reduction",
     "statement": "theorem slow_eventual_actual_capped_price_floor (ρ₀ ε : ℝ)\n    (rp : 0 < ρ₀) (ep : 0 < ε) :\n    ∃ β : ℝ, 0 < β ∧ β ≤ 1 ∧\n      ∀ᶠ M : ℕ in atTop, ∀ (s : ℕ) (A : Finset ℕ) (z : ℕ → ℝ),\n        A ⊆ window 0 M → ρ₀*(M:ℝ) ≤ A.card → 2*A.card ≤ M →\n        (∀ p ∈ primesTo M, 0 ≤ z p ∧ z p ≤ 1) →\n        (2+ε)*(A.card:ℝ) ≤ objective A (window s M) (slowActualLoad M z) →\n        let C := slowDiffuseMean M.sqrt.sqrt.sqrt β z\n        let zh := slowFixedGapPrices β C z\n        0 ≤ C ∧ C < 1 ∧\n          (∀ p ∈ primesTo M, zh p = 0 ∨ (β ≤ zh p ∧ zh p ≤ 1)) ∧\n          (2+ε/2)*(A.card:ℝ) ≤ objective A (window s M) (slowActualLoad M zh) ∧\n          (∑ p ∈ slowFixedGapActive M zh, (1:ℝ)/p) ≤ 8/β ∧\n          (∑ b ∈ window 0 M, Real.exp (slowFixedGapRank M zh b:ℝ))/(M:ℝ) ≤\n            Real.exp (Real.exp 1*(8/β))",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "64e16aad976c90417421cbcc21c6d38452106956",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49978091532"
   },
   {
     "id": "Erdos708.slow_eventual_actual_price_floor",
@@ -15003,7 +15101,14 @@
     "location": "§9 (12), actual capped price-floor reduction",
     "statement": "theorem slow_eventual_actual_price_floor (ρ₀ ε : ℝ)\n    (rp : 0 < ρ₀) (ep : 0 < ε) :\n    ∃ β : ℝ, 0 < β ∧ β ≤ 1 ∧\n      ∀ᶠ M : ℕ in atTop, ∀ (s : ℕ) (A : Finset ℕ) (z : ℕ → ℝ),\n        A ⊆ window 0 M → ρ₀*(M:ℝ) ≤ A.card → 2*A.card ≤ M →\n        (∀ p ∈ primesTo M, 0 ≤ z p ∧ z p ≤ 1) →\n        (2+ε)*(A.card:ℝ) ≤ objective A (window s M)\n          (fun b => ∑ p ∈ primesTo M, z p*(b.factorization p:ℝ)) →\n        ∃ zh : ℕ → ℝ,\n          (∀ p ∈ primesTo M, zh p = 0 ∨ (β ≤ zh p ∧ zh p ≤ 1)) ∧\n          (2+ε/2)*(A.card:ℝ) ≤ objective A (window s M) (slowActualLoad M zh) ∧\n          (∑ p ∈ slowFixedGapActive M zh, (1:ℝ)/p) ≤ 8/β ∧\n          (∑ b ∈ window 0 M, Real.exp (slowFixedGapRank M zh b:ℝ))/(M:ℝ) ≤\n            Real.exp (Real.exp 1*(8/β))",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "64e16aad976c90417421cbcc21c6d38452106956",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49978091532"
   },
   {
     "id": "Erdos708.capped_actual_first_rare_spec",
@@ -15121,7 +15226,14 @@
     "location": "§10 (13)–(14), actual second-largest singleton-bank assembly before fixed-c specialization",
     "statement": "theorem slow_actual_inverse_unsaturated_banks\n    (s M U : ℕ) (D : Finset ℕ) (ell : ℝ) (z : ℕ → ℝ)\n    (src : D ⊆ window 0 M) (hu : 2 ≤ U) (um : U ≤ M)\n    (vl : 20 ≤ Real.log (U:ℝ)) (el : 21 ≤ ell)\n    (price : ∀ p ∈ primesTo M, 0 ≤ z p ∧ z p ≤ 1)\n    (sf : ∀ a ∈ D, ∀ p ∈ primesTo M, U < p → ¬p^2 ∣ a)\n    (long : ∀ a ∈ D, Real.exp (200*ell*Real.log (U:ℝ))^2 ≤\n      (M:ℝ)/slowActualProfile U a) :\n    let profile := slowActualProfile U\n    let core := slowActualLoad U z\n    let Z := slowActualLoad M z\n    let P := (primesTo M).filter (fun p => U < p ∧ 0 < z p)\n    let R := fun a => P.filter (· ∣ a)\n    let q := fun a => ((R a).erase ((R a).sup id)).sup id\n    let T := D.filter (fun a => core (profile a) < 1)\n    let Iu := (window s M).filter (fun b => core (profile b) < 1)\n    let ε := 5*Real.exp (9/10)*Real.exp (-90*ell)\n    ε ≤ 1/2 →\n    (∑ a ∈ T, max (Z a-2) 0) ≤\n      (1+4*ε)*(∑ b ∈ Iu, max (Z b-1) 0)+\n        (∑ a ∈ T, if 2 ≤ (R a).card then max ((R a).sum z-z (q a)-1) 0 else 0)",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "64e16aad976c90417421cbcc21c6d38452106956",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49978091532"
   },
   {
     "id": "Erdos708.slow_actual_inverse_global",
@@ -15130,7 +15242,14 @@
     "location": "§10 (13)–(14), actual second-largest singleton-bank assembly before fixed-c specialization",
     "statement": "theorem slow_actual_inverse_global\n    (s M U : ℕ) (A : Finset ℕ) (ell : ℝ) (z : ℕ → ℝ)\n    (mp : 0 < M) (hu : 2 ≤ U) (um : U ≤ M)\n    (vl : 20 ≤ Real.log (U:ℝ)) (el : 21 ≤ ell)\n    (src : A ⊆ window 0 M) (half : 2*A.card ≤ M) (ne : A.Nonempty)\n    (price : ∀ p ∈ primesTo M, 0 ≤ z p ∧ z p ≤ 1)\n    (good : 0 ≤ objective A (window s M) (slowActualLoad M z)) :\n    let profile := slowActualProfile U\n    let core := slowActualLoad U z\n    let Z := slowActualLoad M z\n    let D := A.filter (fun a => (profile a)^2 ≤ M ∧\n      ∀ p ∈ primesTo M, U < p → ¬p^2 ∣ a)\n    let P := (primesTo M).filter (fun p => U < p ∧ 0 < z p)\n    let R := fun a => P.filter (· ∣ a)\n    let q := fun a => ((R a).erase ((R a).sup id)).sup id\n    let T := D.filter (fun a => core (profile a) < 1)\n    let ε := 5*Real.exp (9/10)*Real.exp (-90*ell)\n    let L := Real.log (M:ℝ)/(2*Real.log (U:ℝ))\n    let budget := (A.card:ℝ)*(Real.exp 1*8+Real.log ((M:ℝ)/A.card))\n    let loss := (M:ℝ)/U*(Real.exp 1*8+Real.log (U:ℝ)+1)+\n      (M:ℝ)*Real.exp (8*Real.exp 1-L)*(L+1)\n    ε ≤ 1/2 →\n    (∀ a ∈ D, Real.exp (200*ell*Real.log (U:ℝ))^2 ≤ (M:ℝ)/profile a) →\n    objective A (window s M) Z ≤ 2*(A.card:ℝ)+\n      (∑ a ∈ T, if 2 ≤ (R a).card then max ((R a).sum z-z (q a)-1) 0 else 0)+\n        8*ε*budget+loss",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "64e16aad976c90417421cbcc21c6d38452106956",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49978091532"
   },
   {
     "id": "Erdos708.slow_fixed_c_cutoff_level",
@@ -15226,7 +15345,14 @@
     "location": "§11, independent size/deficit thresholds conditional on the required extended capped input",
     "statement": "theorem slow_integer_uniform_of_capped_extended_range\n    (ε : ℝ) (ep : 0 < ε) (eu : ε ≤ 1)\n    (dual : ∀ᶠ t : ℝ in atTop, ∀ (s M : ℕ) (B : Finset ℕ) (z : ℕ → ℝ),\n      B ⊆ window 0 M → 2*B.card ≤ M → B.Nonempty →\n      t = Real.log ((M:ℝ)/B.card) →\n      t ≤ 2*Real.log (Real.log M)+Real.log (16/ε) →\n      (∀ p ∈ primesTo M, 0 ≤ z p ∧ z p ≤ 1) →\n      objective B (window s M) (cappedLoad (primesTo M)\n        (fun p j => min (z p*(j:ℝ)) 1)) ≤ (2+ε/4)*B.card) :\n    ∃ N : ℕ, ∃ T : ℝ, ∀ (n : ℕ) (t : ℝ), N ≤ n → T ≤ t →\n      ∀ (s M : ℕ) (A : Finset ℕ), A.card = n → 4*n ≤ M →\n      A ⊆ window 0 M → t = Real.log ((M:ℝ)/n) →\n      t ≤ 2*Real.log (Real.log M) →\n      (tau A (window s M):ℝ) ≤ (2+ε)*n",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "64e16aad976c90417421cbcc21c6d38452106956",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49978091532"
   },
   {
     "id": "Erdos708.slow_actual_inverse_rank_le_active",
@@ -15235,7 +15361,14 @@
     "location": "§10, bounded priced-rank residual tail from the canonical active-rank exponential moment",
     "statement": "theorem slow_actual_inverse_rank_le_active (M U a : ℕ) (z : ℕ → ℝ) :\n    slowActualInverseRank M U z a ≤ slowFixedGapRank M z a",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "64e16aad976c90417421cbcc21c6d38452106956",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49978091532"
   },
   {
     "id": "Erdos708.slow_actual_inverse_residual_nonneg",
@@ -15244,7 +15377,14 @@
     "location": "§10, bounded priced-rank residual tail from the canonical active-rank exponential moment",
     "statement": "theorem slow_actual_inverse_residual_nonneg (M U a : ℕ) (z : ℕ → ℝ) :\n    0 ≤ slowActualInverseResidual M U z a",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "64e16aad976c90417421cbcc21c6d38452106956",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49978091532"
   },
   {
     "id": "Erdos708.slow_actual_inverse_residual_zero_of_rank_lt_three",
@@ -15253,7 +15393,14 @@
     "location": "§10, bounded priced-rank residual tail from the canonical active-rank exponential moment",
     "statement": "theorem slow_actual_inverse_residual_zero_of_rank_lt_three\n    (M U a : ℕ) (z : ℕ → ℝ)\n    (price : ∀ p ∈ primesTo M, 0 ≤ z p ∧ z p ≤ 1)\n    (small : slowActualInverseRank M U z a < 3) :\n    slowActualInverseResidual M U z a = 0",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "64e16aad976c90417421cbcc21c6d38452106956",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49978091532"
   },
   {
     "id": "Erdos708.slow_actual_inverse_residual_le_rank",
@@ -15262,7 +15409,14 @@
     "location": "§10, bounded priced-rank residual tail from the canonical active-rank exponential moment",
     "statement": "theorem slow_actual_inverse_residual_le_rank (M U a : ℕ) (z : ℕ → ℝ)\n    (price : ∀ p ∈ primesTo M, 0 ≤ z p ∧ z p ≤ 1) :\n    slowActualInverseResidual M U z a ≤ (slowActualInverseRank M U z a:ℝ)",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "64e16aad976c90417421cbcc21c6d38452106956",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49978091532"
   },
   {
     "id": "Erdos708.slow_actual_inverse_rank_tail_moment",
@@ -15271,7 +15425,14 @@
     "location": "§10, bounded priced-rank residual tail from the canonical active-rank exponential moment",
     "statement": "theorem slow_actual_inverse_rank_tail_moment (M U R : ℕ) (D : Finset ℕ)\n    (z : ℕ → ℝ) (src : D ⊆ window 0 M) :\n    (R:ℝ)*(∑ a ∈ D.filter (fun a => R < slowActualInverseRank M U z a),\n      (slowActualInverseRank M U z a:ℝ)) ≤\n      2*(∑ b ∈ window 0 M, Real.exp (slowFixedGapRank M z b:ℝ))",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "64e16aad976c90417421cbcc21c6d38452106956",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49978091532"
   },
   {
     "id": "Erdos708.slow_actual_inverse_ranks_from_moment",
@@ -15280,7 +15441,14 @@
     "location": "§10, bounded priced-rank residual tail from the canonical active-rank exponential moment",
     "statement": "theorem slow_actual_inverse_ranks_from_moment (β ρ₀ ε : ℝ)\n    (rp : 0 < ρ₀) (ep : 0 < ε) :\n    ∃ R : ℕ, 3 ≤ R ∧\n      ∀ (M U : ℕ) (A D : Finset ℕ) (z : ℕ → ℝ),\n        0 < M → D ⊆ A → A ⊆ window 0 M → ρ₀*(M:ℝ) ≤ A.card →\n        (∀ p ∈ primesTo M, 0 ≤ z p ∧ z p ≤ 1) →\n        (∑ b ∈ window 0 M, Real.exp (slowFixedGapRank M z b:ℝ))/(M:ℝ) ≤\n          Real.exp (Real.exp 1*(8/β)) →\n        let r := slowActualInverseRank M U z\n        let δ := slowActualInverseResidual M U z\n        let B := slowActualInverseRankRows M U R z D\n        (∑ a ∈ D.filter (fun a => R < r a), (r a:ℝ)) ≤ ε*(A.card:ℝ)/8 ∧\n        (∑ a ∈ D.filter (fun a => R < r a), δ a) ≤ ε*(A.card:ℝ)/8 ∧\n        (ε*(A.card:ℝ)/4 ≤ ∑ a ∈ D, δ a →\n          ε*(A.card:ℝ)/8 ≤ ∑ a ∈ B, δ a ∧\n          ε/(8*(R:ℝ))*(A.card:ℝ) ≤ (B.card:ℝ) ∧ B.Nonempty)",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "64e16aad976c90417421cbcc21c6d38452106956",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49978091532"
   },
   {
     "id": "Erdos708.slow_actual_inverse_ranks_of_price_floor",
@@ -15289,7 +15457,14 @@
     "location": "§10, bounded priced-rank residual tail from the canonical active-rank exponential moment",
     "statement": "theorem slow_actual_inverse_ranks_of_price_floor (β ρ₀ ε : ℝ)\n    (bp : 0 < β) (rp : 0 < ρ₀) (ep : 0 < ε) :\n    ∃ R : ℕ, 3 ≤ R ∧\n      ∀ (M s U : ℕ) (A D : Finset ℕ) (z : ℕ → ℝ),\n        0 < M → D ⊆ A → A ⊆ window 0 M → ρ₀*(M:ℝ) ≤ A.card →\n        2*A.card ≤ M →\n        (∀ p ∈ primesTo M, z p = 0 ∨ (β ≤ z p ∧ z p ≤ 1)) →\n        0 ≤ objective A (window s M) (slowActualLoad M z) →\n        let r := slowActualInverseRank M U z\n        let δ := slowActualInverseResidual M U z\n        let B := slowActualInverseRankRows M U R z D\n        (∑ a ∈ D.filter (fun a => R < r a), (r a:ℝ)) ≤ ε*(A.card:ℝ)/8 ∧\n        (∑ a ∈ D.filter (fun a => R < r a), δ a) ≤ ε*(A.card:ℝ)/8 ∧\n        (ε*(A.card:ℝ)/4 ≤ ∑ a ∈ D, δ a →\n          ε*(A.card:ℝ)/8 ≤ ∑ a ∈ B, δ a ∧\n          ε/(8*(R:ℝ))*(A.card:ℝ) ≤ (B.card:ℝ) ∧ B.Nonempty)",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "64e16aad976c90417421cbcc21c6d38452106956",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49978091532"
   },
   {
     "id": "Erdos708.capped_actual_adaptive_prime_cutoff",
@@ -15298,7 +15473,14 @@
     "location": "§3, full-price source exceptions and adaptive scales; reciprocal-label proof alignment remains separate",
     "statement": "theorem capped_actual_adaptive_prime_cutoff (M p : ℕ) (A : Finset ℕ) :\n    p ∈ primesTo (cappedAdaptiveU M A) ↔\n      p.Prime ∧ (p:ℝ) ≤ exp (cappedAdaptiveV M A)",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "64e16aad976c90417421cbcc21c6d38452106956",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49978091532"
   },
   {
     "id": "Erdos708.capped_actual_adaptive_omega_eq",
@@ -15307,7 +15489,14 @@
     "location": "§3, full-price source exceptions and adaptive scales; reciprocal-label proof alignment remains separate",
     "statement": "theorem capped_actual_adaptive_omega_eq (M a : ℕ) (ha : a ∈ window 0 M) :\n    cappedAdaptiveOmega M a=(a.primeFactorsList.length:ℝ)",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "64e16aad976c90417421cbcc21c6d38452106956",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49978091532"
   },
   {
     "id": "Erdos708.capped_actual_adaptive_rankin_branches",
@@ -15316,7 +15505,14 @@
     "location": "§3, full-price source exceptions and adaptive scales; reciprocal-label proof alignment remains separate",
     "statement": "theorem capped_actual_adaptive_rankin_branches :\n    ∀ᶠ M : ℕ in atTop, ∀ (A : Finset ℕ) (z : ℕ → ℝ),\n      A ⊆ window 0 M →\n      (∀ p ∈ primesTo M, 0 ≤ z p ∧ z p ≤ 1) →\n      let L := log (M:ℝ)\n      let D := log L\n      let B := cappedAdaptiveB M A\n      let V := cappedAdaptiveV M A\n      let U := cappedAdaptiveU M A\n      let Q := A.filter (fun a => exp ((4/5:ℝ)*L) <\n        (cappedAdaptiveSmoothPart U a:ℝ))\n      (2*D ≤ L/(B^2*log B) →\n        (∑ a ∈ Q, cappedActualLoad M z a) ≤\n          (L/log 2)*(M:ℝ)*exp (8*exp 1-(4/5:ℝ)*B^2*log B)) ∧\n      (L/(B^2*log B) ≤ 2*D →\n        (∑ a ∈ Q, cappedActualLoad M z a) ≤\n          (L/log 2)*(M:ℝ)*exp (-(8/25:ℝ)*L)*((M:ℝ)^(1/100:ℝ)))",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "64e16aad976c90417421cbcc21c6d38452106956",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49978091532"
   },
   {
     "id": "Erdos708.capped_actual_adaptive_high_omega_price",
@@ -15325,7 +15521,14 @@
     "location": "§3, full-price source exceptions and adaptive scales; reciprocal-label proof alignment remains separate",
     "statement": "theorem capped_actual_adaptive_high_omega_price (M : ℕ) (A : Finset ℕ)\n    (z : ℕ → ℝ) (hm : 2 ≤ M) (src : A ⊆ window 0 M)\n    (price : ∀ p ∈ primesTo M, 0 ≤ z p ∧ z p ≤ 1) :\n    let B := cappedAdaptiveB M A\n    let Q := A.filter (fun a => cappedAdaptiveRankConstant*B < cappedAdaptiveOmega M a)\n    (∑ a ∈ Q, cappedActualLoad M z a) ≤\n      (log (M:ℝ)/log 2)*(M:ℝ)*\n        exp (cappedAdaptiveMomentConstant+log (log (M:ℝ))/2-8*B)",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "64e16aad976c90417421cbcc21c6d38452106956",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49978091532"
   },
   {
     "id": "Erdos708.capped_actual_adaptive_source_exceptions",
@@ -15334,7 +15537,14 @@
     "location": "§3, full-price source exceptions and adaptive scales; reciprocal-label proof alignment remains separate",
     "statement": "theorem capped_actual_adaptive_source_exceptions (ε : ℝ) (ep : 0<ε) :\n    ∀ᶠ M : ℕ in atTop, ∀ (s : ℕ) (A : Finset ℕ) (z : ℕ → ℝ),\n      A ⊆ window 0 M → A.Nonempty →\n      (∀ p ∈ primesTo M, 0 ≤ z p ∧ z p ≤ 1) →\n      cappedAdaptiveT M A ≤ (3/10:ℝ)*log (M:ℝ) →\n      let B := cappedAdaptiveB M A\n      let U := cappedAdaptiveU M A\n      let R := A.filter (fun a => cappedAdaptiveOmega M a ≤ cappedAdaptiveRankConstant*B ∧\n        (cappedAdaptiveSmoothPart U a:ℝ) ≤ exp ((4/5:ℝ)*log (M:ℝ)))\n      (∑ a ∈ A\\R, cappedActualLoad M z a) ≤ ε*(A.card:ℝ) ∧\n      (∀ a ∈ R, cappedActualLoad M z a ≤ cappedAdaptiveRankConstant*B ∧\n        (M:ℝ)^(1/5:ℝ) ≤ (M:ℝ)/(cappedAdaptiveSmoothPart U a:ℝ)) ∧\n      (∑ a ∈ A, cappedActualLoad M z a) ≤\n        cappedAdaptiveRankConstant*(A.card:ℝ)*B ∧\n      (0 ≤ objective A (window s M) (cappedActualLoad M z) →\n        (∑ b ∈ window s M, max (cappedActualLoad M z b-1) 0) ≤\n          cappedAdaptiveRankConstant*(A.card:ℝ)*B)",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "64e16aad976c90417421cbcc21c6d38452106956",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49978091532"
   },
   {
     "id": "Erdos708.capped_actual_adaptive_scales",
@@ -15343,7 +15553,14 @@
     "location": "§3, full-price source exceptions and adaptive scales; reciprocal-label proof alignment remains separate",
     "statement": "theorem capped_actual_adaptive_scales :\n    ∀ᶠ M : ℕ in atTop, ∀ A : Finset ℕ,\n      cappedAdaptiveT M A ≤ (3/10:ℝ)*log (M:ℝ) →\n      let L := log (M:ℝ)\n      let D := log L\n      let B := cappedAdaptiveB M A\n      let ell := cappedAdaptiveEll M A\n      let V := cappedAdaptiveV M A\n      L^2 ≤ exp V ∧ D*V/L ≤ 2*D^2/L+1/(B*ell)",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "64e16aad976c90417421cbcc21c6d38452106956",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49978091532"
   },
   {
     "id": "Erdos708.capped_actual_adaptive_log_power_budget",
@@ -15352,7 +15569,14 @@
     "location": "§3, full-price source exceptions and adaptive scales; reciprocal-label proof alignment remains separate",
     "statement": "theorem capped_actual_adaptive_log_power_budget (a ε : ℝ) (an : 0≤a) (ep : 0<ε) :\n    ∀ᶠ M : ℕ in atTop, ∀ A : Finset ℕ,\n      cappedAdaptiveT M A ≤ (3/10:ℝ)*log (M:ℝ) →\n      let L := log (M:ℝ)\n      let D := log L\n      let ell := cappedAdaptiveEll M A\n      ell^a*D*cappedAdaptiveV M A/L ≤ ε",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "64e16aad976c90417421cbcc21c6d38452106956",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49978091532"
   },
   {
     "id": "Erdos708.capped_actual_adaptive_fixed_power_budget",
@@ -15361,7 +15585,14 @@
     "location": "§3, full-price source exceptions and adaptive scales; reciprocal-label proof alignment remains separate",
     "statement": "theorem capped_actual_adaptive_fixed_power_budget (a ε : ℝ) (ep : 0<ε) :\n    ∀ᶠ M : ℕ in atTop, ∀ A : Finset ℕ,\n      cappedAdaptiveT M A ≤ (3/10:ℝ)*log (M:ℝ) →\n      let L := log (M:ℝ)\n      let D := log L\n      (cappedAdaptiveEll M A)^a*D*cappedAdaptiveV M A/L ≤ ε",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "64e16aad976c90417421cbcc21c6d38452106956",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49978091532"
   },
   {
     "id": "Erdos708.capped_actual_adaptive_V_budget",
@@ -15370,7 +15601,14 @@
     "location": "§3, full-price source exceptions and adaptive scales; reciprocal-label proof alignment remains separate",
     "statement": "theorem capped_actual_adaptive_V_budget (ε : ℝ) (ep : 0<ε) :\n    ∀ᶠ M : ℕ in atTop, ∀ A : Finset ℕ,\n      cappedAdaptiveT M A ≤ (3/10:ℝ)*log (M:ℝ) →\n      cappedAdaptiveV M A/log (M:ℝ) ≤ ε",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "64e16aad976c90417421cbcc21c6d38452106956",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49978091532"
   },
   {
     "id": "Erdos708.capped_actual_adaptive_V_subpower",
@@ -15379,7 +15617,14 @@
     "location": "§3, full-price source exceptions and adaptive scales; reciprocal-label proof alignment remains separate",
     "statement": "theorem capped_actual_adaptive_V_subpower (δ : ℝ) (dp : 0<δ) (d1 : δ≤1) :\n    ∀ᶠ M : ℕ in atTop, ∀ A : Finset ℕ,\n      cappedAdaptiveT M A ≤ (3/10:ℝ)*log (M:ℝ) →\n      cappedAdaptiveV M A/log (M:ℝ) ≤ (cappedAdaptiveB M A)^(δ-1)",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "64e16aad976c90417421cbcc21c6d38452106956",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49978091532"
   },
   {
     "id": "Erdos708.capped_actual_adaptive_lower_scales",
@@ -15388,7 +15633,14 @@
     "location": "§3, full-price source exceptions and adaptive scales; reciprocal-label proof alignment remains separate",
     "statement": "theorem capped_actual_adaptive_lower_scales (R : ℝ) (r1 : 1≤R) :\n    ∀ᶠ M : ℕ in atTop, ∀ A : Finset ℕ,\n      R^2*(log (log (log (M:ℝ))))^2 ≤ cappedAdaptiveT M A →\n      let ell := cappedAdaptiveEll M A\n      let f := cappedAdaptiveF M A\n      R≤f ∧ 1/ell^2 ≤ cappedAdaptiveKappa M A ∧\n        ell^2*f^2 ≤ cappedAdaptiveT M A",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "64e16aad976c90417421cbcc21c6d38452106956",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49978091532"
   },
   {
     "id": "Erdos708.capped_actual_adaptive_lower_budgets",
@@ -15397,7 +15649,14 @@
     "location": "§3, full-price source exceptions and adaptive scales; reciprocal-label proof alignment remains separate",
     "statement": "theorem capped_actual_adaptive_lower_budgets (ε : ℝ) (ep : 0<ε) :\n    ∀ᶠ M : ℕ in atTop, ∀ A : Finset ℕ,\n      (max 1 (1/ε))^2*(log (log (log (M:ℝ))))^2 ≤ cappedAdaptiveT M A →\n      cappedAdaptiveKappa M A*cappedAdaptiveEll M A ≤ ε ∧\n      (cappedAdaptiveEll M A)^2*cappedAdaptiveF M A ≤ ε*cappedAdaptiveT M A",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "64e16aad976c90417421cbcc21c6d38452106956",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49978091532"
   },
   {
     "id": "Erdos708.capped_actual_adaptive_profile_separation",
@@ -15406,7 +15665,14 @@
     "location": "§3, full-price source exceptions and adaptive scales; reciprocal-label proof alignment remains separate",
     "statement": "theorem capped_actual_adaptive_profile_separation (ε : ℝ) (ep : 0<ε) :\n    ∀ᶠ M : ℕ in atTop, ∀ A : Finset ℕ,\n      cappedAdaptiveT M A ≤ (3/10:ℝ)*log (M:ℝ) →\n      (log (log (log (M:ℝ))))^2 ≤ cappedAdaptiveT M A →\n      0<cappedAdaptiveKappa M A ∧ 1<cappedAdaptivePZero M A ∧\n        log (cappedAdaptiveHStar M A)/log (cappedAdaptivePZero M A) ≤ ε",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "64e16aad976c90417421cbcc21c6d38452106956",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49978091532"
   },
   {
     "id": "Erdos708.joint_actual_product_weak_convergence",
@@ -15415,7 +15681,14 @@
     "location": "§3 (4), actual factorial limits, finite-order inverse expansion and extracted subsequence",
     "statement": "theorem joint_actual_product_weak_convergence (c : ℝ) (j : ℕ)\n    (μ : ℕ → FiniteMeasure (JointActualRectangle c))\n    (ν : FiniteMeasure (JointActualRectangle c)) (conv : Tendsto μ atTop (𝓝 ν)) :\n    Tendsto (fun n => jointActualProductIntensity c j (μ n)) atTop\n      (𝓝 (jointActualProductIntensity c j ν))",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "64e16aad976c90417421cbcc21c6d38452106956",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49978091532"
   },
   {
     "id": "Erdos708.joint_actual_repeated_prime_mass_bound",
@@ -15424,7 +15697,14 @@
     "location": "§3 (4), actual factorial limits, finite-order inverse expansion and extracted subsequence",
     "statement": "theorem joint_actual_repeated_prime_mass_bound (c t : ℝ) (tp : 0 < t)\n    (w : ℕ → ℝ) (wp : ∀ p ∈ jointActualPrimeBand c 1 t, 0 ≤ w p ∧ w p ≤ 1) (j : ℕ) :\n    (jointActualProductIntensity c j (jointActualMarkedIntensity c t tp w wp)).toMeasure.real\n      (jointActualRepeatedLocations c j) ≤\n      (j:ℝ)^2 * (∑ p ∈ jointActualPrimeBand c 1 t, (1/(p:ℝ))^2) *\n        (∑ p ∈ jointActualPrimeBand c 1 t, 1/(p:ℝ))^(j-2)",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "64e16aad976c90417421cbcc21c6d38452106956",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49978091532"
   },
   {
     "id": "Erdos708.joint_actual_repeated_prime_mass_limit",
@@ -15433,7 +15713,14 @@
     "location": "§3 (4), actual factorial limits, finite-order inverse expansion and extracted subsequence",
     "statement": "theorem joint_actual_repeated_prime_mass_limit (c : ℝ) (cp : 0 < c) (cu : c < 1)\n    (t : ℕ → ℝ) (tp : ∀ n, 0 < t n) (grow : Tendsto t atTop atTop)\n    (w : ℕ → ℕ → ℝ)\n    (wp : ∀ n, ∀ p ∈ jointActualPrimeBand c 1 (t n), 0 ≤ w n p ∧ w n p ≤ 1)\n    (j : ℕ) :\n    Tendsto (fun n => (jointActualProductIntensity c j\n      (jointActualMarkedIntensity c (t n) (tp n) (w n) (wp n))).toMeasure.real\n        (jointActualRepeatedLocations c j)) atTop (𝓝 0)",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "64e16aad976c90417421cbcc21c6d38452106956",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49978091532"
   },
   {
     "id": "Erdos708.joint_actual_tuple_product_boundary",
@@ -15442,7 +15729,14 @@
     "location": "§3 (4), actual factorial limits, finite-order inverse expansion and extracted subsequence",
     "statement": "theorem joint_actual_tuple_product_boundary (c t : ℝ) (tp : 0 < t)\n    (w : ℕ → ℝ) (wp : ∀ p ∈ jointActualPrimeBand c 1 t, 0 ≤ w p ∧ w p ≤ 1)\n    (j : ℕ) (q : Fin j → jointActualPrimeBand c 1 t) :\n    (fun i => jointActualMarkedPoint c t tp w wp (q i)) ∈ jointActualClosedSimplex c j ↔\n      (∏ i, (q i).val) ≤ ⌊exp t⌋₊",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "64e16aad976c90417421cbcc21c6d38452106956",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49978091532"
   },
   {
     "id": "Erdos708.joint_actual_factorial_integral",
@@ -15451,7 +15745,14 @@
     "location": "§3 (4), actual factorial limits, finite-order inverse expansion and extracted subsequence",
     "statement": "theorem joint_actual_factorial_integral (c t : ℝ) (tp : 0 < t)\n    (w : ℕ → ℝ) (wp : ∀ p ∈ jointActualPrimeBand c 1 t, 0 ≤ w p ∧ w p ≤ 1)\n    (j : ℕ) (f : C(Fin j → JointActualRectangle c, ℝ)) :\n    (∫ z, f z ∂(jointActualFactorialIntensity c t tp w wp j).toMeasure) =\n      ∑ q : Fin j → jointActualPrimeBand c 1 t,\n        if Function.Injective q ∧ (∏ i, (q i).val) ≤ ⌊exp t⌋₊ then\n          (∏ i, 1/((q i).val:ℝ))*f (fun i => jointActualMarkedPoint c t tp w wp (q i))\n        else 0",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "64e16aad976c90417421cbcc21c6d38452106956",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49978091532"
   },
   {
     "id": "Erdos708.joint_actual_factorial_weak_convergence",
@@ -15460,7 +15761,14 @@
     "location": "§3 (4), actual factorial limits, finite-order inverse expansion and extracted subsequence",
     "statement": "theorem joint_actual_factorial_weak_convergence (c : ℝ) (cp : 0 < c) (cu : c < 1)\n    (t : ℕ → ℝ) (tp : ∀ n, 0 < t n) (grow : Tendsto t atTop atTop)\n    (w : ℕ → ℕ → ℝ)\n    (wp : ∀ n, ∀ p ∈ jointActualPrimeBand c 1 (t n), 0 ≤ w n p ∧ w n p ≤ 1)\n    (ν : FiniteMeasure (JointActualRectangle c))\n    (conv : Tendsto (fun n => jointActualMarkedIntensity c (t n) (tp n) (w n) (wp n))\n      atTop (𝓝 ν)) (j : ℕ) :\n    Tendsto (fun n => jointActualFactorialIntensity c (t n) (tp n) (w n) (wp n) j)\n      atTop (𝓝 (jointActualFactorialLimit c j ν))",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "64e16aad976c90417421cbcc21c6d38452106956",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49978091532"
   },
   {
     "id": "Erdos708.joint_actual_tuple_delta_threshold",
@@ -15469,7 +15777,14 @@
     "location": "§3 (4), actual factorial limits, finite-order inverse expansion and extracted subsequence",
     "statement": "theorem joint_actual_tuple_delta_threshold (c : ℝ) (j : ℕ) (d e : ℝ)\n    (z : Fin j → JointActualRectangle c) :\n    |jointActualDeltaPrice c j d z-jointActualDeltaPrice c j e z| ≤\n      (2:ℝ)^j*|d-e|",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "64e16aad976c90417421cbcc21c6d38452106956",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49978091532"
   },
   {
     "id": "Erdos708.joint_actual_factorial_price_rank",
@@ -15478,7 +15793,14 @@
     "location": "§3 (4), actual factorial limits, finite-order inverse expansion and extracted subsequence",
     "statement": "theorem joint_actual_factorial_price_rank (c t : ℝ) (tp : 0 < t)\n    (w : ℕ → ℝ) (wp : ∀ p ∈ jointActualPrimeBand c 1 t, 0 ≤ w p ∧ w p ≤ 1)\n    (j : ℕ) (d : ℝ) :\n    (∫ z, jointActualDeltaPrice c j d z ∂(jointActualFactorialIntensity c t tp w wp j).toMeasure) /\n        (j.factorial:ℝ) =\n      ∑ D ∈ ((jointActualPrimeBand c 1 t).powersetCard j).filter\n          (fun D => D.prod id ≤ ⌊exp t⌋₊),\n        maskDelta (fun B => max (B.sum w-d-1) 0) D / ((D.prod id:ℕ):ℝ)",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "64e16aad976c90417421cbcc21c6d38452106956",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49978091532"
   },
   {
     "id": "Erdos708.joint_actual_factorial_order_bound",
@@ -15487,7 +15809,14 @@
     "location": "§3 (4), actual factorial limits, finite-order inverse expansion and extracted subsequence",
     "statement": "theorem joint_actual_factorial_order_bound (c : ℝ) (cp : 0 < c) (j : ℕ)\n    (z : Fin j → JointActualRectangle c) (hz : z ∈ jointActualClosedSimplex c j) :\n    j ≤ ⌊1/c⌋₊",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "64e16aad976c90417421cbcc21c6d38452106956",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49978091532"
   },
   {
     "id": "Erdos708.joint_actual_inverse_factorial_expansion",
@@ -15496,7 +15825,14 @@
     "location": "§3 (4), actual factorial limits, finite-order inverse expansion and extracted subsequence",
     "statement": "theorem joint_actual_inverse_factorial_expansion (c t : ℝ) (cp : 0 < c) (tp : 0 < t)\n    (w : ℕ → ℝ) (wp : ∀ p ∈ jointActualPrimeBand c 1 t, 0 ≤ w p ∧ w p ≤ 1) (d : ℝ) :\n    (∑ D ∈ (jointActualPrimeBand c 1 t).powerset.filter (fun D => D.prod id ≤ ⌊exp t⌋₊),\n      maskDelta (fun B => max (B.sum w-d-1) 0) D / ((D.prod id:ℕ):ℝ)) =\n      ∑ j ∈ range (⌊1/c⌋₊+1),\n        (∫ z, jointActualDeltaPrice c j d z\n          ∂(jointActualFactorialIntensity c t tp w wp j).toMeasure)/(j.factorial:ℝ)",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "64e16aad976c90417421cbcc21c6d38452106956",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49978091532"
   },
   {
     "id": "Erdos708.joint_actual_factorial_price_limit",
@@ -15505,7 +15841,14 @@
     "location": "§3 (4), actual factorial limits, finite-order inverse expansion and extracted subsequence",
     "statement": "theorem joint_actual_factorial_price_limit (c : ℝ) (cp : 0 < c) (cu : c < 1)\n    (t : ℕ → ℝ) (tp : ∀ n, 0 < t n) (grow : Tendsto t atTop atTop)\n    (w : ℕ → ℕ → ℝ)\n    (wp : ∀ n, ∀ p ∈ jointActualPrimeBand c 1 (t n), 0 ≤ w n p ∧ w n p ≤ 1)\n    (ν : FiniteMeasure (JointActualRectangle c))\n    (conv : Tendsto (fun n => jointActualMarkedIntensity c (t n) (tp n) (w n) (wp n))\n      atTop (𝓝 ν)) (j : ℕ) (d : ℕ → ℝ) (d₀ : ℝ) (dc : Tendsto d atTop (𝓝 d₀)) :\n    Tendsto (fun n => (∫ z, jointActualDeltaPrice c j (d n) z\n        ∂(jointActualFactorialIntensity c (t n) (tp n) (w n) (wp n) j).toMeasure) /\n          (j.factorial:ℝ)) atTop\n      (𝓝 ((∫ z, jointActualDeltaPrice c j d₀ z ∂(jointActualFactorialLimit c j ν).toMeasure) /\n        (j.factorial:ℝ)))",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "64e16aad976c90417421cbcc21c6d38452106956",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49978091532"
   },
   {
     "id": "Erdos708.joint_actual_inverse_hinge_limit",
@@ -15514,7 +15857,14 @@
     "location": "§3 (4), actual factorial limits, finite-order inverse expansion and extracted subsequence",
     "statement": "theorem joint_actual_inverse_hinge_limit (c : ℝ) (cp : 0 < c) (cu : c < 1)\n    (t : ℕ → ℝ) (tp : ∀ n, 0 < t n) (grow : Tendsto t atTop atTop)\n    (w : ℕ → ℕ → ℝ)\n    (wp : ∀ n, ∀ p ∈ jointActualPrimeBand c 1 (t n), 0 ≤ w n p ∧ w n p ≤ 1)\n    (ν : FiniteMeasure (JointActualRectangle c))\n    (conv : Tendsto (fun n => jointActualMarkedIntensity c (t n) (tp n) (w n) (wp n))\n      atTop (𝓝 ν)) (d : ℕ → ℝ) (d₀ : ℝ) (dc : Tendsto d atTop (𝓝 d₀)) :\n    Tendsto (fun n => ∑ D ∈ (jointActualPrimeBand c 1 (t n)).powerset.filter\n        (fun D => D.prod id ≤ ⌊exp (t n)⌋₊),\n      maskDelta (fun B => max (B.sum (w n)-d n-1) 0) D / ((D.prod id:ℕ):ℝ)) atTop\n      (𝓝 (∑ j ∈ range (⌊1/c⌋₊+1),\n        (∫ z, jointActualDeltaPrice c j d₀ z ∂(jointActualFactorialLimit c j ν).toMeasure) /\n          (j.factorial:ℝ)))",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "64e16aad976c90417421cbcc21c6d38452106956",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49978091532"
   },
   {
     "id": "Erdos708.joint_actual_active_inverse_hinge_limit",
@@ -15523,7 +15873,14 @@
     "location": "§3 (4), actual factorial limits, finite-order inverse expansion and extracted subsequence",
     "statement": "theorem joint_actual_active_inverse_hinge_limit (c : ℝ) (cp : 0 < c) (cu : c < 1)\n    (t : ℕ → ℝ) (tp : ∀ n, 0 < t n) (grow : Tendsto t atTop atTop)\n    (P : ℕ → Finset ℕ) (sub : ∀ n, P n ⊆ jointActualPrimeBand c 1 (t n))\n    (w : ℕ → ℕ → ℝ)\n    (wp : ∀ n, ∀ p ∈ jointActualPrimeBand c 1 (t n),\n      0 ≤ (if p ∈ P n then w n p else 0) ∧ (if p ∈ P n then w n p else 0) ≤ 1)\n    (ν : FiniteMeasure (JointActualRectangle c))\n    (conv : Tendsto (fun n => jointActualMarkedIntensity c (t n) (tp n)\n      (fun p => if p ∈ P n then w n p else 0) (wp n)) atTop (𝓝 ν))\n    (d : ℕ → ℝ) (d₀ : ℝ) (dc : Tendsto d atTop (𝓝 d₀)) :\n    Tendsto (fun n => ∑ D ∈ (P n).powerset.filter (fun D => D.prod id ≤ ⌊exp (t n)⌋₊),\n      maskDelta (fun B => max (B.sum (w n)-d n-1) 0) D / ((D.prod id:ℕ):ℝ)) atTop\n      (𝓝 (∑ j ∈ range (⌊1/c⌋₊+1),\n        (∫ z, jointActualDeltaPrice c j d₀ z ∂(jointActualFactorialLimit c j ν).toMeasure) /\n          (j.factorial:ℝ)))",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "64e16aad976c90417421cbcc21c6d38452106956",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49978091532"
   },
   {
     "id": "Erdos708.joint_actual_factorial_subsequence",
@@ -15532,7 +15889,14 @@
     "location": "§3 (4), actual factorial limits, finite-order inverse expansion and extracted subsequence",
     "statement": "theorem joint_actual_factorial_subsequence (c : ℝ) (cp : 0 < c) (cu : c < 1)\n    (t : ℕ → ℝ) (tp : ∀ n, 0 < t n) (grow : Tendsto t atTop atTop)\n    (w : ℕ → ℕ → ℝ)\n    (wp : ∀ n, ∀ p ∈ jointActualPrimeBand c 1 (t n), 0 ≤ w n p ∧ w n p ≤ 1)\n    (d : ℕ → ℝ) (dp : ∀ n, d n ∈ Set.Icc (0:ℝ) 1) :\n    ∃ (ν : FiniteMeasure (JointActualRectangle c)) (φ : ℕ → ℕ) (d₀ : ℝ),\n      StrictMono φ ∧ d₀ ∈ Set.Icc (0:ℝ) 1 ∧ Tendsto (d ∘ φ) atTop (𝓝 d₀) ∧\n      Tendsto (fun n => jointActualMarkedIntensity c (t (φ n)) (tp (φ n))\n        (w (φ n)) (wp (φ n))) atTop (𝓝 ν) ∧\n      ν.toMeasure.map (fun z : JointActualRectangle c => (z.1:ℝ)) =\n        jointActualLocationIntensity c ∧\n      (∃ κ : ProbabilityTheory.Kernel (Set.Icc c 1) (Set.Icc (0:ℝ) 1),\n        ProbabilityTheory.IsMarkovKernel κ ∧ ν.toMeasure.fst.compProd κ = ν.toMeasure) ∧\n      (∀ j, Tendsto (fun n => jointActualFactorialIntensity c (t (φ n)) (tp (φ n))\n        (w (φ n)) (wp (φ n)) j) atTop (𝓝 (jointActualFactorialLimit c j ν))) ∧\n      Tendsto (fun n => ∑ D ∈ (jointActualPrimeBand c 1 (t (φ n))).powerset.filter\n          (fun D => D.prod id ≤ ⌊exp (t (φ n))⌋₊),\n        maskDelta (fun B => max (B.sum (w (φ n))-d (φ n)-1) 0) D / ((D.prod id:ℕ):ℝ)) atTop\n        (𝓝 (∑ j ∈ range (⌊1/c⌋₊+1),\n          (∫ z, jointActualDeltaPrice c j d₀ z ∂(jointActualFactorialLimit c j ν).toMeasure) /\n            (j.factorial:ℝ)))",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "64e16aad976c90417421cbcc21c6d38452106956",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49978091532"
   },
   {
     "id": "Erdos708.slow_actual_integer_upper_strip_scales",
@@ -15541,7 +15905,14 @@
     "location": "§11, upper endpoint of the deficit of the peeled source",
     "statement": "theorem slow_actual_integer_upper_strip_scales (C₀ R : ℝ) (hr : 1 ≤ R) :\n    ∀ᶠ M : ℕ in atTop, ∀ t : ℝ,\n      2 * log (log (M:ℝ)) < t → t ≤ 2 * log (log (M:ℝ)) + C₀ →\n      t ≤ (3/10:ℝ) * log (M:ℝ) ∧ R^2 * (log (log (log (M:ℝ))))^2 ≤ t",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "64e16aad976c90417421cbcc21c6d38452106956",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49978091532"
   },
   {
     "id": "Erdos708.capped_actual_external_full_atom_mass",
@@ -15552,7 +15923,14 @@
     "dependencies": [
       "Erdos708.prime_reciprocal_band_estimate"
     ],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "64e16aad976c90417421cbcc21c6d38452106956",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49978091532"
   },
   {
     "id": "Erdos708.capped_actual_adaptive_external_mass",
@@ -15564,7 +15942,14 @@
       "Erdos708.capped_actual_external_full_atom_mass",
       "Erdos708.capped_actual_adaptive_V_budget"
     ],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "64e16aad976c90417421cbcc21c6d38452106956",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49978091532"
   },
   {
     "id": "Erdos708.capped_actual_forbidden_long_power",
@@ -15577,7 +15962,14 @@
       "Erdos708.selberg_real_short_window",
       "Erdos708.prime_mertens_product_lower"
     ],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "64e16aad976c90417421cbcc21c6d38452106956",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49978091532"
   },
   {
     "id": "Erdos708.slow_fixed_c_inverse_long",
@@ -15586,7 +15978,14 @@
     "location": "§10, fixed-c inequality (14), separated limits, intermediate mass (15) and bounded priced-rank rows",
     "statement": "theorem slow_fixed_c_inverse_long (M h : ℕ) (c : ℝ)\n    (mp : 0 < M) (hp : 0 < h) (cp : 0 < c) (up : 0 < slowFixedCCutoff M c)\n    (square : h^2 ≤ M) :\n    exp (200*(1/(800*c))*log (slowFixedCCutoff M c:ℝ))^2 ≤ (M:ℝ)/h",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "64e16aad976c90417421cbcc21c6d38452106956",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49978091532"
   },
   {
     "id": "Erdos708.slow_eventual_fixed_c_inverse_global",
@@ -15598,7 +15997,14 @@
       "Erdos708.slow_fixed_c_inverse_long",
       "Erdos708.slow_actual_inverse_global"
     ],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "64e16aad976c90417421cbcc21c6d38452106956",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49978091532"
   },
   {
     "id": "Erdos708.slow_eventual_fixed_c_inverse_comparison",
@@ -15609,7 +16015,14 @@
     "dependencies": [
       "Erdos708.slow_eventual_fixed_c_inverse_global"
     ],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "64e16aad976c90417421cbcc21c6d38452106956",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49978091532"
   },
   {
     "id": "Erdos708.slow_fixed_c_inverse_comparison_eventual_error",
@@ -15620,7 +16033,14 @@
     "dependencies": [
       "Erdos708.slow_eventual_fixed_c_inverse_comparison"
     ],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "64e16aad976c90417421cbcc21c6d38452106956",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49978091532"
   },
   {
     "id": "Erdos708.slow_fixed_c_fixed_gap_necessary",
@@ -15634,6 +16054,193 @@
       "Erdos708.slow_actual_inverse_residual_mass",
       "Erdos708.slow_actual_inverse_ranks_of_price_floor"
     ],
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "64e16aad976c90417421cbcc21c6d38452106956",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49978091532"
+  },
+  {
+    "id": "Erdos708.capped_actual_forbidden_short_power",
+    "lean_file": "Erdos708/CappedActualShortBanks.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§4 (8): exact valuation banks and short forbidden prime-power losses",
+    "statement": "theorem capped_actual_forbidden_short_power (s M k U W p j : ℕ)\n    (kp : 0 < k) (pp : p.Prime) (up : U < p) (cop : k.Coprime (p^j))\n    (hw : 2 ≤ W) (wu : W ≤ U) (len : (W:ℝ) ≤ (M:ℝ)/↑(k*p^j)) :\n    (((cappedActualExactBank s M k U).filter (fun b => p^j ∣ b)).card:ℝ) ≤\n      72*((M:ℝ)/↑(k*p^j))/Real.log W",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_prime_power_band_count",
+    "lean_file": "Erdos708/CappedActualShortBanks.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§4 (8): exact valuation banks and short forbidden prime-power losses",
+    "statement": "theorem capped_prime_power_band_count (Q : Finset (ℕ × ℕ)) (N : ℕ) (n1 : 1 < N)\n    (hQ : ∀ u ∈ Q, u.1.Prime ∧ 0 < u.2 ∧ u.1^u.2 ≤ N) :\n    (Q.card:ℝ) ≤ (6+2*Real.log 4)*(N:ℝ)/Real.log N+(N.sqrt:ℝ)*Nat.log 2 N",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_actual_forbidden_dyadic_bucket",
+    "lean_file": "Erdos708/CappedActualShortBanks.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§4 (8): exact valuation banks and short forbidden prime-power losses",
+    "statement": "theorem capped_actual_forbidden_dyadic_bucket (s M k U i : ℕ) (Q : Finset (ℕ×ℕ))\n    (kp : 0<k) (hu : 2≤U) (ipos : 1 ≤ i)\n    (qdata : ∀ u ∈ Q, u.1.Prime ∧ U<u.1 ∧ 0<u.2 ∧ k.Coprime (u.1^u.2) ∧\n      (2:ℝ)^i ≤ (M:ℝ)/↑(k*(u.1^u.2)) ∧ (M:ℝ)/↑(k*(u.1^u.2)) ≤ (2:ℝ)^(i+1)) :\n    let N := ⌊((M:ℝ)/k)/(2:ℝ)^i⌋₊\n    let W := min U (2^i)\n    1<N →\n    ((Q.biUnion (fun u => (cappedActualExactBank s M k U).filter\n        (fun b => u.1^u.2 ∣ b))).card:ℝ) ≤\n      ((6+2*Real.log 4)*(N:ℝ)/Real.log N+(N.sqrt:ℝ)*Nat.log 2 N)*\n        (72*(2:ℝ)^(i+1)/Real.log W)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_actual_forbidden_dyadic_sum",
+    "lean_file": "Erdos708/CappedActualShortBanks.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§4 (8): exact valuation banks and short forbidden prime-power losses",
+    "statement": "theorem capped_actual_forbidden_dyadic_sum (s M k U : ℕ) (Q : Finset (ℕ×ℕ))\n    (kp : 0<k) (hu : 2≤U)\n    (qdata : ∀ u ∈ Q, u.1.Prime ∧ U<u.1 ∧ 0<u.2 ∧ k.Coprime (u.1^u.2) ∧\n      (2:ℝ) ≤ (M:ℝ)/↑(k*(u.1^u.2))) :\n    let i := fun u : ℕ×ℕ => Nat.log 2 ⌊(M:ℝ)/↑(k*(u.1^u.2))⌋₊\n    let N := fun i : ℕ => ⌊((M:ℝ)/k)/(2:ℝ)^i⌋₊\n    let W := fun i : ℕ => min U (2^i)\n    ((Q.biUnion (fun u => (cappedActualExactBank s M k U).filter\n        (fun b => u.1^u.2 ∣ b))).card:ℝ) ≤\n      ∑ j ∈ Q.image i, ((6+2*Real.log 4)*(N j:ℝ)/Real.log (N j:ℝ)+\n        ((N j).sqrt:ℝ)*Nat.log 2 (N j))*(72*(2:ℝ)^(j+1)/Real.log (W j:ℝ))",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_prime_power_band_count_log",
+    "lean_file": "Erdos708/CappedActualShortBanks.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§4 (8): exact valuation banks and short forbidden prime-power losses",
+    "statement": "theorem capped_prime_power_band_count_log (Q : Finset (ℕ×ℕ)) (N : ℕ) (n1 : 1<N)\n    (hQ : ∀ u ∈ Q, u.1.Prime ∧ 0 < u.2 ∧ u.1^u.2 ≤ N) :\n    (Q.card:ℝ) ≤ (6+2*Real.log 4+16/Real.log 2)*(N:ℝ)/Real.log N",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_short_dyadic_harmonic",
+    "lean_file": "Erdos708/CappedActualShortBanks.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§4 (8): exact valuation banks and short forbidden prime-power losses",
+    "statement": "theorem capped_short_dyadic_harmonic (U J : ℕ) (hu : 2≤U) :\n    (∑ i ∈ Icc 1 J, 1/Real.log ((min U ((2:ℕ)^i) : ℕ):ℝ)) ≤\n      (1+Real.log (J:ℝ))/Real.log 2+(J:ℝ)/Real.log U",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_actual_forbidden_tiny_power",
+    "lean_file": "Erdos708/CappedActualShortBanks.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§4 (8): exact valuation banks and short forbidden prime-power losses",
+    "statement": "theorem capped_actual_forbidden_tiny_power (s M k U p j : ℕ)\n    (kp : 0<k) (pp : p.Prime) (cop : k.Coprime (p^j))\n    (len : (M:ℝ)/↑(k*p^j) ≤ 2) :\n    ((cappedActualExactBank s M k U).filter (fun b => p^j ∣ b)).card ≤ 3",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_actual_forbidden_short_sum",
+    "lean_file": "Erdos708/CappedActualShortBanks.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§4 (8): exact valuation banks and short forbidden prime-power losses",
+    "statement": "theorem capped_actual_forbidden_short_sum (s M k U J : ℕ) (Q : Finset (ℕ×ℕ))\n    (kp : 0<k) (hu : 2≤U)\n    (qdata : ∀ u ∈ Q, u.1.Prime ∧ U<u.1 ∧ 0<u.2 ∧ k.Coprime (u.1^u.2) ∧\n      (2:ℝ) ≤ (M:ℝ)/↑(k*(u.1^u.2))) :\n    let H := (M:ℝ)/k\n    let i := fun u : ℕ×ℕ => Nat.log 2 ⌊(M:ℝ)/↑(k*(u.1^u.2))⌋₊\n    let N := fun i : ℕ => ⌊H/(2:ℝ)^i⌋₊\n    let P := 6+2*Real.log 4+16/Real.log 2\n    1<H → (∀ u ∈ Q, i u≤J ∧ Real.log H ≤ 4*Real.log (N (i u):ℝ)) →\n    ((Q.biUnion (fun u => (cappedActualExactBank s M k U).filter\n        (fun b => u.1^u.2 ∣ b))).card:ℝ) ≤\n      (576*P*H/Real.log H)*((1+Real.log (J:ℝ))/Real.log 2+(J:ℝ)/Real.log U)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_short_bucket_log_floor",
+    "lean_file": "Erdos708/CappedActualShortBanks.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§4 (8): exact valuation banks and short forbidden prime-power losses",
+    "statement": "theorem capped_short_bucket_log_floor (H Hstar : ℝ) (i : ℕ)\n    (hH : 16 ≤ H) (hi : (2:ℝ)^i ≤ Hstar) (hs : Hstar ≤ Real.sqrt H) :\n    Real.log H ≤ 4*Real.log (⌊H/(2:ℝ)^i⌋₊:ℕ)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_actual_forbidden_short_banks",
+    "lean_file": "Erdos708/CappedActualShortBanks.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§4 (8): exact valuation banks and short forbidden prime-power losses",
+    "statement": "theorem capped_actual_forbidden_short_banks (s M k U : ℕ) (Hstar : ℝ) (Q : Finset (ℕ×ℕ))\n    (kp : 0<k) (hu : 2≤U)\n    (qdata : ∀ u ∈ Q, u.1.Prime ∧ U<u.1 ∧ 0<u.2 ∧ k.Coprime (u.1^u.2) ∧\n      1 ≤ (M:ℝ)/↑(k*(u.1^u.2)) ∧ (M:ℝ)/↑(k*(u.1^u.2)) ≤ Hstar) :\n    let H := (M:ℝ)/k\n    let J := Nat.log 2 ⌊Hstar⌋₊\n    let P := 6+2*Real.log 4+16/Real.log 2\n    16≤H → Hstar≤Real.sqrt H →\n    ((Q.biUnion (fun u => (cappedActualExactBank s M k U).filter\n        (fun b => u.1^u.2 ∣ b))).card:ℝ) ≤\n      (12*P*H/Real.log H) +\n        (576*P*H/Real.log H)*((1+Real.log (J:ℝ))/Real.log 2+(J:ℝ)/Real.log U)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_actual_forbidden_bank_lower",
+    "lean_file": "Erdos708/CappedActualShortBanks.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§4 (8): exact valuation banks and short forbidden prime-power losses",
+    "statement": "theorem capped_actual_forbidden_bank_lower (s M k U : ℕ) (ell Hstar : ℝ)\n    (Q : Finset (ℕ×ℕ)) (kp : 0<k) (hu : 2≤U)\n    (vl : 20≤Real.log (U:ℝ)) (el : 21≤ell)\n    (length : Real.exp (200*ell*Real.log (U:ℝ)) ≤ (M:ℝ)/k)\n    (qdata : ∀ u ∈ Q, u.1.Prime ∧ U<u.1 ∧ 0<u.2 ∧ k.Coprime (u.1^u.2) ∧\n      1 ≤ (M:ℝ)/↑(k*(u.1^u.2):ℕ)) :\n    let H := (M:ℝ)/k\n    let V := ∏ p ∈ primesTo U, (1-1/(p:ℝ))\n    let α := 5*Real.exp (9/10)*Real.exp (-90*ell)\n    let R := k.primeFactors\\primesTo U\n    let C := Real.exp (1+Real.log 4/Real.log 2-Real.log (Real.log 2)+2/Real.log 2)\n    let J := Nat.log 2 ⌊Hstar⌋₊\n    let P := 6+2*Real.log 4+16/Real.log 2\n    let small := 12*P*H/Real.log H+\n      (576*P*H/Real.log H)*((1+Real.log (J:ℝ))/Real.log 2+(J:ℝ)/Real.log U)\n    let B := cappedActualExactBank s M k U\n    let T := B.filter (fun b => ∀ u ∈ Q, ¬u.1^u.2 ∣ b)\n    16≤H → (U:ℝ)≤Hstar → Hstar≤Real.sqrt H →\n    (1-α)*(H*V)-((H+1)*(∑ p ∈ R, 1/(p:ℝ))+(R.card:ℝ))-\n      72*C*(H*V)*(∑ u ∈ Q, 1/((u.1^u.2:ℕ):ℝ))-small ≤ (T.card:ℝ)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_actual_short_loss_budget",
+    "lean_file": "Erdos708/CappedActualShortBanks.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§4 (8): exact valuation banks and short forbidden prime-power losses",
+    "statement": "theorem capped_actual_short_loss_budget (H V D L ell : ℝ) (U J : ℕ)\n    (hu : 2≤U) (hp : 0<H) (hlog : 0<Real.log H) (Lp : 0<L)\n    (e1 : 1≤ell) (eD : ell≤D) (Vup : Real.log (U:ℝ)≤V)\n    (loglog : Real.log (Real.log (U:ℝ))≤D)\n    (long : L/(4*ell^2)≤Real.log H)\n    (jbound : (J:ℝ)≤400*ell*Real.log (U:ℝ)/Real.log 2) :\n    let Pu := ∏ p ∈ primesTo U, (1-1/(p:ℝ))\n    let P := 6+2*Real.log 4+16/Real.log 2\n    let C := Real.exp (1+Real.log 4/Real.log 2-Real.log (Real.log 2)+2/Real.log 2)\n    let K := (48*P+2304*P*(Real.log (400/Real.log 2)+403)/Real.log 2)*C\n    12*P*H/Real.log H+\n      (576*P*H/Real.log H)*((1+Real.log (J:ℝ))/Real.log 2+(J:ℝ)/Real.log U) ≤\n      K*(ell^2*D*V/L)*(H*Pu)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_actual_adaptive_short_loss",
+    "lean_file": "Erdos708/CappedAdaptiveShort.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§4 (8): uniform adaptive short-quotient expense",
+    "statement": "theorem capped_actual_adaptive_short_loss (ε : ℝ) (ep : 0<ε) :\n    ∀ᶠ M : ℕ in atTop, ∀ A : Finset ℕ,\n      cappedAdaptiveT M A ≤ (3/10:ℝ)*log (M:ℝ) →\n      (log (log (log (M:ℝ))))^2 ≤ cappedAdaptiveT M A →\n      ∀ H : ℝ, cappedAdaptivePZero M A ≤ H →\n      let U := cappedAdaptiveU M A\n      let J := Nat.log 2 ⌊cappedAdaptiveHStar M A⌋₊\n      let Pu := ∏ p ∈ primesTo U, (1-1/(p:ℝ))\n      let P := 6+2*log 4+16/log 2\n      12*P*H/log H+(576*P*H/log H)*((1+log (J:ℝ))/log 2+(J:ℝ)/log U)\n        ≤ ε*(H*Pu)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_extract_reciprocal_mass",
+    "lean_file": "Erdos708/CappedActualPoolSlices.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§5 (10): extraction of a reciprocal-mass slice",
+    "statement": "theorem capped_extract_reciprocal_mass {ι : Type*} (P : Finset ι)\n    (w : ι → ℝ) (a e : ℝ) (an : 0 ≤ a) (en : 0 ≤ e)\n    (hw : ∀ p ∈ P, w p ≤ e) (hP : a ≤ ∑ p ∈ P, w p) :\n    ∃ Q ⊆ P, a ≤ (∑ p ∈ Q, w p) ∧ (∑ p ∈ Q, w p) ≤ a+e",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_small_prime_pool_slice",
+    "lean_file": "Erdos708/CappedActualPoolSlices.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§5 (10): extraction of a reciprocal-mass slice",
+    "statement": "theorem capped_small_prime_pool_slice (P : Finset ℕ) (U : ℕ) (a : ℝ)\n    (hu : 0 < U) (an : 0 ≤ a) (low : ∀ p ∈ P, U < p)\n    (mass : a ≤ ∑ p ∈ P, 1/(p:ℝ)) :\n    ∃ Q ⊆ P, a ≤ (∑ p ∈ Q, 1/(p:ℝ)) ∧ (∑ p ∈ Q, 1/(p:ℝ)) ≤ a+1/(U:ℝ)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_prime_pool_binomial_incidence",
+    "lean_file": "Erdos708/CappedActualPoolCounts.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§5 (10): exact binomial identities for prime-pool rows",
+    "statement": "theorem capped_prime_pool_binomial_incidence (P J : Finset ℕ) (k : ℕ)\n    (prime : ∀ p ∈ P, p.Prime) :\n    (∑ b ∈ J, ((P.filter (· ∣ b)).card.choose k:ℝ)) =\n      ∑ D ∈ P.powersetCard k, (countLevel J (D.prod id):ℝ)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_prime_pool_exact_rank_lower",
+    "lean_file": "Erdos708/CappedActualPoolCounts.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§5 (10): exact binomial identities for prime-pool rows",
+    "statement": "theorem capped_prime_pool_exact_rank_lower (P J : Finset ℕ) (k : ℕ)\n    (prime : ∀ p ∈ P, p.Prime) :\n    (∑ D ∈ P.powersetCard k, (countLevel J (D.prod id):ℝ)) -\n      (k+1:ℝ)*(∑ D ∈ P.powersetCard (k+1), (countLevel J (D.prod id):ℝ)) ≤\n      ((J.filter (fun b => (P.filter (· ∣ b)).card = k)).card:ℝ)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_prime_pool_binomial_mainterm",
+    "lean_file": "Erdos708/CappedActualPoolMainTerm.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§5 (10): reciprocal main term and floor errors for prime pools",
+    "statement": "theorem capped_prime_pool_binomial_mainterm (P : Finset ℕ) (s M k : ℕ)\n    (prime : ∀ p ∈ P, p.Prime) :\n    |(∑ D ∈ P.powersetCard k, (countLevel (window s M) (D.prod id):ℝ))-\n      (M:ℝ)*(∑ D ∈ P.powersetCard k, (1:ℝ)/(D.prod id:ℕ))| ≤\n      ((P.powersetCard k).card:ℝ)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_prime_pool_product_card_bound",
+    "lean_file": "Erdos708/CappedActualPoolMainTerm.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§5 (10): reciprocal main term and floor errors for prime pools",
+    "statement": "theorem capped_prime_pool_product_card_bound (P : Finset ℕ) (k : ℕ) (X : ℝ)\n    (hX : 0 ≤ X) (prime : ∀ p ∈ P, p.Prime)\n    (small : ∀ D ∈ P.powersetCard k, ((D.prod id:ℕ):ℝ) ≤ X) :\n    ((P.powersetCard k).card:ℝ) ≤ X",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_actual_adaptive_bank_geometry",
+    "lean_file": "Erdos708/CappedAdaptiveBankGeometry.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§4 (8): actual adaptive geometry for the predecessor banks",
+    "statement": "theorem capped_actual_adaptive_bank_geometry :\n    ∀ᶠ M : ℕ in atTop, ∀ A : Finset ℕ,\n      cappedAdaptiveT M A ≤ (3/10:ℝ)*log (M:ℝ) →\n      (log (log (log (M:ℝ))))^2 ≤ cappedAdaptiveT M A →\n      ∀ H : ℝ, cappedAdaptivePZero M A ≤ H →\n      let U := cappedAdaptiveU M A\n      let ell := cappedAdaptiveEll M A\n      let Hstar := cappedAdaptiveHStar M A\n      2≤U ∧ 20≤log (U:ℝ) ∧ 21≤ell ∧ 16≤H ∧\n        exp (200*ell*log (U:ℝ)) ≤ H ∧ (U:ℝ)≤Hstar ∧ Hstar≤sqrt H",
+    "dependencies": [],
     "status": "PENDING CI"
   }
 ]
