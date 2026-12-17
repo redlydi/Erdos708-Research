@@ -15565,5 +15565,18 @@
       "Erdos708.capped_actual_adaptive_V_budget"
     ],
     "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_actual_forbidden_long_power",
+    "lean_file": "Erdos708/CappedActualPredecessor.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§4 (8), long forbidden prime-power quotient loss",
+    "statement": "theorem capped_actual_forbidden_long_power (s M k U p j : ℕ)\n    (kp : 0 < k) (pp : p.Prime) (up : U < p) (cop : k.Coprime (p^j))\n    (hu : 2 ≤ U) (len : (U:ℝ) ≤ (M:ℝ)/↑(k*p^j)) :\n    let V := ∏ r ∈ primesTo U, (1-1/(r:ℝ))\n    let C := Real.exp (1+Real.log 4/Real.log 2-Real.log (Real.log 2)+2/Real.log 2)\n    (((cappedActualExactBank s M k U).filter (fun b => p^j ∣ b)).card:ℝ) ≤\n      72*C*((M:ℝ)/k*V)*(1/((p^j:ℕ):ℝ))",
+    "dependencies": [
+      "Erdos708.anchor_exact_profile_quotient",
+      "Erdos708.selberg_real_short_window",
+      "Erdos708.prime_mertens_product_lower"
+    ],
+    "status": "PENDING CI"
   }
 ]

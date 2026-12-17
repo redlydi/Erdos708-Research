@@ -190,5 +190,59 @@ theorem capped_actual_source_bank_comparison
   change (1-α)*(H*V)-((H+1)*(∑ p ∈ Q, 1/(p:ℝ))+(Q.card:ℝ)) ≤ _ at lower
   linarith only [count,lower]
 
+/-- Predecessor §4 (8), long quotient: a forbidden full prime power
+coprime to the divided label costs at most its reciprocal times a
+constant multiple of the reference bank mass. -/
+theorem capped_actual_forbidden_long_power (s M k U p j : ℕ)
+    (kp : 0 < k) (pp : p.Prime) (up : U < p) (cop : k.Coprime (p^j))
+    (hu : 2 ≤ U) (len : (U:ℝ) ≤ (M:ℝ)/↑(k*p^j)) :
+    let V := ∏ r ∈ primesTo U, (1-1/(r:ℝ))
+    let C := Real.exp (1+Real.log 4/Real.log 2-Real.log (Real.log 2)+2/Real.log 2)
+    (((cappedActualExactBank s M k U).filter (fun b => p^j ∣ b)).card:ℝ) ≤
+      72*C*((M:ℝ)/k*V)*(1/((p^j:ℕ):ℝ)) := by
+  intro V C
+  let q := p^j
+  have qp : 0 < q := pow_pos pp.pos _
+  have Kp : 0 < k*q := Nat.mul_pos kp qp
+  have Kreal : (0:ℝ) < ↑(k*q) := by exact_mod_cast Kp
+  have free : ∀ r ∈ primesTo U, ¬r ∣ q := by
+    intro r hr h
+    obtain ⟨hl,pr⟩ := mem_filter.mp hr
+    have le : r ≤ U := Nat.le_of_lt_succ (mem_range.mp hl)
+    have dv : r ∣ p := pr.dvd_of_dvd_pow h
+    have eq := (Nat.prime_dvd_prime_iff_eq pr pp).mp dv
+    omega
+  let X := (window s M).filter (fun b => k*q ∣ b ∧ ∀ r ∈ primesTo U, ¬r ∣ b/k)
+  have sub : (cappedActualExactBank s M k U).filter (fun b => q ∣ b) ⊆ X := by
+    intro b hb
+    obtain ⟨hbank,qb⟩ := mem_filter.mp hb
+    obtain ⟨bw,kb,_,clean⟩ := mem_filter.mp hbank
+    exact mem_filter.mpr ⟨bw,cop.mul_dvd_of_dvd_of_dvd kb qb,clean⟩
+  have fl (x : ℕ) : ⌊(x:ℝ)/↑(k*q)⌋₊ = x/(k*q) := by
+    apply le_antisymm
+    · apply (Nat.le_div_iff_mul_le Kp).mpr
+      have b := (le_div_iff₀ Kreal).mp (Nat.floor_le
+        (show 0 ≤ (x:ℝ)/↑(k*q) by positivity))
+      exact_mod_cast b
+    · apply Nat.le_floor
+      apply (le_div_iff₀ Kreal).mpr
+      exact_mod_cast Nat.div_mul_le_self x (k*q)
+  have hu' : (2:ℝ) ≤ U := by exact_mod_cast hu
+  have count := selberg_real_short_window ((s:ℝ)/↑(k*q)) ((M:ℝ)/↑(k*q))
+    U (by positivity) hu' len (primesTo U) (fun r rp rl =>
+      mem_filter.mpr ⟨mem_range.mpr (Nat.lt_succ_of_le (Nat.cast_le.mp rl)),rp⟩)
+  rw [← add_div,← Nat.cast_add,fl,fl] at count
+  have card : (X.card:ℝ) ≤ 72*((M:ℝ)/↑(k*q))/Real.log U := by
+    unfold X
+    rw [anchor_exact_profile_quotient s M k q (primesTo U) kp qp
+      (fun r hr => (mem_filter.mp hr).2) free]
+    exact count
+  refine (Nat.cast_le.mpr (card_le_card sub)).trans (card.trans ?_)
+  have mert : 1/Real.log (U:ℝ) ≤ C*V := prime_mertens_product_lower U hu
+  convert mul_le_mul_of_nonneg_left mert (show 0 ≤ 72*((M:ℝ)/↑(k*q)) by positivity) using 1
+  · ring
+  · rw [Nat.cast_mul]
+    ring
+
 end
 end Erdos708
