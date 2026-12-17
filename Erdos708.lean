@@ -338,3 +338,13 @@ import Erdos708.JointABTLowTail
 import Erdos708.JointStickUniformRecursion
 import Erdos708.JointStickInfiniteLimit
 import Erdos708.JointABTMarkedWindowHinge
+import Erdos708.JointABTProductDensity
+import Erdos708.JointABTConsecutiveVolume
+import Erdos708.JointABTOrderedRateIntegral
+import Erdos708.JointABTConsecutiveDensityIntegral
+import Erdos708.JointABTGenericVoid
+import Erdos708.JointABTSharedStrata
+import Erdos708.JointABTLabelDeletion
+import Erdos708.JointABTLabelSums
+import Erdos708.JointABTBandTest
+import Erdos708.JointABTActualConsecutive

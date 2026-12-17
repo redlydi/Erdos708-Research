@@ -1,5 +1,21 @@
 # Formal verification checkpoint
 
+## 17 December 2026: ordered Mecke density and finite-band law
+
+The ordered Mecke test for the actual planar model now has the exact
+consecutive-chain density, with the ordered rate integrals evaluated
+in Lean. A separate finite-band theorem gives the symmetric restricted
+intensity product, multiplied by the actual void probability and divided
+by the count factorial. This is the independent side of the shared-mark
+construction; it is not inferred from the law of cumulative positions.
+
+[Full Lean CI #1181](https://github.com/redlydi/Erdos708-Research/actions/runs/49990720147)
+confirmed 54 additional declarations on an identical checked tree,
+bringing the evidence-backed register to 1195. The new density and
+finite-band modules are pending full GitHub CI. The remaining work is
+to identify the actual canonical stick law and combine it with the
+band law using common marks. The principal count remains **12/13**.
+
 ## 17 December 2026: planar Poisson construction for Joint Threshold Duality
 
 The countable dyadic chart construction now supplies the actual planar
