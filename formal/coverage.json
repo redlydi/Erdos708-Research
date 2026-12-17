@@ -1264,7 +1264,7 @@
     "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
     "location": "§3 Theorem 1",
     "result": "Joint thresholds",
-    "status": "PARTIALLY VERIFIED",
+    "status": "FORMALLY VERIFIED",
     "declarations": [
       "Erdos708.threshold_reserve",
       "Erdos708.lower_hinge_transfer_uniform",
@@ -1287,9 +1287,12 @@
       "Erdos708.joint_actual_zero_mark_load",
       "Erdos708.joint_actual_zero_mark_independent_hinge",
       "Erdos708.joint_actual_zero_mark_delta",
-      "Erdos708.joint_actual_zero_mark_inverse_hinge"
+      "Erdos708.joint_actual_zero_mark_inverse_hinge",
+      "Erdos708.joint_threshold_duality_source",
+      "Erdos708.joint_threshold_duality_limit_loss",
+      "Erdos708.joint_actual_spacing_coupling"
     ],
-    "limitations": "The finite marked independent Laplace product, exponential-moment and hinge-tail inequalities are checked. Scoped CI #1121 also audits actual closed prime-band mass limits, small reciprocal atoms, the Laplace application conditional on marked intensity convergence and arithmetic lower-hinge transfer. Marked compactness/extraction, factorial weak limits including diagonal and boundary control, marked Poisson identification, ABT spacing, common marking, hinge convergence and final uniformity remain. The original Theorem 1 is not complete. Scoped CI #1127 verifies actual finite hinge tails, threshold continuity, log-product feasibility and rank expansion after exact module/import/dependency/allowed-principle comparison. Marked compactness and central factorial/coupling limits remain unverified. Scoped CI #1133 verifies the actual inactive-prime/zero-mark reductions. Marked extraction and joint probabilistic identification remain pending."
+    "limitations": "Exact source §3 Theorem 1 and nonnegative limit-loss formula (5). No small-mass assumption and no extra condition on the prices or thresholds. This does not resolve equation (11) or the universal coefficient-two conjecture."
   },
   {
     "id": "erdos708-stage4-joint-threshold-duality-3",

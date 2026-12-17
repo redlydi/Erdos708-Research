@@ -985,19 +985,19 @@
       "id": "erdos708-stage4-joint-threshold-duality-2",
       "source": "reports/05-global/erdos708-stage4-joint-threshold-duality.md",
       "location": "§3 Theorem 1",
-      "status": "PARTIALLY VERIFIED",
+      "status": "FORMALLY VERIFIED",
       "verified_declarations": [
         "Erdos708.threshold_reserve",
         "Erdos708.lower_hinge_transfer_uniform",
         "Erdos708.joint_independent_laplace_product",
         "Erdos708.joint_independent_exponential_moment",
-        "Erdos708.joint_hinge_exponential_tail"
+        "Erdos708.joint_hinge_exponential_tail",
+        "Erdos708.joint_threshold_duality_source",
+        "Erdos708.joint_threshold_duality_limit_loss",
+        "Erdos708.joint_actual_spacing_coupling"
       ],
-      "remaining": "The finite marked independent Laplace product, uniform exponential-moment bound and weighted hinge-tail inequality are verified. Still need convergence of marked factorial measures, Mertens input, the ABT Poisson spacing law, common marking and limit passage.",
-      "blocker_families": [
-        "marked_poisson_spacing",
-        "asymptotic_uniformity"
-      ]
+      "remaining": "",
+      "blocker_families": []
     },
     {
       "id": "erdos708-stage4-joint-threshold-duality-3",
@@ -1086,9 +1086,7 @@
       "erdos708-interaction-repair-and-canonical-obstruction-1",
       "erdos708-xor-compensation-and-low-load-1"
     ],
-    "marked_poisson_spacing": [
-      "erdos708-stage4-joint-threshold-duality-2"
-    ],
+    "marked_poisson_spacing": [],
     "arithmetic_transport": [
       "REPORT-2",
       "erdos708-joint-cover-33-200-1",
@@ -1132,7 +1130,6 @@
       "erdos708-moment-projection-and-fractional-variance-7",
       "erdos708-overlap-compensation-1",
       "erdos708-exact-budget-signed-envelope-2",
-      "erdos708-stage4-joint-threshold-duality-2",
       "erdos708-stage4-signed-transfer-1"
     ],
     "finite_polynomial_certificate": [
@@ -1267,9 +1264,12 @@
         "Erdos708.lower_hinge_transfer_uniform",
         "Erdos708.joint_independent_laplace_product",
         "Erdos708.joint_independent_exponential_moment",
-        "Erdos708.joint_hinge_exponential_tail"
+        "Erdos708.joint_hinge_exponential_tail",
+        "Erdos708.joint_threshold_duality_source",
+        "Erdos708.joint_threshold_duality_limit_loss",
+        "Erdos708.joint_actual_spacing_coupling"
       ],
-      "next_goal": "The finite marked independent Laplace product, uniform exponential-moment bound and weighted hinge-tail inequality are verified. Still need convergence of marked factorial measures, Mertens input, the ABT Poisson spacing law, common marking and limit passage."
+      "next_goal": null
     }
   ],
   "source_pdf": "reports/02-density/Erdos708-report-2026-11-26.pdf"

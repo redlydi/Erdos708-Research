@@ -508,7 +508,7 @@
     "source_ids": [
       "reports/05-global/erdos708-stage4-joint-threshold-duality.md@41"
     ],
-    "status": "PARTIALLY VERIFIED",
+    "status": "FORMALLY VERIFIED",
     "verified_components": [
       "Erdos708.threshold_reserve",
       "Erdos708.lower_hinge_transfer_uniform",
@@ -536,16 +536,25 @@
       "Erdos708.joint_actual_zero_mark_load",
       "Erdos708.joint_actual_zero_mark_independent_hinge",
       "Erdos708.joint_actual_zero_mark_delta",
-      "Erdos708.joint_actual_zero_mark_inverse_hinge"
+      "Erdos708.joint_actual_zero_mark_inverse_hinge",
+      "Erdos708.joint_threshold_duality_source",
+      "Erdos708.joint_threshold_duality_limit_loss",
+      "Erdos708.joint_actual_spacing_coupling",
+      "Erdos708.joint_threshold_duality",
+      "Erdos708.joint_abt_canonical_factorial_moment"
     ],
-    "next_goal": "Construct marked subsequential limits and factorial weak convergence, identify the marked Poisson law, formalize the ABT spacing/common-marking coupling and hinge convergence, then finish the uniformity contradiction. Actual band and finite hinge candidates do not establish this original theorem.",
-    "required_inputs": [
-      "arithmetic-moment-transfer",
-      "Arratia–Barbour–Tavaré spacing lemma"
+    "next_goal": null,
+    "required_inputs": [],
+    "commit": "b1a5b563ea0e04c440aa356040df16b3d0b48605",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49996818817",
+    "scope": "Full Lean CI #1187 verifies source §3 Theorem 1 without added hypotheses: the original uniform comparison in X and the nonnegative shared-mark limiting loss in (5). The actual planar spacing density, exact y-band Poisson law and iid canonical stick ratios are constructed in Lean. Theorem 2 and the open quantitative assertions are separate.",
+    "lean_theorems": [
+      "Erdos708.joint_threshold_duality_source",
+      "Erdos708.joint_threshold_duality_limit_loss"
     ],
-    "commit": "35527b5d6cd568d32197fbaac8256556d3d38015",
-    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49336562059/job/151819888620",
-    "scope": " Scoped CI #1121 at audited merge a26a0bc317464468fab0ca9dc7df7c25a92184d0 (branch d57da4d) audits exact unchanged actual applications with complete module and allowed-principle comparisons; original main status remains partial. Scoped CI #1127 at audited merge 741a06a6300a5f2550a7d37d74b89d366623c96c verifies finite independent hinge tails and threshold continuity, exact log-product feasibility and the actual finite rank expansion. Complete recursive import closure, pinned dependencies, exact statements and allowed principles match; marked extraction and factorial/coupling applications remain pending. Scoped CI #1133 (audited merge 318c94e1e180eeb0470a7a0e06a8abbb09b4942e) verifies inactive-prime projection and zero-mark identities; the marked extraction and central probabilistic comparison remain incomplete."
+    "lean_files": [
+      "Erdos708/JointThresholdFinal.lean"
+    ]
   },
   {
     "id": "global-minimax",

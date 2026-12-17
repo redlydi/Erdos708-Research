@@ -1,24 +1,16 @@
 # Formal verification checkpoint
 
-## 17 December 2026: original Joint Threshold Duality proof candidate
+## 17 December 2026: original Joint Threshold Duality verified (13/13)
 
-`Erdos708/JointThresholdFinal.lean` proves the source comparison in
-the original parameter X. The statement keeps the inclusive prime band,
-arbitrary active subsets, weights and thresholds in [0,1], and the
-two original hinge thresholds. No spacing, independence, mass, or
-additional arithmetic hypothesis is assumed. The same file proves the
-nonnegative limit-loss representation in source §3 (5).
+[Full Lean CI #1187](https://github.com/redlydi/Erdos708-Research/actions/runs/49996818817) audited a merge tree identical to proof commit `b1a5b563`.
+The full audit certifies 1570 registered declarations. [Joint Threshold Duality](Erdos708/JointThresholdFinal.lean#L55)
+is proved in the original X parameter with no additional assumptions.
+The [limit-loss theorem](Erdos708/JointThresholdFinal.lean#L76) proves the nonnegative loss representation in source §3 (5).
+Both use only the standard Lean principles `propext`, `Classical.choice`, and `Quot.sound`.
 
-The construction uses the exact planar consecutive-chain density to
-identify the canonical stick ratios and the separate y-band Poisson law
-for the independent side. The two sides use the same common mark slots;
-the terminal slot has its own mark. The marked factorial expectations
-match the arithmetic limit and give the uniform comparison.
-
-The full local Lean build passed. The new declarations and principal
-target are pending the complete GitHub Lean audit. [Full Lean CI #1183](https://github.com/redlydi/Erdos708-Research/actions/runs/49993294852)
-matched the prior source tree and certifies the 1364 prior declarations.
-The official principal count stays **12/13** until the new proof's CI.
+All 13 principal targets now have full Lean evidence. This does not close
+equation (11), the universal coefficient-two claim, or the remaining
+partial report groups. PR #3 remains unmerged.
 
 ## 17 December 2026: ordered Mecke density and finite-band law
 

@@ -764,12 +764,6 @@
         "result": "Explicit dense band, price localization and 4/3 audit",
         "status": "PARTIALLY VERIFIED",
         "remaining": "Original 11-page PDF visually inspected; exact finite density, concentration, cubic/square mass, three numerical envelopes and Hall-deficit components checked. Analytic floor-to-moment transfer, price localization and complete 4/3 asymptotic assembly remain."
-      },
-      {
-        "id": "erdos708-stage4-joint-threshold-duality-2",
-        "result": "Joint thresholds",
-        "status": "PARTIALLY VERIFIED",
-        "remaining": "The finite marked independent Laplace product, uniform exponential-moment bound and weighted hinge-tail inequality are verified. Still need convergence of marked factorial measures, Mertens input, the ABT Poisson spacing law, common marking and limit passage."
       }
     ]
   },
@@ -1088,5 +1082,13 @@
       "D": 1
     },
     "scope": "Original 54 incomplete rows. No category A closure is justified solely by prior graph; B are provisional finite integration priorities, C are source-proof work, D is the existing external ABT dependency rather than a claimed mathematical gap. Step counts are rough counts of written obligations, not proof-length estimates."
-  }
+  },
+  "closed_since_basis": [
+    {
+      "id": "erdos708-stage4-joint-threshold-duality-2",
+      "status": "FORMALLY VERIFIED",
+      "commit": "b1a5b563ea0e04c440aa356040df16b3d0b48605",
+      "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49996818817"
+    }
+  ]
 }
