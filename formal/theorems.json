@@ -18164,7 +18164,14 @@
     "location": "§7: actual significant-rank pruning and negligible high rank",
     "statement": "theorem capped_actual_subrank_strip_credit :\n    ∀ᶠ M : ℕ in atTop, ∀ A : Finset ℕ,\n      cappedAdaptiveT M A ≤ (3/10:ℝ)*Real.log (M:ℝ) →\n      (Real.log (Real.log (Real.log (M:ℝ))))^2 ≤ cappedAdaptiveT M A →\n      let U := cappedAdaptiveU M A\n      ∀ (s R k j : ℕ) (T : Finset ℕ) (P Q : Finset (ℕ × ℕ))\n        (z : ℕ → ℝ) (δ θ : ℝ) (S : ℕ → Finset (ℕ × ℕ)),\n      0 < δ → δ ≤ 1 → 0 < θ → 4200 ≤ k → j < k →\n      (∀ p ∈ primesTo M, 0 ≤ z p) →\n      (∀ a ∈ P, a.1 ∈ primesTo M ∧ U < a.1 ∧ 0 < a.2) →\n      T ⊆ window 0 M →\n      (∀ b ∈ T, S b ⊆ cappedActualExternalAtoms M U b) →\n      (∀ b ∈ T,\n        let S := S b\n        let h := slowActualProfile U b\n        let w := cappedActualAtomPrice z\n        S ⊆ Q ∧\n        (∀ a ∈ S, θ ≤ w a → a ∈ P) ∧ S.card ≤ R ∧\n        cappedActualLoad M z h < 1 ∧\n        2+δ < cappedActualLoad M z h+S.sum w ∧\n        (k:ℝ) ≤ δ/64*S.card ∧\n        (∀ L ⊆ S, (L.filter (fun a => w a < θ)).sum w ≤ δ/64)) →\n      let C := 72*Real.exp (1+Real.log 4/Real.log 2-Real.log (Real.log 2)+2/Real.log 2)\n      let μ := ∑ e ∈ Q, 1/(cappedActualAtomValue e:ℝ)\n      let σ := δ/4\n      (T.card:ℝ) ≤\n        ((C*(μ^j/(j.factorial:ℝ)))*\n          (C*(2:ℝ)^R*Real.exp (∑ p ∈ P, (1:ℝ)/cappedActualAtomValue p)/(1/4:ℝ)^2)*\n          ((1+σ)/σ)/θ)*\n        (∑ b ∈ (window s M).filter (fun b => cappedActualLoad M z (slowActualProfile U b) < 1),\n          max (cappedActualLoad M z b-1) 0)",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "202dd220e9a0c168c9ae748652b4392c99526da1",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49983832304"
   },
   {
     "id": "Erdos708.capped_actual_subrank_dyadic_factorial",
@@ -18173,7 +18180,14 @@
     "location": "§7: actual significant-rank pruning and negligible high rank",
     "statement": "theorem capped_actual_subrank_dyadic_factorial (δ Mass W Hc : ℝ)\n    (dp : 0 < δ) (du : δ ≤ 1) (mn : 0 ≤ Mass) (wp : 0 < W) (hn : 0 < Hc) :\n    ∃ Cut K : ℝ, 0 < Cut ∧ 0 < K ∧\n    ∀ᶠ M : ℕ in atTop, ∀ A : Finset ℕ,\n      cappedAdaptiveT M A ≤ (3/10:ℝ)*Real.log (M:ℝ) →\n      (Real.log (Real.log (Real.log (M:ℝ))))^2 ≤ cappedAdaptiveT M A →\n      let U := cappedAdaptiveU M A\n      ∀ (s : ℕ) (T : Finset ℕ) (P : Finset (ℕ × ℕ)) (z : ℕ → ℝ)\n        (S : ℕ → Finset (ℕ × ℕ)) (X θ : ℝ),\n      0 < X → 1 ≤ Real.log X → 1/X^2 ≤ θ →\n      (∀ a ∈ P, a.1 ∈ primesTo M ∧ U < a.1 ∧ 0 < a.2) →\n      (∑ e ∈ P, 1/(cappedActualAtomValue e:ℝ)) ≤ Mass*Real.log X →\n      (∀ p ∈ primesTo M, 0 ≤ z p) → T ⊆ window 0 M →\n      (∀ b ∈ T, S b ⊆ cappedActualExternalAtoms M U b ∧ S b ⊆ P ∧\n        Cut*Real.log X ≤ (S b).card ∧ (S b).card ≤ W*X ∧\n        cappedActualLoad M z (slowActualProfile U b) < 1 ∧\n        2+δ < cappedActualLoad M z (slowActualProfile U b)+(S b).sum (cappedActualAtomPrice z) ∧\n        (∀ a ∈ S b, θ ≤ cappedActualAtomPrice z a) ∧\n        cappedActualLoad M z b ≤ W*X) →\n      (∑ b ∈ (window s M).filter (fun b => cappedActualLoad M z (slowActualProfile U b) < 1),\n          max (cappedActualLoad M z b-1) 0) ≤ Hc*(A.card:ℝ)*X →\n      (∑ b ∈ T, cappedActualLoad M z b) ≤ K*(A.card:ℝ)/X^7",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "202dd220e9a0c168c9ae748652b4392c99526da1",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49983832304"
   },
   {
     "id": "Erdos708.capped_actual_adaptive_significant_rank_exclusion",
@@ -18182,7 +18196,14 @@
     "location": "§7: actual significant-rank pruning and negligible high rank",
     "statement": "theorem capped_actual_adaptive_significant_rank_exclusion\n    (δ ε Full : ℝ) (dp : 0 < δ) (du : δ ≤ 1) (ep : 0 < ε) (fp : 0 < Full) :\n    ∃ Speed Cut : ℝ, 1 ≤ Speed ∧ 0 < Cut ∧\n    ∀ᶠ M : ℕ in atTop, ∀ (s : ℕ) (A : Finset ℕ) (z : ℕ → ℝ),\n      A ⊆ window 0 M → A.Nonempty →\n      (∀ p ∈ primesTo M, 0 ≤ z p ∧ z p ≤ 1) →\n      0 ≤ objective A (window s M) (cappedActualLoad M z) →\n      cappedAdaptiveT M A ≤ (3/10:ℝ)*Real.log (M:ℝ) →\n      Speed^2*(Real.log (Real.log (Real.log (M:ℝ))))^2 ≤ cappedAdaptiveT M A →\n      let U := cappedAdaptiveU M A\n      let X := cappedAdaptiveEll M A\n      let θ := cappedAdaptiveKappa M A\n      ∀ T : Finset ℕ, T ⊆ A →\n      (∀ b ∈ T,\n        (cappedActualExternalAtoms M U b).card ≤ Full*X ∧\n        cappedActualLoad M z (slowActualProfile U b) < 1 ∧\n        2+δ < cappedActualLoad M z b ∧\n        Cut*Real.log X ≤ (cappedActualSignificantAtoms M U b θ z).card) →\n      (∑ b ∈ T, cappedActualLoad M z b) ≤ ε*(A.card:ℝ)",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "202dd220e9a0c168c9ae748652b4392c99526da1",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49983832304"
   },
   {
     "id": "Erdos708.capped_bounded_full_atom_anchor_selection",
@@ -18191,7 +18212,14 @@
     "location": "§7: bounded actual low-total-rank anchor and full-atom cofactor",
     "statement": "theorem capped_bounded_full_atom_anchor_selection {ι : Type*} (S : Finset ι) (v : ι→ℕ) (z : ι→ℝ)\n    (N : ℕ) (s σ : ℝ)\n    (pos : ∀ p ∈ S, 0 < v p) (price : ∀ p ∈ S, z p ≤ 1)\n    (size : S.prod v ≤ N) (sn : 0 ≤ s) (su : s < 1) (sp : 0 < σ)\n    (over : 2+2*σ < s+S.sum z) :\n    ∃ D ⊆ S, ∃ p ∈ D, 1+σ < s+D.sum z ∧\n      (D.prod v)^2 ≤ N*v p ∧ (D.prod v)^3 ≤ N^2",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "202dd220e9a0c168c9ae748652b4392c99526da1",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49983832304"
   },
   {
     "id": "Erdos708.capped_actual_external_atom_product",
@@ -18200,7 +18228,14 @@
     "location": "§7: bounded actual low-total-rank anchor and full-atom cofactor",
     "statement": "theorem capped_actual_external_atom_product (M U b : ℕ) (hb : b∈window 0 M) :\n    (cappedActualExternalAtoms M U b).prod cappedActualAtomValue =\n      b/slowActualProfile U b",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "202dd220e9a0c168c9ae748652b4392c99526da1",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49983832304"
   },
   {
     "id": "Erdos708.capped_actual_low_total_rank_anchor",
@@ -18209,7 +18244,14 @@
     "location": "§7: bounded actual low-total-rank anchor and full-atom cofactor",
     "statement": "theorem capped_actual_low_total_rank_anchor\n    (M U b R r : ℕ) (κ σ : ℝ) (z : ℕ→ℝ)\n    (hb : b∈window 0 M) (price : ∀ p ∈ primesTo M, 0≤z p) (sp : 0<σ)\n    (wholeRank : (cappedActualExternalAtoms M U b).card≤r)\n    (sigRank : (cappedActualSignificantAtoms M U b κ z).card≤R)\n    (unsat : cappedActualLoad M z (slowActualProfile U b)<1)\n    (over : 2+2*σ < cappedActualLoad M z (slowActualProfile U b)+\n      (cappedActualSignificantAtoms M U b κ z).sum (cappedActualAtomPrice z)) :\n    let h := slowActualProfile U b\n    ∃ D⊆cappedActualSignificantAtoms M U b κ z, ∃ q∈D,\n      1+σ < cappedActualLoad M z h+D.sum (cappedActualAtomPrice z) ∧\n      D.card≤R ∧\n      (D.prod cappedActualAtomValue)^2≤(M/h)*cappedActualAtomValue q ∧\n      (D.prod cappedActualAtomValue)^3≤(M/h)^2 ∧\n      b∈cappedActualExactBank 0 M (h*D.prod cappedActualAtomValue) U ∧\n      ∃ E⊆cappedSourceExternalPool M U, E.card≤r ∧\n        E.prod cappedActualAtomValue = b/(h*D.prod cappedActualAtomValue)",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "202dd220e9a0c168c9ae748652b4392c99526da1",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49983832304"
   },
   {
     "id": "Erdos708.capped_actual_adaptive_low_boundary_scales",
@@ -18218,7 +18260,14 @@
     "location": "§7: retained low-rank quotient sizes and short full-atom mark",
     "statement": "theorem capped_actual_adaptive_low_boundary_scales :\n    ∀ᶠ M : ℕ in atTop, ∀ A : Finset ℕ,\n      cappedAdaptiveT M A ≤ (3/10:ℝ)*log (M:ℝ) →\n      ∀ (h d q : ℕ), 0<h → 0<q → q≤d →\n      let N := (M:ℝ)/h\n      let U := cappedAdaptiveU M A\n      (M:ℝ)^(1/5:ℝ)≤N →\n      (d:ℝ)^3≤N^2 →\n      exp (log (M:ℝ)/60)*(U:ℝ)≤sqrt (N/(q:ℝ)) ∧\n        exp (log (M:ℝ)/15)≤(M:ℝ)/↑(h*d)",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "202dd220e9a0c168c9ae748652b4392c99526da1",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49983832304"
   },
   {
     "id": "Erdos708.capped_actual_short_root_large_mark",
@@ -18227,7 +18276,14 @@
     "location": "§7: retained low-rank quotient sizes and short full-atom mark",
     "statement": "theorem capped_actual_short_root_large_mark (M : ℕ) (D : Finset (ℕ×ℕ))\n    (r : ℕ) (rp : 0<r) (rank : D.card≤r)\n    (room : 2 ≤ log (M:ℝ)/(60*(r:ℝ)))\n    (large : exp (log (M:ℝ)/60)<(D.prod cappedActualAtomValue:ℕ)) :\n    let Z := ⌊exp (log (M:ℝ)/(60*(r:ℝ)))⌋₊\n    1<Z ∧ log (M:ℝ)/(120*(r:ℝ))≤log (Z:ℝ) ∧\n      ∃ u∈D, Z≤cappedActualAtomValue u",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "202dd220e9a0c168c9ae748652b4392c99526da1",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49983832304"
   },
   {
     "id": "Erdos708.capped_short_common_root_dyadic_sum",
@@ -18236,7 +18292,14 @@
     "location": "§7: compatible common-root aggregate over short dyadic bins",
     "statement": "theorem capped_short_common_root_dyadic_sum\n    (P : Finset (ℕ×ℕ)) (F : Finset (Finset (ℕ×ℕ))) (N C : ℝ)\n    (q u U i Z : ℕ) (np : 0 < N) (cn : 0 ≤ C)\n    (qp : 0 < q) (up : 0 < u) (Up : 0 < U) (zz : 1 < Z)\n    (u2 : (q:ℝ)*(u:ℝ)^2 ≤ N)\n    (exterior : ∀ p : ℕ, p.Prime → p∣u → U<p)\n    (prime : ∀ m ∈ P, m.1.Prime ∧ 0 < m.2)\n    (data : ∀ D ∈ F, D ⊆ P ∧ ∃ m ∈ D, Z ≤ cappedActualAtomValue m)\n    (vpos : ∀ D ∈ F, 0 < D.prod cappedActualAtomValue)\n    (v2 : ∀ D ∈ F, (q:ℝ)*((D.prod cappedActualAtomValue:ℕ):ℝ)^2 ≤ N)\n    (short : ∀ D ∈ F, N/((q:ℝ)*(u.lcm (D.prod cappedActualAtomValue):ℕ)) < U)\n    (lo : ∀ D ∈ F, (2:ℝ)^i ≤ N/((q:ℝ)*(u.lcm (D.prod cappedActualAtomValue):ℕ)))\n    (hi : ∀ D ∈ F, N/((q:ℝ)*(u.lcm (D.prod cappedActualAtomValue):ℕ)) < (2:ℝ)^(i+1))\n    (I : Finset (ℕ×ℕ) → ℝ)\n    (upper : ∀ D ∈ F, I D ≤ C*(N/((q:ℝ)*(u.lcm (D.prod cappedActualAtomValue):ℕ)))/(1+(i:ℝ))) :\n    let K := 6+2*log 4+16/log 2\n    let μ := ∑ m ∈ P, (1:ℝ)/(cappedActualAtomValue m:ℕ)\n    (∑ D ∈ F,I D) ≤ (C*(N/((q:ℝ)*u))/(1+(i:ℝ)))*((2*K/log Z)*exp μ)",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "202dd220e9a0c168c9ae748652b4392c99526da1",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49983832304"
   },
   {
     "id": "Erdos708.capped_short_common_root_all_bins",
@@ -18245,7 +18308,14 @@
     "location": "§7: compatible common-root aggregate over short dyadic bins",
     "statement": "theorem capped_short_common_root_all_bins\n    (P : Finset (ℕ×ℕ)) (F : Finset (Finset (ℕ×ℕ))) (N C : ℝ)\n    (q u U Z : ℕ) (np : 0 < N) (cn : 0 ≤ C)\n    (qp : 0 < q) (up : 0 < u) (Up : 0 < U) (zz : 1 < Z)\n    (u2 : (q:ℝ)*(u:ℝ)^2 ≤ N)\n    (exterior : ∀ p : ℕ, p.Prime → p∣u → U<p)\n    (prime : ∀ m ∈ P, m.1.Prime ∧ 0 < m.2)\n    (data : ∀ D ∈ F, D ⊆ P ∧ ∃ m ∈ D, Z ≤ cappedActualAtomValue m)\n    (vpos : ∀ D ∈ F, 0 < D.prod cappedActualAtomValue)\n    (v2 : ∀ D ∈ F, (q:ℝ)*((D.prod cappedActualAtomValue:ℕ):ℝ)^2 ≤ N) :\n    let H := fun D : Finset (ℕ×ℕ) => N/((q:ℝ)*(u.lcm (D.prod cappedActualAtomValue):ℕ))\n    (∀ D ∈ F, 1 ≤ H D ∧ H D < U) →\n    ∀ I : Finset (ℕ×ℕ) → ℝ,\n      (∀ D ∈ F, I D ≤ C*H D/(1+(Nat.log 2 ⌊H D⌋₊:ℝ))) →\n    let K := 6+2*log 4+16/log 2\n    let μ := ∑ m ∈ P, (1:ℝ)/(cappedActualAtomValue m:ℕ)\n    (∑ D ∈ F,I D) ≤ (C*(N/((q:ℝ)*u)))*((2*K/log Z)*exp μ)*\n      (1+log ((Nat.log 2 U:ℝ)+1))",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "202dd220e9a0c168c9ae748652b4392c99526da1",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49983832304"
   },
   {
     "id": "Erdos708.capped_low_rank_weight_eventually",
@@ -18254,7 +18324,14 @@
     "location": "§7: small actual low-rank source multiplicity uniformly",
     "statement": "theorem capped_low_rank_weight_eventually (D : ℝ) (Dn : 0 ≤ D) :\n    ∀ᶠ x : ℝ in atTop, ∀ (r : ℕ) (μ : ℝ), 0 < r → (r:ℝ) ≤ D*log x →\n      0 ≤ μ → μ ≤ 15*x → (r:ℝ)*(1+μ)^r ≤ exp (x/4)",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "202dd220e9a0c168c9ae748652b4392c99526da1",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49983832304"
   },
   {
     "id": "Erdos708.capped_actual_low_rank_coefficient_eventually",
@@ -18263,7 +18340,14 @@
     "location": "§7: small actual low-rank source multiplicity uniformly",
     "statement": "theorem capped_actual_low_rank_coefficient_eventually (D k ε : ℝ)\n    (Dn : 0 ≤ D) (_kn : 0 ≤ k) (ep : 0 < ε) :\n    ∀ᶠ M : ℕ in atTop, ∀ A : Finset ℕ,\n      cappedAdaptiveT M A ≤ (3/10:ℝ)*log (M:ℝ) →\n      ∀ (r : ℕ) (μ : ℝ), 0<r → (r:ℝ) ≤ D*log (cappedAdaptiveEll M A) →\n      0 ≤ μ → μ ≤ 15*cappedAdaptiveEll M A →\n      let x := cappedAdaptiveEll M A\n      let K := 6+2*log 4+16/log 2\n      let C := exp (1+log 4/log 2-log (log 2)+2/log 2)\n      C*(cappedAdaptiveV M A/log (M:ℝ))*(30+60*(r:ℝ)*(1+μ)^r*K*exp 1) ≤ ε*x^(-k)",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "202dd220e9a0c168c9ae748652b4392c99526da1",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49983832304"
   },
   {
     "id": "Erdos708.capped_actual_low_rank_cofactor_uniform",
@@ -18272,7 +18356,14 @@
     "location": "§7: small actual low-rank source multiplicity uniformly",
     "statement": "theorem capped_actual_low_rank_cofactor_uniform (D k ε : ℝ)\n    (Dn : 0 ≤ D) (_kn : 0 ≤ k) (ep : 0 < ε) :\n    ∀ᶠ M : ℕ in atTop, ∀ A : Finset ℕ,\n      cappedAdaptiveT M A ≤ (3/10:ℝ)*log (M:ℝ) →\n      ∀ (S : Finset ℕ) (P : Finset (ℕ×ℕ)) (h d U r : ℕ),\n      0<h → 0<d → 2≤U → 0<r →\n      (M:ℝ)^(1/15:ℝ) ≤ (M:ℝ)/↑(h*d) →\n      2 ≤ log (M:ℝ)/(30*(r:ℝ)) →\n      log (U:ℝ)≤cappedAdaptiveV M A →\n      (r:ℝ) ≤ D*log (cappedAdaptiveEll M A) →\n      (∑ p ∈ P, 1/(cappedActualAtomValue p:ℝ)) ≤ 15*cappedAdaptiveEll M A →\n      (∀ p ∈ P, p.1.Prime ∧ 0<p.2) →\n      S⊆window 0 M →\n      (∀ a ∈ S, h*d ∣ a ∧ ∃ F : Finset (ℕ×ℕ),\n        F⊆P ∧ F.card≤r ∧ F.prod cappedActualAtomValue=a/(h*d)) →\n      (S.card:ℝ) ≤ ε*(cappedAdaptiveEll M A)^(-k)*\n        (((M:ℝ)/↑(h*d))*(∏ p ∈ primesTo U, (1-1/(p:ℝ))))",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "202dd220e9a0c168c9ae748652b4392c99526da1",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49983832304"
   },
   {
     "id": "Erdos708.capped_actual_aggregate_root_credit",
@@ -18281,7 +18372,14 @@
     "location": "§7: root credits with a general aggregate intersection bound",
     "statement": "theorem capped_actual_aggregate_root_credit (M U s : ℕ) (T : Finset ℕ)\n    (J : Finset (ℕ × (ℕ × ℕ))) (P : Finset (ℕ × ℕ))\n    (F : ℕ × (ℕ × ℕ) → Finset (Finset (ℕ × ℕ)))\n    (z : ℕ → ℝ) (σ θ c b₀ K : ℝ)\n    (sp : 0 < σ) (tp : 0 < θ) (cp : 0 < c) (bn : 0 ≤ b₀) (Kn : 0≤K)\n    (price : ∀ p ∈ primesTo M, 0 ≤ z p)\n    (pr : ∀ a ∈ P, a.1 ∈ primesTo M ∧ U < a.1 ∧ 0 < a.2)\n    (base : ∀ k ∈ J, 0 < k.1 ∧ k.2 ∈ P ∧\n      (∀ p : ℕ, p.Prime → p ∣ k.1 → p ≤ U) ∧ θ ≤ cappedActualAtomPrice z k.2 ∧\n      cappedActualLoad M z k.1 < 1)\n    (fam : ∀ k ∈ J, ∀ D ∈ F k, D ⊆ P ∧ k.2 ∈ D ∧\n      Set.InjOn Prod.fst (↑D : Set (ℕ × ℕ)) ∧\n      1+σ ≤ cappedActualLoad M z (k.1*D.prod cappedActualAtomValue)) :\n    let V := ∏ p ∈ primesTo U, (1-1/(p:ℝ))\n    let H := fun k : ℕ × (ℕ × ℕ) => (M:ℝ)/k.1*V\n    let S := fun k => H k*∑ D ∈ F k, (1:ℝ)/(D.prod cappedActualAtomValue : ℕ)\n    (∀ k ∈ J, (c*S k)^2 ≤\n      (((F k).biUnion (fun D => cappedActualExactBank s M (k.1*D.prod cappedActualAtomValue) U)).card:ℝ)*\n        (K*S k)) →\n    (T.card:ℝ) ≤ b₀*(∑ k ∈ J, S k) →\n    (T.card:ℝ) ≤\n      (b₀*(K/c^2)*((1+σ)/σ)/θ)*\n      (∑ b ∈ (window s M).filter (fun b => cappedActualLoad M z (slowActualProfile U b) < 1),\n          max (cappedActualLoad M z b-1) 0)",
     "dependencies": [],
-    "status": "PENDING CI"
+    "status": "FORMALLY VERIFIED",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commit": "202dd220e9a0c168c9ae748652b4392c99526da1",
+    "ci_run": "https://github.com/redlydi/Erdos708-Research/actions/runs/49983832304"
   },
   {
     "id": "Erdos708.capped_actual_aggregate_second_moment",
@@ -18658,6 +18756,123 @@
     "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
     "location": "§9: actual first-rare marker banks and capacities",
     "statement": "theorem capped_none_marker_bank_capacity (ε : ℝ) (ep : 0<ε) :\n    ∀ᶠ M : ℕ in atTop, ∀ A : Finset ℕ,\n      cappedAdaptiveT M A ≤ (3/10:ℝ)*log (M:ℝ) →\n      (log (log (log (M:ℝ))))^2 ≤ cappedAdaptiveT M A →\n      ∀ (s k K : ℕ) (E Q : Finset ℕ) (κ T : ℝ) (z : ℕ→ℝ),\n      0<k → k≤M →\n      let H := (M:ℝ)/k\n      let U := cappedAdaptiveU M A\n      let Pu := ∏ p ∈ primesTo U, (1-1/(p:ℝ))\n      let C := exp (1+log 4/log 2-log (log 2)+2/log 2)\n      0<U → H ≥ cappedAdaptivePZero M A → T ≤ (K:ℝ) → (K:ℝ) ≤ H →\n      k.primeFactors ⊆ Q →\n      (∑ p ∈ E, 1/(p:ℝ))+1/(U:ℝ) ≤ ε/(144*C) →\n      (∀ p ∈ E, p ∈ primesTo M ∧ U<p) →\n      (∀ b ∈ cappedActualExactBank s M k U, 0<b ∧\n        ∀ q ∈ Q, q ∉ E ∧ b.factorization q=1) →\n      (1-ε)*(H*Pu) ≤ (((cappedActualExactBank s M k U).filter\n        (fun b => cappedAssemblyFirstRare M U b κ T z E=none)).card:ℝ)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_marker_label_data",
+    "lean_file": "Erdos708/CappedActualMarkerLabels.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§9: exact profile-marker capacities and upper-strip assembly",
+    "statement": "theorem capped_marker_label_data (M U K h : ℕ) (E : Finset ℕ) (D : Finset (ℕ×ℕ))\n    (hp : 0<h) (smooth : ∀ p : ℕ, p.Prime → p∣h → p≤U)\n    (pr : ∀ x ∈ D, x.1.Prime ∧ 0<x.2)\n    (sz : (K:ℝ) ≤ (M:ℝ)/↑(h*D.prod cappedActualAtomValue))\n    (x : ℕ×ℕ) (hx : x ∈ cappedMarkerBankAtoms M U K E (D.image Prod.fst)) :\n    let k := h*D.prod cappedActualAtomValue\n    x.1.Prime ∧ U<x.1 ∧ 0<x.2 ∧ k.Coprime (x.1^x.2) ∧\n        1 ≤ (M:ℝ)/↑(k*(x.1^x.2):ℕ)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_marker_label_target_valuation",
+    "lean_file": "Erdos708/CappedActualMarkerLabels.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§9: exact profile-marker capacities and upper-strip assembly",
+    "statement": "theorem capped_marker_label_target_valuation (M U s h b T : ℕ) (κ : ℝ) (z : ℕ→ℝ)\n    (E : Finset ℕ) (D : Finset (ℕ×ℕ)) (e : ℕ×ℕ)\n    (hp : 0<h) (smooth : ∀ p : ℕ, p.Prime → p∣h → p≤U)\n    (pr : ∀ x ∈ D, x.1 ∈ primesTo M ∧ U<x.1 ∧ 0<x.2)\n    (di : Set.InjOn Prod.fst (↑D : Set (ℕ×ℕ)))\n    (eh : e ∈ D) (price : κ < cappedActualAtomPrice z e)\n    (rare : e.1∈E ∨ e.2≠1) (small : cappedActualAtomValue e ≤ T)\n    (hb : b∈cappedActualExactBank s M (h*D.prod cappedActualAtomValue) U) :\n    e ∈ cappedAssemblySmallRareAtoms M U b κ T z E",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_marker_label_regular_valuation",
+    "lean_file": "Erdos708/CappedActualMarkerLabels.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§9: exact profile-marker capacities and upper-strip assembly",
+    "statement": "theorem capped_marker_label_regular_valuation (M U s h b : ℕ)\n    (Q E : Finset ℕ) (D : Finset (ℕ×ℕ))\n    (hp : 0<h) (smooth : ∀ p : ℕ, p.Prime → p∣h → p≤U)\n    (pr : ∀ x ∈ D, x.1 ∈ primesTo M ∧ U<x.1 ∧ 0<x.2)\n    (di : Set.InjOn Prod.fst (↑D : Set (ℕ×ℕ)))\n    (reg : ∀ q ∈ Q, (q,1) ∈ D ∧ q ∉ E)\n    (hb : b∈cappedActualExactBank s M (h*D.prod cappedActualAtomValue) U) :\n    ∀ q ∈ Q, q ∉ E ∧ b.factorization q=1",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_marker_source_compare",
+    "lean_file": "Erdos708/CappedActualMarkerLabels.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§9: exact profile-marker capacities and upper-strip assembly",
+    "statement": "theorem capped_marker_source_compare (ε : ℝ) (ep : 0<ε) (e1 : ε≤1) :\n    ∀ᶠ M : ℕ in atTop, ∀ A : Finset ℕ,\n      cappedAdaptiveT M A ≤ (3/10:ℝ)*log (M:ℝ) →\n      (log (log (log (M:ℝ))))^2 ≤ cappedAdaptiveT M A →\n      ∀ (k : ℕ) (S T : Finset ℕ), 0<k → k≤M →\n      let H := (M:ℝ)/k\n      let U := cappedAdaptiveU M A\n      let Pu := ∏ p ∈ primesTo U, (1-1/(p:ℝ))\n      H ≥ cappedAdaptivePZero M A →\n      S ⊆ cappedActualExactBank 0 M k U →\n      (1-ε)*(H*Pu) ≤ (T.card:ℝ) →\n      (1-ε)*(S.card:ℝ) ≤ (1+ε)*(T.card:ℝ)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_actual_marker_label_compare",
+    "lean_file": "Erdos708/CappedActualMarkerLabels.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§9: exact profile-marker capacities and upper-strip assembly",
+    "statement": "theorem capped_actual_marker_label_compare (ε : ℝ) (ep : 0<ε) (e1 : ε≤1) :\n    ∀ᶠ M : ℕ in atTop, ∀ A : Finset ℕ,\n      cappedAdaptiveT M A ≤ (3/10:ℝ)*log (M:ℝ) →\n      (log (log (log (M:ℝ))))^2 ≤ cappedAdaptiveT M A →\n      ∀ (s h T : ℕ) (E Q : Finset ℕ) (D : Finset (ℕ×ℕ))\n        (label : Option (ℕ×ℕ)) (κ : ℝ) (z : ℕ→ℝ) (S : Finset ℕ),\n      let k := h*D.prod cappedActualAtomValue\n      let H := (M:ℝ)/k\n      let U := cappedAdaptiveU M A\n      let C := exp (1+log 4/log 2-log (log 2)+2/log 2)\n      0<h → k≤M → 0<U → H ≥ cappedAdaptivePZero M A →\n      (∀ p : ℕ, p.Prime → p∣h → p≤U) →\n      (∀ x ∈ D, x.1 ∈ primesTo M ∧ U<x.1 ∧ 0<x.2) →\n      Set.InjOn Prod.fst (↑D : Set (ℕ×ℕ)) →\n      (∀ q ∈ Q, (q,1) ∈ D ∧ q ∉ E) →\n      (∀ p ∈ E, p ∈ primesTo M ∧ U<p) →\n      ((∑ p ∈ E, 1/(p:ℝ))+1/(U:ℝ) ≤ ε/(144*C)) →\n      (match label with\n        | none => D.image Prod.fst = Q ∧ (T:ℝ) ≤ H\n        | some e => D.image Prod.fst = insert e.1 Q ∧ e ∈ D ∧\n          κ<cappedActualAtomPrice z e ∧ (e.1∈E ∨ e.2≠1) ∧\n          cappedActualAtomValue e≤T ∧ (cappedActualAtomValue e:ℝ) ≤ H) →\n      S ⊆ cappedActualExactBank 0 M k U →\n      (1-ε)*(S.card:ℝ) ≤ (1+ε)*\n        (((cappedActualExactBank s M k U).filter\n          (fun b => cappedAssemblyFirstRare M U b κ T z E=label)).card:ℝ)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_actual_unfiltered_source_compare",
+    "lean_file": "Erdos708/CappedActualMarkerLabels.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§9: exact profile-marker capacities and upper-strip assembly",
+    "statement": "theorem capped_actual_unfiltered_source_compare (ε : ℝ) (ep : 0<ε) (e1 : ε≤1) :\n    ∀ᶠ M : ℕ in atTop, ∀ A : Finset ℕ,\n      cappedAdaptiveT M A ≤ (3/10:ℝ)*log (M:ℝ) →\n      (log (log (log (M:ℝ))))^2 ≤ cappedAdaptiveT M A →\n      ∀ (s k : ℕ) (S : Finset ℕ), 0<k → k≤M →\n      let H := (M:ℝ)/k\n      let U := cappedAdaptiveU M A\n      H ≥ cappedAdaptivePZero M A →\n      S ⊆ cappedActualExactBank 0 M k U →\n      (1-ε)*(S.card:ℝ) ≤ (1+ε)*((cappedActualExactBank s M k U).card:ℝ)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_unsaturated_singleton_profile_payment",
+    "lean_file": "Erdos708/CappedActualUnsaturatedPayment.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§9: exact profile-marker capacities and upper-strip assembly",
+    "statement": "theorem capped_unsaturated_singleton_profile_payment\n    (A T G : Finset ℕ) (s M h e U : ℕ) (label : ℕ → ℕ)\n    (z Y : ℕ → ℝ) (s' σ ε : ℝ)\n    (hp : 0 < h) (ep : 0 < e) (su : s' ≤ 1) (en : 0 ≤ ε)\n    (regular : ∀ q ∈ G, q.Prime ∧ ¬q ∣ h*e ∧ 0 ≤ z q)\n    (sub : ∀ a ∈ A, label a ∈ G)\n    (pay : ∀ a ∈ A, max (Y a-2) 0 ≤ max (s'+z (label a)-1) 0+σ) :\n    let bank := fun q : ℕ => cappedActualExactBank s M (h*e*q) U ∩ T\n    let R := fun b : ℕ => G.filter (fun q => b.factorization q = 1)\n    (∀ q ∈ G, (((A.filter (fun a => label a = q)).card):ℝ) ≤\n      (1+ε)*((bank q).card:ℝ)) →\n    (∑ a ∈ A, max (Y a-2) 0) ≤\n      (1+ε)*(∑ b ∈ T, max (s'+(R b).sum z-1) 0)+σ*(A.card:ℝ)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_actual_profile_three_charges",
+    "lean_file": "Erdos708/CappedAdaptiveProfileSumming.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§9: exact profile-marker capacities and upper-strip assembly",
+    "statement": "theorem capped_actual_profile_three_charges\n    (A : Finset ℕ) (s M U h : ℕ) (κ ε : ℝ)\n    (z : ℕ→ℝ) (E : Finset ℕ) (um : U≤M) (hp : 0<h)\n    (smooth : ∀ p : ℕ, p.Prime → p∣h → p≤U)\n    (price : ∀ p∈primesTo M, 0≤z p) :\n    let T := Real.exp (Real.log ((M:ℝ)/h)/3)\n    let c := cappedActualLoad U z h\n    let I := (window s M).filter (fun b => cappedAdaptiveSmoothPart U b=h)\n    let Sg b := cappedActualSignificantAtoms M U b κ z\n    let B b := cappedAssemblyLargeRareAtoms M U b κ T z E\n    let Y b := c+(Sg b).sum (cappedActualAtomPrice z)\n    let Y₀ b := c+((Sg b)\\(B b)).sum (cappedActualAtomPrice z)\n    let expanded b := c+cappedAssemblyRarePrice z (cappedAssemblyFirstRare M U b κ T z E)\n    let L := A.filter (fun a => (B a).Nonempty)\n    let F := (A\\L).filter (fun a => 1≤expanded a)\n    let G := (A\\L).filter (fun a => expanded a<1)\n    (∑ b∈L,max (Y b-2) 0)≤(∑ b∈I,(max (Y b-1) 0-max (Y₀ b-1) 0))+ε*(L.card:ℝ) →\n    (∑ b∈F,max (Y b-2) 0)≤(∑ b∈I.filter (fun b => 1≤expanded b),max (Y₀ b-1) 0)+ε*(F.card:ℝ) →\n    (∑ b∈G,max (Y b-2) 0)≤(∑ b∈I.filter (fun b => expanded b<1),max (Y₀ b-1) 0)+ε*(G.card:ℝ) →\n    (∑ b∈A,max (Y b-2) 0)≤(∑ b∈I,max (cappedActualLoad M z b-1) 0)+ε*(A.card:ℝ)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_actual_sum_profile_charges",
+    "lean_file": "Erdos708/CappedAdaptiveProfileSumming.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§9: exact profile-marker capacities and upper-strip assembly",
+    "statement": "theorem capped_actual_sum_profile_charges\n    (A : Finset ℕ) (s M U : ℕ) (κ ε : ℝ) (z : ℕ→ℝ) (um : U≤M)\n    (unsat : ∀ b∈A, cappedActualLoad U z (cappedAdaptiveSmoothPart U b)<1)\n    (paid : ∀ h∈A.image (cappedAdaptiveSmoothPart U),\n      let I := (window s M).filter (fun b => cappedAdaptiveSmoothPart U b=h)\n      let Aₕ := A.filter (fun b => cappedAdaptiveSmoothPart U b=h)\n      let Y b := cappedActualLoad U z h+\n        (cappedActualSignificantAtoms M U b κ z).sum (cappedActualAtomPrice z)\n      (∑ b∈Aₕ,max (Y b-2) 0)≤\n        (∑ b∈I,max (cappedActualLoad M z b-1) 0)+ε*(Aₕ.card:ℝ)) :\n    let Y b := cappedActualLoad U z (cappedAdaptiveSmoothPart U b)+\n      (cappedActualSignificantAtoms M U b κ z).sum (cappedActualAtomPrice z)\n    let J := (window s M).filter (fun b => cappedActualLoad U z (cappedAdaptiveSmoothPart U b)<1)\n    (∑ b∈A,max (Y b-2) 0)≤\n      (∑ b∈J,max (cappedActualLoad M z b-1) 0)+ε*(A.card:ℝ)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_actual_adaptive_dual_from_kept_payment",
+    "lean_file": "Erdos708/CappedAdaptiveUpperStripPayout.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§9: exact profile-marker capacities and upper-strip assembly",
+    "statement": "theorem capped_actual_adaptive_dual_from_kept_payment (δ ε : ℝ)\n    (dp : 0<δ) (ep : 0<ε) :\n    ∀ᶠ M : ℕ in atTop, ∀ (s : ℕ) (A : Finset ℕ) (z : ℕ→ℝ),\n      A ⊆ window 0 M → A.Nonempty →\n      (∀ p∈primesTo M, 0≤z p ∧ z p≤1) →\n      cappedAdaptiveT M A ≤ (3/10:ℝ)*log (M:ℝ) →\n      (log (log (log (M:ℝ))))^2 ≤ cappedAdaptiveT M A →\n      let B := cappedAdaptiveB M A\n      let U := cappedAdaptiveU M A\n      let κ := cappedAdaptiveKappa M A\n      let X := cappedActualLoad M z\n      let h := cappedAdaptiveSmoothPart U\n      let core b := cappedActualLoad U z (h b)\n      let Y b := core b +(cappedActualSignificantAtoms M U b κ z).sum (cappedActualAtomPrice z)\n      let R := A.filter (fun a => cappedAdaptiveOmega M a≤cappedAdaptiveRankConstant*B ∧\n        (h a:ℝ)≤exp ((4/5:ℝ)*log (M:ℝ)))\n      let T := R.filter (fun b => core b<1 ∧ 2+δ<X b)\n      ∀ V : Finset ℕ, V⊆T →\n      (∑ b∈T\\V,X b)≤ε*(A.card:ℝ) →\n      (∀ b∈V,X b≤Y b+δ/2) →\n      (∑ b∈V,max (Y b-2) 0)≤\n        (∑ b∈(window s M).filter (fun b => core b<1),max (X b-1) 0)+ε*(A.card:ℝ) →\n      objective A (window s M) X≤(2+δ+4*ε)*(A.card:ℝ)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_actual_adaptive_small_rare_scales",
+    "lean_file": "Erdos708/CappedAdaptiveSection9BankScales.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§9: exact profile-marker capacities and upper-strip assembly",
+    "statement": "theorem capped_actual_adaptive_small_rare_scales :\n    ∀ᶠ M : ℕ in atTop, ∀ A : Finset ℕ,\n      cappedAdaptiveT M A ≤ (3/10:ℝ)*log (M:ℝ) →\n      (log (log (log (M:ℝ))))^2 ≤ cappedAdaptiveT M A →\n      ∀ (h e : ℕ), 0<h → 0<e →\n      let N := (M:ℝ)/h\n      let T := exp (log N/3)\n      let P₀ := cappedAdaptivePZero M A\n      (M:ℝ)^(1/5:ℝ)≤N →\n      (e:ℝ)≤T →\n      let N' := N/(e:ℝ)\n      let Y := max (e:ℝ) P₀\n      let cutoff := N'/Y\n      P₀≤T ∧ T≤sqrt N' ∧ 0<Y ∧ Y≤N' ∧ N'≤cutoff^2 ∧\n        ∀ q : ℕ, 0<q → (q:ℝ)≤cutoff →\n          Y≤(M:ℝ)/↑(h*e*q)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_actual_target_profile_regular_load",
+    "lean_file": "Erdos708/CappedActualTargetProfileRegular.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§9: exact profile-marker capacities and upper-strip assembly",
+    "statement": "theorem capped_actual_target_profile_regular_load (M U b : ℕ) (κ T c : ℝ)\n    (z : ℕ→ℝ) (E Q : Finset ℕ) (e : Option (ℕ×ℕ))\n    (price : ∀ p∈primesTo M, 0≤z p ∧ z p≤1)\n    (first : cappedAssemblyFirstRare M U b κ T z E=e)\n    (regular : ∀ q∈Q, q∉E ∧ (q,1)∈cappedActualSignificantAtoms M U b κ z) :\n    c+cappedAssemblyRarePrice z e+Q.sum z ≤\n      c+((cappedActualSignificantAtoms M U b κ z)\\(cappedAssemblyLargeRareAtoms M U b κ T z E)).sum\n        (cappedActualAtomPrice z)",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.capped_actual_large_rare_row_actual",
+    "lean_file": "Erdos708/CappedActualLargeRareCharge.lean",
+    "source": "reports/03-transfer/erdos708-capped-prime-power-atoms.md",
+    "location": "§9: exact profile-marker capacities and upper-strip assembly",
+    "statement": "theorem capped_actual_large_rare_row_actual\n    (M U a : ℕ) (κ η σ P₀ : ℝ) (z : ℕ → ℝ) (E : Finset ℕ) (e : ℕ × ℕ)\n    (src : a ∈ window 0 M) (up : 0 < U)\n    (su : 0 ≤ σ) (en : 0 ≤ η)\n    (price : ∀ p ∈ primesTo M, z p ≤ 1) :\n    let h := slowActualProfile U a\n    let B := cappedActualExternalAtoms M U a\n    let S := cappedActualSignificantAtoms M U a κ z\n    let v := cappedActualAtomValue\n    let w := cappedActualAtomPrice z\n    let c := (cappedActualSmallAtoms M U a).sum w\n    let R := S.filter (fun u => u.1 ∈ E ∨ u.2 ≠ 1)\n    let cutoff := Real.exp (Real.log ((M:ℝ)/h)/3)\n    c < 1 → 2+σ < c+S.sum w →\n    e ∈ cappedAssemblyLargeRareAtoms M U a κ cutoff z E →\n    R.card ≤ 1 → U^4200 ≤ (B\\S).prod v →\n    P₀ ≤ Real.sqrt ((M:ℝ)/h) →\n    (∀ D ⊆ S, ∀ q ∈ D, (∀ b ∈ D, b.1 ∉ E ∧ b.2 = 1) →\n      1+σ ≤ c+D.sum w → M*v q < h*U^4200*(D.prod v)^2) →\n    (∀ p r : ℕ, ∀ L : List ℕ,\n      p∈primesTo M → U<p → κ<z p → p∉E →\n      (∀ q ∈ L, q∈primesTo M ∧ U<q ∧ κ<z q ∧ q∉E ∧ q≤r) →\n      p*L.prod*r≤M → z p+(L.map z).sum≤1+η) →\n    0<h ∧ h*v e≤M ∧ P₀≤(M:ℝ)/↑(h*v e) ∧\n    a ∈ cappedActualExactBank 0 M (h*v e) U ∧\n    max (c+S.sum w-2) 0 ≤ max (c+w e-1) 0+η",
     "dependencies": [],
     "status": "PENDING CI"
   }

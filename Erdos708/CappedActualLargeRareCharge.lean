@@ -1,3 +1,4 @@
+import Erdos708.CappedActualOmittedTail
 import Erdos708.CappedActualAssembly
 import Erdos708.CappedActualRootCredit
 import Erdos708.CappedAdaptiveRelativeBanks
@@ -244,6 +245,180 @@ theorem capped_actual_adaptive_large_rare_charge (ε η : ℝ)
     _ = (∑ a ∈ T, W (key a))+η*(T.card:ℝ) := by
       rw [sum_add_distrib,sum_const,nsmul_eq_mul,mul_comm (T.card:ℝ)]
     _ ≤ _ := add_le_add_right src _
+
+/-- The actual large-rare row satisfies its exact bank charge. -/
+theorem capped_actual_large_rare_row_actual
+    (M U a : ℕ) (κ η σ P₀ : ℝ) (z : ℕ → ℝ) (E : Finset ℕ) (e : ℕ × ℕ)
+    (src : a ∈ window 0 M) (up : 0 < U)
+    (su : 0 ≤ σ) (en : 0 ≤ η)
+    (price : ∀ p ∈ primesTo M, z p ≤ 1) :
+    let h := slowActualProfile U a
+    let B := cappedActualExternalAtoms M U a
+    let S := cappedActualSignificantAtoms M U a κ z
+    let v := cappedActualAtomValue
+    let w := cappedActualAtomPrice z
+    let c := (cappedActualSmallAtoms M U a).sum w
+    let R := S.filter (fun u => u.1 ∈ E ∨ u.2 ≠ 1)
+    let cutoff := Real.exp (Real.log ((M:ℝ)/h)/3)
+    c < 1 → 2+σ < c+S.sum w →
+    e ∈ cappedAssemblyLargeRareAtoms M U a κ cutoff z E →
+    R.card ≤ 1 → U^4200 ≤ (B\S).prod v →
+    P₀ ≤ Real.sqrt ((M:ℝ)/h) →
+    (∀ D ⊆ S, ∀ q ∈ D, (∀ b ∈ D, b.1 ∉ E ∧ b.2 = 1) →
+      1+σ ≤ c+D.sum w → M*v q < h*U^4200*(D.prod v)^2) →
+    (∀ p r : ℕ, ∀ L : List ℕ,
+      p∈primesTo M → U<p → κ<z p → p∉E →
+      (∀ q ∈ L, q∈primesTo M ∧ U<q ∧ κ<z q ∧ q∉E ∧ q≤r) →
+      p*L.prod*r≤M → z p+(L.map z).sum≤1+η) →
+    0<h ∧ h*v e≤M ∧ P₀≤(M:ℝ)/↑(h*v e) ∧
+    a ∈ cappedActualExactBank 0 M (h*v e) U ∧
+    max (c+S.sum w-2) 0 ≤ max (c+w e-1) 0+η := by
+  classical
+  intro h B S v w c R cutoff cu over er unique slack pz excluded second
+  let D := S.filter (fun u => u.1 ∉ E ∧ u.2 = 1)
+  let G := D.image Prod.fst
+  have ap := (mem_Ioc.mp src).1
+  have prof := slowActualProfile_spec U a ap
+  have hpos : 0 < h := prof.1
+  have sa : S ⊆ B := filter_subset _ _
+  have ba : B ⊆ cappedActualAtoms M a := filter_subset _ _
+  have ds : D ⊆ S := filter_subset _ _
+  have eaS := (mem_filter.mp er).1
+  have eR : e ∈ R := mem_filter.mpr ⟨eaS,(mem_filter.mp er).2.1⟩
+  have aspec (u : ℕ × ℕ) (hu : u ∈ S) := (mem_cappedActualAtoms M a u).mp (ba (sa hu))
+  have ep : 0 < v e := pow_pos (mem_filter.mp (aspec e eaS).1).2.pos _
+  have eqR : R = {e} := by
+    ext x
+    exact ⟨fun hx => mem_singleton.mpr (card_le_one.mp unique x hx e eR),
+      fun hx => (mem_singleton.mp hx).symm ▸ eR⟩
+  have load : S.sum w = w e+D.sum w := by
+    have split : R.sum w+D.sum w = S.sum w := by
+      simpa only [R,D,not_or,not_not] using
+        sum_filter_add_sum_filter_not S (fun u => u.1 ∈ E ∨ u.2 ≠ 1) w
+    rw [eqR,sum_singleton] at split
+    exact split.symm
+  have first (u : ℕ × ℕ) (hu : u ∈ D) := (mem_filter.mp hu).2.2
+  have dv (u : ℕ × ℕ) (hu : u ∈ D) : v u = u.1 := by simp [v,cappedActualAtomValue,first u hu]
+  have dw (u : ℕ × ℕ) (hu : u ∈ D) : w u = z u.1 := by
+    simpa [w,cappedActualAtomPrice,first u hu] using min_eq_left (price _ (aspec u (ds hu)).1)
+  have ginj : Set.InjOn Prod.fst (↑D : Set (ℕ × ℕ)) := fun u hu f hf eq =>
+    Prod.ext eq ((first u hu).trans (first f hf).symm)
+  have dprod : G.prod id = D.prod v := by
+    rw [prod_image ginj]
+    exact prod_congr rfl fun u hu => (dv u hu).symm
+  have dsum : G.sum z = D.sum w := by
+    rw [sum_image ginj]
+    exact sum_congr rfl fun u hu => (dw u hu).symm
+  have Sprod : S.prod v = v e*D.prod v := by
+    have dis : Disjoint R D := disjoint_left.mpr (by
+      intro u ur ud
+      obtain ⟨noE,one⟩ := (mem_filter.mp ud).2
+      exact ((mem_filter.mp ur).2).elim noE (fun h => h one))
+    have cover : R∪D = S := by
+      ext u
+      simp only [R,D,mem_union,mem_filter]
+      by_cases her : u.1 ∈ E <;> by_cases he2 : u.2 = 1 <;> simp [her,he2]
+    rw [← cover,prod_union dis,eqR,prod_singleton]
+  have allSpl : B.prod v = S.prod v*(B\S).prod v := by
+    rw [mul_comm,prod_sdiff sa]
+  have hBank : a ∈ cappedActualExactBank 0 M h U := by
+    refine mem_filter.mpr ⟨src,prof.2.1,?_,prof.2.2.2⟩
+    change h.Coprime (a/h)
+    by_contra hn
+    obtain ⟨p,pp,ph,pq⟩ := Nat.Prime.not_coprime_iff_dvd.mp hn
+    exact prof.2.2.2 p (prof.2.2.1 p pp ph) pq
+  have out (u : ℕ × ℕ) (hu : u ∈ B) : U < u.1 ∧ ¬u.1 ∣ h := by
+    have gt := (mem_filter.mp hu).2
+    have pp := (mem_filter.mp ((mem_cappedActualAtoms M a u).mp (ba hu)).1).2
+    exact ⟨gt,fun pd => (not_le_of_gt gt)
+      (Nat.le_of_lt_succ (mem_range.mp (mem_filter.mp (prof.2.2.1 _ pp pd)).1))⟩
+  have allBank := capped_actual_exact_bank_extend_omitted 0 M h U a B hpos hBank ba out
+  have allPos : 0 < h*B.prod v := Nat.mul_pos hpos (prod_pos (fun u hu => pow_pos
+      (mem_filter.mp ((mem_cappedActualAtoms M a u).mp (ba hu)).1).2.pos _))
+  have allDiv := (capped_actual_exact_bank_mem_factorization 0 M _ U a allPos).mp allBank |>.2.1
+  have capTotal : h*U^4200*(v e*G.prod id) ≤ M := by
+    have hh := (Nat.mul_le_mul_right (h*(v e*G.prod id)) slack)
+    have hM : h*B.prod v ≤ M := (Nat.le_of_dvd ap allDiv).trans
+      (by simpa only [zero_add] using (mem_Ioc.mp src).2)
+    rw [allSpl,Sprod,← dprod] at hM
+    calc
+      _ = U^4200*(h*(v e*G.prod id)) := by ac_rfl
+      _ ≤ (B\S).prod v*(h*(v e*G.prod id)) := hh
+      _ = h*((v e*G.prod id)*(B\S).prod v) := by ac_rfl
+      _ ≤ M := hM
+  have cap : h*v e*G.prod id ≤ M := by
+    calc
+      _ = 1*(h*(v e*G.prod id)) := by rw [one_mul,mul_assoc]
+      _ ≤ U^4200*(h*(v e*G.prod id)) := Nat.mul_le_mul_right _ (Nat.pow_pos up)
+      _ = h*U^4200*(v e*G.prod id) := by ac_rfl
+      _ ≤ M := capTotal
+  have hcub : M < h*(v e)^3 := by
+    have mr : (0:ℝ) < M := Nat.cast_pos.mpr (ap.trans_le
+      (by simpa only [zero_add] using (mem_Ioc.mp src).2))
+    have hpr : (0:ℝ) < h := Nat.cast_pos.mpr hpos
+    have large : cutoff < (v e:ℝ) := (mem_filter.mp er).2.2
+    have pow3 : cutoff^3 < (v e:ℝ)^3 := pow_lt_pow_left₀ large (Real.exp_pos _).le (by decide)
+    have eq : cutoff^3 = (M:ℝ)/h := by
+      unfold cutoff
+      rw [← Real.exp_nat_mul _ 3, Nat.cast_ofNat,show (3:ℝ)*(Real.log ((M:ℝ)/h)/3) = Real.log ((M:ℝ)/h) by ring,
+        Real.exp_log (div_pos mr hpr)]
+    rw [eq] at pow3
+    have := (div_lt_iff₀ hpr).mp pow3
+    exact_mod_cast (by simpa only [mul_comm] using this : (M:ℝ) < (h:ℝ)*(v e:ℝ)^3)
+  have wc : w e ≤ 1 := min_le_right _ _
+  have hdLoad : 1+σ ≤ c+D.sum w := by linarith only [over,load,wc]
+  have Ginfo (p : ℕ) (hp : p ∈ G) :
+      p ∈ primesTo M ∧ U<p ∧ κ<z p ∧ p∉E := by
+    obtain ⟨u,hu,rfl⟩ := mem_image.mp hp
+    exact ⟨(aspec u (ds hu)).1,(mem_filter.mp (sa (ds hu))).2,
+      (dw u hu) ▸ (mem_filter.mp (ds hu)).2,(mem_filter.mp hu).2.1⟩
+  have exc (p : ℕ) (hp : p ∈ G) (_max : ∀ q ∈ G, q ≤ p) : v e < (G.erase p).prod id := by
+    apply lt_of_not_ge
+    intro hne
+    obtain ⟨q,hq,rfl⟩ := mem_image.mp hp
+    have eqd₀ : q.1*(G.erase q.1).prod id = G.prod id := by
+      simpa only [id,insert_erase hp] using (prod_insert (f := id) (not_mem_erase q.1 G)).symm
+    have le : G.prod id ≤ v e*q.1 := by
+      rw [← eqd₀,mul_comm (v e)]
+      exact Nat.mul_le_mul_left _ hne
+    have cut := excluded D ds q hq (fun b hb => (mem_filter.mp hb).2) hdLoad
+    rw [← dprod,dv q hq] at cut
+    have le' : h*U^4200*(G.prod id)^2 ≤ M*q.1 := by
+      calc
+        _ ≤ (h*U^4200*(v e*G.prod id))*q.1 := by
+          rw [pow_two]
+          calc
+            _ = (h*U^4200*G.prod id)*G.prod id := by ac_rfl
+            _ ≤ (h*U^4200*G.prod id)*(v e*q.1) := Nat.mul_le_mul_left _ le
+            _ = _ := by ac_rfl
+        _ ≤ _ := Nat.mul_le_mul_right _ capTotal
+    exact (not_le_of_gt cut) le'
+  have row := capped_actual_large_rare_row_bound M h (v e) G z c (w e) η hpos cu wc en
+    (by rw [dsum, add_assoc,← load]; linarith only [over,su])
+    (fun p hp => (mem_filter.mp (Ginfo p hp).1).2.pos) cap hcub exc
+    (fun p hp r L data bound =>
+      second p r L (Ginfo p hp).1 (Ginfo p hp).2.1 (Ginfo p hp).2.2.1 (Ginfo p hp).2.2.2
+        (fun q hq => ⟨(Ginfo q (data q hq).1).1,(Ginfo q (data q hq).1).2.1,
+          (Ginfo q (data q hq).1).2.2.1,(Ginfo q (data q hq).1).2.2.2,(data q hq).2⟩) bound)
+  have le : h*v e ≤ M := by
+    exact (Nat.mul_le_mul_left _ (by simpa only [pow_one] using Nat.pow_le_pow_right ep (by decide : 1 ≤ 2))).trans row.1
+  have pz' : P₀ ≤ (M:ℝ)/↑(h*v e) := by
+    have hp : (0:ℝ) < h := Nat.cast_pos.mpr hpos
+    have er : (0:ℝ) < v e := Nat.cast_pos.mpr ep
+    have NN : (0:ℝ) ≤ (M:ℝ)/h := by positivity
+    have bound : (v e:ℝ)^2 ≤ (M:ℝ)/h := (le_div_iff₀ hp).mpr
+      (by exact_mod_cast (by simpa only [mul_comm] using row.1 : (v e)^2*h ≤ M))
+    have up' : (v e:ℝ) ≤ Real.sqrt ((M:ℝ)/h) := (Real.le_sqrt (by positivity) NN).mpr bound
+    have sb := mul_le_mul_of_nonneg_left up' (Real.sqrt_nonneg ((M:ℝ)/h))
+    rw [← pow_two,Real.sq_sqrt NN] at sb
+    rw [Nat.cast_mul,div_mul_eq_div_div]
+    exact pz.trans ((le_div_iff₀ er).mpr (by simpa only [mul_comm] using sb))
+  have one : a ∈ cappedActualExactBank 0 M (h*v e) U := by
+    have vv := capped_actual_exact_bank_extend_omitted 0 M h U a {e} hpos hBank
+      (by intro u hu; rw [mem_singleton.mp hu]; exact ba (sa eaS))
+      (by intro u hu; rw [mem_singleton.mp hu]; exact out e (sa eaS))
+    simpa only [prod_singleton] using vv
+  exact ⟨hpos,le,pz',one,by simpa only [load,dsum,add_assoc] using row.2⟩
 
 
 end Erdos708

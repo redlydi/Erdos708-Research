@@ -281,3 +281,9 @@ import Erdos708.JointActualLimits
 import Erdos708.SlowActualBoundary
 import Erdos708.SlowActualLargeRare
 import Erdos708.SlowActualRare
+import Erdos708.CappedActualMarkerLabels
+import Erdos708.CappedActualUnsaturatedPayment
+import Erdos708.CappedAdaptiveProfileSumming
+import Erdos708.CappedAdaptiveUpperStripPayout
+import Erdos708.CappedAdaptiveSection9BankScales
+import Erdos708.CappedActualTargetProfileRegular
