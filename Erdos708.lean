@@ -200,6 +200,7 @@ import Erdos708.SlowActualInverseBanks
 import Erdos708.SlowActualFixedCSieve
 import Erdos708.SlowActualIntegerUniform
 import Erdos708.SlowActualInverseRanks
+import Erdos708.SlowActualFixedCInverse
 import Erdos708.CappedActualAdaptive
 import Erdos708.JointActualFactorial
 import Erdos708.JointActualZeroMarks

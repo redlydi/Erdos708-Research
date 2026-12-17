@@ -15578,5 +15578,62 @@
       "Erdos708.prime_mertens_product_lower"
     ],
     "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_fixed_c_inverse_long",
+    "lean_file": "Erdos708/SlowActualFixedCInverse.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§10, fixed-c inequality (14), separated limits, intermediate mass (15) and bounded priced-rank rows",
+    "statement": "theorem slow_fixed_c_inverse_long (M h : ℕ) (c : ℝ)\n    (mp : 0 < M) (hp : 0 < h) (cp : 0 < c) (up : 0 < slowFixedCCutoff M c)\n    (square : h^2 ≤ M) :\n    exp (200*(1/(800*c))*log (slowFixedCCutoff M c:ℝ))^2 ≤ (M:ℝ)/h",
+    "dependencies": [],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_eventual_fixed_c_inverse_global",
+    "lean_file": "Erdos708/SlowActualFixedCInverse.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§10, fixed-c inequality (14), separated limits, intermediate mass (15) and bounded priced-rank rows",
+    "statement": "theorem slow_eventual_fixed_c_inverse_global (c : ℝ) (cp : 0 < c)\n    (cs : c ≤ 1/16800) :\n    ∀ᶠ M : ℕ in atTop, ∀ (s : ℕ) (A : Finset ℕ) (z : ℕ → ℝ),\n      A ⊆ window 0 M → 2*A.card ≤ M → A.Nonempty →\n      (∀ p ∈ primesTo M, 0 ≤ z p ∧ z p ≤ 1) →\n      0 ≤ objective A (window s M) (slowActualLoad M z) →\n      let U := slowFixedCCutoff M c\n      let profile := slowActualProfile U\n      let D := A.filter (fun a => (profile a)^2 ≤ M ∧\n        ∀ p ∈ primesTo M, U < p → ¬p^2 ∣ a)\n      let P := (primesTo M).filter (fun p => U < p ∧ 0 < z p)\n      let R := fun a => P.filter (· ∣ a)\n      let q := fun a => ((R a).erase ((R a).sup id)).sup id\n      let T := D.filter (fun a => slowActualLoad U z (profile a) < 1)\n      let ε := 5*exp (9/10)*exp (-90*(1/(800*c)))\n      let L := log (M:ℝ)/(2*log (U:ℝ))\n      let budget := (A.card:ℝ)*(exp 1*8+log ((M:ℝ)/A.card))\n      let loss := (M:ℝ)/U*(exp 1*8+log (U:ℝ)+1)+\n        (M:ℝ)*exp (8*exp 1-L)*(L+1)\n      objective A (window s M) (slowActualLoad M z) ≤ 2*(A.card:ℝ)+\n        (∑ a ∈ T, if 2 ≤ (R a).card then max ((R a).sum z-z (q a)-1) 0 else 0)+\n        8*ε*budget+loss",
+    "dependencies": [
+      "Erdos708.slow_fixed_c_inverse_long",
+      "Erdos708.slow_actual_inverse_global"
+    ],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_eventual_fixed_c_inverse_comparison",
+    "lean_file": "Erdos708/SlowActualFixedCInverse.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§10, fixed-c inequality (14), separated limits, intermediate mass (15) and bounded priced-rank rows",
+    "statement": "theorem slow_eventual_fixed_c_inverse_comparison (ρ₀ c : ℝ) (rp : 0 < ρ₀)\n    (cp : 0 < c) (cs : c ≤ 1/16800) :\n    ∀ᶠ M : ℕ in atTop, ∀ (s : ℕ) (A : Finset ℕ) (z : ℕ → ℝ),\n      A ⊆ window 0 M → 2*A.card ≤ M → A.Nonempty → ρ₀*(M:ℝ) ≤ A.card →\n      (∀ p ∈ primesTo M, 0 ≤ z p ∧ z p ≤ 1) →\n      0 ≤ objective A (window s M) (slowActualLoad M z) →\n      let U := slowFixedCCutoff M c\n      let profile := slowActualProfile U\n      let D := A.filter (fun a => (profile a)^2 ≤ M ∧\n        ∀ p ∈ primesTo M, U < p → ¬p^2 ∣ a)\n      let P := (primesTo M).filter (fun p => U < p ∧ 0 < z p)\n      let R := fun a => P.filter (· ∣ a)\n      let q := fun a => ((R a).erase ((R a).sup id)).sup id\n      let T := D.filter (fun a => slowActualLoad U z (profile a) < 1)\n      let ε := 5*exp (9/10)*exp (-90*(1/(800*c)))\n      let X := 1/(2*c)\n      let E := 8*ε*(exp 1*8+log (1/ρ₀)) + exp (8*exp 1-X)*(X+1)/ρ₀\n      let small := (exp 1*8+log (U:ℝ)+1)/(ρ₀*U)\n      objective A (window s M) (slowActualLoad M z) ≤ 2*(A.card:ℝ)+\n        (∑ a ∈ T, if 2 ≤ (R a).card then max ((R a).sum z-z (q a)-1) 0 else 0)+\n        (E+small)*A.card",
+    "dependencies": [
+      "Erdos708.slow_eventual_fixed_c_inverse_global"
+    ],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_fixed_c_inverse_comparison_eventual_error",
+    "lean_file": "Erdos708/SlowActualFixedCInverse.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§10, fixed-c inequality (14), separated limits, intermediate mass (15) and bounded priced-rank rows",
+    "statement": "theorem slow_fixed_c_inverse_comparison_eventual_error (ρ₀ η : ℝ)\n    (rp : 0 < ρ₀) (ep : 0 < η) :\n    ∃ c₀ : ℝ, 0 < c₀ ∧ ∀ c : ℝ, 0 < c → c ≤ c₀ →\n      ∀ᶠ M : ℕ in atTop, ∀ (s : ℕ) (A : Finset ℕ) (z : ℕ → ℝ),\n      A ⊆ window 0 M → 2*A.card ≤ M → A.Nonempty → ρ₀*(M:ℝ) ≤ A.card →\n      (∀ p ∈ primesTo M, 0 ≤ z p ∧ z p ≤ 1) →\n      0 ≤ objective A (window s M) (slowActualLoad M z) →\n      let U := slowFixedCCutoff M c\n      let profile := slowActualProfile U\n      let D := A.filter (fun a => (profile a)^2 ≤ M ∧\n        ∀ p ∈ primesTo M, U < p → ¬p^2 ∣ a)\n      let P := (primesTo M).filter (fun p => U < p ∧ 0 < z p)\n      let R := fun a => P.filter (· ∣ a)\n      let q := fun a => ((R a).erase ((R a).sup id)).sup id\n      let T := D.filter (fun a => slowActualLoad U z (profile a) < 1)\n      objective A (window s M) (slowActualLoad M z) ≤ 2*(A.card:ℝ)+\n        (∑ a ∈ T, if 2 ≤ (R a).card then max ((R a).sum z-z (q a)-1) 0 else 0)+\n        η*A.card",
+    "dependencies": [
+      "Erdos708.slow_eventual_fixed_c_inverse_comparison"
+    ],
+    "status": "PENDING CI"
+  },
+  {
+    "id": "Erdos708.slow_fixed_c_fixed_gap_necessary",
+    "lean_file": "Erdos708/SlowActualFixedCInverse.lean",
+    "source": "reports/03-transfer/erdos708-slow-density-and-fixed-gap.md",
+    "location": "§10, fixed-c inequality (14), separated limits, intermediate mass (15) and bounded priced-rank rows",
+    "statement": "theorem slow_fixed_c_fixed_gap_necessary (ρ₀ ε : ℝ) (rp : 0 < ρ₀) (ep : 0 < ε) :\n    ∃ β : ℝ, 0 < β ∧ β ≤ 1 ∧ ∃ R : ℕ, 3≤R ∧\n      ∃ c₀ : ℝ, 0<c₀ ∧ ∀ c : ℝ, 0<c → c≤c₀ →\n      ∀ᶠ M : ℕ in atTop, ∀ (s : ℕ) (A : Finset ℕ) (z : ℕ → ℝ),\n      A ⊆ window 0 M → ρ₀*(M:ℝ) ≤ A.card → 2*A.card ≤ M →\n      (∀ p ∈ primesTo M, 0 ≤ z p ∧ z p ≤ 1) →\n      (2+ε)*(A.card:ℝ) ≤ objective A (window s M) (slowActualLoad M z) →\n      let U := slowFixedCCutoff M c\n      let C := slowDiffuseMean M.sqrt.sqrt.sqrt β z\n      let zh := slowFixedGapPrices β C z\n      let D := A.filter (fun a => (slowActualProfile U a)^2 ≤ M ∧\n        ∀ p ∈ primesTo M, U < p → ¬p^2 ∣ a)\n      let T := D.filter (fun a => slowActualLoad U zh (slowActualProfile U a) < 1)\n      let B := slowActualInverseRankRows M U R zh T\n      (ε/4)*ρ₀ ≤ ∑ p ∈ (primesTo M).filter (fun p => U < p ∧ p^3 ≤ M), zh p/p ∧\n        ε*(A.card:ℝ)/8 ≤ ∑ a ∈ B, slowActualInverseResidual M U zh a ∧\n        ε/(8*(R:ℝ))*(A.card:ℝ) ≤ (B.card:ℝ) ∧ B.Nonempty",
+    "dependencies": [
+      "Erdos708.slow_fixed_c_inverse_comparison_eventual_error",
+      "Erdos708.slow_eventual_actual_capped_price_floor",
+      "Erdos708.slow_actual_inverse_residual_mass",
+      "Erdos708.slow_actual_inverse_ranks_of_price_floor"
+    ],
+    "status": "PENDING CI"
   }
 ]
